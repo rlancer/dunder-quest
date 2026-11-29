@@ -316,12 +316,12 @@ const HOME_ALT = "Dunder Quest title art: a squire clapping coconut halves looks
 type PageOptions = {
   active?: string; description?: string; scripts?: string; path?: string | null; image?: string; imageAlt?: string;
   nav?: [string, string][]; brand?: string; play?: string; fonts?: string; fullTitle?: string; foot?: string;
-  social?: boolean;
+  social?: boolean; noindex?: boolean;
 };
 
 function page(title: string, body: string, prefix: string, {
   active = "", description = "", scripts = "", path = null, image = "home.png", imageAlt = HOME_ALT,
-  nav = NAV, brand = QUEST_PAGE, play = "play/", fonts = "", fullTitle = "", foot = "", social = false,
+  nav = NAV, brand = QUEST_PAGE, play = "play/", fonts = "", fullTitle = "", foot = "", social = false, noindex = false,
 }: PageOptions = {}): string {
   const links = nav.map(([href, label]) => {
     const current = active === href ? ' aria-current="page"' : "";
@@ -335,7 +335,7 @@ function page(title: string, body: string, prefix: string, {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullTitle)}</title>
-<meta name="description" content="${esc(desc)}">
+<meta name="description" content="${esc(desc)}">${noindex ? '\n<meta name="robots" content="noindex">' : ""}
 ${headTags(fullTitle, desc, path, image, imageAlt)}
 <link rel="icon" href="${prefix}static/img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -582,6 +582,100 @@ function buildSplash(prefix = ""): string {
     fonts: FRANKLIN, fullTitle: "Dunder Quest · Games that teach programming",
     foot: "Dunder Quest. Pixel-art games that teach Python, JavaScript, Rust, Git, SQL, regex, the shell and HTTP.",
     scripts: `${old}\n<script src="${prefix}static/trailer.js"></script>`, social: true,
+  });
+}
+
+/** Home page drafts (November 2026): Rob asked for a few short redesigns of
+ * `/` that say why the essentials still matter when an AI writes the code.
+ * They're built to /home/a/, /home/b/ and /home/c/, kept out of search, so
+ * they can be compared on dev.dunderquest.com before one replaces the splash.
+ * Curb still leads each of them. `out` is something the game really shows
+ * (`err` when it's an error), quoted from its own data or engine. */
+type HomeGame = { cls: string; subject: string; name: string; path: string; play: string; og: string; alt: string;
+  out: string; err: boolean; why: string };
+
+function homeGames(): HomeGame[] {
+  return [
+    { cls: "game-cy", subject: "Rust", name: "Curb Your Oxidation", path: "curb/", play: "curb/play/", og: "curb.png", alt: CURB_ALT,
+      out: "error[E0382]: borrow of moved value", err: true, why: "Know why the compiler said no." },
+    { cls: "game-dq", subject: "Python", name: "Dunder Quest", path: QUEST_PAGE, play: "play/", og: "home.png", alt: HOME_ALT,
+      out: ">>> print(list(range(4)))", err: false, why: "Read the scripts it writes for you." },
+    { cls: "game-fm", subject: "JavaScript", name: "Flatmates.js", path: "flatmates/", play: "flatmates/play/", og: "flatmates.png", alt: FLATMATES_ALT,
+      out: "TypeError: clive.strum is not a function", err: true, why: "Follow the code that runs in the browser." },
+    { cls: "game-pv", subject: "Git", name: "Prince of Versions", path: "prince/", play: "prince/play/", og: "prince.png", alt: PV_ALT,
+      out: "CONFLICT (content): Merge conflict in gate", err: true, why: "See what it changed, and take it back." },
+    { cls: "game-jj", subject: "SQL", name: "Just One More JOIN", path: "lieutenant/", play: "lieutenant/play/", og: "lieutenant.png", alt: JJ_ALT,
+      out: "no such column: phones.owner", err: true, why: "Check the query asks what you meant." },
+    { cls: "game-gr", subject: "Regex", name: GR_NAME, path: "greedy/", play: "greedy/play/", og: "greedy.png", alt: GR_ALT,
+      out: "(a+)+$  catastrophic backtracking", err: true, why: "Read the pattern before it catches everyone." },
+    { cls: "game-ys", subject: "The shell", name: YS_NAME, path: "shell/", play: "shell/play/", og: "shell.png", alt: YS_ALT,
+      out: "grep: beef: No such file or directory", err: true, why: "Know what a command does before you run it." },
+    { cls: "game-an", subject: "HTTP", name: AN_NAME, path: "nothing/", play: "nothing/play/", og: "nothing.png", alt: AN_ALT,
+      out: "HTTP/1.1 403 Forbidden", err: true, why: "Tell a 401 from a 403." },
+  ];
+}
+
+const HOME_DRAFTS = ["a", "b", "c"] as const;
+type HomeDraft = typeof HOME_DRAFTS[number];
+
+function buildHomeDraft(draft: HomeDraft, prefix: string): string {
+  const games = homeGames();
+  const switcher = `<nav class="hd-drafts" aria-label="Home page drafts"><span>Home page drafts</span>`
+    + `<a href="${prefix}">Current</a>`
+    + HOME_DRAFTS.map((d) => `<a href="${prefix}home/${d}/"${d === draft ? ' aria-current="page"' : ""}>${d.toUpperCase()}</a>`).join("")
+    + `</nav>`;
+  const tile = (g: HomeGame, inner: string) =>
+    `<li class="hd-tile ${g.cls}"><a href="${prefix}${g.path}"><img src="${prefix}static/img/og/${g.og}" alt="${esc(g.alt)}" width="1200" height="630" loading="lazy">${inner}</a></li>`;
+  const label = (g: HomeGame) => `<span class="hd-sub-label">${g.subject}</span><b>${esc(g.name)}</b>`;
+  const play = `<a class="btn" href="${prefix}curb/play/">Play Curb Your Oxidation</a>`;
+  const proof = `<p class="hd-proof">Every lesson is checked against the real thing: Python, Node, rustc, git, SQLite, RegExp, bash and a real web server. `
+    + `<a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${CHANNEL}">Trailers</a></p>`;
+  let body = "";
+  if (draft === "a") {
+    body = `
+<section class="hd-hero">
+  <p class="prompt" aria-hidden="true">$ git diff --stat · 14 files changed</p>
+  <h1>AI writes the code. <em>You still have to read it.</em></h1>
+  <p class="hd-lede">Eight free comedy games teach the essentials under every app. In your browser, no sign-up.</p>
+  <div class="cta">${play}<a class="btn btn-ghost" href="#games">Pick a subject</a></div>
+</section>
+<ul class="hd-tiles" id="games">${games.map((g) => tile(g, `<span class="hd-cap">${label(g)}</span>`)).join("")}</ul>
+${proof}`;
+  } else if (draft === "b") {
+    body = `
+<section class="hd-hero">
+  <p class="prompt" aria-hidden="true">Attempt 4 of 4: same error</p>
+  <h1>For when <em>the AI gets stuck.</em></h1>
+  <p class="hd-lede">The answer is usually in the error. Eight free games teach you to read it.</p>
+  <div class="cta">${play}</div>
+</section>
+<ul class="hd-tiles hd-errors">${games.map((g) => tile(g,
+    `<span class="hd-cap"><code class="${g.err ? "hd-err" : "hd-out"}">${esc(g.out)}</code>${label(g)}</span>`)).join("")}</ul>
+${proof}`;
+  } else {
+    const rows = games.map((g) => `
+    <li class="hd-row ${g.cls}"><a href="${prefix}${g.path}">
+      <img src="${prefix}static/img/og/${g.og}" alt="" width="1200" height="630" loading="lazy">
+      <span class="hd-row-subject">${g.subject}</span>
+      <span class="hd-row-why">${g.why}</span>
+      <span class="hd-row-name">${esc(g.name)} →</span>
+    </a></li>`).join("");
+    body = `
+<section class="hd-hero">
+  <p class="prompt" aria-hidden="true">&gt;&gt;&gt; help(ai)</p>
+  <h1>Know enough to <em>steer the AI.</em></h1>
+  <p class="hd-lede">The eight essentials under every app, one comedy game each. Free, in your browser.</p>
+  <div class="cta">${play}</div>
+</section>
+<ol class="hd-rows">${rows}
+</ol>
+${proof}`;
+  }
+  return page("", `${switcher}${body}`, prefix, {
+    description: SPLASH_DESC, path: null, nav: HOME_NAV, brand: "", play: "curb/play/", noindex: true,
+    fullTitle: `Home page draft ${draft.toUpperCase()} · Dunder Quest`,
+    foot: "Dunder Quest. Pixel-art games that teach Python, JavaScript, Rust, Git, SQL, regex, the shell and HTTP.",
+    social: true,
   });
 }
 
@@ -3954,6 +4048,7 @@ async function main(): Promise<void> {
 
   write(join(out, "index.html"), buildSplash(""));
   write(join(out, QUEST_PAGE, "index.html"), buildHome(bank, "../"));
+  for (const d of HOME_DRAFTS) write(join(out, "home", d, "index.html"), buildHomeDraft(d, "../../"));
   write(join(out, "lessons", "index.html"), buildLessonsIndex(bank, "../"));
   for (const stage of STAGES) {
     write(join(out, "lessons", stage.slug, "index.html"), buildLesson(stage, bank[String(stage.id)], "../../"));
