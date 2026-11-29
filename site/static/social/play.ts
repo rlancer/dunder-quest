@@ -1,5 +1,5 @@
 // The social layer on a game's play page: the small toolbar in the corner
-// (screenshot, leaderboard, feedback, you), the toasts when a level is cleared or a
+// (screenshot, leaderboard, feedback, you, and a button that folds it away), the toasts when a level is cleared or a
 // certificate earned, and window.DQSocial, the bridge each game's Social
 // autoload talks to.
 //
@@ -392,6 +392,8 @@ async function openAccount(): Promise<void> {
     h("button.dq-btn", { type: "button", onclick: close }, "Back to the game")));
 }
 
+const FOLDED = "dq.toolbar.folded";
+
 function toolbar(): void {
   chip = h("button.dq-tool.dq-chip", { type: "button", onclick: openAccount }, h("span.dq-chip-face", { html: icon("user") }), h("span.dq-chip-name", {}, "Guest"));
   const bar = h("div.dq-toolbar", { role: "toolbar", "aria-label": "Screenshot, leaderboard, feedback and you" },
@@ -399,6 +401,30 @@ function toolbar(): void {
     h("button.dq-tool", { type: "button", title: "Leaderboard", "aria-label": "Leaderboard", onclick: openBoard }, h("span", { html: icon("trophy") })),
     h("button.dq-tool", { type: "button", title: "Send feedback", "aria-label": "Send feedback", onclick: feedback }, h("span", { html: icon("chat") })),
     chip);
+  // The last button folds the bar away to a small tab, and the tab brings it
+  // back. The choice is remembered for every game in this browser; F9 still
+  // takes a screenshot while it's folded.
+  const fold = h("button.dq-tool.dq-fold", { type: "button" });
+  const setFolded = (folded: boolean) => {
+    bar.classList.toggle("dq-folded", folded);
+    fold.innerHTML = icon(folded ? "show" : "hide");
+    fold.title = folded ? "Show the toolbar" : "Hide the toolbar";
+    fold.setAttribute("aria-label", fold.title);
+    fold.setAttribute("aria-expanded", String(!folded));
+    try {
+      localStorage.setItem(FOLDED, folded ? "1" : "");
+    } catch {}
+  };
+  fold.addEventListener("click", () => {
+    setFolded(!bar.classList.contains("dq-folded"));
+    focusGame();
+  });
+  bar.append(fold);
+  let folded = false;
+  try {
+    folded = localStorage.getItem(FOLDED) === "1";
+  } catch {}
+  setFolded(folded);
   document.body.append(bar);
   updateChip(cachedPlayer());
   onPlayer(updateChip);

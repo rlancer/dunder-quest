@@ -73,6 +73,9 @@ h1, h2, h3, .kicker, [class*="dq-"], [class*="dq-"] * { font-variant-ligatures: 
 }
 .dq-tool:hover, .dq-tool:focus-visible { background: rgba(255, 255, 255, 0.14); color: var(--dq-gold); outline: none; }
 .dq-chip { max-width: 190px; padding-right: 13px; }
+.dq-fold { min-width: 28px; padding: 0 4px; color: var(--dq-dim); }
+.dq-toolbar.dq-folded > .dq-tool:not(.dq-fold) { display: none; }
+.dq-toolbar.dq-folded .dq-fold { color: var(--dq-text); }
 .dq-chip-face { display: inline-flex; }
 .dq-who { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
 .dq-who p { margin: 0; }
