@@ -35,16 +35,16 @@ The cue is generated, so running `trailer_audio.py` again gives different music.
 | 8.8–14.4 s | Hugh: *I'm Hugh Lintel. For twenty years I've watched people build the house of their dreams.* |
 | 14.4–19.5 s | *Write one rule on the room, display: flex, and the room takes charge.* The post lines up along the wall |
 | 19.5–25.9 s | Big Al: *Hang on. Nobody carries anything? Then what am I for?* in the break; Hugh: *Tea, mostly.* |
-| 25.9–28.7 s | The band's back on a card: *Write the rule. The house lays itself out.* |
-| 28.7–31.9 s | `display: flex` goes on and the coats jump onto their pegs; the stamp; SIGNED OFF, one chip, a star |
-| 31.9–36.1 s | `space-around` signed off where Priya's spice rack wants `space-evenly`: the inspector says no; `space-evenly` goes on |
+| 25.9–28.9 s | The band's back on a card: *Write the rule. The house lays itself out.* |
+| 28.9–32.2 s | `display: flex` goes on and the coats jump onto their pegs; the stamp; SIGNED OFF, one chip, a star |
+| 32.2–36.1 s | `space-around` signed off where Priya's spice rack wants `space-evenly`: the inspector says no; `space-evenly` goes on |
 | the stop, 36.1–47.6 s | Marcus: *I've got a Gantt chart... There's no purple on it.* Then a chip too many on the warehouse's card: the budget goes red, OVER BUDGET, and Hugh, in the near silence: *I'm just standing here, in the rain, looking worried.* |
-| 47.6–52.7 s | The band's back: SIGNED OFF with a star; `gap: 20px` fails, `gap: 10px` passes |
-| 52.7–58 s | Hugh's piece to camera on `display: grid`, its room moving into the cells |
-| 58–60.8 s | The island goes across three columns (`grid-column: span 3`) |
-| 60.8–65.9 s | Julian: *I did not carry it. Al carried it. I supervised it with my face.* |
-| 65.9–69.8 s | The whole floor in four chips, the stamp, SIGNED OFF |
-| 69.8–71.6 s | Big Al: *I moved the sofa.* |
+| 47.6–54.1 s | The band's back: SIGNED OFF with a star; `gap: 20px` fails, `gap: 10px` passes |
+| 54.1–59.2 s | Hugh's piece to camera on `display: grid` (*A grid draws the columns and the rows first, then puts one box in each cell.*), its room moving into the cells |
+| 59.2–61.9 s | The island goes across three columns (`grid-column: span 3`) |
+| 61.9–67 s | Julian: *I did not carry it. Al carried it. I supervised it with my face.* |
+| 67–70.2 s | The whole floor in four chips, the stamp, SIGNED OFF |
+| 70.2–71.6 s | Big Al: *I moved the sofa.* |
 | 71.6–74.4 s | On the last hit: *Real CSS. Every room is laid out the way a real browser lays it out.* |
 | 74.4 s → end | The end card, and Hugh: *And always, always, keep a contingency.* |
 

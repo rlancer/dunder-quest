@@ -360,7 +360,7 @@ def sec(x: float) -> int:
 
 
 ## Where Hugh's word on the budget starts: as the chip too many goes on.
-OVER_AT = 41.7
+OVER_AT = 41.9
 
 
 def edit() -> list[Shot]:
@@ -392,7 +392,9 @@ def edit() -> list[Shot]:
     # A near miss: space-around, where the drawing wants space-evenly.
     add(on(109), on(115), cap="e2", src=mark("e2", "chip 2d 1") - sec(0.3), audio=1.0, label="space-around")
     add(on(115), on(121), cap="e2", src=mark("e2", "missed 2d 0") + sec(0.2), audio=0.6, label="2d missed")
-    add(on(121), STOP, cap="e2", src=mark("e2", "chip 2d 2") - sec(0.2), speed=1.6, audio=0.0, label="space-evenly")
+    start = mark("e2", "chip 2d 2") - sec(0.2)
+    stop = mark("e2", "won 2d") + sec(0.4)
+    add(on(121), STOP, cap="e2", src=start, speed=(stop - start) / ((STOP - on(121)) * FPS), label="space-evenly")
     # The band stops dead: Marcus and his spreadsheet; a chip too many.
     add(STOP, OVER_AT - 0.3, cap="e4", src=said("e4", "I've got a Gantt chart") + sec(0.1), label="gantt")
     # The card holds still while it's over budget, so the shot is slowed a
@@ -402,22 +404,22 @@ def edit() -> list[Shot]:
     add(OVER_AT - 0.3, BACK, cap="e4", src=start, speed=(stop - start) / ((BACK - OVER_AT + 0.3) * FPS),
         label="over budget")
     # The band's back: the chip comes off, signed off with a star.
-    add(BACK, on(89 + 0), cap="e4", src=mark("e4", "won 4a") + sec(0.1), label="4a star",
+    add(BACK, on(182), cap="e4", src=mark("e4", "won 4a") + sec(0.1), label="4a star",
         fx=[flash_fx(BACK, 4, 0.6)])
     # gap: 20px fails, gap: 10px passes.
-    add(on(89), on(97), cap="e3", src=mark("e3", "missed 3b 0") + sec(0.15), audio=0.6, label="gap 20")
-    add(on(97), on(105), cap="e3", src=mark("e3", "chip 3b 2") - sec(0.2), audio=1.0, label="gap 10")
-    add(on(105), on(111), cap="e3", src=mark("e3", "won 3b") + sec(0.1), label="3b star")
+    add(on(182), on(190), cap="e3", src=mark("e3", "missed 3b 0") + sec(0.15), audio=0.6, label="gap 20")
+    add(on(190), on(198), cap="e3", src=mark("e3", "chip 3b 2") - sec(0.2), audio=1.0, label="gap 10")
+    add(on(198), on(204), cap="e3", src=mark("e3", "won 3b") + sec(0.1), label="3b star")
     # The grid: Hugh's piece to camera, then the island across three columns.
-    add(on(111), on(133), cap="e5", src=mark("e5", "card grid") + sec(0.4), label="grid card")
+    add(on(204), on(226), cap="e5", src=mark("e5", "card grid") + sec(0.4), label="grid card")
     start = mark("e5", "chip 5c 0") - sec(0.2)
-    add(on(133), on(145), cap="e5", src=start, speed=1.8, audio=0.0, label="span 3")
-    add(on(145), on(167), cap="e5", src=said("e5", "I did not carry it") + sec(0.1), label="julian")
+    add(on(226), on(238), cap="e5", src=start, speed=1.8, audio=0.0, label="span 3")
+    add(on(238), on(260), cap="e5", src=said("e5", "I did not carry it") + sec(0.1), label="julian")
     # The whole floor, four chips, the stamp and SIGNED OFF.
     start = mark("e5", "brief 5d") + sec(0.4)
     stop = mark("e5", "won 5d") + sec(0.9)
-    add(on(167), on(184), cap="e5", src=start, speed=(stop - start) / ((on(184) - on(167)) * FPS), label="whole floor")
-    add(on(184), LAST_HIT, cap="e5", src=said("e5", "I moved the sofa.") + sec(0.05), label="moved the sofa")
+    add(on(260), on(274), cap="e5", src=start, speed=(stop - start) / ((on(274) - on(260)) * FPS), label="whole floor")
+    add(on(274), LAST_HIT, cap="e5", src=said("e5", "I moved the sofa.") + sec(0.05), label="moved the sofa")
     add(LAST_HIT, TAG, draw=card(["Real CSS. Every room is laid out", "the way a real browser lays it out."], 22),
         label="card real", fx=[flash_fx(LAST_HIT, 4, 0.5)])
     add(TAG, TAG + END_HOLD, draw=end_card(TAG), label="end card", fx=[flash_fx(TAG, 5, 0.6)])
@@ -460,19 +462,22 @@ def voices() -> list[Line]:
         Line(on(8) + 0.1, "hugh", "I'm Hugh Lintel. For twenty years I've watched people build the house of their "
              "dreams. And watched the budget, the weather and the glazing go wrong.", cut=(0.0, 5.4), tight=0.3),
         Line(on(32) + 0.05, "hugh", "Write one rule on the room, display: flex, and the room takes charge. Everything "
-             "lines up along the wall.", tight=0.25),
+             "lines up along the wall.", cut=(0.0, 5.25), tight=0.25),
         Line(on(54) + 0.1, "al", "[suspicious] Big Al, site foreman. Hang on. Nobody carries anything? [indignant] "
-             "Then what am I for?", tight=0.25),
+             "Then what am I for?", cut=(2.6, 6.57), tight=0.25),
         Line(on(73) + 0.2, "hugh", "Tea, mostly. You never move the furniture, Al. You write the rule, and the house "
              "lays itself out.", cut=(0.0, 0.5)),
         Line(BREAK_BACK + 0.15, "hugh", "Tea, mostly. You never move the furniture, Al. You write the rule, and the "
              "house lays itself out.", cut=(3.95, 6.95)),
-        Line(STOP + 0.25, "marcus", "[confidently] I've got a Gantt chart. It's colour-coded. Purple's for "
+        Line(STOP + 0.15, "marcus", "[confidently] I've got a Gantt chart. It's colour-coded. Purple's for "
              "contingencies. [proudly] There's no purple on it.", tight=0.3),
-        Line(OVER_AT + 0.15, "hugh", "", file="hugh_budget.ogg", tight=0.35),
-        Line(on(145) + 0.1, "julian", "[defensive] I did not carry it. Al carried it. [proudly] I supervised it with "
+        Line(OVER_AT + 0.15, "hugh", "", file="hugh_budget.ogg", tight=0.3),
+        Line(on(204) + 0.1, "hugh", "A grid draws the columns and the rows first, then puts one box in each cell, in "
+             "order: along a row, then down to the next. grid template columns lists the columns: one F R one F R is "
+             "two equal ones. A box with no size of its own fills its cell.", cut=(0.0, 5.45), tight=0.25),
+        Line(on(238) + 0.1, "julian", "[defensive] I did not carry it. Al carried it. [proudly] I supervised it with "
              "my face."),
-        Line(on(184) + 0.1, "al", "I moved the sofa."),
+        Line(on(274) + 0.1, "al", "I moved the sofa."),
         Line(TAG + 3.0, "hugh", "Flexbox for a row. Grid for a floor. Write down what you mean, and the house does the "
              "rest. And always, always, keep a contingency.", cut=(6.9, 10.32), tight=0.25),
     ]
@@ -543,7 +548,7 @@ def cues() -> list[tuple[Path, float, float]]:
         (AUDIO / "whoosh.wav", BREAK_BACK - WHOOSH, 0.5),
         (AUDIO / "whoosh.wav", LAST_HIT - WHOOSH, 0.4),
         (GAME_AUDIO / "card.wav", OVER_AT, 0.6),
-        (GAME_AUDIO / "applause.wav", on(105), 0.35),
+        (GAME_AUDIO / "applause.wav", on(198), 0.35),
         (GAME_AUDIO / "sting.wav", TAG + 0.05, 0.5),
     ]
 
