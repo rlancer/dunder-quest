@@ -87,7 +87,7 @@ const NOTHING_TRAILER_ID = "Vv5iIuROf7Q";
 // Docker Who's trailer, once there is one and it's on YouTube: paste its
 // video ID here. Empty leaves the trailer off the /who/ page and the
 // splash's card.
-const WHO_TRAILER_ID = "";
+const WHO_TRAILER_ID = "nv5hdjsDqvU";
 // The channel every trailer goes up on.
 const CHANNEL = "https://www.youtube.com/@dunderquest";
 // A rolling release CI refreshes on every push to main.
