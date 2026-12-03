@@ -40,8 +40,8 @@ The cue is generated, so running `trailer_audio.py` again gives different music.
 | 29.75–35.75 s | A Pruner: *Stopped boxes will be pruned! Spare volumes will be pruned! Prune!*, the last word on the band's last hit |
 | the stop, 35.75–44.25 s | *The Docker is dying.* The Docker: *An Uptime Lord doesn't die. He's removed, and a new one is run from the same image.* `docker rm -f diary` and `docker run ... -v notes:/notes diary`, fast, then `docker exec diary cat /notes/diary.txt`: `Kit is a friend.` |
 | 44.25–48.75 s | *I've no idea who wrote that, but it's my handwriting. Hello, Kit.* (the band comes back under it) |
-| 48.75–52.25 s | `docker run -d --name lamp -p 8080:80 beacon` while the old lamp still holds the name: Docker's own `Conflict` error, exit code 125 |
-| 52.25–55.75 s | A Dockerfile built twice with `orders.txt` changed between, the forge `CACHED`; *What changes least goes at the top. What changes most goes at the bottom.* |
+| 48.75–51 s | `docker run -d --name lamp -p 8080:80 beacon` while the old lamp still holds the name: Docker's own `Conflict` error, exit code 125 |
+| 51–55.75 s | A Dockerfile built twice with `orders.txt` changed between, the forge `CACHED`; *What changes least goes at the top. What changes most goes at the bottom.* |
 | 55.75–60.5 s | A Pruner: *Standing down. This unit has never stood down before. It is nice.* |
 | 60.5–63 s | The Root: *Docker. Still asking permission?* |
 | 63–69.25 s | `docker stop throne`, then a lamp of ours on port 8080, on the fleet, saying `SIGNAL=free`, a card at a time at a little faster than life |

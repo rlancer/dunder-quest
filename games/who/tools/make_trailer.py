@@ -367,9 +367,9 @@ def edit() -> list[Shot]:
     add(42.5, 44.25, cap="e3", src=stop, audio=1.0, label="kit is a friend")
     add(44.25, 48.75, cap="e3", src=said("e3", "Kit is a friend. I've no idea") + secs(1.6), label="hello kit")
     # The band's back: Docker's own error, a build and its cache, a Pruner at ease.
-    add(48.75, 52.25, cap="e2", src=mark("e2", "run 2c 0 0") - 30, audio=1.0, label="name in use",
+    add(48.75, 51.0, cap="e2", src=mark("e2", "run 2c 0 0") - 30, audio=1.0, label="name in use",
         fx=[flash_fx(48.75, 4, 0.5)])
-    add(52.25, 55.75, cap="e4", src=mark("e4", "run 4d 0 0") - 10, audio=1.0, label="cached")
+    add(51.0, 55.75, cap="e4", src=mark("e4", "run 4d 0 0") - 85, audio=1.0, label="cached")
     add(55.75, 60.5, cap="e4", src=said("e4", "STAND DOWN") + secs(2.0), label="stood down")
     # The Root, her port, and how she takes losing it.
     add(60.5, 63.0, cap="e5", src=said("e5", "Docker. Still asking") + 2, label="root")
@@ -419,9 +419,9 @@ def voices() -> list[Line]:
         Line(4.85, "docker", "[brightly] Everything it needs, and nothing it doesn't. That's the whole trick. "
              "Hello! I'm the Docker.", cut=(4.3, 6.02)),
         Line(6.85, "kit", "[flatly] Docker who?"),
-        Line(10.15, "docker", "Just the Docker. Last of the Uptime Lords. It's a long story, and most of it is "
+        Line(10.05, "docker", "Just the Docker. Last of the Uptime Lords. It's a long story, and most of it is "
              "logs.", tight=0.3),
-        Line(16.85, "docker", "Every box out there began as an image: a sealed blueprint of a little world. Say "
+        Line(16.95, "docker", "Every box out there began as an image: a sealed blueprint of a little world. Say "
              "docker run, and one comes to life. Watch.", cut=(5.75, 9.44)),
         Line(26.85, "pid", "Woof. I am process one in lamp. While I am up, it is Up.", cut=(0.0, 2.84)),
         Line(29.94, "pruner", "[deep, booming, flat, like a foghorn] Stopped boxes will be pruned! Spare volumes "
@@ -434,7 +434,7 @@ def voices() -> list[Line]:
              cut=(1.74, 6.67)),
         Line(52.4, "docker", "What changes least goes at the top. What changes most goes at the bottom. Remember "
              "that, and you'll spend much less of your life watching a progress bar.", cut=(0.0, 4.02), tight=0.3),
-        Line(55.85, "pruner", "[deep, booming, flat] Stand down. [pause] Standing down. [flat, wondering] This unit "
+        Line(56.15, "pruner", "[deep, booming, flat] Stand down. [pause] Standing down. [flat, wondering] This unit "
              "has never stood down before. It is nice.", cut=(2.08, 7.24), tight=0.3),
         Line(60.6, "root", "[silky, amused] Docker. Still asking permission? I gave that up. I hold every port, "
              "every volume, and every box in this fleet.", cut=(0.12, 2.52)),
