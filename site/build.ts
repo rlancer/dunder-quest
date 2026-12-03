@@ -93,7 +93,7 @@ const WHO_TRAILER_ID = "";
 // Grid Designs' trailer (games/grid/tools/make_trailer.py), once it's on
 // YouTube: paste its video ID here. Empty leaves the trailer off the /grid/
 // page and the splash's card, and shows the thumbnail alone on the brand kit.
-const GRID_TRAILER_ID = "";
+const GRID_TRAILER_ID = "SMZ90m7wcv4";
 // The channel every trailer goes up on.
 const CHANNEL = "https://www.youtube.com/@dunderquest";
 // A rolling release CI refreshes on every push to main.
