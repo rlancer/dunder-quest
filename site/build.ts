@@ -2134,6 +2134,44 @@ function buildBrandTrailers(prefix: string): string {
   return brandPage("trailers", body, prefix, `<script src="${prefix}static/trailer.js"></script>`);
 }
 
+// Every trailer's upload form. The brand kit's YouTube page shows them, and
+// the build writes them to brand/youtube/uploads.json for
+// scripts/youtube_upload.py, so a terminal upload uses the same words.
+type Upload = { game: string; name: string; video: string; thumb: string; download: string; title: string;
+  description: string; tags: string; playlist: string; master: string };
+const UPLOADS: Upload[] = [
+  { game: "dunder-quest", name: "Dunder Quest", video: TRAILER_ID, thumb: "trailer.png", download: "dunder_quest_thumbnail.png",
+    title: YOUTUBE_TITLE, description: YOUTUBE_DESCRIPTION, tags: YOUTUBE_TAGS, playlist: "Dunder Quest",
+    master: "games/dunder-quest/trailer/out/dunder_quest_trailer_4k.mp4" },
+  { game: "flatmates", name: "Flatmates.js", video: FM_TRAILER_ID, thumb: "flatmates/trailer.png", download: "flatmates_thumbnail.png",
+    title: FM_YOUTUBE_TITLE, description: FM_YOUTUBE_DESCRIPTION, tags: FM_YOUTUBE_TAGS, playlist: "Flatmates.js",
+    master: "games/flatmates/trailer/out/flatmates_trailer_4k.mp4" },
+  { game: "curb", name: "Curb Your Oxidation", video: CURB_TRAILER_ID, thumb: "curb/trailer.png", download: "curb_thumbnail.png",
+    title: CURB_YOUTUBE_TITLE, description: CURB_YOUTUBE_DESCRIPTION, tags: CURB_YOUTUBE_TAGS, playlist: "Curb Your Oxidation",
+    master: "games/curb/trailer/out/curb_trailer_4k.mp4" },
+  { game: "prince", name: "Prince of Versions", video: PRINCE_TRAILER_ID, thumb: "prince/trailer.png", download: "prince_thumbnail.png",
+    title: PV_YOUTUBE_TITLE, description: PV_YOUTUBE_DESCRIPTION, tags: PV_YOUTUBE_TAGS, playlist: "Prince of Versions",
+    master: "games/prince/trailer/out/prince_trailer_4k.mp4" },
+  { game: "lieutenant", name: "Just One More JOIN", video: JOIN_TRAILER_ID, thumb: "lieutenant/trailer.png", download: "join_thumbnail.png",
+    title: JJ_YOUTUBE_TITLE, description: JJ_YOUTUBE_DESCRIPTION, tags: JJ_YOUTUBE_TAGS, playlist: "Just One More JOIN",
+    master: "games/lieutenant/trailer/out/join_trailer_4k.mp4" },
+  { game: "greedy", name: "The Good, the Bad and the Greedy", video: GREEDY_TRAILER_ID, thumb: "greedy/trailer.png", download: "greedy_thumbnail.png",
+    title: GR_YOUTUBE_TITLE, description: GR_YOUTUBE_DESCRIPTION, tags: GR_YOUTUBE_TAGS, playlist: "The Good, the Bad and the Greedy",
+    master: "games/greedy/trailer/out/greedy_trailer_4k.mp4" },
+  { game: "shell", name: "Yes, Shell!", video: SHELL_TRAILER_ID, thumb: "shell/trailer.png", download: "shell_thumbnail.png",
+    title: YS_YOUTUBE_TITLE, description: YS_YOUTUBE_DESCRIPTION, tags: YS_YOUTUBE_TAGS, playlist: "Yes, Shell!",
+    master: "games/shell/trailer/out/shell_trailer_4k.mp4" },
+  { game: "nothing", name: "A Game About Nothing", video: NOTHING_TRAILER_ID, thumb: "nothing/trailer.png", download: "nothing_thumbnail.png",
+    title: AN_YOUTUBE_TITLE, description: AN_YOUTUBE_DESCRIPTION, tags: AN_YOUTUBE_TAGS, playlist: "A Game About Nothing",
+    master: "games/nothing/trailer/out/nothing_trailer_4k.mp4" },
+  { game: "who", name: "Docker Who", video: WHO_TRAILER_ID, thumb: "who/trailer.png", download: "who_thumbnail.png",
+    title: DW_YOUTUBE_TITLE, description: DW_YOUTUBE_DESCRIPTION, tags: DW_YOUTUBE_TAGS, playlist: "Docker Who",
+    master: "games/who/trailer/out/who_trailer_4k.mp4" },
+  { game: "grid", name: "Grid Designs", video: GRID_TRAILER_ID, thumb: "grid/trailer.png", download: "grid_thumbnail.png",
+    title: GD_YOUTUBE_TITLE, description: GD_YOUTUBE_DESCRIPTION, tags: GD_YOUTUBE_TAGS, playlist: "Grid Designs",
+    master: "games/grid/trailer/out/grid_trailer_4k.mp4" },
+];
+
 /** One video's YouTube upload form, field by field. */
 function uploadKit(name: string, video: string, thumb: string, download: string, title: string, description: string,
   tags: string, playlist: string, master: string): string {
@@ -2167,36 +2205,8 @@ function buildBrandYoutube(prefix: string): string {
     copyBlock(`Link ${i + 1}: title`, title) + copyBlock(`Link ${i + 1}: URL`, url)).join("");
   const playlists = CHANNEL_PLAYLISTS.map(([n, what]) => `<tr><td>${esc(n)}</td><td>${esc(what)}</td></tr>`).join("");
   const settings = UPLOAD_SETTINGS.map(([k, v]) => `<tr><th scope=row>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("");
-  const kits = uploadKit("Dunder Quest", TRAILER_ID, `${img}trailer.png`, "dunder_quest_thumbnail.png",
-    YOUTUBE_TITLE, YOUTUBE_DESCRIPTION, YOUTUBE_TAGS, "Dunder Quest",
-    "games/dunder-quest/trailer/out/dunder_quest_trailer_4k.mp4")
-    + uploadKit("Flatmates.js", FM_TRAILER_ID, `${img}flatmates/trailer.png`, "flatmates_thumbnail.png",
-      FM_YOUTUBE_TITLE, FM_YOUTUBE_DESCRIPTION, FM_YOUTUBE_TAGS, "Flatmates.js",
-      "games/flatmates/trailer/out/flatmates_trailer_4k.mp4")
-    + uploadKit("Curb Your Oxidation", CURB_TRAILER_ID, `${img}curb/trailer.png`, "curb_thumbnail.png",
-      CURB_YOUTUBE_TITLE, CURB_YOUTUBE_DESCRIPTION, CURB_YOUTUBE_TAGS, "Curb Your Oxidation",
-      "games/curb/trailer/out/curb_trailer_4k.mp4")
-    + uploadKit("Prince of Versions", PRINCE_TRAILER_ID, `${img}prince/trailer.png`, "prince_thumbnail.png",
-      PV_YOUTUBE_TITLE, PV_YOUTUBE_DESCRIPTION, PV_YOUTUBE_TAGS, "Prince of Versions",
-      "games/prince/trailer/out/prince_trailer_4k.mp4")
-    + uploadKit("Just One More JOIN", JOIN_TRAILER_ID, `${img}lieutenant/trailer.png`, "join_thumbnail.png",
-      JJ_YOUTUBE_TITLE, JJ_YOUTUBE_DESCRIPTION, JJ_YOUTUBE_TAGS, "Just One More JOIN",
-      "games/lieutenant/trailer/out/join_trailer_4k.mp4")
-    + uploadKit("The Good, the Bad and the Greedy", GREEDY_TRAILER_ID, `${img}greedy/trailer.png`, "greedy_thumbnail.png",
-      GR_YOUTUBE_TITLE, GR_YOUTUBE_DESCRIPTION, GR_YOUTUBE_TAGS, "The Good, the Bad and the Greedy",
-      "games/greedy/trailer/out/greedy_trailer_4k.mp4")
-    + uploadKit("Yes, Shell!", SHELL_TRAILER_ID, `${img}shell/trailer.png`, "shell_thumbnail.png",
-      YS_YOUTUBE_TITLE, YS_YOUTUBE_DESCRIPTION, YS_YOUTUBE_TAGS, "Yes, Shell!",
-      "games/shell/trailer/out/shell_trailer_4k.mp4")
-    + uploadKit("A Game About Nothing", NOTHING_TRAILER_ID, `${img}nothing/trailer.png`, "nothing_thumbnail.png",
-      AN_YOUTUBE_TITLE, AN_YOUTUBE_DESCRIPTION, AN_YOUTUBE_TAGS, "A Game About Nothing",
-      "games/nothing/trailer/out/nothing_trailer_4k.mp4")
-    + uploadKit("Docker Who", WHO_TRAILER_ID, `${img}who/trailer.png`, "who_thumbnail.png",
-      DW_YOUTUBE_TITLE, DW_YOUTUBE_DESCRIPTION, DW_YOUTUBE_TAGS, "Docker Who",
-      "games/who/trailer/out/who_trailer_4k.mp4")
-    + uploadKit("Grid Designs", GRID_TRAILER_ID, `${img}grid/trailer.png`, "grid_thumbnail.png",
-      GD_YOUTUBE_TITLE, GD_YOUTUBE_DESCRIPTION, GD_YOUTUBE_TAGS, "Grid Designs",
-      "games/grid/trailer/out/grid_trailer_4k.mp4");
+  const kits = UPLOADS.map((u) => uploadKit(u.name, u.video, `${img}${u.thumb}`, u.download, u.title,
+    u.description, u.tags, u.playlist, u.master)).join("");
   const body = `
 <section class="section kit" aria-labelledby="channel-h">
   <p class="kicker">dunder_quest.__channel__</p>
@@ -4541,6 +4551,10 @@ async function main(): Promise<void> {
     ["trailers", buildBrandTrailers],
     ["youtube", buildBrandYoutube], ["launch", buildBrandLaunch]];
   for (const [slug, build] of brand) write(join(out, "brand", slug, "index.html"), build("../../"));
+  write(join(out, "brand", "youtube", "uploads.json"), JSON.stringify(Object.fromEntries(UPLOADS.map((u) => [u.game, {
+    name: u.name, video: u.video, title: u.title, description: u.description,
+    tags: u.tags.split(", "), playlist: u.playlist, master: u.master,
+    thumbnail: u.master.replace(/[^/]+$/, u.download) }])), null, 2) + "\n");
   write(join(out, "flatmates", "index.html"), buildFlatmates("../"));
   write(join(out, "curb", "index.html"), buildCurb("../"));
   write(join(out, "prince", "index.html"), buildPrince("../"));
