@@ -156,6 +156,20 @@ describe("saves", () => {
     expect(png.type).toBe("image/png");
   });
 
+  test("a who save keeps the fewest commands and the most stars", async () => {
+    const one = { current_episode: 2, cleared: [1, 2], tries: { 1: 9, 2: 11 }, stars: { 1: 4, 2: 1 }, cards: ["run", "ps"] };
+    const two = { current_episode: 3, cleared: [1, 3, 7], tries: { 1: 6, 3: 12, 7: 1 }, stars: { 1: 2, 2: 3, 3: 9 }, cards: ["ps", "volume"], junk: 1 };
+    expect(normalize("who", two)).toEqual({ current_episode: 3, cleared: [1, 3], tries: { 1: 6, 3: 12 }, stars: { 1: 2, 2: 3, 3: 4 }, cards: ["ps", "volume"] });
+    const both = merge("who", JSON.stringify(one), two);
+    expect(both).toEqual({ current_episode: 2, cleared: [1, 2, 3], tries: { 1: 6, 2: 11, 3: 12 }, stars: { 1: 4, 2: 3, 3: 4 }, cards: ["run", "ps", "volume"] });
+    const s = summarize("who", both);
+    expect(s.count).toBe(3);
+    expect(s.tries).toBe(29);
+    expect(s.collected).toBe(11);
+    expect(s.collectMax).toBe(20);
+    expect(bestLine("who", s)).toBe("29 tries");
+  });
+
   test("a nothing save keeps the fewest takes and the most stars", async () => {
     const one = { current_episode: 2, cleared: [1, 2], tries: { 1: 8, 2: 9 }, stars: { 1: 4, 2: 2 }, cards: ["request", "path"] };
     const two = { current_episode: 4, cleared: [1, 3, 8], tries: { 1: 5, 3: 4, 8: 1 }, stars: { 1: 3, 2: 4, 3: 7 }, cards: ["path", "post"], junk: 1 };

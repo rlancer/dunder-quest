@@ -31,7 +31,7 @@ export interface GameDef {
   levels: Level[];
 }
 
-export type GameKey = "curb" | "dunder-quest" | "flatmates" | "prince" | "lieutenant" | "greedy" | "shell" | "nothing";
+export type GameKey = "curb" | "dunder-quest" | "flatmates" | "prince" | "lieutenant" | "greedy" | "shell" | "nothing" | "who";
 
 /** One entry per game: its name, the language it teaches, where it lives on
  * the site, the levels in the order they're played, and what it calls them. */
@@ -215,11 +215,34 @@ export const GAMES: Record<GameKey, GameDef> = {
       { id: 5, name: "The Table Read", lesson: "Tokens: 401 and 403", max: 4 },
     ],
   },
+  who: {
+    name: "Docker Who",
+    short: "Docker Who",
+    lang: "Docker",
+    page: "/who/",
+    play: "/who/play/",
+    og: "who.png",
+    unit: ["episode", "episodes"],
+    accent: "#f5b021",
+    ink: "#0a1326",
+    tag: "#LearnDocker",
+    // Fewest commands is the tiebreak: the game counts a try each time a line is run.
+    best: "tries",
+    // A star for every scene done at par, in the fewest commands it can be.
+    collectible: ["star", "stars"],
+    levels: [
+      { id: 1, name: "The Box on Berth Nine", lesson: "Containers: run, ps, stop, rm", max: 4 },
+      { id: 2, name: "The Sealed Lighthouse", lesson: "In and out: logs, exec, -p, -e", max: 4 },
+      { id: 3, name: "The New Docker", lesson: "Volumes: what outlives a box", max: 4 },
+      { id: 4, name: "The Foundry", lesson: "Images: FROM, COPY, RUN, CMD", max: 4 },
+      { id: 5, name: "The Fleet of the Root", lesson: "Networks: boxes that find boxes", max: 4 },
+    ],
+  },
 };
 
 
 /** Game keys in the order the site shows them (Curb leads, as on the home page). */
-export const ORDER: GameKey[] = ["curb", "dunder-quest", "flatmates", "prince", "lieutenant", "greedy", "shell", "nothing"];
+export const ORDER: GameKey[] = ["curb", "dunder-quest", "flatmates", "prince", "lieutenant", "greedy", "shell", "nothing", "who"];
 
 /** XP: a level is worth 100, finishing a game 400 more, a collectible 10. */
 export const XP = { level: 100, complete: 400, collectible: 10 };
@@ -313,11 +336,11 @@ export interface Summary {
   xp: number;
 }
 
-type StarGame = "greedy" | "shell" | "nothing";
+type StarGame = "greedy" | "shell" | "nothing" | "who";
 type CurrentKey = "current_job" | "current_shift" | "current_episode";
 
 /** Where the games that keep a star count per level keep the level to carry on from. */
-const CURRENT: Record<StarGame, CurrentKey> = { greedy: "current_job", shell: "current_shift", nothing: "current_episode" };
+const CURRENT: Record<StarGame, CurrentKey> = { greedy: "current_job", shell: "current_shift", nothing: "current_episode", who: "current_episode" };
 
 const isObj = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === "object" && !Array.isArray(v);
 const num = (v: unknown): number => (typeof v === "number" && Number.isFinite(v) ? v : Number.parseFloat(v as string));
@@ -443,10 +466,11 @@ export function normalize(game: string, raw: unknown): Save | null {
       } satisfies LieutenantSave;
     case "greedy":
     case "shell":
-    case "nothing": {
+    case "nothing":
+    case "who": {
       // The Lieutenant's shape, plus a star count per job, capped at its posters.
       // (Yes, Shell! keeps the same save, with shifts for jobs, and A Game
-      // About Nothing with episodes.)
+      // About Nothing and Docker Who with episodes.)
       const at = CURRENT[game];
       const stars = idNumbers(game, save.stars, true);
       for (const l of GAMES[game].levels) if (stars[l.id] > l.max!) stars[l.id] = l.max!;
@@ -535,7 +559,8 @@ export function merge(game: string, a: unknown, b: unknown): Save | null {
     }
     case "greedy":
     case "shell":
-    case "nothing": {
+    case "nothing":
+    case "who": {
       const [p, q, at] = [x, y, ahead] as StarSave[];
       return normalize(game, {
         [CURRENT[game]]: at[CURRENT[game]],
@@ -598,7 +623,8 @@ export function summarize(game: string, raw: unknown): Summary {
     }
     case "greedy":
     case "shell":
-    case "nothing": {
+    case "nothing":
+    case "who": {
       const s = save as StarSave;
       cleared = s.cleared;
       for (const id of cleared) tries += s.tries[String(id)] || 0;

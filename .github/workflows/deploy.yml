@@ -92,6 +92,18 @@ jobs:
       - name: Check A Game About Nothing against a real HTTP server
         run: GODOT="$HOME/.cache/godot-web/Godot_v4.7.2-stable_linux.x86_64" bash games/nothing/tests/check.sh
 
+      # Runs every line every scene's cards can make and every Dockerfile
+      # through the game's own Docker, then the ones worth asking about (the
+      # solutions, the lesson cards and every line a card away from them)
+      # through a real Docker daemon: a pinned Docker-in-Docker started on the
+      # runner's own Docker, so it's the same version on every run. It demands
+      # the same output, errors, exit codes and containers, volumes and
+      # networks left behind. Then the bot plays the prologue and every
+      # episode, and every screen is checked for text that breaks out of its
+      # panel.
+      - name: Check Docker Who against a real Docker
+        run: GODOT="$HOME/.cache/godot-web/Godot_v4.7.2-stable_linux.x86_64" bash games/who/tests/check.sh
+
       - name: Export the desktop builds
         run: bash scripts/export_desktop.sh
 
