@@ -1,0 +1,628 @@
+{
+  "cast": {
+    "narrator": {"name": "Narrator"},
+    "docker": {"name": "The Docker"},
+    "kit": {"name": "Kit Marlow"},
+    "pid": {"name": "Pid"},
+    "pruner": {"name": "A Pruner"},
+    "root": {"name": "The Root"}
+  },
+  "images": {
+    "postcard": {
+      "about": "prints one line, and it's done",
+      "cmd": ["greet"],
+      "programs": {
+        "greet": [["echo", "Wish you were here."]]
+      }
+    },
+    "beacon": {
+      "about": "a lamp: serves a page on its port 80",
+      "env": {"SIGNAL": "all well"},
+      "cmd": ["shine"],
+      "programs": {
+        "shine": [["write", "/www/index.html", "$SIGNAL"], ["echo", "beacon lit"], ["serve", 80, "/www"]]
+      }
+    },
+    "diary": {
+      "about": "keeps notes in /notes/diary.txt",
+      "files": {"/notes/diary.txt": ["I am the Docker."]},
+      "cmd": ["keep"],
+      "programs": {
+        "keep": [["echo", "diary open"], ["stay"]],
+        "note": [["append", "/notes/diary.txt", "$*"], ["echo", "noted: $*"]]
+      }
+    },
+    "foundry": {
+      "about": "the Pruners' own base image",
+      "files": {"/orders.txt": ["PRUNE EVERYTHING"]},
+      "cmd": ["patrol"],
+      "programs": {
+        "patrol": [["echo", "PRUNE! PRUNE!"]],
+        "rest": [["echo", "Standing by."]],
+        "obey": [["cat", "/orders.txt"]],
+        "forge": [["echo", "forging armour"], ["write", "/armour.txt", "armour: forged"]],
+        "report": [["cat", "/armour.txt"], ["cat", "/orders.txt"]]
+      }
+    },
+    "scout": {
+      "about": "sits and listens",
+      "cmd": ["watch"],
+      "programs": {
+        "watch": [["echo", "scout listening"], ["stay"]]
+      }
+    }
+  },
+  "episodes": [
+    {
+      "id": 1,
+      "title": "The Box on Berth Nine",
+      "lesson": "Containers: run, ps, stop, rm",
+      "place": "docks",
+      "music": "docks",
+      "hold": ["postcard", "beacon"],
+      "intro": [
+        {"who": "narrator", "text": "Tilbury Docks, a little after three. Kit Marlow has been aboard a time machine for eleven minutes, and has already been handed the controls."},
+        {"who": "docker", "text": "The hold's full of images. An image is a blueprint: a whole little world, sealed, and it never changes. docker run makes a box from one and switches it on."},
+        {"who": "kit", "text": "And the box is the container."},
+        {"who": "docker", "text": "The box is the container. You'll go far. Possibly further than you'd like."}
+      ],
+      "scenes": [
+        {
+          "id": "1a",
+          "card": "run",
+          "setup": [],
+          "brief": {"who": "docker", "text": "Start small. There's an image in the hold called postcard. Run it, and let's see what it has to say for itself."},
+          "cards": ["docker run", "docker ps", "docker stop", "postcard"],
+          "solution": [["docker run", "postcard"]],
+          "want": ["a box from postcard", "says its piece"],
+          "goal": {"says": ["Wish you were here."]},
+          "hint": "docker run, then the image's name.",
+          "after": {"who": "kit", "text": "It said \"Wish you were here\" and went dark. Did I break it?"}
+        },
+        {
+          "id": "1b",
+          "card": "ps",
+          "setup": ["docker run postcard"],
+          "brief": {"who": "docker", "text": "You broke nothing. Its one job was done, so it stopped. But a stopped box isn't gone. List the boxes for me. All of them, the dark ones too."},
+          "cards": ["docker ps", "-a", "docker run", "postcard"],
+          "solution": [["docker ps", "-a"]],
+          "want": ["a list with the", "stopped box on it"],
+          "goal": {"says": ["Exited (0)"]},
+          "hint": "docker ps lists what's running. -a adds what isn't.",
+          "after": {"who": "kit", "text": "It's called zen_bell. I never called it zen_bell.", "say": "It's called zen bell. I never called it zen bell."}
+        },
+        {
+          "id": "1c",
+          "card": "detach",
+          "setup": [],
+          "brief": {"who": "docker", "text": "Nobody named it, so Docker did. Now the beacon. It runs until it's told to stop, so run it in the background, and call it lamp before something else gets called lamp.", "say": "Nobody named it, so Docker did. Now the beacon. It runs until it's told to stop, so run it in the background, and call it lamp, before something else gets called lamp."},
+          "cards": ["docker run", "-d", "--name lamp", "beacon", "postcard", "docker ps"],
+          "solution": [["docker run", "-d", "--name lamp", "beacon"]],
+          "want": ["lamp is Up,", "made from beacon"],
+          "goal": {"up": {"lamp": "beacon"}},
+          "hint": "docker run with -d, --name lamp, and the beacon image.",
+          "after": {"who": "pid", "text": "Woof. I am process one in lamp. While I am up, it is Up."}
+        },
+        {
+          "id": "1d",
+          "card": "stop",
+          "setup": ["docker run -d --name lamp beacon"],
+          "brief": {"who": "kit", "text": "Something's coming along the quay, and it's following the light. Put the lamp out and get rid of the box. Quickly? Please?"},
+          "cards": ["docker stop", "docker rm", "docker ps", "lamp", "beacon", "-a"],
+          "solution": [["docker stop", "lamp"], ["docker rm", "lamp"]],
+          "want": ["no box called lamp"],
+          "goal": {"gone": ["lamp"]},
+          "hint": "Stop it first. Only a stopped box can be removed.",
+          "after": {"who": "pruner", "text": "PRUNE! PRUNE! ...THERE IS NOTHING HERE TO PRUNE.", "say": "[deep, booming, flat, like a foghorn] Prune! Prune! [confused, flat] There is nothing here to prune."}
+        }
+      ],
+      "outro": [
+        {"who": "narrator", "text": "The thing on the quay stops where the light used to be. It is the size of a forklift, and it is holding shears."},
+        {"who": "pruner", "text": "STOPPED BOXES WILL BE PRUNED. SPARE VOLUMES WILL BE PRUNED. PRUNE!", "say": "[deep, booming, flat, like a foghorn] Stopped boxes will be pruned! Spare volumes will be pruned! Prune!"},
+        {"who": "kit", "text": "It can't find a box that's been removed?"},
+        {"who": "docker", "text": "There's nothing left to find. The image is still in the hold, mind. We can make another lamp whenever we like."},
+        {"who": "docker", "text": "And we will. Somewhere a good deal further from the shears."}
+      ]
+    },
+    {
+      "id": 2,
+      "title": "The Sealed Lighthouse",
+      "lesson": "In and out: logs, exec, -p, -e",
+      "place": "lighthouse",
+      "music": "lighthouse",
+      "hold": ["postcard", "beacon"],
+      "intro": [
+        {"who": "narrator", "text": "The lighthouse at Storm's End, on a rock at the edge of a sea nobody has charted. Its lamp has been lit for a hundred years. No ship has ever seen it."},
+        {"who": "kit", "text": "It's on. I can see it's on."},
+        {"who": "docker", "text": "You're standing inside the box. Everything works inside the box. Out there, nobody sees a thing: a container is sealed, until you cut it a door."}
+      ],
+      "scenes": [
+        {
+          "id": "2a",
+          "card": "logs",
+          "setup": ["docker run -d --name lamp beacon"],
+          "brief": {"who": "docker", "text": "First, is it really lit? A box in the background says nothing to us. Whatever it prints goes into its log. Read the lamp's."},
+          "cards": ["docker logs", "docker ps", "lamp", "beacon", "-a"],
+          "solution": [["docker logs", "lamp"]],
+          "want": ["what lamp has printed"],
+          "goal": {"says": ["beacon lit"]},
+          "hint": "docker logs, then the box's name. Its name, not its image's.",
+          "after": {"who": "kit", "text": "\"beacon lit.\" Two words in a hundred years. It's not a talker."}
+        },
+        {
+          "id": "2b",
+          "card": "exec",
+          "setup": ["docker run -d --name lamp beacon"],
+          "brief": {"who": "kit", "text": "Can we look inside without stopping it? I want to see the page it's showing. It's in there at /www/index.html.", "say": "Can we look inside without stopping it? I want to see the page it's showing. It's in there, at W W W, index dot H T M L."},
+          "cards": ["docker exec", "docker run", "lamp", "beacon", "cat /www/index.html"],
+          "solution": [["docker exec", "lamp", "cat /www/index.html"]],
+          "want": ["the page inside lamp"],
+          "goal": {"says": ["all well"]},
+          "hint": "docker exec, the box, then the command to run inside it.",
+          "after": {"who": "docker", "text": "exec runs one more program inside a box that's already going. Same box, same files. run would have made a brand new one, and looked in that."}
+        },
+        {
+          "id": "2c",
+          "card": "ports",
+          "setup": ["docker run -d --name lamp beacon"],
+          "brief": {"who": "docker", "text": "Now the ships. From outside, the dock's port 8080 should lead to the lamp's port 80. A door can only be cut when a box is made, so this one goes, and a new one takes its place."},
+          "cards": ["docker rm", "-f", "lamp", "docker run", "-d", "--name lamp", "-p 8080:80", "-p 80:8080", "beacon", "curl", "localhost:8080"],
+          "solution": [["docker rm", "-f", "lamp"], ["docker run", "-d", "--name lamp", "-p 8080:80", "beacon"]],
+          "want": ["lamp is Up", "port 8080 answers"],
+          "goal": {"up": {"lamp": "beacon"}, "door": {"lamp": "8080:80"}, "get": {"8080": ["all well"]}},
+          "hint": "Remove the old lamp with rm -f, then run a new one with -p 8080:80. Outside first, inside second.",
+          "after": {"who": "narrator", "text": "Far out in the dark, something blinks twice. For the first time in a hundred years, the lamp has been seen."}
+        },
+        {
+          "id": "2d",
+          "card": "env",
+          "setup": ["docker run -d --name lamp -p 8080:80 beacon"],
+          "brief": {"who": "kit", "text": "That's a Pruner ship. It saw \"all well\" and it's coming in! Can the lamp say something else? Can it say \"rocks\"?"},
+          "cards": ["docker rm", "-f", "lamp", "docker run", "-d", "--name lamp", "-p 8080:80", "-e SIGNAL=rocks", "-e SIGNAL=welcome", "beacon"],
+          "solution": [["docker rm", "-f", "lamp"], ["docker run", "-d", "--name lamp", "-p 8080:80", "-e SIGNAL=rocks", "beacon"]],
+          "want": ["lamp is Up", "port 8080 says rocks"],
+          "goal": {"up": {"lamp": "beacon"}, "get": {"8080": ["rocks"]}},
+          "hint": "A new lamp again, with its door, and -e SIGNAL=rocks to change what it reads at the start.",
+          "after": {"who": "kit", "text": "It's turning away. It believed a lighthouse. Why wouldn't it? It's a lighthouse."}
+        }
+      ],
+      "outro": [
+        {"who": "docker", "text": "Same image. A different box, a different door, a different message. You don't change a container. You replace it."},
+        {"who": "kit", "text": "That seems wasteful."},
+        {"who": "docker", "text": "A box is cheap. It's what's in the box you have to worry about."},
+        {"who": "kit", "text": "Why? What happens to what's in the box?"},
+        {"who": "narrator", "text": "The Docker does not answer. He has gone a peculiar colour, and it isn't the lamp."}
+      ]
+    },
+    {
+      "id": 3,
+      "title": "The New Docker",
+      "lesson": "Volumes: what outlives a box",
+      "place": "crate",
+      "music": "crate",
+      "hold": ["postcard", "beacon", "diary"],
+      "intro": [
+        {"who": "narrator", "text": "The Docker is dying. He says this is perfectly all right, and happens to him about once a decade."},
+        {"who": "docker", "text": "An Uptime Lord doesn't die. He's removed, and a new one is run from the same image. Same blueprint. New box."},
+        {"who": "kit", "text": "And the new one will remember me?"},
+        {"who": "docker", "text": "Everything I know is in a box called diary. And when a box is removed, whatever was written inside it goes too."},
+        {"who": "kit", "text": "Then we'd better get the diary out of the box."}
+      ],
+      "scenes": [
+        {
+          "id": "3a",
+          "card": "layer",
+          "setup": ["docker run -d --name diary diary", "docker exec diary note Kit is a friend.", "docker stop diary"],
+          "brief": {"who": "docker", "text": "It's stopped, not removed, so nothing is lost yet. Don't make a new one. Start that one again, and read me /notes/diary.txt.", "say": "It's stopped, not removed, so nothing is lost yet. Don't make a new one. Start that one again, and read me the diary."},
+          "cards": ["docker start", "docker run", "docker exec", "-d", "diary", "cat /notes/diary.txt"],
+          "solution": [["docker start", "diary"], ["docker exec", "diary", "cat /notes/diary.txt"]],
+          "want": ["read the diary:", "is Kit still in it?"],
+          "goal": {"says": ["Kit is a friend."]},
+          "hint": "docker start wakes the same box. Then exec into it and cat the file.",
+          "after": {"who": "docker", "text": "\"Kit is a friend.\" Stopped and started, and it's all still there. It's remove that does the damage."}
+        },
+        {
+          "id": "3b",
+          "card": "volume",
+          "setup": ["docker run -d --name diary diary", "docker exec diary note Kit is a friend."],
+          "brief": {"who": "kit", "text": "So keep the notes somewhere that isn't the box. A new diary, with a volume called notes on /notes. Then write me in it again. I'm not being forgotten twice.", "say": "So keep the notes somewhere that isn't the box. A new diary, with a volume called notes, on slash notes. Then write me in it again. I'm not being forgotten twice."},
+          "cards": ["docker rm", "-f", "docker run", "-d", "--name diary", "-v notes:/notes", "diary", "docker exec", "note Kit is a friend."],
+          "solution": [["docker rm", "-f", "diary"], ["docker run", "-d", "--name diary", "-v notes:/notes", "diary"], ["docker exec", "diary", "note Kit is a friend."]],
+          "want": ["diary is Up, with", "notes on /notes,", "and Kit is in it"],
+          "goal": {"up": {"diary": "diary"}, "mounts": {"diary": ["notes:/notes"]}, "file": {"diary:/notes/diary.txt": ["I am the Docker.", "Kit is a friend."]}},
+          "hint": "rm -f the old diary. Run a new one with -v notes:/notes. Then exec the note into it.",
+          "after": {"who": "pid", "text": "Volume notes is outside the box. Pid approves. Pid has seen what happens to boxes."}
+        },
+        {
+          "id": "3c",
+          "card": "regenerate",
+          "setup": ["docker run -d --name diary -v notes:/notes diary", "docker exec diary note Kit is a friend."],
+          "brief": {"who": "narrator", "text": "It is time. The old Docker goes, and the new one arrives. Remove the box, run a new one on the same volume, and see what he remembers."},
+          "cards": ["docker rm", "-f", "docker run", "-d", "--name diary", "-v notes:/notes", "-v notes:/diary", "diary", "docker exec", "cat /notes/diary.txt"],
+          "solution": [["docker rm", "-f", "diary"], ["docker run", "-d", "--name diary", "-v notes:/notes", "diary"], ["docker exec", "diary", "cat /notes/diary.txt"]],
+          "want": ["a new diary box, Up,", "that still has Kit"],
+          "goal": {"new": ["diary"], "up": {"diary": "diary"}, "says": ["Kit is a friend."]},
+          "hint": "rm -f diary, run it again with the same -v notes:/notes, then cat the file. The volume was never in the box.",
+          "after": {"who": "docker", "text": "\"Kit is a friend.\" I've no idea who wrote that, but it's my handwriting. Hello, Kit."}
+        },
+        {
+          "id": "3d",
+          "card": "volumes",
+          "setup": ["docker run -d --name diary -v notes:/notes diary", "docker run --name old -v junk:/notes diary cat /notes/diary.txt"],
+          "brief": {"who": "docker", "text": "A Pruner takes whatever isn't in use. So leave it nothing to take: the stopped box called old goes, and its volume junk goes with it. Not notes. Never notes."},
+          "cards": ["docker volume ls", "docker volume rm", "docker rm", "-f", "old", "junk", "diary", "notes"],
+          "solution": [["docker rm", "old"], ["docker volume rm", "junk"]],
+          "want": ["no box called old", "no volume called junk", "diary and notes: safe"],
+          "goal": {"gone": ["old"], "no_volumes": ["junk"], "volumes": ["notes"], "up": {"diary": "diary"}},
+          "hint": "A volume can't go while any box still holds it, even a stopped one. Remove old first, then junk.",
+          "after": {"who": "pruner", "text": "NOTHING IS STOPPED. NOTHING IS SPARE. THIS IS A VERY TIDY DOCK. ...CARRY ON.", "say": "[deep, booming, flat, like a foghorn] Nothing is stopped! Nothing is spare! [flat, grudging] This is a very tidy dock. [pause] Carry on."}
+        }
+      ],
+      "outro": [
+        {"who": "kit", "text": "You look exactly the same."},
+        {"who": "docker", "text": "Same image."},
+        {"who": "kit", "text": "And you don't remember the lighthouse."},
+        {"who": "docker", "text": "I remember what's in the volume. There's a lesson there, and I'd write it down if I were you. Somewhere outside the box."}
+      ]
+    },
+    {
+      "id": 4,
+      "title": "The Foundry",
+      "lesson": "Images: FROM, COPY, RUN, CMD",
+      "place": "foundry",
+      "music": "foundry",
+      "hold": ["postcard", "beacon", "diary", "foundry"],
+      "intro": [
+        {"who": "narrator", "text": "The Pruner foundry on Shear Nine. Every Pruner ever made was run from one image, and the image is built here, from a short list of instructions."},
+        {"who": "docker", "text": "A Dockerfile. Each line adds a layer on top of the last, and at the end you have an image. We are going to build our own Pruner. A polite one."},
+        {"who": "kit", "text": "You want to forge a Pruner."},
+        {"who": "docker", "text": "I want to write four lines of text. The foundry does the forging."}
+      ],
+      "scenes": [
+        {
+          "id": "4a",
+          "card": "dockerfile",
+          "mode": "build",
+          "tag": "decoy",
+          "context": {},
+          "then": ["docker run decoy"],
+          "brief": {"who": "docker", "text": "Every Dockerfile starts FROM an image somebody else made. Then CMD says what a box made from yours will run. Ours should rest, not patrol.", "say": "Every Dockerfile starts from an image somebody else made. Then C M D says what a box made from yours will run. Ours should rest, not patrol."},
+          "cards": ["FROM foundry", "CMD [\"rest\"]", "CMD [\"patrol\"]", "RUN rest"],
+          "solution": ["FROM foundry", "CMD [\"rest\"]"],
+          "want": ["a box from decoy", "says: Standing by."],
+          "goal": {"says": ["Standing by."]},
+          "hint": "FROM foundry first. Then the CMD that rests.",
+          "after": {"who": "kit", "text": "So RUN happens once, while the image is being built. And CMD happens later, every time a box starts.", "say": "So run happens once, while the image is being built. And C M D happens later, every time a box starts."}
+        },
+        {
+          "id": "4b",
+          "card": "copy",
+          "mode": "build",
+          "tag": "decoy",
+          "context": {"orders.txt": ["STAND DOWN"]},
+          "then": ["docker run decoy"],
+          "brief": {"who": "kit", "text": "It needs orders, and the ones baked into the foundry's image say PRUNE EVERYTHING. Ours are in orders.txt, out here on the dock. Get our file into the image, and have it obey.", "say": "It needs orders, and the ones baked into the foundry's image say prune everything. Ours are in orders dot T X T, out here on the dock. Get our file into the image, and have it obey."},
+          "cards": ["FROM foundry", "COPY orders.txt /orders.txt", "CMD [\"obey\"]", "CMD [\"patrol\"]", "RUN obey"],
+          "solution": ["FROM foundry", "COPY orders.txt /orders.txt", "CMD [\"obey\"]"],
+          "want": ["a box from decoy", "says: STAND DOWN"],
+          "goal": {"says": ["STAND DOWN"]},
+          "hint": "COPY takes a file from out here and puts it in the image, over the one that was there.",
+          "after": {"who": "pruner", "text": "STAND DOWN. ...STANDING DOWN. THIS UNIT HAS NEVER STOOD DOWN BEFORE. IT IS NICE.", "say": "[deep, booming, flat] Stand down. [pause] Standing down. [flat, wondering] This unit has never stood down before. It is nice."}
+        },
+        {
+          "id": "4c",
+          "card": "layers",
+          "mode": "build",
+          "tag": "decoy",
+          "context": {"orders.txt": ["STAND DOWN"]},
+          "then": ["docker run decoy"],
+          "brief": {"who": "docker", "text": "They'll spot a Pruner with no armour. forge makes it, and takes an age, so do it once, while the image is built. Then have each box report: armour and orders, both."},
+          "cards": ["FROM foundry", "RUN forge", "COPY orders.txt /orders.txt", "CMD [\"report\"]", "CMD [\"forge\"]"],
+          "solution": ["FROM foundry", "RUN forge", "COPY orders.txt /orders.txt", "CMD [\"report\"]"],
+          "want": ["a box from decoy says:", "armour: forged", "STAND DOWN"],
+          "goal": {"says": ["armour: forged", "STAND DOWN"]},
+          "hint": "RUN forge puts the armour into the image. COPY brings the orders. CMD report shows both.",
+          "after": {"who": "kit", "text": "Forged once, and every box made from the image has it. Nobody forges anything at three in the morning."}
+        },
+        {
+          "id": "4d",
+          "card": "cache",
+          "mode": "build",
+          "tag": "decoy",
+          "context": {"orders.txt": ["STAND DOWN"]},
+          "rebuild": {"orders.txt": ["STAND DOWN", "AND TIDY UP"]},
+          "then": ["docker run decoy"],
+          "brief": {"who": "kit", "text": "The orders change every night, and forging takes hours. When only orders.txt has changed, the build shouldn't forge all over again. Does the order of the lines matter?", "say": "The orders change every night, and forging takes hours. When only the orders have changed, the build shouldn't forge all over again. Does the order of the lines matter?"},
+          "cards": ["FROM foundry", "COPY orders.txt /orders.txt", "RUN forge", "CMD [\"report\"]"],
+          "solution": ["FROM foundry", "RUN forge", "COPY orders.txt /orders.txt", "CMD [\"report\"]"],
+          "want": ["built twice: on the 2nd,", "RUN forge is CACHED", "and it says AND TIDY UP"],
+          "goal": {"says": ["armour: forged", "AND TIDY UP"], "cached": ["RUN forge"]},
+          "hint": "A changed layer rebuilds every layer under it. Put the forging above the file that changes.",
+          "after": {"who": "docker", "text": "What changes least goes at the top. What changes most goes at the bottom. Remember that, and you'll spend much less of your life watching a progress bar."}
+        }
+      ],
+      "outro": [
+        {"who": "narrator", "text": "The decoy rolls out onto the foundry floor. Four hundred Pruners turn to look at it."},
+        {"who": "pruner", "text": "NEW ORDERS. STAND DOWN. AND TIDY UP.", "say": "[deep, booming, flat, like a foghorn] New orders! Stand down! And tidy up!"},
+        {"who": "narrator", "text": "Four hundred Pruners stand down. One of them finds a broom."},
+        {"who": "kit", "text": "FROM, RUN, COPY, CMD. That's a Dockerfile.", "say": "From, run, copy, C M D. That's a Dockerfile."},
+        {"who": "docker", "text": "That's most of cooking, as well. I've never managed either without a list."}
+      ]
+    },
+    {
+      "id": 5,
+      "title": "The Fleet of the Root",
+      "lesson": "Networks: boxes that find boxes",
+      "place": "flagship",
+      "music": "flagship",
+      "hold": ["postcard", "beacon", "diary", "scout"],
+      "intro": [
+        {"who": "narrator", "text": "The flagship of the Root: the other Uptime Lord, who was removed a long time ago and keeps coming back. She runs everything as herself."},
+        {"who": "root", "text": "Docker. Still asking permission? I gave that up. I hold every port, every volume and every box in this fleet.", "say": "[silky, amused] Docker. Still asking permission? I gave that up. I hold every port, every volume, and every box in this fleet."},
+        {"who": "docker", "text": "And not one of them can find another. You never gave them a network."},
+        {"who": "root", "text": "They have no need to find each other. They have me.", "say": "[cold, smiling] They have no need to find each other. They have me."}
+      ],
+      "scenes": [
+        {
+          "id": "5a",
+          "card": "network",
+          "setup": [],
+          "brief": {"who": "docker", "text": "On the network Docker gives you by default, boxes can't find each other by name. On one you make yourself, they can. Make one called fleet, and run a lamp on it."},
+          "cards": ["docker network create", "fleet", "docker run", "-d", "--name lamp", "--network fleet", "beacon", "docker start", "lamp"],
+          "solution": [["docker network create", "fleet"], ["docker run", "-d", "--name lamp", "--network fleet", "beacon"]],
+          "want": ["a network called fleet", "lamp is Up, on fleet"],
+          "goal": {"networks": ["fleet"], "up": {"lamp": "beacon"}, "net": {"lamp": "fleet"}},
+          "hint": "The network has to exist before a box can join it: network create first, then run with --network fleet.",
+          "after": {"who": "pid", "text": "Woof. Lamp is on fleet. On fleet, a box's name is its address."}
+        },
+        {
+          "id": "5b",
+          "card": "names",
+          "setup": ["docker network create fleet", "docker run -d --name lamp --network fleet beacon", "docker run -d --name scout scout"],
+          "brief": {"who": "kit", "text": "The scout still can't hear the lamp. It was made before the network was, so it's on the default one. Put a scout on fleet, and have it fetch the lamp's page by name."},
+          "cards": ["docker rm", "-f", "docker run", "-d", "--name scout", "--network fleet", "scout", "docker exec", "wget -qO- lamp"],
+          "solution": [["docker rm", "-f", "scout"], ["docker run", "-d", "--name scout", "--network fleet", "scout"], ["docker exec", "scout", "wget -qO- lamp"]],
+          "want": ["scout is Up, on fleet,", "and fetches lamp's page"],
+          "goal": {"up": {"scout": "scout"}, "net": {"scout": "fleet"}, "says": ["all well"]},
+          "hint": "Replace the scout with one run on --network fleet. Then exec the wget inside it.",
+          "after": {"who": "kit", "text": "It just asked for \"lamp\". No numbers, no address. It asked for it by name, and the network knew."}
+        },
+        {
+          "id": "5c",
+          "card": "taken",
+          "setup": ["docker network create fleet", "docker run -d --name throne -p 8080:80 -e SIGNAL=obey beacon"],
+          "brief": {"who": "docker", "text": "The Root is telling the whole fleet to \"obey\", on port 8080. Take her box off the air, and put a lamp of ours on that port, on fleet, saying \"free\"."},
+          "cards": ["docker stop", "docker rm", "-f", "throne", "docker run", "-d", "--name lamp", "-p 8080:80", "--network fleet", "-e SIGNAL=free", "beacon"],
+          "solution": [["docker stop", "throne"], ["docker run", "-d", "--name lamp", "-p 8080:80", "--network fleet", "-e SIGNAL=free", "beacon"]],
+          "want": ["lamp is Up, on fleet", "port 8080 says free"],
+          "goal": {"up": {"lamp": "beacon"}, "net": {"lamp": "fleet"}, "get": {"8080": ["free"]}},
+          "hint": "One port, one box. Stop the throne before the lamp asks for 8080.",
+          "after": {"who": "root", "text": "That was MY port. I was using that port!", "say": "[outraged, spluttering] That was my port! I was using that port!"}
+        },
+        {
+          "id": "5d",
+          "card": "all",
+          "setup": ["docker network create fleet"],
+          "brief": {"who": "docker", "text": "Last one, and it's everything. A diary called ledger, on fleet, keeping the volume roll on /notes. And a lamp on fleet, with the dock's 8080 leading to its 80.", "say": "Last one, and it's everything. A diary called ledger, on fleet, keeping the volume roll on slash notes. And a lamp on fleet, with the dock's eighty eighty leading to its eighty."},
+          "cards": ["docker run", "-d", "--name ledger", "--name lamp", "--network fleet", "-v roll:/notes", "-p 8080:80", "diary", "beacon"],
+          "solution": [["docker run", "-d", "--name ledger", "--network fleet", "-v roll:/notes", "diary"], ["docker run", "-d", "--name lamp", "--network fleet", "-p 8080:80", "beacon"]],
+          "want": ["ledger: Up, fleet, roll", "lamp: Up, fleet", "port 8080 answers"],
+          "goal": {"up": {"ledger": "diary", "lamp": "beacon"}, "net": {"ledger": "fleet", "lamp": "fleet"}, "mounts": {"ledger": ["roll:/notes"]}, "get": {"8080": ["all well"]}},
+          "hint": "Two runs. The ledger gets the volume, the lamp gets the door, and both get the network.",
+          "after": {"who": "narrator", "text": "Across the fleet, ten thousand boxes find each other by name for the first time. The first thing they do is compare notes on the Root."}
+        }
+      ],
+      "outro": [
+        {"who": "root", "text": "This isn't over, Docker. I always come back. I am always restarted.", "say": "[furious, fading] This isn't over, Docker. I always come back. I am always restarted."},
+        {"who": "docker", "text": "Not without a restart policy, you're not."},
+        {"who": "kit", "text": "Is that it? Is that all of it?"},
+        {"who": "docker", "text": "A box, a door, a volume, an image and a network. Everything else is those five, written down in one file. But that's another series."},
+        {"who": "pid", "text": "Woof. Exit code zero."}
+      ]
+    }
+  ],
+  "cards": {
+    "run": {
+      "title": "Images and containers",
+      "text": "An image is a sealed blueprint: programs, files, settings. docker run makes a container from it, a box with its own little world inside, and starts the image's program. When the program ends, the box stops.",
+      "say": "An image is a sealed blueprint: programs, files, settings. Docker run makes a container from it, a box with its own little world inside, and starts the image's program. When the program ends, the box stops.",
+      "demo": {"setup": [], "lines": ["docker run postcard"]}
+    },
+    "ps": {
+      "title": "docker ps",
+      "text": "docker ps lists the boxes that are running. A box that has stopped is still there, files and all: add -a to see every box. Exited (0) means its program ended with nothing wrong.",
+      "say": "Docker P S lists the boxes that are running. A box that has stopped is still there, files and all: add dash A to see every box. Exited zero means its program ended with nothing wrong.",
+      "note": "The real table has seven columns. This console shows four, and leaves out the clock.",
+      "demo": {"setup": ["docker run postcard"], "lines": ["docker ps", "docker ps -a"]}
+    },
+    "detach": {
+      "title": "-d and --name",
+      "text": "Some programs never end: a server, a lamp. -d runs the box in the background and hands you its id. --name gives it a name you can say out loud. Leave that off and Docker makes one up.",
+      "say": "Some programs never end: a server, a lamp. Dash D runs the box in the background and hands you its I D. Dash dash name gives it a name you can say out loud. Leave that off, and Docker makes one up.",
+      "note": "The game's own rule: this console can't sit attached to a program that never ends, so that kind of box needs -d.",
+      "demo": {"setup": [], "lines": ["docker run -d --name lamp beacon", "docker ps"]}
+    },
+    "stop": {
+      "title": "stop, start and rm",
+      "text": "docker stop asks a box's program to finish. docker start wakes the same box again. docker rm removes a box for good, and only a stopped one: Docker won't pull a box out from under a running program.",
+      "say": "Docker stop asks a box's program to finish. Docker start wakes the same box again. Docker R M removes a box for good, and only a stopped one: Docker won't pull a box out from under a running program.",
+      "demo": {"setup": ["docker run -d --name lamp beacon"], "lines": ["docker rm lamp", "docker stop lamp", "docker rm lamp"]}
+    },
+    "logs": {
+      "title": "docker logs",
+      "text": "A box in the background keeps what its program prints. docker logs reads it back, whether the box is still running or stopped an hour ago. It's the first place to look when one won't stay up.",
+      "say": "A box in the background keeps what its program prints. Docker logs reads it back, whether the box is still running or stopped an hour ago. It's the first place to look when one won't stay up.",
+      "demo": {"setup": ["docker run -d --name lamp beacon"], "lines": ["docker logs lamp"]}
+    },
+    "exec": {
+      "title": "docker exec",
+      "text": "docker exec runs one more program inside a box that's already running: same files, same settings. Name the box, then the command. It's how you look around in there without stopping anything.",
+      "say": "Docker exec runs one more program inside a box that's already running: same files, same settings. Name the box, then the command. It's how you look around in there without stopping anything.",
+      "demo": {"setup": ["docker run -d --name lamp beacon"], "lines": ["docker exec lamp printenv SIGNAL"]}
+    },
+    "ports": {
+      "title": "-p: a door",
+      "text": "A box has ports of its own, and nothing outside can reach them. -p 8080:80 cuts a door: the dock's port 8080 leads to the box's port 80. Outside first, inside second. curl knocks from outside.",
+      "say": "A box has ports of its own, and nothing outside can reach them. Dash P, eighty eighty, colon, eighty, cuts a door: the dock's port eighty eighty leads to the box's port eighty. Outside first, inside second. Curl knocks from outside.",
+      "demo": {"setup": ["docker run -d --name lamp beacon"], "lines": ["curl localhost:8080", "docker rm -f lamp", "docker run -d --name lamp -p 8080:80 beacon", "curl localhost:8080"], "show": [0, 3]}
+    },
+    "env": {
+      "title": "-e: a setting",
+      "text": "An image can read its settings from environment variables, so one image does for many jobs. -e NAME=value sets one for this box. The beacon reads SIGNAL when it starts, and shows it.",
+      "say": "An image can read its settings from environment variables, so one image does for many jobs. Dash E, name equals value, sets one for this box. The beacon reads SIGNAL when it starts, and shows it.",
+      "demo": {"setup": [], "lines": ["docker run -d --name lamp -e SIGNAL=fog beacon", "docker exec lamp printenv SIGNAL"]}
+    },
+    "layer": {
+      "title": "What a box keeps",
+      "text": "Everything a box writes goes in its own thin layer, on top of the image. Stop it and start it, and the layer's still there. Remove the box and the layer goes with it. A new box starts from the image again.",
+      "demo": {"setup": ["docker run -d --name diary diary", "docker exec diary note remember this"], "lines": ["docker rm -f diary", "docker run -d --name diary diary", "docker exec diary cat /notes/diary.txt"], "show": [2]}
+    },
+    "volume": {
+      "title": "-v: a volume",
+      "text": "A volume is storage that lives outside every box. -v notes:/notes mounts the volume called notes at /notes inside this one, and makes it if it's new. What's written there is in the volume, not the box.",
+      "say": "A volume is storage that lives outside every box. Dash V, notes, colon, slash notes, mounts the volume called notes at slash notes inside this one, and makes it if it's new. What's written there is in the volume, not the box.",
+      "demo": {"setup": [], "lines": ["docker run -d --name diary -v notes:/notes diary", "docker volume ls"]}
+    },
+    "regenerate": {
+      "title": "A new box, the same volume",
+      "text": "Remove a box, and its volume stays where it was. Run a new box with the same -v, and it finds everything the old one left. That's how anything worth keeping is kept: a database's files, a diary.",
+      "say": "Remove a box, and its volume stays where it was. Run a new box with the same dash V, and it finds everything the old one left. That's how anything worth keeping is kept: a database's files, a diary.",
+      "demo": {"setup": ["docker run -d --name diary -v notes:/notes diary", "docker exec diary note remember this"], "lines": ["docker rm -f diary", "docker run -d --name diary -v notes:/notes diary", "docker exec diary cat /notes/diary.txt"], "show": [2]}
+    },
+    "volumes": {
+      "title": "Tidying volumes",
+      "text": "Nothing removes a volume for you: they pile up. docker volume ls lists them, and docker volume rm removes one, unless a box still holds it. A stopped box holds it just as hard as a running one.",
+      "say": "Nothing removes a volume for you: they pile up. Docker volume L S lists them, and docker volume R M removes one, unless a box still holds it. A stopped box holds it just as hard as a running one.",
+      "demo": {"setup": ["docker run --name old -v junk:/notes diary cat /notes/diary.txt"], "lines": ["docker volume rm junk"], "show": [0]}
+    },
+    "dockerfile": {
+      "title": "A Dockerfile",
+      "text": "A Dockerfile is the recipe for an image. FROM names the image to start from. CMD names the program a box made from yours runs when it starts. docker build -t decoy . reads the file and builds the image decoy.",
+      "say": "A Dockerfile is the recipe for an image. From names the image to start from. C M D names the program a box made from yours runs when it starts. Docker build, dash T, decoy, dot, reads the file and builds the image decoy.",
+      "note": "The build's steps are shown as Docker lists them, without the clock.",
+      "build": {"tag": "decoy", "file": ["FROM foundry", "CMD [\"rest\"]"], "context": {}, "then": ["docker run decoy"]}
+    },
+    "copy": {
+      "title": "COPY",
+      "text": "A box can't see the files out here on the dock, and neither can an image. COPY orders.txt /orders.txt takes a file from beside the Dockerfile and puts it into the image, at that path.",
+      "say": "A box can't see the files out here on the dock, and neither can an image. Copy takes a file from beside the Dockerfile and puts it into the image, at the path you give.",
+      "build": {"tag": "decoy", "file": ["FROM foundry", "COPY orders.txt /orders.txt", "CMD [\"obey\"]"], "context": {"orders.txt": ["GO HOME"]}, "then": ["docker run decoy"]}
+    },
+    "layers": {
+      "title": "RUN, and layers",
+      "text": "RUN runs a program while the image is being built, and keeps whatever it changed as a new layer. That's where the slow work goes: it's done once, in the build, not each time a box starts.",
+      "say": "Run runs a program while the image is being built, and keeps whatever it changed as a new layer. That's where the slow work goes: it's done once, in the build, not each time a box starts.",
+      "build": {"tag": "decoy", "file": ["FROM foundry", "RUN forge", "CMD [\"report\"]"], "context": {}, "then": ["docker run decoy"]}
+    },
+    "cache": {
+      "title": "The build cache",
+      "text": "Docker keeps every layer it builds. Next time, a line that hasn't changed, on top of layers that haven't either, is CACHED: not built again. But once one layer changes, every line under it is built afresh.",
+      "say": "Docker keeps every layer it builds. Next time, a line that hasn't changed, on top of layers that haven't either, is cached: not built again. But once one layer changes, every line under it is built afresh.",
+      "build": {"tag": "decoy", "file": ["FROM foundry", "COPY orders.txt /orders.txt", "RUN forge", "CMD [\"report\"]"], "context": {"orders.txt": ["GO HOME"]}, "rebuild": {"orders.txt": ["GO HOME NOW"]}, "then": []}
+    },
+    "network": {
+      "title": "Networks",
+      "text": "Every box joins a network. On the default one, boxes can only reach each other by number. docker network create makes one of your own, and --network puts a box on it. There, they can use names.",
+      "say": "Every box joins a network. On the default one, boxes can only reach each other by number. Docker network create makes one of your own, and dash dash network puts a box on it. There, they can use names.",
+      "demo": {"setup": [], "lines": ["docker run -d --name lamp --network fleet beacon", "docker network create fleet", "docker start lamp"]}
+    },
+    "names": {
+      "title": "A name is an address",
+      "text": "On a network you made, Docker answers for every box by its name. So one box reaches another at http://lamp, wherever lamp happens to be. wget -qO- fetches a page and prints it.",
+      "say": "On a network you made, Docker answers for every box by its name. So one box reaches another at the address lamp, wherever lamp happens to be. W get, dash Q, capital O, dash, fetches a page and prints it.",
+      "demo": {"setup": ["docker network create fleet", "docker run -d --name lamp --network fleet beacon", "docker run -d --name far scout", "docker run -d --name near --network fleet scout"], "lines": ["docker exec far wget -qO- lamp", "docker exec near wget -qO- lamp"]}
+    },
+    "taken": {
+      "title": "One port, one box",
+      "text": "A port on the dock can lead to one box at a time. Ask for one that's taken and the new box is made, but can't start: it sits there, Created, holding its name. Free the port first.",
+      "demo": {"setup": ["docker run -d --name throne -p 8080:80 beacon"], "lines": ["docker run -d --name lamp -p 8080:80 beacon", "docker ps -a"], "show": [1]}
+    },
+    "all": {
+      "title": "All five",
+      "text": "An image is the blueprint. A container is a box made from it. -p is a door, -v is storage that outlives the box, and a network is how boxes find each other. One docker run can ask for the lot.",
+      "say": "An image is the blueprint. A container is a box made from it. Dash P is a door, dash V is storage that outlives the box, and a network is how boxes find each other. One docker run can ask for the lot."
+    }
+  },
+  "glossary": {
+    "docker run": "make a box from an image, and start it",
+    "docker ps": "list the boxes that are running",
+    "docker stop": "ask a box's program to finish",
+    "docker start": "wake a stopped box: the same one",
+    "docker rm": "remove a box, and all that's in it",
+    "docker logs": "read what a box has printed",
+    "docker exec": "run a command inside a running box",
+    "docker volume ls": "list the volumes",
+    "docker volume rm": "remove a volume no box holds",
+    "docker network create": "make a network of your own",
+    "curl": "knock on a port from outside",
+    "-a": "all of them, the stopped ones too",
+    "-d": "in the background",
+    "-f": "force: even if it's running",
+    "--name": "call the box this",
+    "-p": "a door: the dock's port, then the box's",
+    "-e": "a setting for this box",
+    "-v": "a volume, mounted at this path",
+    "--network": "put the box on this network",
+    "cat": "print that file",
+    "note": "write a line in the diary",
+    "wget": "fetch that address's page and print it",
+    "printenv": "print that setting",
+    "FROM": "the image to start from",
+    "COPY": "a file from out here, into the image",
+    "RUN": "run this while the image is built",
+    "CMD": "what a box runs when it starts",
+    "image": "an image: %s",
+    "name": "a name",
+    "address": "the dock's own port %s"
+  },
+  "stock": {
+    "progress": ["It did what it said. We're not there yet, though: {need}", "That worked. Still to do: {need}", "Good. And now: {need}"],
+    "conflict": ["There's already a box called {token}, running or not. A name goes to one box at a time: remove that one, or rewind.", "The name {token} is taken, and a stopped box holds its name as hard as a running one."],
+    "nosuch": ["There's no box called {token}. Is that a box's name, or an image's?", "Docker doesn't know a box called {token}. Check the dock."],
+    "running": ["{token} is still running, and Docker won't remove a box from under its own program. Stop it first, or force it.", "It won't remove a running box. Stop {token}, or use the force."],
+    "stopped": ["{token} isn't running, and exec needs a box that is. Start it first.", "You can't run anything inside a stopped box. Wake {token} up."],
+    "port": ["Port {token} on the dock already leads to another box. The new one was made, but it couldn't start: it's sitting there, Created.", "One port, one box. {token} is taken, so the new box never got going. It's still there, mind."],
+    "missing": ["That box has no program called {token}. Whatever comes after the image's name is run inside the box.", "It looked inside for a program called {token}, and there isn't one."],
+    "flag": ["Docker says that command has no flag {token}. The usage line says what it does take.", "{token} doesn't belong to that command. Docker's told you what does."],
+    "usage": ["Docker wants a different number of things after docker {token}. The usage line spells it out.", "Read the usage line: docker {token} wasn't given what it needs."],
+    "registry": ["There's no image called {token} in the hold. Is that a box's name?", "{token} isn't an image we have. Docker would go and look in a registry, and there isn't one for a thousand years."],
+    "network": ["There's no network called {token} yet. The box was made, but it couldn't start: it's sitting there, Created.", "It can't join {token}: nobody has made it. The box exists, though, with its name."],
+    "inuse": ["A box still holds the volume {token}. Even a stopped box counts.", "Docker won't remove {token} while any box has it mounted."],
+    "novolume": ["There's no volume called {token}.", "Docker can't find a volume called {token}."],
+    "exists": ["There's already a network called {token}.", "{token} exists. You only make a network once."],
+    "curl": ["Nothing answered on port {token}. Either no box has a door there, or the door leads to a port nothing inside is listening on.", "Port {token} is shut. From out here, a box with no door on it might as well not exist."],
+    "exit": ["It ran, and it failed: {token} came back with an error. Read what it printed.", "{token} wasn't happy. The words above are its own."],
+    "nofrom": ["Docker can't start: the first line of a Dockerfile has to say what the image is built FROM.", "No FROM at the top, no build. Every image starts from another."],
+    "nofile": ["COPY can't find {token} out here beside the Dockerfile.", "There's no file called {token} to copy."],
+    "built": ["It built, and a box ran from it. But it didn't say what we need: {need}", "A fine image. The wrong one. {need}", "That's an image, and it runs. We wanted something else: {need}"],
+    "par": ["Not a wasted word. I'd have used a dozen more.", "Clean as a new box.", "Straight there. You're good at this, and it worries me.", "That's exactly how I'd have done it, eventually."],
+    "over": ["It works. There's a shorter way, if you ever want to show off.", "We got there. By the scenic route, but there.", "Done, with a detour. I approve of detours."]
+  },
+  "need": {
+    "says": "it should print \"{0}\".",
+    "up": "{0} should be Up, made from {1}.",
+    "gone": "there should be no box called {0}.",
+    "get": "the dock's port {0} should answer \"{1}\".",
+    "door": "{0} should have the door {1}.",
+    "mounts": "{0} should have the volume {1}.",
+    "file": "{0} should read: {1}",
+    "new": "{0} should be a new box, not the one we started with.",
+    "volumes": "the volume {0} should still exist.",
+    "no_volumes": "the volume {0} should be gone.",
+    "networks": "there should be a network called {0}.",
+    "net": "{0} should be on the network {1}.",
+    "cached": "on the second build, {0} should be CACHED."
+  },
+  "errors": {
+    "empty": "There's nothing on the line. Put a command on it first.",
+    "noverb": "A line starts with a command: docker something, or curl.",
+    "nobuild": "There's nothing in the Dockerfile yet.",
+    "program": "This console knows docker and curl, and that's all.",
+    "verb": "That isn't a docker command this console knows.",
+    "later": "{token} is real Docker, but nobody's taught it on this trip. Stick to what's on the cards.",
+    "attached": "That program never ends, and this console can't sit attached to it. Run the box in the background, with -d. (That's the game's rule: a real terminal would just stay there.)",
+    "unsupported": "That's more than this console can do with {token}.",
+    "value": "{token} wants something after it.",
+    "curl": "curl here takes one address: localhost, a colon and a port."
+  }
+}
