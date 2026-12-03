@@ -185,6 +185,7 @@ function suggestions(game: GameKey, context: ShotContext): string[] {
     shell: "Every station is a command and the pass is a pipe. Learning the command line in Yes, Shell!",
     nothing: "Five counters, one request slip, and a show about nothing. Learning HTTP in A Game About Nothing.",
     who: "A blue shipping container that's bigger than it looks, and a dock that changes with every command. Learning Docker in Docker Who.",
+    grid: "Five builds, a box of chips, and the rain. Learning CSS flexbox and grid in Grid Designs.",
   } satisfies Record<GameKey, string>)[game];
   out.push(flavour);
   out.push(`Learning ${def.lang} with a free pixel-art game.`);

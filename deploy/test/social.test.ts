@@ -196,6 +196,31 @@ describe("saves", () => {
     expect(png.type).toBe("image/png");
   });
 
+  test("a grid save keeps the fewest inspections and the most stars", async () => {
+    const one = { current_episode: 3, cleared: [1, 2], tries: { 1: 6, 2: 7 }, stars: { 1: 4, 2: 3 }, cards: ["flex", "direction"] };
+    const two = { current_episode: 2, cleared: [1, 6], tries: { 1: 4, 6: 1 }, stars: { 1: 2, 2: 9 }, cards: ["direction", "justify"], junk: 1 };
+    // Unknown builds, out-of-range stars and stray fields are dropped.
+    expect(normalize("grid", two)).toEqual({ current_episode: 2, cleared: [1], tries: { 1: 4 }, stars: { 1: 2, 2: 4 }, cards: ["direction", "justify"] });
+    const both = merge("grid", JSON.stringify(one), two);
+    expect(both).toEqual({ current_episode: 3, cleared: [1, 2], tries: { 1: 4, 2: 7 }, stars: { 1: 4, 2: 4 }, cards: ["flex", "direction", "justify"] });
+    const s = summarize("grid", both);
+    expect(s.count).toBe(2);
+    expect(s.tries).toBe(11);
+    expect(s.collected).toBe(8);
+    expect(s.collectMax).toBe(20);
+    expect(bestLine("grid", s)).toBe("11 tries");
+
+    // Clearing all five issues the certificate.
+    const { token } = await newPlayer();
+    const all = { current_episode: 5, cleared: [1, 2, 3, 4, 5], tries: { 1: 4, 2: 4, 3: 4, 4: 4, 5: 4 }, stars: { 5: 4 }, cards: [] };
+    const res = await call("PUT", "/api/saves/grid", { token, body: { data: JSON.stringify(all) } });
+    expect(res.status).toBe(200);
+    expect(res.body.summary.complete).toBe(true);
+    expect(res.body.certificate.fresh).toBe(true);
+    const png = await call("GET", `/c/${res.body.certificate.id}.png`);
+    expect(png.type).toBe("image/png");
+  });
+
   test("garbage isn't a save", async () => {
     const { token } = await newPlayer();
     expect((await call("PUT", "/api/saves/curb", { token, body: { data: "{nope" } })).status).toBe(400);
