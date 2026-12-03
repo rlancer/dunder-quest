@@ -610,6 +610,7 @@ tbody th { font-weight: 700; color: var(--parchment); }
 .game-gr:hover { border-color: #e8a13a; }
 .game-ys:hover { border-color: #f59e2e; }
 .game-an:hover { border-color: #e8b03a; }
+.game-dw:hover { border-color: #f5b021; }
 .game-gd:hover { border-color: #e8822a; }
 /* Two across on a wide screen; an odd game out spans the row, art beside
    its copy. */

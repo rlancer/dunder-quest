@@ -17,6 +17,7 @@ const THEMES: Record<Game, { bg: string; panel: string; ink: string; title: stri
   greedy: { bg: "#3b1f4a", panel: "#ecd9a6", ink: "#2a1710", title: "#2a1710", muted: "#7a5f45", accent: "#e8a13a", seal: "#a3271c", sealInk: "#ecd9a6" },
   shell: { bg: "#1a2540", panel: "#f2f0e6", ink: "#12161c", title: "#12161c", muted: "#5f6873", accent: "#f59e2e", seal: "#c22c22", sealInk: "#f2f0e6" },
   nothing: { bg: "#2a1d36", panel: "#f7f0db", ink: "#1c1421", title: "#1c1421", muted: "#7a6f80", accent: "#e8b03a", seal: "#b5452e", sealInk: "#f7f0db" },
+  who: { bg: "#0f1f3d", panel: "#f2f0e0", ink: "#0a1326", title: "#14305c", muted: "#5f6b80", accent: "#f5b021", seal: "#2457b3", sealInk: "#f2f0e0" },
   grid: { bg: "#1f2a38", panel: "#eef3f8", ink: "#141b24", title: "#2f5d9e", muted: "#6b7787", accent: "#e8822a", seal: "#2f5d9e", sealInk: "#eef3f8" },
 };
 

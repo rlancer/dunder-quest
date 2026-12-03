@@ -7,8 +7,8 @@
 # (games/lieutenant/) in build/site/lieutenant/play, The Good, the Bad
 # and the Greedy (games/greedy/) in build/site/greedy/play, Yes, Shell!
 # (games/shell/) in build/site/shell/play, A Game About Nothing
-# (games/nothing/) in build/site/nothing/play, and Grid Designs
-# (games/grid/) in build/site/grid/play.
+# (games/nothing/) in build/site/nothing/play, Docker Who (games/who/) in
+# build/site/who/play, and Grid Designs (games/grid/) in build/site/grid/play.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -21,6 +21,7 @@ LIEUTENANT="${ROOT}/games/lieutenant"
 GREEDY="${ROOT}/games/greedy"
 SHELL_GAME="${ROOT}/games/shell"
 NOTHING="${ROOT}/games/nothing"
+WHO="${ROOT}/games/who"
 GRID="${ROOT}/games/grid"
 source "${ROOT}/scripts/godot_setup.sh"
 
@@ -72,6 +73,12 @@ mkdir -p build/site/nothing/play
 "$GODOT" --headless --path "$NOTHING" --export-release "Web" "${ROOT}/build/site/nothing/play/index.html"
 bun "${ROOT}/site/build.ts" --nothing "${ROOT}/build/site/nothing/play/index.html"
 bun "${ROOT}/scripts/fit_pages_limit.ts" "${ROOT}/build/site/nothing/play"
+
+mkdir -p build/site/who/play
+"$GODOT" --headless --path "$WHO" --import
+"$GODOT" --headless --path "$WHO" --export-release "Web" "${ROOT}/build/site/who/play/index.html"
+bun "${ROOT}/site/build.ts" --who "${ROOT}/build/site/who/play/index.html"
+bun "${ROOT}/scripts/fit_pages_limit.ts" "${ROOT}/build/site/who/play"
 
 mkdir -p build/site/grid/play
 "$GODOT" --headless --path "$GRID" --import
