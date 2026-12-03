@@ -1233,6 +1233,45 @@ A comic spoof of the 1990s New York sitcom. The names, counters, lines, art and 
 const AN_YOUTUBE_TAGS = "learn http, http tutorial, http explained, rest api, rest api tutorial, http status codes, http methods, "
   + "get post put patch delete, json, etag, bearer token, web development, coding game, educational game, pixel art, indie game, "
   + "godot, sitcom game, a game about nothing, dunder quest";
+const DW_THUMB_ALT = "Docker Who trailer thumbnail: the Docker and Kit Marlow either side of 'Learn Docker', over the blue box on berth nine, with the command docker run -d --name lamp beacon on the console";
+const DW_TRAILER_FACTS = [
+  ["Length", "84 seconds"],
+  ["Music", "An original cue for a twangy baritone guitar, analog synths, a punchy kit, anvils and chains, 120 BPM; every cut lands on its beat"],
+  ["Voices", "The game's own: every line in it is voiced, and the trailer uses sixteen of them"],
+  ["Loudness", "−14 LUFS, YouTube's target"],
+  ["Pixels", "Captured at 1920×1080 so the console and the dock are sharp; 4K is ×2"],
+];
+const DW_CHAPTERS = "0:00 A box that's bigger inside\n0:22 Run it, name it, prune it\n0:35 Volumes: what outlives a box\n0:48 Errors, the build cache and ports";
+const DW_YOUTUBE_TITLE = "Docker Who – Learn Docker and Containers in a Box That's Bigger Inside | Official Trailer";
+const DW_YOUTUBE_DESCRIPTION = `Three in the morning at Tilbury Docks: forty thousand containers on the manifest, and forty thousand and one on the quay. The extra one is blue, it's humming, and it's bigger on the inside.
+
+Docker Who is a free pixel-art adventure that teaches Docker and containers. The Docker, last of the Uptime Lords, needs a hand with his boxes, and Kit Marlow, the night clerk, has been handed the controls. Every scene has a dock (containers, volumes, networks, published ports) and somebody who needs it a certain way. You put the command together from cards, run it, and Docker answers on the console, word for word as the real one does. The dock changes, and stays changed. Rewind puts it back.
+
+▶ Play free in your browser: ${SITE_URL}who/play/
+▶ The five episodes and what each one teaches: ${SITE_URL}who/
+▶ More games that teach code (Rust, Git, SQL, regex, the shell, HTTP, Python, JavaScript): ${SITE_URL}
+
+What's inside
+• 5 episodes and 20 scenes, from a first docker run to two boxes on a network that find each other by name: run, ps, stop, start, rm, logs, exec, -d, --name, -p, -e, volumes, a Dockerfile (FROM, COPY, RUN, CMD) and the build cache, and networks
+• The catches, taught as catches: a stopped container still holds its name, a running one won't be removed without -f, a volume in use won't go, a port can only be published by one box, and changing an early line of a Dockerfile rebuilds everything after it
+• Real Docker: about 800 commands and 150 builds, every one the cards can make, are played through a real Docker daemon, and the game has to agree with it on the output, the errors and the exit codes
+• Never run a container? A narrated prologue says what a container and an image are
+• Every line is voiced
+• No typing: you build each command from cards, and what's on the line is all that's run
+• Keyboard, mouse or touch. No signup.
+
+How it was made
+Claude built the game: every line of Godot code, the checks that hold it to real Docker, its web page, and this trailer, cut from a scripted gameplay capture with no video editor. An image model made the backdrops and the cast, a music model made the music and the trailer's cue, and the voices are ElevenLabs text-to-speech. My part was prompting and playtesting.
+Source: ${REPO}/tree/main/games/who
+
+${DW_CHAPTERS}
+
+A comic spoof of the long-running British science-fiction adventure about a traveller in a box. The names, places, lines, art and music are original; it isn't affiliated with or endorsed by anyone who made the shows it winks at. Docker is a trademark of Docker, Inc.; this game isn't affiliated with or endorsed by Docker, Inc.
+
+#docker #containers #devops #learntocode #indiegame #pixelart #godot #codinggame`;
+const DW_YOUTUBE_TAGS = "learn docker, docker tutorial, docker for beginners, docker explained, containers, docker run, "
+  + "docker volumes, dockerfile, docker build cache, docker networks, devops, coding game, educational game, pixel art, "
+  + "indie game, godot, docker who, dunder quest";
 const GD_THUMB_ALT = "Grid Designs trailer thumbnail: Hugh Lintel and Big Al either side of 'Learn CSS', over a floor plan laid out by a grid with the inspector's SIGNED OFF stamp, and display: grid";
 const GD_CHAPTERS = "0:00 How hard can it be?\n0:25 Write the rule\n0:36 Over budget\n0:47 Near misses and the grid";
 const GD_YOUTUBE_TITLE = "Grid Designs – Learn CSS Flexbox and Grid on a Self-Build | Official Trailer";
@@ -1268,7 +1307,7 @@ const GD_YOUTUBE_TAGS = "learn css, css tutorial, flexbox, css flexbox, css grid
 // The channel's own fields, in YouTube Studio under Customization.
 const CHANNEL_DESCRIPTION = `Free pixel-art games that teach you to code, playable in your browser.
 
-Dunder Quest teaches Python on a silly quest for the Grail. Flatmates.js teaches JavaScript in a tiny Croydon flat, where your flatmate runs the to-do list you write. Curb Your Oxidation teaches Rust on the Westside, where the borrow checker is the unwritten social contract. Prince of Versions teaches Git with a dagger that turns back time, but only to a commit. Just One More JOIN teaches SQL to a rumpled detective who needs the query that proves it. The Good, the Bad and the Greedy teaches regular expressions in a frontier town where everybody is named Hobson and the law is the wanted poster. Yes, Shell! teaches the command line in a sandwich shop's kitchen, where every station is a command and the pass is a pipe. A Game About Nothing teaches HTTP and REST APIs at five counters in New York, where every errand is a request.
+Dunder Quest teaches Python on a silly quest for the Grail. Flatmates.js teaches JavaScript in a tiny Croydon flat, where your flatmate runs the to-do list you write. Curb Your Oxidation teaches Rust on the Westside, where the borrow checker is the unwritten social contract. Prince of Versions teaches Git with a dagger that turns back time, but only to a commit. Just One More JOIN teaches SQL to a rumpled detective who needs the query that proves it. The Good, the Bad and the Greedy teaches regular expressions in a frontier town where everybody is named Hobson and the law is the wanted poster. Yes, Shell! teaches the command line in a sandwich shop's kitchen, where every station is a command and the pass is a pipe. A Game About Nothing teaches HTTP and REST APIs at five counters in New York, where every errand is a request. Docker Who teaches Docker and containers in a blue shipping container that's bigger on the inside, where every command changes the dock.
 
 Opus 5.5 built every game here: the code, the sprites, the websites, and the trailers, cut from code with no video editor. Image and music models made the backdrops and soundtracks. I prompt and playtest.
 
@@ -1276,7 +1315,7 @@ Why learning games? I'm dyslexic, and I failed my spelling tests until my dad wr
 
 Play free, no signup: ${SITE_URL}`;
 const CHANNEL_KEYWORDS = '"learn python" "learn javascript" "coding game" "educational game" "pixel art" '
-  + '"indie game" godot "programming for beginners" "dunder quest" flatmates.js "learn rust" "curb your oxidation" "learn git" "prince of versions" "learn sql" "just one more join" "learn regex" "regular expressions" "learn bash" "command line" "yes shell" "learn http" "rest api" "a game about nothing"';
+  + '"indie game" godot "programming for beginners" "dunder quest" flatmates.js "learn rust" "curb your oxidation" "learn git" "prince of versions" "learn sql" "just one more join" "learn regex" "regular expressions" "learn bash" "command line" "yes shell" "learn http" "rest api" "a game about nothing" "learn docker" "docker who"';
 const CHANNEL_LINKS = [
   ["Play Dunder Quest", `${SITE_URL}play/`],
   ["Play Flatmates.js", `${SITE_URL}flatmates/play/`],
@@ -1286,6 +1325,7 @@ const CHANNEL_LINKS = [
   ["Play The Good, the Bad and the Greedy", `${SITE_URL}greedy/play/`],
   ["Play Yes, Shell!", `${SITE_URL}shell/play/`],
   ["Play A Game About Nothing", `${SITE_URL}nothing/play/`],
+  ["Play Docker Who", `${SITE_URL}who/play/`],
   ["Source on GitHub", REPO],
 ];
 // [file, name, size YouTube asks for, where it goes, alt]
@@ -1308,6 +1348,7 @@ const CHANNEL_PLAYLISTS = [
   ["The Good, the Bad and the Greedy", "The regex game: its trailer, and later its Short."],
   ["Yes, Shell!", "The shell game: its trailer, and later its Short."],
   ["A Game About Nothing", "The HTTP game: its trailer, and later its Short."],
+  ["Docker Who", "The Docker game: its trailer, and later its Short."],
 ];
 // Studio's upload settings that are the same for every video.
 const UPLOAD_SETTINGS = [
@@ -2078,6 +2119,15 @@ function buildBrandTrailers(prefix: string): string {
   <p class="fine">How it's made: <a href="${REPO}/blob/main/games/nothing/trailer/README.md">games/nothing/trailer/README.md</a>.</p>
 </section>
 
+<section class="section kit" aria-labelledby="dw-trailer-h">
+  <p class="kicker">who.__trailer__</p>
+  <h2 id="dw-trailer-h">Docker Who</h2>
+  <p class="lede">Cut to an original cue for a baritone guitar, analog synths, anvils and chains, with the game's own voices: forty thousand and one containers, "Docker who?" just before the band slams in, a box run in the background and named, the Docker's regeneration in the music's dead stop (what he remembers is in the volume), Docker's own error word for word, a build with its cache, and the Root losing her port. Made the same way, from the repo, with no video editor.</p>
+  ${trailerPlayer(WHO_TRAILER_ID, `${img}who/trailer.png`, DW_THUMB_ALT, "Docker Who")}
+  <dl class="facts">${DW_TRAILER_FACTS.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+  <p class="fine">How it's made: <a href="${REPO}/blob/main/games/who/trailer/README.md">games/who/trailer/README.md</a>.</p>
+</section>
+
 <section class="section kit">
   <p>Uploading them? The titles, descriptions and thumbnails are on <a href="${prefix}brand/youtube/">the YouTube page</a>.</p>
 </section>`;
@@ -2141,6 +2191,9 @@ function buildBrandYoutube(prefix: string): string {
     + uploadKit("A Game About Nothing", NOTHING_TRAILER_ID, `${img}nothing/trailer.png`, "nothing_thumbnail.png",
       AN_YOUTUBE_TITLE, AN_YOUTUBE_DESCRIPTION, AN_YOUTUBE_TAGS, "A Game About Nothing",
       "games/nothing/trailer/out/nothing_trailer_4k.mp4")
+    + uploadKit("Docker Who", WHO_TRAILER_ID, `${img}who/trailer.png`, "who_thumbnail.png",
+      DW_YOUTUBE_TITLE, DW_YOUTUBE_DESCRIPTION, DW_YOUTUBE_TAGS, "Docker Who",
+      "games/who/trailer/out/who_trailer_4k.mp4")
     + uploadKit("Grid Designs", GRID_TRAILER_ID, `${img}grid/trailer.png`, "grid_thumbnail.png",
       GD_YOUTUBE_TITLE, GD_YOUTUBE_DESCRIPTION, GD_YOUTUBE_TAGS, "Grid Designs",
       "games/grid/trailer/out/grid_trailer_4k.mp4");
@@ -2188,7 +2241,7 @@ function buildBrandYoutube(prefix: string): string {
     <tbody>${settings}</tbody>
   </table></div>
   ${kits}
-  <p class="fine">Once a trailer is up, put its video ID in <code>TRAILER_ID</code>, <code>FM_TRAILER_ID</code>, <code>CURB_TRAILER_ID</code>, <code>PRINCE_TRAILER_ID</code>, <code>JOIN_TRAILER_ID</code>, <code>GREEDY_TRAILER_ID</code>, <code>SHELL_TRAILER_ID</code>, <code>NOTHING_TRAILER_ID</code> or <code>GRID_TRAILER_ID</code> in <code>site/build.ts</code>, and the site embeds it.</p>
+  <p class="fine">Once a trailer is up, put its video ID in <code>TRAILER_ID</code>, <code>FM_TRAILER_ID</code>, <code>CURB_TRAILER_ID</code>, <code>PRINCE_TRAILER_ID</code>, <code>JOIN_TRAILER_ID</code>, <code>GREEDY_TRAILER_ID</code>, <code>SHELL_TRAILER_ID</code>, <code>NOTHING_TRAILER_ID</code> <code>WHO_TRAILER_ID</code> or <code>GRID_TRAILER_ID</code> in <code>site/build.ts</code>, and the site embeds it.</p>
 </section>`;
   return brandPage("youtube", body, prefix);
 }
@@ -4046,11 +4099,11 @@ function buildWho(prefix: string): string {
   const cast = DW_CAST.map(([id, name, about]) =>
     `<li><img src="${img}cast_${id}.png" alt="${esc(name)}" width="192" height="192" loading="lazy"><div><b>${esc(name)}</b><p>${esc(about)}</p></div></li>`).join("");
 
-  // No trailer yet: the section appears once WHO_TRAILER_ID is set.
+  // The section appears once WHO_TRAILER_ID is set.
   const trailer = !WHO_TRAILER_ID ? "" : `
 <section class="dw-section" id="trailer">
   <h2>The trailer</h2>
-  ${trailerPlayer(WHO_TRAILER_ID, `${img}trailer.png`, DW_ALT, DW_NAME)}
+  ${trailerPlayer(WHO_TRAILER_ID, `${img}trailer.png`, DW_THUMB_ALT, DW_NAME)}
   <p class="dw-fine">More on the channel: <a href="${CHANNEL}">youtube.com/@dunderquest</a>.</p>
 </section>
 `;
