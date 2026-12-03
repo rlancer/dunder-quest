@@ -61,10 +61,15 @@ Run from this folder; Python comes from mise (`mise exec -- python ...`).
 | `tools/music.py` | The music cues, with ElevenLabs Music (`music_v2_5`, through ElevenLabs' own API: it needs `ELEVENLABS_API_KEY` and a paid ElevenLabs plan); smooth the seams with `../dunder-quest/tools/make_loops.py` |
 | `tools/voice.py` | Every spoken line, with ElevenLabs' v4 through OpenRouter. A clip is named for who says it and what they say, so after editing a line, run it again and only that clip is made. A line's `say` spells a command the way it's said and may carry directions in square brackets (`[brightly]`), which are acted, not read |
 | `tools/sfx.py` | The sound effects, synthesized with numpy: the Crate's hum, Pid's woof, the Pruners' klaxon |
+| `tools/trailer_audio.py`, `tools/make_trailer.py` | The trailer's cue and effects, and the trailer itself (see [trailer/README.md](trailer/README.md)) |
 | `tools/site_art.py` | The site's screenshots and social card, from `tests/shots/` (`godot --path . res://tests/shots.tscn`, which needs a window; in a cloud session, under `xvfb-run`) |
 
 Every line is voiced: the cast, the narrator, the Docker reading each page of the manual, and the brief for each scene. The voices are stock ones cast as types (a bright, quick eccentric; a dry night-shift clerk; a clipped little robot; a deep flat foghorn of a machine; a cool, amused rival), never picked or directed to sound like any actor, and the Pruners are pitched low and booming so they sound like nobody else's robots.
 
 All the words are in `data/episodes.json` (and the prologue's in `ui/intro.gd`): the cast, the images, the episodes, each scene's brief, dock, cards, solution, goal and hint, the manual's pages, the glossary, and everything the Docker says about a miss.
 
-The title font is Audiowide (OFL, in `assets/fonts/`). It has no trailer, brand-kit page or launch posts yet.
+The title font is Audiowide (OFL, in `assets/fonts/`). It has no brand-kit page or launch posts yet.
+
+## The trailer
+
+An 84-second trailer is cut from captures of the bot by `tools/make_trailer.py`, to an original cue from `tools/trailer_audio.py`, with the game's own voices laid in; `tests/trailer_run.gd` is the bot paced for the camera, and `trailer/capture.sh` records it at 1920×1080 (under `xvfb-run` where there's no display). The steps, the cut and what's left to do (a listening pass, and the upload) are in [trailer/README.md](trailer/README.md).
