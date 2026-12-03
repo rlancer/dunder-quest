@@ -19,6 +19,7 @@ const THEMES: Record<Game, { bg: string; panel: string; ink: string; title: stri
   nothing: { bg: "#2a1d36", panel: "#f7f0db", ink: "#1c1421", title: "#1c1421", muted: "#7a6f80", accent: "#e8b03a", seal: "#b5452e", sealInk: "#f7f0db" },
   who: { bg: "#0f1f3d", panel: "#f2f0e0", ink: "#0a1326", title: "#14305c", muted: "#5f6b80", accent: "#f5b021", seal: "#2457b3", sealInk: "#f2f0e0" },
   grid: { bg: "#1f2a38", panel: "#eef3f8", ink: "#141b24", title: "#2f5d9e", muted: "#6b7787", accent: "#e8822a", seal: "#2f5d9e", sealInk: "#eef3f8" },
+  pod: { bg: "#08152b", panel: "#faf5e6", ink: "#141a29", title: "#1f528f", muted: "#757f94", accent: "#f99a33", seal: "#d94d54", sealInk: "#faf5e6" },
 };
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];

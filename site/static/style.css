@@ -612,6 +612,7 @@ tbody th { font-weight: 700; color: var(--parchment); }
 .game-an:hover { border-color: #e8b03a; }
 .game-dw:hover { border-color: #f5b021; }
 .game-gd:hover { border-color: #e8822a; }
+.game-lp:hover { border-color: #f99a33; }
 /* Two across on a wide screen; an odd game out spans the row, art beside
    its copy. */
 @media (min-width: 761px) {

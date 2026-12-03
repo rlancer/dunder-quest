@@ -8,7 +8,8 @@
 # and the Greedy (games/greedy/) in build/site/greedy/play, Yes, Shell!
 # (games/shell/) in build/site/shell/play, A Game About Nothing
 # (games/nothing/) in build/site/nothing/play, Docker Who (games/who/) in
-# build/site/who/play, and Grid Designs (games/grid/) in build/site/grid/play.
+# build/site/who/play, Grid Designs (games/grid/) in build/site/grid/play,
+# and The Love Pod (games/pod/) in build/site/pod/play.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -23,6 +24,7 @@ SHELL_GAME="${ROOT}/games/shell"
 NOTHING="${ROOT}/games/nothing"
 WHO="${ROOT}/games/who"
 GRID="${ROOT}/games/grid"
+POD="${ROOT}/games/pod"
 source "${ROOT}/scripts/godot_setup.sh"
 
 rm -rf build/site
@@ -85,3 +87,8 @@ mkdir -p build/site/grid/play
 "$GODOT" --headless --path "$GRID" --export-release "Web" "${ROOT}/build/site/grid/play/index.html"
 bun "${ROOT}/site/build.ts" --grid "${ROOT}/build/site/grid/play/index.html"
 bun "${ROOT}/scripts/fit_pages_limit.ts" "${ROOT}/build/site/grid/play"
+mkdir -p build/site/pod/play
+"$GODOT" --headless --path "$POD" --import
+"$GODOT" --headless --path "$POD" --export-release "Web" "${ROOT}/build/site/pod/play/index.html"
+bun "${ROOT}/site/build.ts" --pod "${ROOT}/build/site/pod/play/index.html"
+bun "${ROOT}/scripts/fit_pages_limit.ts" "${ROOT}/build/site/pod/play"

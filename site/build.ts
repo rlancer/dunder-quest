@@ -15,7 +15,8 @@
  * `greedy/play/`, Yes, Shell!, the shell game, in `shell/` and
  * `shell/play/`, A Game About Nothing, the HTTP game, in `nothing/` and
  * `nothing/play/`, Docker Who, the Docker game, in `who/` and `who/play/`,
- * and Grid Designs, the CSS game, in `grid/` and `grid/play/`.
+ * Grid Designs, the CSS game, in `grid/` and `grid/play/`, and The Love
+ * Pod, the Kubernetes game, in `pod/` and `pod/play/`.
  *
  *     bun site/build.ts build/site
  *     bun site/build.ts --play build/site/play/index.html
@@ -28,6 +29,7 @@
  *     bun site/build.ts --nothing build/site/nothing/play/index.html
  *     bun site/build.ts --who build/site/who/play/index.html
  *     bun site/build.ts --grid build/site/grid/play/index.html
+ *     bun site/build.ts --pod build/site/pod/play/index.html
  */
 
 import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -46,6 +48,7 @@ const SHELL = join(ROOT, "games", "shell");
 const NOTHING = join(ROOT, "games", "nothing");
 const WHO = join(ROOT, "games", "who");
 const GRID = join(ROOT, "games", "grid");
+const POD = join(ROOT, "games", "pod");
 const REPO = "https://github.com/rlancer/dunder-quest";
 // Social previews need absolute URLs, so every page points at production,
 // even when built for the dev deploy.
@@ -284,7 +287,7 @@ const WORDMARK = '<span class="wordmark"><span class="sr">Dunder Quest</span>'
 const QUEST_PAGE = "dunder-quest/";
 const NAV: [string, string][] = [["lessons/", "Lessons"], ["guide/", "How to play"], [`${QUEST_PAGE}#download`, "Download"]];
 const HOME_NAV: [string, string][] = [["curb/", "Curb Your Oxidation"], [QUEST_PAGE, "Dunder Quest"], ["flatmates/", "Flatmates.js"],
-  ["prince/", "Prince of Versions"], ["lieutenant/", "Just One More JOIN"], ["greedy/", "The Good, the Bad and the Greedy"], ["shell/", "Yes, Shell!"], ["nothing/", "A Game About Nothing"], ["who/", "Docker Who"], ["grid/", "Grid Designs"], ["leaderboards/", "Leaderboards"]];
+  ["prince/", "Prince of Versions"], ["lieutenant/", "Just One More JOIN"], ["greedy/", "The Good, the Bad and the Greedy"], ["shell/", "Yes, Shell!"], ["nothing/", "A Game About Nothing"], ["who/", "Docker Who"], ["grid/", "Grid Designs"], ["pod/", "The Love Pod"], ["leaderboards/", "Leaderboards"]];
 const FRANKLIN = "&family=Libre+Franklin:ital,wght@0,400..900;1,400";
 
 /** Social preview and analytics tags. `path` is the page's address under
@@ -490,7 +493,7 @@ ${RESUME_JS}`, path: QUEST_PAGE });
 }
 
 const SPLASH_DESC = "Free pixel-art games that teach real programming: Rust in Curb Your Oxidation, Python in Dunder Quest, "
-  + "JavaScript in Flatmates.js, Git in Prince of Versions, SQL in Just One More JOIN, regular expressions in The Good, the Bad and the Greedy, the command line in Yes, Shell!, HTTP in A Game About Nothing, Docker in Docker Who and CSS in Grid Designs. Play them in your browser.";
+  + "JavaScript in Flatmates.js, Git in Prince of Versions, SQL in Just One More JOIN, regular expressions in The Good, the Bad and the Greedy, the command line in Yes, Shell!, HTTP in A Game About Nothing, Docker in Docker Who, CSS in Grid Designs and Kubernetes in The Love Pod. Play them in your browser.";
 
 /** The site root: every game, with Curb Your Oxidation out front on a
  * title card of its own. Each game's full page is a click away. */
@@ -522,11 +525,15 @@ function buildSplash(prefix = ""): string {
       "A town where everybody is named Hobson, and the law is the wanted poster. Write each one as a regular expression, "
       + "from a plain word to greedy and lazy, groups and the same word twice, and catch only who it says.",
       "Meet the Sheriff"],
+    ["game-lp", "New · Learn Kubernetes", LP_NAME, `${prefix}pod/`, `${prefix}pod/play/`, "pod.png", LP_ALT,
+      "A cruise ship that does exactly what it's told, and a captain who has never carried a deck chair. Write down how "
+      + "the ship should be and hand it in: from one crooner's pod to a rolling update, a Secret and a storm on the lido deck.",
+      "Meet the crew"],
     ["game-gd", "New · Learn CSS", GD_NAME, `${prefix}grid/`, `${prefix}grid/play/`, "grid.png", GD_ALT,
       "A presenter in a linen jacket, five self-builds and the rain. Nobody carries the furniture: write the CSS and the room "
       + "lays itself out, from display: flex and justify-content to flex-grow, wrap and a whole floor in grid.",
       "Meet Hugh"],
-    ["game-dw", "New · Learn Docker", DW_NAME, `${prefix}who/`, `${prefix}who/play/`, "who.png", DW_ALT,
+    ["game-dw", "Learn Docker", DW_NAME, `${prefix}who/`, `${prefix}who/play/`, "who.png", DW_ALT,
       "A blue shipping container that's bigger than it looks, and the last of the Uptime Lords. The dock is yours: every "
       + "command changes it, from a first docker run to volumes, a Dockerfile and a network. And when it goes wrong, rewind.",
       "Meet the Docker"],
@@ -581,10 +588,10 @@ function buildSplash(prefix = ""): string {
 
 <section class="section" aria-labelledby="more-h">
   <p class="kicker">More games</p>
-  <h2 id="more-h">Prefer Python, JavaScript, Git, SQL, regex, the shell or HTTP?</h2>
+  <h2 id="more-h">Prefer Python, JavaScript, Git, SQL, regex, the shell, HTTP, Docker, CSS or Kubernetes?</h2>
   <ul class="games">${cards}
   </ul>
-  <p class="count">Every snippet in every game is checked against the real thing: Python, Node, rustc, git, SQLite, JavaScript's RegExp, bash and a real web server. Trailers are on <a href="${CHANNEL}">youtube.com/@dunderquest</a>.</p>
+  <p class="count">Every snippet in every game is checked against the real thing: Python, Node, rustc, git, SQLite, JavaScript's RegExp, bash, a real web server, Docker, Chrome and Kubernetes. Trailers are on <a href="${CHANNEL}">youtube.com/@dunderquest</a>.</p>
 </section>
 
 <section class="section" aria-labelledby="board-h">
@@ -601,13 +608,13 @@ function buildSplash(prefix = ""): string {
   return page("", body, prefix, {
     description: SPLASH_DESC, path: "", nav: HOME_NAV, brand: "", play: "curb/play/",
     fonts: FRANKLIN, fullTitle: "Dunder Quest · Games that teach programming",
-    foot: "Dunder Quest. Pixel-art games that teach Python, JavaScript, Rust, Git, SQL, regex, the shell and HTTP.",
+    foot: "Dunder Quest. Pixel-art games that teach Python, JavaScript, Rust, Git, SQL, regex, the shell, HTTP, Docker, CSS and Kubernetes.",
     scripts: `${old}\n<script src="${prefix}static/trailer.js"></script>`, social: true,
   });
 }
 
 const BOARDS_DESC = "Leaderboards for Curb Your Oxidation, Dunder Quest, Flatmates.js, Prince of Versions, Just One More JOIN, "
-  + "The Good, the Bad and the Greedy, Yes, Shell!, A Game About Nothing, Docker Who and Grid Designs: free pixel-art games that teach Rust, Python, JavaScript, Git, SQL, regex, the shell, HTTP, Docker and CSS. Clear a level and you're on the board.";
+  + "The Good, the Bad and the Greedy, Yes, Shell!, A Game About Nothing, Docker Who, Grid Designs and The Love Pod: free pixel-art games that teach Rust, Python, JavaScript, Git, SQL, regex, the shell, HTTP, Docker, CSS and Kubernetes. Clear a level and you're on the board.";
 
 /** /leaderboards/: every game's board and the overall one (site/static/social/boards.ts fills them). */
 function buildLeaderboards(prefix: string): string {
@@ -3794,7 +3801,7 @@ ${body}
 </main>
 <footer class="ys-foot">
   <p>Yes, Shell! One chef, one pass, and a kitchen that does exactly what you say.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${prefix}nothing/">A Game About Nothing, the HTTP game</a> · <a href="${prefix}who/">Docker Who, the Docker game</a> · <a href="${prefix}grid/">Grid Designs, the CSS game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/shell">Source on GitHub</a> · <a href="${prefix}feedback/?game=shell">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${prefix}nothing/">A Game About Nothing, the HTTP game</a> · <a href="${prefix}who/">Docker Who, the Docker game</a> · <a href="${prefix}grid/">Grid Designs, the CSS game</a> · <a href="${prefix}pod/">The Love Pod, the Kubernetes game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/shell">Source on GitHub</a> · <a href="${prefix}feedback/?game=shell">Feedback</a></p>
 </footer>
 ${SHELL_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>` : ""}
 ${RESUME_JS}
@@ -4000,7 +4007,7 @@ ${body}
 </main>
 <footer class="an-foot">
   <p>A Game About Nothing. Four friends, five counters, and a request for everything.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${prefix}shell/">Yes, Shell!, the shell game</a> · <a href="${prefix}who/">Docker Who, the Docker game</a> · <a href="${prefix}grid/">Grid Designs, the CSS game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/nothing">Source on GitHub</a> · <a href="${prefix}feedback/?game=nothing">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${prefix}shell/">Yes, Shell!, the shell game</a> · <a href="${prefix}who/">Docker Who, the Docker game</a> · <a href="${prefix}grid/">Grid Designs, the CSS game</a> · <a href="${prefix}pod/">The Love Pod, the Kubernetes game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/nothing">Source on GitHub</a> · <a href="${prefix}feedback/?game=nothing">Feedback</a></p>
 </footer>
 ${NOTHING_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>` : ""}
 ${RESUME_JS}
@@ -4204,7 +4211,7 @@ ${body}
 </main>
 <footer class="dw-foot">
   <p>Docker Who. One blue box, five stops, and a dock that changes with every command.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${prefix}shell/">Yes, Shell!, the shell game</a> · <a href="${prefix}nothing/">A Game About Nothing, the HTTP game</a> · <a href="${prefix}grid/">Grid Designs, the CSS game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/who">Source on GitHub</a> · <a href="${prefix}feedback/?game=who">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${prefix}shell/">Yes, Shell!, the shell game</a> · <a href="${prefix}nothing/">A Game About Nothing, the HTTP game</a> · <a href="${prefix}grid/">Grid Designs, the CSS game</a> · <a href="${prefix}pod/">The Love Pod, the Kubernetes game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/who">Source on GitHub</a> · <a href="${prefix}feedback/?game=who">Feedback</a></p>
 </footer>
 ${WHO_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>` : ""}
 ${RESUME_JS}
@@ -4465,9 +4472,219 @@ ${body}
 </main>
 <footer class="gd-foot">
   <p>Grid Designs. Five builds, a box of chips, and the rain.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${prefix}shell/">Yes, Shell!, the shell game</a> · <a href="${prefix}nothing/">A Game About Nothing, the HTTP game</a> · <a href="${prefix}who/">Docker Who, the Docker game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/grid">Source on GitHub</a> · <a href="${prefix}feedback/?game=grid">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${prefix}shell/">Yes, Shell!, the shell game</a> · <a href="${prefix}nothing/">A Game About Nothing, the HTTP game</a> · <a href="${prefix}who/">Docker Who, the Docker game</a> · <a href="${prefix}pod/">The Love Pod, the Kubernetes game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/grid">Source on GitHub</a> · <a href="${prefix}feedback/?game=grid">Feedback</a></p>
 </footer>
 ${GRID_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>` : ""}
+${RESUME_JS}
+</body>
+</html>
+`;
+}
+
+// The Love Pod's page at /pod/, the Kubernetes game: a white cruise ship at
+// sunset, in navy, coral and brass, with the game's own brochure script
+// (Pacifico) for the big headings. The episodes, the handbook's pages and
+// the example scene come from `pod/data/episodes.json`, the data the game
+// plays, and every clipboard and console on the page from
+// `pod/data/page.json`: what the game's own Kubernetes (kube/kube.gd) makes
+// of them, written out by `pod/tests/replay.gd` (which fails if the file is
+// out of date) and held to a real cluster by `pod/tests/verify_k8s.ts`.
+const LP_NAME = "The Love Pod";
+const LP_ALT = "The Love Pod: a white cruise ship at the pier at sunset, streamers flying, with the name in brochure script.";
+const LP_DESC = "The Love Pod, a Dunder Quest game that teaches Kubernetes: a cruise ship that does exactly what it's told. "
+  + "Write down how the ship should be and hand it in: pods, Deployments, Services, rolling updates, ConfigMaps, Secrets, probes and nodes. Free in your browser.";
+// Each episode's screenshot, by episode id (games/pod/tools/site_art.py).
+const LP_SHOTS: Record<number, [string, string]> = {
+  1: ["pier.png", "The first episode on the pier: a Deployment of the band on the clipboard with replicas: 5, and three of them aboard, on two decks"],
+  2: ["bar.png", "The second episode in the bar: a Service called bar on the clipboard, sending to anyone labelled app: band on port 8080"],
+  3: ["lido.png", "The third episode on the lido deck: a rollout stuck on a misspelt image, one pod in ImagePullBackOff and the old three still playing swing"],
+  4: ["galley.png", "The fourth episode in the galley: the chef's menu, a ConfigMap, changed from lobster to haddock, with an annotation to remake his pods"],
+  5: ["sickbay.png", "The last episode: the lido deck closed by a storm, the band Pending with no deck for them, and the bar's Service refusing the connection"],
+};
+// The cast, in the order the page shows them, with their portraits.
+const LP_CAST: [string, string, string][] = [
+  ["coral", "Coral Bayes", "Cruise director. Brisk, bright, unflappable, and never without the clipboard. On her ship nothing happens unless somebody writes it down, and she reads every page of the handbook to you."],
+  ["captain", "Captain Hal Stedman", "Has never once raised his voice, or carried a deck chair. He reads what's written, looks at the ship, and closes the gap, over and over. The Greeks had a word for the one at the helm."],
+  ["theo", "Theo Tabbs", "The bartender, who's seen it all twice. Wants music in the bar and doesn't mind which of the band plays it, as long as somebody does."],
+  ["liv", "Dr. Liv Ness", "The ship's doctor. Nobody goes on stage until they answer the door, and she knocks on every one."],
+  ["penny", "Penny Quota", "The purser, with the keys and the safe. Every pod books its room before it boards, and she knows exactly how much CPU this ship hasn't got."],
+];
+
+/** The same tags for The Love Pod, the Kubernetes game in pod/, which Godot
+ * exports to pod/play/index.html. */
+function tagPodPage(index: string): void {
+  const desc = "Play The Love Pod, the Dunder Quest game that teaches Kubernetes, right in your browser.";
+  tagGamePage(index, `Play ${LP_NAME} · Dunder Quest`, desc, "pod/play/", "pod.png", LP_ALT, "pod");
+}
+
+/** A console's lines, [text, kind] each, as the game colours them. */
+function lpConsole(rows: [string, string][]): string {
+  const cls: Record<string, string> = { prompt: "lp-p", bad: "lp-bad", err: "lp-bad", note: "lp-note" };
+  return rows.map(([text, kind]) => (cls[kind] ? `<span class="${cls[kind]}">${esc(text)}</span>` : esc(text))).join("\n");
+}
+
+/** A manifest, with its keys picked out as on the clipboard. */
+function lpYaml(yaml: string): string {
+  return yaml.trimEnd().split("\n").map((line) => {
+    const m = /^(\s*(?:- )?)([A-Za-z][\w.\/-]*):(.*)$/.exec(line);
+    return m ? `${esc(m[1])}<b>${esc(m[2])}</b>:${esc(m[3])}` : esc(line);
+  }).join("\n");
+}
+
+/** A chip on the desk, coloured by the part of the manifest it fills, as in the game (ui/ui.gd). */
+function lpChip(chip: string, on: boolean): string {
+  const slot = chip.split(":")[0];
+  const kind = slot === "kind" ? "k" : ["name", "labels", "matchLabels", "selector", "annotations"].includes(slot) ? "l"
+    : slot === "replicas" ? "n" : ["image", "configMapRef", "secretRef", "tcpSocket", "requests", "nodeSelector"].includes(slot) ? "c" : "d";
+  return `<span class="lp-chip lp-chip-${kind}${on ? " lp-chip-on" : ""}">${esc(chip)}</span>`;
+}
+
+function buildPod(prefix: string): string {
+  const data = JSON.parse(read(join(POD, "data", "episodes.json")));
+  const shown = JSON.parse(read(join(POD, "data", "page.json")));
+  const img = `${prefix}static/img/pod/`;
+  const scenes: Json[] = data.episodes.flatMap((e: Json) => e.scenes);
+  // The example scene: Duke's misspelt disco band.
+  const ex: Json = scenes.find((s) => s.id === "3b") ?? scenes[0];
+  const exEp = data.episodes.find((e: Json) => e.scenes.includes(ex));
+  const after = shown.scenes[ex.id];
+  const used = new Set<string>((ex.solution as string[][]).flat());
+  const chips = (ex.cards as string[]).map((c) => lpChip(c, used.has(c))).join("");
+  // The ship after it: every pod in the last `kubectl get pods`.
+  const rows = after.console as [string, string][];
+  const head = rows.map(([t]) => t).lastIndexOf("$ kubectl get pods");
+  const pods: string[] = [];
+  for (const [text, kind] of rows.slice(head + 2)) {
+    if (kind === "prompt") break;
+    const [name, ready, status] = text.trim().split(/\s+/);
+    const ok = ready?.startsWith(ready.split("/")[1]) && status === "Running";
+    pods.push(`<li${ok ? "" : ' class="lp-off"'}><b>${esc(name)}</b><span>${esc(ready)} ${esc(status)}</span></li>`);
+  }
+
+  const steps = [
+    ["Read what's wanted", "Every scene has somebody who needs the ship a certain way: five of the band, all on band:disco, ready, on the promenade deck. It's written on the ship, under the decks."],
+    ["Put chips on the clipboard", "Each chip is one line of a manifest: its kind, a name, how many, the image. No typing, and the YAML on the clipboard is exactly what's handed in."],
+    ["Apply it", "kubectl apply answers word for word as the real one does: created, configured, unchanged, or the error. Then the ship changes, deck by deck, as pods are scheduled, start and come ready."],
+    ["Or rewind", "Nothing is put back between applies, as on a real cluster. Rewind puts the ship and the clipboard back as the scene found them, for free. Fewer applies is better, and a scene done in the fewest earns a star."],
+  ];
+  const stepHtml = steps.map(([h, p], i) => `<li><span class="lp-step">${i + 1}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join("");
+
+  const episodes = data.episodes.map((e: Json) => {
+    const ids: string[] = [];
+    for (const s of e.scenes) if (s.card && !ids.includes(s.card)) ids.push(s.card);
+    const pages = ids.map((id) => {
+      const card = data.cards[id];
+      const demo = shown.cards[id];
+      const show = demo ? `<div class="lp-demo">${demo.yaml ? `<pre>${lpYaml(demo.yaml)}</pre>` : ""}<pre class="lp-logs">${lpConsole(demo.console)}</pre></div>` : "";
+      const note = card.note ? ` <i>${esc(card.note)}</i>` : "";
+      return `<figure class="lp-card"><figcaption>${esc(card.title)}</figcaption>${show}<p>${esc(card.text)}${note}</p></figure>`;
+    }).join("");
+    const [shot, alt] = LP_SHOTS[e.id] ?? ["title.png", LP_ALT];
+    return `
+    <li class="lp-episode">
+      <img class="lp-shot" src="${img}${shot}" alt="${esc(alt)}" width="960" height="540" loading="lazy">
+      <div class="lp-episode-copy">
+        <p class="lp-num">Day ${e.id} · ${e.scenes.length} scenes</p>
+        <h3>${esc(e.title)}</h3>
+        <p class="lp-lesson">${esc(e.lesson)}</p>
+        <div class="lp-cards">${pages}</div>
+      </div>
+    </li>`;
+  }).join("");
+
+  const cast = LP_CAST.map(([id, name, about]) =>
+    `<li><img src="${img}cast_${id}.png" alt="${esc(name)}" width="192" height="192" loading="lazy"><div><b>${esc(name)}</b><p>${esc(about)}</p></div></li>`).join("");
+
+  const body = `
+<section class="lp-hero">
+  <div class="lp-hero-copy">
+    <p class="lp-kicker">a dunder_quest game · learn Kubernetes</p>
+    <h1>The <span>Love Pod</span></h1>
+    <p class="lp-lede">Every Saturday at five she sails: the MV Desired State. Two thousand guests, one band, one bar, one doctor, and a captain who has never once raised his voice. You're the new assistant cruise director, and this is your clipboard. On this ship, nothing happens unless somebody writes it down.</p>
+    <p class="lp-actions"><a class="lp-btn" href="play/">Play in your browser</a><a class="lp-more" href="#episodes">The five days at sea →</a></p>
+    ${resumePanel("pod", "lp-btn lp-btn-small")}
+    <p class="lp-fine">Free. No typing: every manifest is made from chips, and the YAML on the clipboard is exactly what's applied.</p>
+  </div>
+  <img class="lp-shot" src="${img}title.png" alt="${esc(LP_ALT)}" width="960" height="540">
+</section>
+
+<section class="lp-section" id="how">
+  <h2>How it plays</h2>
+  <p><b>Kubernetes</b> runs programs across a fleet of machines, and it works the other way round from giving orders. You don't say "start three of these". You write down how things should be (three of the band, on this image, behind this name), hand it in with <code>kubectl apply</code>, and it closes the gap between what's written and what's there, and keeps closing it, whatever goes overboard. A <b>pod</b> is somebody aboard to do a job. The ship is yours: every apply changes it, and it stays changed.</p>
+  <div class="lp-scene">
+    <div class="lp-ship"><h3>The ship</h3><ul>${pods.join("")}</ul><p class="lp-wanted"><b>WANTED</b>${(ex.want as string[]).map(esc).join("<br>")}</p></div>
+    <div class="lp-clip"><h3>Clipboard</h3><pre>${lpYaml(after.yaml)}</pre></div>
+    <div class="lp-console"><h3>Console</h3><pre>${lpConsole(after.console)}</pre></div>
+    <p class="lp-desk" aria-label="The chips on the desk">${chips}</p>
+  </div>
+  <p class="lp-caption">A scene from day ${exEp.id}, ${esc(exEp.title)}: “${esc(ex.brief.text)}” The highlighted chip is the one line that changes. Hand in the misspelt clipboard again and Kubernetes says <code>unchanged</code>, because that's what it already has.</p>
+  <ol class="lp-steps">${stepHtml}</ol>
+</section>
+
+<section class="lp-section" id="story">
+  <h2>Never heard of Kubernetes? It starts there</h2>
+  <p>A first game opens on a prologue that says what Kubernetes is and what a pod is, with a real <code>kubectl apply</code> on the console as it's told. Every new idea arrives as a page of the Cruise Director's Handbook, with the manifest and what Kubernetes says to it, and every line of dialogue is voiced.</p>
+  <div class="lp-pair">
+    <img class="lp-shot" src="${img}intro.png" alt="The prologue: Coral with her clipboard, beside a console where kubectl apply has just made a pod called crooner" width="960" height="540" loading="lazy">
+    <img class="lp-shot" src="${img}card.png" alt="A page of the Cruise Director's Handbook: a Deployment of three, and the ReplicaSet and pods it makes" width="960" height="540" loading="lazy">
+  </div>
+</section>
+
+<section class="lp-section" id="episodes">
+  <h2>Five days at sea</h2>
+  <p class="lp-intro">From one crooner's pod to five of the band on the one deck the storm left open, checked at the door. These are the pages the game teaches from, and every clipboard and console beside them is what the game's Kubernetes makes of them.</p>
+  <ol class="lp-episodes">${episodes}
+  </ol>
+</section>
+
+<section class="lp-section lp-real" id="real">
+  <h2>It's real Kubernetes</h2>
+  <p>The chips only write YAML. What answers it in the game is a model of Kubernetes written for it: pods, Deployments and their ReplicaSets, Services, ConfigMaps and Secrets on two decks, with a scheduler, readiness probes and a Deployment controller that does the real one's arithmetic, so a rollout that sticks sticks where a real one does. On every change to the game, a script hands every clipboard every scene's chips can make, and every page of the handbook, to a real cluster with two worker nodes labelled as the decks. It fails if the two disagree on a line <code>kubectl apply</code> prints, a pod, a ReplicaSet, what a Service answers, or the deck a pod lands on.</p>
+  <p>Two things are trimmed to fit the console, and the handbook says so: <code>kubectl get pods</code> shows three of its five columns, and <code>get deployments</code> and <code>get replicasets</code> four of their five, without the age. The names Kubernetes makes up, a ReplicaSet's hash and a pod's last five letters, are made up in the game too.</p>
+</section>
+
+<section class="lp-section" id="cast">
+  <h2>The crew</h2>
+  <ul class="lp-cast">${cast}</ul>
+</section>
+
+<section class="lp-section" id="small">
+  <p class="lp-fine">The Love Pod is an affectionate spoof of the late-1970s television romance anthology set on a cruise ship. The names, the ship, the jokes, the art and the music are its own, and it isn't affiliated with or endorsed by anyone who made the shows it winks at. Kubernetes is a trademark of The Linux Foundation; this game is a fan's way of teaching it, and isn't affiliated with or endorsed by them either.</p>
+</section>
+`;
+  return lpPage(body, prefix);
+}
+
+function lpPage(body: string, prefix: string): string {
+  const title = `${LP_NAME} · Dunder Quest`;
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${esc(LP_DESC)}">
+${headTags(title, LP_DESC, "pod/", "pod.png", LP_ALT)}
+<link rel="icon" href="${prefix}static/img/pod/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${prefix}static/pod.css">
+</head>
+<body class="lp">
+<a class="skip" href="#main">Skip to content</a>
+<header class="lp-bar">
+  <a class="lp-brand" href="./">The Love Pod</a>
+  <nav aria-label="${LP_NAME}"><a href="#how">How it plays</a><a href="#episodes">Five days at sea</a><a href="#real">Real Kubernetes</a><a href="${prefix}">All games</a></nav>
+  <a class="lp-btn lp-btn-small" href="play/">Play</a>
+</header>
+<main id="main">
+${body}
+</main>
+<footer class="lp-foot">
+  <p>The Love Pod. One ship, five days at sea, and a clipboard that says how it should be.</p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${prefix}shell/">Yes, Shell!, the shell game</a> · <a href="${prefix}nothing/">A Game About Nothing, the HTTP game</a> · <a href="${prefix}who/">Docker Who, the Docker game</a> · <a href="${prefix}grid/">Grid Designs, the CSS game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/pod">Source on GitHub</a> · <a href="${prefix}feedback/?game=pod">Feedback</a></p>
+</footer>
 ${RESUME_JS}
 </body>
 </html>
@@ -4503,7 +4720,7 @@ async function main(): Promise<void> {
   const tag: Record<string, (index: string) => void> = {
     "--play": tagPlayPage,
     "--flatmates": tagFlatmatesPage, "--curb": tagCurbPage, "--prince": tagPrincePage,
-    "--lieutenant": tagLieutenantPage, "--greedy": tagGreedyPage, "--shell": tagShellPage, "--nothing": tagNothingPage, "--who": tagWhoPage, "--grid": tagGridPage,
+    "--lieutenant": tagLieutenantPage, "--greedy": tagGreedyPage, "--shell": tagShellPage, "--nothing": tagNothingPage, "--who": tagWhoPage, "--grid": tagGridPage, "--pod": tagPodPage,
   };
   if (args[0] in tag) {
     tag[args[0]](args[1]);
@@ -4534,7 +4751,8 @@ async function main(): Promise<void> {
   copyFileSync(join(NOTHING, "assets", "fonts", "Righteous.ttf"), join(statics, "fonts", "Righteous.ttf")); // the HTTP game's titles, for nothing.css
   copyFileSync(join(WHO, "assets", "fonts", "Audiowide.ttf"), join(statics, "fonts", "Audiowide.ttf")); // the Docker game's titles, for who.css
   copyFileSync(join(GRID, "assets", "fonts", "JosefinSans.ttf"), join(statics, "fonts", "JosefinSans.ttf")); // the CSS game's titles, for grid.css
-  for (const [game, folder] of [[CURB, "curb"], [FLATMATES, "flatmates"], [PRINCE, "prince"], [LIEUTENANT, "lieutenant"], [GREEDY, "greedy"], [SHELL, "shell"], [NOTHING, "nothing"], [WHO, "who"], [GRID, "grid"]]) { // their icons, for the brand kit and the tab
+  copyFileSync(join(POD, "assets", "fonts", "Pacifico.ttf"), join(statics, "fonts", "Pacifico.ttf")); // the Kubernetes game's titles, for pod.css
+  for (const [game, folder] of [[CURB, "curb"], [FLATMATES, "flatmates"], [PRINCE, "prince"], [LIEUTENANT, "lieutenant"], [GREEDY, "greedy"], [SHELL, "shell"], [NOTHING, "nothing"], [WHO, "who"], [GRID, "grid"], [POD, "pod"]]) { // their icons, for the brand kit and the tab
     copyFileSync(join(game, "icon.svg"), join(statics, "img", folder, "icon.svg"));
   }
 
@@ -4564,6 +4782,7 @@ async function main(): Promise<void> {
   write(join(out, "nothing", "index.html"), buildNothing("../"));
   write(join(out, "who", "index.html"), buildWho("../"));
   write(join(out, "grid", "index.html"), buildGrid("../"));
+  write(join(out, "pod", "index.html"), buildPod("../"));
   write(join(out, "leaderboards", "index.html"), buildLeaderboards("../"));
   write(join(out, "me", "index.html"), buildMe("../"));
   write(join(out, "privacy", "index.html"), buildPrivacy("../"));

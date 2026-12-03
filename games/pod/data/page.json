@@ -1,0 +1,1194 @@
+{
+ "cards": {
+  "configmap": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "configmap/menu created",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: v1\nkind: ConfigMap\nmetadata: {name: menu}\ndata: {special: lobster}\n"
+  },
+  "decks": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "deployment.apps/band created",
+     "out"
+    ],
+    [
+     "$ kubectl get pods",
+     "prompt"
+    ],
+    [
+     "NAME                   READY   STATUS",
+     "out"
+    ],
+    [
+     "band-5hh998jdr-26b46   1/1     Running",
+     "out"
+    ],
+    [
+     "band-5hh998jdr-bxxm2   1/1     Running",
+     "out"
+    ],
+    [
+     "band-5hh998jdr-gbjwn   1/1     Running",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: band}\nspec:\n  replicas: 3\n  selector: {matchLabels: {app: band}}\n  template:\n    metadata: {labels: {app: band}}\n    spec:\n      nodeSelector: {deck: promenade}\n      containers:\n      - name: band\n        image: band:swing\n"
+  },
+  "deployment": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "deployment.apps/band created",
+     "out"
+    ],
+    [
+     "$ kubectl get pods",
+     "prompt"
+    ],
+    [
+     "NAME                    READY   STATUS",
+     "out"
+    ],
+    [
+     "band-6tflhxnng4-26b46   1/1     Running",
+     "out"
+    ],
+    [
+     "band-6tflhxnng4-bxxm2   1/1     Running",
+     "out"
+    ],
+    [
+     "band-6tflhxnng4-gbjwn   1/1     Running",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: band}\nspec:\n  replicas: 3\n  selector: {matchLabels: {app: band}}\n  template:\n    metadata: {labels: {app: band}}\n    spec:\n      containers:\n      - name: band\n        image: band:swing\n"
+  },
+  "dns": {
+   "console": [
+    [
+     "$ kubectl exec guest -- wget -qO- harp",
+     "prompt"
+    ],
+    [
+     "wget: bad address 'harp'",
+     "bad"
+    ],
+    [
+     "command terminated with exit code 1",
+     "bad"
+    ]
+   ],
+   "yaml": ""
+  },
+  "labels": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "The Deployment \"harp\" is invalid: spec.template.metadata.labels: Invalid value: {\"app\":\"harps\"}: `selector` does not match template `labels`",
+     "bad"
+    ]
+   ],
+   "yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: harp}\nspec:\n  replicas: 2\n  selector: {matchLabels: {app: harp}}\n  template:\n    metadata: {labels: {app: harps}}\n    spec:\n      containers:\n      - name: harp\n        image: harp:1\n"
+  },
+  "pod": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "pod/crooner created",
+     "out"
+    ],
+    [
+     "$ kubectl get pods",
+     "prompt"
+    ],
+    [
+     "NAME      READY   STATUS",
+     "out"
+    ],
+    [
+     "crooner   1/1     Running",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: v1\nkind: Pod\nmetadata: {name: crooner}\nspec:\n  containers:\n  - name: crooner\n    image: crooner:1\n"
+  },
+  "readiness": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "deployment.apps/band created",
+     "out"
+    ],
+    [
+     "$ kubectl get pods",
+     "prompt"
+    ],
+    [
+     "NAME                   READY   STATUS",
+     "out"
+    ],
+    [
+     "band-k6blds5fl-26b46   0/1     Running",
+     "out"
+    ],
+    [
+     "band-k6blds5fl-bxxm2   0/1     Running",
+     "out"
+    ],
+    [
+     "band-k6blds5fl-gbjwn   0/1     Running",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: band}\nspec:\n  replicas: 3\n  selector: {matchLabels: {app: band}}\n  template:\n    metadata: {labels: {app: band}}\n    spec:\n      containers:\n      - name: band\n        image: band:swing\n        readinessProbe:\n          tcpSocket: {port: 80}\n"
+  },
+  "relabel": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "service/bar created",
+     "out"
+    ],
+    [
+     "$ kubectl exec guest -- wget -qO- bar",
+     "prompt"
+    ],
+    [
+     "wget: can't connect to remote host (10.96.150.116): Connection refused",
+     "bad"
+    ],
+    [
+     "command terminated with exit code 1",
+     "bad"
+    ]
+   ],
+   "yaml": "apiVersion: v1\nkind: Service\nmetadata: {name: bar}\nspec:\n  selector: {app: band}\n  ports: [{port: 80, targetPort: 8080}]\n"
+  },
+  "requests": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "deployment.apps/choir created",
+     "out"
+    ],
+    [
+     "$ kubectl get pods",
+     "prompt"
+    ],
+    [
+     "NAME                     READY   STATUS",
+     "out"
+    ],
+    [
+     "choir-cb62rwrlcm-26b46   0/1     Pending",
+     "out"
+    ],
+    [
+     "choir-cb62rwrlcm-gbjwn   0/1     Pending",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: choir}\nspec:\n  replicas: 2\n  selector: {matchLabels: {app: choir}}\n  template:\n    metadata: {labels: {app: choir}}\n    spec:\n      containers:\n      - name: choir\n        image: choir:1\n        resources:\n          requests: {cpu: 64}\n"
+  },
+  "restart": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "configmap/menu configured",
+     "out"
+    ],
+    [
+     "$ kubectl exec guest -- wget -qO- galley",
+     "prompt"
+    ],
+    [
+     "lobster",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: v1\nkind: ConfigMap\nmetadata: {name: menu}\ndata: {special: haddock}\n"
+  },
+  "rollback": {
+   "console": [
+    [
+     "$ kubectl get replicasets",
+     "prompt"
+    ],
+    [
+     "NAME              DESIRED   CURRENT   READY",
+     "out"
+    ],
+    [
+     "band-6tflhxnng4   0         0         0",
+     "out"
+    ],
+    [
+     "band-tgzzxjz69m   3         3         3",
+     "out"
+    ]
+   ],
+   "yaml": ""
+  },
+  "rollout": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "deployment.apps/band configured",
+     "out"
+    ],
+    [
+     "$ kubectl get pods",
+     "prompt"
+    ],
+    [
+     "NAME                    READY   STATUS",
+     "out"
+    ],
+    [
+     "band-tgzzxjz69m-hwb68   1/1     Running",
+     "out"
+    ],
+    [
+     "band-tgzzxjz69m-jbqhs   1/1     Running",
+     "out"
+    ],
+    [
+     "band-tgzzxjz69m-xfbxc   1/1     Running",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: band}\nspec:\n  replicas: 3\n  selector: {matchLabels: {app: band}}\n  template:\n    metadata: {labels: {app: band}}\n    spec:\n      containers:\n      - name: band\n        image: band:disco\n"
+  },
+  "secret": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "Error from server (BadRequest): error when creating \"clipboard.yaml\": Secret in version \"v1\" cannot be handled as a Secret: illegal base64 data at input byte 4",
+     "bad"
+    ]
+   ],
+   "yaml": "apiVersion: v1\nkind: Secret\nmetadata: {name: safe}\ndata: {ring: pearl}\n"
+  },
+  "secretenv": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "deployment.apps/purser created",
+     "out"
+    ],
+    [
+     "$ kubectl exec deploy/purser -- printenv code",
+     "prompt"
+    ],
+    [
+     "anchor",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: purser}\nspec:\n  replicas: 1\n  selector: {matchLabels: {app: purser}}\n  template:\n    metadata: {labels: {app: purser}}\n    spec:\n      containers:\n      - name: purser\n        image: guest:1\n        envFrom:\n        - secretRef: {name: locker}\n"
+  },
+  "selfheal": {
+   "console": [
+    [
+     "$ kubectl delete pod band-6tflhxnng4-26b46",
+     "prompt"
+    ],
+    [
+     "pod \"band-6tflhxnng4-26b46\" deleted from default namespace",
+     "out"
+    ],
+    [
+     "$ kubectl get pods",
+     "prompt"
+    ],
+    [
+     "NAME                    READY   STATUS",
+     "out"
+    ],
+    [
+     "band-6tflhxnng4-bxxm2   1/1     Running",
+     "out"
+    ],
+    [
+     "band-6tflhxnng4-gbjwn   1/1     Running",
+     "out"
+    ],
+    [
+     "band-6tflhxnng4-p9fmq   1/1     Running",
+     "out"
+    ],
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "deployment.apps/band unchanged",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: band}\nspec:\n  replicas: 3\n  selector: {matchLabels: {app: band}}\n  template:\n    metadata: {labels: {app: band}}\n    spec:\n      containers:\n      - name: band\n        image: band:swing\n"
+  },
+  "service": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "service/bar created",
+     "out"
+    ],
+    [
+     "$ kubectl exec guest -- wget -qO- bar",
+     "prompt"
+    ],
+    [
+     "swing",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: v1\nkind: Service\nmetadata: {name: bar}\nspec:\n  selector: {app: band}\n  ports: [{port: 80, targetPort: 8080}]\n"
+  },
+  "storm": {
+   "console": [
+    [
+     "# a storm: the lido deck closes",
+     "note"
+    ],
+    [
+     "$ kubectl get pods",
+     "prompt"
+    ],
+    [
+     "NAME                   READY   STATUS",
+     "out"
+    ],
+    [
+     "band-krjnz64sr-2scfz   0/1     Pending",
+     "out"
+    ],
+    [
+     "band-krjnz64sr-p9fmq   0/1     Pending",
+     "out"
+    ],
+    [
+     "band-krjnz64sr-rqftm   0/1     Pending",
+     "out"
+    ]
+   ],
+   "yaml": ""
+  },
+  "stuck": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "deployment.apps/band configured",
+     "out"
+    ],
+    [
+     "$ kubectl get pods",
+     "prompt"
+    ],
+    [
+     "NAME                    READY   STATUS",
+     "out"
+    ],
+    [
+     "band-6tflhxnng4-26b46   1/1     Running",
+     "out"
+    ],
+    [
+     "band-6tflhxnng4-bxxm2   1/1     Running",
+     "out"
+    ],
+    [
+     "band-6tflhxnng4-gbjwn   1/1     Running",
+     "out"
+    ],
+    [
+     "band-mlf89jxgc-jbqhs    0/1     ImagePullBackOff",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: band}\nspec:\n  replicas: 3\n  selector: {matchLabels: {app: band}}\n  template:\n    metadata: {labels: {app: band}}\n    spec:\n      containers:\n      - name: band\n        image: band:disko\n"
+  },
+  "together": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "deployment.apps/band configured",
+     "out"
+    ],
+    [
+     "$ kubectl get replicasets",
+     "prompt"
+    ],
+    [
+     "NAME              DESIRED   CURRENT   READY",
+     "out"
+    ],
+    [
+     "band-6tflhxnng4   0         0         0",
+     "out"
+    ],
+    [
+     "band-tgzzxjz69m   5         5         5",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: band}\nspec:\n  replicas: 5\n  selector: {matchLabels: {app: band}}\n  template:\n    metadata: {labels: {app: band}}\n    spec:\n      containers:\n      - name: band\n        image: band:disco\n"
+  },
+  "zero": {
+   "console": [
+    [
+     "$ kubectl get deployments",
+     "prompt"
+    ],
+    [
+     "NAME   READY   UP-TO-DATE   AVAILABLE",
+     "out"
+    ],
+    [
+     "band   3/3     3            3",
+     "out"
+    ]
+   ],
+   "yaml": ""
+  }
+ },
+ "scenes": {
+  "1a": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "pod/crooner created",
+     "out"
+    ],
+    [
+     "$ kubectl get pods",
+     "prompt"
+    ],
+    [
+     "NAME      READY   STATUS",
+     "out"
+    ],
+    [
+     "crooner   1/1     Running",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: v1\nkind: Pod\nmetadata: {name: crooner}\nspec:\n  containers:\n  - name: crooner\n    image: crooner:1\n"
+  },
+  "1b": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "deployment.apps/band created",
+     "out"
+    ],
+    [
+     "$ kubectl get pods",
+     "prompt"
+    ],
+    [
+     "NAME                    READY   STATUS",
+     "out"
+    ],
+    [
+     "band-6tflhxnng4-bxxm2   1/1     Running",
+     "out"
+    ],
+    [
+     "band-6tflhxnng4-gbjwn   1/1     Running",
+     "out"
+    ],
+    [
+     "band-6tflhxnng4-p9fmq   1/1     Running",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: band}\nspec:\n  replicas: 3\n  selector: {matchLabels: {app: band}}\n  template:\n    metadata: {labels: {app: band}}\n    spec:\n      containers:\n      - name: band\n        image: band:swing\n"
+  },
+  "1c": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "deployment.apps/band configured",
+     "out"
+    ],
+    [
+     "$ kubectl get pods",
+     "prompt"
+    ],
+    [
+     "NAME                    READY   STATUS",
+     "out"
+    ],
+    [
+     "band-6tflhxnng4-2scfz   1/1     Running",
+     "out"
+    ],
+    [
+     "band-6tflhxnng4-bxxm2   1/1     Running",
+     "out"
+    ],
+    [
+     "band-6tflhxnng4-gbjwn   1/1     Running",
+     "out"
+    ],
+    [
+     "band-6tflhxnng4-p9fmq   1/1     Running",
+     "out"
+    ],
+    [
+     "band-6tflhxnng4-rqftm   1/1     Running",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: band}\nspec:\n  replicas: 5\n  selector: {matchLabels: {app: band}}\n  template:\n    metadata: {labels: {app: band}}\n    spec:\n      containers:\n      - name: band\n        image: band:swing\n"
+  },
+  "1d": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "deployment.apps/band configured",
+     "out"
+    ],
+    [
+     "$ kubectl get pods",
+     "prompt"
+    ],
+    [
+     "No resources found in default namespace.",
+     "note"
+    ],
+    [
+     "$ kubectl get deployments",
+     "prompt"
+    ],
+    [
+     "NAME   READY   UP-TO-DATE   AVAILABLE",
+     "out"
+    ],
+    [
+     "band   0/0     0            0",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: band}\nspec:\n  replicas: 0\n  selector: {matchLabels: {app: band}}\n  template:\n    metadata: {labels: {app: band}}\n    spec:\n      containers:\n      - name: band\n        image: band:swing\n"
+  },
+  "2a": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "deployment.apps/harp created",
+     "out"
+    ],
+    [
+     "$ kubectl get pods",
+     "prompt"
+    ],
+    [
+     "NAME                    READY   STATUS",
+     "out"
+    ],
+    [
+     "harp-rkh4lbbhns-26b46   1/1     Running",
+     "out"
+    ],
+    [
+     "harp-rkh4lbbhns-gbjwn   1/1     Running",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: harp}\nspec:\n  replicas: 2\n  selector: {matchLabels: {app: harp}}\n  template:\n    metadata: {labels: {app: harp}}\n    spec:\n      containers:\n      - name: harp\n        image: harp:1\n"
+  },
+  "2b": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "service/bar created",
+     "out"
+    ],
+    [
+     "$ kubectl exec guest -- wget -qO- bar",
+     "prompt"
+    ],
+    [
+     "swing",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: v1\nkind: Service\nmetadata: {name: bar}\nspec:\n  selector: {app: band}\n  ports: [{port: 80, targetPort: 8080}]\n"
+  },
+  "2c": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "pod/crooner configured",
+     "out"
+    ],
+    [
+     "$ kubectl exec guest -- wget -qO- stage",
+     "prompt"
+    ],
+    [
+     "crooning",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: v1\nkind: Pod\nmetadata:\n  name: crooner\n  labels: {app: singer}\nspec:\n  containers:\n  - name: crooner\n    image: crooner:1\n"
+  },
+  "2d": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "service/harp created",
+     "out"
+    ],
+    [
+     "$ kubectl exec dolly -- wget -qO- harp",
+     "prompt"
+    ],
+    [
+     "harp",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: v1\nkind: Service\nmetadata: {name: harp}\nspec:\n  selector: {app: harp}\n  ports: [{port: 80, targetPort: 8080}]\n"
+  },
+  "3a": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "deployment.apps/band configured",
+     "out"
+    ],
+    [
+     "$ kubectl get pods",
+     "prompt"
+    ],
+    [
+     "NAME                    READY   STATUS",
+     "out"
+    ],
+    [
+     "band-tgzzxjz69m-6nzdr   1/1     Running",
+     "out"
+    ],
+    [
+     "band-tgzzxjz69m-b478p   1/1     Running",
+     "out"
+    ],
+    [
+     "band-tgzzxjz69m-xfbxc   1/1     Running",
+     "out"
+    ],
+    [
+     "guest                   1/1     Running",
+     "out"
+    ],
+    [
+     "$ kubectl exec guest -- wget -qO- bar",
+     "prompt"
+    ],
+    [
+     "disco",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: band}\nspec:\n  replicas: 3\n  selector: {matchLabels: {app: band}}\n  template:\n    metadata: {labels: {app: band}}\n    spec:\n      containers:\n      - name: band\n        image: band:disco\n"
+  },
+  "3b": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "deployment.apps/band configured",
+     "out"
+    ],
+    [
+     "$ kubectl get pods",
+     "prompt"
+    ],
+    [
+     "NAME                    READY   STATUS",
+     "out"
+    ],
+    [
+     "band-tgzzxjz69m-2knbw   1/1     Running",
+     "out"
+    ],
+    [
+     "band-tgzzxjz69m-6pccg   1/1     Running",
+     "out"
+    ],
+    [
+     "band-tgzzxjz69m-hznrr   1/1     Running",
+     "out"
+    ],
+    [
+     "guest                   1/1     Running",
+     "out"
+    ],
+    [
+     "$ kubectl exec guest -- wget -qO- bar",
+     "prompt"
+    ],
+    [
+     "disco",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: band}\nspec:\n  replicas: 3\n  selector: {matchLabels: {app: band}}\n  template:\n    metadata: {labels: {app: band}}\n    spec:\n      containers:\n      - name: band\n        image: band:disco\n"
+  },
+  "3c": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "deployment.apps/band configured",
+     "out"
+    ],
+    [
+     "$ kubectl get replicasets",
+     "prompt"
+    ],
+    [
+     "NAME              DESIRED   CURRENT   READY",
+     "out"
+    ],
+    [
+     "band-6tflhxnng4   3         3         3",
+     "out"
+    ],
+    [
+     "band-tgzzxjz69m   0         0         0",
+     "out"
+    ],
+    [
+     "$ kubectl exec guest -- wget -qO- bar",
+     "prompt"
+    ],
+    [
+     "swing",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: band}\nspec:\n  replicas: 3\n  selector: {matchLabels: {app: band}}\n  template:\n    metadata: {labels: {app: band}}\n    spec:\n      containers:\n      - name: band\n        image: band:swing\n"
+  },
+  "3d": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "deployment.apps/band configured",
+     "out"
+    ],
+    [
+     "$ kubectl get pods",
+     "prompt"
+    ],
+    [
+     "NAME                    READY   STATUS",
+     "out"
+    ],
+    [
+     "band-tgzzxjz69m-6nzdr   1/1     Running",
+     "out"
+    ],
+    [
+     "band-tgzzxjz69m-9s54q   1/1     Running",
+     "out"
+    ],
+    [
+     "band-tgzzxjz69m-cphhq   1/1     Running",
+     "out"
+    ],
+    [
+     "band-tgzzxjz69m-w2tmg   1/1     Running",
+     "out"
+    ],
+    [
+     "band-tgzzxjz69m-z98hz   1/1     Running",
+     "out"
+    ],
+    [
+     "guest                   1/1     Running",
+     "out"
+    ],
+    [
+     "$ kubectl exec guest -- wget -qO- bar",
+     "prompt"
+    ],
+    [
+     "disco",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: band}\nspec:\n  replicas: 5\n  selector: {matchLabels: {app: band}}\n  template:\n    metadata: {labels: {app: band}}\n    spec:\n      containers:\n      - name: band\n        image: band:disco\n"
+  },
+  "4a": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "configmap/menu created",
+     "out"
+    ],
+    [
+     "$ kubectl get pods",
+     "prompt"
+    ],
+    [
+     "NAME                   READY   STATUS",
+     "out"
+    ],
+    [
+     "chef-kf7bwp7qt-26b46   1/1     Running",
+     "out"
+    ],
+    [
+     "guest                  1/1     Running",
+     "out"
+    ],
+    [
+     "$ kubectl exec guest -- wget -qO- galley",
+     "prompt"
+    ],
+    [
+     "lobster",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: v1\nkind: ConfigMap\nmetadata: {name: menu}\ndata: {special: lobster}\n"
+  },
+  "4b": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "configmap/menu configured",
+     "out"
+    ],
+    [
+     "deployment.apps/chef configured",
+     "out"
+    ],
+    [
+     "$ kubectl exec guest -- wget -qO- galley",
+     "prompt"
+    ],
+    [
+     "haddock",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: v1\nkind: ConfigMap\nmetadata: {name: menu}\ndata: {special: haddock}\n---\napiVersion: apps/v1\nkind: Deployment\nmetadata: {name: chef}\nspec:\n  replicas: 1\n  selector: {matchLabels: {app: chef}}\n  template:\n    metadata:\n      labels: {app: chef}\n      annotations: {menu: v2}\n    spec:\n      containers:\n      - name: chef\n        image: chef:1\n        envFrom:\n        - configMapRef: {name: menu}\n"
+  },
+  "4c": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "secret/safe created",
+     "out"
+    ],
+    [
+     "$ kubectl get secret safe -o jsonpath={.data.ring}",
+     "prompt"
+    ],
+    [
+     "cGVhcmw=",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: v1\nkind: Secret\nmetadata: {name: safe}\nstringData: {ring: pearl}\n"
+  },
+  "4d": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "deployment.apps/morty created",
+     "out"
+    ],
+    [
+     "$ kubectl get pods",
+     "prompt"
+    ],
+    [
+     "NAME                    READY   STATUS",
+     "out"
+    ],
+    [
+     "morty-rw77kxdt8-gbjwn   1/1     Running",
+     "out"
+    ],
+    [
+     "$ kubectl exec deploy/morty -- printenv ring",
+     "prompt"
+    ],
+    [
+     "pearl",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: morty}\nspec:\n  replicas: 1\n  selector: {matchLabels: {app: morty}}\n  template:\n    metadata: {labels: {app: morty}}\n    spec:\n      containers:\n      - name: morty\n        image: guest:1\n        envFrom:\n        - secretRef: {name: safe}\n"
+  },
+  "5a": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "deployment.apps/band configured",
+     "out"
+    ],
+    [
+     "$ kubectl get pods",
+     "prompt"
+    ],
+    [
+     "NAME                   READY   STATUS",
+     "out"
+    ],
+    [
+     "band-sq42c4hzx-6nzdr   1/1     Running",
+     "out"
+    ],
+    [
+     "band-sq42c4hzx-b478p   1/1     Running",
+     "out"
+    ],
+    [
+     "band-sq42c4hzx-xfbxc   1/1     Running",
+     "out"
+    ],
+    [
+     "guest                  1/1     Running",
+     "out"
+    ],
+    [
+     "$ kubectl exec guest -- wget -qO- bar",
+     "prompt"
+    ],
+    [
+     "swing",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: band}\nspec:\n  replicas: 3\n  selector: {matchLabels: {app: band}}\n  template:\n    metadata: {labels: {app: band}}\n    spec:\n      containers:\n      - name: band\n        image: band:swing\n        readinessProbe:\n          tcpSocket: {port: 8080}\n"
+  },
+  "5b": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "deployment.apps/choir configured",
+     "out"
+    ],
+    [
+     "$ kubectl get pods",
+     "prompt"
+    ],
+    [
+     "NAME                    READY   STATUS",
+     "out"
+    ],
+    [
+     "choir-gdpmxbdgx-jbqhs   1/1     Running",
+     "out"
+    ],
+    [
+     "choir-gdpmxbdgx-znmgt   1/1     Running",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: choir}\nspec:\n  replicas: 2\n  selector: {matchLabels: {app: choir}}\n  template:\n    metadata: {labels: {app: choir}}\n    spec:\n      containers:\n      - name: choir\n        image: choir:1\n        resources:\n          requests: {cpu: 100m}\n"
+  },
+  "5c": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "deployment.apps/band configured",
+     "out"
+    ],
+    [
+     "$ kubectl get pods",
+     "prompt"
+    ],
+    [
+     "NAME                   READY   STATUS",
+     "out"
+    ],
+    [
+     "band-5hh998jdr-6nzdr   1/1     Running",
+     "out"
+    ],
+    [
+     "band-5hh998jdr-b478p   1/1     Running",
+     "out"
+    ],
+    [
+     "band-5hh998jdr-xfbxc   1/1     Running",
+     "out"
+    ],
+    [
+     "guest                  1/1     Running",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: band}\nspec:\n  replicas: 3\n  selector: {matchLabels: {app: band}}\n  template:\n    metadata: {labels: {app: band}}\n    spec:\n      nodeSelector: {deck: promenade}\n      containers:\n      - name: band\n        image: band:swing\n"
+  },
+  "5d": {
+   "console": [
+    [
+     "$ kubectl apply -f clipboard.yaml",
+     "prompt"
+    ],
+    [
+     "deployment.apps/band configured",
+     "out"
+    ],
+    [
+     "$ kubectl get pods",
+     "prompt"
+    ],
+    [
+     "NAME                   READY   STATUS",
+     "out"
+    ],
+    [
+     "band-ndj727g77-455gx   1/1     Running",
+     "out"
+    ],
+    [
+     "band-ndj727g77-mqm5g   1/1     Running",
+     "out"
+    ],
+    [
+     "band-ndj727g77-n6qqd   1/1     Running",
+     "out"
+    ],
+    [
+     "band-ndj727g77-w2tmg   1/1     Running",
+     "out"
+    ],
+    [
+     "band-ndj727g77-z98hz   1/1     Running",
+     "out"
+    ],
+    [
+     "guest                  1/1     Running",
+     "out"
+    ],
+    [
+     "$ kubectl exec guest -- wget -qO- bar",
+     "prompt"
+    ],
+    [
+     "swing",
+     "out"
+    ]
+   ],
+   "yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata: {name: band}\nspec:\n  replicas: 5\n  selector: {matchLabels: {app: band}}\n  template:\n    metadata: {labels: {app: band}}\n    spec:\n      nodeSelector: {deck: promenade}\n      containers:\n      - name: band\n        image: band:swing\n        readinessProbe:\n          tcpSocket: {port: 8080}\n"
+  }
+ }
+}

@@ -31,7 +31,7 @@ export interface GameDef {
   levels: Level[];
 }
 
-export type GameKey = "curb" | "dunder-quest" | "flatmates" | "prince" | "lieutenant" | "greedy" | "shell" | "nothing" | "who" | "grid";
+export type GameKey = "curb" | "dunder-quest" | "flatmates" | "prince" | "lieutenant" | "greedy" | "shell" | "nothing" | "who" | "grid" | "pod";
 
 /** One entry per game: its name, the language it teaches, where it lives on
  * the site, the levels in the order they're played, and what it calls them. */
@@ -238,6 +238,29 @@ export const GAMES: Record<GameKey, GameDef> = {
       { id: 5, name: "The Fleet of the Root", lesson: "Networks: boxes that find boxes", max: 4 },
     ],
   },
+  pod: {
+    name: "The Love Pod",
+    short: "The Love Pod",
+    lang: "Kubernetes",
+    page: "/pod/",
+    play: "/pod/play/",
+    og: "pod.png",
+    unit: ["day", "days"],
+    accent: "#f99a33",
+    ink: "#08152b",
+    tag: "#LearnKubernetes",
+    // Fewest applies is the tiebreak: the game counts a try each time the clipboard is applied.
+    best: "tries",
+    // A star for every scene done at par, in the fewest applies it can be.
+    collectible: ["star", "stars"],
+    levels: [
+      { id: 1, name: "All Aboard", lesson: "Pods and Deployments", max: 4 },
+      { id: 2, name: "Table for Two", lesson: "Labels, selectors and Services", max: 4 },
+      { id: 3, name: "Disco Night", lesson: "Rolling updates and rollbacks", max: 4 },
+      { id: 4, name: "The Captain's Table", lesson: "ConfigMaps and Secrets", max: 4 },
+      { id: 5, name: "Doctor's Orders", lesson: "Probes, requests and nodes", max: 4 },
+    ],
+  },
   grid: {
     name: "Grid Designs",
     short: "Grid",
@@ -265,7 +288,7 @@ export const GAMES: Record<GameKey, GameDef> = {
 
 
 /** Game keys in the order the site shows them (Curb leads, as on the home page). */
-export const ORDER: GameKey[] = ["curb", "dunder-quest", "flatmates", "prince", "lieutenant", "greedy", "shell", "nothing", "who", "grid"];
+export const ORDER: GameKey[] = ["curb", "dunder-quest", "flatmates", "prince", "lieutenant", "greedy", "shell", "nothing", "who", "grid", "pod"];
 
 /** XP: a level is worth 100, finishing a game 400 more, a collectible 10. */
 export const XP = { level: 100, complete: 400, collectible: 10 };
@@ -359,11 +382,11 @@ export interface Summary {
   xp: number;
 }
 
-type StarGame = "greedy" | "shell" | "nothing" | "who" | "grid";
+type StarGame = "greedy" | "shell" | "nothing" | "who" | "grid" | "pod";
 type CurrentKey = "current_job" | "current_shift" | "current_episode";
 
 /** Where the games that keep a star count per level keep the level to carry on from. */
-const CURRENT: Record<StarGame, CurrentKey> = { greedy: "current_job", shell: "current_shift", nothing: "current_episode", who: "current_episode", grid: "current_episode" };
+const CURRENT: Record<StarGame, CurrentKey> = { greedy: "current_job", shell: "current_shift", nothing: "current_episode", who: "current_episode", grid: "current_episode", pod: "current_episode" };
 
 const isObj = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === "object" && !Array.isArray(v);
 const num = (v: unknown): number => (typeof v === "number" && Number.isFinite(v) ? v : Number.parseFloat(v as string));
@@ -491,10 +514,11 @@ export function normalize(game: string, raw: unknown): Save | null {
     case "shell":
     case "nothing":
     case "who":
-    case "grid": {
+    case "grid":
+    case "pod": {
       // The Lieutenant's shape, plus a star count per job, capped at its posters.
       // (Yes, Shell! keeps the same save, with shifts for jobs, and A Game
-      // About Nothing, Docker Who and Grid Designs with episodes.)
+      // About Nothing, Docker Who, Grid Designs and The Love Pod with episodes.)
       const at = CURRENT[game];
       const stars = idNumbers(game, save.stars, true);
       for (const l of GAMES[game].levels) if (stars[l.id] > l.max!) stars[l.id] = l.max!;
@@ -585,7 +609,8 @@ export function merge(game: string, a: unknown, b: unknown): Save | null {
     case "shell":
     case "nothing":
     case "who":
-    case "grid": {
+    case "grid":
+    case "pod": {
       const [p, q, at] = [x, y, ahead] as StarSave[];
       return normalize(game, {
         [CURRENT[game]]: at[CURRENT[game]],
@@ -650,7 +675,8 @@ export function summarize(game: string, raw: unknown): Summary {
     case "shell":
     case "nothing":
     case "who":
-    case "grid": {
+    case "grid":
+    case "pod": {
       const s = save as StarSave;
       cleared = s.cleared;
       for (const id of cleared) tries += s.tries[String(id)] || 0;
