@@ -81,6 +81,14 @@ Limits and loose ends:
 - Element refs change from one visit to the next, so find them fresh each time; the `find` phrases above are the ones that worked.
 - Never type a password or solve a CAPTCHA there, and don't touch other videos or the channel's settings.
 
+### From a terminal, through the YouTube Data API
+
+**The browser steps above stay the way to upload** (December 2026: Rob chose them over this route, because an unaudited API project can only upload private videos until YouTube's audit passes, which takes a while). This route is kept for when the project is audited: `scripts/youtube_upload.py <game>` (Python from mise, with `pip install google-api-python-client google-auth-oauthlib`), run from the repo root on the machine that holds the game's `trailer/out/`. It builds the site and reads the form from `brand/youtube/uploads.json`, which `site/build.ts` writes from the same `UPLOADS` list the brand kit's YouTube page shows, so the title, description, chapters and tags are the built ones; the settings are `UPLOAD_SETTINGS`' (Gaming, English, not made for kids, no altered or synthetic content). It checks the signed-in channel is @dunderquest, shows the form and asks before uploading, then does a resumable `videos.insert`, sets the thumbnail, adds the video to Trailers and the game's playlist (making either, public, if it's missing), waits for processing and prints the watch URL. `--dry-run` shows the form and probes the master without signing in.
+
+- **Credentials** live in `~/.config/dunder-quest/` (or `$DQ_YOUTUBE_DIR`), never in the repo: `youtube_client.json`, a *Desktop app* OAuth client from the Google Cloud project "Dunder Quest" (`dunder-quest`) with the YouTube Data API v3 enabled, and `youtube_token.json`, which the first run writes after a browser sign-in. Pick the @dunderquest channel there, not a personal one. Never print or commit either.
+- **The private lock.** YouTube keeps videos uploaded by an API project that hasn't passed its audit private, whatever the request asks; the script says so when it happens, and the video then has to be switched to Public by hand in Studio (or the project audited).
+- A cloud session can't run it: the masters and the sign-in are on Rob's machine.
+
 ## Drafting a LinkedIn post with a video
 
 An agent can set up a post in Rob's Chrome, video and all, and leave it for him to press Post. That's how the Git + SQL post was drafted (November 2026). **Never press Post, or anything that publishes, without Rob's approval.**
