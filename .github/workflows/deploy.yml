@@ -92,6 +92,15 @@ jobs:
       - name: Check A Game About Nothing against a real HTTP server
         run: GODOT="$HOME/.cache/godot-web/Godot_v4.7.2-stable_linux.x86_64" bash games/nothing/tests/check.sh
 
+      # Lays out every card every room's chips can make, every lesson card's
+      # and every prologue page's room, and thousands of random flex and grid
+      # rooms, with the game's own CSS engine, then opens every one of them in
+      # a real headless Chrome and demands the same box for every piece. Then
+      # the bot plays the prologue and every build, and every screen is
+      # checked for text that breaks out of its panel.
+      - name: Check Grid Designs against a real Chrome
+        run: GODOT="$HOME/.cache/godot-web/Godot_v4.7.2-stable_linux.x86_64" bash games/grid/tests/check.sh
+
       - name: Export the desktop builds
         run: bash scripts/export_desktop.sh
 

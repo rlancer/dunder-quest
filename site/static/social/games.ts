@@ -31,7 +31,7 @@ export interface GameDef {
   levels: Level[];
 }
 
-export type GameKey = "curb" | "dunder-quest" | "flatmates" | "prince" | "lieutenant" | "greedy" | "shell" | "nothing";
+export type GameKey = "curb" | "dunder-quest" | "flatmates" | "prince" | "lieutenant" | "greedy" | "shell" | "nothing" | "grid";
 
 /** One entry per game: its name, the language it teaches, where it lives on
  * the site, the levels in the order they're played, and what it calls them. */
@@ -215,11 +215,34 @@ export const GAMES: Record<GameKey, GameDef> = {
       { id: 5, name: "The Table Read", lesson: "Tokens: 401 and 403", max: 4 },
     ],
   },
+  grid: {
+    name: "Grid Designs",
+    short: "Grid",
+    lang: "CSS",
+    page: "/grid/",
+    play: "/grid/play/",
+    og: "grid.png",
+    unit: ["build", "builds"],
+    accent: "#e8822a",
+    ink: "#141b24",
+    tag: "#LearnCSS",
+    // Fewest inspections is the tiebreak: the game counts a try each time a card is signed off.
+    best: "tries",
+    // A star for every room signed off at par, with the fewest chips it can be.
+    collectible: ["star", "stars"],
+    levels: [
+      { id: 1, name: "Hastings: The Long Hall", lesson: "display: flex and its direction", max: 4 },
+      { id: 2, name: "Leeds: The Galley Kitchen", lesson: "justify-content", max: 4 },
+      { id: 3, name: "Devon: The Barn", lesson: "align-items, gap and align-self", max: 4 },
+      { id: 4, name: "Bristol: The Warehouse", lesson: "flex-grow, flex and flex-wrap", max: 4 },
+      { id: 5, name: "Cornwall: The Glass Box", lesson: "CSS grid", max: 4 },
+    ],
+  },
 };
 
 
 /** Game keys in the order the site shows them (Curb leads, as on the home page). */
-export const ORDER: GameKey[] = ["curb", "dunder-quest", "flatmates", "prince", "lieutenant", "greedy", "shell", "nothing"];
+export const ORDER: GameKey[] = ["curb", "dunder-quest", "flatmates", "prince", "lieutenant", "greedy", "shell", "nothing", "grid"];
 
 /** XP: a level is worth 100, finishing a game 400 more, a collectible 10. */
 export const XP = { level: 100, complete: 400, collectible: 10 };
@@ -313,11 +336,11 @@ export interface Summary {
   xp: number;
 }
 
-type StarGame = "greedy" | "shell" | "nothing";
+type StarGame = "greedy" | "shell" | "nothing" | "grid";
 type CurrentKey = "current_job" | "current_shift" | "current_episode";
 
 /** Where the games that keep a star count per level keep the level to carry on from. */
-const CURRENT: Record<StarGame, CurrentKey> = { greedy: "current_job", shell: "current_shift", nothing: "current_episode" };
+const CURRENT: Record<StarGame, CurrentKey> = { greedy: "current_job", shell: "current_shift", nothing: "current_episode", grid: "current_episode" };
 
 const isObj = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === "object" && !Array.isArray(v);
 const num = (v: unknown): number => (typeof v === "number" && Number.isFinite(v) ? v : Number.parseFloat(v as string));
@@ -443,10 +466,11 @@ export function normalize(game: string, raw: unknown): Save | null {
       } satisfies LieutenantSave;
     case "greedy":
     case "shell":
-    case "nothing": {
+    case "nothing":
+    case "grid": {
       // The Lieutenant's shape, plus a star count per job, capped at its posters.
       // (Yes, Shell! keeps the same save, with shifts for jobs, and A Game
-      // About Nothing with episodes.)
+      // About Nothing and Grid Designs with episodes.)
       const at = CURRENT[game];
       const stars = idNumbers(game, save.stars, true);
       for (const l of GAMES[game].levels) if (stars[l.id] > l.max!) stars[l.id] = l.max!;
@@ -535,7 +559,8 @@ export function merge(game: string, a: unknown, b: unknown): Save | null {
     }
     case "greedy":
     case "shell":
-    case "nothing": {
+    case "nothing":
+    case "grid": {
       const [p, q, at] = [x, y, ahead] as StarSave[];
       return normalize(game, {
         [CURRENT[game]]: at[CURRENT[game]],
@@ -598,7 +623,8 @@ export function summarize(game: string, raw: unknown): Summary {
     }
     case "greedy":
     case "shell":
-    case "nothing": {
+    case "nothing":
+    case "grid": {
       const s = save as StarSave;
       cleared = s.cleared;
       for (const id of cleared) tries += s.tries[String(id)] || 0;
