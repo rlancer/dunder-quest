@@ -360,7 +360,7 @@ def sec(x: float) -> int:
 
 
 ## Where Hugh's word on the budget starts: as the chip too many goes on.
-OVER_AT = 41.4
+OVER_AT = 41.7
 
 
 def edit() -> list[Shot]:
@@ -395,7 +395,12 @@ def edit() -> list[Shot]:
     add(on(121), STOP, cap="e2", src=mark("e2", "chip 2d 2") - sec(0.2), speed=1.6, audio=0.0, label="space-evenly")
     # The band stops dead: Marcus and his spreadsheet; a chip too many.
     add(STOP, OVER_AT - 0.3, cap="e4", src=said("e4", "I've got a Gantt chart") + sec(0.1), label="gantt")
-    add(OVER_AT - 0.3, BACK, cap="e4", src=mark("e4", "chip 4a 2") - sec(0.3), audio=1.0, label="over budget")
+    # The card holds still while it's over budget, so the shot is slowed a
+    # little to run under all of Hugh's line, up to the chip coming off.
+    start = mark("e4", "chip 4a 2") - sec(0.3)
+    stop = mark("e4", "chip 4a 3") - sec(0.1)
+    add(OVER_AT - 0.3, BACK, cap="e4", src=start, speed=(stop - start) / ((BACK - OVER_AT + 0.3) * FPS),
+        label="over budget")
     # The band's back: the chip comes off, signed off with a star.
     add(BACK, on(89 + 0), cap="e4", src=mark("e4", "won 4a") + sec(0.1), label="4a star",
         fx=[flash_fx(BACK, 4, 0.6)])
@@ -537,6 +542,7 @@ def cues() -> list[tuple[Path, float, float]]:
         (GAME_AUDIO / "rain.wav", 0.0, 0.35),
         (AUDIO / "whoosh.wav", BREAK_BACK - WHOOSH, 0.5),
         (AUDIO / "whoosh.wav", LAST_HIT - WHOOSH, 0.4),
+        (GAME_AUDIO / "card.wav", OVER_AT, 0.6),
         (GAME_AUDIO / "applause.wav", on(105), 0.35),
         (GAME_AUDIO / "sting.wav", TAG + 0.05, 0.5),
     ]
