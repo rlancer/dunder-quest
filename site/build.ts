@@ -90,6 +90,10 @@ const NOTHING_TRAILER_ID = "Vv5iIuROf7Q";
 // video ID here. Empty leaves the trailer off the /who/ page and the
 // splash's card.
 const WHO_TRAILER_ID = "";
+// Grid Designs' trailer (games/grid/tools/make_trailer.py), once it's on
+// YouTube: paste its video ID here. Empty leaves the trailer off the /grid/
+// page and the splash's card, and shows the thumbnail alone on the brand kit.
+const GRID_TRAILER_ID = "";
 // The channel every trailer goes up on.
 const CHANNEL = "https://www.youtube.com/@dunderquest";
 // A rolling release CI refreshes on every push to main.
@@ -536,7 +540,7 @@ function buildSplash(prefix = ""): string {
       "Meet the kitchen"],
   ];
   // The cards that link their trailer, once it's up.
-  const trailers: Record<string, string> = { "game-pv": PRINCE_TRAILER_ID, "game-gr": GREEDY_TRAILER_ID, "game-ys": SHELL_TRAILER_ID, "game-an": NOTHING_TRAILER_ID, "game-dw": WHO_TRAILER_ID };
+  const trailers: Record<string, string> = { "game-pv": PRINCE_TRAILER_ID, "game-gr": GREEDY_TRAILER_ID, "game-ys": SHELL_TRAILER_ID, "game-an": NOTHING_TRAILER_ID, "game-dw": WHO_TRAILER_ID, "game-gd": GRID_TRAILER_ID };
   const cards = games.map(([cls, kick, name, about, play, og, alt, blurb, more]) => `
     <li class="game ${cls}">
       <a class="game-art" href="${about}"><img src="${prefix}static/img/og/${og}" alt="${esc(alt)}" width="1200" height="630" loading="lazy"></a>
@@ -1229,6 +1233,38 @@ A comic spoof of the 1990s New York sitcom. The names, counters, lines, art and 
 const AN_YOUTUBE_TAGS = "learn http, http tutorial, http explained, rest api, rest api tutorial, http status codes, http methods, "
   + "get post put patch delete, json, etag, bearer token, web development, coding game, educational game, pixel art, indie game, "
   + "godot, sitcom game, a game about nothing, dunder quest";
+const GD_THUMB_ALT = "Grid Designs trailer thumbnail: Hugh Lintel and Big Al either side of 'Learn CSS', over a floor plan laid out by a grid with the inspector's SIGNED OFF stamp, and display: grid";
+const GD_CHAPTERS = "0:00 How hard can it be?\n0:25 Write the rule\n0:36 Over budget\n0:47 Near misses and the grid";
+const GD_YOUTUBE_TITLE = "Grid Designs – Learn CSS Flexbox and Grid on a Self-Build | Official Trailer";
+const GD_YOUTUBE_DESCRIPTION = `Every year, somebody stands in a muddy field in the rain, looks at a drawing, and says: how hard can it be?
+
+Grid Designs is a free pixel-art game that teaches CSS layout: flexbox and grid. Hugh Lintel, a presenter in a linen jacket, follows five self-builders and their drawings, and every room is a box with every piece of furniture a box in it. Nobody carries anything. You put CSS rules on the card as chips, the furniture moves to wherever that CSS puts it, and the inspector signs it off, or doesn't. Every chip costs money, and Hugh notices when you go over budget.
+
+▶ Play free in your browser: ${SITE_URL}grid/play/
+▶ The five builds and what each one teaches: ${SITE_URL}grid/
+▶ More games that teach code (Rust, Git, SQL, regex, the shell, HTTP, Python, JavaScript): ${SITE_URL}
+
+What's inside
+• 5 builds and 20 rooms, from display: flex on a long thin hall to a whole floor in grid: flex-direction, order, justify-content, align-items, align-self, gap, flex-grow, flex, flex-wrap, grid-template-columns and -rows, fr and spans
+• Near misses on purpose: space-around beside space-evenly, gap: 20px beside gap: 10px, flex: 1 beside flex-grow: 1
+• Real CSS: every stylesheet the chips can make, and thousands of random flex and grid rooms besides, is laid out in a real Chrome on every change, and the game has to agree with it to a tenth of a pixel
+• Never looked under a web page? A narrated prologue says what CSS is
+• Every line is voiced
+• No typing: every rule is a chip, and what's on the card is all that's laid out
+• Keyboard, mouse or touch. No signup.
+
+How it was made
+Claude built the game: every line of Godot code, the CSS layout engine and the checks that hold it to a real browser, its web page, and this trailer, cut from a scripted gameplay capture with no video editor. An image model made the backdrops and the cast, a music model made the music and the trailer's cue, and the voices are ElevenLabs text-to-speech. My part was prompting and playtesting.
+Source: ${REPO}/tree/main/games/grid
+
+${GD_CHAPTERS}
+
+An affectionate spoof of the British self-build television programme. The names, houses, lines, art and music are original; it isn't affiliated with or endorsed by anyone who made the programmes it winks at.
+
+#css #flexbox #cssgrid #webdev #learntocode #indiegame #pixelart #godot #codinggame`;
+const GD_YOUTUBE_TAGS = "learn css, css tutorial, flexbox, css flexbox, css grid, flexbox tutorial, css grid tutorial, "
+  + "justify-content, align-items, css layout, web development, coding game, educational game, pixel art, indie game, "
+  + "godot, grid designs, dunder quest";
 // The channel's own fields, in YouTube Studio under Customization.
 const CHANNEL_DESCRIPTION = `Free pixel-art games that teach you to code, playable in your browser.
 
@@ -2104,7 +2140,10 @@ function buildBrandYoutube(prefix: string): string {
       "games/shell/trailer/out/shell_trailer_4k.mp4")
     + uploadKit("A Game About Nothing", NOTHING_TRAILER_ID, `${img}nothing/trailer.png`, "nothing_thumbnail.png",
       AN_YOUTUBE_TITLE, AN_YOUTUBE_DESCRIPTION, AN_YOUTUBE_TAGS, "A Game About Nothing",
-      "games/nothing/trailer/out/nothing_trailer_4k.mp4");
+      "games/nothing/trailer/out/nothing_trailer_4k.mp4")
+    + uploadKit("Grid Designs", GRID_TRAILER_ID, `${img}grid/trailer.png`, "grid_thumbnail.png",
+      GD_YOUTUBE_TITLE, GD_YOUTUBE_DESCRIPTION, GD_YOUTUBE_TAGS, "Grid Designs",
+      "games/grid/trailer/out/grid_trailer_4k.mp4");
   const body = `
 <section class="section kit" aria-labelledby="channel-h">
   <p class="kicker">dunder_quest.__channel__</p>
@@ -2149,7 +2188,7 @@ function buildBrandYoutube(prefix: string): string {
     <tbody>${settings}</tbody>
   </table></div>
   ${kits}
-  <p class="fine">Once a trailer is up, put its video ID in <code>TRAILER_ID</code>, <code>FM_TRAILER_ID</code>, <code>CURB_TRAILER_ID</code>, <code>PRINCE_TRAILER_ID</code>, <code>JOIN_TRAILER_ID</code>, <code>GREEDY_TRAILER_ID</code>, <code>SHELL_TRAILER_ID</code> or <code>NOTHING_TRAILER_ID</code> in <code>site/build.ts</code>, and the site embeds it.</p>
+  <p class="fine">Once a trailer is up, put its video ID in <code>TRAILER_ID</code>, <code>FM_TRAILER_ID</code>, <code>CURB_TRAILER_ID</code>, <code>PRINCE_TRAILER_ID</code>, <code>JOIN_TRAILER_ID</code>, <code>GREEDY_TRAILER_ID</code>, <code>SHELL_TRAILER_ID</code>, <code>NOTHING_TRAILER_ID</code> or <code>GRID_TRAILER_ID</code> in <code>site/build.ts</code>, and the site embeds it.</p>
 </section>`;
   return brandPage("youtube", body, prefix);
 }
@@ -4264,6 +4303,14 @@ function buildGrid(prefix: string): string {
   const cast = GD_CAST.map(([id, name, about]) =>
     `<li><img src="${img}cast_${id}.png" alt="${esc(name)}" width="192" height="192" loading="lazy"><div><b>${esc(name)}</b><p>${esc(about)}</p></div></li>`).join("");
 
+  // No trailer yet: the section appears once GRID_TRAILER_ID is set.
+  const trailer = !GRID_TRAILER_ID ? "" : `
+<section class="gd-section" id="trailer">
+  <h2>The trailer</h2>
+  ${trailerPlayer(GRID_TRAILER_ID, `${img}trailer.png`, GD_THUMB_ALT, GD_NAME)}
+  <p class="gd-fine">More on the channel: <a href="${CHANNEL}">youtube.com/@dunderquest</a>.</p>
+</section>
+`;
   const body = `
 <section class="gd-hero">
   <div class="gd-hero-copy">
@@ -4276,7 +4323,7 @@ function buildGrid(prefix: string): string {
   </div>
   <img class="gd-shot" src="${img}title.png" alt="${esc(GD_ALT)}" width="960" height="540">
 </section>
-
+${trailer}
 <section class="gd-section" id="how">
   <h2>How it plays</h2>
   <p>Every web page is boxes inside boxes, and <b>CSS</b> is the rules that say where each box goes. Left alone, boxes stack one under another. Put <code>display: flex</code> on a box and it lays out the boxes inside it in a row; put <code>display: grid</code> on it and it draws rows and columns and puts one box in each cell. In the game every room is a box and every piece of furniture is a box in it.</p>
@@ -4357,6 +4404,7 @@ ${body}
   <p>Grid Designs. Five builds, a box of chips, and the rain.</p>
   <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${prefix}shell/">Yes, Shell!, the shell game</a> · <a href="${prefix}nothing/">A Game About Nothing, the HTTP game</a> · <a href="${prefix}who/">Docker Who, the Docker game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/grid">Source on GitHub</a> · <a href="${prefix}feedback/?game=grid">Feedback</a></p>
 </footer>
+${GRID_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>` : ""}
 ${RESUME_JS}
 </body>
 </html>

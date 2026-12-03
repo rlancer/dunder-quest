@@ -59,10 +59,11 @@ Run from this folder; Python comes from mise (`mise exec -- python ...`).
 | `tools/music.py` | The music cues, with ElevenLabs Music (`music_v2_5`, through ElevenLabs' own API: it needs `ELEVENLABS_API_KEY` and a paid ElevenLabs plan); smooth the seams with `../dunder-quest/tools/make_loops.py` |
 | `tools/voice.py` | Every spoken line, with ElevenLabs' v4 through OpenRouter. A clip is named for who says it and what they say, so after editing a line, run it again and only that clip is made. A line's `say` spells CSS the way it's said and may carry directions in square brackets (`[cheerfully]`), which are acted, not read |
 | `tools/sfx.py` | The sound effects, synthesized with numpy: chips, the eraser, the inspector's stamp, a tape measure snapping back, a hammer and a drill between rooms, rain |
+| `tools/trailer_audio.py`, `tools/make_trailer.py` | The trailer's cue and effects, and the trailer itself, cut from `trailer/capture.sh`'s captures (see `trailer/README.md`) |
 | `tools/site_art.py` | The site's screenshots and social card, from `tests/shots/` (`godot --path . res://tests/shots.tscn`, which needs a window; in a cloud session, under `xvfb-run`) |
 
 Every line is voiced: the cast, the narrator, Hugh reading each of his pieces to camera, and the brief for each room. The cast are programme types with invented names, never drawn or voiced to be any real presenter or actor.
 
 All the words are in `data/episodes.json` (and the prologue's in `core/prologue.gd`): the cast, the builds, each room's brief, size, furniture, chips, solution and hint, Hugh's pieces to camera, the glossary, and everything Hugh says about an inspection.
 
-It has no trailer, brand-kit page or launch posts yet.
+The trailer is cut from captures of the bot, to a generated cue, with the game's own voices: see [trailer/README.md](trailer/README.md). It has no brand-kit page or launch posts yet.

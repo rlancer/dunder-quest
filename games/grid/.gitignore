@@ -7,6 +7,7 @@ tools/*.log
 
 # Trailer working files
 trailer/audio/*.wav
+trailer/audio/*.ogg
 trailer/captures/
 trailer/out/
 
