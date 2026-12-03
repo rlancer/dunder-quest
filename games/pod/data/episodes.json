@@ -1,0 +1,2753 @@
+{
+ "cast": {
+  "narrator": {
+   "name": "Narrator"
+  },
+  "coral": {
+   "name": "Coral Bayes"
+  },
+  "captain": {
+   "name": "Captain Stedman"
+  },
+  "theo": {
+   "name": "Theo Tabbs"
+  },
+  "liv": {
+   "name": "Dr. Liv Ness"
+  },
+  "penny": {
+   "name": "Penny Quota"
+  },
+  "rosalind": {
+   "name": "Rosalind Pike"
+  },
+  "norman": {
+   "name": "Norman Wedge"
+  },
+  "rex": {
+   "name": "Rex Harper"
+  },
+  "dolly": {
+   "name": "Dolly Selby"
+  },
+  "duke": {
+   "name": "Duke Lamarr"
+  },
+  "bastien": {
+   "name": "Chef Bastien"
+  },
+  "morty": {
+   "name": "Morty Ringwald"
+  }
+ },
+ "images": {
+  "crooner:1": {
+   "about": "a crooner: sings on port 8080",
+   "serves": "crooning"
+  },
+  "band:swing": {
+   "about": "the band, playing swing on port 8080",
+   "serves": "swing"
+  },
+  "band:disco": {
+   "about": "the band, playing disco on port 8080",
+   "serves": "disco"
+  },
+  "harp:1": {
+   "about": "a harpist, playing on port 8080",
+   "serves": "harp"
+  },
+  "choir:1": {
+   "about": "a choir, singing on port 8080",
+   "serves": "aaah"
+  },
+  "chef:1": {
+   "about": "a chef: cooks whatever the setting special says, on port 8080",
+   "serves": "$special"
+  },
+  "guest:1": {
+   "about": "a passenger: sits and waits",
+   "serves": null
+  }
+ },
+ "nodes": [
+  {
+   "name": "ship-worker",
+   "labels": {
+    "deck": "lido"
+   }
+  },
+  {
+   "name": "ship-worker2",
+   "labels": {
+    "deck": "promenade"
+   }
+  }
+ ],
+ "episodes": [
+  {
+   "id": 1,
+   "title": "All Aboard",
+   "lesson": "Pods and Deployments",
+   "place": "pier",
+   "music": "pier",
+   "intro": [
+    {
+     "who": "narrator",
+     "text": "Pier Nine, sailing day. The MV Desired State takes on two thousand passengers, one wedding party, and a brand-new assistant cruise director. That's you."
+    },
+    {
+     "who": "coral",
+     "text": "Coral Bayes, cruise director. Welcome aboard! This is your clipboard. On this ship, nothing happens unless somebody writes it down."
+    },
+    {
+     "who": "captain",
+     "text": "Hal Stedman, captain. I'll tell you my secret. I have never carried a deck chair in my life. I write down how the deck should look, and the ship sees to it."
+    },
+    {
+     "who": "coral",
+     "text": "What you write is a manifest. You hand it in, and Kubernetes keeps the ship the way it says. All day. All night."
+    }
+   ],
+   "scenes": [
+    {
+     "id": "1a",
+     "card": "pod",
+     "docs": [
+      {
+       "kind": "Pod",
+       "given": []
+      }
+     ],
+     "brief": {
+      "who": "coral",
+      "text": "First on the list: the crooner for the welcome party. One singer is one pod. Give him his name and his image, and hand it in."
+     },
+     "cards": [
+      "name: crooner",
+      "name: band",
+      "image: crooner:1",
+      "image: band:swing"
+     ],
+     "solution": [
+      [
+       "name: crooner",
+       "image: crooner:1"
+      ]
+     ],
+     "watch": [
+      "kubectl get pods"
+     ],
+     "want": [
+      "a pod called crooner,",
+      "running crooner:1"
+     ],
+     "goal": {
+      "pods": {
+       "crooner": {
+        "count": 1,
+        "image": "crooner:1",
+        "status": "Running"
+       }
+      }
+     },
+     "hint": "A pod wants a name and an image: name: crooner, and image: crooner:1.",
+     "after": {
+      "who": "rosalind",
+      "text": "He's here! Norman, the crooner's here! Oh, I could cry."
+     }
+    },
+    {
+     "id": "1b",
+     "card": "deployment",
+     "setup": [
+      {
+       "apply": [
+        {
+         "kind": "Pod",
+         "chips": [
+          "name: crooner",
+          "image: crooner:1"
+         ]
+        }
+       ]
+      },
+      {
+       "delete": "crooner",
+       "seen": true,
+       "note": "The crooner walks off at the last call. Nobody sends another."
+      },
+      {
+       "run": "kubectl get pods",
+       "seen": true
+      }
+     ],
+     "docs": [
+      {
+       "kind": null,
+       "given": [
+        "name: band",
+        "matchLabels: {app: band}",
+        "labels: {app: band}",
+        "image: band:swing"
+       ]
+      }
+     ],
+     "brief": {
+      "who": "captain",
+      "text": "A pod on its own is gone when it goes. Nobody sends another. The band come as a Deployment: three of them, and the ship keeps it at three, whatever happens."
+     },
+     "cards": [
+      "kind: Pod",
+      "kind: Deployment",
+      "replicas: 3",
+      "replicas: 1"
+     ],
+     "solution": [
+      [
+       "kind: Deployment",
+       "replicas: 3"
+      ]
+     ],
+     "watch": [
+      "kubectl get pods"
+     ],
+     "want": [
+      "a Deployment called band,",
+      "three pods running"
+     ],
+     "goal": {
+      "deployments": {
+       "band": 3
+      },
+      "pods": {
+       "band": {
+        "count": 3,
+        "image": "band:swing",
+        "status": "Running"
+       }
+      }
+     },
+     "hint": "kind: Deployment, and replicas: 3. A Pod has no replicas.",
+     "after": {
+      "who": "norman",
+      "text": "Three of them. Identical. Is that normal on a ship?"
+     }
+    },
+    {
+     "id": "1c",
+     "card": "selfheal",
+     "setup": [
+      {
+       "apply": [
+        {
+         "kind": "Deployment",
+         "chips": [
+          "name: band",
+          "matchLabels: {app: band}",
+          "labels: {app: band}",
+          "replicas: 3",
+          "image: band:swing"
+         ]
+        }
+       ]
+      },
+      {
+       "delete": "band",
+       "seen": true,
+       "note": "The best man pushes the drummer into the pool."
+      },
+      {
+       "run": "kubectl get pods",
+       "seen": true
+      }
+     ],
+     "docs": [
+      {
+       "kind": "Deployment",
+       "given": [
+        "name: band",
+        "matchLabels: {app: band}",
+        "labels: {app: band}",
+        "image: band:swing"
+       ]
+      }
+     ],
+     "start": [
+      "replicas: 3"
+     ],
+     "brief": {
+      "who": "rosalind",
+      "text": "The best man pushed the drummer in the pool, and your ship had a dry one on stage before he came up! Now. For the first dance, I want five of them."
+     },
+     "cards": [
+      "replicas: 3",
+      "replicas: 4",
+      "replicas: 5"
+     ],
+     "solution": [
+      [
+       "replicas: 5"
+      ]
+     ],
+     "watch": [
+      "kubectl get pods"
+     ],
+     "want": [
+      "five of the band"
+     ],
+     "goal": {
+      "deployments": {
+       "band": 5
+      },
+      "pods": {
+       "band": {
+        "count": 5,
+        "image": "band:swing",
+        "status": "Running"
+       }
+      }
+     },
+     "hint": "Change replicas: 3 for replicas: 5, and hand it in again.",
+     "after": {
+      "who": "captain",
+      "text": "You didn't go and find two musicians. You wrote down five, and the ship found them."
+     }
+    },
+    {
+     "id": "1d",
+     "card": "zero",
+     "setup": [
+      {
+       "apply": [
+        {
+         "kind": "Deployment",
+         "chips": [
+          "name: band",
+          "matchLabels: {app: band}",
+          "labels: {app: band}",
+          "replicas: 5",
+          "image: band:swing"
+         ]
+        }
+       ]
+      }
+     ],
+     "docs": [
+      {
+       "kind": "Deployment",
+       "given": [
+        "name: band",
+        "matchLabels: {app: band}",
+        "labels: {app: band}",
+        "image: band:swing"
+       ]
+      }
+     ],
+     "start": [
+      "replicas: 5"
+     ],
+     "brief": {
+      "who": "captain",
+      "text": "Time for my speech. I'd like silence, please. But I don't want to lose the band: they're back on after. Write them down to nothing."
+     },
+     "cards": [
+      "replicas: 0",
+      "replicas: 1",
+      "replicas: 5"
+     ],
+     "solution": [
+      [
+       "replicas: 0"
+      ]
+     ],
+     "watch": [
+      "kubectl get pods",
+      "kubectl get deployments"
+     ],
+     "want": [
+      "the band at zero,",
+      "the Deployment kept"
+     ],
+     "goal": {
+      "deployments": {
+       "band": 0
+      },
+      "pods": {
+       "band": {
+        "count": 0
+       }
+      }
+     },
+     "hint": "replicas: 0. The Deployment stays, with nobody in it.",
+     "after": {
+      "who": "narrator",
+      "text": "The ship goes quiet. Somewhere below, a Deployment called band waits at zero for one line to change."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "captain",
+     "text": "...and so, ladies and gentlemen, to the happy couple."
+    },
+    {
+     "who": "rosalind",
+     "text": "Norman, we're married! On a ship that does exactly what it's told!"
+    },
+    {
+     "who": "coral",
+     "text": "Day one, and all you've done is write things down. That's the whole job."
+    },
+    {
+     "who": "captain",
+     "text": "Tomorrow, the bar. Theo's having trouble with names."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": "Table for Two",
+   "lesson": "Labels, selectors and Services",
+   "place": "bar",
+   "music": "bar",
+   "intro": [
+    {
+     "who": "narrator",
+     "text": "Day two. The Starlight Bar. Two people on this ship are made for each other, and neither of them knows it yet."
+    },
+    {
+     "who": "theo",
+     "text": "Theo Tabbs. I've kept this bar nineteen years. I don't remember faces. I remember labels."
+    },
+    {
+     "who": "coral",
+     "text": "Anything on the ship can wear labels. A Deployment finds its own pods by them, and so does a Service."
+    },
+    {
+     "who": "theo",
+     "text": "app: harp? Table six. Never forgot a label in my life.",
+     "say": "app, harp? Table six. Never forgot a label in my life."
+    }
+   ],
+   "scenes": [
+    {
+     "id": "2a",
+     "card": "labels",
+     "docs": [
+      {
+       "kind": "Deployment",
+       "given": [
+        "name: harp",
+        "replicas: 2",
+        "image: harp:1"
+       ]
+      }
+     ],
+     "brief": {
+      "who": "rex",
+      "text": "Rex Harper. I'm booked with my harp ensemble: two harps. Your Deployment needs to know which pods are its own, apparently."
+     },
+     "cards": [
+      "matchLabels: {app: harp}",
+      "labels: {app: harp}",
+      "labels: {app: harps}"
+     ],
+     "solution": [
+      [
+       "matchLabels: {app: harp}",
+       "labels: {app: harp}"
+      ]
+     ],
+     "watch": [
+      "kubectl get pods"
+     ],
+     "want": [
+      "two harps, running"
+     ],
+     "goal": {
+      "pods": {
+       "harp": {
+        "count": 2,
+        "image": "harp:1",
+        "status": "Running"
+       }
+      }
+     },
+     "hint": "matchLabels and labels must say the same thing: app: harp, both of them.",
+     "after": {
+      "who": "rex",
+      "text": "Two harps, labelled. Nobody's ever matched me that quickly."
+     }
+    },
+    {
+     "id": "2b",
+     "card": "service",
+     "setup": [
+      {
+       "apply": [
+        {
+         "kind": "Deployment",
+         "chips": [
+          "name: band",
+          "matchLabels: {app: band}",
+          "labels: {app: band}",
+          "replicas: 3",
+          "image: band:swing"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "Pod",
+         "chips": [
+          "name: guest",
+          "image: guest:1"
+         ]
+        }
+       ]
+      }
+     ],
+     "docs": [
+      {
+       "kind": "Service",
+       "given": [
+        "name: bar"
+       ]
+      }
+     ],
+     "brief": {
+      "who": "theo",
+      "text": "The bar wants music, and nobody minds which of the band plays it. Put up a sign: a Service called bar, for anyone labelled app: band. They play on port 8080.",
+      "say": "The bar wants music, and nobody minds which of the band plays it. Put up a sign: a Service called bar, for anyone labelled app, band. They play on port eighty-eighty."
+     },
+     "cards": [
+      "selector: {app: band}",
+      "selector: {app: harp}",
+      "targetPort: 8080",
+      "targetPort: 80"
+     ],
+     "solution": [
+      [
+       "selector: {app: band}",
+       "targetPort: 8080"
+      ]
+     ],
+     "watch": [
+      "kubectl exec guest -- wget -qO- bar"
+     ],
+     "want": [
+      "wget bar answers swing"
+     ],
+     "goal": {
+      "serves": {
+       "bar": "swing"
+      }
+     },
+     "hint": "selector: {app: band}, and targetPort: 8080, where the band are playing.",
+     "after": {
+      "who": "theo",
+      "text": "Ask for bar, and you get the band. Any one of them. Who's counting?"
+     }
+    },
+    {
+     "id": "2c",
+     "card": "relabel",
+     "setup": [
+      {
+       "apply": [
+        {
+         "kind": "Pod",
+         "chips": [
+          "name: crooner",
+          "labels: {app: crooner}",
+          "image: crooner:1"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "Service",
+         "chips": [
+          "name: stage",
+          "selector: {app: singer}",
+          "targetPort: 8080"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "Pod",
+         "chips": [
+          "name: guest",
+          "image: guest:1"
+         ]
+        }
+       ]
+      },
+      {
+       "run": "kubectl exec guest -- wget -qO- stage",
+       "seen": true
+      }
+     ],
+     "docs": [
+      {
+       "kind": "Pod",
+       "given": [
+        "name: crooner",
+        "image: crooner:1"
+       ]
+      }
+     ],
+     "start": [
+      "labels: {app: crooner}"
+     ],
+     "brief": {
+      "who": "dolly",
+      "text": "Dolly Selby. I'm on in five, in a duet with the crooner. The sign on the stage says app: singer. He's wearing app: crooner. The stage is empty.",
+      "say": "Dolly Selby. I'm on in five, in a duet with the crooner. The sign on the stage says app, singer. He's wearing app, crooner. The stage is empty."
+     },
+     "cards": [
+      "labels: {app: crooner}",
+      "labels: {app: singer}",
+      "labels: {app: stage}"
+     ],
+     "solution": [
+      [
+       "labels: {app: singer}"
+      ]
+     ],
+     "watch": [
+      "kubectl exec guest -- wget -qO- stage"
+     ],
+     "want": [
+      "wget stage answers crooning"
+     ],
+     "goal": {
+      "serves": {
+       "stage": "crooning"
+      }
+     },
+     "hint": "Change his label to app: singer, and the sign will find him.",
+     "after": {
+      "who": "dolly",
+      "text": "Oh, he's lovely. He's not the one, but he's lovely."
+     }
+    },
+    {
+     "id": "2d",
+     "card": "dns",
+     "setup": [
+      {
+       "apply": [
+        {
+         "kind": "Deployment",
+         "chips": [
+          "name: harp",
+          "replicas: 2",
+          "matchLabels: {app: harp}",
+          "labels: {app: harp}",
+          "image: harp:1"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "Deployment",
+         "chips": [
+          "name: band",
+          "matchLabels: {app: band}",
+          "labels: {app: band}",
+          "replicas: 3",
+          "image: band:swing"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "Pod",
+         "chips": [
+          "name: dolly",
+          "image: guest:1"
+         ]
+        }
+       ]
+      }
+     ],
+     "caller": "dolly",
+     "docs": [
+      {
+       "kind": "Service",
+       "given": []
+      }
+     ],
+     "brief": {
+      "who": "dolly",
+      "text": "There's a harp somewhere on this ship. I can hear it through the walls. Put up a sign I can ask for by name: harp. If I ask for harp, I want the harp."
+     },
+     "cards": [
+      "name: harp",
+      "name: harps",
+      "selector: {app: harp}",
+      "selector: {app: band}",
+      "targetPort: 8080"
+     ],
+     "solution": [
+      [
+       "name: harp",
+       "selector: {app: harp}",
+       "targetPort: 8080"
+      ]
+     ],
+     "watch": [
+      "kubectl exec dolly -- wget -qO- harp"
+     ],
+     "want": [
+      "wget harp answers harp"
+     ],
+     "goal": {
+      "serves": {
+       "harp": "harp"
+      }
+     },
+     "hint": "Call the Service harp: its name is the name you ask for. It sends to app: harp, on 8080.",
+     "after": {
+      "who": "rex",
+      "text": "Somebody asked for the harp. By name. Nobody has ever asked for the harp by name."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "dolly",
+     "text": "You're the harp?"
+    },
+    {
+     "who": "rex",
+     "text": "I'm the harp."
+    },
+    {
+     "who": "theo",
+     "text": "Table six."
+    },
+    {
+     "who": "coral",
+     "text": "Labels, and something that looks for them. That's half of Kubernetes, and most of romance."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": "Disco Night",
+   "lesson": "Rolling updates and rollbacks",
+   "place": "lido",
+   "music": "lido",
+   "intro": [
+    {
+     "who": "narrator",
+     "text": "Day three. The lido deck. The captain has approved, against his better judgement, a disco night."
+    },
+    {
+     "who": "duke",
+     "text": "Duke Lamarr, bandleader. Tonight the band goes disco. Same band. New image."
+    },
+    {
+     "who": "coral",
+     "text": "You don't stop a Deployment to change it. Change its template, and it rolls: a new pod up, an old one off, a few at a time, and the music never stops."
+    },
+    {
+     "who": "captain",
+     "text": "I'll be in my cabin."
+    }
+   ],
+   "scenes": [
+    {
+     "id": "3a",
+     "card": "rollout",
+     "setup": [
+      {
+       "apply": [
+        {
+         "kind": "Deployment",
+         "chips": [
+          "name: band",
+          "matchLabels: {app: band}",
+          "labels: {app: band}",
+          "replicas: 3",
+          "image: band:swing"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "Service",
+         "chips": [
+          "name: bar",
+          "selector: {app: band}",
+          "targetPort: 8080"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "Pod",
+         "chips": [
+          "name: guest",
+          "image: guest:1"
+         ]
+        }
+       ]
+      }
+     ],
+     "docs": [
+      {
+       "kind": "Deployment",
+       "given": [
+        "name: band",
+        "matchLabels: {app: band}",
+        "labels: {app: band}",
+        "replicas: 3"
+       ]
+      }
+     ],
+     "start": [
+      "image: band:swing"
+     ],
+     "brief": {
+      "who": "duke",
+      "text": "Here's the new image: band:disco. Swap it in. And don't you dare stop the music.",
+      "say": "Here's the new image: band, disco. Swap it in. And don't you dare stop the music."
+     },
+     "cards": [
+      "image: band:swing",
+      "image: band:disco",
+      "image: disco:band"
+     ],
+     "solution": [
+      [
+       "image: band:disco"
+      ]
+     ],
+     "watch": [
+      "kubectl get pods",
+      "kubectl exec guest -- wget -qO- bar"
+     ],
+     "want": [
+      "three of the band,",
+      "all on band:disco"
+     ],
+     "goal": {
+      "pods": {
+       "band": {
+        "count": 3,
+        "image": "band:disco",
+        "status": "Running"
+       }
+      },
+      "serves": {
+       "bar": "disco"
+      }
+     },
+     "hint": "Change the image for image: band:disco, and hand it in.",
+     "after": {
+      "who": "narrator",
+      "text": "For a few seconds, swing and disco play at once. Nobody on the lido deck can tell the difference."
+     }
+    },
+    {
+     "id": "3b",
+     "card": "stuck",
+     "setup": [
+      {
+       "apply": [
+        {
+         "kind": "Deployment",
+         "chips": [
+          "name: band",
+          "matchLabels: {app: band}",
+          "labels: {app: band}",
+          "replicas: 3",
+          "image: band:swing"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "Service",
+         "chips": [
+          "name: bar",
+          "selector: {app: band}",
+          "targetPort: 8080"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "Pod",
+         "chips": [
+          "name: guest",
+          "image: guest:1"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "Deployment",
+         "chips": [
+          "name: band",
+          "matchLabels: {app: band}",
+          "labels: {app: band}",
+          "replicas: 3",
+          "image: band:disko"
+         ]
+        }
+       ],
+       "seen": true,
+       "note": "Duke hands in a manifest of his own."
+      },
+      {
+       "run": "kubectl get pods",
+       "seen": true
+      }
+     ],
+     "docs": [
+      {
+       "kind": "Deployment",
+       "given": [
+        "name: band",
+        "matchLabels: {app: band}",
+        "labels: {app: band}",
+        "replicas: 3"
+       ]
+      }
+     ],
+     "start": [
+      "image: band:disko"
+     ],
+     "brief": {
+      "who": "duke",
+      "text": "I may have written band:disko. There's no such thing as band:disko. One new player's stuck on the gangway, and the old three are still playing swing. Fix my spelling.",
+      "say": "I may have written band, disko. There's no such thing as band, disko. One new player's stuck on the gangway, and the old three are still playing swing. Fix my spelling."
+     },
+     "cards": [
+      "image: band:disko",
+      "image: band:disco",
+      "image: band:swing"
+     ],
+     "solution": [
+      [
+       "image: band:disco"
+      ]
+     ],
+     "watch": [
+      "kubectl get pods",
+      "kubectl exec guest -- wget -qO- bar"
+     ],
+     "want": [
+      "three of the band,",
+      "all on band:disco"
+     ],
+     "goal": {
+      "pods": {
+       "band": {
+        "count": 3,
+        "image": "band:disco",
+        "status": "Running"
+       }
+      },
+      "serves": {
+       "bar": "disco"
+      }
+     },
+     "hint": "There's no image called band:disko. The new one is band:disco.",
+     "after": {
+      "who": "captain",
+      "text": "A rollout that can't finish doesn't take the old pods down with it. Remember that. I'm going back to my cabin."
+     }
+    },
+    {
+     "id": "3c",
+     "card": "rollback",
+     "setup": [
+      {
+       "apply": [
+        {
+         "kind": "Deployment",
+         "chips": [
+          "name: band",
+          "matchLabels: {app: band}",
+          "labels: {app: band}",
+          "replicas: 3",
+          "image: band:swing"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "Service",
+         "chips": [
+          "name: bar",
+          "selector: {app: band}",
+          "targetPort: 8080"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "Pod",
+         "chips": [
+          "name: guest",
+          "image: guest:1"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "Deployment",
+         "chips": [
+          "name: band",
+          "matchLabels: {app: band}",
+          "labels: {app: band}",
+          "replicas: 3",
+          "image: band:disco"
+         ]
+        }
+       ]
+      },
+      {
+       "run": "kubectl get replicasets",
+       "seen": true
+      }
+     ],
+     "docs": [
+      {
+       "kind": "Deployment",
+       "given": [
+        "name: band",
+        "matchLabels: {app: band}",
+        "labels: {app: band}",
+        "replicas: 3"
+       ]
+      }
+     ],
+     "start": [
+      "image: band:disco"
+     ],
+     "brief": {
+      "who": "captain",
+      "text": "The passengers have voted. They want swing. Put it back."
+     },
+     "cards": [
+      "image: band:disco",
+      "image: band:swing",
+      "image: band:jive"
+     ],
+     "solution": [
+      [
+       "image: band:swing"
+      ]
+     ],
+     "watch": [
+      "kubectl get replicasets",
+      "kubectl exec guest -- wget -qO- bar"
+     ],
+     "want": [
+      "the band back",
+      "on band:swing"
+     ],
+     "goal": {
+      "pods": {
+       "band": {
+        "count": 3,
+        "image": "band:swing",
+        "status": "Running"
+       }
+      },
+      "serves": {
+       "bar": "swing"
+      }
+     },
+     "hint": "Put image: band:swing back. Its old ReplicaSet is still there, waiting.",
+     "after": {
+      "who": "duke",
+      "text": "The old ReplicaSet was there all along, at zero. Like a tuxedo in the wardrobe."
+     }
+    },
+    {
+     "id": "3d",
+     "card": "together",
+     "setup": [
+      {
+       "apply": [
+        {
+         "kind": "Deployment",
+         "chips": [
+          "name: band",
+          "matchLabels: {app: band}",
+          "labels: {app: band}",
+          "replicas: 3",
+          "image: band:swing"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "Service",
+         "chips": [
+          "name: bar",
+          "selector: {app: band}",
+          "targetPort: 8080"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "Pod",
+         "chips": [
+          "name: guest",
+          "image: guest:1"
+         ]
+        }
+       ]
+      }
+     ],
+     "docs": [
+      {
+       "kind": "Deployment",
+       "given": [
+        "name: band",
+        "matchLabels: {app: band}",
+        "labels: {app: band}"
+       ]
+      }
+     ],
+     "start": [
+      "replicas: 3",
+      "image: band:swing"
+     ],
+     "brief": {
+      "who": "rosalind",
+      "text": "It's our last night! Five of them, all disco, please. And I don't want two trips to the clipboard."
+     },
+     "cards": [
+      "replicas: 3",
+      "replicas: 5",
+      "image: band:swing",
+      "image: band:disco"
+     ],
+     "solution": [
+      [
+       "replicas: 5",
+       "image: band:disco"
+      ]
+     ],
+     "watch": [
+      "kubectl get pods",
+      "kubectl exec guest -- wget -qO- bar"
+     ],
+     "want": [
+      "five of the band,",
+      "all on band:disco"
+     ],
+     "goal": {
+      "pods": {
+       "band": {
+        "count": 5,
+        "image": "band:disco",
+        "status": "Running"
+       }
+      },
+      "serves": {
+       "bar": "disco"
+      }
+     },
+     "hint": "replicas: 5 and image: band:disco, both on the clipboard, handed in once.",
+     "after": {
+      "who": "narrator",
+      "text": "Five of the band play disco until two in the morning. The captain, in his cabin, taps his foot."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "duke",
+     "text": "Swing, disco, swing, disco. And the band never missed a beat."
+    },
+    {
+     "who": "coral",
+     "text": "That's a rollout."
+    },
+    {
+     "who": "captain",
+     "text": "Tomorrow night I'm hosting dinner. The chef has asked for, and I quote, a menu."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "title": "The Captain's Table",
+   "lesson": "ConfigMaps and Secrets",
+   "place": "galley",
+   "music": "galley",
+   "intro": [
+    {
+     "who": "narrator",
+     "text": "Day four. The galley, below the waterline, where the captain's dinner is three hours away and the chef is shouting."
+    },
+    {
+     "who": "bastien",
+     "text": "I am Bastien. I cook what is on the menu. There is no menu. So I cook nothing."
+    },
+    {
+     "who": "coral",
+     "text": "A ConfigMap is settings, kept apart from the image: a menu the chef reads when he starts. Change the menu, and the chef stays the same chef."
+    }
+   ],
+   "scenes": [
+    {
+     "id": "4a",
+     "card": "configmap",
+     "setup": [
+      {
+       "apply": [
+        {
+         "kind": "Deployment",
+         "chips": [
+          "name: chef",
+          "replicas: 1",
+          "matchLabels: {app: chef}",
+          "labels: {app: chef}",
+          "image: chef:1",
+          "configMapRef: {name: menu}"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "Service",
+         "chips": [
+          "name: galley",
+          "selector: {app: chef}",
+          "targetPort: 8080"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "Pod",
+         "chips": [
+          "name: guest",
+          "image: guest:1"
+         ]
+        }
+       ]
+      },
+      {
+       "run": "kubectl get pods",
+       "seen": true
+      }
+     ],
+     "docs": [
+      {
+       "kind": "ConfigMap",
+       "given": []
+      }
+     ],
+     "brief": {
+      "who": "bastien",
+      "text": "Look at this! CreateContainerConfigError! I cannot start without my menu. Write it: a ConfigMap called menu. Tonight's special is lobster.",
+      "say": "Look at this! Create Container Config Error! I cannot start without my menu. Write it: a ConfigMap called menu. Tonight's special is lobster."
+     },
+     "cards": [
+      "name: menu",
+      "name: menus",
+      "data: {special: lobster}",
+      "data: {special: haddock}"
+     ],
+     "solution": [
+      [
+       "name: menu",
+       "data: {special: lobster}"
+      ]
+     ],
+     "watch": [
+      "kubectl get pods",
+      "kubectl exec guest -- wget -qO- galley"
+     ],
+     "want": [
+      "wget galley answers lobster"
+     ],
+     "goal": {
+      "serves": {
+       "galley": "lobster"
+      }
+     },
+     "hint": "A ConfigMap called menu, with data: {special: lobster}.",
+     "after": {
+      "who": "bastien",
+      "text": "Lobster! You see? A cook is nothing without a menu."
+     }
+    },
+    {
+     "id": "4b",
+     "card": "restart",
+     "setup": [
+      {
+       "apply": [
+        {
+         "kind": "ConfigMap",
+         "chips": [
+          "name: menu",
+          "data: {special: lobster}"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "Deployment",
+         "chips": [
+          "name: chef",
+          "replicas: 1",
+          "matchLabels: {app: chef}",
+          "labels: {app: chef}",
+          "image: chef:1",
+          "configMapRef: {name: menu}"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "Service",
+         "chips": [
+          "name: galley",
+          "selector: {app: chef}",
+          "targetPort: 8080"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "Pod",
+         "chips": [
+          "name: guest",
+          "image: guest:1"
+         ]
+        }
+       ]
+      }
+     ],
+     "docs": [
+      {
+       "kind": "ConfigMap",
+       "given": [
+        "name: menu"
+       ]
+      },
+      {
+       "kind": "Deployment",
+       "given": [
+        "name: chef",
+        "replicas: 1",
+        "matchLabels: {app: chef}",
+        "labels: {app: chef}",
+        "image: chef:1",
+        "configMapRef: {name: menu}"
+       ]
+      }
+     ],
+     "route": {
+      "annotations: {menu: v2}": 1
+     },
+     "start": [
+      "data: {special: lobster}"
+     ],
+     "brief": {
+      "who": "bastien",
+      "text": "Disaster! The lobster has escaped. Tonight it is haddock. Change the menu, and I will cook what it says."
+     },
+     "cards": [
+      "data: {special: lobster}",
+      "data: {special: haddock}",
+      "annotations: {menu: v2}"
+     ],
+     "solution": [
+      [
+       "data: {special: haddock}",
+       "annotations: {menu: v2}"
+      ]
+     ],
+     "watch": [
+      "kubectl exec guest -- wget -qO- galley"
+     ],
+     "want": [
+      "wget galley answers haddock"
+     ],
+     "goal": {
+      "serves": {
+       "galley": "haddock"
+      }
+     },
+     "hint": "The chef reads the menu when he starts. Change the menu, and give his template something new too, annotations: {menu: v2}, so a new chef starts and reads it.",
+     "after": {
+      "who": "bastien",
+      "text": "Haddock! A new cook, reading the new menu. It is the same in every kitchen in the world."
+     }
+    },
+    {
+     "id": "4c",
+     "card": "secret",
+     "docs": [
+      {
+       "kind": "Secret",
+       "given": [
+        "name: safe"
+       ]
+      }
+     ],
+     "brief": {
+      "who": "morty",
+      "text": "Morty Ringwald. I'm proposing tonight, at the captain's table. The ring's a pearl, and it goes in the purser's safe: a Secret called safe. Nobody can know."
+     },
+     "cards": [
+      "data: {ring: pearl}",
+      "stringData: {ring: pearl}",
+      "data: {ring: cGVhcmw=}"
+     ],
+     "solution": [
+      [
+       "stringData: {ring: pearl}"
+      ]
+     ],
+     "watch": [
+      "kubectl get secret safe -o jsonpath={.data.ring}"
+     ],
+     "want": [
+      "a Secret called safe,",
+      "holding a pearl"
+     ],
+     "goal": {
+      "secrets": {
+       "safe": {
+        "ring": "pearl"
+       }
+      }
+     },
+     "hint": "Under data, a value must be base64. Under stringData, write it as it is: stringData: {ring: pearl}.",
+     "after": {
+      "who": "penny",
+      "text": "Penny Quota, purser. It's in the safe. Base sixty-four, if anyone asks, which is not the same thing as locked. Don't tell him."
+     }
+    },
+    {
+     "id": "4d",
+     "card": "secretenv",
+     "setup": [
+      {
+       "apply": [
+        {
+         "kind": "Secret",
+         "chips": [
+          "name: safe",
+          "stringData: {ring: pearl}"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "ConfigMap",
+         "chips": [
+          "name: menu",
+          "data: {special: lobster}"
+         ]
+        }
+       ]
+      }
+     ],
+     "docs": [
+      {
+       "kind": "Deployment",
+       "given": [
+        "name: morty",
+        "replicas: 1",
+        "matchLabels: {app: morty}",
+        "labels: {app: morty}",
+        "image: guest:1"
+       ]
+      }
+     ],
+     "brief": {
+      "who": "morty",
+      "text": "When I stand up, I want that ring in my pocket. Put me aboard with whatever's in the safe."
+     },
+     "cards": [
+      "secretRef: {name: safe}",
+      "secretRef: {name: ring}",
+      "configMapRef: {name: menu}"
+     ],
+     "solution": [
+      [
+       "secretRef: {name: safe}"
+      ]
+     ],
+     "watch": [
+      "kubectl get pods",
+      "kubectl exec deploy/morty -- printenv ring"
+     ],
+     "want": [
+      "Morty's setting ring",
+      "reads pearl"
+     ],
+     "goal": {
+      "env": {
+       "morty": {
+        "ring": "pearl"
+       }
+      }
+     },
+     "hint": "secretRef: {name: safe}. Every key in the Secret becomes a setting in his pocket.",
+     "after": {
+      "who": "narrator",
+      "text": "At the captain's table, Morty stands, reaches into his pocket, and finds exactly what the manifest said would be there."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "narrator",
+     "text": "She said yes."
+    },
+    {
+     "who": "bastien",
+     "text": "And the haddock was magnificent."
+    },
+    {
+     "who": "captain",
+     "text": "Tomorrow there's weather coming. Dr. Ness would like a word with everybody."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "title": "Doctor's Orders",
+   "lesson": "Probes, requests and nodes",
+   "place": "sickbay",
+   "music": "storm",
+   "intro": [
+    {
+     "who": "narrator",
+     "text": "Day five. A storm is coming in from the west, and the ship's doctor is taking everybody's pulse."
+    },
+    {
+     "who": "liv",
+     "text": "Dr. Liv Ness. A pod can be running and still not be fit to see the public. Before anyone works, I knock on their door."
+    },
+    {
+     "who": "coral",
+     "text": "That knock is a readiness probe. Until a pod answers it, no Service sends it anyone."
+    }
+   ],
+   "scenes": [
+    {
+     "id": "5a",
+     "card": "readiness",
+     "setup": [
+      {
+       "apply": [
+        {
+         "kind": "Deployment",
+         "chips": [
+          "name: band",
+          "matchLabels: {app: band}",
+          "labels: {app: band}",
+          "replicas: 3",
+          "image: band:swing"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "Service",
+         "chips": [
+          "name: bar",
+          "selector: {app: band}",
+          "targetPort: 8080"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "Pod",
+         "chips": [
+          "name: guest",
+          "image: guest:1"
+         ]
+        }
+       ]
+      }
+     ],
+     "docs": [
+      {
+       "kind": "Deployment",
+       "given": [
+        "name: band",
+        "matchLabels: {app: band}",
+        "labels: {app: band}",
+        "replicas: 3",
+        "image: band:swing"
+       ]
+      }
+     ],
+     "brief": {
+      "who": "liv",
+      "text": "Doctor's orders: nobody goes on stage until they answer the door. Add my check. I knock on the port they play on, 8080.",
+      "say": "Doctor's orders: nobody goes on stage until they answer the door. Add my check. I knock on the port they play on, eighty-eighty."
+     },
+     "cards": [
+      "tcpSocket: {port: 8080}",
+      "tcpSocket: {port: 80}"
+     ],
+     "solution": [
+      [
+       "tcpSocket: {port: 8080}"
+      ]
+     ],
+     "watch": [
+      "kubectl get pods",
+      "kubectl exec guest -- wget -qO- bar"
+     ],
+     "want": [
+      "the band checked on 8080,",
+      "all three ready"
+     ],
+     "goal": {
+      "has": {
+       "band": [
+        "tcpSocket: {port: 8080}"
+       ]
+      },
+      "pods": {
+       "band": {
+        "count": 3,
+        "image": "band:swing",
+        "status": "Running",
+        "ready": true
+       }
+      },
+      "serves": {
+       "bar": "swing"
+      }
+     },
+     "hint": "Knock where they play: tcpSocket: {port: 8080}.",
+     "after": {
+      "who": "liv",
+      "text": "Three knocks. Three answers. Fit for the public."
+     }
+    },
+    {
+     "id": "5b",
+     "card": "requests",
+     "setup": [
+      {
+       "apply": [
+        {
+         "kind": "Deployment",
+         "chips": [
+          "name: choir",
+          "replicas: 2",
+          "matchLabels: {app: choir}",
+          "labels: {app: choir}",
+          "image: choir:1",
+          "requests: {cpu: 64}"
+         ]
+        }
+       ],
+       "seen": true,
+       "note": "The choir's booking, as the purser's office typed it."
+      },
+      {
+       "run": "kubectl get pods",
+       "seen": true
+      }
+     ],
+     "docs": [
+      {
+       "kind": "Deployment",
+       "given": [
+        "name: choir",
+        "replicas: 2",
+        "matchLabels: {app: choir}",
+        "labels: {app: choir}",
+        "image: choir:1"
+       ]
+      }
+     ],
+     "start": [
+      "requests: {cpu: 64}"
+     ],
+     "brief": {
+      "who": "penny",
+      "text": "Every pod books its room before it boards: so much CPU, so much memory. The choir have booked sixty-four CPUs each. This ship hasn't got sixty-four CPUs. They're stuck on the pier, Pending."
+     },
+     "cards": [
+      "requests: {cpu: 64}",
+      "requests: {cpu: 100m}",
+      "requests: {cpu: 640}"
+     ],
+     "solution": [
+      [
+       "requests: {cpu: 100m}"
+      ]
+     ],
+     "watch": [
+      "kubectl get pods"
+     ],
+     "want": [
+      "the choir aboard,",
+      "both running"
+     ],
+     "goal": {
+      "pods": {
+       "choir": {
+        "count": 2,
+        "image": "choir:1",
+        "status": "Running"
+       }
+      }
+     },
+     "hint": "100m is a tenth of a CPU. Book what they need, not the whole ship.",
+     "after": {
+      "who": "penny",
+      "text": "A tenth of a CPU each. Booked, boarded and singing. That's what a request is for."
+     }
+    },
+    {
+     "id": "5c",
+     "card": "decks",
+     "setup": [
+      {
+       "apply": [
+        {
+         "kind": "Deployment",
+         "chips": [
+          "name: band",
+          "matchLabels: {app: band}",
+          "labels: {app: band}",
+          "replicas: 3",
+          "image: band:swing"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "Service",
+         "chips": [
+          "name: bar",
+          "selector: {app: band}",
+          "targetPort: 8080"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "Pod",
+         "chips": [
+          "name: guest",
+          "image: guest:1"
+         ]
+        }
+       ]
+      }
+     ],
+     "docs": [
+      {
+       "kind": "Deployment",
+       "given": [
+        "name: band",
+        "matchLabels: {app: band}",
+        "labels: {app: band}",
+        "replicas: 3",
+        "image: band:swing"
+       ]
+      }
+     ],
+     "brief": {
+      "who": "captain",
+      "text": "Weather's coming. I want the band below, on the promenade deck, out of the rain. The decks wear labels: deck: lido, and deck: promenade.",
+      "say": "Weather's coming. I want the band below, on the promenade deck, out of the rain. The decks wear labels: deck, lido, and deck, promenade."
+     },
+     "cards": [
+      "nodeSelector: {deck: lido}",
+      "nodeSelector: {deck: promenade}",
+      "nodeSelector: {deck: sundeck}"
+     ],
+     "solution": [
+      [
+       "nodeSelector: {deck: promenade}"
+      ]
+     ],
+     "watch": [
+      "kubectl get pods"
+     ],
+     "want": [
+      "the band, all three,",
+      "on the promenade deck"
+     ],
+     "goal": {
+      "pods": {
+       "band": {
+        "count": 3,
+        "image": "band:swing",
+        "status": "Running",
+        "deck": "promenade"
+       }
+      }
+     },
+     "hint": "nodeSelector: {deck: promenade}. A pod only boards a deck whose labels match.",
+     "after": {
+      "who": "narrator",
+      "text": "The rain reaches the lido deck. The band, a deck below, are dry and playing."
+     }
+    },
+    {
+     "id": "5d",
+     "card": "storm",
+     "serial": true,
+     "setup": [
+      {
+       "apply": [
+        {
+         "kind": "Deployment",
+         "chips": [
+          "name: band",
+          "matchLabels: {app: band}",
+          "labels: {app: band}",
+          "replicas: 3",
+          "image: band:swing",
+          "nodeSelector: {deck: lido}"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "Service",
+         "chips": [
+          "name: bar",
+          "selector: {app: band}",
+          "targetPort: 8080"
+         ]
+        }
+       ]
+      },
+      {
+       "apply": [
+        {
+         "kind": "Pod",
+         "chips": [
+          "name: guest",
+          "image: guest:1"
+         ]
+        }
+       ]
+      },
+      {
+       "storm": "lido",
+       "seen": true,
+       "note": "The storm closes the lido deck: nothing new boards up there, and the band are sent off it."
+      },
+      {
+       "run": "kubectl get pods",
+       "seen": true
+      }
+     ],
+     "docs": [
+      {
+       "kind": "Deployment",
+       "given": [
+        "name: band",
+        "matchLabels: {app: band}",
+        "labels: {app: band}",
+        "image: band:swing"
+       ]
+      }
+     ],
+     "start": [
+      "replicas: 3",
+      "nodeSelector: {deck: lido}"
+     ],
+     "brief": {
+      "who": "captain",
+      "text": "The lido deck is closed. Nobody boards up there in this. It's the last dance of the cruise: five of them on the promenade deck, please, and the doctor's check on every one."
+     },
+     "cards": [
+      "replicas: 3",
+      "replicas: 5",
+      "nodeSelector: {deck: lido}",
+      "nodeSelector: {deck: promenade}",
+      "tcpSocket: {port: 8080}",
+      "tcpSocket: {port: 80}"
+     ],
+     "solution": [
+      [
+       "replicas: 5",
+       "nodeSelector: {deck: promenade}",
+       "tcpSocket: {port: 8080}"
+      ]
+     ],
+     "watch": [
+      "kubectl get pods",
+      "kubectl exec guest -- wget -qO- bar"
+     ],
+     "want": [
+      "five of the band, ready,",
+      "on the promenade deck"
+     ],
+     "goal": {
+      "has": {
+       "band": [
+        "tcpSocket: {port: 8080}"
+       ]
+      },
+      "pods": {
+       "band": {
+        "count": 5,
+        "image": "band:swing",
+        "status": "Running",
+        "ready": true,
+        "deck": "promenade"
+       }
+      },
+      "serves": {
+       "bar": "swing"
+      }
+     },
+     "hint": "replicas: 5, nodeSelector: {deck: promenade}, and tcpSocket: {port: 8080}: all on the clipboard, handed in once.",
+     "after": {
+      "who": "captain",
+      "text": "Five of them, below decks, every one of them checked, in a storm. And I didn't lift a thing."
+     }
+    }
+   ],
+   "outro": [
+    {
+     "who": "narrator",
+     "text": "Day six. Port Desired. The storm has passed, and the MV Desired State comes home exactly as written."
+    },
+    {
+     "who": "coral",
+     "text": "Your first cruise, and you never carried a thing."
+    },
+    {
+     "who": "captain",
+     "text": "You wrote it down, and the ship saw to it. That's the job."
+    },
+    {
+     "who": "coral",
+     "text": "Same time next year. Bring the clipboard."
+    }
+   ]
+  }
+ ],
+ "cards": {
+  "pod": {
+   "title": "Pods, and kubectl apply",
+   "text": "A pod is the smallest thing Kubernetes runs: a container (sometimes a few) that boards together and leaves together. It needs a name, and an image to make its container from. kubectl apply -f hands the manifest in, and says what it did: created, configured or unchanged.",
+   "say": "A pod is the smallest thing Kubernetes runs: a container, sometimes a few, that boards together and leaves together. It needs a name, and an image to make its container from. Kube control apply, dash F, hands the manifest in, and says what it did: created, configured or unchanged.",
+   "note": "kubectl get pods has five columns. This console shows three, and leaves out the clock.",
+   "demo": {
+    "setup": [],
+    "lines": [
+     {
+      "apply": [
+       {
+        "kind": "Pod",
+        "chips": [
+         "name: crooner",
+         "image: crooner:1"
+        ]
+       }
+      ]
+     },
+     "kubectl get pods"
+    ]
+   }
+  },
+  "deployment": {
+   "title": "Deployments",
+   "text": "A Deployment says how many pods of a kind there should be (replicas) and what each looks like (its template), and keeps it so. It knows its pods by their labels: matchLabels must match the template's labels. Each pod gets a made-up surname.",
+   "say": "A Deployment says how many pods of a kind there should be, replicas, and what each one looks like, its template, and keeps it so. It knows its pods by their labels: match labels must match the template's labels. Each pod gets a made-up surname.",
+   "demo": {
+    "setup": [],
+    "lines": [
+     {
+      "apply": [
+       {
+        "kind": "Deployment",
+        "chips": [
+         "name: band",
+         "matchLabels: {app: band}",
+         "labels: {app: band}",
+         "replicas: 3",
+         "image: band:swing"
+        ]
+       }
+      ]
+     },
+     "kubectl get pods"
+    ]
+   }
+  },
+  "selfheal": {
+   "title": "Desired state",
+   "text": "Kubernetes doesn't do what you said once and forget. It looks again and again: what the manifest says, what the ship has, and closes the gap. A pod of a Deployment that's lost is replaced. Hand in the same manifest twice, and it's unchanged.",
+   "say": "Kubernetes doesn't do what you said once, and forget. It looks again and again: what the manifest says, what the ship has, and it closes the gap. A pod of a Deployment that's lost is replaced. Hand in the same manifest twice, and it's unchanged.",
+   "demo": {
+    "setup": [
+     {
+      "apply": [
+       {
+        "kind": "Deployment",
+        "chips": [
+         "name: band",
+         "matchLabels: {app: band}",
+         "labels: {app: band}",
+         "replicas: 3",
+         "image: band:swing"
+        ]
+       }
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "delete": "band"
+     },
+     "kubectl get pods",
+     {
+      "apply": [
+       {
+        "kind": "Deployment",
+        "chips": [
+         "name: band",
+         "matchLabels: {app: band}",
+         "labels: {app: band}",
+         "replicas: 3",
+         "image: band:swing"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "zero": {
+   "title": "Scaling to zero",
+   "text": "replicas: 0 keeps the Deployment and lets every pod go. The manifest is still there, and so is the Deployment: one line brings them all back. Leave replicas out altogether, and it's 1.",
+   "say": "Replicas zero keeps the Deployment and lets every pod go. The manifest is still there, and so is the Deployment: one line brings them all back. Leave replicas out altogether, and it's one.",
+   "note": "kubectl get deployments has five columns. This console shows four, and leaves out the clock.",
+   "demo": {
+    "setup": [
+     {
+      "apply": [
+       {
+        "kind": "Deployment",
+        "chips": [
+         "name: band",
+         "matchLabels: {app: band}",
+         "labels: {app: band}",
+         "replicas: 3",
+         "image: band:swing"
+        ]
+       }
+      ]
+     }
+    ],
+    "lines": [
+     "kubectl get deployments"
+    ]
+   }
+  },
+  "labels": {
+   "title": "Labels and selectors",
+   "text": "A label is a key and a value that anything can wear: app: harp. A selector picks things by their labels. A Deployment's selector (matchLabels) has to match its template's labels, or Kubernetes turns it away.",
+   "say": "A label is a key and a value that anything can wear: app, harp. A selector picks things by their labels. A Deployment's selector, match labels, has to match its template's labels, or Kubernetes turns it away.",
+   "demo": {
+    "setup": [],
+    "lines": [
+     {
+      "apply": [
+       {
+        "kind": "Deployment",
+        "chips": [
+         "name: harp",
+         "replicas: 2",
+         "matchLabels: {app: harp}",
+         "labels: {app: harps}",
+         "image: harp:1"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "service": {
+   "title": "Services",
+   "text": "Pods come and go, and every new one has a new address. A Service is a sign that stays put: a name, a port, and behind it whichever pods its selector matches right now. port is where you knock; targetPort is where the pods are listening.",
+   "say": "Pods come and go, and every new one has a new address. A Service is a sign that stays put: a name, a port, and behind it, whichever pods its selector matches right now. Port is where you knock. Target port is where the pods are listening.",
+   "demo": {
+    "setup": [
+     {
+      "apply": [
+       {
+        "kind": "Deployment",
+        "chips": [
+         "name: band",
+         "matchLabels: {app: band}",
+         "labels: {app: band}",
+         "replicas: 3",
+         "image: band:swing"
+        ]
+       }
+      ]
+     },
+     {
+      "apply": [
+       {
+        "kind": "Pod",
+        "chips": [
+         "name: guest",
+         "image: guest:1"
+        ]
+       }
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "apply": [
+       {
+        "kind": "Service",
+        "chips": [
+         "name: bar",
+         "selector: {app: band}",
+         "targetPort: 8080"
+        ]
+       }
+      ]
+     },
+     "kubectl exec guest -- wget -qO- bar"
+    ]
+   }
+  },
+  "relabel": {
+   "title": "Labels can change",
+   "text": "A pod's labels can be changed: apply it again with new ones, and every selector looks again. A Service sends to whoever wears its label at that moment. If nobody does, nobody answers: the connection is refused.",
+   "say": "A pod's labels can be changed: apply it again with new ones, and every selector looks again. A Service sends to whoever wears its label at that moment. If nobody does, nobody answers: the connection is refused.",
+   "demo": {
+    "setup": [
+     {
+      "apply": [
+       {
+        "kind": "Pod",
+        "chips": [
+         "name: guest",
+         "image: guest:1"
+        ]
+       }
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "apply": [
+       {
+        "kind": "Service",
+        "chips": [
+         "name: bar",
+         "selector: {app: band}",
+         "targetPort: 8080"
+        ]
+       }
+      ]
+     },
+     "kubectl exec guest -- wget -qO- bar"
+    ]
+   }
+  },
+  "dns": {
+   "title": "A Service's name",
+   "text": "Inside the cluster, a Service's name is an address. Ask for harp, and you reach the Service called harp, whichever pods are behind it. Ask for a name that no Service has, and it's a bad address.",
+   "say": "Inside the cluster, a Service's name is an address. Ask for harp, and you reach the Service called harp, whichever pods are behind it. Ask for a name that no Service has, and it's a bad address.",
+   "demo": {
+    "setup": [
+     {
+      "apply": [
+       {
+        "kind": "Pod",
+        "chips": [
+         "name: guest",
+         "image: guest:1"
+        ]
+       }
+      ]
+     }
+    ],
+    "lines": [
+     "kubectl exec guest -- wget -qO- harp"
+    ]
+   }
+  },
+  "rollout": {
+   "title": "Rolling updates",
+   "text": "Change a Deployment's template (its image, say) and it makes a new ReplicaSet for the new template, then moves across a few pods at a time: one up, one off. By default a quarter more may start, and a quarter fewer may be serving, rounded so that all three keep playing.",
+   "say": "Change a Deployment's template, its image, say, and it makes a new ReplicaSet for the new template, then moves across a few pods at a time: one up, one off. By default, a quarter more may start, and a quarter fewer may be serving, rounded so that all three keep playing.",
+   "demo": {
+    "setup": [
+     {
+      "apply": [
+       {
+        "kind": "Deployment",
+        "chips": [
+         "name: band",
+         "matchLabels: {app: band}",
+         "labels: {app: band}",
+         "replicas: 3",
+         "image: band:swing"
+        ]
+       }
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "apply": [
+       {
+        "kind": "Deployment",
+        "chips": [
+         "name: band",
+         "matchLabels: {app: band}",
+         "labels: {app: band}",
+         "replicas: 3",
+         "image: band:disco"
+        ]
+       }
+      ]
+     },
+     "kubectl get pods"
+    ]
+   }
+  },
+  "stuck": {
+   "title": "A rollout that's stuck",
+   "text": "If a new pod never becomes ready (here, its image can't be found: ImagePullBackOff), the rollout waits, and the old pods carry on. Nothing is lost. Put the template right, apply it, and the rollout goes on.",
+   "say": "If a new pod never becomes ready, here, its image can't be found: image pull back off, the rollout waits, and the old pods carry on. Nothing is lost. Put the template right, apply it, and the rollout goes on.",
+   "demo": {
+    "setup": [
+     {
+      "apply": [
+       {
+        "kind": "Deployment",
+        "chips": [
+         "name: band",
+         "matchLabels: {app: band}",
+         "labels: {app: band}",
+         "replicas: 3",
+         "image: band:swing"
+        ]
+       }
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "apply": [
+       {
+        "kind": "Deployment",
+        "chips": [
+         "name: band",
+         "matchLabels: {app: band}",
+         "labels: {app: band}",
+         "replicas: 3",
+         "image: band:disko"
+        ]
+       }
+      ]
+     },
+     "kubectl get pods"
+    ]
+   }
+  },
+  "rollback": {
+   "title": "ReplicaSets",
+   "text": "Every template a Deployment has had gets a ReplicaSet of its own, named for a hash of the template. The old ones are kept at zero. Put an old template back, and its own ReplicaSet comes back up. That's a rollback.",
+   "say": "Every template a Deployment has had gets a ReplicaSet of its own, named for a hash of the template. The old ones are kept at zero. Put an old template back, and its own ReplicaSet comes back up. That's a rollback.",
+   "note": "kubectl get replicasets has five columns. This console shows four, and leaves out the clock.",
+   "demo": {
+    "setup": [
+     {
+      "apply": [
+       {
+        "kind": "Deployment",
+        "chips": [
+         "name: band",
+         "matchLabels: {app: band}",
+         "labels: {app: band}",
+         "replicas: 3",
+         "image: band:swing"
+        ]
+       }
+      ]
+     },
+     {
+      "apply": [
+       {
+        "kind": "Deployment",
+        "chips": [
+         "name: band",
+         "matchLabels: {app: band}",
+         "labels: {app: band}",
+         "replicas: 3",
+         "image: band:disco"
+        ]
+       }
+      ]
+     }
+    ],
+    "lines": [
+     "kubectl get replicasets"
+    ]
+   }
+  },
+  "together": {
+   "title": "The whole picture",
+   "text": "A manifest isn't a list of changes. It's the whole picture, every time. Change two lines and apply it once, and Kubernetes works out the difference: here, more pods, and a new template for all of them.",
+   "say": "A manifest isn't a list of changes. It's the whole picture, every time. Change two lines and apply it once, and Kubernetes works out the difference: here, more pods, and a new template for all of them.",
+   "demo": {
+    "setup": [
+     {
+      "apply": [
+       {
+        "kind": "Deployment",
+        "chips": [
+         "name: band",
+         "matchLabels: {app: band}",
+         "labels: {app: band}",
+         "replicas: 3",
+         "image: band:swing"
+        ]
+       }
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "apply": [
+       {
+        "kind": "Deployment",
+        "chips": [
+         "name: band",
+         "matchLabels: {app: band}",
+         "labels: {app: band}",
+         "replicas: 5",
+         "image: band:disco"
+        ]
+       }
+      ]
+     },
+     "kubectl get replicasets"
+    ]
+   }
+  },
+  "configmap": {
+   "title": "ConfigMaps",
+   "text": "A ConfigMap holds settings outside the image: keys and values. envFrom with a configMapRef puts every key into a pod as a setting. A pod whose ConfigMap isn't there can't start: CreateContainerConfigError, until it is.",
+   "say": "A ConfigMap holds settings outside the image: keys and values. Env from, with a config map ref, puts every key into a pod as a setting. A pod whose ConfigMap isn't there can't start: create container config error, until it is.",
+   "demo": {
+    "setup": [],
+    "lines": [
+     {
+      "apply": [
+       {
+        "kind": "ConfigMap",
+        "chips": [
+         "name: menu",
+         "data: {special: lobster}"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "restart": {
+   "title": "Settings are read at the start",
+   "text": "A pod reads its settings when it starts. Change the ConfigMap, and the pods already running carry on with the old values. Change the template as well (a new annotation will do) and the Deployment rolls out new pods, which read the new ones.",
+   "say": "A pod reads its settings when it starts. Change the ConfigMap, and the pods already running carry on with the old values. Change the template as well, a new annotation will do, and the Deployment rolls out new pods, which read the new ones.",
+   "demo": {
+    "setup": [
+     {
+      "apply": [
+       {
+        "kind": "ConfigMap",
+        "chips": [
+         "name: menu",
+         "data: {special: lobster}"
+        ]
+       }
+      ]
+     },
+     {
+      "apply": [
+       {
+        "kind": "Deployment",
+        "chips": [
+         "name: chef",
+         "replicas: 1",
+         "matchLabels: {app: chef}",
+         "labels: {app: chef}",
+         "image: chef:1",
+         "configMapRef: {name: menu}"
+        ]
+       }
+      ]
+     },
+     {
+      "apply": [
+       {
+        "kind": "Service",
+        "chips": [
+         "name: galley",
+         "selector: {app: chef}",
+         "targetPort: 8080"
+        ]
+       }
+      ]
+     },
+     {
+      "apply": [
+       {
+        "kind": "Pod",
+        "chips": [
+         "name: guest",
+         "image: guest:1"
+        ]
+       }
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "apply": [
+       {
+        "kind": "ConfigMap",
+        "chips": [
+         "name: menu",
+         "data: {special: haddock}"
+        ]
+       }
+      ]
+     },
+     "kubectl exec guest -- wget -qO- galley"
+    ]
+   }
+  },
+  "secret": {
+   "title": "Secrets",
+   "text": "A Secret is a ConfigMap for things that shouldn't be shown. Under data, every value must be base64. Under stringData, write it plainly, and Kubernetes encodes it. Base64 isn't a lock: anyone who can read the Secret can decode it.",
+   "say": "A Secret is a ConfigMap for things that shouldn't be shown. Under data, every value must be base sixty-four. Under string data, write it plainly, and Kubernetes encodes it. Base sixty-four isn't a lock: anyone who can read the Secret can decode it.",
+   "demo": {
+    "setup": [],
+    "lines": [
+     {
+      "apply": [
+       {
+        "kind": "Secret",
+        "chips": [
+         "name: safe",
+         "data: {ring: pearl}"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "secretenv": {
+   "title": "Secrets in a pod",
+   "text": "envFrom with a secretRef puts every key of a Secret into a pod as a setting, just as configMapRef does for a ConfigMap. kubectl exec runs a command inside a pod; deploy/morty means any pod of the Deployment morty.",
+   "say": "Env from, with a secret ref, puts every key of a Secret into a pod as a setting, just as config map ref does for a ConfigMap. Kube control exec runs a command inside a pod. Deploy slash morty means any pod of the Deployment called morty.",
+   "demo": {
+    "setup": [
+     {
+      "apply": [
+       {
+        "kind": "Secret",
+        "chips": [
+         "name: locker",
+         "stringData: {code: anchor}"
+        ]
+       }
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "apply": [
+       {
+        "kind": "Deployment",
+        "chips": [
+         "name: purser",
+         "replicas: 1",
+         "matchLabels: {app: purser}",
+         "labels: {app: purser}",
+         "image: guest:1",
+         "secretRef: {name: locker}"
+        ]
+       }
+      ]
+     },
+     "kubectl exec deploy/purser -- printenv code"
+    ]
+   }
+  },
+  "readiness": {
+   "title": "Readiness probes",
+   "text": "A readiness probe is a check the node makes on a pod, again and again: here tcpSocket, a knock on a port. Until it's answered, the pod is Running but not ready (0/1), and no Service sends it anything. A rollout waits for new pods to be ready.",
+   "say": "A readiness probe is a check the node makes on a pod, again and again: here, T C P socket, a knock on a port. Until it's answered, the pod is Running but not ready, nought of one, and no Service sends it anything. A rollout waits for new pods to be ready.",
+   "demo": {
+    "setup": [],
+    "lines": [
+     {
+      "apply": [
+       {
+        "kind": "Deployment",
+        "chips": [
+         "name: band",
+         "matchLabels: {app: band}",
+         "labels: {app: band}",
+         "replicas: 3",
+         "image: band:swing",
+         "tcpSocket: {port: 80}"
+        ]
+       }
+      ]
+     },
+     "kubectl get pods"
+    ]
+   }
+  },
+  "requests": {
+   "title": "Requests",
+   "text": "resources.requests says what a pod needs to board: cpu, in CPUs or thousandths of one (100m is a tenth), and memory. The scheduler only puts a pod on a node with that much to spare. If no node has, the pod waits: Pending.",
+   "say": "Resources, requests, says what a pod needs to board: C P U, in C P Us or thousandths of one, a hundred M is a tenth, and memory. The scheduler only puts a pod on a node with that much to spare. If no node has, the pod waits: Pending.",
+   "demo": {
+    "setup": [],
+    "lines": [
+     {
+      "apply": [
+       {
+        "kind": "Deployment",
+        "chips": [
+         "name: choir",
+         "replicas: 2",
+         "matchLabels: {app: choir}",
+         "labels: {app: choir}",
+         "image: choir:1",
+         "requests: {cpu: 64}"
+        ]
+       }
+      ]
+     },
+     "kubectl get pods"
+    ]
+   }
+  },
+  "decks": {
+   "title": "Nodes and nodeSelector",
+   "text": "The machines a cluster runs on are its nodes: here, the ship's decks. Nodes wear labels too. A nodeSelector says a pod may only go to a node with those labels. If none has them, it's Pending.",
+   "say": "The machines a cluster runs on are its nodes: here, the ship's decks. Nodes wear labels too. A node selector says a pod may only go to a node with those labels. If none has them, it's Pending.",
+   "demo": {
+    "setup": [],
+    "lines": [
+     {
+      "apply": [
+       {
+        "kind": "Deployment",
+        "chips": [
+         "name: band",
+         "matchLabels: {app: band}",
+         "labels: {app: band}",
+         "replicas: 3",
+         "image: band:swing",
+         "nodeSelector: {deck: promenade}"
+        ]
+       }
+      ]
+     },
+     "kubectl get pods"
+    ]
+   }
+  },
+  "storm": {
+   "title": "Cordoned nodes",
+   "text": "A node can be cordoned: nothing new is put on it. Pods sent off it are made again, and go wherever their nodeSelector lets them. If it only lets them go to the closed deck, they wait, Pending.",
+   "say": "A node can be cordoned: nothing new is put on it. Pods sent off it are made again, and go wherever their node selector lets them. If it only lets them go to the closed deck, they wait, Pending.",
+   "demo": {
+    "setup": [
+     {
+      "apply": [
+       {
+        "kind": "Deployment",
+        "chips": [
+         "name: band",
+         "matchLabels: {app: band}",
+         "labels: {app: band}",
+         "replicas: 3",
+         "image: band:swing",
+         "nodeSelector: {deck: lido}"
+        ]
+       }
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "storm": "lido"
+     },
+     "kubectl get pods"
+    ]
+   }
+  }
+ },
+ "glossary": {
+  "kind": "what this is: %s",
+  "name": "what it's called",
+  "replicas": "how many pods to keep",
+  "image": "the image to make the container from: %s",
+  "labels": "labels the pods wear",
+  "matchLabels": "the labels this Deployment's pods must wear",
+  "selector": "send to pods wearing these labels",
+  "targetPort": "the port the pods listen on",
+  "data": "the settings, as they are (in a Secret, base64)",
+  "stringData": "the Secret's values, written plainly",
+  "annotations": "a note on the pods' template; a new one remakes them",
+  "configMapRef": "every key of this ConfigMap, as settings",
+  "secretRef": "every key of this Secret, as settings",
+  "tcpSocket": "the doctor's check: knock on this port",
+  "requests": "what each pod books: 100m is a tenth of a CPU",
+  "nodeSelector": "only board a deck with this label"
+ },
+ "stock": {
+  "progress": [
+   "Handed in. We're not there yet, though: {need}",
+   "That's what it says now. Still to do: {need}",
+   "Good. And now: {need}"
+  ],
+  "unchanged": [
+   "Kubernetes says unchanged: that's what it already had. Change something first.",
+   "Same manifest, same ship. Nothing to do."
+  ],
+  "unknown": [
+   "Kubernetes doesn't know a {token} on a {kind}. Every kind has its own fields.",
+   "A {kind} has no {token}. It turned the whole manifest away."
+  ],
+  "selector": [
+   "The template's labels don't match what the Deployment looks for. It would never find its own pods, so it won't take them.",
+   "matchLabels and the template's labels have to say the same thing."
+  ],
+  "required": [
+   "Something it needs isn't there: Kubernetes says which.",
+   "A field it can't do without is missing."
+  ],
+  "immutable": [
+   "A Deployment's selector can't be changed once it's made.",
+   "That's fixed for good on this one."
+  ],
+  "kind": [
+   "It doesn't know what this is. Every manifest says its kind.",
+   "No kind, no deal."
+  ],
+  "name": [
+   "It has no name. Everything on this ship has a name.",
+   "A manifest with no name can't be found again, so it isn't taken."
+  ],
+  "base64": [
+   "Under data, a Secret wants base64. That's a pearl in plain letters.",
+   "Plain words under data won't decode. stringData takes them as they are."
+  ],
+  "par": [
+   "Shipshape.",
+   "Exactly as written.",
+   "Not a deck chair moved by hand.",
+   "The captain is pleased."
+  ],
+  "over": [
+   "You got there.",
+   "Handed in, and handled.",
+   "Rewind's free, if you want it neater."
+  ]
+ },
+ "need": {
+  "pods": "{0} should be {1}.",
+  "count": "there should be {1} of {0}.",
+  "deployments": "the Deployment {0} should be at {1}.",
+  "serves": "wget {0} should answer {1}.",
+  "env": "{0}'s setting {1} should read {2}.",
+  "secrets": "the Secret {0} should hold {1}.",
+  "has": "{0} should have {1}.",
+  "deck": "{0} should be on the {1} deck.",
+  "ready": "{0} should be ready."
+ }
+}

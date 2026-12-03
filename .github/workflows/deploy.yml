@@ -112,6 +112,16 @@ jobs:
       # checked for text that breaks out of its panel.
       - name: Check Grid Designs against a real Chrome
         run: GODOT="$HOME/.cache/godot-web/Godot_v4.7.2-stable_linux.x86_64" bash games/grid/tests/check.sh
+      # Hands every clipboard every scene's chips can make, and every lesson
+      # card's demo, to the game's own Kubernetes, then plays all of it on a
+      # real cluster: kind, a pinned version, with two workers labelled as
+      # the ship's decks and the game's images built from busybox. It
+      # demands the same words from kubectl apply, the same errors, the same
+      # pods, ReplicaSets and Service answers, and pods on the same decks.
+      # Then the bot plays the prologue and every episode, and every screen
+      # is checked for text that breaks out of its panel.
+      - name: Check The Love Pod against a real Kubernetes
+        run: GODOT="$HOME/.cache/godot-web/Godot_v4.7.2-stable_linux.x86_64" bash games/pod/tests/check.sh
 
       - name: Export the desktop builds
         run: bash scripts/export_desktop.sh
