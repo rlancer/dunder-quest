@@ -619,3 +619,43 @@ tbody th { font-weight: 700; color: var(--parchment); }
   .game:last-child:nth-child(odd) .game-copy { flex: 1 1 50%; }
 }
 @media (max-width: 760px) { .games { grid-template-columns: 1fr; } }
+
+/* Home page drafts at /home/a/, /home/b/ and /home/c/: short redesigns of
+   the splash, compared on dev before one replaces it. */
+.hd-drafts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; max-width: 1100px; margin: 0 auto; padding: 14px var(--gutter) 0; font: 1.2rem/1 var(--label); }
+.hd-drafts span { color: var(--ash); text-transform: uppercase; letter-spacing: 0.08em; margin-right: 4px; }
+.hd-drafts a { color: var(--parchment); text-decoration: none; border: 1px solid var(--line); padding: 4px 10px; }
+.hd-drafts a:hover, .hd-drafts a[aria-current] { color: var(--night); background: var(--gold); border-color: var(--gold); }
+.hd-hero { max-width: 1100px; margin: 0 auto; padding: clamp(36px, 6vw, 72px) var(--gutter) 8px; }
+.hd-hero h1 { font-size: clamp(2.3rem, 6.4vw, 4.6rem); line-height: 1.04; color: var(--parchment); max-width: 16ch; text-wrap: balance; margin-bottom: 0.3em; }
+.hd-hero h1 em { font-style: normal; color: #ffe08a; text-shadow: 0 4px 0 #8a3b12; }
+.hd-lede { font: 600 clamp(1.15rem, 2.2vw, 1.45rem)/1.35 var(--display); color: var(--ash); max-width: 44ch; }
+.hd-tiles { list-style: none; max-width: 1100px; margin: 24px auto 0; padding: 0 var(--gutter); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.hd-tile a { display: flex; flex-direction: column; height: 100%; background: var(--night); border: 2px solid var(--line); text-decoration: none; color: var(--parchment); transition: border-color 0.12s ease; }
+.hd-tile a:hover, .hd-tile a:focus-visible { border-color: var(--gold); }
+.hd-tile img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; }
+.hd-cap { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px 12px; flex: 1; }
+.hd-cap b { font: 600 1.05rem/1.2 var(--display); }
+.hd-sub-label { font: 1.15rem/1 var(--label); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ember); }
+.hd-errors .hd-cap code { display: block; font: 0.8rem/1.35 var(--mono); padding: 6px 8px; margin-bottom: 8px; background: #0b0918; overflow-wrap: anywhere; }
+.hd-err { color: var(--zap); }
+.hd-out { color: var(--moss); }
+.hd-tile.game-cy a { border-color: #fad41c; }
+.hd-rows { list-style: none; max-width: 1100px; margin: 24px auto 0; padding: 0 var(--gutter); display: grid; gap: 8px; }
+.hd-row a { display: grid; grid-template-columns: 120px 9rem minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 8px 16px 8px 8px;
+  background: var(--night); border: 2px solid var(--line); text-decoration: none; color: var(--parchment); transition: border-color 0.12s ease; }
+.hd-row a:hover, .hd-row a:focus-visible { border-color: var(--gold); }
+.hd-row.game-cy a { border-color: #fad41c; }
+.hd-row img { display: block; width: 120px; height: 63px; object-fit: cover; }
+.hd-row-subject { font: 1.6rem/1 var(--label); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ember); }
+.hd-row-why { font-size: 1.05rem; min-width: 0; }
+.hd-row-name { font: 600 1rem/1.2 var(--display); color: var(--gold); text-align: right; }
+.hd-proof { max-width: 1100px; margin: 0 auto; padding: 24px var(--gutter) 40px; color: var(--ash); font-size: 0.95rem; }
+@media (max-width: 960px) { .hd-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .hd-row a { grid-template-columns: 96px minmax(0, 1fr); gap: 4px 14px; padding-right: 10px; }
+  .hd-row img { width: 96px; height: 50px; grid-row: span 3; }
+  .hd-row-subject { font-size: 1.3rem; }
+  .hd-row-name { text-align: left; font-size: 0.95rem; }
+}
+@media (max-width: 420px) { .hd-tiles { grid-template-columns: 1fr; } }
