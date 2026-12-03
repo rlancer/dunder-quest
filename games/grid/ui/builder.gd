@@ -1,15 +1,21 @@
 class_name Builder
 extends Control
 
-## The drawing board: the client's brief and how much of the drawing is
-## met along the top, the stylesheet on the left (made from the chips along
+## The drawing board: the client's brief and the room's budget along the
+## top, the stylesheet on the left (made from the chips along
 ## the foot), and on the right the plan, with the client's drawing in
 ## dashed pencil and the furniture wherever the stylesheet puts it, laid
 ## out again the moment a chip goes on or comes off.
 ##
-## Signing it off calls the inspector: if every piece is where the drawing
-## has it, the room is done. If not, Hugh says which piece is out and how.
-## Every inspection counts, and a card with nothing on it can't be signed.
+## Nothing says how close the card is: the player holds the plan up to the
+## drawing by eye. Signing it off calls the inspector: if every piece is
+## where the drawing has it, the room is done. If not, Hugh says which
+## piece is out and how. Every inspection counts, and a card with nothing
+## on it can't be signed.
+##
+## Every chip costs money, and the budget is what the fewest chips cost
+## (par). Going over it doesn't stop the build, but it loses the star, and
+## Hugh says so the moment it happens.
 ##
 ## Mouse and touch: tap a chip to put it on the card (a second chip for the
 ## same thing takes the first one's place, as the later of two declarations
@@ -64,6 +70,9 @@ var _hover: Dictionary = {}
 var _chip_rects: Array = []
 var _card_rows: Array = []
 var _won: bool = false
+## Whether the card is over budget, and how many times Hugh has said so.
+var _over: bool = false
+var _budget_lines: int = 0
 
 
 func _ready() -> void:
@@ -81,6 +90,7 @@ func setup(s: Dictionary, build_header: String, which: String, build_takes: int)
 	fails = 0
 	busy = false
 	_won = false
+	_over = false
 	_hover = {}
 	said = ""
 	note = ""
@@ -139,9 +149,26 @@ func clear() -> void:
 
 
 func _changed() -> void:
+	var was_over := _over
+	_over = chips.size() > par()
 	said = ""
+	if _over and not was_over:
+		var lines := Story.stock("budget")
+		if not lines.is_empty():
+			said = str(lines[_budget_lines % lines.size()])
+			_budget_lines += 1
 	laid = Judge.look(scene, chips)
 	queue_redraw()
+
+
+## What the chips on the card cost, and what the room's budget is, in
+## thousands of pounds.
+func spent() -> int:
+	return chips.size() * Story.PRICE
+
+
+func budget() -> int:
+	return Story.budget(scene)
 
 
 ## How many pieces are where the drawing has them, right now.
@@ -293,7 +320,7 @@ func _draw_top() -> void:
 	draw_rect(TOP, Color(Palette.SLATE_DARK, 0.95))
 	Fit.begin(TOP, "the top bar")
 	Fit.text(self, font, Vector2(8, 11), header, 10, Palette.ORANGE_LIGHT)
-	var right_words := "Inspections %d   Chips %d   Par %d" % [takes, chips.size(), par()]
+	var right_words := "Inspections %d   Chips %d of %d" % [takes, chips.size(), par()]
 	Fit.text(self, font, Vector2(472 - Fit.width(font, right_words, 10), 11), right_words, 10, Palette.CREAM)
 	var left_end := 8.0 + Fit.width(font, header, 10)
 	var right_start := 472.0 - Fit.width(font, right_words, 10)
@@ -322,16 +349,15 @@ func _draw_brief() -> void:
 	if note != "" and not busy:
 		Fit.para(self, font, at + Vector2(0, used * 12), note, 16, Palette.ORANGE_LIGHT, wide, 12)
 	Fit.end()
-	# How much of the drawing is met.
-	var total := (scene.get("items", []) as Array).size()
-	var done := right() == total and total > 0
+	# The budget: what the card costs, against what the fewest chips cost.
+	var over := spent() > budget()
 	draw_rect(WANT, Palette.SLATE_DARK)
-	draw_rect(WANT.grow(-1), Palette.GREEN if done else Palette.BLUE)
+	draw_rect(WANT.grow(-1), Palette.RED if over else Palette.BLUE)
 	Fit.cover(WANT)
-	Fit.begin(WANT, "how much of the drawing is met")
-	Fit.centred(self, Palette.pixel(), WANT.get_center().x, WANT.position.y + 11, "ON THE DRAWING", 10, Palette.CREAM)
-	Fit.centred(self, Palette.mono(), WANT.get_center().x, WANT.position.y + 23, "%d of %d" % [right(), total], 16, Palette.ORANGE_LIGHT if not done else Palette.CREAM)
-	Fit.centred(self, Palette.pixel(), WANT.get_center().x, WANT.position.y + 32, "in place" if not done else "sign it off!", 10, Palette.CREAM)
+	Fit.begin(WANT, "the budget")
+	Fit.centred(self, Palette.pixel(), WANT.get_center().x, WANT.position.y + 11, "BUDGET %s" % Story.money(budget()), 10, Palette.CREAM)
+	Fit.centred(self, Palette.mono(), WANT.get_center().x, WANT.position.y + 23, "spent %s" % Story.money(spent()), 16, Palette.ORANGE_LIGHT if not over else Palette.CREAM)
+	Fit.centred(self, Palette.pixel(), WANT.get_center().x, WANT.position.y + 32, "OVER BUDGET" if over else "%s a chip" % Story.money(Story.PRICE), 10, Palette.CREAM)
 	Fit.end()
 
 
@@ -433,7 +459,9 @@ func _draw_plan() -> void:
 	Ui.head(self, PLAN, "THE PLAN", Palette.BLUE_DARK, "dashed: the drawing")
 	Fit.end()
 	var rects: Array = laid.get("rects", [])
-	Plan.draw(self, PLAN_AREA, scene.room, scene.items, rects, Judge.goal(scene), laid.get("matched", []), "the plan", not (busy and not _won))
+	# Which pieces match shows only once the room's signed off: until then,
+	# the player holds the plan up to the drawing by eye.
+	Plan.draw(self, PLAN_AREA, scene.room, scene.items, rects, Judge.goal(scene), laid.get("matched", []) if _won else [], "the plan", not (busy and not _won))
 	if busy and not _won:
 		# The inspector's stamp, coming down.
 		var t := clampf(_inspect_clock / INSPECT, 0.0, 1.0) if not Fit.audit else 1.0

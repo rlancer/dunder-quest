@@ -211,7 +211,7 @@ func _desks() -> void:
 			for item: Dictionary in s.items:
 				if str(item.name).length() > longest_piece.length():
 					longest_piece = str(item.name)
-			for why: String in ["place", "size", "overflow"]:
+			for why: String in ["place", "size", "overflow", "budget"]:
 				for template: String in Story.stock(why):
 					var take := {"piece": longest_piece, "right": 8, "total": 8, "want": "133.3 by 100", "got": "133.3 by 100"}
 					b.said = Judge.fill(template, take)

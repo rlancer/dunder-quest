@@ -79,6 +79,7 @@
           ],
           "chips": [
             "display: flex",
+            "display: grid",
             "flex-direction: column",
             "flex-direction: column-reverse",
             "flex-direction: row-reverse"
@@ -105,12 +106,14 @@
           ],
           "chips": [
             "display: flex",
+            "display: block",
             "justify-content: flex-end",
             "flex-direction: row-reverse",
+            "flex-direction: column",
             "flex-direction: column-reverse"
           ],
           "solution": ["display: flex", "flex-direction: row-reverse"],
-          "hint": "flex-end only slides the records along. row-reverse turns the whole row round, so A starts at the right.",
+          "hint": "flex-end only slides the records along. row-reverse turns the row round, so A starts at the right.",
           "after": {
             "who": "fern",
             "text": "He alphabetised his records before he unpacked the kettle. I've married a filing cabinet.",
@@ -136,6 +139,8 @@
             ".brolly order: 1",
             ".boots order: 1",
             ".boots order: -1",
+            ".mat order: 1",
+            ".coat order: -1",
             "flex-direction: row-reverse"
           ],
           "solution": [".brolly order: -1", ".boots order: 1"],
@@ -207,10 +212,12 @@
             "justify-content: center",
             "justify-content: flex-end",
             "justify-content: space-between",
-            "flex-direction: row-reverse"
+            "flex-direction: row-reverse",
+            ".bin order: 1",
+            ".sink order: -1"
           ],
           "solution": ["justify-content: flex-end"],
-          "hint": "flex-end puts the spare space at the start of the row, so everything slides along to the end, in the same order.",
+          "hint": "flex-end slides everything to the end of the row, in the same order. row-reverse gets there backwards.",
           "after": {
             "who": "priya",
             "text": "Bin, hob, sink, window. Lovely. You may live.",
@@ -223,20 +230,22 @@
             "who": "priya",
             "text": "The table goes in the middle of the wall, a bench either side of it, and the same space at both ends. My mother will measure it."
           },
-          "room": {"name": "nook", "w": 200, "h": 60, "style": {"display": "flex"}},
+          "room": {"name": "nook", "w": 200, "h": 60},
           "items": [
             {"name": "bench", "w": 20, "h": 40},
             {"name": "table", "w": 60, "h": 40},
             {"name": "bench", "w": 20, "h": 40}
           ],
           "chips": [
+            "display: flex",
+            "display: block",
             "justify-content: space-around",
             "justify-content: center",
-            "justify-content: flex-end",
-            "justify-content: space-evenly"
+            "justify-content: space-evenly",
+            "flex-direction: row-reverse"
           ],
-          "solution": ["justify-content: center"],
-          "hint": "center shares the spare space out equally at the two ends, and puts none between the boxes.",
+          "solution": ["display: flex", "justify-content: center"],
+          "hint": "justify-content does nothing until the room is display: flex. center puts half the spare space at each end.",
           "after": {
             "who": "al",
             "text": "Her mum came round and measured it. Twice. With a ruler she brought from home.",
@@ -253,17 +262,20 @@
           "room": {"name": "counter", "w": 200, "h": 40, "style": {"display": "flex"}},
           "items": [
             {"name": "fridge", "w": 40, "h": 40},
-            {"name": "cooker", "w": 50, "h": 34},
-            {"name": "sink", "w": 40, "h": 30}
+            {"name": "sink", "w": 40, "h": 30},
+            {"name": "cooker", "w": 50, "h": 34}
           ],
           "chips": [
             "justify-content: space-around",
             "justify-content: space-evenly",
             "justify-content: space-between",
-            "justify-content: center"
+            "justify-content: center",
+            ".sink order: 1",
+            ".cooker order: 1",
+            "flex-direction: row-reverse"
           ],
-          "solution": ["justify-content: space-between"],
-          "hint": "space-between puts the first box at the start, the last at the end, and shares what's left out between them.",
+          "solution": ["justify-content: space-between", ".sink order: 1"],
+          "hint": "space-between puts the first box at one end, the last at the other. order can send the sink to the end.",
           "after": {
             "who": "priya",
             "text": "A kitchen triangle. Thirty years of chefs, and nobody's ever had one this flat."
@@ -279,7 +291,8 @@
           "items": [{"name": "jar", "w": 40, "h": 20}, {"name": "jar", "w": 40, "h": 20}, {"name": "jar", "w": 40, "h": 20}],
           "chips": [
             "flex-direction: column",
-            "flex-direction: row-reverse",
+            "justify-content: center",
+            "flex-direction: column-reverse",
             "justify-content: space-around",
             "justify-content: space-evenly",
             "justify-content: space-between"
@@ -337,7 +350,14 @@
           },
           "room": {"name": "barn", "w": 200, "h": 100, "style": {"display": "flex"}},
           "items": [{"name": "rug", "w": 80, "h": 40}],
-          "chips": ["justify-content: center", "align-items: center", "align-items: flex-end", "justify-content: flex-end"],
+          "chips": [
+            "justify-content: center",
+            "justify-content: space-between",
+            "align-items: center",
+            "align-items: flex-end",
+            "align-items: stretch",
+            "flex-direction: column"
+          ],
           "solution": ["justify-content: center", "align-items: center"],
           "hint": "justify-content centres it along the row, and align-items centres it across. It takes both.",
           "after": {
@@ -361,9 +381,11 @@
           "chips": [
             "align-items: flex-end",
             "align-items: center",
+            "align-items: stretch",
             "gap: 10px",
             "gap: 20px",
-            "justify-content: space-between"
+            "justify-content: space-between",
+            "justify-content: space-evenly"
           ],
           "solution": ["align-items: flex-end", "gap: 10px"],
           "hint": "align-items: flex-end sits everything on the floor. gap puts the same space between every pair of boxes, and none at the ends.",
@@ -380,16 +402,18 @@
             "who": "hattie",
             "text": "The curtains hang from the beam to the floor. Right now they're a thin line across the middle. Somebody's told the whole window to centre."
           },
-          "room": {"name": "window", "w": 160, "h": 90, "style": {"display": "flex", "align-items": "center"}},
+          "room": {"name": "window", "w": 200, "h": 90, "style": {"display": "flex", "align-items": "center"}},
           "items": [{"name": "curtain", "w": 30}, {"name": "glass", "w": 100, "h": 60}, {"name": "curtain", "w": 30}],
           "chips": [
             "align-items: stretch",
             "align-items: flex-start",
             "align-items: flex-end",
-            "justify-content: space-between"
+            "justify-content: space-between",
+            "justify-content: center",
+            "justify-content: space-around"
           ],
-          "solution": ["align-items: stretch"],
-          "hint": "A box with no height is stretched floor to ceiling, unless align-items says otherwise. Say stretch: the later rule wins.",
+          "solution": ["align-items: stretch", "justify-content: space-between"],
+          "hint": "Say align-items: stretch, and the later rule wins: the curtains fill the height. Then send them to the walls.",
           "after": {
             "who": "tom",
             "text": "Floor to ceiling. They cost more than the caravan.",
@@ -403,7 +427,7 @@
             "who": "tom",
             "text": "Dresser and chest on the floor. The clock hangs up top, by the beam. It's a family clock. It's never worked."
           },
-          "room": {"name": "wall", "w": 200, "h": 100, "style": {"display": "flex"}},
+          "room": {"name": "wall", "w": 200, "h": 100, "style": {"display": "flex", "align-items": "center"}},
           "items": [
             {"name": "dresser", "w": 50, "h": 60},
             {"name": "clock", "w": 30, "h": 30},
@@ -411,13 +435,15 @@
           ],
           "chips": [
             "align-items: flex-end",
-            "align-items: center",
+            "align-items: flex-start",
+            "align-items: stretch",
             ".clock align-self: flex-start",
             ".clock align-self: center",
-            ".dresser align-self: flex-end"
+            ".dresser align-self: flex-end",
+            ".chest align-self: flex-end"
           ],
           "solution": ["align-items: flex-end", ".clock align-self: flex-start"],
-          "hint": "align-items sets every box in the room. align-self lets one box do something else.",
+          "hint": "align-items sets every box in the room. align-self lets one box do something else. One of each is cheaper than one for every box.",
           "after": {
             "who": "hugh",
             "text": "One rule for the room, and one for the clock. That's align-self: the exception that proves the rule."
@@ -481,9 +507,16 @@
             {"name": "sofa", "w": 60, "h": 30},
             {"name": "lamp", "w": 20, "h": 50}
           ],
-          "chips": [".sofa flex-grow: 1", ".lamp flex-grow: 1", "justify-content: space-between", "align-items: center"],
-          "solution": [".sofa flex-grow: 1"],
-          "hint": "flex-grow: 1 hands a box the row's spare space. Only the sofa should get it.",
+          "chips": [
+            ".sofa flex-grow: 1",
+            ".lamp flex-grow: 1",
+            "justify-content: space-between",
+            "justify-content: center",
+            "align-items: flex-end",
+            "align-items: center"
+          ],
+          "solution": [".sofa flex-grow: 1", "align-items: flex-end"],
+          "hint": "Only the sofa should get flex-grow: 1. space-between just spreads the spare space out. And sofas sit on the floor.",
           "after": {
             "who": "al",
             "text": "That sofa's longer than my van. I'm not carrying it. I'm not.",
@@ -499,7 +532,14 @@
           },
           "room": {"name": "office", "w": 200, "h": 50, "style": {"display": "flex"}},
           "items": [{"name": "desk", "w": 50, "h": 40}, {"name": "shelf", "w": 30, "h": 50}],
-          "chips": [".desk flex-grow: 2", ".shelf flex-grow: 1", ".desk flex: 2", ".shelf flex: 1"],
+          "chips": [
+            ".desk flex-grow: 2",
+            ".shelf flex-grow: 1",
+            ".desk flex: 2",
+            ".shelf flex: 1",
+            ".shelf flex: 2",
+            "justify-content: space-between"
+          ],
           "solution": [".desk flex: 2", ".shelf flex: 1"],
           "hint": "flex-grow shares out only the spare space, so different starting widths stay different. flex: 2 and flex: 1 start from nothing.",
           "after": {
@@ -526,12 +566,14 @@
           ],
           "chips": [
             "flex-wrap: wrap",
+            "gap: 10px",
+            "gap: 20px",
             "flex-direction: column",
             "justify-content: space-between",
             "align-items: flex-start"
           ],
-          "solution": ["flex-wrap: wrap"],
-          "hint": "A row squeezes everything onto one line. flex-wrap: wrap lets the boxes carry on onto a new line when they run out of room.",
+          "solution": ["flex-wrap: wrap", "gap: 10px"],
+          "hint": "flex-wrap: wrap carries the crates on onto a new line. gap spaces the lines as well as the crates.",
           "after": {"who": "marcus", "text": "Two shelves of three. That's not even in the spreadsheet. That's just good."}
         },
         {
@@ -547,9 +589,16 @@
             {"name": "frame", "w": 90, "h": 40},
             {"name": "frame", "w": 90, "h": 40}
           ],
-          "chips": ["flex-wrap: wrap", "gap: 10px", "gap: 20px", ".frame flex-grow: 1", "justify-content: space-between"],
+          "chips": [
+            "flex-wrap: wrap",
+            "gap: 10px",
+            "gap: 20px",
+            ".frame flex-grow: 1",
+            ".frame flex: 1",
+            "justify-content: space-between"
+          ],
           "solution": ["flex-wrap: wrap", "gap: 10px", ".frame flex-grow: 1"],
-          "hint": "Wrap them, gap them, then let them grow into whatever's left on each line.",
+          "hint": "Wrap them, gap them, then let them grow into whatever's left on each line. flex: 1 starts from nothing, so all four fit on one line.",
           "after": {
             "who": "hugh",
             "text": "Wrap, gap, grow. Marcus has finally built something that wasn't in the spreadsheet: a sense of proportion."
@@ -613,7 +662,9 @@
             "display: grid",
             "display: flex",
             "grid-template-columns: 1fr 1fr",
-            "grid-template-columns: 1fr 1fr 1fr"
+            "grid-template-columns: 1fr 1fr 1fr",
+            "grid-template-columns: 1fr 2fr",
+            "flex-wrap: wrap"
           ],
           "solution": ["display: grid", "grid-template-columns: 1fr 1fr"],
           "hint": "display: grid on the room, then grid-template-columns draws the columns: 1fr 1fr is two equal ones.",
@@ -630,9 +681,10 @@
           "items": [{"name": "hall"}, {"name": "lounge"}, {"name": "study"}],
           "chips": [
             "grid-template-columns: 50px 1fr 2fr",
-            "grid-template-columns: 50px 1fr 1fr",
-            "grid-template-columns: 1fr 1fr 2fr",
-            "gap: 10px"
+            "gap: 10px",
+            "gap: 20px",
+            "grid-template-columns: 50px 2fr 1fr",
+            "grid-template-columns: 1fr 1fr 2fr"
           ],
           "solution": ["grid-template-columns: 50px 1fr 2fr", "gap: 10px"],
           "hint": "Mix the units: a fixed track in px, then fr shares out whatever's left, in proportion. The gaps come out first.",
@@ -653,17 +705,19 @@
             "name": "kitchen",
             "w": 200,
             "h": 90,
-            "style": {"display": "grid", "grid-template-columns": "1fr 1fr 1fr", "gap": "10px"}
+            "style": {"display": "grid", "grid-template-columns": "1fr 1fr", "gap": "10px"}
           },
           "items": [{"name": "stool"}, {"name": "stool"}, {"name": "stool"}, {"name": "island"}],
           "chips": [
+            "grid-template-columns: 1fr 1fr 1fr",
             ".island grid-column: span 2",
+            "grid-template-columns: 1fr 1fr 1fr 1fr",
             ".island grid-column: span 3",
             ".island grid-row: span 2",
             ".stool grid-column: span 3"
           ],
-          "solution": [".island grid-column: span 3"],
-          "hint": "grid-column: span 3 makes a box three columns wide.",
+          "solution": ["grid-template-columns: 1fr 1fr 1fr", ".island grid-column: span 3"],
+          "hint": "Somebody drew two columns. Three stools need three. Then span 3 makes the island three columns wide.",
           "after": {
             "who": "julian",
             "text": "I did not carry it. Al carried it. I supervised it with my face.",
@@ -939,6 +993,11 @@
       "It works. It took a few more chips than it needed to, but it works.",
       "Done. Over budget on chips, but done. Welcome to building.",
       "Signed off. A tighter rule would earn the star."
+    ],
+    "budget": [
+      "That's over budget. I'm not saying anything. I'm just standing here, in the rain, looking worried.",
+      "Another chip? There's a shorter way to this, and the money's going.",
+      "Over budget. It happens on every build. It doesn't have to happen on this one."
     ]
   },
   "errors": {"empty": "There's nothing on the card. Even Nigel's napkin had something on it."}

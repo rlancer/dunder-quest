@@ -4234,7 +4234,7 @@ function buildGrid(prefix: string): string {
     ["Read the drawing", "Every room has a client with a drawing: where every piece of furniture should end up, in dashed pencil on the plan."],
     ["Put chips on the card", "Each chip is one line of CSS, for the room or for one piece in it. No typing: the card is the stylesheet, and it's all that's laid out."],
     ["Watch it move", "The moment a chip goes on or comes off, the furniture moves to wherever that CSS puts it, laid out the way a browser would."],
-    ["Sign it off", "The inspector checks every piece against the drawing. Fewer inspections is better, and a room signed off with the fewest chips it can be earns a star."],
+    ["Sign it off", "Nothing tells you it's right but your eye: the inspector checks every piece against the drawing. Fewer inspections is better. Every chip costs money, and a room signed off on budget, in the fewest chips it can be, earns a star."],
   ];
   const stepHtml = steps.map(([h, p], i) => `<li><span class="gd-step">${i + 1}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join("");
 

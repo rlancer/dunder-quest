@@ -161,6 +161,19 @@ func _wrong_take(scene: EpisodeScene) -> void:
 		_expect(b.takes == before + 1 and not b.busy and b.said != "", "%s: an empty card cost an inspection" % id)
 		await _frames_pass(2)
 		await moment("%s_refused" % id)
+		# One chip past par goes over budget, and Hugh says so at once.
+		for spare: String in b.scene.chips:
+			if (b.scene.solution as Array).has(spare) or (b.scene.solution as Array).any(func(c: String) -> bool: return Css.same_slot(c, spare)):
+				continue
+			for chip: String in b.scene.solution:
+				b.toggle(chip)
+			_expect(b.spent() == b.budget() and b.said == "", "%s: the solution doesn't cost the budget exactly" % id)
+			b.toggle(spare)
+			_expect(b.spent() > b.budget() and Story.stock("budget").has(b.said), "%s: going over budget said nothing" % id)
+			await _frames_pass(1 + linger)
+			await moment("%s_over" % id)
+			b.clear()
+			break
 		return
 	_expect(false, "%s: every card the chips make matches the drawing" % id)
 

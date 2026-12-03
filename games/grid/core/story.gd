@@ -77,6 +77,20 @@ static func par(scene: Dictionary) -> int:
 	return (scene.get("solution", []) as Array).size()
 
 
+## What a chip costs, in thousands of pounds.
+const PRICE := 25
+
+
+## A room's budget, in thousands of pounds: what its fewest chips cost.
+static func budget(scene: Dictionary) -> int:
+	return par(scene) * PRICE
+
+
+## Thousands of pounds, as the programme says them: £75k.
+static func money(thousands: int) -> String:
+	return "£%dk" % thousands
+
+
 ## Every line of dialogue in the episodes, in order: {"who", "text"}.
 static func spoken_lines() -> Array:
 	var out: Array = []
