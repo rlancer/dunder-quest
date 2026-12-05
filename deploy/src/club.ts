@@ -21,11 +21,10 @@ type Helpers = {
 const tokenOf = (raw: unknown) => (typeof raw === "string" && /^[a-z0-9]{16,40}$/.test(raw) ? raw : "");
 
 async function join(request: Request, env: Env, h: Helpers): Promise<Response> {
-  const b = await h.body<{ credential: string; over13: boolean; source: string }>(request);
+  const b = await h.body<{ credential: string; source: string }>(request);
   if (await h.limited(request, env, "club")) return h.json({ error: "That's a lot of sign-ups at once. Try again in a minute." }, 429);
   const clientId = env.GOOGLE_CLIENT_ID ?? "";
   if (!clientId) return h.json({ error: "The Dunder Club isn't open quite yet. Try again in a few days." }, 503);
-  if (b.over13 !== true) return h.json({ error: "The Dunder Club is for people who are 13 or over." }, 400);
   const claims = typeof b.credential === "string" ? await verifyGoogleToken(b.credential, clientId) : null;
   if (!claims) return h.json({ error: "Google didn't vouch for that sign-in. Try again." }, 401);
   const email = cleanEmail(claims.email);
