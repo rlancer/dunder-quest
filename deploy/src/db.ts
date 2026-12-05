@@ -10,7 +10,7 @@ export interface Env {
   GOOGLE_CLIENT_ID?: string;
   /** Cloudflare Turnstile's site key for the feedback form (not secret). Empty turns Turnstile off. */
   TURNSTILE_SITE_KEY?: string;
-  /** Turnstile's secret key, a Worker secret (`wrangler secret put TURNSTILE_SECRET`). */
+  /** Turnstile's secret key, a Worker secret (`cf workers secrets update TURNSTILE_SECRET`, see README.md). */
   TURNSTILE_SECRET?: string;
   /** Per-IP limit on writes that cost something: new players, screenshots, feedback, joining the club. */
   WRITE_LIMITER?: RateLimit;

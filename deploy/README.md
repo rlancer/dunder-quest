@@ -80,9 +80,12 @@ On since 27 November 2026: the widget is "Dunder Quest feedback" (Managed, for `
 3. Set the **secret key** as a secret on both Workers, from this folder:
 
    ```bash
-   npx wrangler secret put TURNSTILE_SECRET --name ember-trail
-   npx wrangler secret put TURNSTILE_SECRET --name ember-trail-dev
+   read -rs SECRET
+   npx cf workers secrets update TURNSTILE_SECRET --worker ember-trail --type secret_text --text "$SECRET"
+   npx cf workers secrets update TURNSTILE_SECRET --worker ember-trail-dev --type secret_text --text "$SECRET"
    ```
+
+   `read -rs` asks for the value without showing it or keeping it in your shell's history.
 
 4. Open a PR. Turnstile is on once both are there: `/api/config` hands out the site key only when the Worker also has the secret, and the Worker checks every token with Cloudflare's siteverify endpoint before it keeps anything (a missing or failed token is a 403). The tests stub siteverify.
 
