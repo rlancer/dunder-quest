@@ -3,6 +3,7 @@
 // without Google), and deleting it all.
 
 import { avatarSvg } from "./avatar.ts";
+import { clubForm } from "./club.ts";
 import { GAMES, ORDER, bestLine } from "./games.ts";
 import {
   api, deleteAccount, googleButton, me, rename, signOut, token, useKey,
@@ -135,6 +136,15 @@ function shotsBlock(shots: Shot[]): HTMLElement {
       }, "Delete")))));
 }
 
+/** The Dunder Club: not part of your player (it keeps only an email), so it's a box of its own. */
+function clubBlock(): HTMLElement {
+  const box = h("div.dq-club-band");
+  clubForm(box, { source: "me" });
+  return section("Dunder Club",
+    h("p", {}, "Hear about the next game a week before everyone else. Join with Google; it's separate from your player, and keeps your email address and nothing else."),
+    box);
+}
+
 async function render(message = ""): Promise<void> {
   root.replaceChildren(h("p.dq-fine", {}, "Loading…"));
   let data: MeData | null;
@@ -173,6 +183,7 @@ async function render(message = ""): Promise<void> {
     section("Certificates", certsBlock(certificates)),
     section("Screenshots", shotsBlock(shots)),
     section("Your name", nameForm(player, status)),
+    clubBlock(),
     player.google ? keep : null,
     section("Delete your player",
       h("p", {}, plural(player.levels, ["level", "levels"]) + " and everything else here can go. Your progress stays in each game on this browser either way."),

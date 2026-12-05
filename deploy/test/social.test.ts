@@ -8,6 +8,7 @@ import { join } from "node:path";
 import { assets, d1 } from "../dev";
 import worker, { type Env } from "../src/worker";
 import { bestLine, merge, normalize, summarize } from "../../site/static/social/games.ts";
+import { newsletterMail, renderBody } from "../src/mail";
 
 const CLIENT_ID = "test-client.apps.googleusercontent.com";
 let site: string;
@@ -21,6 +22,35 @@ beforeAll(() => {
 });
 
 afterAll(() => rmSync(site, { recursive: true, force: true }));
+
+// Google's side of sign-in, played by a key made here: Google sign-in and
+// joining the Dunder Club take ID tokens signed with it.
+let keys: CryptoKeyPair;
+const KID = "test-key";
+
+beforeAll(async () => {
+  keys = (await crypto.subtle.generateKey(
+    { name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" },
+    true, ["sign", "verify"],
+  )) as CryptoKeyPair;
+  const jwk = { ...(await crypto.subtle.exportKey("jwk", keys.publicKey)), kid: KID, alg: "RS256", use: "sig" };
+  const real = globalThis.fetch;
+  globalThis.fetch = mock(async (input: RequestInfo | URL, init?: RequestInit) => {
+    if (String(input).startsWith("https://www.googleapis.com/oauth2/v3/certs")) {
+      return new Response(JSON.stringify({ keys: [jwk] }), { headers: { "Cache-Control": "max-age=600" } });
+    }
+    return real(input, init);
+  }) as unknown as typeof fetch;
+});
+
+const b64 = (v: string | Uint8Array) => Buffer.from(v).toString("base64url");
+async function idToken(sub: string, overrides: Record<string, unknown> = {}) {
+  const head = b64(JSON.stringify({ alg: "RS256", kid: KID, typ: "JWT" }));
+  const body = b64(JSON.stringify({ iss: "https://accounts.google.com", aud: CLIENT_ID, sub, exp: Math.floor(Date.now() / 1000) + 600, ...overrides }));
+  const sig = new Uint8Array(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", keys.privateKey, new TextEncoder().encode(`${head}.${body}`)));
+  return `${head}.${body}.${b64(sig)}`;
+}
+
 
 async function call(method: string, path: string, { token = "", body }: { token?: string; body?: unknown } = {}) {
   const headers: Record<string, string> = {};
@@ -337,32 +367,6 @@ describe("profiles", () => {
 });
 
 describe("google", () => {
-  let keys: CryptoKeyPair;
-  const KID = "test-key";
-
-  beforeAll(async () => {
-    keys = (await crypto.subtle.generateKey(
-      { name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" },
-      true, ["sign", "verify"],
-    )) as CryptoKeyPair;
-    const jwk = { ...(await crypto.subtle.exportKey("jwk", keys.publicKey)), kid: KID, alg: "RS256", use: "sig" };
-    const real = globalThis.fetch;
-    globalThis.fetch = mock(async (input: RequestInfo | URL, init?: RequestInit) => {
-      if (String(input).startsWith("https://www.googleapis.com/oauth2/v3/certs")) {
-        return new Response(JSON.stringify({ keys: [jwk] }), { headers: { "Cache-Control": "max-age=600" } });
-      }
-      return real(input, init);
-    }) as unknown as typeof fetch;
-  });
-
-  const b64 = (v: string | Uint8Array) => Buffer.from(v).toString("base64url");
-  async function idToken(sub: string, overrides: Record<string, unknown> = {}) {
-    const head = b64(JSON.stringify({ alg: "RS256", kid: KID, typ: "JWT" }));
-    const body = b64(JSON.stringify({ iss: "https://accounts.google.com", aud: CLIENT_ID, sub, exp: Math.floor(Date.now() / 1000) + 600, ...overrides }));
-    const sig = new Uint8Array(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", keys.privateKey, new TextEncoder().encode(`${head}.${body}`)));
-    return `${head}.${body}.${b64(sig)}`;
-  }
-
   test("signing in on a second device brings that device's progress along", async () => {
     // Device one: plays, then links Google.
     const one = await newPlayer("Device One");
@@ -473,5 +477,93 @@ describe("feedback", () => {
     expect(await row(sent.body.id)).not.toBeNull();
     expect((await call("DELETE", "/api/me", { token })).status).toBe(200);
     expect(await row(sent.body.id)).toBeNull();
+  });
+});
+
+describe("the Dunder Club", () => {
+  type Member = { id: string; email: string; token: string; status: string; source: string };
+  const member = (email: string) => env.DB.prepare("SELECT * FROM club_members WHERE email = ?").bind(email).first<Member>();
+  const join = async (claims: Record<string, unknown>, extra: Record<string, unknown> = {}) =>
+    call("POST", "/api/club", { body: { credential: await idToken("sub-club", claims), over13: true, ...extra } });
+
+  test("joining with Google keeps the address Google verified, and nothing from the player", async () => {
+    const { token } = await newPlayer("Club Fan");
+    const res = await call("POST", "/api/club", {
+      token, body: { credential: await idToken("sub-ada", { email: "Ada@Example.com", email_verified: true }), over13: true, source: "home" },
+    });
+    expect(res.status).toBe(201);
+    expect(res.body).toEqual({ ok: true, email: "ada@example.com", already: false });
+    const kept = await member("ada@example.com");
+    expect(kept).toMatchObject({ status: "member", source: "home" });
+    expect(kept!.token).toMatch(/^[a-z0-9]{24}$/);
+    // Joining again is fine, and says so.
+    const again = await join({ email: "ada@example.com", email_verified: true });
+    expect(again.body).toEqual({ ok: true, email: "ada@example.com", already: true });
+    // The player row knows nothing about it.
+    const me = await call("GET", "/api/me", { token });
+    expect(JSON.stringify(me.body)).not.toContain("ada@example.com");
+  });
+
+  test("no verified email, no 13-or-over box, or a bad sign-in are turned away, and nothing is kept", async () => {
+    const count = async () => (await env.DB.prepare("SELECT COUNT(*) AS n FROM club_members").first<{ n: number }>())?.n;
+    const before = await count();
+    expect((await join({ email: "unverified@example.com", email_verified: false })).status).toBe(400);
+    expect((await join({})).status).toBe(400);
+    expect((await join({ email: "kid@example.com", email_verified: true }, { over13: false })).status).toBe(400);
+    expect((await join({ email: "x@example.com", email_verified: true, aud: "someone-else" })).status).toBe(401);
+    expect((await call("POST", "/api/club", { body: { credential: "not.a.token", over13: true } })).status).toBe(401);
+    expect((await call("POST", "/api/club", { body: { email: "typed@example.com", over13: true } })).status).toBe(401);
+    expect(await count()).toBe(before);
+  });
+
+  test("with Google sign-in switched off, the club isn't open", async () => {
+    env.GOOGLE_CLIENT_ID = "";
+    try {
+      expect((await join({ email: "early@example.com", email_verified: true })).status).toBe(503);
+    } finally {
+      env.GOOGLE_CLIENT_ID = CLIENT_ID;
+    }
+  });
+
+  test("leaving deletes the address, from the page or with a mail app's one-click POST", async () => {
+    await join({ email: "bob@example.com", email_verified: true });
+    const ada = await member("ada@example.com");
+    const left = await call("POST", "/api/club/leave", { body: { token: ada!.token } });
+    expect(left.body).toEqual({ ok: true, left: true });
+    expect(await member("ada@example.com")).toBeNull();
+
+    const bob = await member("bob@example.com");
+    const res = await worker.fetch(new Request(`https://dunderquest.test/api/club/leave?t=${bob!.token}`, {
+      method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "List-Unsubscribe=One-Click",
+    }), env, ctx);
+    expect(res.status).toBe(200);
+    expect(await member("bob@example.com")).toBeNull();
+    // Already gone is still fine.
+    expect((await call("POST", "/api/club/leave", { body: { token: bob!.token } })).body).toEqual({ ok: true, left: false });
+  });
+});
+
+describe("the newsletter", () => {
+  test("a body's light Markdown becomes safe HTML and plain text", () => {
+    const { html, text } = renderBody("## New game\n\nIt's **out**: [play it](https://dunderquest.com/grid/) <now>\nor https://x.example/a.\n\n\n\nBye");
+    expect(html).toContain("<h2");
+    expect(html).toContain("<strong>out</strong>");
+    expect(html).toContain('<a href="https://dunderquest.com/grid/"');
+    expect(html).toContain("&lt;now&gt;<br>");
+    expect(html).toContain('<a href="https://x.example/a."');
+    expect(html).not.toContain("<now>");
+    expect(text).toBe("New game\n\nIt's out: play it (https://dunderquest.com/grid/) <now>\nor https://x.example/a.\n\nBye");
+  });
+
+  test("each copy carries its own unsubscribe link, the one-click headers and the postal address", () => {
+    const mail = newsletterMail("https://dunderquest.com", "tok123tok123tok123", "Hi", "Hello", "PO Box 1, Town", "m1");
+    expect(mail.headers).toEqual({
+      "List-Unsubscribe": "<https://dunderquest.com/api/club/leave?t=tok123tok123tok123>",
+      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+    });
+    expect(mail.text).toContain("https://dunderquest.com/club/leave/?t=tok123tok123tok123");
+    expect(mail.html).toContain("/club/leave/?t=tok123tok123tok123");
+    expect(mail.text).toContain("PO Box 1, Town");
+    expect(mail.html).toContain("PO Box 1, Town");
   });
 });

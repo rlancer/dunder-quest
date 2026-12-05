@@ -17,6 +17,8 @@ Leaderboards, cloud saves, certificates and screenshot sharing for every game, w
 - **Profiles:** `/u/<id>`, with a progress card as its image.
 - **Feedback:** the speech bubble on every play page (a dialog over the game, with the game and the level the player is up to filled in) and the `/feedback/` page post to `POST /api/feedback` (`site/static/social/feedback.ts`). Guests can send it. It's a private inbox: players never see each other's feedback, and Rob reads it on the admin area's Feedback page (`stats/`, at `/admin/feedback`), which binds these databases too. The `feedback` table keeps the message, its game (`''` for the site), kind, an optional rating and email, the page's path, a context line, the User-Agent, the player id if there is one, and a `status` (`new`, `done`, `spam`). Spam defence: a hidden `website` box (anything in it is thanked and dropped), the rate limit, and Turnstile once it's set up (below). Deleting a player deletes their feedback. AI triage is a later option (#114): it would add its own status and score columns.
 
+- **The Dunder Club:** an email list for news of new games, a week before everyone else (`src/club.ts`, the form in `site/static/social/club.ts`). You join on `/club/`, the home page, `/me/` or from the link after a game's certificate by ticking "I'm 13 or over" and signing in with Google: the Worker checks Google's ID token as it does for sign-in (`verifyGoogleToken` in `src/auth.ts`) and keeps the email only if Google says it's verified, so nobody can put someone else's address, or a made-up one, on the list, and no confirmation mail is needed. The club keeps the address, where it was given (`source`) and when, in `club_members`, not tied to a player; from Google it keeps only the email. Leaving (`/club/leave/?t=<token>`, or a mail app's one-click unsubscribe, which POSTs to `/api/club/leave?t=<token>`) deletes the row. The newsletter is written and sent from the admin area (`stats/`, `/admin/club`) through Resend (`src/mail.ts`), not Cloudflare's Email Service, which is for transactional mail only. Without `GOOGLE_CLIENT_ID` the club is closed.
+
 ### API
 
 | | |
@@ -30,9 +32,10 @@ Leaderboards, cloud saves, certificates and screenshot sharing for every game, w
 | `GET /api/feed` | The latest certificates |
 | `PATCH /api/certificates/:id` | Change the name on your certificate |
 | `POST /api/shots`, `DELETE /api/shots/:id` | Upload a screenshot (form data: `image`, `game`, `caption`); delete one |
+| `POST /api/club`, `POST /api/club/leave` | Join the Dunder Club with a Google ID token (JSON: `credential`, `over13`, `source`); leave (`token` in the JSON, or `?t=` for one-click unsubscribe) |
 | `POST /api/feedback` | Send feedback, with or without a player (JSON: `game`, `kind`, `message`, `rating`, `contact`, `page`, `context`, `turnstile`, and the honeypot `website`) |
 
-Making players, uploading screenshots and sending feedback are rate-limited (`WRITE_LIMITER`, 20 a minute from one address). A player keeps at most 200 screenshots of up to 1.5 MB.
+Making players, uploading screenshots, sending feedback and joining the club are rate-limited (`WRITE_LIMITER`, 20 a minute from one address). A player keeps at most 200 screenshots of up to 1.5 MB.
 
 ### Storage
 
@@ -74,13 +77,25 @@ On since 27 November 2026: the widget is "Dunder Quest feedback" (Managed, for `
 
 1. In the Cloudflare dashboard, open **Turnstile** and **Add widget**: name it "Dunder Quest feedback", add the hostnames `dunderquest.com`, `dev.dunderquest.com` and `localhost`, and choose the **Managed** mode (it only shows a checkbox when it's unsure).
 2. Put the **site key** (public) in `TURNSTILE_SITE_KEY` at the top of `cloudflare.config.ts`.
-3. Set the **secret key** as a secret on both Workers, from this folder:
+3. Set the **secret key** as a secret on both Workers, from this folder, after `bun install`:
 
    ```bash
-   npx wrangler secret put TURNSTILE_SECRET --name ember-trail
-   npx wrangler secret put TURNSTILE_SECRET --name ember-trail-dev
+   read -rs SECRET
+   bunx cf workers secrets update TURNSTILE_SECRET --worker ember-trail --type secret_text --text "$SECRET"
+   bunx cf workers secrets update TURNSTILE_SECRET --worker ember-trail-dev --type secret_text --text "$SECRET"
    ```
 
+   `read -rs` asks for the value without showing it or keeping it in your shell's history. In PowerShell, use `$SECRET = Read-Host -MaskInput` instead, and `--text $SECRET`.
+
 4. Open a PR. Turnstile is on once both are there: `/api/config` hands out the site key only when the Worker also has the secret, and the Worker checks every token with Cloudflare's siteverify endpoint before it keeps anything (a missing or failed token is a 403). The tests stub siteverify.
+
+If the privacy page changes because of it, keep it true (Google's consent screen points at it).
+
+### The Dunder Club's email (Resend)
+
+The club's newsletter goes out through [Resend](https://resend.com), from the admin area: this Worker sends no mail. Resend allows newsletters to an opted-in list as long as each carries a visible unsubscribe link, the List-Unsubscribe headers and a postal address (`src/mail.ts` adds all three). The free plan sends 100 a day and 3,000 a month; Pro ($20 a month) drops the daily limit. To set it up:
+
+1. In Resend, **Domains → Add domain**: `updates.dunderquest.com` (Resend recommends a subdomain, so the club's mail has a reputation of its own). Choose the Cloudflare sign-in to add the DNS records, then **Verify**. The sender is `CLUB_FROM` in `stats/wrangler.jsonc`; change it if the domain differs. Leave open and click tracking off: /privacy/ says the club keeps only the address. (Done in December 2026: verified, North Virginia.)
+2. Make an API key with **Sending access**, and set it and the postal address on the admin area as secrets (see `stats/README.md`).
 
 If the privacy page changes because of it, keep it true (Google's consent screen points at it).

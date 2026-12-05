@@ -57,6 +57,13 @@
     // Your Zero Trust team domain and the Access application's AUD tag.
     "ACCESS_TEAM_DOMAIN": "single-phase-capital-web-pages.cloudflareaccess.com",
     "ACCESS_AUD": "d9c9c74e20fa130322c1cad17feec13190c33a2bf309f573e134514ca4fc2471",
+    // The Dunder Club's newsletter (the Dunder Club page): who it's from (the
+    // domain must be verified in Resend). The postal address every copy
+    // carries, as bulk mail must, is the secret CLUB_POSTAL_ADDRESS: it's a
+    // home address, so it stays out of this public repo. Sending stays off
+    // until it's set. Resend's API key is the secret RESEND_API_KEY. See
+    // README.md.
+    "CLUB_FROM": "Dunder Club <club@updates.dunderquest.com>",
     "ALLOWED_EMAILS": "robert.lancer@gmail.com"
   }
 }

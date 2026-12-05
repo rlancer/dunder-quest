@@ -11,7 +11,7 @@ interface GoogleIdentity {
         cancel_on_tap_outside?: boolean;
         callback: (response: { credential: string }) => void;
       }): void;
-      renderButton(el: HTMLElement, options: Record<string, string>): void;
+      renderButton(el: HTMLElement, options: Record<string, unknown>): void;
     };
   };
 }

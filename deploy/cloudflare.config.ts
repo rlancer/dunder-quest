@@ -19,6 +19,7 @@ const GOOGLE_CLIENT_ID = "907567662959-8egdjo19gucnb8pbidnod3epmcuo2mqt.apps.goo
  */
 const TURNSTILE_SITE_KEY = "0x4AAAAAAGWoYkRawuOcz1vH";
 
+
 export default defineConfig(({ mode }) => {
   const dev = mode === "dev";
 
