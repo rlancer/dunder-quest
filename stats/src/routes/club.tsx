@@ -65,7 +65,7 @@ function Club() {
         <div className="club-setup">
           <b>Not ready to send yet.</b>
           <ul>
-            {!data.setup.hasKey ? <li>Set the Resend API key on this app: <code>npx cf workers secrets update RESEND_API_KEY --worker ember-trail-stats --type secret_text --text "$KEY"</code> in <code>deploy/</code>.</li> : null}
+            {!data.setup.hasKey ? <li>Set the Resend API key on this app: <code>bunx cf workers secrets update RESEND_API_KEY --worker ember-trail-stats --type secret_text --text "$KEY"</code> in <code>deploy/</code>.</li> : null}
             {!data.setup.postal ? <li>Set <code>CLUB_POSTAL_ADDRESS</code> in <code>stats/wrangler.jsonc</code>: every newsletter has to carry a postal address (a PO box is fine).</li> : null}
           </ul>
           <p>See stats/README.md. Tests can go out before the address is set.</p>

@@ -30,14 +30,14 @@ The admin area at `dunderquest.com/admin`: anonymous play stats from the game, t
 
 To set it up, after the Resend domain (`deploy/README.md`):
 
-1. Set Resend's key on this app. `cf` is installed in `deploy/`, which also tells it the account, so run it from there:
+1. Set Resend's key on this app. `cf` is installed in `deploy/`, which also tells it the account, so run it from there, after `bun install` (without it, `bunx` fetches a newer `cf` that can't read `cloudflare.config.ts`):
 
    ```bash
    read -rs KEY
-   npx cf workers secrets update RESEND_API_KEY --worker ember-trail-stats --type secret_text --text "$KEY"
+   bunx cf workers secrets update RESEND_API_KEY --worker ember-trail-stats --type secret_text --text "$KEY"
    ```
 
-   `read -rs` asks for the key without showing it or keeping it in your shell's history.
+   `read -rs` asks for the key without showing it or keeping it in your shell's history. In PowerShell, use `$KEY = Read-Host -MaskInput` instead, and `--text $KEY`.
 2. Put a postal address in `CLUB_POSTAL_ADDRESS` in `wrangler.jsonc` (a PO box or a mail-forwarding address is fine): bulk mail must carry one (CAN-SPAM, and Resend's rules), so Send to members stays off until it's there. Tests go out without it.
 3. Merge to `main`: CI deploys this app from there.
 
