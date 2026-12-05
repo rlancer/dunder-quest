@@ -286,6 +286,10 @@ function settle(text: string[], names: Map<string, string>): string[] {
     // error either way from one run to the next (it failed CI on main and on
     // PRs alike); the game prints the "failed to solve" one.
     out = out.replace(/failed to run Build function: (no build stage in current context)/, "failed to solve: $1");
+    // A published port is bound twice, for IPv4 and for IPv6, and when it's
+    // taken Docker names whichever bind it tried first: "0.0.0.0:8080" on most
+    // runs, ":::8080" on some (it failed CI that way). The game prints the first.
+    out = out.replace(/Bind for :::(\d+) failed: port is already allocated/, "Bind for 0.0.0.0:$1 failed: port is already allocated");
     for (const [real, game] of names) out = out.replace(new RegExp(`\\b${real}\\b`, "g"), game);
     return out;
   });
