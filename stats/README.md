@@ -37,7 +37,7 @@ To set it up, after the Resend domain (`deploy/README.md`):
    bunx cf workers secrets update RESEND_API_KEY --worker ember-trail-stats --type secret_text --text "$KEY"
    ```
 
-   `read -rs` asks for the key without showing it or keeping it in your shell's history. In PowerShell, use `$KEY = Read-Host -MaskInput` instead, and `--text $KEY`.
+   `read -rs` asks for the key without showing it or keeping it in your shell's history. In PowerShell, use `$KEY = Read-Host -MaskInput` instead, and `--text $KEY`. `cf` needs Node 22.18 or later to read `cloudflare.config.ts`: where `node` isn't on the PATH, `bunx` runs it on Bun, which stops with "cloudflare.config.ts loading is not supported on Bun". Then run it under mise's Node instead: `mise exec node@22 -- node node_modules/cf/bin/cf workers secrets update ...`.
 2. Set the postal address the same way, as the secret `CLUB_POSTAL_ADDRESS`: bulk mail must carry one (CAN-SPAM, and Resend's rules), so Send to members stays off until it's there. Tests go out without it. It's a secret rather than a var in `wrangler.jsonc` because it's Rob's home address (he has no PO box) and this repo is public: never write it into a file here, and don't add a var of that name, which would clash with the secret. A PO box or a virtual mailbox would do as well, if one ever replaces it.
 
    ```bash
