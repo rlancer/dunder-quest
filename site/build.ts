@@ -521,47 +521,60 @@ function topicsInGames(order: GameKey[]): string {
  * the page, the bar's menu and the footer follow from those. */
 type HomeGame = { hook: string; more: string; alt: string; trailer: string; thumbAlt: string; cameo: Cameo };
 
-/** A game's character on the home page, in the gaps between its sections
- * (the lanes; `.lane` and `.wall` in style.css). `peek` is all a new game
- * needs: a head-and-shoulders portrait from its `static/img/<game>/`, which
- * looks over the wall above the leaderboard now and then. `act` is one of
- * the hand-made turns in ACTS, for a game whose sprites have frames. */
-type Cameo = { peek: string } | { act: keyof typeof ACTS };
+/** A game's characters on the home page, in the gaps between its sections
+ * (the lanes; `.lane`, `.wall` and `.parade` in style.css). `peek` is all a
+ * new game needs: head-and-shoulders portraits from its `static/img/<game>/`,
+ * who look over the wall above the leaderboard now and then. `trundle` is a
+ * portrait that goes along behind the wall instead. `act` is one of the
+ * hand-made turns in ACTS, for a game whose sprites have frames. */
+type Cameo = { peek?: string[]; trundle?: string; act?: keyof typeof ACTS };
 /** The hand-made turns: which lane each plays in ("top" is the ledge under
  * the hero, "band" the foot of the newest game's band, "wall" the wall the
- * portraits peek over) and its actors. An actor is a `.cm` with a looping
- * `.go` and a `.pose`; style.css moves them, by class. */
+ * portraits peek over), its actors, and who it sends to the parade along
+ * the footer. An actor is a `.cm` with a looping `.go` and a `.pose`; a
+ * marcher is a `.pm`; style.css moves them, by class. */
 const actor = (name: string, extra = "") => `<span class="cm cm-${name}"><i class="go"></i><i class="pose"></i>${extra}</span>`;
+const march = (...names: string[]) => names.map((name) => `<i class="pm pm-${name}"></i>`).join("");
 const ACTS = {
-  quest: { lane: "top", html: actor("bunny") + actor("squire") },   // the squire gallops up to the bunny, and thinks again
-  rewind: { lane: "top", html: actor("prince", '<i class="back"></i>') }, // the Prince runs in, raises the dagger, and is run back out
-  door: { lane: "band", html: actor("null") + actor("lt") },        // the Lieutenant reaches the door, and turns round
-  flat: { lane: "band", html: actor("jazz") + actor("clive") },     // Jazz stops to play; Clive would like to get on
-  stare: { lane: "wall", html: '<i class="cm-barry"></i>' },         // Barry squints over the wall, then despairs
+  // The Grail waits past the bunny. The squire gallops up, thinks again, and a very large foot lands where he stood.
+  quest: { lane: "top", html: '<i class="cm-grail"></i>' + actor("bunny") + actor("squire") + '<i class="cm-foot"></i>', parade: march("walks", "tom", "mi", "squire") },
+  rewind: { lane: "top", html: actor("prince", '<i class="back"></i>'), parade: "" }, // the Prince runs in, raises the dagger, and is run back out
+  door: { lane: "band", html: actor("null") + actor("lt"), parade: march("null", "lt") }, // the Lieutenant reaches the door, and turns round
+  flat: { lane: "band", html: actor("jazz") + actor("clive"), parade: march("jazz", "clive") }, // Jazz stops to play; Clive would like to get on
+  stare: { lane: "wall", html: '<i class="cm-barry"></i>', parade: "" }, // Barry squints over the wall, then despairs
 } as const;
 /** The sprite sheets the turns use, copied from the games' own art to static/img/cameo/. */
 const CAMEO_SHEETS: [string, string][] = [
   [PRINCE, "prince"], [LIEUTENANT, "lt"], [LIEUTENANT, "null"], [FLATMATES, "clive"], [FLATMATES, "jazz"], [CURB, "barry"],
+  [QUEST, "foe_1"], [QUEST, "foe_3"], [QUEST, "foe_4"],
 ];
 
-/** The home page's three lanes of characters, from each game's cameo, in release order. Decoration: hidden from readers and the keyboard. */
-function cameoLanes(home: Record<GameKey, HomeGame>, img: (key: GameKey, file: string) => string): { top: string; band: string; wall: string } {
+/** The home page's lanes of characters, from each game's cameo, in release order. Decoration: hidden from readers and the keyboard. */
+function cameoLanes(home: Record<GameKey, HomeGame>, img: (key: GameKey, file: string) => string): { top: string; band: string; wall: string; parade: string } {
   const lanes = { top: "", band: "" };
   const wall: string[] = [];
+  let trundle = "", parade = "";
   for (const key of RELEASED) {
     const cameo = home[key].cameo;
-    if ("peek" in cameo) wall.push(`<img src="${img(key, cameo.peek)}" alt="" width="72" height="72" loading="lazy">`);
-    else if (ACTS[cameo.act].lane === "wall") wall.push(ACTS[cameo.act].html);
-    else lanes[ACTS[cameo.act].lane as "top" | "band"] += ACTS[cameo.act].html;
+    const face = (file: string) => `<img src="${img(key, file)}" alt="" width="72" height="72" loading="lazy">`;
+    for (const file of cameo.peek ?? []) wall.push(face(file));
+    if (cameo.trundle) trundle += `<span class="trundle">${face(cameo.trundle)}</span>`;
+    const act = cameo.act && ACTS[cameo.act];
+    if (!act) continue;
+    if (act.lane === "wall") wall.push(act.html);
+    else lanes[act.lane] += act.html;
+    parade = act.parade + parade; // the oldest game leads, at the right
   }
   // Each head comes up at its own moment: the golden ratio spreads them round the loop however many there are.
-  const peeks = wall.reverse().map((inner, i) => `<span class="peek" style="--i:${i};--t:${((i * 0.618) % 1).toFixed(3)}">${inner}</span>`).join("");
+  const peeks = wall.reverse().map((inner, i) => `<span class="peek" style="--i:${i};--t:${((i * 0.618) % 1).toFixed(3)}"><span>${inner}</span></span>`).join("");
   return {
     top: lanes.top && `<div class="lane lane-top" aria-hidden="true">${lanes.top}</div>`,
     band: lanes.band && `<div class="lane lane-band" aria-hidden="true">${lanes.band}</div>`,
-    wall: peeks && `<div class="wall" aria-hidden="true"><div class="wall-in" style="--count:${wall.length}">${peeks}</div></div>`,
+    wall: peeks && `<div class="wall" aria-hidden="true"><div class="wall-in" style="--count:${wall.length}">${trundle}${peeks}</div></div>`,
+    parade: parade && `<div class="lane lane-foot" aria-hidden="true"><span class="parade">${parade}</span></div>`,
   };
 }
+
 function homeGames(): Record<GameKey, HomeGame> {
   return {
     "dunder-quest": { cameo: { act: "quest" }, more: "Meet the squire", alt: HOME_ALT, trailer: TRAILER_ID, thumbAlt: DQ_THUMB_ALT,
@@ -574,15 +587,15 @@ function homeGames(): Record<GameKey, HomeGame> {
       hook: "A palace platformer where the dagger that turns back time is version control. It only rewinds to a commit, so you learn when to make one." },
     lieutenant: { cameo: { act: "door" }, more: "Meet the Lieutenant", alt: JJ_ALT, trailer: JOIN_TRAILER_ID, thumbAlt: JJ_THUMB_ALT,
       hook: "A rumpled homicide lieutenant, and five people who thought of everything. You watch each of them do it, then write the query that proves it." },
-    greedy: { cameo: { peek: "cast_sheriff.png" }, more: "Meet the Sheriff", alt: GR_ALT, trailer: GREEDY_TRAILER_ID, thumbAlt: GR_THUMB_ALT,
+    greedy: { cameo: { peek: ["cast_kid.png", "cast_sheriff.png"] }, more: "Meet the Sheriff", alt: GR_ALT, trailer: GREEDY_TRAILER_ID, thumbAlt: GR_THUMB_ALT,
       hook: "A town where everybody is named Hobson, and the law is the wanted poster. Write each one as a regular expression, and catch only who it says." },
-    shell: { cameo: { peek: "cast_chef.png" }, more: "Meet the kitchen", alt: YS_ALT, trailer: SHELL_TRAILER_ID, thumbAlt: YS_THUMB_ALT,
+    shell: { cameo: { peek: ["cast_shell.png", "cast_chef.png"] }, more: "Meet the kitchen", alt: YS_ALT, trailer: SHELL_TRAILER_ID, thumbAlt: YS_THUMB_ALT,
       hook: "A sandwich shop that ran on shouting, and a chef who came home with a system. Every station is a command, and the pass is a pipe." },
-    nothing: { cameo: { peek: "cast_stu.png" }, more: "Meet the gang", alt: AN_ALT, trailer: NOTHING_TRAILER_ID, thumbAlt: AN_THUMB_ALT,
+    nothing: { cameo: { peek: ["cast_zelnick.png", "cast_stu.png"] }, more: "Meet the gang", alt: AN_ALT, trailer: NOTHING_TRAILER_ID, thumbAlt: AN_THUMB_ALT,
       hook: "Four friends, one coffee shop, and five counters in New York that run on rules. Every counter is a web server, and every errand is a request." },
-    who: { cameo: { peek: "cast_pruner.png" }, more: "Meet the Docker", alt: DW_ALT, trailer: WHO_TRAILER_ID, thumbAlt: DW_THUMB_ALT,
+    who: { cameo: { peek: ["cast_pid.png"], trundle: "cast_pruner.png" }, more: "Meet the Docker", alt: DW_ALT, trailer: WHO_TRAILER_ID, thumbAlt: DW_THUMB_ALT,
       hook: "A blue shipping container that's bigger than it looks, and the last of the Uptime Lords. Every command changes the dock, and when it goes wrong, rewind." },
-    grid: { cameo: { peek: "cast_hugh.png" }, more: "Meet Hugh", alt: GD_ALT, trailer: GRID_TRAILER_ID, thumbAlt: GD_THUMB_ALT,
+    grid: { cameo: { peek: ["cast_al.png", "cast_hugh.png"] }, more: "Meet Hugh", alt: GD_ALT, trailer: GRID_TRAILER_ID, thumbAlt: GD_THUMB_ALT,
       hook: "A presenter in a linen jacket, five self-builds and the rain. Nobody carries the furniture: write the CSS and the room lays itself out." },
   };
 }
@@ -697,6 +710,7 @@ ${cast.wall}
     <div class="dq-club-band" data-dq-club="home-end"><a class="btn" href="${prefix}club/">Join the Dunder Club</a></div>
   </div>
 </section>
+${cast.parade}
 `;
   // Links to the old home's sections (in trailer descriptions, for one) now
   // belong to Dunder Quest's page.

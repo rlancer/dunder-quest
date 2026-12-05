@@ -687,6 +687,20 @@ tbody th { font-weight: 700; color: var(--parchment); }
   61% { translate: calc(70cqw - 10px) -10px; } 62%, 100% { translate: 70cqw 0; }
 }
 
+/* The Grail hangs past the bunny, and glints. After the squire has fled, a very large foot comes down where he stood. */
+.cm-grail, .cm-foot { position: absolute; bottom: 0; left: 0; background: var(--sheet) 0 0 / 100% 100% no-repeat; image-rendering: pixelated; }
+.cm-grail { --sheet: url("img/grail.png"); width: 24px; height: 28px; translate: calc(94cqw - 24px) -22px; animation: cm-grail 3.2s ease-in-out infinite; }
+@keyframes cm-grail { 50% { translate: calc(94cqw - 24px) -27px; filter: brightness(1.35) drop-shadow(0 0 5px #ffe08a); } }
+.cm-foot {
+  --sheet: url("img/giant_foot.png"); width: 72px; height: 96px; translate: calc(55cqw - 30px) -110px;
+  mask-image: linear-gradient(to bottom, transparent 34%, #000 60%); animation: cm-foot 40s linear infinite;
+}
+@keyframes cm-foot { 0%, 39% { translate: calc(55cqw - 30px) -110px; } 39.8%, 44% { translate: calc(55cqw - 30px) 0; } 46%, 100% { translate: calc(55cqw - 30px) -110px; } }
+/* Point at the bunny and it leaps. */
+.cm-bunny { pointer-events: auto; }
+.cm-bunny:hover .pose { animation: cm-leap 0.5s ease-out; }
+@keyframes cm-leap { 40% { translate: 0 -26px; } }
+
 /* Prince of Versions: he runs in, raises the dagger, and is run backwards the way he came. */
 .cm-prince { --w: 64px; --h: 64px; --sheet: url("img/cameo/prince.png"); translate: 28cqw 0; animation: cm-prince-x 40s linear infinite; }
 .cm-prince .go { animation: cm-prince-run 0.8s steps(10) infinite, cm-prince-go 40s step-end infinite; }
@@ -735,27 +749,63 @@ tbody th { font-weight: 700; color: var(--parchment); }
 @keyframes cm-clive-go { 0% { visibility: visible; } 66% { visibility: hidden; } 82% { visibility: visible; } }
 @keyframes cm-clive-pose { 0% { visibility: hidden; } 66% { visibility: visible; background-position-x: 0; } 71% { visibility: visible; background-position-x: -160px; } 82% { visibility: hidden; } }
 
-/* The wall above the leaderboard: the rest of the cast look over it, one at
-   a time. --i is a head's place along it, --t where in the loop it comes up. */
+/* The wall above the leaderboard: the rest of the cast look over it, a head
+   or two at a time. --i is a head's place along it, --t where in the loop it
+   comes up. Point at one and it ducks. */
 .wall { max-width: 1100px; margin: 36px auto 0; padding: 0 var(--gutter); pointer-events: none; }
-.wall-in { position: relative; height: 78px; overflow: hidden; border-bottom: 2px solid var(--line); --n: var(--count); }
-.peek {
-  position: absolute; bottom: 0; left: calc((var(--i) + 0.5) / var(--n) * 100%); width: 72px; height: 72px; margin-left: -36px;
-  translate: 0 6px; transform-origin: 50% 100%; animation: cm-peek 36s ease-in-out infinite; animation-delay: calc(var(--t) * -36s);
+.wall-in { position: relative; height: 78px; overflow: hidden; border-bottom: 2px solid var(--line); container-type: inline-size; --n: var(--count); }
+.peek { position: absolute; bottom: 0; left: calc((var(--i) + 0.5) / var(--n) * 100%); width: 72px; height: 72px; margin-left: -36px; pointer-events: auto; }
+.peek > span {
+  position: absolute; inset: 0; translate: 0 6px; transform-origin: 50% 100%;
+  animation: cm-peek 36s ease-in-out infinite; animation-delay: calc(var(--t) * -36s);
 }
-.peek img { display: block; width: 100%; height: 100%; image-rendering: auto; }
+.peek img, .trundle img { display: block; width: 100%; height: 100%; image-rendering: auto; transition: translate 0.25s ease-in; }
+.peek:hover img, .peek:hover .cm-barry { translate: 0 110%; }
 @keyframes cm-peek {
   0%, 17%, 100% { translate: 0 100%; rotate: 0deg; } 3% { translate: 0 6px; rotate: 0deg; } 7% { translate: 0 6px; rotate: -3deg; }
   11% { translate: 0 6px; rotate: 3deg; } 14% { translate: 0 6px; rotate: 0deg; }
 }
-/* Curb Your Oxidation: Barry comes up, folds his arms and squints, then throws up his hands. */
-.cm-barry { --sheet: url("img/cameo/barry.png"); inset: 0 auto auto 12px; width: 48px; height: 96px; background-position-x: -192px; animation: cm-barry 36s step-end infinite; animation-delay: inherit; }
-@keyframes cm-barry { 0% { background-position-x: 0; } 5% { background-position-x: -192px; } 10% { background-position-x: -240px; } 13% { background-position-x: 0; } }
-@media (max-width: 900px) { .lane-top { width: 100%; } .cm-prince { display: none; } }
-@media (max-width: 620px) {
-  .cm-jazz, .cm-clive, .peek:nth-child(n+5) { display: none; }
-  .wall-in { --n: min(var(--count), 4); }
+/* Docker Who: a Pruner trundles along behind the wall, shears up, and back again. */
+.trundle { position: absolute; bottom: 0; left: 0; width: 72px; height: 72px; translate: calc(100cqw - 110px) 14px; animation: cm-trundle 64s linear infinite; }
+.trundle img { animation: cm-rattle 0.3s steps(2) infinite; }
+@keyframes cm-trundle {
+  0%, 30% { translate: -80px 14px; scale: 1; } 62% { translate: calc(100cqw + 8px) 14px; scale: 1; } 62.01%, 68% { translate: calc(100cqw + 8px) 14px; scale: -1 1; }
+  99.99% { translate: -80px 14px; scale: -1 1; } 100% { translate: -80px 14px; scale: 1; }
 }
+@keyframes cm-rattle { 50% { translate: 0 -2px; } }
+/* Curb Your Oxidation: Barry comes up, folds his arms and squints, then throws up his hands. */
+.cm-barry { --sheet: url("img/cameo/barry.png"); inset: 0 auto auto 12px; width: 48px; height: 96px; background-position-x: -192px; transition: translate 0.25s ease-in; animation: cm-barry 36s step-end infinite; animation-delay: inherit; }
+@keyframes cm-barry { 0% { background-position-x: 0; } 5% { background-position-x: -192px; } 10% { background-position-x: -240px; } 13% { background-position-x: 0; } }
+
+/* The parade along the footer: everybody with legs, in a line, off to wherever it is. */
+.lane-foot { position: relative; width: 100%; margin: 16px 0 -80px; }
+.parade { position: absolute; bottom: 0; left: 0; display: flex; align-items: flex-end; gap: 12px; translate: calc(50cqw - 50%) 0; animation: pm-x 70s linear infinite; }
+@keyframes pm-x { 0%, 8% { translate: -100% 0; } 62%, 100% { translate: 100cqw 0; } }
+.pm { flex: none; width: var(--w); height: var(--h); background: var(--sheet) 0 0 / auto 100% no-repeat; image-rendering: pixelated; }
+.pm-squire { --w: 32px; --h: 48px; --sheet: url("img/squire.png"); animation: cm-hop 0.4s ease-in-out infinite; }
+.pm-mi, .pm-tom, .pm-walks { --w: 36px; --h: 56px; animation: pm-step 0.7s steps(2) infinite; }
+.pm-mi { --sheet: url("img/cameo/foe_1.png"); }
+.pm-tom { --sheet: url("img/cameo/foe_3.png"); animation-duration: 0.9s; }
+.pm-walks { --sheet: url("img/cameo/foe_4.png"); animation-duration: 0.5s; }
+@keyframes pm-step { from { background-position-x: 0; } to { background-position-x: -72px; } }
+.pm-clive, .pm-jazz { --w: 32px; --h: 48px; animation: cm-flat-walk 0.45s steps(3) infinite; }
+.pm-clive { --sheet: url("img/cameo/clive.png"); }
+.pm-jazz { --sheet: url("img/cameo/jazz.png"); animation-delay: -0.2s; }
+.pm-lt { --w: 32px; --h: 64px; --sheet: url("img/cameo/lt.png"); animation: cm-lt-walk 0.9s steps(6) infinite; }
+.pm-null { --w: 40px; --h: 24px; --sheet: url("img/cameo/null.png"); animation: cm-null-walk 0.6s steps(4) infinite; }
+
+@media (max-width: 900px) {
+  .lane-top { width: 100%; } .cm-prince { display: none; }
+  .peek:nth-child(n+8) { display: none; } /* the trundler is the first child, so this keeps six heads */
+  .wall-in { --n: min(var(--count), 6); }
+}
+@media (max-width: 620px) {
+  .cm-jazz, .cm-clive, .peek:nth-child(n+6) { display: none; }
+  .wall-in { --n: min(var(--count), 4); }
+  .parade { gap: 8px; }
+}
+/* Standing still, the Pruner would be parked in front of somebody. */
+@media (prefers-reduced-motion: reduce) { .trundle { display: none; } }
 
 /* Every other game: cards of one size, three across, as many rows as it takes. */
 .games { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
