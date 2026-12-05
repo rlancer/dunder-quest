@@ -280,6 +280,10 @@ function settle(text: string[], names: Map<string, string>): string[] {
     let out = line.replace(/\b[0-9a-f]{64}\b/g, "<id>").replace(/\((\d+\.\d+\.\d+\.\d+)\)/g, (all, ip) => (ip === "127.0.0.1" ? all : "(<ip>)"));
     out = out.replace(/after \d+ ms: Could(n't| not) connect to server/, "after 0 ms: Couldn't connect to server");
     out = out.replace(/checksum of ref \S+: /, "checksum of ref <ref>: ");
+    // For a Dockerfile that doesn't start with FROM, BuildKit wraps the same
+    // error either way from one run to the next (it failed CI on main and on
+    // PRs alike); the game prints the "failed to solve" one.
+    out = out.replace(/failed to run Build function: (no build stage in current context)/, "failed to solve: $1");
     for (const [real, game] of names) out = out.replace(new RegExp(`\\b${real}\\b`, "g"), game);
     return out;
   });
