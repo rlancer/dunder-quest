@@ -38,7 +38,11 @@ To set it up, after the Resend domain (`deploy/README.md`):
    ```
 
    `read -rs` asks for the key without showing it or keeping it in your shell's history. In PowerShell, use `$KEY = Read-Host -MaskInput` instead, and `--text $KEY`.
-2. Put a postal address in `CLUB_POSTAL_ADDRESS` in `wrangler.jsonc` (a PO box or a mail-forwarding address is fine): bulk mail must carry one (CAN-SPAM, and Resend's rules), so Send to members stays off until it's there. Tests go out without it.
+2. Set the postal address the same way, as the secret `CLUB_POSTAL_ADDRESS`: bulk mail must carry one (CAN-SPAM, and Resend's rules), so Send to members stays off until it's there. Tests go out without it. It's a secret rather than a var in `wrangler.jsonc` because it's Rob's home address (he has no PO box) and this repo is public: never write it into a file here, and don't add a var of that name, which would clash with the secret. A PO box or a virtual mailbox would do as well, if one ever replaces it.
+
+   ```bash
+   bunx cf workers secrets update CLUB_POSTAL_ADDRESS --worker ember-trail-stats --type secret_text --text "1 Main St, Town, ST 00000"
+   ```
 3. Merge to `main`: CI deploys this app from there.
 
 Replies to the club's mail go to `CLUB_FROM`'s address, which has no inbox unless Email Routing (or Resend's receiving) forwards it.

@@ -95,7 +95,7 @@ If the privacy page changes because of it, keep it true (Google's consent screen
 
 The club's newsletter goes out through [Resend](https://resend.com), from the admin area: this Worker sends no mail. Resend allows newsletters to an opted-in list as long as each carries a visible unsubscribe link, the List-Unsubscribe headers and a postal address (`src/mail.ts` adds all three). The free plan sends 100 a day and 3,000 a month; Pro ($20 a month) drops the daily limit. To set it up:
 
-1. In Resend, **Domains → Add domain**: `updates.dunderquest.com` (Resend recommends a subdomain, so the club's mail has a reputation of its own). Choose the Cloudflare sign-in to add the DNS records, then **Verify**. The sender is `CLUB_FROM` in `stats/wrangler.jsonc`; change it if the domain differs.
-2. Make an API key with **Sending access**, and set it and the postal address on the admin area (see `stats/README.md`).
+1. In Resend, **Domains → Add domain**: `updates.dunderquest.com` (Resend recommends a subdomain, so the club's mail has a reputation of its own). Choose the Cloudflare sign-in to add the DNS records, then **Verify**. The sender is `CLUB_FROM` in `stats/wrangler.jsonc`; change it if the domain differs. Leave open and click tracking off: /privacy/ says the club keeps only the address. (Done in December 2026: verified, North Virginia.)
+2. Make an API key with **Sending access**, and set it and the postal address on the admin area as secrets (see `stats/README.md`).
 
 If the privacy page changes because of it, keep it true (Google's consent screen points at it).
