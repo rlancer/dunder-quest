@@ -8,6 +8,7 @@ import { join } from "node:path";
 import { assets, d1 } from "../dev";
 import worker, { type Env } from "../src/worker";
 import { bestLine, merge, normalize, summarize } from "../../site/static/social/games.ts";
+import { newsletterMail, renderBody } from "../src/mail";
 
 const CLIENT_ID = "test-client.apps.googleusercontent.com";
 let site: string;
@@ -473,5 +474,146 @@ describe("feedback", () => {
     expect(await row(sent.body.id)).not.toBeNull();
     expect((await call("DELETE", "/api/me", { token })).status).toBe(200);
     expect(await row(sent.body.id)).toBeNull();
+  });
+});
+
+describe("the Dunder Club", () => {
+  type Member = { id: string; email: string; token: string; status: string; source: string };
+  const member = (email: string) => env.DB.prepare("SELECT * FROM club_members WHERE email = ?").bind(email).first<Member>();
+
+  /** Stands in for Resend: every email the Worker sends, and an answer to give. */
+  function fakeResend(answer: () => Response = () => Response.json({ id: "msg_1" })) {
+    const realFetch = globalThis.fetch;
+    const sent: { auth: string; key: string; mail: any }[] = [];
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input instanceof Request ? input.url : input);
+      if (!url.startsWith("https://api.resend.com/")) return realFetch(input, init);
+      const headers = new Headers(init?.headers);
+      sent.push({ auth: headers.get("Authorization") ?? "", key: headers.get("Idempotency-Key") ?? "", mail: JSON.parse(String(init?.body)) });
+      return answer();
+    }) as typeof fetch;
+    env.RESEND_API_KEY = "re_test";
+    return { sent, restore: () => { globalThis.fetch = realFetch; env.RESEND_API_KEY = ""; } };
+  }
+
+  test("joining mails a confirmation link; the link makes you a member", async () => {
+    const resend = fakeResend();
+    try {
+      const res = await call("POST", "/api/club", { body: { email: "  Ada@Example.com ", over13: true, source: "home" } });
+      expect(res.status).toBe(201);
+      expect(res.body).toEqual({ ok: true });
+      const kept = await member("ada@example.com");
+      expect(kept).toMatchObject({ status: "pending", source: "home" });
+      expect(resend.sent.length).toBe(1);
+      const { auth, mail } = resend.sent[0];
+      expect(auth).toBe("Bearer re_test");
+      expect(mail.to).toBe("ada@example.com");
+      expect(mail.from).toContain("Dunder Club");
+      expect(mail.subject).toContain("Confirm");
+      expect(mail.text).toContain(`https://dunderquest.com/club/confirm/?t=${kept!.token}`);
+      expect(mail.html).toContain(`/club/confirm/?t=${kept!.token}`);
+
+      const ok = await call("POST", "/api/club/confirm", { body: { token: kept!.token } });
+      expect(ok.body).toEqual({ ok: true, email: "ada@example.com", already: false });
+      expect((await member("ada@example.com"))?.status).toBe("member");
+      expect((await call("POST", "/api/club/confirm", { body: { token: kept!.token } })).body.already).toBe(true);
+      expect((await call("POST", "/api/club/confirm", { body: { token: "nope" } })).status).toBe(404);
+    } finally {
+      resend.restore();
+    }
+  });
+
+  test("the answer never says who's a member, and nobody is mailed twice in ten minutes", async () => {
+    const resend = fakeResend();
+    try {
+      await call("POST", "/api/club", { body: { email: "bob@example.com", over13: true } });
+      const again = await call("POST", "/api/club", { body: { email: "bob@example.com", over13: true } });
+      expect(again.status).toBe(201);
+      expect(again.body).toEqual({ ok: true });
+      expect(resend.sent.length).toBe(1);
+      // A member who joins again gets the same answer and no mail.
+      const ada = await call("POST", "/api/club", { body: { email: "ada@example.com", over13: true } });
+      expect(ada.body).toEqual({ ok: true });
+      expect(resend.sent.length).toBe(1);
+    } finally {
+      resend.restore();
+    }
+  });
+
+  test("a bad address, no 13-or-over box, or a bot are turned away, and nothing is kept", async () => {
+    const count = async () => (await env.DB.prepare("SELECT COUNT(*) AS n FROM club_members").first<{ n: number }>())?.n;
+    const before = await count();
+    for (const email of ["", "nope", "a@b", "a b@example.com", "<x>@example.com", "x@-bad.com"]) {
+      expect((await call("POST", "/api/club", { body: { email, over13: true } })).status).toBe(400);
+    }
+    expect((await call("POST", "/api/club", { body: { email: "kid@example.com" } })).status).toBe(400);
+    const bot = await call("POST", "/api/club", { body: { email: "bot@example.com", over13: true, website: "http://spam.example" } });
+    expect(bot.status).toBe(201);
+    expect(await count()).toBe(before);
+  });
+
+  test("when Resend refuses, they're told, and can try again straight away", async () => {
+    const down = fakeResend(() => Response.json({ statusCode: 429, name: "daily_quota_exceeded", message: "Quota" }, { status: 429 }));
+    try {
+      expect((await call("POST", "/api/club", { body: { email: "cy@example.com", over13: true } })).status).toBe(503);
+    } finally {
+      down.restore();
+    }
+    const up = fakeResend();
+    try {
+      expect((await call("POST", "/api/club", { body: { email: "cy@example.com", over13: true } })).status).toBe(201);
+      expect(up.sent.length).toBe(1);
+    } finally {
+      up.restore();
+    }
+  });
+
+  test("on the real site, with no Resend key, nobody is promised an email", async () => {
+    const res = await worker.fetch(new Request("https://dunderquest.com/api/club", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: "early@example.com", over13: true }),
+    }), env, ctx);
+    expect(res.status).toBe(503);
+    expect(await member("early@example.com")).toBeNull();
+  });
+
+  test("leaving deletes the address, from the page or with a mail app's one-click POST", async () => {
+    const ada = await member("ada@example.com");
+    const left = await call("POST", "/api/club/leave", { body: { token: ada!.token } });
+    expect(left.body).toEqual({ ok: true, left: true });
+    expect(await member("ada@example.com")).toBeNull();
+
+    const bob = await member("bob@example.com");
+    const res = await worker.fetch(new Request(`https://dunderquest.test/api/club/leave?t=${bob!.token}`, {
+      method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "List-Unsubscribe=One-Click",
+    }), env, ctx);
+    expect(res.status).toBe(200);
+    expect(await member("bob@example.com")).toBeNull();
+    // Already gone is still fine.
+    expect((await call("POST", "/api/club/leave", { body: { token: bob!.token } })).body).toEqual({ ok: true, left: false });
+  });
+});
+
+describe("the newsletter", () => {
+  test("a body's light Markdown becomes safe HTML and plain text", () => {
+    const { html, text } = renderBody("## New game\n\nIt's **out**: [play it](https://dunderquest.com/grid/) <now>\nor https://x.example/a.\n\n\n\nBye");
+    expect(html).toContain("<h2");
+    expect(html).toContain("<strong>out</strong>");
+    expect(html).toContain('<a href="https://dunderquest.com/grid/"');
+    expect(html).toContain("&lt;now&gt;<br>");
+    expect(html).toContain('<a href="https://x.example/a."');
+    expect(html).not.toContain("<now>");
+    expect(text).toBe("New game\n\nIt's out: play it (https://dunderquest.com/grid/) <now>\nor https://x.example/a.\n\nBye");
+  });
+
+  test("each copy carries its own unsubscribe link, the one-click headers and the postal address", () => {
+    const mail = newsletterMail("https://dunderquest.com", "tok123tok123tok123", "Hi", "Hello", "PO Box 1, Town", "m1");
+    expect(mail.headers).toEqual({
+      "List-Unsubscribe": "<https://dunderquest.com/api/club/leave?t=tok123tok123tok123>",
+      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+    });
+    expect(mail.text).toContain("https://dunderquest.com/club/leave/?t=tok123tok123tok123");
+    expect(mail.html).toContain("/club/leave/?t=tok123tok123tok123");
+    expect(mail.text).toContain("PO Box 1, Town");
+    expect(mail.html).toContain("PO Box 1, Town");
   });
 });

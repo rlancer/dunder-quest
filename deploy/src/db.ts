@@ -12,8 +12,12 @@ export interface Env {
   TURNSTILE_SITE_KEY?: string;
   /** Turnstile's secret key, a Worker secret (`wrangler secret put TURNSTILE_SECRET`). */
   TURNSTILE_SECRET?: string;
-  /** Per-IP limit on writes that cost something: new players, screenshots, feedback. */
+  /** Per-IP limit on writes that cost something: new players, screenshots, feedback, joining the club. */
   WRITE_LIMITER?: RateLimit;
+  /** Resend's API key, a Worker secret, for the Dunder Club's confirmation mail. Unset, the mail is only logged. */
+  RESEND_API_KEY?: string;
+  /** Who the club's mail is from; mail.ts's CLUB_FROM when unset. */
+  CLUB_FROM?: string;
 }
 
 const SCHEMA = [
@@ -94,6 +98,39 @@ const SCHEMA = [
     status TEXT NOT NULL DEFAULT 'new'
   )`,
   `CREATE INDEX IF NOT EXISTS feedback_recent ON feedback (created_at DESC)`,
+  // The Dunder Club: people who asked for news of new games (src/club.ts).
+  // Not tied to a player. `status` is 'pending' until they click the link in
+  // the confirmation mail, then 'member'. Leaving deletes the row. `token`
+  // is in every link they're sent (confirm, unsubscribe). The admin area
+  // (stats/) writes and sends the newsletter, keeping each one in
+  // club_mailings and who it reached in club_deliveries.
+  `CREATE TABLE IF NOT EXISTS club_members (
+    id TEXT PRIMARY KEY,
+    email TEXT NOT NULL UNIQUE,
+    token TEXT NOT NULL UNIQUE,
+    status TEXT NOT NULL DEFAULT 'pending',
+    source TEXT NOT NULL DEFAULT '',
+    created_at INTEGER NOT NULL,
+    confirmed_at INTEGER,
+    asked_at INTEGER NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS club_mailings (
+    id TEXT PRIMARY KEY,
+    subject TEXT NOT NULL,
+    body TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'draft',
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL,
+    sent_at INTEGER
+  )`,
+  `CREATE TABLE IF NOT EXISTS club_deliveries (
+    mailing_id TEXT NOT NULL,
+    member_id TEXT NOT NULL,
+    sent_at INTEGER NOT NULL,
+    message_id TEXT NOT NULL DEFAULT '',
+    PRIMARY KEY (mailing_id, member_id)
+  )`,
+  `CREATE INDEX IF NOT EXISTS club_deliveries_member ON club_deliveries (member_id)`,
 ];
 
 const ready = new WeakMap<D1Database, Promise<void>>();

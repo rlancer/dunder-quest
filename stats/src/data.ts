@@ -2,6 +2,7 @@ import { queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
 import * as v from "valibot";
 import { SITES, STATUSES } from "./feedback";
+import { club, deleteMailing, removeMember, saveMailing, sendNext, sendTest } from "./server/club.server";
 import { inbox, newCount, setStatus } from "./server/feedback.server";
 import { overview, questions, stageDetail } from "./server/stats.server";
 
@@ -62,3 +63,40 @@ export const inboxQuery = (f: FeedbackFilters) =>
   queryOptions({ queryKey: ["feedback", f.site, f.tab, f.game, f.kind], queryFn: () => getInbox({ data: f }), staleTime: 10_000 });
 
 export const newCountQuery = () => queryOptions({ queryKey: ["feedback-new"], queryFn: () => getNewCount(), staleTime });
+
+// ---- The Dunder Club (src/server/club.server.ts) ----
+
+export const ClubSearch = v.object({ site: v.optional(Site, "live") });
+const Id = v.pipe(v.string(), v.regex(/^[a-z0-9]{1,40}$/));
+
+const getClub = createServerFn({ method: "GET" })
+  .validator(v.object({ site: Site }))
+  .handler(({ data }) => club(data.site));
+
+export const clubQuery = (site: v.InferOutput<typeof Site>) =>
+  queryOptions({ queryKey: ["club", site], queryFn: () => getClub({ data: { site } }), staleTime: 10_000 });
+
+export const saveClubMailing = createServerFn({ method: "POST" })
+  .validator(v.object({
+    site: Site,
+    id: v.union([v.literal(""), Id]),
+    subject: v.pipe(v.string(), v.trim(), v.minLength(1, "Give it a subject."), v.maxLength(200)),
+    body: v.pipe(v.string(), v.minLength(1, "Write something first."), v.maxLength(50_000)),
+  }))
+  .handler(({ data }) => saveMailing(data.site, data.id, data.subject, data.body));
+
+export const deleteClubMailing = createServerFn({ method: "POST" })
+  .validator(v.object({ site: Site, id: Id }))
+  .handler(({ data }) => deleteMailing(data.site, data.id));
+
+export const testClubMailing = createServerFn({ method: "POST" })
+  .validator(v.object({ site: Site, id: Id }))
+  .handler(({ data }) => sendTest(data.site, data.id));
+
+export const sendClubBatch = createServerFn({ method: "POST" })
+  .validator(v.object({ site: Site, id: Id }))
+  .handler(({ data }) => sendNext(data.site, data.id));
+
+export const removeClubMember = createServerFn({ method: "POST" })
+  .validator(v.object({ site: Site, id: Id }))
+  .handler(({ data }) => removeMember(data.site, data.id));

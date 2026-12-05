@@ -17,6 +17,8 @@ Leaderboards, cloud saves, certificates and screenshot sharing for every game, w
 - **Profiles:** `/u/<id>`, with a progress card as its image.
 - **Feedback:** the speech bubble on every play page (a dialog over the game, with the game and the level the player is up to filled in) and the `/feedback/` page post to `POST /api/feedback` (`site/static/social/feedback.ts`). Guests can send it. It's a private inbox: players never see each other's feedback, and Rob reads it on the admin area's Feedback page (`stats/`, at `/admin/feedback`), which binds these databases too. The `feedback` table keeps the message, its game (`''` for the site), kind, an optional rating and email, the page's path, a context line, the User-Agent, the player id if there is one, and a `status` (`new`, `done`, `spam`). Spam defence: a hidden `website` box (anything in it is thanked and dropped), the rate limit, and Turnstile once it's set up (below). Deleting a player deletes their feedback. AI triage is a later option (#114): it would add its own status and score columns.
 
+- **The Dunder Club:** an email list for news of new games, a week before everyone else (`src/club.ts`, the form in `site/static/social/club.ts`). Joining (`/club/`, the home page, `/me/`, and a link after a game's certificate) needs no player and isn't tied to one. The Worker keeps the address in `club_members` as `pending` and mails a link to `/club/confirm/?t=<token>`; the button there makes it a `member`. A pending address is deleted after 30 days. Joining again always gets the same answer, so the form can't tell anyone who's a member, and an address isn't mailed more than once in ten minutes. Leaving (`/club/leave/?t=<token>`, or a mail app's one-click unsubscribe, which POSTs to `/api/club/leave?t=<token>`) deletes the row. The newsletter is written and sent from the admin area (`stats/`, `/admin/club`). Mail goes through Resend (`src/mail.ts`), not Cloudflare's Email Service, which is for transactional mail only. Spam defence is the feedback form's: the honeypot, the rate limit and Turnstile.
+
 ### API
 
 | | |
@@ -30,9 +32,10 @@ Leaderboards, cloud saves, certificates and screenshot sharing for every game, w
 | `GET /api/feed` | The latest certificates |
 | `PATCH /api/certificates/:id` | Change the name on your certificate |
 | `POST /api/shots`, `DELETE /api/shots/:id` | Upload a screenshot (form data: `image`, `game`, `caption`); delete one |
+| `POST /api/club`, `POST /api/club/confirm`, `POST /api/club/leave` | Join the Dunder Club (JSON: `email`, `over13`, `source`, `turnstile`, `website`), which mails a confirmation link; confirm with its `token`; leave (`token` in the JSON, or `?t=` for one-click unsubscribe) |
 | `POST /api/feedback` | Send feedback, with or without a player (JSON: `game`, `kind`, `message`, `rating`, `contact`, `page`, `context`, `turnstile`, and the honeypot `website`) |
 
-Making players, uploading screenshots and sending feedback are rate-limited (`WRITE_LIMITER`, 20 a minute from one address). A player keeps at most 200 screenshots of up to 1.5 MB.
+Making players, uploading screenshots, sending feedback and joining the club are rate-limited (`WRITE_LIMITER`, 20 a minute from one address). A player keeps at most 200 screenshots of up to 1.5 MB.
 
 ### Storage
 
@@ -82,5 +85,21 @@ On since 27 November 2026: the widget is "Dunder Quest feedback" (Managed, for `
    ```
 
 4. Open a PR. Turnstile is on once both are there: `/api/config` hands out the site key only when the Worker also has the secret, and the Worker checks every token with Cloudflare's siteverify endpoint before it keeps anything (a missing or failed token is a 403). The tests stub siteverify.
+
+If the privacy page changes because of it, keep it true (Google's consent screen points at it).
+
+### The Dunder Club's email (Resend)
+
+The club's mail goes out through [Resend](https://resend.com): the confirmation from this Worker, the newsletter from the admin area. Resend allows newsletters to an opted-in list as long as each carries a visible unsubscribe link, the List-Unsubscribe headers and a postal address (`src/mail.ts` adds all three). The free plan sends 100 a day and 3,000 a month; Pro ($20 a month) drops the daily limit. Until the key is set, joining on dunderquest.com and dev.dunderquest.com answers "isn't open quite yet", and locally (`bun deploy/dev.ts`) the confirmation link is printed instead of mailed. To set it up:
+
+1. In Resend, **Domains → Add domain**: `updates.dunderquest.com` (Resend recommends a subdomain, so the club's mail has a reputation of its own). Choose the Cloudflare sign-in to add the DNS records, then **Verify**. The sender is `CLUB_FROM` at the top of `cloudflare.config.ts` (and in `stats/wrangler.jsonc`); change both if the domain differs.
+2. Make an API key with **Sending access** and set it as a secret on both Workers, from this folder:
+
+   ```bash
+   npx wrangler secret put RESEND_API_KEY --name ember-trail
+   npx wrangler secret put RESEND_API_KEY --name ember-trail-dev
+   ```
+
+3. Set it on the admin area too, and the postal address the newsletter needs (see `stats/README.md`).
 
 If the privacy page changes because of it, keep it true (Google's consent screen points at it).

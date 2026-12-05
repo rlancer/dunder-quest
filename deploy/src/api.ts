@@ -1,10 +1,12 @@
 // The JSON API under /api/. Everything a page or a game needs: making a
 // player, signing in with Google, cloud saves, leaderboards, certificates and
-// screenshots. See deploy/README.md for the list.
+// screenshots, feedback, and joining the Dunder Club (club.ts). See
+// deploy/README.md for the list.
 
 import {
   FEEDBACK_KINDS, FEEDBACK_MAX, GAMES, ORDER, bestLine, merge, normalize, randomName, summarize,
 } from "../../site/static/social/games.ts";
+import { handleClub } from "./club";
 import { authenticate, createPlayer, issueToken, revokeToken, verifyGoogle } from "./auth";
 import { type CertRow, type Env, type PlayerRow, type SaveRow, type ShotRow, now, randomId } from "./db";
 import { allowedName } from "./names";
@@ -494,6 +496,11 @@ export async function handleApi(request: Request, env: Env, url: URL): Promise<R
 
   if (path === "/api/feedback" && method === "POST") {
     return postFeedback(request, env, me);
+  }
+
+  if (path.startsWith("/api/club")) {
+    const res = await handleClub(request, env, url, path, { json, body, limited, humanEnough });
+    if (res) return res;
   }
 
   if (path === "/api/shots" && method === "POST") {

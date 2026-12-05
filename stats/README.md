@@ -1,6 +1,6 @@
 # Dunder Quest admin
 
-The admin area at `dunderquest.com/admin`: anonymous play stats from the game, the feedback inbox, and the dev notes (debug shortcuts, the save file, test scenes, builds). Only the owner can open it. The brand kit (logo, colors, trailer and social cards) is public, at `dunderquest.com/brand/`.
+The admin area at `dunderquest.com/admin`: anonymous play stats from the game, the feedback inbox, the Dunder Club's newsletter, and the dev notes (debug shortcuts, the save file, test scenes, builds). Only the owner can open it. The brand kit (logo, colors, trailer and social cards) is public, at `dunderquest.com/brand/`.
 
 - **Game side:** `common/telemetry.gd` queues events (stage start, clear, quit, deaths, scrolls read, duel answers and hints) and posts them in batches to `/api/events`. A player is a random install id and nothing else. Players can switch stats off on the title screen. Only exported release builds report; editor and debug runs stay quiet unless `EMBER_TELEMETRY_URL` is set.
 - **Server side:** one Cloudflare Worker, built with TanStack Start (Router, Query, Table, Charts) and backed by D1.
@@ -18,6 +18,23 @@ The admin area at `dunderquest.com/admin`: anonymous play stats from the game, t
 - Tiles for new items, this week, open bugs and the average rating; New / Done / Spam / All tabs; game and kind filters; and on each card the context (the level the player was up to), the page, the player (linked to their public profile), the browser, a Reply link when they left an email, and Mark done / Spam. The nav shows how many are new on the live site.
 - Spam older than 30 days is deleted whenever the page loads. A database with no `feedback` table yet (a fresh local one) shows a note instead.
 - Locally, the placeholders are empty local databases. To try the page with data, make the table in one (`npx wrangler d1 execute dunderquest-social --local --command "..."`, with the `feedback` and `players` schema from `deploy/src/db.ts`).
+
+## Dunder Club
+
+`/admin/club` is where the Dunder Club's newsletter is written and sent. People join on the site (`/club/` and a few other places; see `deploy/README.md`) and confirm by email; this page reads them from the same social databases as Feedback, with the same Live site / dev.dunderquest.com toggle.
+
+- Tiles for members, joined this week and waiting to confirm (an unconfirmed address is deleted after 30 days); the members, with where they joined and a Remove button; Download CSV.
+- **Write a newsletter**: a subject and a body in plain text with a little Markdown (blank lines between paragraphs, `## ` headings, `**bold**`, `[links](https://...)`), with a live preview of the email. Save draft, **Send me a test** (to the first address in `ALLOWED_EMAILS`, marked [Test]), then **Send to N members**.
+- Sending goes a batch of 100 at a time (`src/server/club.server.ts`), keeping who it reached in `club_deliveries`. If Resend stops it (the free plan's 100 a day), the page says so and the newsletter shows as Part sent; **Resume** later carries on with whoever it hasn't reached. A sent newsletter can't be edited.
+- Every copy has the member's own unsubscribe link, the one-click List-Unsubscribe headers and the postal address (`deploy/src/mail.ts`). `deploy/test/club_send.test.ts` tests the sending.
+
+To set it up, after the Resend domain and the site Worker's key (`deploy/README.md`):
+
+1. Set Resend's key on this app: `npx wrangler secret put RESEND_API_KEY` in this folder.
+2. Put a postal address in `CLUB_POSTAL_ADDRESS` in `wrangler.jsonc` (a PO box or a mail-forwarding address is fine): bulk mail must carry one (CAN-SPAM, and Resend's rules), so Send to members stays off until it's there. Tests go out without it.
+3. Merge to `main`: CI deploys this app from there.
+
+Replies to the club's mail go to `CLUB_FROM`'s address, which has no inbox unless Email Routing (or Resend's receiving) forwards it.
 
 ## Run it locally
 

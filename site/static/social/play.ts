@@ -264,6 +264,10 @@ function certificateEarned(cert: { id: string; name: string }): void {
     const n = GAMES[next];
     actions.append(h("a.dq-btn", { href: n.play }, `Next: learn ${n.lang} in ${n.name}`));
   }).catch(() => {});
+  // Finished one: the moment to ask whether they'd like to hear about the next.
+  body.append(h("p.dq-fine.dq-cert-club", {},
+    "Want the next game a week before everyone else? ",
+    h("a", { href: `/club/?from=cert-${game}`, target: "_blank" }, "Join the Dunder Club"), "."));
   // The moment it's most worth keeping: offer Google to anyone who isn't signed in.
   if (!cachedPlayer()?.google) {
     const google = h("div.dq-google");

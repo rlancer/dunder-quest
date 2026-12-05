@@ -14,6 +14,8 @@ declare namespace Cloudflare {
 		GAME_ORIGINS: "https://dunderquest.com,https://www.dunderquest.com,https://dev.dunderquest.com,https://ember-trail.robertlancer.com";
 		ACCESS_TEAM_DOMAIN: "single-phase-capital-web-pages.cloudflareaccess.com";
 		ACCESS_AUD: "d9c9c74e20fa130322c1cad17feec13190c33a2bf309f573e134514ca4fc2471";
+		CLUB_FROM: "Dunder Club <club@updates.dunderquest.com>";
+		CLUB_POSTAL_ADDRESS: "";
 		ALLOWED_EMAILS: "robert.lancer@gmail.com";
 		AUTH_DISABLED: string;
 	}
@@ -23,7 +25,7 @@ type StringifyValues<EnvType extends Record<string, unknown>> = {
 	[Binding in keyof EnvType]: EnvType[Binding] extends string ? EnvType[Binding] : string;
 };
 declare namespace NodeJS {
-	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "GAME_ORIGINS" | "ACCESS_TEAM_DOMAIN" | "ACCESS_AUD" | "ALLOWED_EMAILS" | "AUTH_DISABLED">> {}
+	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "GAME_ORIGINS" | "ACCESS_TEAM_DOMAIN" | "ACCESS_AUD" | "CLUB_FROM" | "CLUB_POSTAL_ADDRESS" | "ALLOWED_EMAILS" | "AUTH_DISABLED">> {}
 }
 
 // Begin runtime types

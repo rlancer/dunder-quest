@@ -1,7 +1,7 @@
 // The social layer on the site's own pages: share buttons, the bits only a
 // page's owner sees (rename a certificate, delete a screenshot), you in the
-// site bar, and the /me/, /leaderboards/ and /feedback/ pages, which load their own
-// modules.
+// site bar, and the /me/, /leaderboards/, /feedback/ and Dunder Club pages,
+// which load their own modules.
 
 import { avatarSvg } from "./avatar.ts";
 import { api, cachedPlayer, onPlayer, type Player } from "./client.ts";
@@ -74,3 +74,4 @@ if (feedbackRoot) {
 }
 if (document.getElementById("dq-boards") || document.getElementById("dq-mini-board")) import("./boards.ts");
 if (document.querySelector("[data-dq-resume]")) import("./resume.ts");
+if (document.querySelector("[data-dq-club], #dq-club-confirm, #dq-club-leave")) import("./club.ts");

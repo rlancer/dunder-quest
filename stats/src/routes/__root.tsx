@@ -48,6 +48,9 @@ function Root() {
               </span>
             ) : null}
           </Link>
+          <Link to="/club" activeOptions={{ includeSearch: false }}>
+            Dunder Club
+          </Link>
           <a href="https://dunderquest.com/brand/">Brand kit</a>
           <Link to="/dev">Dev notes</Link>
           <Link to="/eggs">Easter eggs</Link>

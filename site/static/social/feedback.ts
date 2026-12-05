@@ -66,7 +66,8 @@ export function progressLine(game: string, summary: Summary | null): string {
 
 let turnstileScript: Promise<Turnstile> | null = null;
 
-function loadTurnstile(): Promise<Turnstile> {
+/** Cloudflare's Turnstile script, loaded once; the Dunder Club's form uses it too. */
+export function loadTurnstile(): Promise<Turnstile> {
   if (!turnstileScript) {
     turnstileScript = new Promise<Turnstile>((resolve, reject) => {
       const s = document.createElement("script");
