@@ -519,28 +519,70 @@ function topicsInGames(order: GameKey[]): string {
  * two on what it is, the words on its link, and its art and trailer. A new
  * game needs an entry here and its key on the end of RELEASED in games.ts;
  * the page, the bar's menu and the footer follow from those. */
-type HomeGame = { hook: string; more: string; alt: string; trailer: string; thumbAlt: string };
+type HomeGame = { hook: string; more: string; alt: string; trailer: string; thumbAlt: string; cameo: Cameo };
+
+/** A game's character on the home page, in the gaps between its sections
+ * (the lanes; `.lane` and `.wall` in style.css). `peek` is all a new game
+ * needs: a head-and-shoulders portrait from its `static/img/<game>/`, which
+ * looks over the wall above the leaderboard now and then. `act` is one of
+ * the hand-made turns in ACTS, for a game whose sprites have frames. */
+type Cameo = { peek: string } | { act: keyof typeof ACTS };
+/** The hand-made turns: which lane each plays in ("top" is the ledge under
+ * the hero, "band" the foot of the newest game's band, "wall" the wall the
+ * portraits peek over) and its actors. An actor is a `.cm` with a looping
+ * `.go` and a `.pose`; style.css moves them, by class. */
+const actor = (name: string, extra = "") => `<span class="cm cm-${name}"><i class="go"></i><i class="pose"></i>${extra}</span>`;
+const ACTS = {
+  quest: { lane: "top", html: actor("bunny") + actor("squire") },   // the squire gallops up to the bunny, and thinks again
+  rewind: { lane: "top", html: actor("prince", '<i class="back"></i>') }, // the Prince runs in, raises the dagger, and is run back out
+  door: { lane: "band", html: actor("null") + actor("lt") },        // the Lieutenant reaches the door, and turns round
+  flat: { lane: "band", html: actor("jazz") + actor("clive") },     // Jazz stops to play; Clive would like to get on
+  stare: { lane: "wall", html: '<i class="cm-barry"></i>' },         // Barry squints over the wall, then despairs
+} as const;
+/** The sprite sheets the turns use, copied from the games' own art to static/img/cameo/. */
+const CAMEO_SHEETS: [string, string][] = [
+  [PRINCE, "prince"], [LIEUTENANT, "lt"], [LIEUTENANT, "null"], [FLATMATES, "clive"], [FLATMATES, "jazz"], [CURB, "barry"],
+];
+
+/** The home page's three lanes of characters, from each game's cameo, in release order. Decoration: hidden from readers and the keyboard. */
+function cameoLanes(home: Record<GameKey, HomeGame>, img: (key: GameKey, file: string) => string): { top: string; band: string; wall: string } {
+  const lanes = { top: "", band: "" };
+  const wall: string[] = [];
+  for (const key of RELEASED) {
+    const cameo = home[key].cameo;
+    if ("peek" in cameo) wall.push(`<img src="${img(key, cameo.peek)}" alt="" width="72" height="72" loading="lazy">`);
+    else if (ACTS[cameo.act].lane === "wall") wall.push(ACTS[cameo.act].html);
+    else lanes[ACTS[cameo.act].lane as "top" | "band"] += ACTS[cameo.act].html;
+  }
+  // Each head comes up at its own moment: the golden ratio spreads them round the loop however many there are.
+  const peeks = wall.reverse().map((inner, i) => `<span class="peek" style="--i:${i};--t:${((i * 0.618) % 1).toFixed(3)}">${inner}</span>`).join("");
+  return {
+    top: lanes.top && `<div class="lane lane-top" aria-hidden="true">${lanes.top}</div>`,
+    band: lanes.band && `<div class="lane lane-band" aria-hidden="true">${lanes.band}</div>`,
+    wall: peeks && `<div class="wall" aria-hidden="true"><div class="wall-in" style="--count:${wall.length}">${peeks}</div></div>`,
+  };
+}
 function homeGames(): Record<GameKey, HomeGame> {
   return {
-    "dunder-quest": { more: "Meet the squire", alt: HOME_ALT, trailer: TRAILER_ID, thumbAlt: DQ_THUMB_ALT,
+    "dunder-quest": { cameo: { act: "quest" }, more: "Meet the squire", alt: HOME_ALT, trailer: TRAILER_ID, thumbAlt: DQ_THUMB_ALT,
       hook: "A platformer on a very silly quest for the Grail. Slice a list to lay a bridge, loop a lift up a cave wall, then duel the Bridgekeeper by jumping into the right answer." },
-    flatmates: { more: "Meet the flatmates", alt: FLATMATES_ALT, trailer: FM_TRAILER_ID, thumbAlt: FM_THUMB_ALT,
+    flatmates: { cameo: { act: "flat" }, more: "Meet the flatmates", alt: FLATMATES_ALT, trailer: FM_TRAILER_ID, thumbAlt: FM_THUMB_ALT,
       hook: "Two mismatched flatmates in a very small Croydon flat. Swap between Clive and Jazz, and script the one you aren't playing." },
-    curb: { more: "Meet Barry", alt: CURB_ALT, trailer: CURB_TRAILER_ID, thumbAlt: CURB_THUMB_ALT,
+    curb: { cameo: { act: "stare" }, more: "Meet Barry", alt: CURB_ALT, trailer: CURB_TRAILER_ID, thumbAlt: CURB_THUMB_ALT,
       hook: "The borrow checker is the unwritten social contract. Settle ten petty disputes on the Westside in Rust, and Sharon interrupts at the exact line rustc rejects." },
-    prince: { more: "Meet the Prince", alt: PV_ALT, trailer: PRINCE_TRAILER_ID, thumbAlt: PV_THUMB_ALT,
+    prince: { cameo: { act: "rewind" }, more: "Meet the Prince", alt: PV_ALT, trailer: PRINCE_TRAILER_ID, thumbAlt: PV_THUMB_ALT,
       hook: "A palace platformer where the dagger that turns back time is version control. It only rewinds to a commit, so you learn when to make one." },
-    lieutenant: { more: "Meet the Lieutenant", alt: JJ_ALT, trailer: JOIN_TRAILER_ID, thumbAlt: JJ_THUMB_ALT,
+    lieutenant: { cameo: { act: "door" }, more: "Meet the Lieutenant", alt: JJ_ALT, trailer: JOIN_TRAILER_ID, thumbAlt: JJ_THUMB_ALT,
       hook: "A rumpled homicide lieutenant, and five people who thought of everything. You watch each of them do it, then write the query that proves it." },
-    greedy: { more: "Meet the Sheriff", alt: GR_ALT, trailer: GREEDY_TRAILER_ID, thumbAlt: GR_THUMB_ALT,
+    greedy: { cameo: { peek: "cast_sheriff.png" }, more: "Meet the Sheriff", alt: GR_ALT, trailer: GREEDY_TRAILER_ID, thumbAlt: GR_THUMB_ALT,
       hook: "A town where everybody is named Hobson, and the law is the wanted poster. Write each one as a regular expression, and catch only who it says." },
-    shell: { more: "Meet the kitchen", alt: YS_ALT, trailer: SHELL_TRAILER_ID, thumbAlt: YS_THUMB_ALT,
+    shell: { cameo: { peek: "cast_chef.png" }, more: "Meet the kitchen", alt: YS_ALT, trailer: SHELL_TRAILER_ID, thumbAlt: YS_THUMB_ALT,
       hook: "A sandwich shop that ran on shouting, and a chef who came home with a system. Every station is a command, and the pass is a pipe." },
-    nothing: { more: "Meet the gang", alt: AN_ALT, trailer: NOTHING_TRAILER_ID, thumbAlt: AN_THUMB_ALT,
+    nothing: { cameo: { peek: "cast_stu.png" }, more: "Meet the gang", alt: AN_ALT, trailer: NOTHING_TRAILER_ID, thumbAlt: AN_THUMB_ALT,
       hook: "Four friends, one coffee shop, and five counters in New York that run on rules. Every counter is a web server, and every errand is a request." },
-    who: { more: "Meet the Docker", alt: DW_ALT, trailer: WHO_TRAILER_ID, thumbAlt: DW_THUMB_ALT,
+    who: { cameo: { peek: "cast_pruner.png" }, more: "Meet the Docker", alt: DW_ALT, trailer: WHO_TRAILER_ID, thumbAlt: DW_THUMB_ALT,
       hook: "A blue shipping container that's bigger than it looks, and the last of the Uptime Lords. Every command changes the dock, and when it goes wrong, rewind." },
-    grid: { more: "Meet Hugh", alt: GD_ALT, trailer: GRID_TRAILER_ID, thumbAlt: GD_THUMB_ALT,
+    grid: { cameo: { peek: "cast_hugh.png" }, more: "Meet Hugh", alt: GD_ALT, trailer: GRID_TRAILER_ID, thumbAlt: GD_THUMB_ALT,
       hook: "A presenter in a linen jacket, five self-builds and the rain. Nobody carries the furniture: write the CSS and the room lays itself out." },
   };
 }
@@ -562,6 +604,7 @@ function buildSplash(prefix = ""): string {
   // The club's card shows the last few games out, and an empty place for the next.
   const slots = RELEASED.slice(-4).map((key) => `<img src="${gameIcon(key, prefix)}" alt="" width="44" height="44">`).join("");
 
+  const cast = cameoLanes(home, img);
   const def = GAMES[latest];
   const lessons = def.levels.map((level) => `<li>${esc(level.lesson)}</li>`).join("");
   const cards = rest.map((key) => {
@@ -606,6 +649,7 @@ function buildSplash(prefix = ""): string {
 </section>
 
 <section class="latest" style="--accent:${def.accent}" aria-labelledby="latest-h">
+  ${cast.top}
   <div class="latest-in">
     <div class="latest-copy">
       <p class="game-kick"><span class="new">Just out</span><span class="kicker">Learn ${esc(topic(latest))}</span></p>
@@ -622,6 +666,7 @@ function buildSplash(prefix = ""): string {
       ${trailerPlayer(home[latest].trailer, img(latest, "trailer.png"), home[latest].thumbAlt, def.name)}
     </div>
   </div>
+  ${cast.band}
 </section>
 
 <section class="section" id="games" aria-labelledby="games-h">
@@ -632,6 +677,7 @@ function buildSplash(prefix = ""): string {
   </ul>
   <p class="count"><b>${RELEASED.length}</b> games · <b>${levels}</b> levels · every snippet checked against the real thing, from Python and rustc to git, SQLite, bash, Docker and Chrome. Trailers are on <a href="${CHANNEL}">youtube.com/@dunderquest</a>.</p>
 </section>
+${cast.wall}
 
 <section class="section" aria-labelledby="board-h">
   <p class="kicker">Leaderboard</p>
@@ -4617,6 +4663,8 @@ async function main(): Promise<void> {
   await buildScripts(statics);
   copyFileSync(join(SITE, "favicon.ico"), join(out, "favicon.ico")); // painted by tools/make_og.py
   for (const [name, src] of Object.entries(IMAGES)) copyFileSync(join(QUEST, src), join(statics, "img", name));
+  mkdirSync(join(statics, "img", "cameo"), { recursive: true }); // the home page's characters
+  for (const [game, name] of CAMEO_SHEETS) copyFileSync(join(game, "assets", "sprites", `${name}.png`), join(statics, "img", "cameo", `${name}.png`));
   mkdirSync(join(statics, "img", "shots"), { recursive: true });
   for (const name of [...SHOTS, ...STAGES.map((s) => s.shot)]) {
     copyFileSync(join(QUEST, "tests", "shots", name), join(statics, "img", "shots", name));

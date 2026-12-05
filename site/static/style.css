@@ -590,7 +590,7 @@ tbody th { font-weight: 700; color: var(--parchment); }
 /* The home page: the name and the Dunder Club's invitation share the top,
    then the newest game with its trailer, then every other game as a card. */
 .home-hero {
-  max-width: 1100px; margin: 0 auto; padding: 44px var(--gutter) 48px;
+  max-width: 1100px; margin: 0 auto; padding: 44px var(--gutter) 64px;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 430px); gap: 36px 56px; align-items: center;
 }
 .home-hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.3rem); color: #ffe08a; text-shadow: 0 4px 0 #8a3b12; margin-bottom: 0.25em; }
@@ -644,9 +644,9 @@ tbody th { font-weight: 700; color: var(--parchment); }
 @media (max-width: 420px) { .club-slots img:nth-child(-n+2) { display: none; } .club-card { padding: 22px 18px 18px; } }
 
 /* The newest game, across the page in its own colour. */
-.latest { margin-top: 8px; background: var(--night); border-top: 3px solid var(--accent, var(--gold)); border-bottom: 3px solid var(--accent, var(--gold)); }
+.latest { position: relative; margin-top: 8px; background: var(--night); border-top: 3px solid var(--accent, var(--gold)); border-bottom: 3px solid var(--accent, var(--gold)); }
 .latest-in {
-  max-width: 1100px; margin: 0 auto; padding: 48px var(--gutter);
+  max-width: 1100px; margin: 0 auto; padding: 48px var(--gutter) 80px;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px 48px; align-items: center;
 }
 .latest h2 { font-size: clamp(2rem, 4.4vw, 3rem); color: var(--accent, var(--gold)); margin-bottom: 0.3em; }
@@ -657,6 +657,105 @@ tbody th { font-weight: 700; color: var(--parchment); }
 .latest .trailer { margin: 0; border-color: var(--accent, var(--gold)); }
 .latest .trailer-play { background: var(--accent, var(--gold)); }
 @media (max-width: 860px) { .latest-in { grid-template-columns: 1fr; } .latest-media { order: -1; } }
+
+/* The home page's cameos: characters from the games, in the gaps. Decoration
+   only (aria-hidden, no pointer events), and each lane is room of its own, so
+   nothing here can reach text, a button or the club's card. A lane is a strip
+   64px high; an actor (.cm) stands on its floor and moves along it in cqw, a
+   hundredth of the lane's width. Each has a looping .go (walking) and a .pose
+   (standing), swapped by step keyframes. Where an actor is put, and which
+   pose shows, without any animation is how it stands under reduced motion. */
+.lane { position: absolute; left: 0; height: 64px; overflow: hidden; pointer-events: none; container-type: inline-size; }
+.lane-top { bottom: calc(100% + 3px); width: 50%; } /* on the band's top edge, and only under the name: never under the club's card */
+.lane-band { bottom: 0; width: 100%; }
+.cm { position: absolute; left: 0; bottom: 0; width: var(--w); height: var(--h); }
+.cm i, .cm-barry { position: absolute; inset: 0; background: var(--sheet) 0 0 / auto 100% no-repeat; image-rendering: pixelated; }
+.cm .go, .cm .back { visibility: hidden; }
+
+/* Dunder Quest: the squire gallops up (no horse), meets the bunny, and runs away. */
+.cm-squire { --w: 32px; --h: 48px; --sheet: url("img/squire.png"); translate: 55cqw 0; animation: cm-squire-x 40s linear infinite, cm-squire-face 40s step-end infinite; }
+.cm-squire .go { animation: cm-hop 0.4s ease-in-out infinite, cm-squire-go 40s step-end infinite; }
+.cm-squire .pose { animation: cm-squire-pose 40s step-end infinite; }
+@keyframes cm-hop { 50% { translate: 0 -6px; } }
+@keyframes cm-squire-x { 0% { translate: -40px 0; } 20%, 28% { translate: 55cqw 0; } 36%, 100% { translate: -40px 0; } }
+@keyframes cm-squire-face { 0% { scale: 1; } 27% { scale: -1 1; } }
+@keyframes cm-squire-go { 0% { visibility: visible; } 20% { visibility: hidden; } 28% { visibility: visible; } 36% { visibility: hidden; } }
+@keyframes cm-squire-pose { 0% { visibility: hidden; } 20% { visibility: visible; } 28% { visibility: hidden; } }
+.cm-bunny { --w: 40px; --h: 24px; --sheet: url("img/bunny.png"); translate: 70cqw 0; scale: -1 1; animation: cm-bunny 40s linear infinite; }
+@keyframes cm-bunny {
+  0%, 23% { translate: 70cqw 0; } 24% { translate: calc(70cqw - 10px) -10px; } 25%, 60% { translate: calc(70cqw - 20px) 0; }
+  61% { translate: calc(70cqw - 10px) -10px; } 62%, 100% { translate: 70cqw 0; }
+}
+
+/* Prince of Versions: he runs in, raises the dagger, and is run backwards the way he came. */
+.cm-prince { --w: 64px; --h: 64px; --sheet: url("img/cameo/prince.png"); translate: 28cqw 0; animation: cm-prince-x 40s linear infinite; }
+.cm-prince .go { animation: cm-prince-run 0.8s steps(10) infinite, cm-prince-go 40s step-end infinite; }
+.cm-prince .back { filter: sepia(1) hue-rotate(160deg) saturate(3); opacity: 0.8; animation: cm-prince-run 0.5s steps(10) infinite reverse, cm-prince-back 40s step-end infinite; }
+.cm-prince .pose { background-position-x: -1088px; animation: cm-prince-pose 40s step-end infinite; }
+@keyframes cm-prince-run { from { background-position-x: -128px; } to { background-position-x: -768px; } }
+@keyframes cm-prince-x { 0%, 50% { translate: -70px 0; } 59%, 70% { translate: 28cqw 0; } 76%, 100% { translate: -70px 0; } }
+@keyframes cm-prince-go { 0% { visibility: visible; } 59% { visibility: hidden; } }
+@keyframes cm-prince-pose { 0% { visibility: hidden; } 59% { visibility: visible; background-position-x: 0; } 63% { visibility: visible; background-position-x: -1088px; } 70% { visibility: hidden; } }
+@keyframes cm-prince-back { 0% { visibility: hidden; } 70% { visibility: visible; } 76% { visibility: hidden; } }
+
+/* Just One More JOIN: the Lieutenant walks to the door, turns round with one more question, and goes. Null follows, and sits. */
+.cm-lt { --w: 32px; --h: 64px; --sheet: url("img/cameo/lt.png"); --at: calc(94cqw - 32px); translate: var(--at) 0; scale: -1 1; animation: cm-lt-x 48s linear infinite, cm-lt-face 48s step-end infinite; }
+.cm-lt .go { animation: cm-lt-walk 0.9s steps(6) infinite, cm-lt-go 48s step-end infinite; }
+.cm-lt .pose { background-position-x: -96px; animation: cm-lt-pose 48s step-end infinite; }
+@keyframes cm-lt-walk { from { background-position-x: -128px; } to { background-position-x: -320px; } }
+@keyframes cm-lt-x { 0% { translate: -40px 0; } 36%, 52% { translate: var(--at) 0; } 56%, 100% { translate: calc(100cqw + 40px) 0; } }
+@keyframes cm-lt-face { 0% { scale: 1; } 39% { scale: -1 1; } 52% { scale: 1; } }
+@keyframes cm-lt-go { 0% { visibility: visible; } 36% { visibility: hidden; } 52% { visibility: visible; } }
+@keyframes cm-lt-pose {
+  0% { visibility: hidden; } 36% { visibility: visible; background-position-x: 0; } 39% { visibility: visible; background-position-x: -64px; }
+  42% { visibility: visible; background-position-x: -96px; } 50% { visibility: visible; background-position-x: 0; } 52% { visibility: hidden; }
+}
+.cm-null { --w: 40px; --h: 24px; --sheet: url("img/cameo/null.png"); --at: calc(94cqw - 96px); translate: var(--at) 0; animation: cm-null-x 48s linear infinite; }
+.cm-null .go { animation: cm-null-walk 0.6s steps(4) infinite, cm-null-go 48s step-end infinite; }
+.cm-null .pose { animation: cm-null-pose 48s step-end infinite; }
+@keyframes cm-null-walk { from { background-position-x: -40px; } to { background-position-x: -200px; } }
+@keyframes cm-null-x { 0%, 5% { translate: -50px 0; } 41%, 55% { translate: var(--at) 0; } 61%, 100% { translate: calc(100cqw + 50px) 0; } }
+@keyframes cm-null-go { 0% { visibility: visible; } 41% { visibility: hidden; } 55% { visibility: visible; } }
+@keyframes cm-null-pose { 0% { visibility: hidden; } 41% { visibility: visible; } 55% { visibility: hidden; } }
+
+/* Flatmates.js: Jazz stops to play. Clive, who had somewhere to be, points out the way. */
+.cm-jazz, .cm-clive { --w: 32px; --h: 48px; }
+.cm-jazz { --sheet: url("img/cameo/jazz.png"); translate: 30cqw 0; animation: cm-jazz-x 48s linear infinite; }
+.cm-clive { --sheet: url("img/cameo/clive.png"); --at: calc(30cqw + 52px); translate: var(--at) 0; scale: -1 1; animation: cm-clive-x 48s linear infinite, cm-clive-face 48s step-end infinite; }
+.cm-jazz .go, .cm-clive .go { animation: cm-flat-walk 0.45s steps(3) infinite, cm-jazz-go 48s step-end infinite; }
+.cm-clive .go { animation-name: cm-flat-walk, cm-clive-go; }
+.cm-jazz .pose { background-position-x: -128px; animation: cm-jazz-pose 48s step-end infinite; }
+.cm-clive .pose { background-position-x: -160px; animation: cm-clive-pose 48s step-end infinite; }
+@keyframes cm-flat-walk { from { background-position-x: 0; } to { background-position-x: -96px; } }
+@keyframes cm-jazz-x { 0%, 60% { translate: -40px 0; } 67%, 82% { translate: 30cqw 0; } 98%, 100% { translate: calc(100cqw + 40px) 0; } }
+@keyframes cm-jazz-go { 0% { visibility: visible; } 67% { visibility: hidden; } 82% { visibility: visible; } }
+@keyframes cm-jazz-pose { 0% { visibility: hidden; } 67% { visibility: visible; } 82% { visibility: hidden; } }
+@keyframes cm-clive-x { 0%, 58% { translate: -40px 0; } 66%, 82% { translate: var(--at) 0; } 97%, 100% { translate: calc(100cqw + 40px) 0; } }
+@keyframes cm-clive-face { 0% { scale: 1; } 71% { scale: -1 1; } 82% { scale: 1; } }
+@keyframes cm-clive-go { 0% { visibility: visible; } 66% { visibility: hidden; } 82% { visibility: visible; } }
+@keyframes cm-clive-pose { 0% { visibility: hidden; } 66% { visibility: visible; background-position-x: 0; } 71% { visibility: visible; background-position-x: -160px; } 82% { visibility: hidden; } }
+
+/* The wall above the leaderboard: the rest of the cast look over it, one at
+   a time. --i is a head's place along it, --t where in the loop it comes up. */
+.wall { max-width: 1100px; margin: 36px auto 0; padding: 0 var(--gutter); pointer-events: none; }
+.wall-in { position: relative; height: 78px; overflow: hidden; border-bottom: 2px solid var(--line); --n: var(--count); }
+.peek {
+  position: absolute; bottom: 0; left: calc((var(--i) + 0.5) / var(--n) * 100%); width: 72px; height: 72px; margin-left: -36px;
+  translate: 0 6px; transform-origin: 50% 100%; animation: cm-peek 36s ease-in-out infinite; animation-delay: calc(var(--t) * -36s);
+}
+.peek img { display: block; width: 100%; height: 100%; image-rendering: auto; }
+@keyframes cm-peek {
+  0%, 17%, 100% { translate: 0 100%; rotate: 0deg; } 3% { translate: 0 6px; rotate: 0deg; } 7% { translate: 0 6px; rotate: -3deg; }
+  11% { translate: 0 6px; rotate: 3deg; } 14% { translate: 0 6px; rotate: 0deg; }
+}
+/* Curb Your Oxidation: Barry comes up, folds his arms and squints, then throws up his hands. */
+.cm-barry { --sheet: url("img/cameo/barry.png"); inset: 0 auto auto 12px; width: 48px; height: 96px; background-position-x: -192px; animation: cm-barry 36s step-end infinite; animation-delay: inherit; }
+@keyframes cm-barry { 0% { background-position-x: 0; } 5% { background-position-x: -192px; } 10% { background-position-x: -240px; } 13% { background-position-x: 0; } }
+@media (max-width: 900px) { .lane-top { width: 100%; } .cm-prince { display: none; } }
+@media (max-width: 620px) {
+  .cm-jazz, .cm-clive, .peek:nth-child(n+5) { display: none; }
+  .wall-in { --n: min(var(--count), 4); }
+}
 
 /* Every other game: cards of one size, three across, as many rows as it takes. */
 .games { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
