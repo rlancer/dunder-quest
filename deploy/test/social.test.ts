@@ -484,12 +484,12 @@ describe("the Dunder Club", () => {
   type Member = { id: string; email: string; token: string; status: string; source: string };
   const member = (email: string) => env.DB.prepare("SELECT * FROM club_members WHERE email = ?").bind(email).first<Member>();
   const join = async (claims: Record<string, unknown>, extra: Record<string, unknown> = {}) =>
-    call("POST", "/api/club", { body: { credential: await idToken("sub-club", claims), over13: true, ...extra } });
+    call("POST", "/api/club", { body: { credential: await idToken("sub-club", claims), ...extra } });
 
   test("joining with Google keeps the address Google verified, and nothing from the player", async () => {
     const { token } = await newPlayer("Club Fan");
     const res = await call("POST", "/api/club", {
-      token, body: { credential: await idToken("sub-ada", { email: "Ada@Example.com", email_verified: true }), over13: true, source: "home" },
+      token, body: { credential: await idToken("sub-ada", { email: "Ada@Example.com", email_verified: true }), source: "home" },
     });
     expect(res.status).toBe(201);
     expect(res.body).toEqual({ ok: true, email: "ada@example.com", already: false });
@@ -504,15 +504,14 @@ describe("the Dunder Club", () => {
     expect(JSON.stringify(me.body)).not.toContain("ada@example.com");
   });
 
-  test("no verified email, no 13-or-over box, or a bad sign-in are turned away, and nothing is kept", async () => {
+  test("no verified email or a bad sign-in are turned away, and nothing is kept", async () => {
     const count = async () => (await env.DB.prepare("SELECT COUNT(*) AS n FROM club_members").first<{ n: number }>())?.n;
     const before = await count();
     expect((await join({ email: "unverified@example.com", email_verified: false })).status).toBe(400);
     expect((await join({})).status).toBe(400);
-    expect((await join({ email: "kid@example.com", email_verified: true }, { over13: false })).status).toBe(400);
     expect((await join({ email: "x@example.com", email_verified: true, aud: "someone-else" })).status).toBe(401);
-    expect((await call("POST", "/api/club", { body: { credential: "not.a.token", over13: true } })).status).toBe(401);
-    expect((await call("POST", "/api/club", { body: { email: "typed@example.com", over13: true } })).status).toBe(401);
+    expect((await call("POST", "/api/club", { body: { credential: "not.a.token" } })).status).toBe(401);
+    expect((await call("POST", "/api/club", { body: { email: "typed@example.com" } })).status).toBe(401);
     expect(await count()).toBe(before);
   });
 

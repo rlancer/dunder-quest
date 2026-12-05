@@ -264,8 +264,18 @@ export const GAMES: Record<GameKey, GameDef> = {
 };
 
 
-/** Game keys in the order the site shows them (Curb leads, as on the home page). */
+/** Game keys in the order the leaderboards and Your progress show them. */
 export const ORDER: GameKey[] = ["curb", "dunder-quest", "flatmates", "prince", "lieutenant", "greedy", "shell", "nothing", "who", "grid"];
+
+/**
+ * Game keys in the order the games came out, oldest first. A new game goes on
+ * the end: the home page then leads with it, and the bar's Games menu lists it
+ * first, with nothing else to move.
+ */
+export const RELEASED: GameKey[] = ["dunder-quest", "flatmates", "curb", "prince", "lieutenant", "greedy", "shell", "nothing", "who", "grid"];
+
+/** The games marked "New" on the home page and in the menu: the last two out. */
+export const isNew = (key: GameKey): boolean => RELEASED.slice(-2).includes(key);
 
 /** XP: a level is worth 100, finishing a game 400 more, a collectible 10. */
 export const XP = { level: 100, complete: 400, collectible: 10 };

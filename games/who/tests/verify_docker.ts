@@ -248,6 +248,8 @@ function table(rows: string[][]): string[] {
 
 const problems: string[] = [];
 let checked = 0;
+/** How many times a session was set up again for new ids (idClash). */
+let rerolled = 0;
 const laterFlags = new Map<string, Set<string>>();
 
 /** The names Docker picked for unnamed containers, matched to the game's in
@@ -284,6 +286,10 @@ function settle(text: string[], names: Map<string, string>): string[] {
     // error either way from one run to the next (it failed CI on main and on
     // PRs alike); the game prints the "failed to solve" one.
     out = out.replace(/failed to run Build function: (no build stage in current context)/, "failed to solve: $1");
+    // A published port is bound twice, for IPv4 and for IPv6, and when it's
+    // taken Docker names whichever bind it tried first: "0.0.0.0:8080" on most
+    // runs, ":::8080" on some (it failed CI that way). The game prints the first.
+    out = out.replace(/Bind for :::(\d+) failed: port is already allocated/, "Bind for 0.0.0.0:$1 failed: port is already allocated");
     for (const [real, game] of names) out = out.replace(new RegExp(`\\b${real}\\b`, "g"), game);
     return out;
   });
@@ -355,6 +361,22 @@ async function setup(d: Daemon, session: any, cache = false): Promise<void> {
   }
 }
 
+/** Docker takes the start of a container's or a network's id for its name,
+ * so a word in a line that happens to be hexadecimal (the "a" in "Kit is a
+ * friend.") names a real box whenever a made-up id begins with it: one time
+ * in sixteen, which failed CI on a pull request that hadn't touched the game.
+ * The game's dock has no ids of the daemon's to run into, so this says when
+ * the real one does, and the session is set up again for new ones. */
+async function idClash(d: Daemon, argv: string[]): Promise<boolean> {
+  const words = argv.filter((word) => /^[0-9a-f]+$/.test(word));
+  if (words.length === 0) return false;
+  const boxes: any[] = await d.api("GET", "/containers/json?all=true");
+  const nets: any[] = (await d.api("GET", "/networks")).filter((n: any) => !["bridge", "host", "none"].includes(n.Name));
+  const names = new Set([...boxes.flatMap((c) => (c.Names ?? []).map((name: string) => name.replace(/^\//, ""))), ...nets.map((n) => n.Name)]);
+  const ids: string[] = [...boxes.map((c) => c.Id), ...nets.map((n) => n.Id)];
+  return words.some((word) => !names.has(word) && ids.some((id) => id.startsWith(word)));
+}
+
 async function runSession(d: Daemon, session: any): Promise<void> {
   await setup(d, session);
   for (const s of session.steps ?? []) await step(d, session.name, s, session);
@@ -369,6 +391,12 @@ async function runSession(d: Daemon, session: any): Promise<void> {
       continue;
     }
     if (dirty) await setup(d, session);
+    // Probes only: they are where a scene's loose words end up as arguments,
+    // and a session of them has no steps, so its setup is all there is to redo.
+    for (let i = 0; i < 20 && await idClash(d, p.argv); i++) {
+      rerolled++;
+      await setup(d, session);
+    }
     await step(d, session.name, p, session);
     dirty = p.changed;
   }
@@ -496,5 +524,5 @@ try {
 for (const problem of problems.slice(0, 40)) console.log(`PROBLEM ${problem}`);
 if (problems.length > 40) console.log(`... and ${problems.length - 40} more`);
 const version = DIND.replace(/^docker:|-dind$/g, "");
-console.log(`VERIFY docker=${version} sessions=${sessions.length} builds=${builds.length} commands=${checked} seconds=${Math.round((Date.now() - started) / 1000)} result=${problems.length === 0 ? "ok" : "FAILED"}`);
+console.log(`VERIFY docker=${version} sessions=${sessions.length} builds=${builds.length} commands=${checked} rerolled=${rerolled} seconds=${Math.round((Date.now() - started) / 1000)} result=${problems.length === 0 ? "ok" : "FAILED"}`);
 process.exit(problems.length === 0 ? 0 : 1);

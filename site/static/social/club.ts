@@ -22,36 +22,21 @@ function done(title: string, ...lines: (string | Node)[]): HTMLDivElement {
  * cert-curb...), kept with the address so we know which places work.
  */
 export function clubForm(root: HTMLElement, { source = "club" }: { source?: string } = {}): void {
-  const over13 = h("input", { name: "over13", type: "checkbox" });
   const status = h("p.dq-status.dq-club-status", { role: "status" });
-  // Google's button only works once the box is ticked: it's greyed out till then.
-  const google = h("div.dq-club-google", { "aria-disabled": "true" });
-  const gate = h("div.dq-club-gate", { onclick: () => {
-    if (!over13.checked) status.textContent = "Tick the box to say you're 13 or over first.";
-  } }, google);
-  over13.addEventListener("change", () => {
-    google.setAttribute("aria-disabled", String(!over13.checked));
-    if (over13.checked) status.textContent = "";
-  });
-
+  const google = h("div.dq-club-google");
   const form = h("div.dq-club-form", {},
-    h("label.dq-club-age", {}, over13, " I'm 13 or over"),
-    gate,
+    google,
     status,
     h("p.dq-fine.dq-club-fine", {},
-      "Google shares your email address with us for the club, and nothing else; it isn't linked to your player. "
-      + "One email when a new game or act is out. Leave with one click, any time. ",
+      "Google shares only your email address with the club, and it isn't linked to your player. "
+      + "Leave with one click, any time. ",
       h("a", { href: "/privacy/#club" }, "Privacy")));
   root.replaceChildren(form);
 
   googleCredentialButton(google, async (credential) => {
-    if (!over13.checked) {
-      status.textContent = "Tick the box to say you're 13 or over first.";
-      return;
-    }
     status.textContent = "Joining…";
     try {
-      const r = await api<{ email: string; already: boolean }>("POST", "/api/club", { credential, over13: true, source });
+      const r = await api<{ email: string; already: boolean }>("POST", "/api/club", { credential, source });
       root.replaceChildren(r.already
         ? done("You're already in the Dunder Club.", `We'll write to ${r.email} when the next game or act is out.`)
         : done("You're in the Dunder Club.", `We'll write to ${r.email} when the next game or act is out, a week before everyone else. One email each time, nothing else.`));
