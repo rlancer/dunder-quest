@@ -3,7 +3,8 @@
 // (/u/<id>) and a shared screenshot (/s/<id>), with their images. They
 // borrow the site's stylesheet and bar, so they look like the rest of it.
 
-import { GAMES, ORDER, bestLine, formatTime, summarize } from "../../site/static/social/games.ts";
+import { GAMES, ORDER, RELEASED, bestLine, formatTime, summarize } from "../../site/static/social/games.ts";
+import { menuScript, siteNav } from "../../site/static/social/bar.ts";
 import { avatarSvg } from "../../site/static/social/avatar.ts";
 import { icon, linkedInCertUrl, shareButtons } from "../../site/static/social/share.ts";
 import { certJson, certsOf, leaderboard, publicPlayer, savesOf } from "./api";
@@ -57,16 +58,18 @@ function shell(origin: string, meta: Meta, body: string, data: Record<string, st
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <a class="brand" href="/"><img src="/static/img/squire.png" alt="" width="16" height="24"><span class="wordmark"><span class="sr">Dunder Quest</span><span aria-hidden="true"><i>__</i>dunder_<wbr>quest<i>__</i></span></span></a>
-  <nav aria-label="Site"><a href="/curb/">Curb Your Oxidation</a><a href="/dunder-quest/">Dunder Quest</a><a href="/flatmates/">Flatmates.js</a><a href="/prince/">Prince of Versions</a><a href="/lieutenant/">Just One More JOIN</a><a href="/greedy/">The Good, the Bad and the Greedy</a><a href="/shell/">Yes, Shell!</a><a href="/nothing/">A Game About Nothing</a><a href="/who/">Docker Who</a><a href="/grid/">Grid Designs</a><a href="/leaderboards/">Leaderboards</a></nav>
-  <a class="btn btn-small" href="/curb/play/">Play</a>
+  <nav aria-label="Site">${siteNav("/")}</nav>
+  <a class="btn btn-small" href="/#games">Play</a>
 </header>
 <main id="main">
 ${body}
 </main>
 <footer class="foot">
   <p>Dunder Quest: free pixel-art games that teach real programming, in your browser.</p>
-  <p><a href="/">All games</a> · <a href="/curb/">Curb Your Oxidation</a> · <a href="/dunder-quest/">Dunder Quest</a> · <a href="/flatmates/">Flatmates.js</a> · <a href="/prince/">Prince of Versions</a> · <a href="/lieutenant/">Just One More JOIN</a> · <a href="/greedy/">The Good, the Bad and the Greedy</a> · <a href="/shell/">Yes, Shell!</a> · <a href="/nothing/">A Game About Nothing</a> · <a href="/who/">Docker Who</a> · <a href="/grid/">Grid Designs</a> · <a href="/leaderboards/">Leaderboards</a> · <a href="/me/">Your progress</a> · <a href="/privacy/">Privacy</a></p>
+  <p class="foot-games">${[...RELEASED].reverse().map((g) => `<a href="${GAMES[g].page}">${esc(GAMES[g].name)}</a>`).join(" · ")}</p>
+  <p><a href="/">All games</a> · <a href="/leaderboards/">Leaderboards</a> · <a href="/me/">Your progress</a> · <a href="/club/">Dunder Club</a> · <a href="/feedback/">Feedback</a> · <a href="/privacy/">Privacy</a></p>
 </footer>
+${menuScript("/")}
 <script type="module" src="/static/social/site.js"></script>
 </body>
 </html>

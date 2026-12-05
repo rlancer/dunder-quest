@@ -1,8 +1,8 @@
 /**
  * Build the Dunder Quest website into a static folder.
  *
- * The site root is a splash of every game, with Curb Your Oxidation out
- * front; Dunder Quest's own page is `dunder-quest/`. Every lesson page comes from `data/lessons.json`, the same bank the game
+ * The site root is a splash of every game, the Dunder Club's invitation and
+ * the newest game out front; Dunder Quest's own page is `dunder-quest/`. Every lesson page comes from `data/lessons.json`, the same bank the game
  * reads, so the scrolls and the guardian's questions on the site are the ones
  * the player meets on the trail. The web export of the game goes in `play/`
  * beside the pages (`scripts/export_web.sh` puts it there). Flatmates.js, the
@@ -33,6 +33,8 @@
 import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { type Counter, asked, respond, wire } from "../games/nothing/http/counter.ts";
+import { gameIcon, gamePage, menuScript, siteNav } from "./static/social/bar.ts";
+import { GAMES, RELEASED, isNew, type GameKey } from "./static/social/games.ts";
 
 const SITE = import.meta.dir;
 const ROOT = resolve(SITE, "..");
@@ -282,10 +284,20 @@ const WORDMARK = '<span class="wordmark"><span class="sr">Dunder Quest</span>'
 // The site root is a splash of every game; Dunder Quest's own page is
 // `dunder-quest/`, and its pages' logo goes there.
 const QUEST_PAGE = "dunder-quest/";
-const NAV: [string, string][] = [["lessons/", "Lessons"], ["guide/", "How to play"], [`${QUEST_PAGE}#download`, "Download"]];
-const HOME_NAV: [string, string][] = [["curb/", "Curb Your Oxidation"], [QUEST_PAGE, "Dunder Quest"], ["flatmates/", "Flatmates.js"],
-  ["prince/", "Prince of Versions"], ["lieutenant/", "Just One More JOIN"], ["greedy/", "The Good, the Bad and the Greedy"], ["shell/", "Yes, Shell!"], ["nothing/", "A Game About Nothing"], ["who/", "Docker Who"], ["grid/", "Grid Designs"], ["leaderboards/", "Leaderboards"]];
-const FRANKLIN = "&family=Libre+Franklin:ital,wght@0,400..900;1,400";
+const NAV: [string, string][] = [["lessons/", "Lessons"], ["guide/", "How to play"], [`${QUEST_PAGE}#download`, "Download"], ["", "All games"]];
+/** The site-wide bar: a Games menu, Leaderboards and the Dunder Club (static/social/bar.ts), which the Worker's pages share. */
+const HOME_NAV = "site";
+/** A page that belongs to the whole site, not to one game: the site-wide bar, and a Play button that goes to the list of games. */
+const SITE_PAGE = { nav: HOME_NAV, brand: "", play: "#games" } as const;
+
+/** What each game teaches, where the name in games.ts (`lang`) isn't how a sentence would put it. */
+const TOPICS: Partial<Record<GameKey, string>> = { greedy: "regex", shell: "the shell" };
+const topic = (key: GameKey): string => TOPICS[key] ?? GAMES[key].lang;
+/** "Python, JavaScript and Rust": every game's subject, oldest game first. */
+function topicList(): string {
+  const all = RELEASED.map(topic);
+  return `${all.slice(0, -1).join(", ")} and ${all[all.length - 1]}`;
+}
 
 /** Social preview and analytics tags. `path` is the page's address under
  * the site root, or null for pages with no address of their own (the 404). */
@@ -328,7 +340,7 @@ const HOME_ALT = "Dunder Quest title art: a squire clapping coconut halves looks
 
 type PageOptions = {
   active?: string; description?: string; scripts?: string; path?: string | null; image?: string; imageAlt?: string;
-  nav?: [string, string][]; brand?: string; play?: string; fonts?: string; fullTitle?: string; foot?: string;
+  nav?: [string, string][] | typeof HOME_NAV; brand?: string; play?: string; fonts?: string; fullTitle?: string; foot?: string;
   social?: boolean;
   /** Keep the page out of search engines (the club's leave page). */
   noindex?: boolean;
@@ -338,10 +350,15 @@ function page(title: string, body: string, prefix: string, {
   active = "", description = "", scripts = "", path = null, image = "home.png", imageAlt = HOME_ALT,
   nav = NAV, brand = QUEST_PAGE, play = "play/", fonts = "", fullTitle = "", foot = "", social = false, noindex = false,
 }: PageOptions = {}): string {
-  const links = nav.map(([href, label]) => {
-    const current = active === href ? ' aria-current="page"' : "";
+  const site = nav === HOME_NAV;
+  const links = nav === HOME_NAV ? siteNav(prefix, active) : nav.map(([href, label]) => {
+    const current = active && active === href ? ' aria-current="page"' : "";
     return `<a href="${prefix}${href}"${current}>${label}</a>`;
-  });
+  }).join("");
+  // The footer names every game, newest first, so a new one needs no edit here.
+  const games = [...RELEASED].reverse().map((key) => `<a href="${gamePage(key, prefix)}">${esc(GAMES[key].name)}</a>`).join(" · ");
+  const quest = site ? "" : ` · <a href="${prefix}play/">Play Dunder Quest</a> · <a href="${prefix}lessons/">Lessons</a> · <a href="${prefix}guide/">How to play</a>`;
+  const current = (href: string) => (path === href ? ' aria-current="page"' : "");
   fullTitle = fullTitle || (!title ? "Dunder Quest" : `${title} · Dunder Quest`);
   const desc = description || "Dunder Quest is a pixel-art platformer that teaches Python. Play it in your browser or download it.";
   return `<!doctype html>
@@ -362,19 +379,20 @@ ${headTags(fullTitle, desc, path, image, imageAlt)}
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <a class="brand" href="${prefix}${brand}"><img src="${prefix}static/img/squire.png" alt="" width="16" height="24">${WORDMARK}</a>
-  <nav aria-label="Site">${links.join("")}</nav>
+  <nav aria-label="Site">${links}</nav>
   <a class="btn btn-small" href="${prefix}${play}">Play</a>
 </header>
 <main id="main">
 ${body}
 </main>
 <footer class="foot">
-  <p><img src="${prefix}static/img/tin.png" alt="" width="12" height="12"> ${foot || "Dunder Quest. A squire's quest for the Grail, and six lessons of Python on the way."}</p>
+  <p><img src="${prefix}static/img/tin.png" alt="" width="12" height="12"> ${foot || (site ? `Dunder Quest. Pixel-art games that teach ${topicList()}.` : "Dunder Quest. A squire's quest for the Grail, and six lessons of Python on the way.")}</p>
   <p class="fine">Python is named after Monty Python, so the quest is a Holy Grail homage. Python programmers call names like <code>__init__</code> “dunders”, short for <b>d</b>ouble <b>under</b>score. Say <code>__quest__</code> out loud and you get the name.</p>
-  <p><a href="${prefix}">All games</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest</a> · <a href="${prefix}play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}me/">Your progress</a> · <a href="${prefix}lessons/">Lessons</a> · <a href="${prefix}guide/">How to play</a> · <a href="${prefix}flatmates/">Flatmates.js</a> · <a href="${prefix}curb/">Curb Your Oxidation</a> · <a href="${prefix}prince/">Prince of Versions</a> · <a href="${prefix}lieutenant/">Just One More JOIN</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}">Source on GitHub</a> · <a href="${prefix}privacy/">Privacy</a> · <a href="${prefix}club/">Dunder Club</a> · <a href="${prefix}feedback/"${path === "feedback/" ? ' aria-current="page"' : ""}>Feedback</a></p>
+  <p class="foot-games">${games}</p>
+  <p><a href="${prefix}">All games</a>${quest} · <a href="${prefix}leaderboards/"${current("leaderboards/")}>Leaderboards</a> · <a href="${prefix}me/"${current("me/")}>Your progress</a> · <a href="${prefix}club/"${current("club/")}>Dunder Club</a> · <a href="${prefix}feedback/"${current("feedback/")}>Feedback</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}">Source on GitHub</a> · <a href="${prefix}privacy/"${current("privacy/")}>Privacy</a></p>
   <p><a class="help" href="${prefix}brand/" title="The brand kit">&gt;&gt;&gt; help(dunder_quest)</a></p>
 </footer>
-${scripts}${social ? "\n" + SOCIAL_JS : ""}
+${site ? menuScript(prefix) + "\n" : ""}${scripts}${social ? "\n" + SOCIAL_JS : ""}
 </body>
 </html>
 `;
@@ -491,102 +509,128 @@ ${downloadsSection(prefix)}
 ${RESUME_JS}`, path: QUEST_PAGE });
 }
 
-const SPLASH_DESC = "Free pixel-art games that teach real programming: Rust in Curb Your Oxidation, Python in Dunder Quest, "
-  + "JavaScript in Flatmates.js, Git in Prince of Versions, SQL in Just One More JOIN, regular expressions in The Good, the Bad and the Greedy, the command line in Yes, Shell!, HTTP in A Game About Nothing, Docker in Docker Who and CSS in Grid Designs. Play them in your browser.";
+/** "Rust in Curb Your Oxidation, Python in Dunder Quest ... and CSS in Grid Designs", for the descriptions search engines show. */
+function topicsInGames(order: GameKey[]): string {
+  const all = order.map((key) => `${topic(key)} in ${GAMES[key].name}`);
+  return `${all.slice(0, -1).join(", ")} and ${all[all.length - 1]}`;
+}
 
-/** The site root: every game, with Curb Your Oxidation out front on a
- * title card of its own. Each game's full page is a click away. */
+/** What the home page says about a game, beyond what games.ts knows: a line or
+ * two on what it is, the words on its link, and its art and trailer. A new
+ * game needs an entry here and its key on the end of RELEASED in games.ts;
+ * the page, the bar's menu and the footer follow from those. */
+type HomeGame = { hook: string; more: string; alt: string; trailer: string; thumbAlt: string };
+function homeGames(): Record<GameKey, HomeGame> {
+  return {
+    "dunder-quest": { more: "Meet the squire", alt: HOME_ALT, trailer: TRAILER_ID, thumbAlt: DQ_THUMB_ALT,
+      hook: "A platformer on a very silly quest for the Grail. Slice a list to lay a bridge, loop a lift up a cave wall, then duel the Bridgekeeper by jumping into the right answer." },
+    flatmates: { more: "Meet the flatmates", alt: FLATMATES_ALT, trailer: FM_TRAILER_ID, thumbAlt: FM_THUMB_ALT,
+      hook: "Two mismatched flatmates in a very small Croydon flat. Swap between Clive and Jazz, and script the one you aren't playing." },
+    curb: { more: "Meet Barry", alt: CURB_ALT, trailer: CURB_TRAILER_ID, thumbAlt: CURB_THUMB_ALT,
+      hook: "The borrow checker is the unwritten social contract. Settle ten petty disputes on the Westside in Rust, and Sharon interrupts at the exact line rustc rejects." },
+    prince: { more: "Meet the Prince", alt: PV_ALT, trailer: PRINCE_TRAILER_ID, thumbAlt: PV_THUMB_ALT,
+      hook: "A palace platformer where the dagger that turns back time is version control. It only rewinds to a commit, so you learn when to make one." },
+    lieutenant: { more: "Meet the Lieutenant", alt: JJ_ALT, trailer: JOIN_TRAILER_ID, thumbAlt: JJ_THUMB_ALT,
+      hook: "A rumpled homicide lieutenant, and five people who thought of everything. You watch each of them do it, then write the query that proves it." },
+    greedy: { more: "Meet the Sheriff", alt: GR_ALT, trailer: GREEDY_TRAILER_ID, thumbAlt: GR_THUMB_ALT,
+      hook: "A town where everybody is named Hobson, and the law is the wanted poster. Write each one as a regular expression, and catch only who it says." },
+    shell: { more: "Meet the kitchen", alt: YS_ALT, trailer: SHELL_TRAILER_ID, thumbAlt: YS_THUMB_ALT,
+      hook: "A sandwich shop that ran on shouting, and a chef who came home with a system. Every station is a command, and the pass is a pipe." },
+    nothing: { more: "Meet the gang", alt: AN_ALT, trailer: NOTHING_TRAILER_ID, thumbAlt: AN_THUMB_ALT,
+      hook: "Four friends, one coffee shop, and five counters in New York that run on rules. Every counter is a web server, and every errand is a request." },
+    who: { more: "Meet the Docker", alt: DW_ALT, trailer: WHO_TRAILER_ID, thumbAlt: DW_THUMB_ALT,
+      hook: "A blue shipping container that's bigger than it looks, and the last of the Uptime Lords. Every command changes the dock, and when it goes wrong, rewind." },
+    grid: { more: "Meet Hugh", alt: GD_ALT, trailer: GRID_TRAILER_ID, thumbAlt: GD_THUMB_ALT,
+      hook: "A presenter in a linen jacket, five self-builds and the rain. Nobody carries the furniture: write the CSS and the room lays itself out." },
+  };
+}
+
+/** The site root. The Dunder Club's invitation shares the top with the name;
+ * then the newest game, with its trailer; then every other game, newest
+ * first, as cards of one size. Nothing here names a game by hand: the order
+ * is RELEASED's, so the page stays right as games and acts come out. */
 function buildSplash(prefix = ""): string {
-  const cy = `${prefix}static/img/curb/`;
-  const beats = [["03_pad.png", "Write the plan", "Barry's legal pad open on gift.rs, with a blank picked out and three options below"],
-    ["03_rant.png", "Get interrupted", "Sharon bursting in with error[E0382]: borrow of moved value"],
-    ["03_run.png", "Watch it happen", "The plan playing out for real while the code highlights Sharon's println! line"]];
-  const strip = beats.map(([file, label, alt]) =>
-    `<li><img src="${cy}${file}" alt="${esc(alt)}" width="480" height="270" loading="lazy"><span>${label}</span></li>`).join("");
-  const games = [
-    ["game-dq", "Learn Python", "Dunder Quest", `${prefix}${QUEST_PAGE}`, `${prefix}play/`, "home.png", HOME_ALT,
-      "A platformer on a very silly quest for the Grail. Slice a list to lay a bridge, loop a lift up a cave wall, "
-      + "then duel the Bridgekeeper by jumping into the right answer. Six stages, lists to comprehensions.",
-      "Meet the squire"],
-    ["game-fm", "Learn JavaScript", "Flatmates.js", `${prefix}flatmates/`, `${prefix}flatmates/play/`, "flatmates.png", FLATMATES_ALT,
-      "Two mismatched flatmates in a very small Croydon flat. Swap between Clive and Jazz across six stops, from "
-      + "calling a method to awaiting two promises, and script the one you aren't playing.",
-      "Meet the flatmates"],
-    ["game-pv", "Learn Git", "Prince of Versions", `${prefix}prince/`, `${prefix}prince/play/`, "prince.png", PV_ALT,
-      "A palace platformer where the dagger that turns back time is version control. It only rewinds to a commit, "
-      + "so you learn when to make one. Five rooms, from your first commit to a merge conflict with the Vizier.",
-      "Meet the Prince"],
-    ["game-jj", "Learn SQL", "Just One More JOIN", `${prefix}lieutenant/`, `${prefix}lieutenant/play/`, "lieutenant.png", JJ_ALT,
-      "A rumpled homicide lieutenant, and five people who thought of everything. You watch each of them do it. "
-      + "Then you write the query that proves it, a clause at a time, from SELECT to LEFT JOIN.",
-      "Meet the Lieutenant"],
-    ["game-gr", "Learn regex", GR_NAME, `${prefix}greedy/`, `${prefix}greedy/play/`, "greedy.png", GR_ALT,
-      "A town where everybody is named Hobson, and the law is the wanted poster. Write each one as a regular expression, "
-      + "from a plain word to greedy and lazy, groups and the same word twice, and catch only who it says.",
-      "Meet the Sheriff"],
-    ["game-gd", "New · Learn CSS", GD_NAME, `${prefix}grid/`, `${prefix}grid/play/`, "grid.png", GD_ALT,
-      "A presenter in a linen jacket, five self-builds and the rain. Nobody carries the furniture: write the CSS and the room "
-      + "lays itself out, from display: flex and justify-content to flex-grow, wrap and a whole floor in grid.",
-      "Meet Hugh"],
-    ["game-dw", "New · Learn Docker", DW_NAME, `${prefix}who/`, `${prefix}who/play/`, "who.png", DW_ALT,
-      "A blue shipping container that's bigger than it looks, and the last of the Uptime Lords. The dock is yours: every "
-      + "command changes it, from a first docker run to volumes, a Dockerfile and a network. And when it goes wrong, rewind.",
-      "Meet the Docker"],
-    ["game-an", "Learn HTTP", AN_NAME, `${prefix}nothing/`, `${prefix}nothing/play/`, "nothing.png", AN_ALT,
-      "Four friends, one coffee shop, and five counters in New York that run on rules. Every one is a web server: make each "
-      + "request from cards, from a GET for the menu to a PATCH with a token and an ETag, and get what the scene wants.",
-      "Meet the gang"],
-    ["game-ys", "Learn the shell", YS_NAME, `${prefix}shell/`, `${prefix}shell/play/`, "shell.png", YS_ALT,
-      "A sandwich shop that ran on shouting, and a chef who came home with a system. Every station is a command and the "
-      + "pass is a pipe: build each line from chips, from ls and grep to sort, uniq and a five-command pipeline.",
-      "Meet the kitchen"],
-  ];
-  // The cards that link their trailer, once it's up.
-  const trailers: Record<string, string> = { "game-pv": PRINCE_TRAILER_ID, "game-gr": GREEDY_TRAILER_ID, "game-ys": SHELL_TRAILER_ID, "game-an": NOTHING_TRAILER_ID, "game-dw": WHO_TRAILER_ID, "game-gd": GRID_TRAILER_ID };
-  const cards = games.map(([cls, kick, name, about, play, og, alt, blurb, more]) => `
-    <li class="game ${cls}">
-      <a class="game-art" href="${about}"><img src="${prefix}static/img/og/${og}" alt="${esc(alt)}" width="1200" height="630" loading="lazy"></a>
+  const home = homeGames();
+  const newestFirst = [...RELEASED].reverse();
+  const [latest, ...rest] = newestFirst;
+  const img = (key: GameKey, file: string) => gameIcon(key, prefix).replace("icon.svg", file);
+  const count = (key: GameKey) => `${GAMES[key].levels.length} ${GAMES[key].unit[GAMES[key].levels.length === 1 ? 0 : 1]}`;
+  const levels = RELEASED.reduce((n, key) => n + GAMES[key].levels.length, 0);
+
+  const chips = newestFirst.map((key) =>
+    `<li><a href="${gamePage(key, prefix)}" style="--accent:${GAMES[key].accent}">${esc(GAMES[key].lang)}</a></li>`).join("");
+  // The club's card shows the last few games out, and an empty place for the next.
+  const slots = RELEASED.slice(-4).map((key) => `<img src="${gameIcon(key, prefix)}" alt="" width="44" height="44">`).join("");
+
+  const def = GAMES[latest];
+  const lessons = def.levels.map((level) => `<li>${esc(level.lesson)}</li>`).join("");
+  const cards = rest.map((key) => {
+    const game = GAMES[key];
+    const about = gamePage(key, prefix);
+    return `
+    <li class="game" id="game-${key}" style="--accent:${game.accent}">
+      <a class="game-art" href="${about}"><img src="${prefix}static/img/og/${game.og}" alt="${esc(home[key].alt)}" width="1200" height="630" loading="lazy"></a>
       <div class="game-copy">
-        <p class="kicker">${kick}</p>
-        <h3><a href="${about}">${name}</a></h3>
-        <p>${blurb}</p>
-        <div class="cta"><a class="btn btn-small" href="${play}">Play ${name}</a><a class="game-more" href="${about}">${more} →</a>${
-  trailers[cls] ? `<a class="game-more" href="https://www.youtube.com/watch?v=${trailers[cls]}">Watch the trailer →</a>` : ""}</div>
+        <p class="game-kick"><span class="kicker">Learn ${esc(topic(key))}</span>${isNew(key) ? '<span class="new">New</span>' : ""}<span class="game-count">${count(key)}</span></p>
+        <h3><a href="${about}">${esc(game.name)}</a></h3>
+        <p>${home[key].hook}</p>
+        <div class="cta"><a class="btn btn-small" href="${prefix}${game.play.slice(1)}">Play<span class="sr"> ${esc(game.name)}</span></a><a class="game-more" href="${about}">${home[key].more} →</a>${
+  home[key].trailer ? `<a class="game-more" href="https://www.youtube.com/watch?v=${home[key].trailer}">Trailer<span class="sr"> for ${esc(game.name)}</span> →</a>` : ""}</div>
       </div>
-    </li>`).join("");
+    </li>`;
+  }).join("");
+
   const body = `
-<section class="splash-intro">
-  <p class="prompt" aria-hidden="true">&gt;&gt;&gt; help(games)</p>
-  <h1>${WORDMARK}</h1>
-  <p class="tag">Pixel-art games that teach real programming. Free, in your browser.</p>
-  ${resumePanel("any")}
+<section class="home-hero">
+  <div class="home-pitch">
+    <p class="prompt" aria-hidden="true">&gt;&gt;&gt; help(games)</p>
+    <h1>${WORDMARK}</h1>
+    <p class="tag">Pixel-art games that teach real programming. Free, in your browser.</p>
+    ${resumePanel("any")}
+    <p class="chips-label" id="chips-h">Pick what you want to learn</p>
+    <ul class="chips" aria-labelledby="chips-h">${chips}</ul>
+  </div>
+  <aside class="club-card" id="club" aria-labelledby="club-h">
+    <span class="club-stamp" aria-hidden="true">Free</span>
+    <p class="kicker">Dunder Club</p>
+    <h2 id="club-h">Play the next game a week early</h2>
+    <p>A new game, or a new act of one, comes out every few weeks. Club members get it a week before it's on this page.</p>
+    <div class="club-slots" aria-hidden="true">${slots}<span class="club-next">?</span><span class="club-next-label">The next one:<br>yours first</span></div>
+    <ul class="club-perks">
+      <li>One email each time. Nothing in between.</li>
+      <li>No password, no form: join with your Google account.</li>
+      <li>One click to leave, and your address is deleted.</li>
+    </ul>
+    <div class="dq-club-band" data-dq-club="home"><a class="btn" href="${prefix}club/">Join the Dunder Club</a></div>
+  </aside>
 </section>
 
-<section class="feature" aria-labelledby="cy-h">
-  <div class="feature-in">
-    <div class="feature-copy">
-      <p class="feature-kick">New · Learn Rust</p>
-      <h2 id="cy-h">Curb Your Oxidation</h2>
-      <p class="feature-tag">The borrow checker is the unwritten social contract.</p>
-      <p>Barry Danvers lives by rules nobody else has heard of. Ten petty disputes on the Westside, over a latte, a lawnmower or the last shrimp, each settled by a short Rust program on his yellow legal pad, from <code>let mut</code> to lifetimes. Break the rules and Sharon interrupts at the exact line, with the real rustc error.</p>
+<section class="latest" style="--accent:${def.accent}" aria-labelledby="latest-h">
+  <div class="latest-in">
+    <div class="latest-copy">
+      <p class="game-kick"><span class="new">Just out</span><span class="kicker">Learn ${esc(topic(latest))}</span></p>
+      <h2 id="latest-h">${esc(def.name)}</h2>
+      <p class="lede">${home[latest].hook}</p>
+      <p class="latest-count">${count(latest)}, in this order:</p>
+      <ol class="latest-lessons">${lessons}</ol>
       <div class="cta">
-        <a class="btn" href="${prefix}curb/play/">Play Curb Your Oxidation</a>
-        <a class="btn btn-ghost" href="${prefix}curb/">Meet Barry</a>
+        <a class="btn" href="${prefix}${def.play.slice(1)}">Play ${esc(def.name)}</a>
+        <a class="btn btn-ghost" href="${gamePage(latest, prefix)}">${home[latest].more}</a>
       </div>
     </div>
-    <div class="feature-media">
-      ${trailerPlayer(CURB_TRAILER_ID, `${cy}trailer.png`, CURB_THUMB_ALT, "Curb Your Oxidation")}
+    <div class="latest-media">
+      ${trailerPlayer(home[latest].trailer, img(latest, "trailer.png"), home[latest].thumbAlt, def.name)}
     </div>
   </div>
-  <ol class="feature-strip">${strip}</ol>
 </section>
 
-<section class="section" aria-labelledby="more-h">
-  <p class="kicker">More games</p>
-  <h2 id="more-h">Prefer Python, JavaScript, Git, SQL, regex, the shell or HTTP?</h2>
+<section class="section" id="games" aria-labelledby="games-h">
+  <p class="kicker">Every game</p>
+  <h2 id="games-h">One game, one skill, start to finish</h2>
+  <p class="lede">Each one teaches a single thing from the first step, with a cast and a story of its own. They're free, they run in your browser, and you never have to sign up to play.</p>
   <ul class="games">${cards}
   </ul>
-  <p class="count">Every snippet in every game is checked against the real thing: Python, Node, rustc, git, SQLite, JavaScript's RegExp, bash and a real web server. Trailers are on <a href="${CHANNEL}">youtube.com/@dunderquest</a>.</p>
+  <p class="count"><b>${RELEASED.length}</b> games · <b>${levels}</b> levels · every snippet checked against the real thing, from Python and rustc to git, SQLite, bash, Docker and Chrome. Trailers are on <a href="${CHANNEL}">youtube.com/@dunderquest</a>.</p>
 </section>
 
 <section class="section" aria-labelledby="board-h">
@@ -597,26 +641,26 @@ function buildSplash(prefix = ""): string {
   <div class="cta"><a class="btn btn-small" href="${prefix}leaderboards/">Every leaderboard</a><a class="btn btn-small btn-ghost" href="${prefix}me/">Your progress</a></div>
 </section>
 
-<section class="section club-band" aria-labelledby="club-h">
-  <p class="kicker">Dunder Club</p>
-  <h2 id="club-h">Play the next one a week early</h2>
-  <p class="lede">A new game comes out every few weeks. Club members hear first, and get to play it a week before it's on this page. One email each time, nothing else. Join with your Google account.</p>
-  <div class="dq-club-band" data-dq-club="home"></div>
+<section class="section" aria-labelledby="club-end-h">
+  <div class="club-end">
+    <div>
+      <p class="kicker">Dunder Club</p>
+      <h2 id="club-end-h">Don't miss the next one</h2>
+      <p class="lede">A new game, or a new act of one, comes out every few weeks. Join the club and you'll play each one a week before it's on this page. One email each time, nothing else.</p>
+    </div>
+    <div class="dq-club-band" data-dq-club="home-end"><a class="btn" href="${prefix}club/">Join the Dunder Club</a></div>
+  </div>
 </section>
 `;
   // Links to the old home's sections (in trailer descriptions, for one) now
   // belong to Dunder Quest's page.
   const old = `<script>if (/^#(download|trailer)$/.test(location.hash)) location.replace("${prefix}${QUEST_PAGE}" + location.hash);</script>`;
   return page("", body, prefix, {
-    description: SPLASH_DESC, path: "", nav: HOME_NAV, brand: "", play: "curb/play/",
-    fonts: FRANKLIN, fullTitle: "Dunder Quest · Games that teach programming",
-    foot: "Dunder Quest. Pixel-art games that teach Python, JavaScript, Rust, Git, SQL, regex, the shell and HTTP.",
+    description: `Free pixel-art games that teach real programming: ${topicsInGames(RELEASED)}. Play them in your browser.`,
+    path: "", ...SITE_PAGE, fullTitle: "Dunder Quest · Games that teach programming",
     scripts: `${old}\n<script src="${prefix}static/trailer.js"></script>`, social: true,
   });
 }
-
-const BOARDS_DESC = "Leaderboards for Curb Your Oxidation, Dunder Quest, Flatmates.js, Prince of Versions, Just One More JOIN, "
-  + "The Good, the Bad and the Greedy, Yes, Shell!, A Game About Nothing, Docker Who and Grid Designs: free pixel-art games that teach Rust, Python, JavaScript, Git, SQL, regex, the shell, HTTP, Docker and CSS. Clear a level and you're on the board.";
 
 /** /leaderboards/: every game's board and the overall one (site/static/social/boards.ts fills them). */
 function buildLeaderboards(prefix: string): string {
@@ -632,7 +676,8 @@ function buildLeaderboards(prefix: string): string {
   <div class="dq-feed" id="dq-feed"></div>
 </section>`;
   return page("Leaderboards", body, prefix, {
-    description: BOARDS_DESC, path: "leaderboards/", nav: HOME_NAV, active: "leaderboards/", brand: "", play: "curb/play/", social: true,
+    description: `Leaderboards for every Dunder Quest game: free pixel-art games that teach ${topicList()}. Clear a level and you're on the board.`,
+    path: "leaderboards/", ...SITE_PAGE, active: "leaderboards/", social: true,
   });
 }
 
@@ -645,7 +690,7 @@ function buildMe(prefix: string): string {
 </section>`;
   return page("Your progress", body, prefix, {
     description: "Your progress, certificates and screenshots across every Dunder Quest game.", path: "me/",
-    nav: HOME_NAV, brand: "", play: "curb/play/", social: true,
+    ...SITE_PAGE, social: true,
   });
 }
 
@@ -673,7 +718,7 @@ function buildFeedback(prefix: string): string {
 </section>`;
   return page("Feedback", body, prefix, {
     description: "Send feedback about any Dunder Quest game, or the site: a bug, a level you're stuck on, or an idea. No sign-up.",
-    path: "feedback/", nav: HOME_NAV, brand: "", play: "curb/play/", social: true,
+    path: "feedback/", ...SITE_PAGE, social: true,
   });
 }
 
@@ -701,7 +746,7 @@ function buildClub(prefix: string): string {
   </div>
 </section>`;
   return page("Dunder Club", body, prefix, {
-    description: CLUB_DESC, path: "club/", nav: HOME_NAV, brand: "", play: "curb/play/", social: true,
+    description: CLUB_DESC, path: "club/", ...SITE_PAGE, active: "club/", social: true,
   });
 }
 
@@ -714,7 +759,7 @@ function buildClubLeave(prefix: string): string {
   <div class="dq-card dq-club-step" id="dq-club-leave"><noscript>This page needs JavaScript.</noscript></div>
 </section>`;
   return page("Leave the Dunder Club", body, prefix, {
-    description: CLUB_DESC, path: "club/leave/", nav: HOME_NAV, brand: "", play: "curb/play/", social: true, noindex: true,
+    description: CLUB_DESC, path: "club/leave/", ...SITE_PAGE, social: true, noindex: true,
   });
 }
 
@@ -733,7 +778,7 @@ function buildPrivacy(prefix: string): string {
   <h2>Feedback</h2>
   <p>The feedback form (the speech bubble in every game, and the <a href="${prefix}feedback/">feedback page</a>) needs no sign-up. With your message the server keeps what it's about (which game, what kind, your rating if you gave one, and in a game, the level you're up to), the email address if you leave one, which is used only to reply to you, the path of the page you sent it from, your browser's name (its user-agent), and your player id if you have a player. Only the person who makes these games reads it; it's never shown to other players. To keep bots out, the form uses Cloudflare Turnstile, which checks your browser (usually without a puzzle), and the server counts messages from each address for a minute to stop floods, without keeping the address.</p>
   <h2 id="club">The Dunder Club</h2>
-  <p>The <a href="${prefix}club/">Dunder Club</a> is optional and separate from playing. You join by signing in with Google, so every address on the list was given by its owner. For the club, Google shares your email address, and that's the only thing the club keeps from Google; the server also keeps where on the site you joined (the home page, a game's certificate, and so on) and when. It isn't tied to your player, even if you also sign in with Google to keep your progress. Members get an email when a new game or act is out, and nothing else. The emails are sent through Resend, an email service, which handles your address only to deliver them. Every one has a link to leave, and leaving deletes your address straight away. You have to be 13 or over to join.</p>
+  <p>The <a href="${prefix}club/">Dunder Club</a> is optional and separate from playing. You join by signing in with Google, so every address on the list was given by its owner. For the club, Google shares your email address, and that's the only thing the club keeps from Google; the server also keeps where on the site you joined (the home page, a game's certificate, and so on) and when. It isn't tied to your player, even if you also sign in with Google to keep your progress. Members get an email when a new game or act is out, and nothing else. The emails are sent through Resend, an email service, which handles your address only to deliver them. Every one has a link to leave, and leaving deletes your address straight away.</p>
   <h2>Analytics and videos</h2>
   <p>The site counts visits with Cloudflare Web Analytics, which doesn't use cookies or follow you across sites. Trailers are YouTube videos embedded from youtube-nocookie.com, and the pages use Google Fonts.</p>
   <h2>Deleting it all</h2>
@@ -743,7 +788,7 @@ function buildPrivacy(prefix: string): string {
 </section>`;
   return page("Privacy", body, prefix, {
     description: "What Dunder Quest keeps about players, and how to delete it.", path: "privacy/",
-    nav: HOME_NAV, brand: "", play: "curb/play/",
+    ...SITE_PAGE,
   });
 }
 

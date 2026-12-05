@@ -373,12 +373,7 @@ h1, h2, h3, .kicker, [class*="dq-"], [class*="dq-"] * { font-variant-ligatures: 
 /* ---- The Dunder Club (club.js): the join form and the leave page ---- */
 
 .dq-club-form { display: flex; flex-direction: column; gap: 12px; max-width: 560px; }
-.dq-club-age { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; color: var(--dq-text); cursor: pointer; }
-.dq-club-age input { width: 20px; height: 20px; margin: 0; accent-color: var(--dq-gold); }
-.dq-club-age input:focus-visible { outline: 2px solid var(--dq-gold); outline-offset: 2px; }
-.dq-club-gate { align-self: flex-start; min-height: 44px; }
-/* Greyed out, and clicks fall through to the gate, which says to tick the box. */
-.dq-club-google[aria-disabled="true"] { opacity: 0.45; pointer-events: none; filter: grayscale(1); }
+.dq-club-google { align-self: flex-start; min-height: 44px; }
 .dq-club-form .dq-club-status { margin: 0; }
 .dq-club-form .dq-club-status:empty { display: none; }
 .dq-club-form .dq-club-fine { margin: 0; font-size: 13px; line-height: 1.45; }
