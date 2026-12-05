@@ -21,14 +21,14 @@ The admin area at `dunderquest.com/admin`: anonymous play stats from the game, t
 
 ## Dunder Club
 
-`/admin/club` is where the Dunder Club's newsletter is written and sent. People join on the site (`/club/` and a few other places; see `deploy/README.md`) and confirm by email; this page reads them from the same social databases as Feedback, with the same Live site / dev.dunderquest.com toggle.
+`/admin/club` is where the Dunder Club's newsletter is written and sent. People join on the site (`/club/` and a few other places; see `deploy/README.md`) by signing in with Google, so every address is one Google verified; this page reads them from the same social databases as Feedback, with the same Live site / dev.dunderquest.com toggle.
 
-- Tiles for members, joined this week and waiting to confirm (an unconfirmed address is deleted after 30 days); the members, with where they joined and a Remove button; Download CSV.
+- Tiles for members and joined this week; the members, with where they joined and a Remove button; Download CSV.
 - **Write a newsletter**: a subject and a body in plain text with a little Markdown (blank lines between paragraphs, `## ` headings, `**bold**`, `[links](https://...)`), with a live preview of the email. Save draft, **Send me a test** (to the first address in `ALLOWED_EMAILS`, marked [Test]), then **Send to N members**.
 - Sending goes a batch of 100 at a time (`src/server/club.server.ts`), keeping who it reached in `club_deliveries`. If Resend stops it (the free plan's 100 a day), the page says so and the newsletter shows as Part sent; **Resume** later carries on with whoever it hasn't reached. A sent newsletter can't be edited.
 - Every copy has the member's own unsubscribe link, the one-click List-Unsubscribe headers and the postal address (`deploy/src/mail.ts`). `deploy/test/club_send.test.ts` tests the sending.
 
-To set it up, after the Resend domain and the site Worker's key (`deploy/README.md`):
+To set it up, after the Resend domain (`deploy/README.md`):
 
 1. Set Resend's key on this app: `npx wrangler secret put RESEND_API_KEY` in this folder.
 2. Put a postal address in `CLUB_POSTAL_ADDRESS` in `wrangler.jsonc` (a PO box or a mail-forwarding address is fine): bulk mail must carry one (CAN-SPAM, and Resend's rules), so Send to members stays off until it's there. Tests go out without it.

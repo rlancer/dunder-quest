@@ -1,13 +1,12 @@
-// The Dunder Club's email: the "click to confirm" mail the site Worker sends
-// when someone joins, and the newsletter the admin area (stats/) sends to
-// members. Both go out through Resend's API (https://resend.com/docs), which
+// The Dunder Club's email: the newsletter the admin area (stats/) sends to
+// members, through Resend's API (https://resend.com/docs), which
 // allows newsletters to an opted-in list as long as each one carries a
 // visible unsubscribe link, the List-Unsubscribe headers and a postal
 // address. Cloudflare's own Email Service is for transactional mail only,
 // which is why this isn't on it.
 //
-// Shared by deploy/src/club.ts and stats/src/server/club.server.ts, so keep
-// it free of anything but fetch.
+// Used by stats/src/server/club.server.ts (and the address check by
+// deploy/src/club.ts), so keep it free of anything but fetch.
 
 const RESEND = "https://api.resend.com";
 
@@ -73,7 +72,6 @@ export function siteOrigin(dev: boolean): string {
   return dev ? "https://dev.dunderquest.com" : "https://dunderquest.com";
 }
 
-export const confirmUrl = (origin: string, token: string) => `${origin}/club/confirm/?t=${token}`;
 export const leaveUrl = (origin: string, token: string) => `${origin}/club/leave/?t=${token}`;
 /** RFC 8058's one-click unsubscribe: mail apps POST here, with no page in between. */
 export const oneClickUrl = (origin: string, token: string) => `${origin}/api/club/leave?t=${token}`;
@@ -129,28 +127,6 @@ ${inner}
 </body></html>`;
 }
 
-/** The mail that asks a new member to confirm their address. */
-export function confirmMail(origin: string, token: string): Omit<Mail, "from" | "to"> {
-  const url = confirmUrl(origin, token);
-  const text = [
-    "Thanks for joining the Dunder Club.",
-    "Click this link to confirm it's your address, and you're on the list:",
-    url,
-    "Members hear when a new game or a new act is out, a week before everyone else. One email each time, nothing else.",
-    "If you didn't ask to join, ignore this email: you won't be added, and you won't hear from us again.",
-    `Dunder Quest · ${origin}`,
-  ].join("\n\n");
-  const html = layout(
-    `<p style="margin:0 0 16px">Thanks for joining the Dunder Club.</p>
-<p style="margin:0 0 22px">Click the button to confirm it's your address, and you're on the list.</p>
-<p style="margin:0 0 22px"><a href="${escapeHtml(url)}" style="display:inline-block;padding:12px 22px;border-radius:8px;background:#e0672c;color:#ffffff;font-weight:700;text-decoration:none">Yes, put me on the list</a></p>
-<p style="margin:0 0 16px">Members hear when a new game or a new act is out, a week before everyone else. One email each time, nothing else.</p>`,
-    `If you didn't ask to join, ignore this email: you won't be added, and you won't hear from us again.<br>
-<a href="${origin}" style="color:#7a6e66">Dunder Quest</a>: pixel-art games that teach programming.`,
-  );
-  return { subject: "Confirm you're in the Dunder Club", text, html, tags: [{ name: "kind", value: "club_confirm" }] };
-}
-
 /**
  * One member's copy of a newsletter, with their own unsubscribe link in the
  * footer and in the List-Unsubscribe headers. `postal` is the sender's postal
@@ -161,7 +137,7 @@ export function newsletterMail(
 ): Omit<Mail, "from" | "to"> {
   const { html, text } = renderBody(body);
   const leave = leaveUrl(origin, token);
-  const why = "You're getting this because you joined the Dunder Club at dunderquest.com and confirmed your address.";
+  const why = "You're getting this because you joined the Dunder Club at dunderquest.com with your Google account.";
   return {
     subject,
     text: `${text}\n\n--\n${why}\nUnsubscribe: ${leave}\nDunder Quest · ${postal}`,

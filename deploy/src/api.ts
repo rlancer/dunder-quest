@@ -499,7 +499,7 @@ export async function handleApi(request: Request, env: Env, url: URL): Promise<R
   }
 
   if (path.startsWith("/api/club")) {
-    const res = await handleClub(request, env, url, path, { json, body, limited, humanEnough });
+    const res = await handleClub(request, env, url, path, { json, body, limited });
     if (res) return res;
   }
 

@@ -6,7 +6,7 @@ import type { ClubData, Mailing, SendResult } from "../club";
 import type { Site } from "../feedback";
 
 /**
- * The Dunder Club's newsletter. People join on the site (deploy/src/club.ts),
+ * The Dunder Club's newsletter. People join on the site with Google (deploy/src/club.ts),
  * which keeps them in the social D1 databases, as feedback is: SOCIAL_DB for
  * the live site, SOCIAL_DB_DEV for dev.dunderquest.com. This writes the
  * newsletter there and sends it through Resend, a batch at a time, keeping
@@ -16,8 +16,6 @@ import type { Site } from "../feedback";
 
 /** Resend takes at most 100 emails a batch. */
 const BATCH = 100;
-/** Someone who never confirms is forgotten after this long (the site Worker does the same). */
-const PENDING_DAYS = 30;
 
 function db(site: Site): D1Database | undefined {
   return site === "dev" ? env.SOCIAL_DB_DEV : env.SOCIAL_DB;
@@ -47,12 +45,10 @@ const testAddress = () => (env.ALLOWED_EMAILS as string).split(",")[0].trim();
 export async function club(site: Site): Promise<ClubData> {
   const setup = { from: from(), postal: postal(), hasKey: Boolean(apiKey()), testTo: testAddress() };
   const d = await ready(site);
-  if (!d) return { ready: false, counts: { members: 0, pending: 0, week: 0 }, members: [], mailings: [], setup };
+  if (!d) return { ready: false, counts: { members: 0, week: 0 }, members: [], mailings: [], setup };
   const t = now();
-  await d.prepare("DELETE FROM club_members WHERE status = 'pending' AND created_at < ?").bind(t - PENDING_DAYS * 86_400).run();
   const counts = await d.prepare(
-    `SELECT SUM(status = 'member') AS members, SUM(status = 'pending') AS pending,
-       SUM(status = 'member' AND confirmed_at >= ?) AS week FROM club_members`,
+    `SELECT SUM(status = 'member') AS members, SUM(status = 'member' AND confirmed_at >= ?) AS week FROM club_members`,
   ).bind(t - 7 * 86_400).first<Record<string, number | null>>();
   const { results: members } = await d.prepare(
     "SELECT id, email, source, confirmed_at FROM club_members WHERE status = 'member' ORDER BY confirmed_at DESC LIMIT 5000",
@@ -64,7 +60,7 @@ export async function club(site: Site): Promise<ClubData> {
   const n = (v: number | null | undefined) => Number(v ?? 0);
   return {
     ready: true,
-    counts: { members: n(counts?.members), pending: n(counts?.pending), week: n(counts?.week) },
+    counts: { members: n(counts?.members), week: n(counts?.week) },
     members: members.map((m) => ({ id: m.id, email: m.email, source: m.source, joined: m.confirmed_at })),
     mailings,
     setup,

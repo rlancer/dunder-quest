@@ -370,26 +370,21 @@ h1, h2, h3, .kicker, [class*="dq-"], [class*="dq-"] * { font-variant-ligatures: 
 .dq-fb-note p { margin: 0 0 10px; font-size: 16px; line-height: 1.5; }
 .dq-fb-note p:last-child { margin-bottom: 0; }
 
-/* ---- The Dunder Club (club.js): the join form, and its confirm and leave pages ---- */
+/* ---- The Dunder Club (club.js): the join form and the leave page ---- */
 
 .dq-club-form { display: flex; flex-direction: column; gap: 12px; max-width: 560px; }
-.dq-club-form [hidden] { display: none !important; }
-.dq-club-row { display: flex; flex-wrap: wrap; gap: 10px; }
-.dq-club-row input[type="email"] {
-  flex: 1 1 240px; min-width: 0; height: 46px; box-sizing: border-box; padding: 0 12px;
-  border: 1px solid var(--dq-line); border-radius: 9px; background: var(--dq-bg); color: var(--dq-text); font: 16px var(--dq-font);
-}
-.dq-club-row input:focus, .dq-club-age input:focus-visible { outline: 2px solid var(--dq-gold); outline-offset: 1px; }
-.dq-club-form .dq-club-join { height: 46px; padding: 0 26px; font-size: 16px; font-weight: 700; }
-.dq-club-age { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--dq-text); cursor: pointer; }
+.dq-club-age { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; color: var(--dq-text); cursor: pointer; }
 .dq-club-age input { width: 20px; height: 20px; margin: 0; accent-color: var(--dq-gold); }
+.dq-club-age input:focus-visible { outline: 2px solid var(--dq-gold); outline-offset: 2px; }
+.dq-club-gate { align-self: flex-start; min-height: 44px; }
+/* Greyed out, and clicks fall through to the gate, which says to tick the box. */
+.dq-club-google[aria-disabled="true"] { opacity: 0.45; pointer-events: none; filter: grayscale(1); }
 .dq-club-form .dq-club-status { margin: 0; }
 .dq-club-form .dq-club-status:empty { display: none; }
 .dq-club-form .dq-club-fine { margin: 0; font-size: 13px; line-height: 1.45; }
 .dq-club-fine a { color: var(--dq-gold); }
 .dq-club-done { display: flex; gap: 14px; align-items: flex-start; outline: none; max-width: 600px; }
 .dq-club-done p { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.dq-club-done h2 { margin: 6px 0 8px; }
 .dq-club-done .dq-actions { margin-top: 12px; }
 .dq-club-band { max-width: 620px; }
 .dq-club-step { max-width: 620px; }
@@ -397,6 +392,3 @@ h1, h2, h3, .kicker, [class*="dq-"], [class*="dq-"] * { font-variant-ligatures: 
 .dq-club-step .dq-btn { height: 46px; padding: 0 22px; font-size: 16px; font-weight: 700; }
 .dq-cert-club { margin: 12px 0 0; }
 .dq-cert-club a { color: var(--dq-gold); }
-@media (max-width: 520px) {
-  .dq-club-form .dq-club-join { flex: 1 1 100%; }
-}

@@ -14,10 +14,6 @@ export interface Env {
   TURNSTILE_SECRET?: string;
   /** Per-IP limit on writes that cost something: new players, screenshots, feedback, joining the club. */
   WRITE_LIMITER?: RateLimit;
-  /** Resend's API key, a Worker secret, for the Dunder Club's confirmation mail. Unset, the mail is only logged. */
-  RESEND_API_KEY?: string;
-  /** Who the club's mail is from; mail.ts's CLUB_FROM when unset. */
-  CLUB_FROM?: string;
 }
 
 const SCHEMA = [
@@ -99,11 +95,12 @@ const SCHEMA = [
   )`,
   `CREATE INDEX IF NOT EXISTS feedback_recent ON feedback (created_at DESC)`,
   // The Dunder Club: people who asked for news of new games (src/club.ts).
-  // Not tied to a player. `status` is 'pending' until they click the link in
-  // the confirmation mail, then 'member'. Leaving deletes the row. `token`
-  // is in every link they're sent (confirm, unsubscribe). The admin area
-  // (stats/) writes and sends the newsletter, keeping each one in
-  // club_mailings and who it reached in club_deliveries.
+  // Not tied to a player. They join by signing in with Google, so the email
+  // is one Google has verified and `status` is 'member' from the start (the
+  // column is there in case another way in ever needs a 'pending' step).
+  // Leaving deletes the row. `token` is in every newsletter's unsubscribe
+  // link. The admin area (stats/) writes and sends the newsletter, keeping
+  // each one in club_mailings and who it reached in club_deliveries.
   `CREATE TABLE IF NOT EXISTS club_members (
     id TEXT PRIMARY KEY,
     email TEXT NOT NULL UNIQUE,

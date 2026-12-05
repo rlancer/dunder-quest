@@ -18,7 +18,7 @@ export type ClubMember = { id: string; email: string; source: string; joined: nu
 export type ClubData = {
   /** False when the database has no club tables yet: the site Worker makes them on its first API request. */
   ready: boolean;
-  counts: { members: number; pending: number; week: number };
+  counts: { members: number; week: number };
   members: ClubMember[];
   mailings: Mailing[];
   setup: { from: string; postal: string; hasKey: boolean; testTo: string };

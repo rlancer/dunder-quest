@@ -330,7 +330,7 @@ type PageOptions = {
   active?: string; description?: string; scripts?: string; path?: string | null; image?: string; imageAlt?: string;
   nav?: [string, string][]; brand?: string; play?: string; fonts?: string; fullTitle?: string; foot?: string;
   social?: boolean;
-  /** Keep the page out of search engines (the club's confirm and leave pages). */
+  /** Keep the page out of search engines (the club's leave page). */
   noindex?: boolean;
 };
 
@@ -600,8 +600,8 @@ function buildSplash(prefix = ""): string {
 <section class="section club-band" aria-labelledby="club-h">
   <p class="kicker">Dunder Club</p>
   <h2 id="club-h">Play the next one a week early</h2>
-  <p class="lede">A new game comes out every few weeks. Club members hear first, and get to play it a week before it's on this page. One email each time, nothing else.</p>
-  <div class="dq-club-band" data-dq-club="home" data-compact></div>
+  <p class="lede">A new game comes out every few weeks. Club members hear first, and get to play it a week before it's on this page. One email each time, nothing else. Join with your Google account.</p>
+  <div class="dq-club-band" data-dq-club="home"></div>
 </section>
 `;
   // Links to the old home's sections (in trailer descriptions, for one) now
@@ -694,8 +694,8 @@ function buildClub(prefix: string): string {
         <p>One email when a new game or act is out, with a link to play it a week early. That's all: no tips, no sales, nothing in between.</p>
       </div>
       <div class="dq-fb-note">
-        <h2>What it costs</h2>
-        <p>Nothing. The games stay free, and there's still no sign-up to play. The club only keeps your email address, and leaving deletes it.</p>
+        <h2>Why Google?</h2>
+        <p>So every address on the list belongs to someone who asked to be on it. Google shares only your email address with the club, and it isn't linked to your player: playing still needs no sign-up. Leaving deletes it.</p>
       </div>
     </aside>
   </div>
@@ -705,17 +705,16 @@ function buildClub(prefix: string): string {
   });
 }
 
-/** /club/confirm/ and /club/leave/: where the club's emails link, with the member's code in `?t=`. Not for search engines. */
-function buildClubStep(prefix: string, step: "confirm" | "leave"): string {
+/** /club/leave/: where every newsletter's unsubscribe link goes, with the member's code in `?t=`. Not for search engines. */
+function buildClubLeave(prefix: string): string {
   const body = `
 <section class="section page-head dq-page">
   <p class="kicker">Dunder Club</p>
-  <h1>${step === "confirm" ? "Confirm you're in" : "Leave the Dunder Club"}</h1>
-  <div class="dq-card dq-club-step" id="dq-club-${step}"><noscript>This page needs JavaScript.</noscript></div>
+  <h1>Leave the Dunder Club</h1>
+  <div class="dq-card dq-club-step" id="dq-club-leave"><noscript>This page needs JavaScript.</noscript></div>
 </section>`;
-  return page(step === "confirm" ? "Confirm you're in the Dunder Club" : "Leave the Dunder Club", body, prefix, {
-    description: CLUB_DESC, path: `club/${step}/`, nav: HOME_NAV, brand: "", play: "curb/play/", social: true,
-    noindex: true,
+  return page("Leave the Dunder Club", body, prefix, {
+    description: CLUB_DESC, path: "club/leave/", nav: HOME_NAV, brand: "", play: "curb/play/", social: true, noindex: true,
   });
 }
 
@@ -734,7 +733,7 @@ function buildPrivacy(prefix: string): string {
   <h2>Feedback</h2>
   <p>The feedback form (the speech bubble in every game, and the <a href="${prefix}feedback/">feedback page</a>) needs no sign-up. With your message the server keeps what it's about (which game, what kind, your rating if you gave one, and in a game, the level you're up to), the email address if you leave one, which is used only to reply to you, the path of the page you sent it from, your browser's name (its user-agent), and your player id if you have a player. Only the person who makes these games reads it; it's never shown to other players. To keep bots out, the form uses Cloudflare Turnstile, which checks your browser (usually without a puzzle), and the server counts messages from each address for a minute to stop floods, without keeping the address.</p>
   <h2 id="club">The Dunder Club</h2>
-  <p>The <a href="${prefix}club/">Dunder Club</a> is optional and separate from playing: it isn't tied to your player. When you join, the server keeps your email address, where on the site you joined (the home page, a game's certificate, and so on) and when. We send one email to check it's yours, and you're only on the list once you click the link in it; an address that's never confirmed is deleted after 30 days. Members get an email when a new game or act is out, and nothing else. The emails are sent through Resend, an email service, which handles your address only to deliver them. Every one has a link to leave, and leaving deletes your address straight away. You have to be 13 or over to join.</p>
+  <p>The <a href="${prefix}club/">Dunder Club</a> is optional and separate from playing. You join by signing in with Google, so every address on the list was given by its owner. For the club, Google shares your email address, and that's the only thing the club keeps from Google; the server also keeps where on the site you joined (the home page, a game's certificate, and so on) and when. It isn't tied to your player, even if you also sign in with Google to keep your progress. Members get an email when a new game or act is out, and nothing else. The emails are sent through Resend, an email service, which handles your address only to deliver them. Every one has a link to leave, and leaving deletes your address straight away. You have to be 13 or over to join.</p>
   <h2>Analytics and videos</h2>
   <p>The site counts visits with Cloudflare Web Analytics, which doesn't use cookies or follow you across sites. Trailers are YouTube videos embedded from youtube-nocookie.com, and the pages use Google Fonts.</p>
   <h2>Deleting it all</h2>
@@ -4622,8 +4621,7 @@ async function main(): Promise<void> {
   write(join(out, "privacy", "index.html"), buildPrivacy("../"));
   write(join(out, "feedback", "index.html"), buildFeedback("../"));
   write(join(out, "club", "index.html"), buildClub("../"));
-  write(join(out, "club", "confirm", "index.html"), buildClubStep("../../", "confirm"));
-  write(join(out, "club", "leave", "index.html"), buildClubStep("../../", "leave"));
+  write(join(out, "club", "leave", "index.html"), buildClubLeave("../../"));
   write(join(out, "404.html"), build404("/"));
   write(join(out, "_redirects"), Object.entries(OLD_SLUGS).map(([old, slug]) =>
     `/lessons/${old}/ /lessons/${slug}/ 301\n/lessons/${old} /lessons/${slug}/ 301\n`).join(""));

@@ -271,34 +271,70 @@ function loadGoogle(): Promise<GoogleIdentity> {
   return gis;
 }
 
+/** Where the next Google credential goes: set by the button that was clicked. */
+let onCredential: ((credential: string) => void) | null = null;
+let gisReady: Promise<GoogleIdentity | null> | null = null;
+
+/**
+ * Google's script, set up once for the page. Its callback is one per page, so
+ * each button says, as it's clicked, where the credential should go: that way
+ * /me/ can show the player's sign-in and the Dunder Club's side by side.
+ * Resolves null when the server has no client ID.
+ */
+function googleReady(): Promise<GoogleIdentity | null> {
+  if (!gisReady) {
+    gisReady = (async () => {
+      const { google: clientId } = await getConfig();
+      if (!clientId) return null;
+      const google = await loadGoogle();
+      google.accounts.id.initialize({
+        client_id: clientId,
+        auto_select: false,
+        cancel_on_tap_outside: true,
+        callback: ({ credential }) => onCredential?.(credential),
+      });
+      return google;
+    })();
+    gisReady.catch(() => (gisReady = null));
+  }
+  return gisReady;
+}
+
+/**
+ * Draws Google's own button into `el` and hands the ID token (the credential)
+ * from a sign-in through it to `handler`. Resolves false when Google sign-in
+ * isn't set up.
+ */
+export async function googleCredentialButton(
+  el: HTMLElement, handler: (credential: string) => void, { text = "continue_with" }: { text?: string } = {},
+): Promise<boolean> {
+  const google = await googleReady();
+  if (!google) return false;
+  google.accounts.id.renderButton(el, {
+    theme: "filled_black", size: "large", shape: "pill", text,
+    click_listener: () => (onCredential = handler),
+  });
+  return true;
+}
+
 /**
  * Draws Google's own "Sign in with Google" button into `el`, if the server
  * has a client ID. Resolves false when Google sign-in isn't set up. On
  * success the player (merged with this device's progress) is set.
  */
-export async function googleButton(
+export function googleButton(
   el: HTMLElement,
   { onSignIn, onError, text = "continue_with" }: { onSignIn?: (player: Player) => void; onError?: (err: Error) => void; text?: string } = {},
 ): Promise<boolean> {
-  const { google: clientId } = await getConfig();
-  if (!clientId) return false;
-  const google = await loadGoogle();
-  google.accounts.id.initialize({
-    client_id: clientId,
-    auto_select: false,
-    cancel_on_tap_outside: true,
-    callback: async ({ credential }) => {
-      try {
-        const { token: t, player } = await api<{ token: string; player: Player }>("POST", "/api/auth/google", { credential });
-        setPlayer(player, t || token());
-        onSignIn?.(player);
-      } catch (err) {
-        onError?.(err as Error);
-      }
-    },
-  });
-  google.accounts.id.renderButton(el, { theme: "filled_black", size: "large", shape: "pill", text });
-  return true;
+  return googleCredentialButton(el, async (credential) => {
+    try {
+      const { token: t, player } = await api<{ token: string; player: Player }>("POST", "/api/auth/google", { credential });
+      setPlayer(player, t || token());
+      onSignIn?.(player);
+    } catch (err) {
+      onError?.(err as Error);
+    }
+  }, { text });
 }
 
 export function profileUrl(player: Player | null): string {

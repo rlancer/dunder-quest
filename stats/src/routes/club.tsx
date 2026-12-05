@@ -11,7 +11,7 @@ import {
 // The Dunder Club: who's joined on the site, and the newsletter they get.
 // Write it, send yourself a test, then send it to every member, a batch at a
 // time. Members join at dunderquest.com/club/ (and the home page, Your
-// progress and a game's certificate) and confirm by email; leaving deletes them.
+// progress and a game's certificate) with Google; leaving deletes them.
 export const Route = createFileRoute("/club")({
   validateSearch: ClubSearch,
   loaderDeps: ({ search }) => ({ site: search.site }),
@@ -82,7 +82,6 @@ function Club() {
           <div className="stats fb-stats">
             <Stat label="Members" value={data.counts.members} />
             <Stat label="Joined this week" value={data.counts.week} />
-            <Stat label="Waiting to confirm" value={data.counts.pending} note="forgotten after 30 days" />
           </div>
 
           {editing ? (
@@ -146,8 +145,8 @@ function Club() {
       )}
 
       <p className="hint">
-        Mail goes from {data.setup.from} through Resend. Members confirmed their address by email; leaving (the link in every
-        newsletter, or a mail app's unsubscribe button) deletes it. Resend's free plan sends 100 a day: a bigger send stops at the
+        Mail goes from {data.setup.from} through Resend. Members joined with Google, so every address is one Google verified;
+        leaving (the link in every newsletter, or a mail app's unsubscribe button) deletes it. Resend's free plan sends 100 a day: a bigger send stops at the
         limit and resumes from here.
       </p>
     </div>

@@ -19,12 +19,6 @@ const GOOGLE_CLIENT_ID = "907567662959-8egdjo19gucnb8pbidnod3epmcuo2mqt.apps.goo
  */
 const TURNSTILE_SITE_KEY = "0x4AAAAAAGWoYkRawuOcz1vH";
 
-/**
- * Who the Dunder Club's mail is from (src/club.ts, and the admin area's
- * newsletter). Its domain must be verified in Resend; Resend's API key is the
- * Worker secret RESEND_API_KEY. See README.md.
- */
-const CLUB_FROM = "Dunder Club <club@updates.dunderquest.com>";
 
 export default defineConfig(({ mode }) => {
   const dev = mode === "dev";
@@ -50,7 +44,6 @@ export default defineConfig(({ mode }) => {
         DB: bindings.d1({ name: dev ? "dunderquest-social-dev" : "dunderquest-social" }),
         GOOGLE_CLIENT_ID: { type: "text", value: GOOGLE_CLIENT_ID },
         TURNSTILE_SITE_KEY: { type: "text", value: TURNSTILE_SITE_KEY },
-        CLUB_FROM: { type: "text", value: CLUB_FROM },
         WRITE_LIMITER: bindings.rateLimit({ namespace: dev ? "4302" : "4301", simple: { limit: 20, period: 60 } }),
       },
       // The old host stays attached so a redirect rule on robertlancer.com
