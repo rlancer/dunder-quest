@@ -548,6 +548,10 @@ const CAMEO_SHEETS: [string, string][] = [
   [PRINCE, "prince"], [LIEUTENANT, "lt"], [LIEUTENANT, "null"], [FLATMATES, "clive"], [FLATMATES, "jazz"], [CURB, "barry"],
   [QUEST, "foe_1"], [QUEST, "foe_3"], [QUEST, "foe_4"],
 ];
+/** The side-scroller scenery behind two of the lanes: a Dunder Quest stage's three parallax layers each, copied the same way. */
+const CAMEO_SCENES = ["castle", "gorge"];
+const scene = (name: string, extra: string, lane: string) =>
+  `<div class="scene scene-${name}${extra}" aria-hidden="true"><i class="sc sc-far"></i><i class="sc sc-mid"></i><i class="sc sc-near"></i>${lane}</div>`;
 
 /** The home page's lanes of characters, from each game's cameo, in release order. Decoration: hidden from readers and the keyboard. */
 function cameoLanes(home: Record<GameKey, HomeGame>, img: (key: GameKey, file: string) => string): { top: string; band: string; wall: string; parade: string } {
@@ -568,10 +572,10 @@ function cameoLanes(home: Record<GameKey, HomeGame>, img: (key: GameKey, file: s
   // Each head comes up at its own moment: the golden ratio spreads them round the loop however many there are.
   const peeks = wall.reverse().map((inner, i) => `<span class="peek" style="--i:${i};--t:${((i * 0.618) % 1).toFixed(3)}"><span>${inner}</span></span>`).join("");
   return {
-    top: lanes.top && `<div class="lane lane-top" aria-hidden="true">${lanes.top}</div>`,
+    top: lanes.top && scene("castle", "", `<div class="lane lane-top">${lanes.top}</div>`),
     band: lanes.band && `<div class="lane lane-band" aria-hidden="true">${lanes.band}</div>`,
     wall: peeks && `<div class="wall" aria-hidden="true"><div class="wall-in" style="--count:${wall.length}">${trundle}${peeks}</div></div>`,
-    parade: parade && `<div class="lane lane-foot" aria-hidden="true"><span class="parade">${parade}</span></div>`,
+    parade: parade && scene("gorge", " scene-foot", `<div class="lane lane-foot"><span class="parade">${parade}</span></div>`),
   };
 }
 
@@ -661,8 +665,8 @@ function buildSplash(prefix = ""): string {
   </aside>
 </section>
 
+${cast.top}
 <section class="latest" style="--accent:${def.accent}" aria-labelledby="latest-h">
-  ${cast.top}
   <div class="latest-in">
     <div class="latest-copy">
       <p class="game-kick"><span class="new">Just out</span><span class="kicker">Learn ${esc(topic(latest))}</span></p>
@@ -718,7 +722,7 @@ ${cast.parade}
   return page("", body, prefix, {
     description: `Free pixel-art games that teach real programming: ${topicsInGames(RELEASED)}. Play them in your browser.`,
     path: "", ...SITE_PAGE, fullTitle: "Dunder Quest · Games that teach programming",
-    scripts: `${old}\n<script src="${prefix}static/trailer.js"></script>`, social: true,
+    scripts: `${old}\n<script src="${prefix}static/trailer.js"></script>\n<script src="${prefix}static/cameo.js" defer></script>`, social: true,
   });
 }
 
@@ -4679,6 +4683,9 @@ async function main(): Promise<void> {
   for (const [name, src] of Object.entries(IMAGES)) copyFileSync(join(QUEST, src), join(statics, "img", name));
   mkdirSync(join(statics, "img", "cameo"), { recursive: true }); // the home page's characters
   for (const [game, name] of CAMEO_SHEETS) copyFileSync(join(game, "assets", "sprites", `${name}.png`), join(statics, "img", "cameo", `${name}.png`));
+  for (const name of CAMEO_SCENES) for (const layer of ["far", "mid", "near"]) {
+    copyFileSync(join(QUEST, "assets", "backgrounds", `${name}_${layer}.png`), join(statics, "img", "cameo", `${name}_${layer}.png`));
+  }
   mkdirSync(join(statics, "img", "shots"), { recursive: true });
   for (const name of [...SHOTS, ...STAGES.map((s) => s.shot)]) {
     copyFileSync(join(QUEST, "tests", "shots", name), join(statics, "img", "shots", name));

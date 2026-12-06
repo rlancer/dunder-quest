@@ -590,7 +590,7 @@ tbody th { font-weight: 700; color: var(--parchment); }
 /* The home page: the name and the Dunder Club's invitation share the top,
    then the newest game with its trailer, then every other game as a card. */
 .home-hero {
-  max-width: 1100px; margin: 0 auto; padding: 44px var(--gutter) 64px;
+  max-width: 1100px; margin: 0 auto; padding: 44px var(--gutter) 24px;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 430px); gap: 36px 56px; align-items: center;
 }
 .home-hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.3rem); color: #ffe08a; text-shadow: 0 4px 0 #8a3b12; margin-bottom: 0.25em; }
@@ -644,7 +644,7 @@ tbody th { font-weight: 700; color: var(--parchment); }
 @media (max-width: 420px) { .club-slots img:nth-child(-n+2) { display: none; } .club-card { padding: 22px 18px 18px; } }
 
 /* The newest game, across the page in its own colour. */
-.latest { position: relative; margin-top: 8px; background: var(--night); border-top: 3px solid var(--accent, var(--gold)); border-bottom: 3px solid var(--accent, var(--gold)); }
+.latest { position: relative; background: var(--night); border-top: 3px solid var(--accent, var(--gold)); border-bottom: 3px solid var(--accent, var(--gold)); }
 .latest-in {
   max-width: 1100px; margin: 0 auto; padding: 48px var(--gutter) 80px;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px 48px; align-items: center;
@@ -665,8 +665,29 @@ tbody th { font-weight: 700; color: var(--parchment); }
    hundredth of the lane's width. Each has a looping .go (walking) and a .pose
    (standing), swapped by step keyframes. Where an actor is put, and which
    pose shows, without any animation is how it stands under reduced motion. */
+/* Two of the lanes have side-scroller scenery behind them: a Dunder Quest
+   stage's three parallax layers, at the size the game draws them. The sky
+   fades up into the page. The far layer drifts; all three lean with the
+   pointer (--px, -1 to 1, set by static/cameo.ts), the near ones furthest. */
+.scene { position: relative; height: 135px; overflow: hidden; pointer-events: none; }
+.sc {
+  position: absolute; inset: 0 -48px; background: var(--img) 0 100% / auto 135px repeat-x; image-rendering: pixelated;
+  translate: calc(var(--px, 0) * var(--lean) * -1px) 0; transition: translate 0.6s ease-out;
+}
+.sc-far { --lean: 8; mask-image: linear-gradient(to bottom, transparent 4%, #000 62%); animation: sc-drift 200s linear infinite; }
+.sc-mid { --lean: 20; }
+.sc-near { --lean: 40; }
+@keyframes sc-drift { to { background-position-x: -320px; } }
+.scene-castle .sc-far { --img: url("img/cameo/castle_far.png"); }
+.scene-castle .sc-mid { --img: url("img/cameo/castle_mid.png"); }
+.scene-castle .sc-near { --img: url("img/cameo/castle_near.png"); }
+.scene-gorge .sc-far { --img: url("img/cameo/gorge_far.png"); }
+.scene-gorge .sc-mid { --img: url("img/cameo/gorge_mid.png"); }
+.scene-gorge .sc-near { --img: url("img/cameo/gorge_near.png"); }
+.scene-foot { margin: 24px 0 -80px; }
+
 .lane { position: absolute; left: 0; height: 64px; overflow: hidden; pointer-events: none; container-type: inline-size; }
-.lane-top { bottom: calc(100% + 3px); width: 50%; } /* on the band's top edge, and only under the name: never under the club's card */
+.lane-top { bottom: 0; width: 50%; } /* only under the name: never under the club's card */
 .lane-band { bottom: 0; width: 100%; }
 .cm { position: absolute; left: 0; bottom: 0; width: var(--w); height: var(--h); }
 .cm i, .cm-barry { position: absolute; inset: 0; background: var(--sheet) 0 0 / auto 100% no-repeat; image-rendering: pixelated; }
@@ -778,7 +799,7 @@ tbody th { font-weight: 700; color: var(--parchment); }
 @keyframes cm-barry { 0% { background-position-x: 0; } 5% { background-position-x: -192px; } 10% { background-position-x: -240px; } 13% { background-position-x: 0; } }
 
 /* The parade along the footer: everybody with legs, in a line, off to wherever it is. */
-.lane-foot { position: relative; width: 100%; margin: 16px 0 -80px; }
+.lane-foot { bottom: 0; width: 100%; }
 .parade { position: absolute; bottom: 0; left: 0; display: flex; align-items: flex-end; gap: 12px; translate: calc(50cqw - 50%) 0; animation: pm-x 70s linear infinite; }
 @keyframes pm-x { 0%, 8% { translate: -100% 0; } 62%, 100% { translate: 100cqw 0; } }
 .pm { flex: none; width: var(--w); height: var(--h); background: var(--sheet) 0 0 / auto 100% no-repeat; image-rendering: pixelated; }
@@ -804,6 +825,17 @@ tbody th { font-weight: 700; color: var(--parchment); }
   .wall-in { --n: min(var(--count), 4); }
   .parade { gap: 8px; }
 }
+/* With a mouse (static/cameo.ts): the squire and Null leave their turns to
+   chase the pointer, and the head nearest it on the wall comes up to look. */
+.cm.is-led, .cm.is-led .pose { animation: none; }
+.cm.is-led .pose { visibility: visible; }
+.cm.is-led .go, .cm.is-led.is-moving .pose { visibility: hidden; }
+.cm.is-led.is-moving .go { visibility: visible; }
+.cm-squire.is-led .go { animation: cm-hop 0.4s ease-in-out infinite; }
+.cm-null.is-led .go { animation: cm-null-walk 0.6s steps(4) infinite; }
+.peek.is-near > span { animation: cm-pop 0.22s ease-out both; }
+.peek.is-leaving > span { animation: cm-pop 0.22s ease-in both reverse; }
+@keyframes cm-pop { from { translate: 0 100%; } to { translate: 0 6px; } }
 /* Standing still, the Pruner would be parked in front of somebody. */
 @media (prefers-reduced-motion: reduce) { .trundle { display: none; } }
 
