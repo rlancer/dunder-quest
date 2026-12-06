@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://ui/map.gd" id="1_map"]
 
-[node name="Map" type="Control"]
+[node name="Map" type="Control" unique_id=1178306258]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

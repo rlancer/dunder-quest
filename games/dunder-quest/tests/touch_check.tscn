@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" path="res://tests/touch_check.gd" id="1_check"]
 
-[node name="TouchCheck" type="Node"]
+[node name="TouchCheck" type="Node" unique_id=1254306456]
 script = ExtResource("1_check")

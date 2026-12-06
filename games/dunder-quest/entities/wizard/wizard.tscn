@@ -29,7 +29,7 @@ size = Vector2(14, 26)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
 size = Vector2(8, 256)
 
-[node name="Wizard" type="Area2D"]
+[node name="Wizard" type="Area2D" unique_id=1852841876]
 z_index = 1
 collision_layer = 0
 collision_mask = 2
@@ -38,19 +38,19 @@ script = ExtResource("1_script")
 zap_sound = ExtResource("3_zap")
 banish_sound = ExtResource("4_banish")
 
-[node name="Glow" type="Sprite2D" parent="."]
+[node name="Glow" type="Sprite2D" parent="." unique_id=870559688]
 unique_name_in_owner = true
 material = SubResource("CanvasItemMaterial_add")
 position = Vector2(-6, -22)
 texture = SubResource("GradientTexture2D_glow")
 
-[node name="Sprite" type="Sprite2D" parent="."]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=2072268848]
 unique_name_in_owner = true
 position = Vector2(0, -14)
 texture = ExtResource("2_sprite")
 hframes = 2
 
-[node name="Nameplate" type="Label" parent="."]
+[node name="Nameplate" type="Label" parent="." unique_id=932773795]
 unique_name_in_owner = true
 offset_left = -120.0
 offset_top = -44.0
@@ -63,12 +63,12 @@ theme_override_font_sizes/font_size = 10
 text = "Dark Wizard"
 horizontal_alignment = 2
 
-[node name="Body" type="CollisionShape2D" parent="."]
+[node name="Body" type="CollisionShape2D" parent="." unique_id=37164399]
 unique_name_in_owner = true
 position = Vector2(0, -13)
 shape = SubResource("RectangleShape2D_zone")
 
-[node name="Barrier" type="StaticBody2D" parent="."]
+[node name="Barrier" type="StaticBody2D" parent="." unique_id=1357835672]
 unique_name_in_owner = true
 z_index = -2
 material = SubResource("CanvasItemMaterial_barrier")
@@ -76,7 +76,7 @@ position = Vector2(16, 0)
 collision_mask = 0
 script = ExtResource("5_barrier")
 
-[node name="Wall" type="CollisionShape2D" parent="Barrier"]
+[node name="Wall" type="CollisionShape2D" parent="Barrier" unique_id=1880563101]
 unique_name_in_owner = true
 position = Vector2(0, -128)
 shape = SubResource("RectangleShape2D_wall")

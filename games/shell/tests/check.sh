@@ -14,11 +14,14 @@ if [[ -z "${GODOT:-}" ]]; then
   source "${ROOT}/scripts/godot_setup.sh"
 fi
 
+# The bot and the layout test run with --fixed-fps 60: every frame is a
+# sixtieth of a second of game time however long it took, so they go as
+# fast as the machine can, and the same way every time.
 "$GODOT" --headless --path "$GAME" --import
 "$GODOT" --headless --path "$GAME" --script res://tests/replay.gd | tee /tmp/shell_replay.log
 grep -q "REPLAY result=ok" /tmp/shell_replay.log
 bun "${GAME}/tests/verify_shell.ts"
-"$GODOT" --headless --path "$GAME" res://tests/bot.tscn | tee /tmp/shell_bot.log
+"$GODOT" --headless --fixed-fps 60 --path "$GAME" res://tests/bot.tscn | tee /tmp/shell_bot.log
 grep -q "BOT result=ok" /tmp/shell_bot.log
-"$GODOT" --headless --path "$GAME" res://tests/layout.tscn | tee /tmp/shell_layout.log
+"$GODOT" --headless --fixed-fps 60 --path "$GAME" res://tests/layout.tscn | tee /tmp/shell_layout.log
 grep -q "LAYOUT result=ok" /tmp/shell_layout.log

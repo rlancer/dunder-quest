@@ -16,7 +16,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fall"]
 size = Vector2(1800, 80)
 
-[node name="Level01" type="Node2D"]
+[node name="Level01" type="Node2D" unique_id=796365966]
 script = ExtResource("2_level")
 tileset_texture = ExtResource("3_tiles")
 music_stream = ExtResource("4_music")
@@ -27,39 +27,39 @@ emberseed_scene = ExtResource("8_seed")
 waygate_scene = ExtResource("9_gate")
 next_stage = ExtResource("12_next")
 
-[node name="Sky" type="CanvasLayer" parent="."]
+[node name="Sky" type="CanvasLayer" parent="." unique_id=1614962663]
 layer = -10
 
-[node name="ColorRect" type="ColorRect" parent="Sky"]
+[node name="ColorRect" type="ColorRect" parent="Sky" unique_id=599993796]
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.16, 0.18, 0.33, 1)
 
-[node name="Tiles" type="TileMapLayer" parent="."]
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=2020610455]
 unique_name_in_owner = true
 
-[node name="Spawn" type="Marker2D" parent="."]
-unique_name_in_owner = true
-position = Vector2(56, 214)
-
-[node name="Player" parent="." instance=ExtResource("1_player")]
+[node name="Spawn" type="Marker2D" parent="." unique_id=1953192651]
 unique_name_in_owner = true
 position = Vector2(56, 214)
 
-[node name="FallZone" type="Area2D" parent="."]
+[node name="Player" parent="." unique_id=715485971 instance=ExtResource("1_player")]
+unique_name_in_owner = true
+position = Vector2(56, 214)
+
+[node name="FallZone" type="Area2D" parent="." unique_id=1555529764]
 unique_name_in_owner = true
 position = Vector2(672, 336)
 collision_layer = 0
 collision_mask = 2
 
-[node name="FallShape" type="CollisionShape2D" parent="FallZone"]
+[node name="FallShape" type="CollisionShape2D" parent="FallZone" unique_id=490986346]
 unique_name_in_owner = true
 shape = SubResource("RectangleShape2D_fall")
 
-[node name="StageAudio" type="Node" parent="."]
+[node name="StageAudio" type="Node" parent="." unique_id=124654308]
 unique_name_in_owner = true
 script = ExtResource("11_audio")
 
-[node name="Hud" parent="." instance=ExtResource("10_hud")]
+[node name="Hud" parent="." unique_id=1198932080 instance=ExtResource("10_hud")]
 unique_name_in_owner = true

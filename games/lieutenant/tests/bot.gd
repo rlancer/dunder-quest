@@ -152,7 +152,7 @@ func _solve(id: int, index: int) -> bool:
 			_check(not scene.beat_ready(), "%s: ready before %s was found" % [name, id_needed])
 			var p := scene.prop(id_needed)
 			await walk_to(float(p.x))
-			await wait_until(func() -> bool: return not scene.notebook.just_closed(), 60)
+			await _notebook_settled()
 			await press(&"edit")
 			if not await wait_until(func() -> bool: return scene.found.has(id_needed) and scene.state == "free", FRAME_CAP):
 				_fail("%s: couldn't look at %s (state %s)" % [name, id_needed, scene.state])
@@ -160,8 +160,7 @@ func _solve(id: int, index: int) -> bool:
 			await moment("found %s" % id_needed)
 		_check(scene.beat_ready(), "%s: not ready with everything found" % name)
 		await walk_to(scene.suspect.position.x - 22.0)
-		# The scene ignores a press that lands as the notebook shuts.
-		await wait_until(func() -> bool: return not scene.notebook.just_closed(), 60)
+		await _notebook_settled()
 		await press(&"edit")
 		if not await wait_until(func() -> bool: return scene.notebook.is_open() and scene.notebook.mode == "edit", FRAME_CAP):
 			_fail("%s: the notebook never opened (state %s)" % [name, scene.state])
@@ -286,6 +285,14 @@ func _call(name: String, how: String = "") -> bool:
 func _frames(count: int) -> void:
 	for _i in count:
 		await get_tree().physics_frame
+
+
+## The scene ignores a press that lands as the notebook shuts. It times that
+## by the clock, not in frames, so this waits on the clock too: with
+## --fixed-fps the frames go by faster than the clock does.
+func _notebook_settled() -> void:
+	while scene.notebook.just_closed():
+		await _frames(1)
 
 
 func walk_to(x: float, limit: int = 900) -> void:

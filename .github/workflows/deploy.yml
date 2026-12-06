@@ -11,33 +11,122 @@ concurrency:
   group: deploy-${{ github.ref }}
   cancel-in-progress: true
 
+# With pipefail, so a step that pipes a failing command fails.
+defaults:
+  run:
+    shell: bash
+
 jobs:
+  # Picks the games whose checks this run needs: the ones a pull request
+  # touched, or all of them on a push (scripts/ci_checks.ts says why).
+  changes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      games: ${{ steps.pick.outputs.games }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /games/*/tests/check.sh
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+
+      - name: Test the script that picks
+        run: bun test scripts
+
+      - name: Pick the checks
+        id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: bun scripts/ci_checks.ts | tee -a "$GITHUB_OUTPUT"
+
+  # One game's check (games/<game>/tests/check.sh, whose first lines say
+  # what it holds the game to: the real Node, rustc, git, SQLite, RegExp,
+  # bash, HTTP server, Docker or Chrome, then its bot and its layout test).
+  # The games run side by side, each with only its own folder checked out.
+  check:
+    name: check (${{ matrix.game }})
+    needs: changes
+    if: needs.changes.outputs.games != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        game: ${{ fromJSON(needs.changes.outputs.games) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            scripts
+            games/${{ matrix.game }}
+
+      - name: Cache Godot
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/godot-web/Godot_v4.7.2-stable_linux.x86_64
+          key: godot-4.7.2-editor
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+
+      - name: Check ${{ matrix.game }}
+        run: bash "games/${{ matrix.game }}/tests/check.sh"
+
+  # Builds the site and every game, and deploys them: a pull request to
+  # dev.dunderquest.com straight away, without waiting for the checks, and
+  # a push to main to production once the checks have passed.
   deploy:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     permissions:
       contents: write
       pull-requests: write
+      actions: read
     env:
       CF_SEND_TELEMETRY: "false"
     steps:
       - uses: actions/checkout@v7
 
+      # The editor, shared with the checks, and the two sets of export
+      # templates, each in a cache of its own: the desktop ones are half a
+      # gigabyte, and most pull requests don't need them.
       - name: Cache Godot
         uses: actions/cache@v6
         with:
-          path: |
-            ~/.cache/godot-web
-            ~/.local/share/godot/export_templates
-          key: godot-4.7.2-templates-v2
+          path: ~/.cache/godot-web/Godot_v4.7.2-stable_linux.x86_64
+          key: godot-4.7.2-editor
 
-      - name: Check the Flatmates.js lesson cards
-        run: node games/flatmates/tests/verify_lessons.mjs
+      - name: Cache the web export templates
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.local/share/godot/export_templates/4.7.2.stable/web_*
+            ~/.local/share/godot/export_templates/4.7.2.stable/version.txt
+          key: godot-4.7.2-templates-web
 
       # The site build and its checks run on bun.
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.3
+
+      # A scene node without a stored id gets a random one on every export,
+      # which changes the game's .pck and sends it to Cloudflare, and to
+      # every player, again (scripts/scene_ids.ts).
+      - name: Check every scene's nodes have ids
+        run: bun scripts/scene_ids.ts --check
 
       # The site's browser code (site/static/**/*.ts) is TypeScript, compiled
       # by site/build.ts with Bun.build; this fails the build on a type error.
@@ -45,76 +134,25 @@ jobs:
         working-directory: site
         run: bun install --frozen-lockfile && bun run typecheck
 
+      # What Godot made of each game last time, kept under the game's git
+      # tree, so a game that hasn't changed isn't exported again
+      # (scripts/export_web.sh says why that's sound). The key changes when
+      # any game does; the newest cache is the starting point either way.
+      - name: Name the games' web exports
+        id: exports
+        run: echo "key=$(git rev-parse HEAD:games HEAD:scripts/godot_setup.sh | sha256sum | cut -c1-20)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache the games' web exports
+        uses: actions/cache@v6
+        with:
+          path: build/export-cache
+          key: web-exports-${{ steps.exports.outputs.key }}
+          restore-keys: web-exports-
+
       - name: Build the site and the browser games
         run: bash scripts/export_web.sh
-
-      # Plays every scene and compiles every plan, in every combination of
-      # its blanks, with the runner's rustc, to hold the in-game checker to it.
-      - name: Check Curb Your Oxidation against rustc
-        run: GODOT="$HOME/.cache/godot-web/Godot_v4.7.2-stable_linux.x86_64" bash games/curb/tests/check.sh
-
-      # Replays every room's solution, and a set of wrong turns, through the
-      # in-game Git and then through the runner's real git, and demands the same
-      # commit ids, files, conflicts and output. Then the bot plays every room.
-      - name: Check Prince of Versions against git
-        run: GODOT="$HOME/.cache/godot-web/Godot_v4.7.2-stable_linux.x86_64" bash games/prince/tests/check.sh
-
-      # Runs every question's solution, and every query the chips on its page
-      # can spell, through the in-game SQL engine and then through the real
-      # SQLite (bun's own), and demands the same rows, columns and errors.
-      # Then the bot plays the prologue and every case, and every screen is
-      # checked for text that breaks out of its panel.
-      - name: Check Just One More JOIN against SQLite
-        run: GODOT="$HOME/.cache/godot-web/Godot_v4.7.2-stable_linux.x86_64" bash games/lieutenant/tests/check.sh
-
-      # Runs every poster's solution, and every pattern shorter than it, through
-      # the game's regex engine and then through JavaScript's RegExp (bun's
-      # own), and demands the same matches and groups. Then the bot plays the
-      # prologue and every job, and every screen is checked for text that
-      # breaks out of its panel.
-      - name: Check The Good, the Bad and the Greedy against RegExp
-        run: GODOT="$HOME/.cache/godot-web/Godot_v4.7.2-stable_linux.x86_64" bash games/greedy/tests/check.sh
-
-      # Runs every ticket's solution, and every line shorter than it, through
-      # the game's shell and then through the runner's real bash and
-      # coreutils, and demands the same output, the same files and the same
-      # errors. Then the bot plays the prologue and every shift, and every
-      # screen is checked for text that breaks out of its panel.
-      - name: Check Yes, Shell! against bash
-        run: GODOT="$HOME/.cache/godot-web/Godot_v4.7.2-stable_linux.x86_64" bash games/shell/tests/check.sh
-
-      # Sends every request every scene's cards can make, every lesson card's
-      # and a set of probes at every counter, to the game's own HTTP, then to a
-      # real HTTP server (Bun.serve) with real fetch, and demands the same
-      # status, reason, headers, body and data left behind. Then the bot plays
-      # the prologue and every episode, and every screen is checked for text
-      # that breaks out of its panel.
-      - name: Check A Game About Nothing against a real HTTP server
-        run: GODOT="$HOME/.cache/godot-web/Godot_v4.7.2-stable_linux.x86_64" bash games/nothing/tests/check.sh
-
-      # Runs every line every scene's cards can make and every Dockerfile
-      # through the game's own Docker, then the ones worth asking about (the
-      # solutions, the lesson cards and every line a card away from them)
-      # through a real Docker daemon: a pinned Docker-in-Docker started on the
-      # runner's own Docker, so it's the same version on every run. It demands
-      # the same output, errors, exit codes and containers, volumes and
-      # networks left behind. Then the bot plays the prologue and every
-      # episode, and every screen is checked for text that breaks out of its
-      # panel.
-      - name: Check Docker Who against a real Docker
-        run: GODOT="$HOME/.cache/godot-web/Godot_v4.7.2-stable_linux.x86_64" bash games/who/tests/check.sh
-
-      # Lays out every card every room's chips can make, every lesson card's
-      # and every prologue page's room, and thousands of random flex and grid
-      # rooms, with the game's own CSS engine, then opens every one of them in
-      # a real headless Chrome and demands the same box for every piece. Then
-      # the bot plays the prologue and every build, and every screen is
-      # checked for text that breaks out of its panel.
-      - name: Check Grid Designs against a real Chrome
-        run: GODOT="$HOME/.cache/godot-web/Godot_v4.7.2-stable_linux.x86_64" bash games/grid/tests/check.sh
-
-      - name: Export the desktop builds
-        run: bash scripts/export_desktop.sh
+        env:
+          EXPORT_CACHE: ${{ github.workspace }}/build/export-cache
 
       - name: Install the deploy CLI
         working-directory: deploy
@@ -126,14 +164,10 @@ jobs:
         working-directory: deploy
         run: bun test test
 
-      - name: Check the build
-        if: github.event_name == 'pull_request'
-        working-directory: deploy
-        run: npx --no-install cf deploy --mode ${{ github.base_ref == 'main' && 'production' || 'dev' }} --dry-run
-
       # Every push to a PR also goes to dev.dunderquest.com, so it can be tried
       # before merging. There's one dev site, so the latest push to any PR
-      # wins. PRs from forks get no secrets, so they stop at the check above.
+      # wins. PRs from forks get no secrets, so they skip this and stop at the
+      # check below.
       - name: Deploy the PR to dev
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         working-directory: deploy
@@ -154,6 +188,20 @@ jobs:
         run: |
           gh pr comment "$PR" --edit-last --create-if-none --body "Deployed \`${HEAD_SHA::7}\` to **https://dev.dunderquest.com/**. It's one dev site for every PR, so a later push to another PR replaces it."
 
+      # What a merge would deploy, built for production and not sent.
+      - name: Check the build
+        if: github.event_name == 'pull_request'
+        working-directory: deploy
+        run: npx --no-install cf deploy --mode ${{ github.base_ref == 'main' && 'production' || 'dev' }} --dry-run
+
+      # A push deploys only once every game's check has passed. They run
+      # beside this job (the check jobs above), so by now they're usually done.
+      - name: Wait for the games' checks
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bun scripts/ci_checks.ts --wait
+
       - name: Deploy dev
         if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
         working-directory: deploy
@@ -169,6 +217,30 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      # Dunder Quest's desktop builds: on a push, to publish below, and on a
+      # pull request that touched the game or the scripts, to see they export.
+      # After the deploys, so the site never waits on them.
+      - name: See whether the desktop builds are needed
+        id: needs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: bun scripts/ci_checks.ts | tee -a "$GITHUB_OUTPUT"
+
+      - name: Cache the desktop export templates
+        if: steps.needs.outputs.desktop == 'true'
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.local/share/godot/export_templates/4.7.2.stable/windows_*
+            ~/.local/share/godot/export_templates/4.7.2.stable/linux_*
+            ~/.local/share/godot/export_templates/4.7.2.stable/macos.zip
+          key: godot-4.7.2-templates-desktop
+
+      - name: Export the desktop builds
+        if: steps.needs.outputs.desktop == 'true'
+        run: bash scripts/export_desktop.sh
 
       - name: Install the stats app
         working-directory: stats

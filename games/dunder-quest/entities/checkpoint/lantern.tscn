@@ -20,23 +20,23 @@ blend_mode = 1
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_zone"]
 size = Vector2(16, 64)
 
-[node name="Lantern" type="Area2D"]
+[node name="Lantern" type="Area2D" unique_id=1147735060]
 z_index = 1
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_script")
 light_sound = ExtResource("2_sound")
 
-[node name="Glow" type="Sprite2D" parent="."]
+[node name="Glow" type="Sprite2D" parent="." unique_id=1465015728]
 unique_name_in_owner = true
 visible = false
 material = SubResource("CanvasItemMaterial_add")
 position = Vector2(0, -22)
 texture = SubResource("GradientTexture2D_glow")
 
-[node name="Sprite" type="Sprite2D" parent="."]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1339151439]
 unique_name_in_owner = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=796427868]
 position = Vector2(0, -32)
 shape = SubResource("RectangleShape2D_zone")

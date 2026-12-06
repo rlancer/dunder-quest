@@ -15,7 +15,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fall"]
 size = Vector2(2880, 80)
 
-[node name="Level06" type="Node2D"]
+[node name="Level06" type="Node2D" unique_id=1259796807]
 script = ExtResource("2_level")
 tileset_texture = ExtResource("3_tiles")
 music_stream = ExtResource("4_music")
@@ -25,30 +25,30 @@ clay_brick_scene = ExtResource("7_clay")
 emberseed_scene = ExtResource("8_seed")
 waygate_scene = ExtResource("9_gate")
 
-[node name="Tiles" type="TileMapLayer" parent="."]
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=84088783]
 unique_name_in_owner = true
 
-[node name="Spawn" type="Marker2D" parent="."]
-unique_name_in_owner = true
-position = Vector2(56, 214)
-
-[node name="Player" parent="." instance=ExtResource("1_player")]
+[node name="Spawn" type="Marker2D" parent="." unique_id=152591507]
 unique_name_in_owner = true
 position = Vector2(56, 214)
 
-[node name="FallZone" type="Area2D" parent="."]
+[node name="Player" parent="." unique_id=1332271571 instance=ExtResource("1_player")]
+unique_name_in_owner = true
+position = Vector2(56, 214)
+
+[node name="FallZone" type="Area2D" parent="." unique_id=558790737]
 unique_name_in_owner = true
 position = Vector2(1200, 336)
 collision_layer = 0
 collision_mask = 2
 
-[node name="FallShape" type="CollisionShape2D" parent="FallZone"]
+[node name="FallShape" type="CollisionShape2D" parent="FallZone" unique_id=1166057548]
 unique_name_in_owner = true
 shape = SubResource("RectangleShape2D_fall")
 
-[node name="StageAudio" type="Node" parent="."]
+[node name="StageAudio" type="Node" parent="." unique_id=1715476608]
 unique_name_in_owner = true
 script = ExtResource("11_audio")
 
-[node name="Hud" parent="." instance=ExtResource("10_hud")]
+[node name="Hud" parent="." unique_id=1850562035 instance=ExtResource("10_hud")]
 unique_name_in_owner = true

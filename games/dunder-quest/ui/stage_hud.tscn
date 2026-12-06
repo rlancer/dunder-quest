@@ -15,12 +15,12 @@ corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 anti_aliasing = false
 
-[node name="Hud" type="CanvasLayer"]
+[node name="Hud" type="CanvasLayer" unique_id=1317887889]
 process_mode = 3
 layer = 10
 script = ExtResource("1_hud")
 
-[node name="Title" type="Label" parent="."]
+[node name="Title" type="Label" parent="." unique_id=238390230]
 unique_name_in_owner = true
 offset_left = 8.0
 offset_top = 3.0
@@ -32,7 +32,7 @@ theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 13
 text = "Shrubbery Wood"
 
-[node name="SeedChip" type="PanelContainer" parent="."]
+[node name="SeedChip" type="PanelContainer" parent="." unique_id=1790519047]
 offset_left = 6.0
 offset_top = 20.0
 offset_right = 60.0
@@ -40,12 +40,12 @@ offset_bottom = 36.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_chip")
 
-[node name="Row" type="HBoxContainer" parent="SeedChip"]
+[node name="Row" type="HBoxContainer" parent="SeedChip" unique_id=1327791894]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 3
 
-[node name="SeedIcon" type="TextureRect" parent="SeedChip/Row"]
+[node name="SeedIcon" type="TextureRect" parent="SeedChip/Row" unique_id=106546647]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
@@ -53,7 +53,7 @@ mouse_filter = 2
 texture = ExtResource("2_seed")
 stretch_mode = 3
 
-[node name="SeedCount" type="Label" parent="SeedChip/Row"]
+[node name="SeedCount" type="Label" parent="SeedChip/Row" unique_id=202163621]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
@@ -62,7 +62,7 @@ theme_override_constants/outline_size = 2
 theme_override_font_sizes/font_size = 13
 text = "0/0"
 
-[node name="Clock" type="Label" parent="."]
+[node name="Clock" type="Label" parent="." unique_id=460868911]
 unique_name_in_owner = true
 anchors_preset = 5
 anchor_left = 0.5
@@ -78,7 +78,7 @@ theme_override_font_sizes/font_size = 13
 text = "0:00.0"
 horizontal_alignment = 1
 
-[node name="Falls" type="Label" parent="."]
+[node name="Falls" type="Label" parent="." unique_id=926949442]
 unique_name_in_owner = true
 anchors_preset = 5
 anchor_left = 0.5
@@ -93,7 +93,7 @@ theme_override_constants/outline_size = 2
 theme_override_font_sizes/font_size = 10
 horizontal_alignment = 1
 
-[node name="MapButton" type="Button" parent="."]
+[node name="MapButton" type="Button" parent="." unique_id=265803441]
 unique_name_in_owner = true
 anchors_preset = 1
 anchor_left = 1.0
@@ -107,7 +107,7 @@ focus_mode = 0
 theme_override_font_sizes/font_size = 10
 text = "Pause [Esc]"
 
-[node name="Hint" type="Label" parent="."]
+[node name="Hint" type="Label" parent="." unique_id=1491541729]
 unique_name_in_owner = true
 anchors_preset = 2
 anchor_top = 1.0
@@ -122,7 +122,7 @@ theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 10
 text = "Move A/D  Jump Space  Pause Esc"
 
-[node name="PausePanel" type="Control" parent="."]
+[node name="PausePanel" type="Control" parent="." unique_id=212706278]
 unique_name_in_owner = true
 visible = false
 layout_mode = 3
@@ -132,7 +132,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Dim" type="ColorRect" parent="PausePanel"]
+[node name="Dim" type="ColorRect" parent="PausePanel" unique_id=328203057]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -140,22 +140,22 @@ anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.04, 0.02, 0.07, 0.6)
 
-[node name="Center" type="CenterContainer" parent="PausePanel"]
+[node name="Center" type="CenterContainer" parent="PausePanel" unique_id=1872678216]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="Box" type="PanelContainer" parent="PausePanel/Center"]
+[node name="Box" type="PanelContainer" parent="PausePanel/Center" unique_id=1671960864]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 
-[node name="Items" type="VBoxContainer" parent="PausePanel/Center/Box"]
+[node name="Items" type="VBoxContainer" parent="PausePanel/Center/Box" unique_id=1759676610]
 layout_mode = 2
 theme_override_constants/separation = 5
 
-[node name="PauseTitle" type="Label" parent="PausePanel/Center/Box/Items"]
+[node name="PauseTitle" type="Label" parent="PausePanel/Center/Box/Items" unique_id=164755830]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.84, 0.46, 1)
 theme_override_constants/outline_size = 3
@@ -163,29 +163,29 @@ theme_override_font_sizes/font_size = 16
 text = "Paused"
 horizontal_alignment = 1
 
-[node name="PauseStats" type="Label" parent="PausePanel/Center/Box/Items"]
+[node name="PauseStats" type="Label" parent="PausePanel/Center/Box/Items" unique_id=1973479095]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.78, 0.74, 0.86, 1)
 theme_override_font_sizes/font_size = 10
 horizontal_alignment = 1
 
-[node name="ResumeButton" type="Button" parent="PausePanel/Center/Box/Items"]
+[node name="ResumeButton" type="Button" parent="PausePanel/Center/Box/Items" unique_id=333909792]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Resume"
 
-[node name="RestartButton" type="Button" parent="PausePanel/Center/Box/Items"]
+[node name="RestartButton" type="Button" parent="PausePanel/Center/Box/Items" unique_id=1522087696]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Restart stage"
 
-[node name="QuitButton" type="Button" parent="PausePanel/Center/Box/Items"]
+[node name="QuitButton" type="Button" parent="PausePanel/Center/Box/Items" unique_id=17346028]
 unique_name_in_owner = true
 layout_mode = 2
 text = "World map"
 
-[node name="ClearPanel" type="Control" parent="."]
+[node name="ClearPanel" type="Control" parent="." unique_id=592638133]
 unique_name_in_owner = true
 visible = false
 layout_mode = 3
@@ -196,7 +196,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Dim" type="ColorRect" parent="ClearPanel"]
+[node name="Dim" type="ColorRect" parent="ClearPanel" unique_id=1904248991]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -204,23 +204,23 @@ anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.05, 0.03, 0.08, 0.55)
 
-[node name="Center" type="CenterContainer" parent="ClearPanel"]
+[node name="Center" type="CenterContainer" parent="ClearPanel" unique_id=685083364]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="Box" type="PanelContainer" parent="ClearPanel/Center"]
+[node name="Box" type="PanelContainer" parent="ClearPanel/Center" unique_id=1794467365]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(190, 0)
 layout_mode = 2
 
-[node name="Copy" type="VBoxContainer" parent="ClearPanel/Center/Box"]
+[node name="Copy" type="VBoxContainer" parent="ClearPanel/Center/Box" unique_id=1913568981]
 layout_mode = 2
 theme_override_constants/separation = 3
 
-[node name="Headline" type="Label" parent="ClearPanel/Center/Box/Copy"]
+[node name="Headline" type="Label" parent="ClearPanel/Center/Box/Copy" unique_id=1287950890]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.86, 0.5, 1)
@@ -229,7 +229,7 @@ theme_override_font_sizes/font_size = 26
 text = "Stage clear"
 horizontal_alignment = 1
 
-[node name="Subhead" type="Label" parent="ClearPanel/Center/Box/Copy"]
+[node name="Subhead" type="Label" parent="ClearPanel/Center/Box/Copy" unique_id=1850495804]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7, 0.92, 0.86, 1)
@@ -237,13 +237,13 @@ theme_override_font_sizes/font_size = 13
 text = "The Cheese Shoppe awaits"
 horizontal_alignment = 1
 
-[node name="Rule" type="ColorRect" parent="ClearPanel/Center/Box/Copy"]
+[node name="Rule" type="ColorRect" parent="ClearPanel/Center/Box/Copy" unique_id=1764912344]
 custom_minimum_size = Vector2(0, 1)
 layout_mode = 2
 mouse_filter = 2
 color = Color(0.78, 0.5, 0.26, 0.6)
 
-[node name="Stats" type="GridContainer" parent="ClearPanel/Center/Box/Copy"]
+[node name="Stats" type="GridContainer" parent="ClearPanel/Center/Box/Copy" unique_id=1295145239]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
@@ -251,7 +251,7 @@ theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 0
 columns = 2
 
-[node name="Best" type="Label" parent="ClearPanel/Center/Box/Copy"]
+[node name="Best" type="Label" parent="ClearPanel/Center/Box/Copy" unique_id=48739931]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -261,7 +261,7 @@ theme_override_font_sizes/font_size = 13
 text = "New best time!"
 horizontal_alignment = 1
 
-[node name="ContinueHint" type="Label" parent="ClearPanel/Center/Box/Copy"]
+[node name="ContinueHint" type="Label" parent="ClearPanel/Center/Box/Copy" unique_id=1605416860]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.8, 0.78, 0.9, 1)
@@ -269,14 +269,14 @@ theme_override_font_sizes/font_size = 10
 text = "Press Jump to continue"
 horizontal_alignment = 1
 
-[node name="ClearMapButton" type="Button" parent="ClearPanel/Center/Box/Copy"]
+[node name="ClearMapButton" type="Button" parent="ClearPanel/Center/Box/Copy" unique_id=11834327]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Return to map"
 
-[node name="Fade" type="ColorRect" parent="."]
+[node name="Fade" type="ColorRect" parent="." unique_id=645197842]
 unique_name_in_owner = true
 anchors_preset = 15
 anchor_right = 1.0

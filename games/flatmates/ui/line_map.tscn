@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://ui/line_map.gd" id="1_map"]
 
-[node name="LineMap" type="Control"]
+[node name="LineMap" type="Control" unique_id=425527207]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
