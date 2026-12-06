@@ -115,3 +115,61 @@ body.jj { margin: 0; background: var(--ink); color: var(--paper); font: 1.0625re
 .jj .trailer-play::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-35%, -50%); border-style: solid; border-width: 14px 0 14px 24px; border-color: transparent transparent transparent var(--ink); }
 .jj .trailer:hover .trailer-play, .jj .trailer:focus-visible .trailer-play { background: var(--cream); }
 .jj .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* The page's playthings (static/fun/lieutenant.ts): a flashlight that finds
+   clues on the floor, a cloud that rains when clicked, the Lieutenant and Null
+   on the floor above the footer, and the Lieutenant's turn at the door. All
+   behind the text or in the gaps; under reduced motion the two stand still
+   and nothing else shows. */
+
+/* The flashlight's pool, and the clues only it shows. */
+.jj-torchlight, .jj-clues { opacity: 0; transition: opacity 0.4s; }
+.jj-lit .jj-torchlight, .jj-lit .jj-clues { opacity: 1; }
+.jj-torchlight { background: radial-gradient(circle 170px at var(--x) var(--y), rgba(252, 230, 173, 0.15), rgba(252, 230, 173, 0.05) 60%, rgba(252, 230, 173, 0) 100%); }
+.jj-clues { background-repeat: repeat; image-rendering: pixelated;
+  mask-image: radial-gradient(circle 140px at var(--x) var(--y), #000 35%, transparent 100%); }
+.jj-rain canvas { display: block; }
+
+/* The cloud, drifting along the top of the hero. */
+.jj .jj-hero { position: relative; }
+.jj-cloud { --w: clamp(40px, 5.5vw, 80px); position: absolute; top: clamp(6px, 1.4vw, 20px); left: 4%; width: var(--w); height: calc(var(--w) * 0.4);
+  background: 0 0 / 100% 100% no-repeat; image-rendering: pixelated; cursor: pointer; animation: jj-drift 140s ease-in-out infinite alternate; }
+.jj-cloud:hover { filter: brightness(1.25); }
+.jj-cloud.is-raining { animation-play-state: paused; }
+@keyframes jj-drift { to { left: calc(96% - var(--w)); } }
+
+/* The floor above the footer: the Lieutenant (half the game's size) with his cigar, and Null. */
+.jj .jj-foot { position: relative; }
+.jj-lane { position: absolute; bottom: calc(100% + 2px); left: 50%; translate: -50% 0; width: min(1100px, 100%); height: 70px; pointer-events: none; }
+.jj-lane .jj-lt, .jj-null { position: absolute; bottom: 0; background-repeat: no-repeat; image-rendering: pixelated; }
+.jj-lt { --f: 32px; right: 16%; width: 32px; height: 64px; background-size: 320px 64px; scale: -1 1;
+  transition: translate 0.9s linear; animation: jj-cigar 11s step-end infinite; }
+.jj-null { left: 0; width: 40px; height: 24px; background-size: 200px 24px; translate: calc(min(1100px, 100vw) * 0.66) 0; }
+.jj-null.is-walking { animation: jj-sniff 0.6s steps(4) infinite; }
+@keyframes jj-sniff { from { background-position-x: -40px; } to { background-position-x: -200px; } }
+@keyframes jj-cigar { 0% { background-position-x: 0; } 72% { background-position-x: calc(var(--f) * -2); } 84% { background-position-x: 0; } }
+
+/* Smoke from the cigar, a puff at a time. */
+.jj-lt b { position: absolute; left: 21px; top: 17px; width: 3px; height: 3px; background: #ddd3c2; opacity: 0; animation: jj-smoke 4.5s ease-out infinite; }
+.jj-lt b:nth-child(2) { animation-delay: 1.5s; }
+.jj-lt b:nth-child(3) { animation-delay: 3s; }
+@keyframes jj-smoke { 0% { opacity: 0; translate: 0 0; scale: 1; } 10% { opacity: 0.45; } 50% { translate: -4px -16px; scale: 1.6; } 100% { opacity: 0; translate: 3px -34px; scale: 2.2; } }
+
+/* The turn at the door: a few steps away, then round again, a finger up. */
+.jj-lt.is-leaving { scale: 1 1; translate: 24px 0; animation: jj-walk 0.9s steps(6) infinite; }
+.jj-lt.is-asking { translate: 24px 0; animation: none; background-position-x: calc(var(--f) * -3); }
+.jj-lt.is-returning { translate: 0 0; animation: jj-walk 0.9s steps(6) infinite; }
+@keyframes jj-walk { from { background-position-x: calc(var(--f) * -4); } to { background-position-x: calc(var(--f) * -10); } }
+.jj-lt.is-leaving b, .jj-lt.is-asking b, .jj-lt.is-returning b { display: none; }
+.jj-say { position: absolute; right: calc(16% + 44px); bottom: 34px; max-width: 200px; padding: 5px 9px; font: 600 0.8rem/1.3 var(--body);
+  color: #24243d; background: #fbf3d9; border: 1px solid #c9b98c; opacity: 0; translate: 0 4px; transition: opacity 0.25s, translate 0.25s; }
+.jj-say.is-on { opacity: 1; translate: 0 0; }
+
+/* When the floor is off screen, he turns round in the right-hand margin instead (only where there's room for him). */
+.jj-door { opacity: 0; transition: opacity 0.4s; }
+.jj-door.is-in { opacity: 1; }
+.jj-door .jj-lt.is-big { --f: 64px; position: absolute; right: 44px; top: 128px; width: 64px; height: 128px; background-size: 640px 128px; animation: none; }
+.jj-door .jj-say { right: 16px; bottom: auto; top: 66px; max-width: 136px; }
+
+@media (prefers-reduced-motion: reduce) { .jj-cloud, .jj-lt, .jj-lt b { animation: none; } .jj-lt b { display: none; } .jj-cloud { cursor: default; } .jj-cloud:hover { filter: none; } }
+.jj-door .jj-lt.is-big.is-leaving, .jj-door .jj-lt.is-big.is-returning { animation: jj-walk 0.9s steps(6) infinite; }

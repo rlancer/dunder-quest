@@ -3045,6 +3045,7 @@ ${body}
 </footer>
 <script src="${prefix}static/laptop.js"></script>
 <script src="${prefix}static/trailer.js"></script>
+<script src="${prefix}static/fun/flatmates.js" defer></script>
 ${RESUME_JS}
 </body>
 </html>
@@ -3377,6 +3378,7 @@ ${body}
 </footer>
 <script src="${prefix}static/pad.js"></script>
 <script src="${prefix}static/trailer.js"></script>
+<script src="${prefix}static/fun/curb.js" defer></script>
 ${RESUME_JS}
 </body>
 </html>
@@ -3537,7 +3539,8 @@ ${body}
   <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/prince">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-prince">Dunder Club</a> · <a href="${prefix}feedback/?game=prince">Feedback</a></p>
 </footer>
 ${PRINCE_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>
-` : ""}${RESUME_JS}
+` : ""}<script src="${prefix}static/fun/prince.js" defer></script>
+${RESUME_JS}
 </body>
 </html>
 `;
@@ -3715,6 +3718,7 @@ ${body}
   <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/lieutenant">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-lieutenant">Dunder Club</a> · <a href="${prefix}feedback/?game=lieutenant">Feedback</a></p>
 </footer>
 ${JOIN_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>` : ""}
+<script src="${prefix}static/fun/lieutenant.js" defer></script>
 ${RESUME_JS}
 </body>
 </html>
@@ -3952,6 +3956,7 @@ ${body}
   <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/greedy">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-greedy">Dunder Club</a> · <a href="${prefix}feedback/?game=greedy">Feedback</a></p>
 </footer>
 ${GREEDY_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>` : ""}
+<script src="${prefix}static/fun/greedy.js" defer></script>
 ${RESUME_JS}
 </body>
 </html>
@@ -4155,6 +4160,7 @@ ${body}
   <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${prefix}nothing/">A Game About Nothing, the HTTP game</a> · <a href="${prefix}who/">Docker Who, the Docker game</a> · <a href="${prefix}grid/">Grid Designs, the CSS game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/shell">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-shell">Dunder Club</a> · <a href="${prefix}feedback/?game=shell">Feedback</a></p>
 </footer>
 ${SHELL_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>` : ""}
+<script src="${prefix}static/fun/shell.js" defer></script>
 ${RESUME_JS}
 </body>
 </html>
@@ -4361,6 +4367,7 @@ ${body}
   <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${prefix}shell/">Yes, Shell!, the shell game</a> · <a href="${prefix}who/">Docker Who, the Docker game</a> · <a href="${prefix}grid/">Grid Designs, the CSS game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/nothing">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-nothing">Dunder Club</a> · <a href="${prefix}feedback/?game=nothing">Feedback</a></p>
 </footer>
 ${NOTHING_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>` : ""}
+<script src="${prefix}static/fun/nothing.js" defer></script>
 ${RESUME_JS}
 </body>
 </html>
@@ -4565,6 +4572,7 @@ ${body}
   <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${prefix}shell/">Yes, Shell!, the shell game</a> · <a href="${prefix}nothing/">A Game About Nothing, the HTTP game</a> · <a href="${prefix}grid/">Grid Designs, the CSS game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/who">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-who">Dunder Club</a> · <a href="${prefix}feedback/?game=who">Feedback</a></p>
 </footer>
 ${WHO_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>` : ""}
+<script src="${prefix}static/fun/who.js" defer></script>
 ${RESUME_JS}
 </body>
 </html>
@@ -4826,6 +4834,7 @@ ${body}
   <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${prefix}shell/">Yes, Shell!, the shell game</a> · <a href="${prefix}nothing/">A Game About Nothing, the HTTP game</a> · <a href="${prefix}who/">Docker Who, the Docker game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/grid">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-grid">Dunder Club</a> · <a href="${prefix}feedback/?game=grid">Feedback</a></p>
 </footer>
 ${GRID_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>` : ""}
+<script src="${prefix}static/fun/grid.js" defer></script>
 ${RESUME_JS}
 </body>
 </html>
@@ -4849,7 +4858,8 @@ async function buildScripts(statics: string): Promise<void> {
       entrypoints: ts("social"), root: dir, outdir: statics, target: "browser", format: "esm", splitting: true,
       naming: { entry: "[dir]/[name].[ext]", chunk: "social/chunk-[hash].[ext]" },
     }),
-    Bun.build({ entrypoints: ts("."), root: dir, outdir: statics, target: "browser", format: "iife", naming: "[dir]/[name].[ext]" }),
+    // The game pages' playthings (static/fun/<game>.ts) are page scripts too; what they share is in fun/shared/.
+    Bun.build({ entrypoints: [...ts("."), ...ts("fun")], root: dir, outdir: statics, target: "browser", format: "iife", naming: "[dir]/[name].[ext]" }),
   ];
   for (const result of await Promise.all(builds)) {
     if (!result.success) throw new AggregateError(result.logs, "Couldn't compile the browser code in site/static");

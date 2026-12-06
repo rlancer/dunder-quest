@@ -170,3 +170,75 @@ body.dw { margin: 0; color: var(--paper); font: 1.0625rem/1.6 var(--body);
 /* The foot */
 .dw-foot { border-top: 3px solid var(--gold); margin-top: 32px; padding: 28px var(--gutter) 40px; text-align: center; color: var(--dim); font-size: 0.95rem; background: var(--wood); }
 .dw-foot p { max-width: 60em; margin: 0 auto 8px; }
+
+/* The page's playthings (static/fun/who.ts): stars over the top that lean with
+   a mouse, a container craned in wherever you click on nothing, and the quay
+   over the footer, with its stacks, a Pruner and Pid. All decoration, and still
+   for anybody who has asked for less motion. */
+.dwf-sky { position: absolute; top: 0; left: 0; right: 0; height: 760px; z-index: -1; overflow: hidden; pointer-events: none;
+  mask-image: linear-gradient(#000 55%, transparent), linear-gradient(#000, #000); mask-repeat: no-repeat;
+  mask-position: 0 0, var(--hole, 0 0); mask-size: 100% 100%, var(--hole-size, 0 0); mask-composite: subtract; }
+.dwf-sky i { position: absolute; inset: -40px; background-size: 400px 280px;
+  translate: calc(var(--lx, 0) * var(--d)) calc(var(--ly, 0) * var(--d) * 0.6); transition: translate 0.9s ease-out; }
+.dwf-sky .is-twinkle { animation: dwf-twinkle 3.4s ease-in-out infinite alternate paused; }
+.dwf-sky.is-live .is-twinkle { animation-play-state: running; }
+@keyframes dwf-twinkle { from { opacity: 1; } to { opacity: 0.25; } }
+
+.dwf-drop { position: fixed; width: 60px; height: 54px; translate: -50% -50%; animation: dwf-drop 3s both; }
+.dwf-drop::before { content: ""; position: absolute; left: -4px; right: -4px; top: -5px; height: 4px; background: #8fa3c4; }
+.dwf-drop::after { content: ""; position: absolute; left: 29px; bottom: calc(100% + 5px); width: 2px; height: calc(var(--y) + 120px); background: #8fa3c4; }
+.dwf-shut, .dwf-open { position: absolute; inset: 0; background: var(--shut); }
+.dwf-open { background: var(--open); opacity: 0; box-shadow: 0 0 26px 8px rgba(255, 219, 115, 0.35); animation: dwf-doors 3s step-end both; }
+.dwf-id { position: absolute; left: 50%; top: calc(100% + 8px); translate: -50% 0; padding: 1px 6px; white-space: nowrap;
+  font: 400 1.15rem/1.1 var(--mono); color: #7aeb99; background: var(--term); border: 1px solid var(--line); opacity: 0; animation: dwf-doors 3s step-end both; }
+@keyframes dwf-drop {
+  0% { transform: translateY(calc(-1 * var(--y) - 100px)); animation-timing-function: cubic-bezier(0.3, 0.6, 0.5, 1); }
+  22% { transform: translateY(0); animation-timing-function: ease-out; }
+  25% { transform: translateY(-4px); animation-timing-function: ease-in; }
+  28% { transform: translateY(0); }
+  76% { transform: translateY(0); animation-timing-function: ease-in; }
+  100% { transform: translateY(calc(-1 * var(--y) - 100px)); }
+}
+@keyframes dwf-doors { 0% { opacity: 0; } 32% { opacity: 1; } 72% { opacity: 0; } }
+.dwf-drop.is-still { animation: dwf-hold 1.8s step-end both; }
+.dwf-drop.is-still::before, .dwf-drop.is-still::after { display: none; }
+.dwf-drop.is-still .dwf-open, .dwf-drop.is-still .dwf-id { animation: none; opacity: 1; }
+@keyframes dwf-hold { 100% { opacity: 0; } }
+
+.dwf-quay { position: relative; height: 124px; margin-top: 32px; overflow: hidden;
+  background: linear-gradient(#1c2638, #1c2638) bottom / 100% 10px no-repeat; }
+.dwf-quay + .dw-foot { margin-top: 0; }
+.dwf-yard { position: relative; max-width: 1100px; height: 100%; margin: 0 auto; }
+.dwf-can { position: absolute; width: 80px; height: 32px; background-repeat: no-repeat; cursor: pointer;
+  transition: bottom 0.3s cubic-bezier(0.5, 0, 1, 1), filter 0.3s; }
+.dwf-can i { position: absolute; left: 7px; top: 7px; width: 6px; height: 6px; background: #7aeb99; box-shadow: 0 0 6px #7aeb99; }
+.dwf-can em { position: absolute; left: 16px; right: 14px; top: 7px; font: normal 1rem/1 var(--mono); color: rgba(242, 240, 224, 0.85);
+  text-align: center; overflow: hidden; white-space: nowrap; text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5); }
+.dwf-can.is-exited { filter: saturate(0.25) brightness(0.7); }
+.dwf-can.is-exited i { background: #5a6475; box-shadow: none; }
+.dwf-can.is-new { animation: dwf-lower 1s ease-out; }
+.dwf-can.is-new::before { content: ""; position: absolute; left: 39px; bottom: 100%; width: 2px; height: 160px; background: #8fa3c4; }
+.dwf-can.is-pruned { transition: scale 0.4s ease-in, opacity 0.4s ease-in; scale: 1 0; opacity: 0; transform-origin: bottom; }
+@keyframes dwf-lower { from { translate: 0 -160px; } }
+
+.dwf-pruner, .dwf-pid { position: absolute; left: 0; bottom: 4px; }
+.dwf-pruner { width: 64px; height: 56px; }
+.dwf-pruner > i { position: absolute; inset: 0; background: var(--pruner) 0 0 / 192px 56px no-repeat; }
+.dwf-pruner.is-driving > i { animation: dwf-roll 0.3s steps(2) infinite; }
+.dwf-pruner.is-snip > i { animation: none; background-position: -128px 0; }
+@keyframes dwf-roll { from { background-position: 0 0; } to { background-position: -128px 0; } }
+.dwf-pid { width: 44px; height: 34px; cursor: pointer; }
+.dwf-pid > i { position: absolute; inset: 0; background: var(--pid) 0 0 / 132px 34px no-repeat; }
+.dwf-pid.is-moving > i { animation: dwf-trot 0.28s steps(2) infinite; }
+@keyframes dwf-trot { from { background-position: -44px 0; } to { background-position: -132px 0; } }
+.dwf-yard b { position: absolute; bottom: calc(100% + 6px); left: 0; padding: 2px 7px; white-space: nowrap; pointer-events: none;
+  font: 400 1.2rem/1 var(--mono); color: var(--wood); background: var(--parchment); border: 2px solid var(--wood); opacity: 0; transition: opacity 0.15s; }
+.dwf-yard b.is-on { opacity: 1; }
+.dwf-yard b.is-right { left: auto; right: 0; }
+.dwf-pruner b { left: -10px; font: 400 1rem/1.2 var(--display); background: var(--gold); letter-spacing: 0.04em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dwf-sky i { transition: none; translate: none; }
+  .dwf-sky .is-twinkle { animation: none; }
+  .dwf-can { transition: none; }
+}

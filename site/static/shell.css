@@ -162,3 +162,83 @@ body.ys { margin: 0; color: var(--paper); font: 1.0625rem/1.6 var(--body);
 .ys .trailer-play { position: absolute; left: 50%; top: 50%; width: 88px; height: 62px; transform: translate(-50%, -50%); background: var(--gold); box-shadow: 0 5px 0 #8a5a14; }
 .ys .trailer-play::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-35%, -50%); border-style: solid; border-width: 14px 0 14px 24px; border-color: transparent transparent transparent var(--night); }
 .ys .trailer:hover .trailer-play, .ys .trailer:focus-visible .trailer-play { background: var(--sunset); }
+
+/* Playthings (static/fun/shell.ts): a bit of the line, in a strip of its own
+   under the hero, so nothing in it can cover the page. A ticket printer that
+   prints real shell onto the rail when clicked (and now and then on its own),
+   somebody calling back, and pans that flare under a passing mouse and toss
+   when clicked. The script draws the pixel art and hands it over as --ysf-*
+   images. */
+.ysf { position: relative; height: 170px; overflow: hidden; --counter: 24px; user-select: none; -webkit-user-select: none; }
+.ysf i { position: absolute; display: block; }
+.ysf-wall { position: absolute; inset: 0; background: var(--ysf-tiles) 0 0 / 48px 48px;
+  -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%); }
+.ysf-wall::after { content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 22% 80% at 88% 100%, rgba(245, 158, 46, 0.28), rgba(245, 158, 46, 0) 75%); }
+.ysf-in { position: absolute; top: 0; bottom: var(--counter); left: 0; right: 0; margin: 0 auto; width: min(100% - 32px, 1368px); }
+.ysf-counter { position: absolute; left: 0; right: 0; bottom: 0; height: var(--counter);
+  background: linear-gradient(#e3e8ee 0 2px, #9aa3ad 2px 5px, #6b7480 5px 12px, #46505c 12px); }
+.ysf-rail { top: 14px; height: 6px; background: linear-gradient(#e3e8ee 0 2px, #8b939c 2px 4px, #4a535e 4px); }
+.ysf-rail::before, .ysf-rail::after { content: ""; position: absolute; top: -8px; width: 4px; height: 8px; background: #4a535e; }
+.ysf-rail::before { left: 4px; }
+.ysf-rail::after { right: 4px; }
+.ysf-printer { left: 0; bottom: 0; width: 78px; height: 63px; background: var(--ysf-printer) center / 100% 100%;
+  pointer-events: auto; cursor: pointer; z-index: 2; }
+.ysf-printer:hover { filter: brightness(1.12); }
+.ysf-printer.is-printing { animation: ysf-chatter 0.1s steps(2) 7; }
+.ysf-ticket { left: 0; top: 22px; width: calc(23ch + 14px); padding: 9px 7px 12px; white-space: pre; z-index: 1;
+  font: 18px/1.05 var(--mono); color: var(--wood); background: var(--parchment); transform-origin: 50% 100%;
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 5px) no-repeat, conic-gradient(from 135deg at top, #000 90deg, #0000 0) bottom / 10px 5px repeat-x;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 5px) no-repeat, conic-gradient(from 135deg at top, #000 90deg, #0000 0) bottom / 10px 5px repeat-x; }
+.ysf-ticket::before { content: ""; position: absolute; left: calc(50% - 9px); top: 0; width: 18px; height: 5px; background: #4a535e; }
+.ysf-ticket b { display: block; font-weight: 400; color: #6b7480; border-bottom: 1px dashed #9aa3ad; margin-bottom: 3px; }
+.ysf-ticket.is-moving { transition: translate 0.5s cubic-bezier(0.3, 0.7, 0.4, 1); }
+.ysf-ticket.is-gone { opacity: 0; translate: var(--gone, 0) 40px !important; transition: translate 0.6s ease-in, opacity 0.6s ease-in; }
+.ysf-c { color: #274a8f; }
+.ysf-o { color: var(--red); }
+.ysf-f { color: #23804f; }
+.ysf-p { color: var(--red); }
+.ysf .ysf-stove { right: 0; bottom: 0; height: 100px; display: flex; }
+.ysf-stove .ysf-pan { position: relative; width: 96px; height: 100%; pointer-events: auto; cursor: pointer; }
+.ysf-flame { left: 4px; bottom: 0; width: 48px; height: 12px; background: var(--ysf-flame) 0 0 / 200% 100%;
+  transform-origin: 50% 100%; animation: ysf-flicker 0.32s steps(1, end) infinite; }
+.ysf-flame::after { content: ""; position: absolute; left: -9px; bottom: 0; width: 66px; height: 48px; scale: 1 0;
+  background: var(--ysf-burst) center / 100% 100%; transform-origin: 50% 100%; }
+.ysf-flame.is-flare::after { animation: ysf-flare 0.7s ease-out; }
+.ysf-skillet { left: 1px; bottom: 9px; width: 72px; height: 21px; background: var(--ysf-pan) center / 100% 100%; transform-origin: 85% 50%; }
+.ysf-food { left: 17px; bottom: 26px; width: 21px; height: 12px; background: var(--food) center / 100% 100%; }
+.ysf-steam { bottom: 34px; width: 15px; height: 27px; background: var(--ysf-steam) center / 100% 100%; opacity: 0;
+  animation: ysf-steam 3.6s ease-out infinite; }
+.ysf-steam:first-child { left: 14px; }
+.ysf-steam:nth-child(2) { left: 34px; animation-delay: -1.8s; }
+.ysf-pan:nth-child(2) .ysf-steam { animation-duration: 4.2s; }
+.ysf-head { right: 0; bottom: 0; width: 76px; height: 70px; overflow: hidden; }
+.ysf-head img { width: 76px; height: 76px; image-rendering: pixelated; translate: 0 100%; transition: translate 0.25s ease-out; }
+.ysf-bubble { top: 6px; padding: 1px 9px 0; font: 22px/1.1 var(--display); letter-spacing: 0.04em; white-space: nowrap;
+  color: var(--wood); background: var(--parchment); border: 2px solid var(--wood); scale: 0; transform-origin: 50% 100%;
+  transition: scale 0.18s ease-out; z-index: 3; }
+.ysf-bubble::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: -8px; border: 5px solid transparent; border-top: 4px solid var(--parchment); border-bottom: 0; }
+.is-calling .ysf-head img { translate: 0 6px; }
+.is-calling .ysf-bubble { scale: 1; }
+.ysf.is-away * { animation-play-state: paused; }
+@media (min-width: 601px) {
+  /* The head and the bubble sit between the rail and the stove: 3 pans of 96px. */
+  .ysf-head { right: 302px; }
+  .ysf-bubble { right: 296px; }
+}
+@keyframes ysf-chatter { 50% { translate: 1px -1px; } }
+@keyframes ysf-flicker { 0% { background-position: 0 0; } 50% { background-position: 100% 0; } }
+@keyframes ysf-flare { 0% { scale: 0.8 0; } 20% { scale: 1 1.1; } 45% { scale: 1 0.85; } 100% { scale: 0.9 0; } }
+@keyframes ysf-steam { 0% { opacity: 0; translate: 0 10px; } 25% { opacity: 1; } 100% { opacity: 0; translate: 4px -46px; } }
+@media (max-width: 600px) {
+  .ysf { height: 150px; }
+  .ysf-printer { width: 52px; height: 42px; }
+  .ysf-ticket { font-size: 16px; top: 22px; }
+  .ysf-stove .ysf-pan:nth-child(n + 2) { display: none; }
+  .ysf .ysf-head { display: none; }
+  .ysf-bubble { right: 20px; top: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ysf *, .ysf *::before, .ysf *::after { animation: none !important; transition: none !important; }
+  .ysf-steam:first-child { opacity: 0.8; translate: 0 -12px; }
+}

@@ -4,31 +4,9 @@
 // page() puts behind every page that wears the dusk colours. Every picture is
 // original: a cloud, a star, a coin and a cursor are everybody's.
 //
-// A grid is rows of letters; "." is empty and every other letter is a colour
-// from the picture's palette. A run of one colour along a row is one <rect>.
+// The grids are pixelSvg's (static/fun/shared/pixel.ts).
 
-type Art = { rows: string[]; colors: Record<string, string> };
-
-/** Pixel art as an SVG, `scale` CSS pixels to a pixel, crisp at any zoom. */
-export function pixelSvg({ rows, colors }: Art, scale = 1): string {
-  const width = Math.max(...rows.map((row) => row.length));
-  let rects = "";
-  rows.forEach((row, y) => {
-    for (let x = 0; x < row.length;) {
-      const c = row[x];
-      let end = x + 1;
-      while (end < row.length && row[end] === c) end++;
-      if (c !== ".") rects += `<rect x="${x}" y="${y}" width="${end - x}" height="1" fill="${colors[c]}"/>`;
-      x = end;
-    }
-  });
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width * scale}" height="${rows.length * scale}" viewBox="0 0 ${width} ${rows.length}" shape-rendering="crispEdges">${rects}</svg>\n`;
-}
-
-/** Several grids side by side, as frames of one sprite sheet. */
-function sheet(frames: string[][]): string[] {
-  return frames[0].map((_, y) => frames.map((frame) => frame[y]).join(""));
-}
+import { pixelSvg, sheet } from "./static/fun/shared/pixel.ts";
 
 // Dusk clouds: lit from above by the last of the sun, with a warm rim underneath.
 const CLOUD = { h: "#5d6299", b: "#454b86", s: "#383d72", r: "#7a5585" };
@@ -106,6 +84,11 @@ const GROUND = [
   "ddddddddddDddddddddddddd",
 ];
 
+// A bolt of lightning, for a cloud clicked twice.
+const BOLT = [
+  "....wyy", "...wyy.", "...wy..", "..wyy..", "..wy...", ".wyyyyy", "....wy.", "...wy..", "...y...", "..wy...", "..y....", ".y.....",
+];
+
 /** A crescent moon, worked out rather than drawn: a disc, less a disc further right. */
 function moon(): string[] {
   const rows: string[] = [];
@@ -130,6 +113,7 @@ export const SKY_ART: Record<string, string> = {
   "star.svg": pixelSvg({ rows: STAR, colors: { w: "#b0a9d0", y: "#fff4d6" } }),
   "bird.svg": pixelSvg({ rows: BIRD, colors: { k: "#15122a" } }),
   "moon.svg": pixelSvg({ rows: moon(), colors: { m: "#f4e4c4", c: "#d9c7a4" } }),
+  "bolt.svg": pixelSvg({ rows: BOLT, colors: { w: "#fff4d6", y: "#ffd04a" } }),
   "coin.svg": pixelSvg({ rows: COIN, colors: { o: "#9a5f12", h: "#ffe08a", g: "#f2b544", s: "#d18a2a" } }),
   "cursor.svg": pixelSvg({ rows: ARROW, colors: { k: "#15122a", w: "#fff8e8" } }, 2),
   "hand.svg": pixelSvg({ rows: HAND, colors: { k: "#15122a", w: "#fff8e8" } }, 2),
