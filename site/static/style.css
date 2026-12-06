@@ -418,14 +418,99 @@ tbody th { font-weight: 700; color: var(--parchment); }
 .traceback { max-width: var(--measure); margin: 8px 0 24px; }
 .traceback .err { color: var(--zap); }
 
-/* Footer */
-.foot { margin-top: 80px; padding: 28px var(--gutter) 40px; border-top: 2px solid var(--line); color: var(--ash); font-size: 0.95rem; text-align: center; }
+/* Footer: it stands on a strip of pixel ground, grass, tufts and a flower or two. */
+.foot {
+  margin-top: 80px; padding: 49px var(--gutter) 40px; color: var(--ash); font-size: 0.95rem; text-align: center;
+  background: url("img/sky/ground.svg") 0 0 / 72px 21px repeat-x, linear-gradient(var(--night), var(--night)) 0 21px / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+/* On the home page the gorge's own ground is right above it. */
+main:has(> .scene-foot:last-child) + .foot { background: var(--night); padding-top: 28px; }
 .foot img { vertical-align: -1px; width: 12px; height: 12px; }
 .foot p { margin: 0 0 8px; }
 /* The way into the brand kit: a REPL line, like the home page's. */
 .foot .help { font: 1.3rem var(--label); color: var(--ash); text-decoration: none; letter-spacing: 0.02em; }
 .foot .help:hover, .foot .help:focus-visible { color: var(--gold); }
 .foot .help:hover::after { content: "▌"; color: var(--gold); animation: blink 1.1s steps(1) infinite; }
+/* Back to the top, as an arcade asks whether you'd like another go (static/arcade.ts counts it down). */
+.continue { display: inline-block; margin-top: 14px; color: var(--ember); text-decoration: none; font: 2rem/1 var(--label); letter-spacing: 0.08em; }
+.continue b { font-weight: 400; color: var(--gold); }
+.continue:hover, .continue:focus-visible { color: var(--gold); }
+.continue.is-over { color: var(--zap); }
+.continue.is-coin { color: var(--gold); animation: blink 1.1s steps(1) infinite; }
+
+/* The sky behind every page that wears the dusk colours (skyHtml in site/sky.ts):
+   stars that twinkle, clouds that drift past in three bands, a moon, a gull or
+   three and now and then a shooting star. It sits behind everything, takes no
+   pointer and is hidden from readers. Under reduced motion it stands still,
+   each thing where skyHtml put it. */
+.sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.sky i, .sky span { position: absolute; display: block; image-rendering: pixelated; }
+.star {
+  width: 10px; height: 10px; margin: -5px; background: url("img/sky/star.svg") 0 0 / 20px 10px;
+  animation: twinkle var(--tw) steps(1) var(--twd) infinite;
+}
+.star.dim { width: 5px; height: 5px; background-size: 10px 5px; opacity: 0.55; }
+@keyframes twinkle { 50% { background-position: 100% 0; } }
+.cloud {
+  left: 0; width: calc(var(--w) * var(--s) * 1px); height: calc(var(--h) * var(--s) * 1px);
+  background: var(--img) 0 0 / 100% 100%; opacity: 0.7;
+  translate: var(--x) 0; animation: cloud-drift var(--dur) linear var(--d) infinite;
+}
+.cloud-big { --w: 34; --h: 12; --img: url("img/sky/cloud_big.svg"); }
+.cloud-mid { --w: 23; --h: 8; --img: url("img/sky/cloud_mid.svg"); opacity: 0.6; }
+.cloud-puff { --w: 14; --h: 6; --img: url("img/sky/cloud_puff.svg"); opacity: 0.45; }
+@keyframes cloud-drift { from { translate: calc(var(--w) * var(--s) * -1px) 0; } to { translate: 100vw 0; } }
+.moon { right: 7%; top: 15%; width: 42px; height: 42px; background: url("img/sky/moon.svg") 0 0 / 100% 100%; filter: drop-shadow(0 0 14px rgba(244, 228, 196, 0.35)); }
+.shoot {
+  left: 12%; top: 9%; width: 84px; height: 3px; rotate: 20deg; transform-origin: right center;
+  background: linear-gradient(to right, transparent, rgba(255, 244, 214, 0.9)); opacity: 0;
+  animation: shoot 27s linear 7s infinite;
+}
+.shoot::after { content: ""; position: absolute; right: -2px; top: -1px; width: 5px; height: 5px; background: #fff4d6; }
+@keyframes shoot { 0% { translate: 0 0; opacity: 0; } 0.5% { opacity: 1; } 4% { translate: 440px 160px; opacity: 0; } 100% { translate: 440px 160px; opacity: 0; } }
+.flock { left: 0; top: 24%; width: 90px; height: 44px; translate: -120px 0; animation: flock 52s linear 3s infinite; }
+@keyframes flock { 0% { translate: -120px 0; } 45% { translate: calc(100vw + 20px) -70px; } 100% { translate: calc(100vw + 20px) -70px; } }
+.bird { width: 27px; height: 12px; background: url("img/sky/bird.svg") 0 0 / 54px 12px; animation: flap 0.5s steps(1) infinite; }
+.bird:nth-child(1) { left: 0; top: 14px; }
+.bird:nth-child(2) { left: 32px; top: 0; animation-delay: -0.2s; }
+.bird:nth-child(3) { left: 58px; top: 26px; animation-delay: -0.35s; scale: 0.8; }
+@keyframes flap { 50% { background-position: 100% 0; } }
+@media (max-width: 760px) {
+  .star:nth-of-type(n+19), .cloud-mid:nth-of-type(2n), .cloud-puff:nth-of-type(2n) { display: none; }
+  .cloud-big { --s: 3; }
+  .moon { top: 9%; width: 28px; height: 28px; }
+}
+
+/* The pointer as an old desktop drew it: an arrow, and a hand for anything that does something. */
+html { cursor: url("img/sky/cursor.svg") 0 0, auto; }
+a, button, summary, label, select, [role="button"] { cursor: url("img/sky/hand.svg") 7 0, pointer; }
+input, textarea, [contenteditable] { cursor: text; }
+::selection { background: var(--gold); color: var(--night); }
+
+/* Coins (static/arcade.ts): one jumps out of any empty patch of page you click, and
+   the old cheat code makes them rain. A coin's sheet is four frames of turning. */
+.coin-pop, .coin-rain {
+  position: fixed; z-index: 40; width: 24px; height: 24px; pointer-events: none;
+  background: url("img/sky/coin.svg") 0 0 / 96px 24px; image-rendering: pixelated;
+}
+.coin-pop { margin: -12px 0 0 -12px; animation: coin-spin 0.36s steps(4) infinite, coin-up 0.75s cubic-bezier(0.2, 0.8, 0.4, 1) forwards; }
+.coin-pop::after {
+  content: attr(data-say); position: absolute; left: 28px; top: -6px; white-space: nowrap;
+  font: 1.5rem/1 var(--label); color: var(--gold); text-shadow: 2px 2px 0 var(--night);
+}
+.coin-pop.is-up::after { color: var(--moss); }
+@keyframes coin-spin { to { background-position: -96px 0; } }
+@keyframes coin-up { 0% { translate: 0 0; } 45% { translate: 0 -56px; opacity: 1; } 100% { translate: 0 -40px; opacity: 0; } }
+.coin-rain { top: -30px; animation: coin-spin 0.4s steps(4) infinite, coin-fall var(--fall) linear var(--wait) forwards; }
+@keyframes coin-fall { to { translate: var(--sway) calc(100vh + 60px); } }
+.arcade-toast {
+  position: fixed; left: 50%; top: 96px; z-index: 41; translate: -50% 0; max-width: calc(100vw - 32px);
+  padding: 14px 20px 12px; background: var(--night); border: 2px solid var(--gold);
+  box-shadow: 0 0 0 4px var(--night), 0 0 0 6px #9a5f12, 0 18px 40px rgba(0, 0, 0, 0.5);
+  text-align: center; font: 1.25rem/1.25 var(--label); color: var(--parchment); letter-spacing: 0.03em;
+}
+.arcade-toast b { display: block; margin-bottom: 6px; font: 400 2rem/1 var(--label); color: var(--gold); letter-spacing: 0.1em; }
 .banished .wards { justify-content: center; }
 
 /* Brand kit: what help(dunder_quest) prints */
@@ -841,6 +926,17 @@ tbody th { font-weight: 700; color: var(--parchment); }
 .game { display: flex; flex-direction: column; background: var(--night); border: 2px solid var(--line); transition: border-color 0.12s ease; scroll-margin-top: 80px; }
 .game:hover, .game:focus-within { border-color: var(--accent, var(--gold)); }
 .game-art img { display: block; width: 100%; height: auto; image-rendering: auto; }
+/* Point at a game's art and it's a cabinet: scanlines, and PRESS START blinking. */
+.game-art { position: relative; display: block; overflow: hidden; }
+.game-art::before, .game-art::after { position: absolute; pointer-events: none; opacity: 0; transition: opacity 0.15s ease; }
+.game-art::before { content: ""; inset: 0; background: repeating-linear-gradient(to bottom, rgba(10, 8, 24, 0.32) 0 1px, transparent 1px 3px); }
+.game-art::after {
+  content: "PRESS START" / ""; left: 50%; bottom: 9%; translate: -50% 0; padding: 5px 12px 3px; white-space: nowrap;
+  background: var(--night); border: 2px solid var(--accent, var(--gold)); color: var(--accent, var(--gold));
+  font: 1.5rem/1 var(--label); letter-spacing: 0.14em;
+}
+.game-art:hover::before, .game-art:focus-visible::before, .game-art:hover::after, .game-art:focus-visible::after { opacity: 1; }
+.game-art:hover::after { animation: blink 1s steps(1) 0.15s infinite; }
 .game-copy { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
 .game-kick { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
 .game-kick .kicker { font-size: 1.25rem; margin: 0; }
