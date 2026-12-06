@@ -50,9 +50,9 @@ jobs:
         run: bun scripts/ci_checks.ts | tee -a "$GITHUB_OUTPUT"
 
   # One game's check (games/<game>/tests/check.sh, whose first lines say
-  # what it holds the game to: the real rustc, git, SQLite, RegExp, bash,
-  # HTTP server, Docker or Chrome, then its bot and its layout test). The
-  # games run side by side, each with only its own folder checked out.
+  # what it holds the game to: the real Node, rustc, git, SQLite, RegExp,
+  # bash, HTTP server, Docker or Chrome, then its bot and its layout test).
+  # The games run side by side, each with only its own folder checked out.
   check:
     name: check (${{ matrix.game }})
     needs: changes
@@ -122,6 +122,12 @@ jobs:
         with:
           bun-version: 1.4.3
 
+      # A scene node without a stored id gets a random one on every export,
+      # which changes the game's .pck and sends it to Cloudflare, and to
+      # every player, again (scripts/scene_ids.ts).
+      - name: Check every scene's nodes have ids
+        run: bun scripts/scene_ids.ts --check
+
       # The site's browser code (site/static/**/*.ts) is TypeScript, compiled
       # by site/build.ts with Bun.build; this fails the build on a type error.
       - name: Type-check the site's browser code
@@ -174,6 +180,7 @@ jobs:
       # A push deploys only once every game's check has passed. They run
       # beside this job (the check jobs above), so by now they're usually done.
       - name: Wait for the games' checks
+        if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: bun scripts/ci_checks.ts --wait

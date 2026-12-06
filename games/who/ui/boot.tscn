@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://ui/title.gd" id="1_title"]
 
-[node name="Title" type="Control"]
+[node name="Title" type="Control" unique_id=1739757516]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

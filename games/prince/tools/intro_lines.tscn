@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" path="res://tools/intro_lines.gd" id="1"]
 
-[node name="IntroLines" type="Node"]
+[node name="IntroLines" type="Node" unique_id=1257714211]
 script = ExtResource("1")

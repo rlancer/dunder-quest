@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://ui/files.gd" id="1_files"]
 
-[node name="Files" type="Control"]
+[node name="Files" type="Control" unique_id=1898996676]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

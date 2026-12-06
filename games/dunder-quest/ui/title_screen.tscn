@@ -7,7 +7,7 @@
 [sub_resource type="Gradient" id="Gradient_motes"]
 colors = PackedColorArray(1, 0.8, 0.4, 0.9, 1, 0.45, 0.15, 0)
 
-[node name="TitleScreen" type="Control"]
+[node name="TitleScreen" type="Control" unique_id=242646896]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,7 +16,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_title")
 
-[node name="Art" type="TextureRect" parent="."]
+[node name="Art" type="TextureRect" parent="." unique_id=666282910]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
@@ -26,7 +26,7 @@ mouse_filter = 2
 texture = ExtResource("2_art")
 stretch_mode = 6
 
-[node name="Motes" type="CPUParticles2D" parent="."]
+[node name="Motes" type="CPUParticles2D" parent="." unique_id=1494922650]
 position = Vector2(300, 280)
 amount = 28
 lifetime = 7.0
@@ -42,7 +42,7 @@ scale_amount_min = 1.0
 scale_amount_max = 2.0
 color_ramp = SubResource("Gradient_motes")
 
-[node name="LogoHolder" type="Control" parent="."]
+[node name="LogoHolder" type="Control" parent="." unique_id=1493567296]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -51,7 +51,7 @@ offset_bottom = 90.0
 grow_horizontal = 2
 mouse_filter = 2
 
-[node name="Logo" type="VBoxContainer" parent="LogoHolder"]
+[node name="Logo" type="VBoxContainer" parent="LogoHolder" unique_id=1251696550]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -60,7 +60,7 @@ anchor_bottom = 1.0
 mouse_filter = 2
 theme_override_constants/separation = 0
 
-[node name="Name" type="Label" parent="LogoHolder/Logo"]
+[node name="Name" type="Label" parent="LogoHolder/Logo" unique_id=1296024752]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.84, 0.46, 1)
 theme_override_colors/font_outline_color = Color(0.16, 0.06, 0.12, 1)
@@ -72,7 +72,7 @@ theme_override_font_sizes/font_size = 39
 text = "__dunder_quest__"
 horizontal_alignment = 1
 
-[node name="Tagline" type="Label" parent="LogoHolder/Logo"]
+[node name="Tagline" type="Label" parent="LogoHolder/Logo" unique_id=1448718146]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.9, 1, 1)
 theme_override_constants/outline_size = 3
@@ -80,7 +80,7 @@ theme_override_font_sizes/font_size = 13
 text = "A squire's quest for the Grail"
 horizontal_alignment = 1
 
-[node name="Menu" type="VBoxContainer" parent="."]
+[node name="Menu" type="VBoxContainer" parent="." unique_id=116363840]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -95,32 +95,32 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = 4
 
-[node name="StartButton" type="Button" parent="Menu"]
+[node name="StartButton" type="Button" parent="Menu" unique_id=977744808]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Start"
 
-[node name="NewButton" type="Button" parent="Menu"]
+[node name="NewButton" type="Button" parent="Menu" unique_id=903466883]
 unique_name_in_owner = true
 layout_mode = 2
 text = "New game"
 
-[node name="FullscreenButton" type="Button" parent="Menu"]
+[node name="FullscreenButton" type="Button" parent="Menu" unique_id=705985336]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Fullscreen [F11]"
 
-[node name="StatsButton" type="Button" parent="Menu"]
+[node name="StatsButton" type="Button" parent="Menu" unique_id=965674145]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Anonymous stats: On"
 
-[node name="QuitButton" type="Button" parent="Menu"]
+[node name="QuitButton" type="Button" parent="Menu" unique_id=2031935639]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Quit"
 
-[node name="Footer" type="Label" parent="."]
+[node name="Footer" type="Label" parent="." unique_id=271172543]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 12
@@ -136,7 +136,7 @@ theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 10
 horizontal_alignment = 1
 
-[node name="Fade" type="ColorRect" parent="."]
+[node name="Fade" type="ColorRect" parent="." unique_id=834618739]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -145,7 +145,7 @@ anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.03, 0.02, 0.05, 1)
 
-[node name="StageAudio" type="Node" parent="."]
+[node name="StageAudio" type="Node" parent="." unique_id=1943534116]
 unique_name_in_owner = true
 script = ExtResource("3_audio")
 

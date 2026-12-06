@@ -13,11 +13,13 @@ CACHE="${HOME}/.cache/godot-web"
 TEMPLATE_DIR="${HOME}/.local/share/godot/export_templates/${STABLE}"
 GODOT="${CACHE}/Godot_v${VERSION}-stable_linux.x86_64"
 BASE_URL="https://github.com/godotengine/godot-builds/releases/download/${VERSION}-stable"
+WEB_TEMPLATES=(web_nothreads_release.zip web_nothreads_debug.zip version.txt)
+DESKTOP_TEMPLATES=(windows_release_x86_64.exe windows_debug_x86_64.exe linux_release.x86_64 linux_debug.x86_64 macos.zip version.txt)
 TEMPLATES=()
 for kind in ${GODOT_TEMPLATES:-}; do
   case "$kind" in
-    web) TEMPLATES+=(web_nothreads_release.zip web_nothreads_debug.zip version.txt) ;;
-    desktop) TEMPLATES+=(windows_release_x86_64.exe windows_debug_x86_64.exe linux_release.x86_64 linux_debug.x86_64 macos.zip version.txt) ;;
+    web) TEMPLATES+=("${WEB_TEMPLATES[@]}") ;;
+    desktop) TEMPLATES+=("${DESKTOP_TEMPLATES[@]}") ;;
     *) echo "godot_setup.sh: no templates called '${kind}' (web, desktop)" >&2; return 1 ;;
   esac
 done
@@ -34,15 +36,21 @@ if [[ ! -x "$GODOT" ]]; then
   rm -f "${CACHE}/godot.zip"
 fi
 
-missing=()
+wanted=0
 for name in "${TEMPLATES[@]}"; do
-  [[ -f "${TEMPLATE_DIR}/${name}" ]] || missing+=("templates/${name}")
+  [[ -f "${TEMPLATE_DIR}/${name}" ]] || wanted=1
 done
-if (( ${#missing[@]} )); then
+if (( wanted )); then
+  # The archive is a gigabyte, so while it's here take both sets from it:
+  # asked for web now, the desktop export a moment later won't fetch it again.
+  missing=()
+  for name in "${WEB_TEMPLATES[@]}" "${DESKTOP_TEMPLATES[@]}"; do
+    [[ -f "${TEMPLATE_DIR}/${name}" ]] || missing+=("templates/${name}")
+  done
   [[ -f "${CACHE}/templates.tpz" ]] || curl -fsSL -o "${CACHE}/templates.tpz" "${BASE_URL}/Godot_v${VERSION}-stable_export_templates.tpz"
   unzip -o "${CACHE}/templates.tpz" "${missing[@]}" -d "${CACHE}/templates-unpack"
   for path in "${missing[@]}"; do
-    cp "${CACHE}/templates-unpack/${path}" "$TEMPLATE_DIR/"
+    mv -f "${CACHE}/templates-unpack/${path}" "$TEMPLATE_DIR/"
   done
   rm -rf "${CACHE}/templates.tpz" "${CACHE}/templates-unpack"
 fi
