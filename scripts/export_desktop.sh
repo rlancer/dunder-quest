@@ -6,6 +6,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 QUEST="${ROOT}/games/dunder-quest"
+GODOT_TEMPLATES="desktop"
 source "${ROOT}/scripts/godot_setup.sh"
 
 rm -rf build/desktop build/downloads

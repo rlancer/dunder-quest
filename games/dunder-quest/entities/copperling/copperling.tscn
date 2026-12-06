@@ -6,16 +6,16 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(16, 10)
 
-[node name="Copperling" type="CharacterBody2D"]
+[node name="Copperling" type="CharacterBody2D" unique_id=1493065388]
 z_index = 3
 collision_layer = 4
 collision_mask = 1
 script = ExtResource("1_script")
 
-[node name="Sprite" type="Sprite2D" parent="."]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=273261467]
 unique_name_in_owner = true
 texture = ExtResource("2_tex")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1152921961]
 position = Vector2(0, -5)
 shape = SubResource("RectangleShape2D_body")

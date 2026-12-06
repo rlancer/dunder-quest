@@ -7,31 +7,31 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/squire.png" id="8_pebble"]
 [ext_resource type="Script" path="res://common/stage_audio.gd" id="9_audio"]
 
-[node name="WorldMap" type="Node2D"]
+[node name="WorldMap" type="Node2D" unique_id=215126385]
 script = ExtResource("1_map")
 
-[node name="MapArt" type="Sprite2D" parent="."]
+[node name="MapArt" type="Sprite2D" parent="." unique_id=1608572098]
 texture_filter = 1
 texture = ExtResource("2_map")
 centered = false
 
-[node name="PathDrawer" type="Node2D" parent="."]
+[node name="PathDrawer" type="Node2D" parent="." unique_id=2042659568]
 unique_name_in_owner = true
 script = ExtResource("5_drawer")
 
-[node name="Nodes" type="Node2D" parent="."]
+[node name="Nodes" type="Node2D" parent="." unique_id=1350659348]
 
-[node name="StageNode1" type="Node2D" parent="Nodes"]
+[node name="StageNode1" type="Node2D" parent="Nodes" unique_id=1156550152]
 unique_name_in_owner = true
 position = Vector2(60, 160)
 
-[node name="SeedSprite" type="Sprite2D" parent="Nodes/StageNode1"]
+[node name="SeedSprite" type="Sprite2D" parent="Nodes/StageNode1" unique_id=1424131237]
 visible = false
 texture_filter = 0
 position = Vector2(0, -22)
 texture = ExtResource("7_seed")
 
-[node name="NumberBadge" type="Label" parent="Nodes/StageNode1"]
+[node name="NumberBadge" type="Label" parent="Nodes/StageNode1" unique_id=985074938]
 offset_left = -10.0
 offset_top = -7.0
 offset_right = 10.0
@@ -43,7 +43,7 @@ theme_override_font_sizes/font_size = 10
 text = "1"
 horizontal_alignment = 1
 
-[node name="NameLabel" type="Label" parent="Nodes/StageNode1"]
+[node name="NameLabel" type="Label" parent="Nodes/StageNode1" unique_id=992316968]
 offset_left = -50.0
 offset_top = 9.0
 offset_right = 50.0
@@ -55,7 +55,7 @@ theme_override_font_sizes/font_size = 10
 text = "Shrubbery Wood"
 horizontal_alignment = 1
 
-[node name="ClickButton" type="Button" parent="Nodes/StageNode1"]
+[node name="ClickButton" type="Button" parent="Nodes/StageNode1" unique_id=1483797878]
 offset_left = -20.0
 offset_top = -25.0
 offset_right = 20.0
@@ -63,17 +63,17 @@ offset_bottom = 25.0
 focus_mode = 0
 flat = true
 
-[node name="StageNode2" type="Node2D" parent="Nodes"]
+[node name="StageNode2" type="Node2D" parent="Nodes" unique_id=1575411634]
 unique_name_in_owner = true
 position = Vector2(130, 132)
 
-[node name="SeedSprite" type="Sprite2D" parent="Nodes/StageNode2"]
+[node name="SeedSprite" type="Sprite2D" parent="Nodes/StageNode2" unique_id=595351125]
 visible = false
 texture_filter = 0
 position = Vector2(0, -22)
 texture = ExtResource("7_seed")
 
-[node name="NumberBadge" type="Label" parent="Nodes/StageNode2"]
+[node name="NumberBadge" type="Label" parent="Nodes/StageNode2" unique_id=125657140]
 offset_left = -10.0
 offset_top = -7.0
 offset_right = 10.0
@@ -85,7 +85,7 @@ theme_override_font_sizes/font_size = 10
 text = "2"
 horizontal_alignment = 1
 
-[node name="NameLabel" type="Label" parent="Nodes/StageNode2"]
+[node name="NameLabel" type="Label" parent="Nodes/StageNode2" unique_id=583526441]
 offset_left = -50.0
 offset_top = 9.0
 offset_right = 50.0
@@ -97,7 +97,7 @@ theme_override_font_sizes/font_size = 10
 text = "The Cheese Shoppe"
 horizontal_alignment = 1
 
-[node name="ClickButton" type="Button" parent="Nodes/StageNode2"]
+[node name="ClickButton" type="Button" parent="Nodes/StageNode2" unique_id=1706727864]
 offset_left = -20.0
 offset_top = -25.0
 offset_right = 20.0
@@ -105,17 +105,17 @@ offset_bottom = 25.0
 focus_mode = 0
 flat = true
 
-[node name="StageNode3" type="Node2D" parent="Nodes"]
+[node name="StageNode3" type="Node2D" parent="Nodes" unique_id=719449892]
 unique_name_in_owner = true
 position = Vector2(430, 150)
 
-[node name="SeedSprite" type="Sprite2D" parent="Nodes/StageNode3"]
+[node name="SeedSprite" type="Sprite2D" parent="Nodes/StageNode3" unique_id=953752122]
 visible = false
 texture_filter = 0
 position = Vector2(0, -22)
 texture = ExtResource("7_seed")
 
-[node name="NumberBadge" type="Label" parent="Nodes/StageNode3"]
+[node name="NumberBadge" type="Label" parent="Nodes/StageNode3" unique_id=1525397937]
 offset_left = -10.0
 offset_top = -7.0
 offset_right = 10.0
@@ -127,7 +127,7 @@ theme_override_font_sizes/font_size = 10
 text = "3"
 horizontal_alignment = 1
 
-[node name="NameLabel" type="Label" parent="Nodes/StageNode3"]
+[node name="NameLabel" type="Label" parent="Nodes/StageNode3" unique_id=1665742825]
 offset_left = -50.0
 offset_top = 9.0
 offset_right = 50.0
@@ -139,7 +139,7 @@ theme_override_font_sizes/font_size = 10
 text = "Cave of the Bunny"
 horizontal_alignment = 1
 
-[node name="ClickButton" type="Button" parent="Nodes/StageNode3"]
+[node name="ClickButton" type="Button" parent="Nodes/StageNode3" unique_id=942424125]
 offset_left = -20.0
 offset_top = -25.0
 offset_right = 20.0
@@ -147,17 +147,17 @@ offset_bottom = 25.0
 focus_mode = 0
 flat = true
 
-[node name="StageNode4" type="Node2D" parent="Nodes"]
+[node name="StageNode4" type="Node2D" parent="Nodes" unique_id=881162887]
 unique_name_in_owner = true
 position = Vector2(400, 88)
 
-[node name="SeedSprite" type="Sprite2D" parent="Nodes/StageNode4"]
+[node name="SeedSprite" type="Sprite2D" parent="Nodes/StageNode4" unique_id=1279390645]
 visible = false
 texture_filter = 0
 position = Vector2(0, -22)
 texture = ExtResource("7_seed")
 
-[node name="NumberBadge" type="Label" parent="Nodes/StageNode4"]
+[node name="NumberBadge" type="Label" parent="Nodes/StageNode4" unique_id=664322025]
 offset_left = -10.0
 offset_top = -7.0
 offset_right = 10.0
@@ -169,7 +169,7 @@ theme_override_font_sizes/font_size = 10
 text = "4"
 horizontal_alignment = 1
 
-[node name="NameLabel" type="Label" parent="Nodes/StageNode4"]
+[node name="NameLabel" type="Label" parent="Nodes/StageNode4" unique_id=1248993898]
 offset_left = -50.0
 offset_top = 9.0
 offset_right = 50.0
@@ -181,7 +181,7 @@ theme_override_font_sizes/font_size = 10
 text = "Ministry of Walks"
 horizontal_alignment = 1
 
-[node name="ClickButton" type="Button" parent="Nodes/StageNode4"]
+[node name="ClickButton" type="Button" parent="Nodes/StageNode4" unique_id=1163871845]
 offset_left = -20.0
 offset_top = -25.0
 offset_right = 20.0
@@ -189,17 +189,17 @@ offset_bottom = 25.0
 focus_mode = 0
 flat = true
 
-[node name="StageNode5" type="Node2D" parent="Nodes"]
+[node name="StageNode5" type="Node2D" parent="Nodes" unique_id=1132612113]
 unique_name_in_owner = true
 position = Vector2(250, 98)
 
-[node name="SeedSprite" type="Sprite2D" parent="Nodes/StageNode5"]
+[node name="SeedSprite" type="Sprite2D" parent="Nodes/StageNode5" unique_id=1474609114]
 visible = false
 texture_filter = 0
 position = Vector2(0, -22)
 texture = ExtResource("7_seed")
 
-[node name="NumberBadge" type="Label" parent="Nodes/StageNode5"]
+[node name="NumberBadge" type="Label" parent="Nodes/StageNode5" unique_id=2047764076]
 offset_left = -10.0
 offset_top = -7.0
 offset_right = 10.0
@@ -211,7 +211,7 @@ theme_override_font_sizes/font_size = 10
 text = "5"
 horizontal_alignment = 1
 
-[node name="NameLabel" type="Label" parent="Nodes/StageNode5"]
+[node name="NameLabel" type="Label" parent="Nodes/StageNode5" unique_id=201129386]
 offset_left = -50.0
 offset_top = 9.0
 offset_right = 50.0
@@ -223,7 +223,7 @@ theme_override_font_sizes/font_size = 10
 text = "Bridge of Peril"
 horizontal_alignment = 1
 
-[node name="ClickButton" type="Button" parent="Nodes/StageNode5"]
+[node name="ClickButton" type="Button" parent="Nodes/StageNode5" unique_id=415866848]
 offset_left = -20.0
 offset_top = -25.0
 offset_right = 20.0
@@ -231,17 +231,17 @@ offset_bottom = 25.0
 focus_mode = 0
 flat = true
 
-[node name="StageNode6" type="Node2D" parent="Nodes"]
+[node name="StageNode6" type="Node2D" parent="Nodes" unique_id=1519066027]
 unique_name_in_owner = true
 position = Vector2(96, 58)
 
-[node name="SeedSprite" type="Sprite2D" parent="Nodes/StageNode6"]
+[node name="SeedSprite" type="Sprite2D" parent="Nodes/StageNode6" unique_id=544894250]
 visible = false
 texture_filter = 0
 position = Vector2(0, -22)
 texture = ExtResource("7_seed")
 
-[node name="NumberBadge" type="Label" parent="Nodes/StageNode6"]
+[node name="NumberBadge" type="Label" parent="Nodes/StageNode6" unique_id=1204030114]
 offset_left = -10.0
 offset_top = -7.0
 offset_right = 10.0
@@ -253,7 +253,7 @@ theme_override_font_sizes/font_size = 10
 text = "6"
 horizontal_alignment = 1
 
-[node name="NameLabel" type="Label" parent="Nodes/StageNode6"]
+[node name="NameLabel" type="Label" parent="Nodes/StageNode6" unique_id=303995819]
 offset_left = -50.0
 offset_top = 9.0
 offset_right = 50.0
@@ -265,7 +265,7 @@ theme_override_font_sizes/font_size = 10
 text = "Castle Aargh"
 horizontal_alignment = 1
 
-[node name="ClickButton" type="Button" parent="Nodes/StageNode6"]
+[node name="ClickButton" type="Button" parent="Nodes/StageNode6" unique_id=621015854]
 offset_left = -20.0
 offset_top = -25.0
 offset_right = 20.0
@@ -273,29 +273,29 @@ offset_bottom = 25.0
 focus_mode = 0
 flat = true
 
-[node name="PebbleAvatar" type="Node2D" parent="."]
+[node name="PebbleAvatar" type="Node2D" parent="." unique_id=582006283]
 unique_name_in_owner = true
 position = Vector2(60, 160)
 
-[node name="PebbleSprite" type="Sprite2D" parent="PebbleAvatar"]
+[node name="PebbleSprite" type="Sprite2D" parent="PebbleAvatar" unique_id=1921048366]
 unique_name_in_owner = true
 texture_filter = 0
 position = Vector2(0, -10)
 texture = ExtResource("8_pebble")
 
-[node name="StageAudio" type="Node" parent="."]
+[node name="StageAudio" type="Node" parent="." unique_id=308976538]
 unique_name_in_owner = true
 script = ExtResource("9_audio")
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="UI" type="CanvasLayer" parent="." unique_id=919020991]
 
-[node name="HeaderBar" type="ColorRect" parent="UI"]
+[node name="HeaderBar" type="ColorRect" parent="UI" unique_id=862289818]
 offset_right = 480.0
 offset_bottom = 24.0
 mouse_filter = 2
 color = Color(0.06, 0.05, 0.12, 0.88)
 
-[node name="HeaderTitle" type="Label" parent="UI/HeaderBar"]
+[node name="HeaderTitle" type="Label" parent="UI/HeaderBar" unique_id=763174479]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 4.0
@@ -307,7 +307,7 @@ theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 13
 text = "Dunder Quest"
 
-[node name="HeaderSubtitle" type="Label" parent="UI/HeaderBar"]
+[node name="HeaderSubtitle" type="Label" parent="UI/HeaderBar" unique_id=1013460402]
 layout_mode = 0
 offset_left = 110.0
 offset_top = 5.0
@@ -317,7 +317,7 @@ theme_override_colors/font_color = Color(0.66, 0.62, 0.72, 1)
 theme_override_font_sizes/font_size = 10
 text = "World map"
 
-[node name="TotalSeedsIcon" type="TextureRect" parent="UI/HeaderBar"]
+[node name="TotalSeedsIcon" type="TextureRect" parent="UI/HeaderBar" unique_id=60949736]
 layout_mode = 0
 offset_left = 378.0
 offset_top = 6.0
@@ -326,7 +326,7 @@ offset_bottom = 18.0
 mouse_filter = 2
 texture = ExtResource("7_seed")
 
-[node name="TotalSeeds" type="Label" parent="UI/HeaderBar"]
+[node name="TotalSeeds" type="Label" parent="UI/HeaderBar" unique_id=1672308692]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 394.0
@@ -339,7 +339,7 @@ theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 10
 text = "Tins 0 / 11"
 
-[node name="StageCard" type="ColorRect" parent="UI"]
+[node name="StageCard" type="ColorRect" parent="UI" unique_id=1288860563]
 offset_left = 12.0
 offset_top = 196.0
 offset_right = 468.0
@@ -347,7 +347,7 @@ offset_bottom = 260.0
 mouse_filter = 2
 color = Color(0.07, 0.06, 0.13, 0.92)
 
-[node name="Border" type="ReferenceRect" parent="UI/StageCard"]
+[node name="Border" type="ReferenceRect" parent="UI/StageCard" unique_id=1228552096]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -359,7 +359,7 @@ border_color = Color(0.83, 0.53, 0.23, 0.85)
 border_width = 1.5
 editor_only = false
 
-[node name="StageTitle" type="Label" parent="UI/StageCard"]
+[node name="StageTitle" type="Label" parent="UI/StageCard" unique_id=1832917939]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 10.0
@@ -372,7 +372,7 @@ theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 13
 text = "STAGE 1: SHRUBBERY WOOD"
 
-[node name="StageStatus" type="Label" parent="UI/StageCard"]
+[node name="StageStatus" type="Label" parent="UI/StageCard" unique_id=1942899097]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 330.0
@@ -386,7 +386,7 @@ theme_override_font_sizes/font_size = 10
 text = "[ AVAILABLE ]"
 horizontal_alignment = 2
 
-[node name="StageSubtitle" type="Label" parent="UI/StageCard"]
+[node name="StageSubtitle" type="Label" parent="UI/StageCard" unique_id=631840658]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 10.0
@@ -397,7 +397,7 @@ theme_override_colors/font_color = Color(0.76, 0.72, 0.82, 1)
 theme_override_font_sizes/font_size = 10
 text = "Lesson 1: Lists & Indexing"
 
-[node name="StageSeeds" type="Label" parent="UI/StageCard"]
+[node name="StageSeeds" type="Label" parent="UI/StageCard" unique_id=878677509]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 320.0
@@ -411,7 +411,7 @@ theme_override_font_sizes/font_size = 10
 text = "Tins: 0 / 5"
 horizontal_alignment = 2
 
-[node name="EnterPrompt" type="Label" parent="UI/StageCard"]
+[node name="EnterPrompt" type="Label" parent="UI/StageCard" unique_id=451280151]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 10.0
@@ -424,7 +424,7 @@ theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 10
 text = "Press Jump or Enter to play"
 
-[node name="KeyHint" type="Label" parent="UI/StageCard"]
+[node name="KeyHint" type="Label" parent="UI/StageCard" unique_id=363798636]
 layout_mode = 0
 offset_left = 320.0
 offset_top = 42.0
@@ -435,7 +435,7 @@ theme_override_font_sizes/font_size = 10
 text = "A/D move   Esc title"
 horizontal_alignment = 2
 
-[node name="StageCardButton" type="Button" parent="UI/StageCard"]
+[node name="StageCardButton" type="Button" parent="UI/StageCard" unique_id=1382857742]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -446,7 +446,7 @@ grow_vertical = 2
 focus_mode = 0
 flat = true
 
-[node name="FadeRect" type="ColorRect" parent="UI"]
+[node name="FadeRect" type="ColorRect" parent="UI" unique_id=1891042814]
 unique_name_in_owner = true
 offset_right = 480.0
 offset_bottom = 270.0

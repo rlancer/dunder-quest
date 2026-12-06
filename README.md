@@ -15,10 +15,10 @@ Pixel-art games that teach programming, playable at [dunderquest.com](https://du
 | `games/who/` | Docker Who, the Docker game (Godot 4.7). Plays at `/who/play/`. See its [README](games/who/README.md). |
 | `games/grid/` | Grid Designs, the CSS flexbox and grid game (Godot 4.7). Plays at `/grid/play/`. See its [README](games/grid/README.md). |
 | `site/` | `build.ts` (run with Bun) writes the static site: the games splash at the root, Dunder Quest's page at `/dunder-quest/`, lessons, guide, brand, and the Flatmates.js, Curb Your Oxidation, Prince of Versions, Just One More JOIN, The Good, the Bad and the Greedy, Yes, Shell!, A Game About Nothing, Docker Who and Grid Designs pages, and the blog at `/blog/` from the posts in `site/blog/` (one Markdown file each; the Dunder Club's newsletter is the same posts, mailed). |
-| `scripts/` | `export_web.sh` builds the site and the web games into `build/site`; `export_desktop.sh` builds Dunder Quest's desktop downloads. |
+| `scripts/` | `export_web.sh` builds the site and the web games into `build/site`; `export_desktop.sh` builds Dunder Quest's desktop downloads; `ci_checks.ts` picks the checks a CI run needs; `scene_ids.ts` gives a hand-written scene's nodes their ids (run it after writing one). |
 | `deploy/` | Cloudflare deploy of `build/site`, and the Worker behind the social layer (leaderboards, cloud saves, certificates, screenshot links). See its [README](deploy/README.md). |
 | `stats/` | The play-stats dashboard and its D1 database. See its [README](stats/README.md). |
 
 Each game is its own Godot project: open `games/<game>/project.godot`. Their art, music and trailer tools live in each game's `tools/` and run from that game's folder (`python tools/...`). Flatmates.js and Curb Your Oxidation reuse Dunder Quest's generators. The OpenRouter key for those tools goes in `.env` at the repo root (copy `.env.example`). To generate images through the Grok CLI instead, run `grok login` and set `IMAGE_PROVIDER=grok`.
 
-CI (`.github/workflows/deploy.yml`) builds everything on every push and pull request, deploys PRs and `dev` to dev.dunderquest.com and `main` to production.
+CI (`.github/workflows/deploy.yml`) builds everything on every push and pull request, deploys PRs and `dev` to dev.dunderquest.com and `main` to production. Each game's `tests/check.sh` runs in a job of its own beside the build: on a pull request only for the games it touched, on a push for all of them, and a push deploys only once they've passed (`scripts/ci_checks.ts`).

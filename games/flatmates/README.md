@@ -31,6 +31,7 @@ Its page is **dunderquest.com/flatmates/** (built by `site/build.ts` from `data/
 ## Checks
 
 ```sh
+bash tests/check.sh                                # all of these but the screenshots, as CI runs them
 godot --headless --path . --import
 godot --headless --path . res://tests/smoke.tscn   # every scene loads
 godot --headless --path . res://tests/bot.tscn     # BOT result=ok: plays all six, wrong answers first
