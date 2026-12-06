@@ -6,7 +6,7 @@
 import {
   FEEDBACK_KINDS, FEEDBACK_MAX, GAMES, ORDER, bestLine, merge, normalize, randomName, summarize,
 } from "../../site/static/social/games.ts";
-import { handleClub } from "./club";
+import { clubEmailOpen, handleClub } from "./club";
 import { authenticate, createPlayer, issueToken, revokeToken, verifyGoogle } from "./auth";
 import { type CertRow, type Env, type PlayerRow, type SaveRow, type ShotRow, now, randomId } from "./db";
 import { allowedName } from "./names";
@@ -370,7 +370,8 @@ export async function handleApi(request: Request, env: Env, url: URL): Promise<R
   if (path === "/api/config" && method === "GET") {
     // The Turnstile site key goes out only when the secret is there to check its tokens.
     const turnstile = env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET ? env.TURNSTILE_SITE_KEY : "";
-    return json({ google: env.GOOGLE_CLIENT_ID ?? "", turnstile, games: ORDER });
+    // clubEmail: whether the Dunder Club's form may offer an email box beside Google (it needs Resend's key).
+    return json({ google: env.GOOGLE_CLIENT_ID ?? "", turnstile, clubEmail: clubEmailOpen(env), games: ORDER });
   }
 
   if (path === "/api/players" && method === "POST") {
@@ -499,7 +500,7 @@ export async function handleApi(request: Request, env: Env, url: URL): Promise<R
   }
 
   if (path.startsWith("/api/club")) {
-    const res = await handleClub(request, env, url, path, { json, body, limited });
+    const res = await handleClub(request, env, url, path, { json, body, limited, humanEnough });
     if (res) return res;
   }
 

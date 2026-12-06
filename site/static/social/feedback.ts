@@ -8,7 +8,7 @@
 // rate limit, and Cloudflare Turnstile once the site has a widget (its site
 // key comes from /api/config; without one the form works without it).
 
-import { api, getConfig } from "./client.ts";
+import { api, getConfig, loadTurnstile } from "./client.ts";
 import { FEEDBACK_KINDS, FEEDBACK_MAX, GAMES, ORDER, type FeedbackKind, type GameKey, type Summary } from "./games.ts";
 import { dialog, h } from "./ui.ts";
 
@@ -62,25 +62,6 @@ export function progressLine(game: string, summary: Summary | null): string {
   if (!level) return `${count} of ${total} cleared`;
   const unit = def.unit[0][0].toUpperCase() + def.unit[0].slice(1);
   return `${unit} ${index + 1}, ${level.name} (${count} of ${total} cleared)`;
-}
-
-let turnstileScript: Promise<Turnstile> | null = null;
-
-function loadTurnstile(): Promise<Turnstile> {
-  if (!turnstileScript) {
-    turnstileScript = new Promise<Turnstile>((resolve, reject) => {
-      const s = document.createElement("script");
-      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-      s.async = true;
-      s.onload = () => resolve(window.turnstile!);
-      s.onerror = () => {
-        turnstileScript = null;
-        reject(new Error("Couldn't load the bot check."));
-      };
-      document.head.append(s);
-    });
-  }
-  return turnstileScript;
 }
 
 /**

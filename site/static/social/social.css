@@ -372,15 +372,50 @@ h1, h2, h3, .kicker, [class*="dq-"], [class*="dq-"] * { font-variant-ligatures: 
 
 /* ---- The Dunder Club (club.js): the join form and the leave page ---- */
 
-.dq-club-form { display: flex; flex-direction: column; gap: 12px; max-width: 560px; }
+/* The Dunder Club's join button (club_button.ts): a gold button that carries
+   the promise, and opens the join dialog. Joined, it says so instead. */
+.dq-club-join {
+  display: flex; align-items: center; gap: 14px; width: 100%; max-width: 460px; padding: 13px 18px 11px;
+  background: var(--dq-gold); border: 2px solid var(--dq-gold); color: var(--dq-bg); text-decoration: none;
+  box-shadow: 0 4px 0 #9a5f12; transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.08s ease;
+}
+a.dq-club-join:hover, a.dq-club-join:focus-visible { background: #ffcb63; color: var(--dq-bg); transform: translateY(-1px); box-shadow: 0 5px 0 #9a5f12; }
+a.dq-club-join:active { transform: translateY(3px); box-shadow: 0 1px 0 #9a5f12; }
+a.dq-club-join:focus-visible { outline: 2px solid var(--dq-text); outline-offset: 3px; }
+.dq-club-join-text { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.dq-club-join-text b { font: 600 1.2rem/1.1 var(--dq-display); }
+.dq-club-join-sub { font: 600 0.88rem/1.3 var(--dq-font); opacity: 0.8; }
+.dq-club-join-sub span { white-space: nowrap; }
+.dq-club-join-go { flex: none; font: 600 1.5rem/1 var(--dq-display); transition: transform 0.12s ease; }
+a.dq-club-join:hover .dq-club-join-go { transform: translateX(3px); }
+.dq-club-in { background: transparent; border-color: var(--dq-green); color: var(--dq-text); box-shadow: none; }
+.dq-club-in .dq-club-join-text b { color: var(--dq-green); }
+.dq-club-in .dq-club-join-go { color: var(--dq-green); display: flex; }
+
+/* The join panel: in the dialog, and in /club/'s page. */
+.dq-club-dialog { width: min(480px, calc(100vw - 24px)); }
+.dq-club-panel { display: flex; flex-direction: column; gap: 14px; max-width: 520px; }
+.dq-club-perks { list-style: none; margin: 0; padding: 0; }
+.dq-club-perks li { position: relative; padding-left: 26px; margin-bottom: 6px; font-size: 15px; line-height: 1.45; }
+.dq-club-perks li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--dq-green); font-weight: 700; }
 .dq-club-google { align-self: flex-start; min-height: 44px; }
-.dq-club-form .dq-club-status { margin: 0; }
-.dq-club-form .dq-club-status:empty { display: none; }
-.dq-club-form .dq-club-fine { margin: 0; font-size: 13px; line-height: 1.45; }
+.dq-club-or { display: flex; align-items: center; gap: 12px; margin: 0 !important; color: var(--dq-dim); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; }
+.dq-club-or::before, .dq-club-or::after { content: ""; flex: 1; border-top: 1px solid var(--dq-line); }
+.dq-club-or[hidden], .dq-club-email[hidden] { display: none; }
+.dq-club-email-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.dq-club-email-row input { flex: 1 1 200px; width: auto; min-width: 0; }
+.dq-club-email-row .dq-btn { flex: none; justify-content: center; }
+.dq-club-turnstile:empty { display: none; }
+.dq-club-turnstile { margin-top: 8px; }
+.dq-club-panel .dq-club-status { margin: 0 !important; }
+.dq-club-panel .dq-club-status:empty { display: none; }
+.dq-club-panel .dq-club-fine { margin: 0; font-size: 13px; line-height: 1.45; }
 .dq-club-fine a { color: var(--dq-gold); }
 .dq-club-done { display: flex; gap: 14px; align-items: flex-start; outline: none; max-width: 600px; }
 .dq-club-done p { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
 .dq-club-done .dq-actions { margin-top: 12px; }
+.dq-club-done .dq-fine { font-size: 14px; }
+.dq-club-done .dq-fine a { color: var(--dq-gold); }
 .dq-club-band { max-width: 620px; }
 .dq-club-step { max-width: 620px; }
 .dq-club-step .dq-actions { margin: 12px 0; }

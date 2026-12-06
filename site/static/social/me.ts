@@ -3,7 +3,7 @@
 // without Google), and deleting it all.
 
 import { avatarSvg } from "./avatar.ts";
-import { clubForm } from "./club.ts";
+import { clubButton } from "./club.ts";
 import { GAMES, ORDER, bestLine } from "./games.ts";
 import {
   api, deleteAccount, googleButton, me, rename, signOut, token, useKey,
@@ -138,11 +138,9 @@ function shotsBlock(shots: Shot[]): HTMLElement {
 
 /** The Dunder Club: not part of your player (it keeps only an email), so it's a box of its own. */
 function clubBlock(): HTMLElement {
-  const box = h("div.dq-club-band");
-  clubForm(box, { source: "me" });
   return section("Dunder Club",
-    h("p", {}, "Hear about the next game a week before everyone else. Join with Google; it's separate from your player, and keeps your email address and nothing else."),
-    box);
+    h("p", {}, "Hear about the next game a week before everyone else. It's separate from your player, and keeps your email address and nothing else."),
+    clubButton("me"));
 }
 
 async function render(message = ""): Promise<void> {
