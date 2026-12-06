@@ -43,8 +43,10 @@ done
 if (( wanted )); then
   # The archive is a gigabyte, so while it's here take both sets from it:
   # asked for web now, the desktop export a moment later won't fetch it again.
+  # Each name once (version.txt is in both sets): unzip fails on a name
+  # it's given twice.
   missing=()
-  for name in "${WEB_TEMPLATES[@]}" "${DESKTOP_TEMPLATES[@]}"; do
+  for name in $(printf '%s\n' "${WEB_TEMPLATES[@]}" "${DESKTOP_TEMPLATES[@]}" | sort -u); do
     [[ -f "${TEMPLATE_DIR}/${name}" ]] || missing+=("templates/${name}")
   done
   [[ -f "${CACHE}/templates.tpz" ]] || curl -fsSL -o "${CACHE}/templates.tpz" "${BASE_URL}/Godot_v${VERSION}-stable_export_templates.tpz"
