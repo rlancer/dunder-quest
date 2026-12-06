@@ -21,4 +21,4 @@ Pixel-art games that teach programming, playable at [dunderquest.com](https://du
 
 Each game is its own Godot project: open `games/<game>/project.godot`. Their art, music and trailer tools live in each game's `tools/` and run from that game's folder (`python tools/...`). Flatmates.js and Curb Your Oxidation reuse Dunder Quest's generators. The OpenRouter key for those tools goes in `.env` at the repo root (copy `.env.example`). To generate images through the Grok CLI instead, run `grok login` and set `IMAGE_PROVIDER=grok`.
 
-CI (`.github/workflows/deploy.yml`) builds everything on every push and pull request, deploys PRs and `dev` to dev.dunderquest.com and `main` to production.
+CI (`.github/workflows/deploy.yml`) builds everything on every push and pull request, deploys PRs and `dev` to dev.dunderquest.com and `main` to production. Each game's `tests/check.sh` runs in a job of its own beside the build: on a pull request only for the games it touched, on a push for all of them, and a push deploys only once they've passed (`scripts/ci_checks.ts`).
