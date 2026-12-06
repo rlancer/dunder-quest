@@ -624,9 +624,6 @@ tbody th { font-weight: 700; color: var(--parchment); }
 }
 @keyframes club-next { 50% { background: rgba(242, 181, 68, 0.22); } }
 .club-next-label { margin-left: 4px; font: 1.2rem/1.05 var(--label); letter-spacing: 0.04em; color: var(--gold); }
-.club-perks { list-style: none; margin: 0 0 18px; padding: 0; }
-.club-perks li { position: relative; padding-left: 26px; margin-bottom: 6px; font-size: 0.98rem; line-height: 1.45; }
-.club-perks li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--moss); font-weight: 700; }
 .club-end {
   display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px 48px; align-items: center;
   padding: 28px; background: var(--night); border: 2px solid var(--gold);

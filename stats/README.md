@@ -21,7 +21,7 @@ The admin area at `dunderquest.com/admin`: anonymous play stats from the game, t
 
 ## Dunder Club
 
-`/admin/club` is where the Dunder Club's newsletter is written and sent. People join on the site (`/club/` and a few other places; see `deploy/README.md`) by signing in with Google, so every address is one Google verified; this page reads them from the same social databases as Feedback, with the same Live site / dev.dunderquest.com toggle.
+`/admin/club` is where the Dunder Club's newsletter is written and sent. People join on the site (`/club/` and a few other places; see `deploy/README.md`) by signing in with Google or by clicking a link mailed to the address they typed, so every address was confirmed by its owner (only members are listed and sent the newsletter, never addresses still waiting for that click); this page reads them from the same social databases as Feedback, with the same Live site / dev.dunderquest.com toggle.
 
 - Tiles for members and joined this week; the members, with where they joined and a Remove button; Download CSV.
 - **Write a newsletter**: a subject and a body in plain text with a little Markdown (blank lines between paragraphs, `## ` headings, `**bold**`, `[links](https://...)`), with a live preview of the email. Save draft, **Send me a test** (to the first address in `ALLOWED_EMAILS`, marked [Test]), then **Send to N members**.

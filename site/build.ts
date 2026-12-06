@@ -34,6 +34,7 @@ import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync,
 import { dirname, join, resolve } from "node:path";
 import { type Counter, asked, respond, wire } from "../games/nothing/http/counter.ts";
 import { gameIcon, gamePage, menuScript, siteNav } from "./static/social/bar.ts";
+import { clubJoinHtml } from "./static/social/club_button.ts";
 import { GAMES, RELEASED, isNew, type GameKey } from "./static/social/games.ts";
 
 const SITE = import.meta.dir;
@@ -656,12 +657,7 @@ function buildSplash(prefix = ""): string {
     <h2 id="club-h">Play the next game a week early</h2>
     <p>A new game, or a new act of one, comes out every few weeks. Club members get it a week before it's on this page.</p>
     <div class="club-slots" aria-hidden="true">${slots}<span class="club-next">?</span><span class="club-next-label">The next one:<br>yours first</span></div>
-    <ul class="club-perks">
-      <li>One email each time. Nothing in between.</li>
-      <li>No password, no form: join with your Google account.</li>
-      <li>One click to leave, and your address is deleted.</li>
-    </ul>
-    <div class="dq-club-band" data-dq-club="home"><a class="btn" href="${prefix}club/">Join the Dunder Club</a></div>
+    ${clubJoinHtml(`${prefix}club/`, "home")}
   </aside>
 </section>
 
@@ -711,7 +707,7 @@ ${cast.wall}
       <h2 id="club-end-h">Don't miss the next one</h2>
       <p class="lede">A new game, or a new act of one, comes out every few weeks. Join the club and you'll play each one a week before it's on this page. One email each time, nothing else.</p>
     </div>
-    <div class="dq-club-band" data-dq-club="home-end"><a class="btn" href="${prefix}club/">Join the Dunder Club</a></div>
+    <div class="club-end-join">${clubJoinHtml(`${prefix}club/`, "home-end")}</div>
   </div>
 </section>
 ${cast.parade}
@@ -803,14 +799,27 @@ function buildClub(prefix: string): string {
         <p>One email when a new game or act is out, with a link to play it a week early. That's all: no tips, no sales, nothing in between.</p>
       </div>
       <div class="dq-fb-note">
-        <h2>Why Google?</h2>
-        <p>So every address on the list belongs to someone who asked to be on it. Google shares only your email address with the club, and it isn't linked to your player: playing still needs no sign-up. Leaving deletes it.</p>
+        <h2>Google or email</h2>
+        <p>Either way, every address on the list belongs to someone who asked to be on it. With Google you're in at once, because Google has already checked the address; with an email address, we send a link, and you're in once you click it. The club keeps your address and nothing else, and it isn't linked to your player: playing still needs no sign-up. Leaving deletes it.</p>
       </div>
     </aside>
   </div>
 </section>`;
   return page("Dunder Club", body, prefix, {
     description: CLUB_DESC, path: "club/", ...SITE_PAGE, active: "club/", social: true,
+  });
+}
+
+/** /club/confirm/: where the link mailed to an address typed into the join form goes, with its code in `?t=`. Not for search engines. */
+function buildClubConfirm(prefix: string): string {
+  const body = `
+<section class="section page-head dq-page">
+  <p class="kicker">Dunder Club</p>
+  <h1>Join the Dunder Club</h1>
+  <div class="dq-card dq-club-step" id="dq-club-confirm"><noscript>This page needs JavaScript.</noscript></div>
+</section>`;
+  return page("Join the Dunder Club", body, prefix, {
+    description: CLUB_DESC, path: "club/confirm/", ...SITE_PAGE, social: true, noindex: true,
   });
 }
 
@@ -842,7 +851,7 @@ function buildPrivacy(prefix: string): string {
   <h2>Feedback</h2>
   <p>The feedback form (the speech bubble in every game, and the <a href="${prefix}feedback/">feedback page</a>) needs no sign-up. With your message the server keeps what it's about (which game, what kind, your rating if you gave one, and in a game, the level you're up to), the email address if you leave one, which is used only to reply to you, the path of the page you sent it from, your browser's name (its user-agent), and your player id if you have a player. Only the person who makes these games reads it; it's never shown to other players. To keep bots out, the form uses Cloudflare Turnstile, which checks your browser (usually without a puzzle), and the server counts messages from each address for a minute to stop floods, without keeping the address.</p>
   <h2 id="club">The Dunder Club</h2>
-  <p>The <a href="${prefix}club/">Dunder Club</a> is optional and separate from playing. You join by signing in with Google, so every address on the list was given by its owner. For the club, Google shares your email address, and that's the only thing the club keeps from Google; the server also keeps where on the site you joined (the home page, a game's certificate, and so on) and when. It isn't tied to your player, even if you also sign in with Google to keep your progress. Members get an email when a new game or act is out, and nothing else. The emails are sent through Resend, an email service, which handles your address only to deliver them. Every one has a link to leave, and leaving deletes your address straight away.</p>
+  <p>The <a href="${prefix}club/">Dunder Club</a> is optional and separate from playing. You join by signing in with Google, or by typing your email address and clicking the link we send to it, so every address on the list was given by its owner. With Google, Google shares your email address, and that's the only thing the club keeps from Google. An address typed in is kept for up to a week while it waits for its link to be clicked, gets that one email and nothing else, and is deleted if the link isn't clicked. The server also keeps where on the site you joined (the home page, a game's certificate, and so on) and when. It isn't tied to your player, even if you also sign in with Google to keep your progress. Members get an email when a new game or act is out, and nothing else. The emails, and the link for an address typed in, are sent through Resend, an email service, which handles your address only to deliver them. Every one has a link to leave, and leaving deletes your address straight away.</p>
   <h2>Analytics and videos</h2>
   <p>The site counts visits with Cloudflare Web Analytics, which doesn't use cookies or follow you across sites. Trailers are YouTube videos embedded from youtube-nocookie.com, and the pages use Google Fonts.</p>
   <h2>Deleting it all</h2>
@@ -4735,6 +4744,7 @@ async function main(): Promise<void> {
   write(join(out, "privacy", "index.html"), buildPrivacy("../"));
   write(join(out, "feedback", "index.html"), buildFeedback("../"));
   write(join(out, "club", "index.html"), buildClub("../"));
+  write(join(out, "club", "confirm", "index.html"), buildClubConfirm("../../"));
   write(join(out, "club", "leave", "index.html"), buildClubLeave("../../"));
   write(join(out, "404.html"), build404("/"));
   write(join(out, "_redirects"), Object.entries(OLD_SLUGS).map(([old, slug]) =>

@@ -68,6 +68,8 @@ export interface Board {
 export interface Config {
   google: string;
   turnstile?: string;
+  /** Whether the Dunder Club's form offers an email box beside Google. */
+  clubEmail?: boolean;
   games: string[];
 }
 
@@ -174,6 +176,26 @@ let config: Promise<Config> | null = null;
 export function getConfig(): Promise<Config> {
   if (!config) config = api<Config>("GET", "/api/config").catch(() => ({ google: "", games: [] }));
   return config;
+}
+
+let turnstileScript: Promise<Turnstile> | null = null;
+
+/** Cloudflare Turnstile's script, loaded once, for the forms that ask for a bot check. */
+export function loadTurnstile(): Promise<Turnstile> {
+  if (!turnstileScript) {
+    turnstileScript = new Promise<Turnstile>((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      s.async = true;
+      s.onload = () => resolve(window.turnstile!);
+      s.onerror = () => {
+        turnstileScript = null;
+        reject(new Error("Couldn't load the bot check."));
+      };
+      document.head.append(s);
+    });
+  }
+  return turnstileScript;
 }
 
 let making: Promise<Player> | null = null;

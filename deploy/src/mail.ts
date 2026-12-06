@@ -5,8 +5,10 @@
 // address. Cloudflare's own Email Service is for transactional mail only,
 // which is why this isn't on it.
 //
-// Used by stats/src/server/club.server.ts (and the address check by
-// deploy/src/club.ts), so keep it free of anything but fetch.
+// Used by stats/src/server/club.server.ts for the newsletter, and by
+// deploy/src/club.ts for the address check and the one mail the Worker
+// sends itself: the link that confirms an address typed into the join form.
+// Keep it free of anything but fetch.
 
 const RESEND = "https://api.resend.com";
 
@@ -73,6 +75,8 @@ export function siteOrigin(dev: boolean): string {
 }
 
 export const leaveUrl = (origin: string, token: string) => `${origin}/club/leave/?t=${token}`;
+/** Where the join-by-email mail's link goes: a page with a button, so a mail scanner opening the link can't join anyone. */
+export const confirmUrl = (origin: string, token: string) => `${origin}/club/confirm/?t=${token}`;
 /** RFC 8058's one-click unsubscribe: mail apps POST here, with no page in between. */
 export const oneClickUrl = (origin: string, token: string) => `${origin}/api/club/leave?t=${token}`;
 
@@ -137,7 +141,7 @@ export function newsletterMail(
 ): Omit<Mail, "from" | "to"> {
   const { html, text } = renderBody(body);
   const leave = leaveUrl(origin, token);
-  const why = "You're getting this because you joined the Dunder Club at dunderquest.com with your Google account.";
+  const why = "You're getting this because you joined the Dunder Club at dunderquest.com.";
   return {
     subject,
     text: `${text}\n\n--\n${why}\nUnsubscribe: ${leave}\nDunder Quest · ${postal}`,
@@ -149,5 +153,33 @@ Dunder Quest · ${escapeHtml(postal)}`),
       "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
     },
     tags: [{ name: "kind", value: "club_news" }, { name: "mailing", value: mailingId.replace(/[^\w-]/g, "") }],
+  };
+}
+
+/** How long a join-by-email link works, in seconds. After that the address is forgotten. */
+export const CONFIRM_TTL = 7 * 24 * 3600;
+
+/**
+ * The mail that confirms an address typed into the join form. It's the only
+ * mail the address gets until its owner clicks the link: someone who typed
+ * another person's address hears nothing more, and the address is deleted
+ * after CONFIRM_TTL.
+ */
+export function confirmMail(origin: string, token: string): Omit<Mail, "from" | "to"> {
+  const link = confirmUrl(origin, token);
+  const lines = [
+    "Someone, hopefully you, asked to join the Dunder Club at dunderquest.com with this address.",
+    "Members hear about every new game, or new act of one, a week before it's on the home page. One email each time, nothing else.",
+  ];
+  const ignore = "Didn't ask? Ignore this email. You won't hear from us again, and we'll forget the address in a week.";
+  return {
+    subject: "Confirm you'd like to join the Dunder Club",
+    text: `${lines.join("\n\n")}\n\nConfirm and join: ${link}\n\nThe link works for a week.\n\n--\n${ignore}`,
+    html: layout(
+      `${lines.map((l) => `<p style="margin:0 0 16px">${escapeHtml(l)}</p>`).join("\n")}
+<p style="margin:24px 0"><a href="${escapeHtml(link)}" style="display:inline-block;padding:12px 22px;background:#f2b544;color:#15122a;font-weight:700;text-decoration:none;border-radius:8px">Confirm and join</a></p>
+<p style="margin:0 0 16px;font-size:14px;color:#7a6e66">Or open this link: <a href="${escapeHtml(link)}" style="color:#b8501d">${escapeHtml(link)}</a><br>It works for a week.</p>`,
+      escapeHtml(ignore)),
+    tags: [{ name: "kind", value: "club_confirm" }],
   };
 }
