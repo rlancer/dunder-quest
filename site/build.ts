@@ -36,6 +36,7 @@ import { dirname, join, resolve } from "node:path";
 import { type Counter, asked, respond, wire } from "../games/nothing/http/counter.ts";
 import { gameIcon, gamePage, menuScript, siteNav } from "./static/social/bar.ts";
 import { clubJoinHtml } from "./static/social/club_button.ts";
+import { SKY_ART, skyHtml } from "./sky.ts";
 import { GAMES, RELEASED, isNew, type GameDef, type GameKey } from "./static/social/games.ts";
 import { KINDS, type Post, type PostKind, longDate, postLinks, readPost, renderHtml, sortPosts } from "../deploy/src/post.ts";
 
@@ -351,6 +352,9 @@ type PageOptions = {
   head?: string;
 };
 
+/** The sky behind every page() page: the same on all of them, so it's made once. */
+const SKY = skyHtml();
+
 function page(title: string, body: string, prefix: string, {
   active = "", description = "", scripts = "", path = null, image = "home.png", imageAlt = HOME_ALT,
   nav = NAV, brand = QUEST_PAGE, play = "play/", fonts = "", fullTitle = "", foot = "", social = false, noindex = false, head = "",
@@ -381,6 +385,7 @@ ${headTags(fullTitle, desc, path, image, imageAlt)}
 <link rel="stylesheet" href="${prefix}static/style.css">${social ? "\n" + SOCIAL_CSS : ""}${head ? "\n" + head : ""}
 </head>
 <body>
+${SKY}
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <a class="brand" href="${prefix}${brand}"><img src="${prefix}static/img/squire.png" alt="" width="16" height="24">${WORDMARK}</a>
@@ -396,8 +401,10 @@ ${body}
   <p class="foot-games">${games}</p>
   <p><a href="${prefix}">All games</a>${quest} · <a href="${prefix}leaderboards/"${current("leaderboards/")}>Leaderboards</a> · <a href="${prefix}me/"${current("me/")}>Your progress</a> · <a href="${prefix}blog/"${current("blog/")}>Blog</a> · <a href="${prefix}club/"${current("club/")}>Dunder Club</a> · <a href="${prefix}feedback/"${current("feedback/")}>Feedback</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}">Source on GitHub</a> · <a href="${prefix}privacy/"${current("privacy/")}>Privacy</a></p>
   <p><a class="help" href="${prefix}brand/" title="The brand kit">&gt;&gt;&gt; help(dunder_quest)</a></p>
+  <p><a class="continue" href="#main"><span aria-hidden="true">CONTINUE? <b>9</b></span><span class="sr">Back to the top</span></a></p>
 </footer>
-${site ? menuScript(prefix) + "\n" : ""}${scripts}${social ? "\n" + SOCIAL_JS : ""}
+${site ? menuScript(prefix) + "\n" : ""}<script src="${prefix}static/arcade.js" defer></script>
+${scripts}${social ? "\n" + SOCIAL_JS : ""}
 </body>
 </html>
 `;
@@ -4876,6 +4883,8 @@ async function main(): Promise<void> {
   for (const name of CAMEO_SCENES) for (const layer of ["far", "mid", "near"]) {
     copyFileSync(join(QUEST, "assets", "backgrounds", `${name}_${layer}.png`), join(statics, "img", "cameo", `${name}_${layer}.png`));
   }
+  mkdirSync(join(statics, "img", "sky"), { recursive: true }); // the sky, the coins, the cursor and the ground (site/sky.ts)
+  for (const [name, svg] of Object.entries(SKY_ART)) write(join(statics, "img", "sky", name), svg);
   mkdirSync(join(statics, "img", "shots"), { recursive: true });
   for (const name of [...SHOTS, ...STAGES.map((s) => s.shot)]) {
     copyFileSync(join(QUEST, "tests", "shots", name), join(statics, "img", "shots", name));
