@@ -2,6 +2,7 @@ import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { newsletterMail, siteOrigin } from "../../../deploy/src/mail.ts";
+import { KINDS, longDate, postAsMail, readPost, sortPosts } from "../../../deploy/src/post.ts";
 import type { Mailing } from "../club";
 import { Stat } from "../components/Stat";
 import {
@@ -9,8 +10,9 @@ import {
 } from "../data";
 
 // The Dunder Club: who's joined on the site, and the newsletter they get.
-// Write it, send yourself a test, then send it to every member, a batch at a
-// time. Members join at dunderquest.com/club/ (and the home page, Your
+// The newsletter is the blog, mailed: start from a post (site/blog/*.md, built
+// into this app, so it lists what was in the repo when this was deployed),
+// send yourself a test, then send it to every member, a batch at a time. Members join at dunderquest.com/club/ (and the home page, Your
 // progress and a game's certificate) with Google or a confirmed email
 // address; leaving deletes them.
 export const Route = createFileRoute("/club")({
@@ -23,13 +25,13 @@ export const Route = createFileRoute("/club")({
 const date = (s: number | null) =>
   s ? new Date(s * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
 
-const SAMPLE = `## A new game is out
-
-**Grid Designs** teaches CSS layout: [play it here](https://dunderquest.com/grid/).
-
-Club members get it a week before everyone else. Tell me what you think with the speech bubble in the game.
-
-Rob`;
+// Every post on the blog, newest first. A newsletter is one of these, so the
+// editor starts from one rather than from an empty page.
+const POSTS = sortPosts(
+  Object.entries(import.meta.glob<string>("../../../site/blog/*.md", { query: "?raw", import: "default", eager: true }))
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([path, source]) => readPost(path.split("/").pop()!, source)),
+);
 
 function Club() {
   const { site } = Route.useSearch();
@@ -91,7 +93,7 @@ function Club() {
           ) : (
             <p>
               <button type="button" className="club-primary" onClick={() => setEditing({
-                id: "", subject: "", body: SAMPLE, status: "draft", created_at: 0, updated_at: 0, sent_at: null, delivered: 0,
+                id: "", ...postAsMail(POSTS[0]), status: "draft", created_at: 0, updated_at: 0, sent_at: null, delivered: 0,
               })}>
                 Write a newsletter
               </button>
@@ -163,6 +165,17 @@ function Composer({ mailing, site, members, testTo, postal, onDone }: {
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const sending = mailing.status !== "draft";
+  // The post this was started from, if its subject is still a post's title.
+  const from = POSTS.find((p) => p.title === subject)?.slug ?? "";
+  const startFrom = (slug: string) => {
+    const post = POSTS.find((p) => p.slug === slug);
+    if (!post) return;
+    if (body.trim() && body !== postAsMail(POSTS.find((p) => p.slug === from) ?? post).body
+      && !confirm("Replace what's written here with that post?")) return;
+    const mail = postAsMail(post);
+    setSubject(mail.subject);
+    setBody(mail.body);
+  };
   const preview = useMemo(
     () => newsletterMail(siteOrigin(site === "dev"), "preview", subject, body, postal || "(postal address)", id || "draft").html,
     [subject, body, postal, site, id],
@@ -205,6 +218,15 @@ function Composer({ mailing, site, members, testTo, postal, onDone }: {
   return (
     <section className="club-compose">
       <div className="club-fields">
+        {!sending ? (
+          <label>
+            The blog post it is
+            <select value={from} onChange={(e) => startFrom(e.target.value)}>
+              {from ? null : <option value="">Not a post as it stands on the blog</option>}
+              {POSTS.map((p) => <option key={p.slug} value={p.slug}>{longDate(p.date)} · {KINDS[p.kind]} · {p.title}</option>)}
+            </select>
+          </label>
+        ) : null}
         <label>
           Subject
           <input value={subject} maxLength={200} disabled={sending} onChange={(e) => setSubject(e.target.value)} placeholder="A new game is out" />
@@ -213,7 +235,11 @@ function Composer({ mailing, site, members, testTo, postal, onDone }: {
           Body
           <textarea value={body} rows={16} disabled={sending} onChange={(e) => setBody(e.target.value)} />
         </label>
-        <p className="hint">Plain text: a blank line between paragraphs, <code>## </code> for a heading, <code>**bold**</code>, <code>[a link](https://…)</code>. The unsubscribe link and the postal address are added at the foot.</p>
+        <p className="hint">
+          The newsletter and the blog are the same writing: add the post to <code>site/blog/</code> first, then pick it here, and what members get is what the blog shows.
+          It's written the way a post is: a blank line between paragraphs, <code>## </code> for a heading, <code>- </code> for a list, <code>**bold**</code>, <code>*italic*</code>,
+          <code>[a link](/grid/)</code>. Links to the site are made whole for the email. The unsubscribe link and the postal address are added at the foot.
+        </p>
         <div className="fb-actions">
           {!sending ? <button type="button" disabled={busy} onClick={() => run(async () => { await save(); setStatus("Saved."); })}>Save draft</button> : null}
           <button type="button" disabled={busy || !subject.trim() || !body.trim()} onClick={() => run(async () => {

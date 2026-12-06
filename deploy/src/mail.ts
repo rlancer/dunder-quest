@@ -5,10 +5,15 @@
 // address. Cloudflare's own Email Service is for transactional mail only,
 // which is why this isn't on it.
 //
+// A newsletter is a blog post, mailed: its body is written and drawn by
+// post.ts, which the site's blog (site/build.ts) draws from too.
+//
 // Used by stats/src/server/club.server.ts for the newsletter, and by
 // deploy/src/club.ts for the address check and the one mail the Worker
 // sends itself: the link that confirms an address typed into the join form.
 // Keep it free of anything but fetch.
+
+import { escapeHtml, renderHtml, renderText } from "./post";
 
 const RESEND = "https://api.resend.com";
 
@@ -82,40 +87,18 @@ export const oneClickUrl = (origin: string, token: string) => `${origin}/api/clu
 
 // ---- Writing ----
 
-export function escapeHtml(text: string): string {
-  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-}
+export { escapeHtml };
 
 /**
- * A newsletter's body, written as plain text with a little Markdown:
- * paragraphs split by a blank line, "## " headings, **bold**, [links](https://...)
- * and bare https:// links. Returns the HTML and the plain text.
+ * A newsletter's body as an email's HTML and plain text. It's written the way
+ * a blog post is (post.ts: paragraphs, headings, lists, quotes, images,
+ * **bold**, *italic*, `code` and [links](https://...)), because a newsletter
+ * is a blog post, mailed. A link or image to a path on the site ("/grid/")
+ * is made whole with `origin`, since an email has no site to be relative to.
  */
-export function renderBody(body: string): { html: string; text: string } {
-  const blocks = body.replace(/\r\n?/g, "\n").trim().split(/\n{2,}/).filter((b) => b.trim());
-  const inline = (raw: string) => {
-    const links: string[] = [];
-    // Links first, out of the way of escaping.
-    let s = raw.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label: string, url: string) => {
-      links.push(`<a href="${escapeHtml(url)}" style="color:#b8501d">${escapeHtml(label)}</a>`);
-      return `\u0000${links.length - 1}\u0000`;
-    });
-    s = escapeHtml(s)
-      .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, (_, pre: string, url: string) => `${pre}<a href="${url}" style="color:#b8501d">${url}</a>`)
-      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-      .replace(/\n/g, "<br>");
-    return s.replace(/\u0000(\d+)\u0000/g, (_, i: string) => links[Number(i)]);
-  };
-  const html = blocks.map((b) => {
-    const t = b.trim();
-    if (t.startsWith("## ")) return `<h2 style="margin:28px 0 8px;font-size:20px;line-height:1.3;color:#15122a">${inline(t.slice(3))}</h2>`;
-    return `<p style="margin:0 0 16px">${inline(t)}</p>`;
-  }).join("\n");
-  const text = blocks.map((b) => b.trim()
-    .replace(/^## /, "")
-    .replace(/\*\*([^*]+)\*\*/g, "$1")
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, "$1 ($2)")).join("\n\n");
-  return { html, text };
+export function renderBody(body: string, origin = siteOrigin(false)): { html: string; text: string } {
+  const url = (href: string) => (href.startsWith("/") ? origin + href : href);
+  return { html: renderHtml(body, { url, email: true }), text: renderText(body, url) };
 }
 
 function layout(inner: string, foot: string): string {
@@ -139,7 +122,7 @@ ${inner}
 export function newsletterMail(
   origin: string, token: string, subject: string, body: string, postal: string, mailingId: string,
 ): Omit<Mail, "from" | "to"> {
-  const { html, text } = renderBody(body);
+  const { html, text } = renderBody(body, origin);
   const leave = leaveUrl(origin, token);
   const why = "You're getting this because you joined the Dunder Club at dunderquest.com.";
   return {
@@ -169,7 +152,7 @@ export function confirmMail(origin: string, token: string): Omit<Mail, "from" | 
   const link = confirmUrl(origin, token);
   const lines = [
     "Someone, hopefully you, asked to join the Dunder Club at dunderquest.com with this address.",
-    "Members hear about every new game, or new act of one, a week before it's on the home page. One email each time, nothing else.",
+    "Members get the Dunder Quest blog by email: a post when a new game, or a new act of one, is ready to play, and now and then the story of something we tried on the way. Nothing else.",
   ];
   const ignore = "Didn't ask? Ignore this email. You won't hear from us again, and we'll forget the address in a week.";
   return {

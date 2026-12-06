@@ -1,4 +1,5 @@
-// The Dunder Club: news of new games, a week before everyone else, by email.
+// The Dunder Club: an email when a new game is ready, and the blog's other
+// posts in between (the newsletter is the blog, mailed).
 //
 // Around the site the club is one button (club_button.ts: on the home page
 // and Your progress), which opens the join dialog. /club/ shows the same
@@ -65,7 +66,7 @@ export function clubPanel(root: HTMLElement, { source = "club", onDone }: { sour
     markJoined();
     finish(already
       ? done("You're already in the Dunder Club.", `We'll write to ${email} when the next game or act is out.`, closeBtn())
-      : done("You're in the Dunder Club.", `We'll write to ${email} when the next game or act is out, a week before everyone else. One email each time, nothing else.`, closeBtn()));
+      : done("You're in the Dunder Club.", `We'll write to ${email} when the next game or act is ready to play, and now and then with a post from the blog. Nothing else.`, closeBtn()));
   };
 
   // With an email address: a link to click first.
@@ -144,8 +145,8 @@ export function clubPanel(root: HTMLElement, { source = "club", onDone }: { sour
 
   const panel = h("div.dq-club-panel", {},
     h("ul.dq-club-perks", {},
-      h("li", {}, "One email when a new game or act is out, a week before it's on the home page."),
-      h("li", {}, "Nothing in between: no tips, no sales."),
+      h("li", {}, "An email when a new game or act is ready to play."),
+      h("li", {}, "In between, the blog's stories of how they were made. No sales."),
       h("li", {}, "One click to leave, and your address is deleted.")),
     google,
     or,
@@ -234,7 +235,7 @@ function confirmPage(root: HTMLElement, token: string): void {
         const r = await api<{ email: string; already: boolean }>("POST", "/api/club/confirm", { token });
         remember(true);
         root.replaceChildren(done(r.already ? "You're already in the Dunder Club." : "You're in the Dunder Club.",
-          `We'll write to ${r.email} when the next game or act is out, a week before everyone else. One email each time, nothing else.`,
+          `We'll write to ${r.email} when the next game or act is ready to play, and now and then with a post from the blog. Nothing else.`,
           h("div.dq-actions", {}, h("a.dq-btn", { href: "/" }, "Back to the games"))));
         (root.firstChild as HTMLElement).focus();
       } catch (err) {
@@ -243,7 +244,7 @@ function confirmPage(root: HTMLElement, token: string): void {
       }
     },
   }, "Confirm and join");
-  root.replaceChildren(h("p", {}, "One click and you're in: we'll write when the next game or act is out, and that's all."),
+  root.replaceChildren(h("p", {}, "One click and you're in: we'll write when the next game or act is ready, and now and then with a post from the blog."),
     h("div.dq-actions", {}, go), status);
 }
 

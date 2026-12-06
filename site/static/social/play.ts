@@ -266,7 +266,7 @@ function certificateEarned(cert: { id: string; name: string }): void {
   }).catch(() => {});
   // Finished one: the moment to ask whether they'd like to hear about the next.
   body.append(h("p.dq-fine.dq-cert-club", {},
-    "Want the next game a week before everyone else? ",
+    "Want to know when the next game is ready? ",
     h("a", { href: `/club/?from=cert-${game}`, target: "_blank" }, "Join the Dunder Club"), "."));
   // The moment it's most worth keeping: offer Google to anyone who isn't signed in.
   if (!cachedPlayer()?.google) {

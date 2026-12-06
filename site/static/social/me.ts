@@ -139,7 +139,7 @@ function shotsBlock(shots: Shot[]): HTMLElement {
 /** The Dunder Club: not part of your player (it keeps only an email), so it's a box of its own. */
 function clubBlock(): HTMLElement {
   return section("Dunder Club",
-    h("p", {}, "Hear about the next game a week before everyone else. It's separate from your player, and keeps your email address and nothing else."),
+    h("p", {}, "An email when the next game is ready to play, and the blog's other posts in between. It's separate from your player, and keeps your email address and nothing else."),
     clubButton("me"));
 }
 

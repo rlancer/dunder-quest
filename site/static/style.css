@@ -854,3 +854,93 @@ tbody th { font-weight: 700; color: var(--parchment); }
 #games { scroll-margin-top: 60px; }
 @media (max-width: 980px) { .games { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .games { grid-template-columns: 1fr; } }
+
+/* The blog (site/blog/*.md; buildBlogIndex, buildBlogPost and postCard in
+   site/build.ts). A post is a card on the index and the home page, and a
+   page of its own. */
+.posts { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.post-card { display: flex; flex-direction: column; background: var(--night); border: 2px solid var(--line); transition: border-color 0.12s ease; }
+.post-card:hover, .post-card:focus-within { border-color: var(--accent, var(--gold)); }
+.post-art { display: block; aspect-ratio: 1200 / 630; overflow: hidden; background: var(--dusk-2); text-decoration: none; }
+.post-art img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: auto; }
+.post-copy { padding: 16px 18px 18px; }
+.post-copy h2, .post-copy h3 { font-size: 1.3rem; line-height: 1.2; margin-bottom: 8px; }
+.post-copy h2 a, .post-copy h3 a { color: var(--parchment); text-decoration: none; }
+.post-copy h2 a:hover, .post-copy h3 a:hover { color: var(--accent, var(--gold)); }
+.post-copy > p:last-child { margin: 0; font-size: 0.98rem; line-height: 1.5; color: var(--ash); }
+.post-kick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 10px; font: 1.25rem/1 var(--label); letter-spacing: 0.02em; color: var(--ash); }
+.post-kind {
+  padding: 3px 7px 2px; background: var(--moss); color: var(--night); text-decoration: none;
+  font: 1.15rem/1 var(--label); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+}
+a.post-kind:hover { color: var(--night); filter: brightness(1.12); }
+.post-kind-tried { background: #8cc8ff; }
+.post-kind-notes { background: var(--gold); }
+/* A post about no one game has a slate for its art: squared paper, with what kind of post it is. */
+.post-slate {
+  display: flex; flex-direction: column; justify-content: center; gap: 10px; height: 100%; padding: 30px 22px 18px;
+  background:
+    linear-gradient(rgba(74, 79, 134, 0.35) 1px, transparent 1px) 0 0 / 100% 22px,
+    linear-gradient(90deg, rgba(74, 79, 134, 0.35) 1px, transparent 1px) 0 0 / 22px 100%,
+    var(--dusk-2);
+  text-decoration: none;
+}
+.post-slate b { font: 600 clamp(1.5rem, 2.6vw, 2rem)/1.05 var(--display); color: #8cc8ff; }
+.post-slate i { font: 1.3rem/1 var(--label); font-style: normal; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ash); }
+.post-slate-notes b { color: var(--gold); }
+
+/* The index's filter: radio buttons drawn as chips. The list hides what isn't picked with :has(), so it needs no script. */
+.post-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; }
+.post-filter input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.post-filter span {
+  display: block; padding: 7px 12px 5px; background: var(--night); border: 2px solid var(--line); border-bottom-width: 4px;
+  color: var(--parchment); font: 600 1rem/1 var(--display); cursor: pointer;
+}
+.post-filter span:hover { border-color: var(--gold); color: var(--gold); }
+.post-filter input:checked + span { background: var(--gold); border-color: #9a5f12; color: var(--night); }
+.post-filter input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 3px; }
+.blog:has(input[value="news"]:checked) .post-card:not([data-kind="news"]),
+.blog:has(input[value="tried"]:checked) .post-card:not([data-kind="tried"]),
+.blog:has(input[value="notes"]:checked) .post-card:not([data-kind="notes"]) { display: none; }
+.blog > .fine { margin-top: 24px; }
+
+/* One post. */
+.post { max-width: 860px; }
+.post h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 0.4em; }
+.post > .post-kick { font-size: 1.4rem; margin-bottom: 14px; }
+.post > .post-kick .post-kind { font-size: 1.3rem; }
+.post > .lede { font-size: 1.2rem; color: var(--ash); margin-bottom: 24px; }
+.post-hero { display: block; margin: 0 0 28px; border: 2px solid var(--accent, var(--line)); }
+.post-hero img { display: block; width: 100%; image-rendering: auto; }
+.post-body { max-width: var(--measure); font-size: 1.08rem; line-height: 1.7; }
+.post-body h2 { margin-top: 1.6em; font-size: clamp(1.4rem, 3vw, 1.8rem); }
+.post-body h3 { margin-top: 1.5em; color: var(--gold); }
+.post-body ul, .post-body ol { margin: 0 0 1em; padding-left: 1.4em; }
+.post-body li { margin-bottom: 0.35em; }
+.post-body li::marker { color: var(--gold); }
+.post-body blockquote { margin: 0 0 1em; padding: 2px 0 2px 16px; border-left: 4px solid var(--gold); color: var(--ash); }
+.post-body pre {
+  margin: 0 0 1em; padding: 14px 16px; overflow-x: auto; background: var(--night); border: 1px solid var(--line);
+  font: 0.9rem/1.55 var(--mono); color: var(--parchment);
+}
+.post-body pre code { font-size: inherit; }
+.post-body figure { margin: 0 0 1.2em; }
+.post-body figure img { display: block; border: 2px solid var(--line); }
+.post-body hr { margin: 2em 0; border: 0; border-top: 2px dashed var(--line); }
+.post-body strong { color: #fff3d6; }
+.post-body em { color: var(--ash); }
+.post-play { margin-top: 32px; }
+.post-after { max-width: 860px; padding-top: 40px; }
+.post-after .club-end { grid-template-columns: 1fr; }
+.post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+.post-nav a { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; background: var(--night); border: 2px solid var(--line); text-decoration: none; }
+.post-nav a:hover, .post-nav a:focus-visible { border-color: var(--gold); }
+.post-nav span { font: 1.25rem/1 var(--label); letter-spacing: 0.04em; color: var(--ash); }
+.post-nav b { font: 600 1.1rem/1.25 var(--display); color: var(--parchment); }
+.post-newer { text-align: right; }
+.post-all { margin-top: 20px; font: 1.4rem var(--label); }
+@media (max-width: 900px) { .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .posts, .post-nav { grid-template-columns: 1fr; }
+  .post-newer { text-align: left; }
+}
