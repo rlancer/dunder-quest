@@ -14,7 +14,7 @@ Pixel-art games that teach programming, playable at [dunderquest.com](https://du
 | `games/nothing/` | A Game About Nothing, the HTTP and REST game (Godot 4.7). Plays at `/nothing/play/`. See its [README](games/nothing/README.md). |
 | `games/who/` | Docker Who, the Docker game (Godot 4.7). Plays at `/who/play/`. See its [README](games/who/README.md). |
 | `games/grid/` | Grid Designs, the CSS flexbox and grid game (Godot 4.7). Plays at `/grid/play/`. See its [README](games/grid/README.md). |
-| `site/` | `build.ts` (run with Bun) writes the static site: the games splash at the root, Dunder Quest's page at `/dunder-quest/`, lessons, guide, brand, and the Flatmates.js, Curb Your Oxidation, Prince of Versions, Just One More JOIN, The Good, the Bad and the Greedy, Yes, Shell!, A Game About Nothing, Docker Who and Grid Designs pages. |
+| `site/` | `build.ts` (run with Bun) writes the static site: the games splash at the root, Dunder Quest's page at `/dunder-quest/`, lessons, guide, brand, and the Flatmates.js, Curb Your Oxidation, Prince of Versions, Just One More JOIN, The Good, the Bad and the Greedy, Yes, Shell!, A Game About Nothing, Docker Who and Grid Designs pages, and the blog at `/blog/` from the posts in `site/blog/` (one Markdown file each; the Dunder Club's newsletter is the same posts, mailed). |
 | `scripts/` | `export_web.sh` builds the site and the web games into `build/site`; `export_desktop.sh` builds Dunder Quest's desktop downloads. |
 | `deploy/` | Cloudflare deploy of `build/site`, and the Worker behind the social layer (leaderboards, cloud saves, certificates, screenshot links). See its [README](deploy/README.md). |
 | `stats/` | The play-stats dashboard and its D1 database. See its [README](stats/README.md). |

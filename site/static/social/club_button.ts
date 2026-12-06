@@ -4,7 +4,7 @@
 // dialog in its place.
 
 /** What the button promises, under its name. */
-export const CLUB_PROMISE = ["Free", "New games a week early", "Leave in one click"];
+export const CLUB_PROMISE = ["Free", "Hear when a new game is ready", "Leave in one click"];
 
 /** The button. `source` says where it was (home, home-end, me...), kept with the address. */
 export function clubJoinHtml(href: string, source: string): string {

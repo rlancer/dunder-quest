@@ -16,6 +16,7 @@
  * `shell/play/`, A Game About Nothing, the HTTP game, in `nothing/` and
  * `nothing/play/`, Docker Who, the Docker game, in `who/` and `who/play/`,
  * and Grid Designs, the CSS game, in `grid/` and `grid/play/`.
+ * The blog is `blog/`, a page for each post in `site/blog/`.
  *
  *     bun site/build.ts build/site
  *     bun site/build.ts --play build/site/play/index.html
@@ -35,7 +36,8 @@ import { dirname, join, resolve } from "node:path";
 import { type Counter, asked, respond, wire } from "../games/nothing/http/counter.ts";
 import { gameIcon, gamePage, menuScript, siteNav } from "./static/social/bar.ts";
 import { clubJoinHtml } from "./static/social/club_button.ts";
-import { GAMES, RELEASED, isNew, type GameKey } from "./static/social/games.ts";
+import { GAMES, RELEASED, isNew, type GameDef, type GameKey } from "./static/social/games.ts";
+import { KINDS, type Post, type PostKind, longDate, postLinks, readPost, renderHtml, sortPosts } from "../deploy/src/post.ts";
 
 const SITE = import.meta.dir;
 const ROOT = resolve(SITE, "..");
@@ -345,11 +347,13 @@ type PageOptions = {
   social?: boolean;
   /** Keep the page out of search engines (the club's leave page). */
   noindex?: boolean;
+  /** More for the <head> (the blog's feed). */
+  head?: string;
 };
 
 function page(title: string, body: string, prefix: string, {
   active = "", description = "", scripts = "", path = null, image = "home.png", imageAlt = HOME_ALT,
-  nav = NAV, brand = QUEST_PAGE, play = "play/", fonts = "", fullTitle = "", foot = "", social = false, noindex = false,
+  nav = NAV, brand = QUEST_PAGE, play = "play/", fonts = "", fullTitle = "", foot = "", social = false, noindex = false, head = "",
 }: PageOptions = {}): string {
   const site = nav === HOME_NAV;
   const links = nav === HOME_NAV ? siteNav(prefix, active) : nav.map(([href, label]) => {
@@ -374,7 +378,7 @@ ${headTags(fullTitle, desc, path, image, imageAlt)}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400${fonts}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${prefix}static/style.css">${social ? "\n" + SOCIAL_CSS : ""}
+<link rel="stylesheet" href="${prefix}static/style.css">${social ? "\n" + SOCIAL_CSS : ""}${head ? "\n" + head : ""}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -390,7 +394,7 @@ ${body}
   <p><img src="${prefix}static/img/tin.png" alt="" width="12" height="12"> ${foot || (site ? `Dunder Quest. Pixel-art games that teach ${topicList()}.` : "Dunder Quest. A squire's quest for the Grail, and six lessons of Python on the way.")}</p>
   <p class="fine">Python is named after Monty Python, so the quest is a Holy Grail homage. Python programmers call names like <code>__init__</code> “dunders”, short for <b>d</b>ouble <b>under</b>score. Say <code>__quest__</code> out loud and you get the name.</p>
   <p class="foot-games">${games}</p>
-  <p><a href="${prefix}">All games</a>${quest} · <a href="${prefix}leaderboards/"${current("leaderboards/")}>Leaderboards</a> · <a href="${prefix}me/"${current("me/")}>Your progress</a> · <a href="${prefix}club/"${current("club/")}>Dunder Club</a> · <a href="${prefix}feedback/"${current("feedback/")}>Feedback</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}">Source on GitHub</a> · <a href="${prefix}privacy/"${current("privacy/")}>Privacy</a></p>
+  <p><a href="${prefix}">All games</a>${quest} · <a href="${prefix}leaderboards/"${current("leaderboards/")}>Leaderboards</a> · <a href="${prefix}me/"${current("me/")}>Your progress</a> · <a href="${prefix}blog/"${current("blog/")}>Blog</a> · <a href="${prefix}club/"${current("club/")}>Dunder Club</a> · <a href="${prefix}feedback/"${current("feedback/")}>Feedback</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}">Source on GitHub</a> · <a href="${prefix}privacy/"${current("privacy/")}>Privacy</a></p>
   <p><a class="help" href="${prefix}brand/" title="The brand kit">&gt;&gt;&gt; help(dunder_quest)</a></p>
 </footer>
 ${site ? menuScript(prefix) + "\n" : ""}${scripts}${social ? "\n" + SOCIAL_JS : ""}
@@ -607,9 +611,10 @@ function homeGames(): Record<GameKey, HomeGame> {
 
 /** The site root. The Dunder Club's invitation shares the top with the name;
  * then the newest game, with its trailer; then every other game, newest
- * first, as cards of one size. Nothing here names a game by hand: the order
+ * first, as cards of one size; then the leaderboard, the blog's latest posts
+ * and the club again. Nothing here names a game by hand: the order
  * is RELEASED's, so the page stays right as games and acts come out. */
-function buildSplash(prefix = ""): string {
+function buildSplash(posts: Post[], prefix = ""): string {
   const home = homeGames();
   const newestFirst = [...RELEASED].reverse();
   const [latest, ...rest] = newestFirst;
@@ -654,9 +659,9 @@ function buildSplash(prefix = ""): string {
   <aside class="club-card" id="club" aria-labelledby="club-h">
     <span class="club-stamp" aria-hidden="true">Free</span>
     <p class="kicker">Dunder Club</p>
-    <h2 id="club-h">Play the next game a week early</h2>
-    <p>A new game, or a new act of one, comes out every few weeks. Club members get it a week before it's on this page.</p>
-    <div class="club-slots" aria-hidden="true">${slots}<span class="club-next">?</span><span class="club-next-label">The next one:<br>yours first</span></div>
+    <h2 id="club-h">Know when the next game is ready</h2>
+    <p>A new game, or a new act of one, comes out every few weeks. Club members get an email when it's ready to play, and the <a href="${prefix}blog/">blog</a>'s bloopers in between.</p>
+    <div class="club-slots" aria-hidden="true">${slots}<span class="club-next">?</span><span class="club-next-label">The next one:<br>we'll write</span></div>
     ${clubJoinHtml(`${prefix}club/`, "home")}
   </aside>
 </section>
@@ -700,12 +705,21 @@ ${cast.wall}
   <div class="cta"><a class="btn btn-small" href="${prefix}leaderboards/">Every leaderboard</a><a class="btn btn-small btn-ghost" href="${prefix}me/">Your progress</a></div>
 </section>
 
+<section class="section" aria-labelledby="blog-h">
+  <p class="kicker">From the blog</p>
+  <h2 id="blog-h">Bloopers, and things we tried</h2>
+  <p class="lede">What happened on the way to each game: the outtakes, and the ideas that didn't make it.</p>
+  <ul class="posts posts-home">${posts.slice(0, 3).map((post) => postCard(post, prefix, "h3")).join("")}
+  </ul>
+  <div class="cta"><a class="btn btn-small btn-ghost" href="${prefix}blog/">Every post</a></div>
+</section>
+
 <section class="section" aria-labelledby="club-end-h">
   <div class="club-end">
     <div>
       <p class="kicker">Dunder Club</p>
       <h2 id="club-end-h">Don't miss the next one</h2>
-      <p class="lede">A new game, or a new act of one, comes out every few weeks. Join the club and you'll play each one a week before it's on this page. One email each time, nothing else.</p>
+      <p class="lede">A new game, or a new act of one, comes out every few weeks. Join the club and we'll write when each one is ready to play. The newsletter is the <a href="${prefix}blog/">blog</a>, by email: that, the odd blooper reel, and nothing else.</p>
     </div>
     <div class="club-end-join">${clubJoinHtml(`${prefix}club/`, "home-end")}</div>
   </div>
@@ -782,21 +796,21 @@ function buildFeedback(prefix: string): string {
   });
 }
 
-const CLUB_DESC = "Join the Dunder Club: hear about every new Dunder Quest game a week before everyone else. One email each time, nothing else. Free.";
+const CLUB_DESC = "Join the Dunder Club: an email when the next Dunder Quest game is ready to play, and the blog's blooper reels in between. Nothing else. Free.";
 
 /** /club/: the Dunder Club, its join form (site/static/social/club.ts). `?from=<place>` says where the link was. */
 function buildClub(prefix: string): string {
   const body = `
 <section class="section page-head dq-page">
   <p class="kicker">Dunder Club</p>
-  <h1>New games, a week early</h1>
-  <p class="lede">A new game, or a new act of one, comes out every few weeks. Join the Dunder Club and you hear about it first, and play it a week before it's on this site's front page.</p>
+  <h1>Know when the next game is ready</h1>
+  <p class="lede">A new game, or a new act of one, comes out every few weeks. Join the Dunder Club and we'll write when each one is ready to play.</p>
   <div class="dq-fb-page">
     <div class="dq-fb-card" data-dq-club="club"><noscript>The form needs JavaScript.</noscript></div>
     <aside class="dq-fb-aside">
       <div class="dq-fb-note">
         <h2>What you get</h2>
-        <p>One email when a new game or act is out, with a link to play it a week early. That's all: no tips, no sales, nothing in between.</p>
+        <p>The club's newsletter is the <a href="${prefix}blog/">blog</a>, by email: a post when a new game or act is ready, with a link to play it, and now and then a blooper reel or the story of something we tried. That's all: no sales, and nothing that isn't on the blog.</p>
       </div>
       <div class="dq-fb-note">
         <h2>Google or email</h2>
@@ -836,6 +850,173 @@ function buildClubLeave(prefix: string): string {
   });
 }
 
+// ---- The blog ----
+//
+// site/blog/*.md, one post a file (deploy/src/post.ts says how they're
+// written). The Dunder Club's newsletter is these posts, mailed: the admin
+// area's editor (stats/src/routes/club.tsx) starts from one, and mail.ts
+// draws it with the same parser this does, so the two can't drift apart.
+
+const BLOG = join(SITE, "blog");
+const BLOG_DESC = "The Dunder Quest blog: each new game when it's ready, blooper reels, and the things we tried that didn't work. It's the Dunder Club's newsletter too.";
+/** The blog's feed, for a page's <head>. */
+const feedLink = (prefix: string) => `<link rel="alternate" type="application/rss+xml" title="The Dunder Quest blog" href="${prefix}blog/feed.xml">`;
+
+/** Every post, newest first. A post that names a game must name a real one. */
+function loadPosts(): Post[] {
+  const files = readdirSync(BLOG).filter((f) => f.endsWith(".md")).sort();
+  const posts = files.map((f) => readPost(f, read(join(BLOG, f))));
+  const seen = new Set<string>();
+  for (const post of posts) {
+    if (post.game && !(post.game in GAMES)) throw new Error(`site/blog: "${post.slug}" names a game that isn't in games.ts: ${post.game}`);
+    if (seen.has(post.slug)) throw new Error(`site/blog: two posts are called "${post.slug}"`);
+    seen.add(post.slug);
+  }
+  return sortPosts(posts);
+}
+
+const postGame = (post: Post): GameDef | null => (post.game ? GAMES[post.game as GameKey] : null);
+const postUrl = (post: Post, prefix: string) => `${prefix}blog/${post.slug}/`;
+const postDate = (post: Post) => `<time datetime="${post.date}">${longDate(post.date)}</time>`;
+
+/** A post's art: its game's card, or a slate with what kind of post it is. */
+function postArt(post: Post, prefix: string): string {
+  const game = postGame(post);
+  if (game) return `<img src="${prefix}static/img/og/${game.og}" alt="" width="1200" height="630" loading="lazy">`;
+  return `<span class="post-slate post-slate-${post.kind}" aria-hidden="true"><b>${esc(KINDS[post.kind])}</b><i>${esc(longDate(post.date))}</i></span>`;
+}
+
+/** A post on the index and the home page: its art, what it is, its title and its summary. */
+function postCard(post: Post, prefix: string, heading = "h2"): string {
+  const game = postGame(post);
+  return `
+    <li class="post-card" data-kind="${post.kind}"${game ? ` style="--accent:${game.accent}"` : ""}>
+      <a class="post-art" href="${postUrl(post, prefix)}" tabindex="-1" aria-hidden="true">${postArt(post, prefix)}</a>
+      <div class="post-copy">
+        <p class="post-kick"><span class="post-kind post-kind-${post.kind}">${esc(KINDS[post.kind])}</span>${postDate(post)}</p>
+        <${heading}><a href="${postUrl(post, prefix)}">${esc(post.title)}</a></${heading}>
+        <p>${esc(post.summary)}</p>
+      </div>
+    </li>`;
+}
+
+/** /blog/: every post, newest first, with a filter by kind that needs no script (`.blog:has(...)` in style.css). */
+function buildBlogIndex(posts: Post[], prefix: string): string {
+  const kinds = (Object.keys(KINDS) as PostKind[]).filter((kind) => posts.some((p) => p.kind === kind));
+  const plural: Record<PostKind, string> = { news: "New games", bloopers: "Blooper reels", tried: "Things we tried", notes: "Behind the scenes" };
+  const filter = [["all", "Everything"], ...kinds.map((kind) => [kind, plural[kind]])].map(([value, label], i) =>
+    `<label><input type="radio" name="kind" value="${value}"${i ? "" : " checked"}><span>${label}</span></label>`).join("");
+  const body = `
+<section class="section page-head blog">
+  <p class="kicker">The blog</p>
+  <h1>New games, bloopers and things we tried</h1>
+  <p class="lede">Each new game when it's ready to play, and what happened on the way: the outtakes, and the ideas that didn't make it. It's the Dunder Club's newsletter too, so <a href="${prefix}club/?from=blog">join the club</a> and each post comes to you.</p>
+  <form class="post-filter" aria-label="Show">${filter}</form>
+  <ul class="posts">${posts.map((post) => postCard(post, prefix)).join("")}
+  </ul>
+  <p class="fine">The blog began in December 2026. Posts dated before that were written then, and dated for when the thing happened. There's a <a href="${prefix}blog/feed.xml">feed</a> for readers that take one.</p>
+</section>
+
+<section class="section" aria-labelledby="blog-club-h">
+  <div class="club-end">
+    <div>
+      <p class="kicker">Dunder Club</p>
+      <h2 id="blog-club-h">Get the next post by email</h2>
+      <p class="lede">The club's newsletter is this blog: a post when a new game is ready, and now and then the bloopers. Nothing else, and one click to leave.</p>
+    </div>
+    <div class="club-end-join">${clubJoinHtml(`${prefix}club/`, "blog")}</div>
+  </div>
+</section>`;
+  return page("Blog", body, prefix, {
+    description: BLOG_DESC, path: "blog/", ...SITE_PAGE, active: "blog/", social: true, head: feedLink(prefix),
+  });
+}
+
+/** /blog/<slug>/: one post, with the game it's about, the club's invitation, and the posts either side of it. */
+function buildBlogPost(post: Post, posts: Post[], prefix: string): string {
+  const game = postGame(post);
+  const at = posts.indexOf(post);
+  const newer = posts[at - 1], older = posts[at + 1];
+  const hero = game ? `
+  <a class="post-hero" href="${gamePage(post.game as GameKey, prefix)}"><img src="${prefix}static/img/og/${game.og}" alt="${esc(homeGames()[post.game as GameKey].alt)}" width="1200" height="630"></a>` : "";
+  const play = game ? `
+  <div class="cta post-play"><a class="btn" href="${prefix}${game.play.slice(1)}">Play ${esc(game.name)}</a><a class="btn btn-ghost" href="${gamePage(post.game as GameKey, prefix)}">${homeGames()[post.game as GameKey].more}</a></div>` : "";
+  const beside = (p: Post | undefined, label: string, cls: string) => (p
+    ? `<a class="${cls}" href="${postUrl(p, prefix)}"><span>${label}</span><b>${esc(p.title)}</b></a>` : "<span></span>");
+  const url = (href: string) => (href.startsWith("/") ? prefix + href.slice(1) : href);
+  const body = `
+<article class="section page-head post post-${post.kind}"${game ? ` style="--accent:${game.accent}"` : ""}>
+  <p class="post-kick"><a class="post-kind post-kind-${post.kind}" href="${prefix}blog/">${esc(KINDS[post.kind])}</a>${postDate(post)}</p>
+  <h1>${esc(post.title)}</h1>
+  <p class="lede">${esc(post.summary)}</p>${hero}
+  <div class="post-body">
+${renderHtml(post.body, { url })}
+  </div>${play}
+</article>
+
+<section class="section post-after" aria-labelledby="post-club-h">
+  <div class="club-end">
+    <div>
+      <p class="kicker">Dunder Club</p>
+      <h2 id="post-club-h">Get the next one by email</h2>
+      <p class="lede">The club's newsletter is this blog: a post when a new game is ready, and now and then the bloopers. Nothing else, and one click to leave.</p>
+    </div>
+    <div class="club-end-join">${clubJoinHtml(`${prefix}club/`, "blog-post")}</div>
+  </div>
+  <nav class="post-nav" aria-label="More posts">
+    ${beside(older, "← Before this", "post-older")}
+    ${beside(newer, "After this →", "post-newer")}
+  </nav>
+  <p class="post-all"><a href="${prefix}blog/">Every post</a></p>
+</section>`;
+  return page(post.title, body, prefix, {
+    description: post.summary, path: `blog/${post.slug}/`, ...SITE_PAGE, active: "blog/", social: true, head: feedLink(prefix),
+    fullTitle: `${post.title} · Dunder Quest blog`,
+    ...(game ? { image: game.og, imageAlt: homeGames()[post.game as GameKey].alt } : {}),
+  });
+}
+
+/** /blog/feed.xml: every post in full, as RSS, with whole addresses. */
+function buildBlogFeed(posts: Post[]): string {
+  const url = (href: string) => (href.startsWith("/") ? SITE_URL + href.slice(1) : href);
+  const xml = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const items = posts.map((post) => `  <item>
+    <title>${xml(post.title)}</title>
+    <link>${SITE_URL}blog/${post.slug}/</link>
+    <guid isPermaLink="true">${SITE_URL}blog/${post.slug}/</guid>
+    <pubDate>${new Date(`${post.date}T12:00:00Z`).toUTCString()}</pubDate>
+    <category>${xml(KINDS[post.kind])}</category>
+    <description>${xml(post.summary)}</description>
+    <content:encoded><![CDATA[${renderHtml(post.body, { url }).replace(/]]>/g, "]]]]><![CDATA[>")}]]></content:encoded>
+  </item>`).join("\n");
+  return `<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>The Dunder Quest blog</title>
+  <link>${SITE_URL}blog/</link>
+  <atom:link href="${SITE_URL}blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>${xml(BLOG_DESC)}</description>
+  <language>en</language>
+${items}
+</channel>
+</rss>
+`;
+}
+
+/** Fails the build if a post links to a page or shows a picture the built site doesn't have. */
+function checkPostLinks(posts: Post[], out: string): void {
+  const plays = new Set(Object.values(GAMES).map((game) => game.play));
+  for (const post of posts) {
+    for (const href of postLinks(post.body)) {
+      if (!href.startsWith("/")) continue;
+      const path = href.split(/[?#]/)[0];
+      if (plays.has(path)) continue; // the games themselves are exported into the site after this (scripts/export_web.sh)
+      const file = join(out, path.endsWith("/") ? `${path}index.html` : path);
+      if (!existsSync(file)) throw new Error(`site/blog: "${post.slug}" links to ${href}, which the site doesn't have`);
+    }
+  }
+}
+
 /** /privacy/: what the site and the social layer (deploy/src/) keep. Google's consent screen links here. */
 function buildPrivacy(prefix: string): string {
   const body = `
@@ -851,7 +1032,7 @@ function buildPrivacy(prefix: string): string {
   <h2>Feedback</h2>
   <p>The feedback form (the speech bubble in every game, and the <a href="${prefix}feedback/">feedback page</a>) needs no sign-up. With your message the server keeps what it's about (which game, what kind, your rating if you gave one, and in a game, the level you're up to), the email address if you leave one, which is used only to reply to you, the path of the page you sent it from, your browser's name (its user-agent), and your player id if you have a player. Only the person who makes these games reads it; it's never shown to other players. To keep bots out, the form uses Cloudflare Turnstile, which checks your browser (usually without a puzzle), and the server counts messages from each address for a minute to stop floods, without keeping the address.</p>
   <h2 id="club">The Dunder Club</h2>
-  <p>The <a href="${prefix}club/">Dunder Club</a> is optional and separate from playing. You join by signing in with Google, or by typing your email address and clicking the link we send to it, so every address on the list was given by its owner. With Google, Google shares your email address, and that's the only thing the club keeps from Google. An address typed in is kept for up to a week while it waits for its link to be clicked, gets that one email and nothing else, and is deleted if the link isn't clicked. The server also keeps where on the site you joined (the home page, a game's certificate, and so on) and when. It isn't tied to your player, even if you also sign in with Google to keep your progress. Members get an email when a new game or act is out, and nothing else. The emails, and the link for an address typed in, are sent through Resend, an email service, which handles your address only to deliver them. Every one has a link to leave, and leaving deletes your address straight away.</p>
+  <p>The <a href="${prefix}club/">Dunder Club</a> is optional and separate from playing. You join by signing in with Google, or by typing your email address and clicking the link we send to it, so every address on the list was given by its owner. With Google, Google shares your email address, and that's the only thing the club keeps from Google. An address typed in is kept for up to a week while it waits for its link to be clicked, gets that one email and nothing else, and is deleted if the link isn't clicked. The server also keeps where on the site you joined (the home page, a game's certificate, and so on) and when. It isn't tied to your player, even if you also sign in with Google to keep your progress. Members get the <a href="${prefix}blog/">blog</a> by email: a post when a new game or act is ready to play, and now and then one about how the games are made. Nothing else. The emails, and the link for an address typed in, are sent through Resend, an email service, which handles your address only to deliver them. Every one has a link to leave, and leaving deletes your address straight away.</p>
   <h2>Analytics and videos</h2>
   <p>The site counts visits with Cloudflare Web Analytics, which doesn't use cookies or follow you across sites. Trailers are YouTube videos embedded from youtube-nocookie.com, and the pages use Google Fonts.</p>
   <h2>Deleting it all</h2>
@@ -2853,7 +3034,7 @@ ${body}
 </main>
 <footer class="foot">
   <p><img src="${prefix}static/img/flatmates/jazz.png" alt="" width="16" height="24"> Flatmates.js. Two flatmates, one Croydon, six stops of JavaScript.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="#line">The stops</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${REPO}/tree/main/games/flatmates">Source on GitHub</a> · <a href="${prefix}club/?from=foot-flatmates">Dunder Club</a> · <a href="${prefix}feedback/?game=flatmates">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="#line">The stops</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${REPO}/tree/main/games/flatmates">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-flatmates">Dunder Club</a> · <a href="${prefix}feedback/?game=flatmates">Feedback</a></p>
 </footer>
 <script src="${prefix}static/laptop.js"></script>
 <script src="${prefix}static/trailer.js"></script>
@@ -3185,7 +3366,7 @@ ${body}
 </main>
 <footer class="foot">
   <p><img src="${prefix}static/img/curb/sharon.png" alt="" width="12" height="24"> Curb Your Oxidation. One Westside, ten petty disputes, ten pieces of Rust.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="#season">The episodes</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${REPO}/tree/main/games/curb">Source on GitHub</a> · <a href="${prefix}club/?from=foot-curb">Dunder Club</a> · <a href="${prefix}feedback/?game=curb">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="#season">The episodes</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${REPO}/tree/main/games/curb">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-curb">Dunder Club</a> · <a href="${prefix}feedback/?game=curb">Feedback</a></p>
 </footer>
 <script src="${prefix}static/pad.js"></script>
 <script src="${prefix}static/trailer.js"></script>
@@ -3346,7 +3527,7 @@ ${body}
 </main>
 <footer class="pv-foot">
   <p>Prince of Versions. One prince, one dagger, and every commit you'll wish you'd made.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/prince">Source on GitHub</a> · <a href="${prefix}club/?from=foot-prince">Dunder Club</a> · <a href="${prefix}feedback/?game=prince">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/prince">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-prince">Dunder Club</a> · <a href="${prefix}feedback/?game=prince">Feedback</a></p>
 </footer>
 ${PRINCE_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>
 ` : ""}${RESUME_JS}
@@ -3524,7 +3705,7 @@ ${body}
 </main>
 <footer class="jj-foot">
   <p>Just One More JOIN. One lieutenant, one basset hound, and a records desk that takes you at your exact word.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/lieutenant">Source on GitHub</a> · <a href="${prefix}club/?from=foot-lieutenant">Dunder Club</a> · <a href="${prefix}feedback/?game=lieutenant">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/lieutenant">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-lieutenant">Dunder Club</a> · <a href="${prefix}feedback/?game=lieutenant">Feedback</a></p>
 </footer>
 ${JOIN_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>` : ""}
 ${RESUME_JS}
@@ -3761,7 +3942,7 @@ ${body}
 </main>
 <footer class="gr-foot">
   <p>The Good, the Bad and the Greedy. One sheriff, one lazy deputy, and a town full of Hobsons who all fit the description.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/greedy">Source on GitHub</a> · <a href="${prefix}club/?from=foot-greedy">Dunder Club</a> · <a href="${prefix}feedback/?game=greedy">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/greedy">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-greedy">Dunder Club</a> · <a href="${prefix}feedback/?game=greedy">Feedback</a></p>
 </footer>
 ${GREEDY_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>` : ""}
 ${RESUME_JS}
@@ -3964,7 +4145,7 @@ ${body}
 </main>
 <footer class="ys-foot">
   <p>Yes, Shell! One chef, one pass, and a kitchen that does exactly what you say.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${prefix}nothing/">A Game About Nothing, the HTTP game</a> · <a href="${prefix}who/">Docker Who, the Docker game</a> · <a href="${prefix}grid/">Grid Designs, the CSS game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/shell">Source on GitHub</a> · <a href="${prefix}club/?from=foot-shell">Dunder Club</a> · <a href="${prefix}feedback/?game=shell">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${prefix}nothing/">A Game About Nothing, the HTTP game</a> · <a href="${prefix}who/">Docker Who, the Docker game</a> · <a href="${prefix}grid/">Grid Designs, the CSS game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/shell">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-shell">Dunder Club</a> · <a href="${prefix}feedback/?game=shell">Feedback</a></p>
 </footer>
 ${SHELL_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>` : ""}
 ${RESUME_JS}
@@ -4170,7 +4351,7 @@ ${body}
 </main>
 <footer class="an-foot">
   <p>A Game About Nothing. Four friends, five counters, and a request for everything.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${prefix}shell/">Yes, Shell!, the shell game</a> · <a href="${prefix}who/">Docker Who, the Docker game</a> · <a href="${prefix}grid/">Grid Designs, the CSS game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/nothing">Source on GitHub</a> · <a href="${prefix}club/?from=foot-nothing">Dunder Club</a> · <a href="${prefix}feedback/?game=nothing">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${prefix}shell/">Yes, Shell!, the shell game</a> · <a href="${prefix}who/">Docker Who, the Docker game</a> · <a href="${prefix}grid/">Grid Designs, the CSS game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/nothing">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-nothing">Dunder Club</a> · <a href="${prefix}feedback/?game=nothing">Feedback</a></p>
 </footer>
 ${NOTHING_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>` : ""}
 ${RESUME_JS}
@@ -4374,7 +4555,7 @@ ${body}
 </main>
 <footer class="dw-foot">
   <p>Docker Who. One blue box, five stops, and a dock that changes with every command.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${prefix}shell/">Yes, Shell!, the shell game</a> · <a href="${prefix}nothing/">A Game About Nothing, the HTTP game</a> · <a href="${prefix}grid/">Grid Designs, the CSS game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/who">Source on GitHub</a> · <a href="${prefix}club/?from=foot-who">Dunder Club</a> · <a href="${prefix}feedback/?game=who">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${prefix}shell/">Yes, Shell!, the shell game</a> · <a href="${prefix}nothing/">A Game About Nothing, the HTTP game</a> · <a href="${prefix}grid/">Grid Designs, the CSS game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/who">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-who">Dunder Club</a> · <a href="${prefix}feedback/?game=who">Feedback</a></p>
 </footer>
 ${WHO_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>` : ""}
 ${RESUME_JS}
@@ -4635,7 +4816,7 @@ ${body}
 </main>
 <footer class="gd-foot">
   <p>Grid Designs. Five builds, a box of chips, and the rain.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${prefix}shell/">Yes, Shell!, the shell game</a> · <a href="${prefix}nothing/">A Game About Nothing, the HTTP game</a> · <a href="${prefix}who/">Docker Who, the Docker game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/grid">Source on GitHub</a> · <a href="${prefix}club/?from=foot-grid">Dunder Club</a> · <a href="${prefix}feedback/?game=grid">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${prefix}shell/">Yes, Shell!, the shell game</a> · <a href="${prefix}nothing/">A Game About Nothing, the HTTP game</a> · <a href="${prefix}who/">Docker Who, the Docker game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/grid">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-grid">Dunder Club</a> · <a href="${prefix}feedback/?game=grid">Feedback</a></p>
 </footer>
 ${GRID_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>` : ""}
 ${RESUME_JS}
@@ -4713,7 +4894,8 @@ async function main(): Promise<void> {
     copyFileSync(join(game, "icon.svg"), join(statics, "img", folder, "icon.svg"));
   }
 
-  write(join(out, "index.html"), buildSplash(""));
+  const posts = loadPosts();
+  write(join(out, "index.html"), buildSplash(posts, ""));
   write(join(out, QUEST_PAGE, "index.html"), buildHome(bank, "../"));
   write(join(out, "lessons", "index.html"), buildLessonsIndex(bank, "../"));
   for (const stage of STAGES) {
@@ -4746,6 +4928,10 @@ async function main(): Promise<void> {
   write(join(out, "club", "index.html"), buildClub("../"));
   write(join(out, "club", "confirm", "index.html"), buildClubConfirm("../../"));
   write(join(out, "club", "leave", "index.html"), buildClubLeave("../../"));
+  write(join(out, "blog", "index.html"), buildBlogIndex(posts, "../"));
+  for (const post of posts) write(join(out, "blog", post.slug, "index.html"), buildBlogPost(post, posts, "../../"));
+  write(join(out, "blog", "feed.xml"), buildBlogFeed(posts));
+  checkPostLinks(posts, out);
   write(join(out, "404.html"), build404("/"));
   write(join(out, "_redirects"), Object.entries(OLD_SLUGS).map(([old, slug]) =>
     `/lessons/${old}/ /lessons/${slug}/ 301\n/lessons/${old} /lessons/${slug}/ 301\n`).join(""));

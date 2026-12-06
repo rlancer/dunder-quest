@@ -1,6 +1,6 @@
 // The site bar's navigation, the same on the site's own pages (site/build.ts)
 // and on the pages the Worker draws (deploy/src/pages.ts): a Games menu,
-// Leaderboards and the Dunder Club. The bar used to name every game, which
+// Leaderboards, the blog and the Dunder Club. The bar used to name every game, which
 // filled it by the tenth; the menu takes as many as there are, straight from
 // games.ts, so a new game appears in it without anyone editing a bar.
 //
@@ -24,7 +24,7 @@ export const gamePage = (key: GameKey, prefix = "/"): string => prefix + GAMES[k
 /**
  * The inside of the bar's <nav>. `prefix` is the way to the site root ("/",
  * or "../" from a page one folder down); `active` is the page that's open
- * ("leaderboards/" or "club/"), if it's one of the bar's.
+ * ("leaderboards/", "blog/" or "club/"), if it's one of the bar's.
  */
 export function siteNav(prefix = "/", active = ""): string {
   const games = [...RELEASED].reverse().map((key) => {
@@ -37,7 +37,7 @@ export function siteNav(prefix = "/", active = ""): string {
   return `<details class="menu"><summary>Games</summary><div class="menu-panel">`
     + `<ul class="menu-games">${games}</ul>`
     + `<a class="menu-all" href="${prefix}#games">All ${RELEASED.length} games, side by side →</a></div></details>`
-    + link("leaderboards/", "Leaderboards") + link("club/", "Dunder Club", "nav-club");
+    + link("leaderboards/", "Leaderboards") + link("blog/", "Blog") + link("club/", "Dunder Club", "nav-club");
 }
 
 /** The script that closes the menu. Put it after the bar. */

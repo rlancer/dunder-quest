@@ -351,7 +351,7 @@ button.sort:focus-visible {
 }
 .club-fields { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .club-fields label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
-.club-fields input, .club-fields textarea {
+.club-fields input, .club-fields textarea, .club-fields select {
   padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text);
   font: 15px/1.45 system-ui, sans-serif;
 }
