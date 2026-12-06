@@ -3,6 +3,9 @@
 //
 // - Click an empty patch of page and a coin jumps out of it, with "+1"; every
 //   tenth is a 1UP. The count lasts as long as the tab.
+// - Unless the patch is in front of a cloud in the sky: then it rains from that
+//   cloud for a while, and a second click while it's raining brings lightning.
+//   The pointer turns to a hand over a cloud, so people find out.
 // - The old cheat code (up up down down left right left right B A) rains coins
 //   and owns up that there is no cheat for this.
 // - The footer's CONTINUE? counts down from 9 once it's on screen, then it's
@@ -33,14 +36,71 @@ function popCoin(x: number, y: number): void {
   coin.addEventListener("animationend", (event) => { if (event.animationName === "coin-up") coin.remove(); });
 }
 
+/** The sky's cloud at a point on screen, if any, with a little room round it, since they're small and moving. */
+function cloudAt(x: number, y: number): HTMLElement | null {
+  for (const cloud of document.querySelectorAll<HTMLElement>(".sky .cloud")) {
+    const box = cloud.getBoundingClientRect();
+    if (x > box.left - 8 && x < box.right + 8 && y > box.top - 8 && y < box.bottom + 8) return cloud;
+  }
+  return null;
+}
+
+/** Rain from a cloud for a few seconds. The drops are the cloud's own children, so the shower drifts along with it. */
+function rain(cloud: HTMLElement): void {
+  if (cloud.classList.contains("is-raining")) {
+    strike(cloud);
+    return;
+  }
+  cloud.classList.add("is-raining");
+  const box = cloud.getBoundingClientRect();
+  cloud.style.setProperty("--fall", `${Math.round(innerHeight - box.bottom + 20)}px`);
+  const drops: HTMLElement[] = [];
+  for (let i = 0; i < Math.max(12, Math.round(box.width / 6)); i++) {
+    const drop = document.createElement("i");
+    drop.className = "drop";
+    drop.style.left = `${8 + Math.random() * 84}%`;
+    drop.style.animationDelay = `${(Math.random() * 0.9).toFixed(2)}s`;
+    drop.style.animationDuration = `${(0.75 + Math.random() * 0.35).toFixed(2)}s`;
+    cloud.append(drop);
+    drops.push(drop);
+  }
+  setTimeout(() => {
+    cloud.classList.remove("is-raining");
+    for (const drop of drops) drop.remove();
+  }, 5500);
+}
+
+/** A bolt out of a raining cloud, and the sky lights up for a moment. */
+function strike(cloud: HTMLElement): void {
+  if (cloud.querySelector(".bolt")) return;
+  const bolt = document.createElement("i");
+  bolt.className = "bolt";
+  cloud.append(bolt);
+  const sky = cloud.closest(".sky");
+  sky?.classList.add("is-flash");
+  setTimeout(() => { bolt.remove(); sky?.classList.remove("is-flash"); }, 380);
+}
+
+/** Whether a click at this element and point is in empty page, not text, a control or a picture. */
+const isEmpty = (target: EventTarget | null) => (target as Element | null)?.matches?.(EMPTY) ?? false;
+
 addEventListener("click", (event) => {
   if (calm.matches || event.button !== 0 || event.detail === 0) return; // keyboard "clicks" have no place to pop from
-  const target = event.target as Element;
-  if (!target.matches?.(EMPTY)) return;
+  if (!isEmpty(event.target)) return;
   const selection = getSelection();
   if (selection && !selection.isCollapsed) return; // they were selecting text, not looking for coins
-  popCoin(event.clientX, event.clientY);
+  const cloud = cloudAt(event.clientX, event.clientY);
+  if (cloud) rain(cloud);
+  else popCoin(event.clientX, event.clientY);
 });
+
+// Over a cloud, in empty page, the pointer is a hand: something here can be clicked.
+let overCloud = false;
+addEventListener("pointermove", (event) => {
+  if (event.pointerType !== "mouse" || calm.matches) return;
+  const over = isEmpty(event.target) && cloudAt(event.clientX, event.clientY) !== null;
+  if (over !== overCloud) document.documentElement.classList.toggle("over-cloud", (overCloud = over));
+}, { passive: true });
 
 const CODE = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
 let heard = 0;
