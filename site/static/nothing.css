@@ -160,3 +160,71 @@ body.an { margin: 0; color: var(--paper); font: 1.0625rem/1.6 var(--body);
 /* The foot */
 .an-foot { border-top: 3px solid var(--gold); margin-top: 32px; padding: 28px var(--gutter) 40px; text-align: center; color: var(--dim); font-size: 0.95rem; background: var(--wood); }
 .an-foot p { max-width: 60em; margin: 0 auto 8px; }
+
+/* The page's playthings (static/fun/nothing.ts): pigeons and a steaming mug on
+   a fire escape under the hero, a status line for every click on nothing, and
+   the skyline at night over the footer. All decoration, and still for anybody
+   who has asked for less motion. */
+.anf-rail { position: relative; z-index: 2; height: 72px; margin-bottom: -20px; overflow-x: clip; overflow-y: visible; pointer-events: none; }
+.anf-perch { position: relative; max-width: 1100px; height: 100%; margin: 0 auto; pointer-events: auto; }
+.anf-perch::before { content: ""; position: absolute; left: var(--gutter); right: var(--gutter); bottom: 0; height: 24px;
+  background: linear-gradient(#6a557c, #6a557c) top / 100% 3px no-repeat, linear-gradient(#4a3a5a, #4a3a5a) bottom / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, #5a466b 0 2px, transparent 2px 16px) center / 100% calc(100% - 6px) no-repeat; }
+.anf-bird { position: absolute; left: 0; bottom: 24px; width: 45px; height: 36px; background: var(--b-stand) no-repeat; pointer-events: none; }
+.anf-bird[data-pose="peck"] { background-image: var(--b-peck); }
+.anf-bird[data-pose="step"] { background-image: var(--b-step); }
+.anf-bird[data-pose="up"] { background-image: var(--b-up); }
+.anf-bird[data-pose="down"] { background-image: var(--b-down); }
+.anf-mug { position: absolute; left: calc(var(--gutter) + 18px); bottom: 24px; width: 30px; height: 27px; background-repeat: no-repeat; }
+.anf-mug b { position: absolute; left: 10px; bottom: 100%; width: 4px; height: 4px; background: rgba(243, 236, 245, 0.55); opacity: 0;
+  animation: anf-steam 3s steps(12) infinite paused; }
+.anf-mug b:nth-child(2) { left: 4px; animation-delay: -1s; }
+.anf-mug b:nth-child(3) { left: 16px; animation-delay: -2s; }
+.anf-rail.is-live .anf-mug b { animation-play-state: running; }
+@keyframes anf-steam {
+  0% { opacity: 0; transform: translate(0, 0); }
+  20% { opacity: 1; }
+  50% { transform: translate(4px, -12px); }
+  100% { opacity: 0; transform: translate(-2px, -26px); }
+}
+
+.anf-pop { position: fixed; translate: -50% -100%; display: flex; flex-direction: column; padding: 4px 9px 5px; white-space: nowrap;
+  font: 1.2rem/1.05 var(--mono); background: var(--parchment); color: var(--wood); border: 2px solid var(--wood);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45); animation: anf-pop 1.8s ease-out forwards; }
+.anf-pop span { color: #6d5d7a; font-size: 0.9em; }
+.anf-pop b { font-weight: 400; font-size: 1.15em; color: var(--teal); }
+.anf-pop.is-3 b { color: #33529e; }
+.anf-pop.is-4 b { color: var(--brick); }
+.anf-pop.is-still { animation: anf-hold 1.8s step-end forwards; }
+@keyframes anf-pop {
+  0% { opacity: 0; transform: translateY(8px) scale(0.92); }
+  12% { opacity: 1; transform: none; }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-30px); }
+}
+@keyframes anf-hold { 100% { opacity: 0; } }
+
+.anf-city { position: relative; height: 172px; margin-top: 32px; overflow: hidden;
+  background: var(--city) repeat-x left bottom / 960px 144px; }
+.anf-city + .an-foot { margin-top: 0; }
+.anf-lit { position: absolute; inset: auto 0 0; height: 144px; background: repeat-x left bottom / 960px 144px;
+  animation: anf-blink calc(17s + var(--i) * 6s) step-end calc(var(--i) * -5s) infinite paused; }
+.anf-snow { position: absolute; top: 0; width: 2px; height: 2px; background: #f3ecf5; opacity: 0.75;
+  animation: anf-snow var(--d) linear var(--w) infinite paused; }
+.anf-snow.is-big { width: 4px; height: 4px; opacity: 0.6; }
+.anf-city.is-live .anf-lit, .anf-city.is-live .anf-snow { animation-play-state: running; }
+@keyframes anf-blink { 0% { opacity: 1; } 55% { opacity: 0; } }
+@keyframes anf-snow {
+  0% { transform: translate(0, -8px); }
+  50% { transform: translate(var(--s), 86px); }
+  100% { transform: translate(0, 180px); }
+}
+
+@media (max-width: 600px) {
+  .anf-city { height: 140px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anf-mug b, .anf-snow { display: none; }
+  .anf-lit { animation: none; }
+  .anf-lit:nth-child(odd) { opacity: 0; }
+}
