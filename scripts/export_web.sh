@@ -6,6 +6,13 @@
 # The games are exported side by side, as many at once as there are cores
 # (EXPORT_JOBS=1 for one at a time): each is its own Godot project, so they
 # share nothing but the editor and its export templates.
+#
+# With EXPORT_CACHE set to a folder (CI sets it, and keeps the folder from
+# run to run), a game that hasn't changed isn't exported again: what Godot
+# made of it last time is kept there under the game's git tree, so any
+# change to anything in games/<game>/ makes a new export. That's sound
+# because a game exports to the same bytes every time (scripts/scene_ids.ts),
+# and only for a clean checkout, which is why it's off unless asked for.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -17,6 +24,26 @@ source "${ROOT}/scripts/godot_setup.sh"
 # and its flag to site/build.ts.
 GAMES=(flatmates curb prince lieutenant greedy shell nothing who grid)
 
+# Godot's export of one game into a folder: from the cache if this very
+# tree was exported before, else made now (and kept, in place of the game's
+# older one).
+godot_export() {
+  local game="$1" play="$2" kept=""
+  if [[ -n "${EXPORT_CACHE:-}" ]]; then
+    kept="${EXPORT_CACHE}/${game}/$(git -C "$ROOT" rev-parse "HEAD:games/${game}")-godot-${VERSION}"
+    if [[ -f "${kept}/index.html" ]]; then
+      echo "${game} hasn't changed: using the export kept in ${kept}"
+      cp -a "${kept}/." "$play/"
+      return
+    fi
+  fi
+  "$GODOT" --headless --path "${ROOT}/games/${game}" --import &&
+  "$GODOT" --headless --path "${ROOT}/games/${game}" --export-release "Web" "${play}/index.html" || return 1
+  if [[ -n "$kept" ]]; then
+    rm -rf "${EXPORT_CACHE:?}/${game}" && mkdir -p "${kept}.part" && cp -a "${play}/." "${kept}.part/" && mv "${kept}.part" "$kept"
+  fi
+}
+
 # Exports one game and makes its play page: its folder in games/, where it
 # goes in build/site, and the build.ts flag that tags its page. A game's
 # output is kept until it's done and then printed whole, so two games'
@@ -26,8 +53,7 @@ export_game() {
   log="$(mktemp)"
   mkdir -p "$play"
   {
-    "$GODOT" --headless --path "${ROOT}/games/${game}" --import &&
-    "$GODOT" --headless --path "${ROOT}/games/${game}" --export-release "Web" "${play}/index.html" &&
+    godot_export "$game" "$play" &&
     bun "${ROOT}/site/build.ts" "$flag" "${play}/index.html" &&
     bun "${ROOT}/scripts/fit_pages_limit.ts" "$play"
   } > "$log" 2>&1 || status=$?

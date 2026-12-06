@@ -134,8 +134,25 @@ jobs:
         working-directory: site
         run: bun install --frozen-lockfile && bun run typecheck
 
+      # What Godot made of each game last time, kept under the game's git
+      # tree, so a game that hasn't changed isn't exported again
+      # (scripts/export_web.sh says why that's sound). The key changes when
+      # any game does; the newest cache is the starting point either way.
+      - name: Name the games' web exports
+        id: exports
+        run: echo "key=$(git rev-parse HEAD:games HEAD:scripts/godot_setup.sh | sha256sum | cut -c1-20)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache the games' web exports
+        uses: actions/cache@v6
+        with:
+          path: build/export-cache
+          key: web-exports-${{ steps.exports.outputs.key }}
+          restore-keys: web-exports-
+
       - name: Build the site and the browser games
         run: bash scripts/export_web.sh
+        env:
+          EXPORT_CACHE: ${{ github.workspace }}/build/export-cache
 
       - name: Install the deploy CLI
         working-directory: deploy
