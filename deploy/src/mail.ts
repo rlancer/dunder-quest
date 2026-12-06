@@ -152,7 +152,7 @@ export function confirmMail(origin: string, token: string): Omit<Mail, "from" | 
   const link = confirmUrl(origin, token);
   const lines = [
     "Someone, hopefully you, asked to join the Dunder Club at dunderquest.com with this address.",
-    "Members get the Dunder Quest blog by email: a post when a new game, or a new act of one, is ready to play, and now and then the bloopers and the things we tried on the way. Nothing else.",
+    "Members get the Dunder Quest blog by email: a post when a new game, or a new act of one, is ready to play, and now and then the story of something we tried on the way. Nothing else.",
   ];
   const ignore = "Didn't ask? Ignore this email. You won't hear from us again, and we'll forget the address in a week.";
   return {

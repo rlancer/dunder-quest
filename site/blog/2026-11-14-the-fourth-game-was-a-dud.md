@@ -5,7 +5,7 @@ kind: tried
 summary: Mission Silicon was going to teach how web apps are built, to people building them with AI. It was built, rebuilt and rethought for eleven days, and then removed.
 ---
 
-The blooper reels on this blog are staged. This one isn't. There was a fourth game, and yesterday we deleted it.
+There was a fourth game, and yesterday we deleted it.
 
 ## The idea
 

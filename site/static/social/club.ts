@@ -146,7 +146,7 @@ export function clubPanel(root: HTMLElement, { source = "club", onDone }: { sour
   const panel = h("div.dq-club-panel", {},
     h("ul.dq-club-perks", {},
       h("li", {}, "An email when a new game or act is ready to play."),
-      h("li", {}, "In between, the blog's blooper reels and stories. No sales."),
+      h("li", {}, "In between, the blog's stories of how they were made. No sales."),
       h("li", {}, "One click to leave, and your address is deleted.")),
     google,
     or,

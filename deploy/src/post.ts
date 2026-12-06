@@ -18,7 +18,6 @@
 /** What a post is, shown as its label. */
 export const KINDS = {
   news: "New game",
-  bloopers: "Blooper reel",
   tried: "Things we tried",
   notes: "Behind the scenes",
 } as const;

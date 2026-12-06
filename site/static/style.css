@@ -874,10 +874,9 @@ tbody th { font-weight: 700; color: var(--parchment); }
   font: 1.15rem/1 var(--label); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
 }
 a.post-kind:hover { color: var(--night); filter: brightness(1.12); }
-.post-kind-bloopers { background: var(--ember); }
 .post-kind-tried { background: #8cc8ff; }
 .post-kind-notes { background: var(--gold); }
-/* A post about no one game has a slate for its art: a clapperboard for a blooper reel, squared paper for the rest. */
+/* A post about no one game has a slate for its art: squared paper, with what kind of post it is. */
 .post-slate {
   display: flex; flex-direction: column; justify-content: center; gap: 10px; height: 100%; padding: 30px 22px 18px;
   background:
@@ -889,13 +888,6 @@ a.post-kind:hover { color: var(--night); filter: brightness(1.12); }
 .post-slate b { font: 600 clamp(1.5rem, 2.6vw, 2rem)/1.05 var(--display); color: #8cc8ff; }
 .post-slate i { font: 1.3rem/1 var(--label); font-style: normal; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ash); }
 .post-slate-notes b { color: var(--gold); }
-.post-slate-bloopers {
-  background:
-    repeating-linear-gradient(-55deg, var(--parchment) 0 16px, #0b0918 16px 32px) 0 0 / 100% 22px no-repeat,
-    #0b0918;
-}
-.post-slate-bloopers b { color: var(--parchment); }
-.post-slate-bloopers i { color: var(--ember); }
 
 /* The index's filter: radio buttons drawn as chips. The list hides what isn't picked with :has(), so it needs no script. */
 .post-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; }
@@ -908,7 +900,6 @@ a.post-kind:hover { color: var(--night); filter: brightness(1.12); }
 .post-filter input:checked + span { background: var(--gold); border-color: #9a5f12; color: var(--night); }
 .post-filter input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 3px; }
 .blog:has(input[value="news"]:checked) .post-card:not([data-kind="news"]),
-.blog:has(input[value="bloopers"]:checked) .post-card:not([data-kind="bloopers"]),
 .blog:has(input[value="tried"]:checked) .post-card:not([data-kind="tried"]),
 .blog:has(input[value="notes"]:checked) .post-card:not([data-kind="notes"]) { display: none; }
 .blog > .fine { margin-top: 24px; }
@@ -938,13 +929,6 @@ a.post-kind:hover { color: var(--night); filter: brightness(1.12); }
 .post-body hr { margin: 2em 0; border: 0; border-top: 2px dashed var(--line); }
 .post-body strong { color: #fff3d6; }
 .post-body em { color: var(--ash); }
-/* A blooper reel's takes are chalked on a clapperboard. */
-.post-bloopers .post-body h3 {
-  display: table; margin-top: 2em; padding: 20px 14px 8px;
-  background: repeating-linear-gradient(-55deg, var(--parchment) 0 12px, #0b0918 12px 24px) 0 0 / 100% 12px no-repeat, #0b0918;
-  border: 2px solid var(--parchment); color: var(--parchment);
-  font: 400 1.5rem/1.1 var(--label); letter-spacing: 0.06em; text-transform: uppercase;
-}
 .post-play { margin-top: 32px; }
 .post-after { max-width: 860px; padding-top: 40px; }
 .post-after .club-end { grid-template-columns: 1fr; }

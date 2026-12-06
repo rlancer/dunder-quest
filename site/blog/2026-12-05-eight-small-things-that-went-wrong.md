@@ -1,11 +1,11 @@
 ---
-title: The bloopers that really happened
+title: Eight small things that went wrong
 date: 2026-12-05
-kind: bloopers
-summary: The other reels on this blog are staged. These aren't: a fall counted twice, a hash sign YAML ate, a letter q redrawn three times in a day, and a trailer whose music can never be made again.
+kind: tried
+summary: A fall counted twice, a hash sign YAML ate, a letter q redrawn three times in a day, and a trailer whose music can never be made again.
 ---
 
-The other blooper reels on this blog are staged. Nobody staged these. Each one is in the git history or the project's notes, and most took one commit to fix.
+Not every mistake is a dropped game. These are the small ones. Each is in the git history or the project's notes, and most took one commit to fix.
 
 ### Every fall, counted twice
 

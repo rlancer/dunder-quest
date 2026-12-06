@@ -6,7 +6,7 @@ summary: The sitcom game started out teaching the JavaScript event loop, its din
 game: nothing
 ---
 
-A Game About Nothing went out on 26 November and was partly rewritten the next day. This is how it got there. Unlike the staged reels on this blog, all of it happened.
+A Game About Nothing went out on 26 November and was partly rewritten the next day. This is how it got there.
 
 ## Go one: the wrong subject
 

@@ -11,11 +11,10 @@ The Dunder Club opened on 5 December: an email list for people who want to know 
 
 Every post here is also the club's newsletter. They aren't two versions of a thing: the email is made from the same file as the page, so what lands in a member's inbox is what's on the blog. If you'd rather read it here, read it here. If you'd rather it came to you, [join the club](/club/).
 
-There are three kinds of post:
+There are two kinds of post:
 
 - **New games.** One when a game, or a new act of one, is ready to play.
-- **Blooper reels.** Outtakes from the set. The cast are sprites and do as they're told, so these are staged, and each reel says so. [The first](/blog/blooper-reel-one/) has the squire, the flatmates and Barry.
-- **Things we tried.** These are true: [the fourth game, which was a dud](/blog/the-fourth-game-was-a-dud/), [the game that took three goes](/blog/a-game-about-nothing-took-three-goes/), and [the bloopers nobody staged](/blog/the-bloopers-that-really-happened/).
+- **Things we tried.** How the games get made, and what went wrong on the way: [the fourth game, which was a dud](/blog/the-fourth-game-was-a-dud/), [the game that took three goes](/blog/a-game-about-nothing-took-three-goes/), and [eight small things that went wrong](/blog/eight-small-things-that-went-wrong/). These are true, and checked against the project's history.
 
 Nothing else goes out, and nothing is for sale.
 

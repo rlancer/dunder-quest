@@ -660,7 +660,7 @@ function buildSplash(posts: Post[], prefix = ""): string {
     <span class="club-stamp" aria-hidden="true">Free</span>
     <p class="kicker">Dunder Club</p>
     <h2 id="club-h">Know when the next game is ready</h2>
-    <p>A new game, or a new act of one, comes out every few weeks. Club members get an email when it's ready to play, and the <a href="${prefix}blog/">blog</a>'s bloopers in between.</p>
+    <p>A new game, or a new act of one, comes out every few weeks. Club members get an email when it's ready to play, and the <a href="${prefix}blog/">blog</a>'s other posts in between.</p>
     <div class="club-slots" aria-hidden="true">${slots}<span class="club-next">?</span><span class="club-next-label">The next one:<br>we'll write</span></div>
     ${clubJoinHtml(`${prefix}club/`, "home")}
   </aside>
@@ -707,8 +707,8 @@ ${cast.wall}
 
 <section class="section" aria-labelledby="blog-h">
   <p class="kicker">From the blog</p>
-  <h2 id="blog-h">Bloopers, and things we tried</h2>
-  <p class="lede">What happened on the way to each game: the outtakes, and the ideas that didn't make it.</p>
+  <h2 id="blog-h">Things we tried</h2>
+  <p class="lede">What happened on the way to each game, the ideas that didn't make it included.</p>
   <ul class="posts posts-home">${posts.slice(0, 3).map((post) => postCard(post, prefix, "h3")).join("")}
   </ul>
   <div class="cta"><a class="btn btn-small btn-ghost" href="${prefix}blog/">Every post</a></div>
@@ -719,7 +719,7 @@ ${cast.wall}
     <div>
       <p class="kicker">Dunder Club</p>
       <h2 id="club-end-h">Don't miss the next one</h2>
-      <p class="lede">A new game, or a new act of one, comes out every few weeks. Join the club and we'll write when each one is ready to play. The newsletter is the <a href="${prefix}blog/">blog</a>, by email: that, the odd blooper reel, and nothing else.</p>
+      <p class="lede">A new game, or a new act of one, comes out every few weeks. Join the club and we'll write when each one is ready to play. The newsletter is the <a href="${prefix}blog/">blog</a>, by email: that, now and then how a game got made, and nothing else.</p>
     </div>
     <div class="club-end-join">${clubJoinHtml(`${prefix}club/`, "home-end")}</div>
   </div>
@@ -796,7 +796,7 @@ function buildFeedback(prefix: string): string {
   });
 }
 
-const CLUB_DESC = "Join the Dunder Club: an email when the next Dunder Quest game is ready to play, and the blog's blooper reels in between. Nothing else. Free.";
+const CLUB_DESC = "Join the Dunder Club: an email when the next Dunder Quest game is ready to play, and the blog's other posts in between. Nothing else. Free.";
 
 /** /club/: the Dunder Club, its join form (site/static/social/club.ts). `?from=<place>` says where the link was. */
 function buildClub(prefix: string): string {
@@ -810,7 +810,7 @@ function buildClub(prefix: string): string {
     <aside class="dq-fb-aside">
       <div class="dq-fb-note">
         <h2>What you get</h2>
-        <p>The club's newsletter is the <a href="${prefix}blog/">blog</a>, by email: a post when a new game or act is ready, with a link to play it, and now and then a blooper reel or the story of something we tried. That's all: no sales, and nothing that isn't on the blog.</p>
+        <p>The club's newsletter is the <a href="${prefix}blog/">blog</a>, by email: a post when a new game or act is ready, with a link to play it, and now and then the story of something we tried. That's all: no sales, and nothing that isn't on the blog.</p>
       </div>
       <div class="dq-fb-note">
         <h2>Google or email</h2>
@@ -858,7 +858,7 @@ function buildClubLeave(prefix: string): string {
 // draws it with the same parser this does, so the two can't drift apart.
 
 const BLOG = join(SITE, "blog");
-const BLOG_DESC = "The Dunder Quest blog: each new game when it's ready, blooper reels, and the things we tried that didn't work. It's the Dunder Club's newsletter too.";
+const BLOG_DESC = "The Dunder Quest blog: each new game when it's ready, and the things we tried that didn't work. It's the Dunder Club's newsletter too.";
 /** The blog's feed, for a page's <head>. */
 const feedLink = (prefix: string) => `<link rel="alternate" type="application/rss+xml" title="The Dunder Quest blog" href="${prefix}blog/feed.xml">`;
 
@@ -903,14 +903,14 @@ function postCard(post: Post, prefix: string, heading = "h2"): string {
 /** /blog/: every post, newest first, with a filter by kind that needs no script (`.blog:has(...)` in style.css). */
 function buildBlogIndex(posts: Post[], prefix: string): string {
   const kinds = (Object.keys(KINDS) as PostKind[]).filter((kind) => posts.some((p) => p.kind === kind));
-  const plural: Record<PostKind, string> = { news: "New games", bloopers: "Blooper reels", tried: "Things we tried", notes: "Behind the scenes" };
+  const plural: Record<PostKind, string> = { news: "New games", tried: "Things we tried", notes: "Behind the scenes" };
   const filter = [["all", "Everything"], ...kinds.map((kind) => [kind, plural[kind]])].map(([value, label], i) =>
     `<label><input type="radio" name="kind" value="${value}"${i ? "" : " checked"}><span>${label}</span></label>`).join("");
   const body = `
 <section class="section page-head blog">
   <p class="kicker">The blog</p>
-  <h1>New games, bloopers and things we tried</h1>
-  <p class="lede">Each new game when it's ready to play, and what happened on the way: the outtakes, and the ideas that didn't make it. It's the Dunder Club's newsletter too, so <a href="${prefix}club/?from=blog">join the club</a> and each post comes to you.</p>
+  <h1>New games, and the things we tried</h1>
+  <p class="lede">Each new game when it's ready to play, and what happened on the way, the ideas that didn't make it included. It's the Dunder Club's newsletter too, so <a href="${prefix}club/?from=blog">join the club</a> and each post comes to you.</p>
   <form class="post-filter" aria-label="Show">${filter}</form>
   <ul class="posts">${posts.map((post) => postCard(post, prefix)).join("")}
   </ul>
@@ -922,7 +922,7 @@ function buildBlogIndex(posts: Post[], prefix: string): string {
     <div>
       <p class="kicker">Dunder Club</p>
       <h2 id="blog-club-h">Get the next post by email</h2>
-      <p class="lede">The club's newsletter is this blog: a post when a new game is ready, and now and then the bloopers. Nothing else, and one click to leave.</p>
+      <p class="lede">The club's newsletter is this blog: a post when a new game is ready, and now and then the story of something we tried. Nothing else, and one click to leave.</p>
     </div>
     <div class="club-end-join">${clubJoinHtml(`${prefix}club/`, "blog")}</div>
   </div>
@@ -959,7 +959,7 @@ ${renderHtml(post.body, { url })}
     <div>
       <p class="kicker">Dunder Club</p>
       <h2 id="post-club-h">Get the next one by email</h2>
-      <p class="lede">The club's newsletter is this blog: a post when a new game is ready, and now and then the bloopers. Nothing else, and one click to leave.</p>
+      <p class="lede">The club's newsletter is this blog: a post when a new game is ready, and now and then the story of something we tried. Nothing else, and one click to leave.</p>
     </div>
     <div class="club-end-join">${clubJoinHtml(`${prefix}club/`, "blog-post")}</div>
   </div>

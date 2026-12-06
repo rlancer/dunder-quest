@@ -6,7 +6,7 @@ summary: Dunder Quest's first week: a platformer called Ember Trail, a wizard wi
 game: dunder-quest
 ---
 
-Dunder Quest has been a Grail quest for four days. For the four days before that it was something else, and the git history keeps every step. This is the real one, not one of the staged reels.
+Dunder Quest has been a Grail quest for four days. For the four days before that it was something else, and the git history keeps every step.
 
 ## Day one: a platformer with a quiz bolted on
 
