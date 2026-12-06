@@ -4,7 +4,11 @@
 
 Finish every change by opening a pull request, without being asked: branch off `main`, commit, push, and `gh pr create`. CI deploys every PR to dev.dunderquest.com, which is where changes get reviewed, so a change that's only committed locally can't be seen yet. Never push straight to `main`: it deploys to production.
 
-End with the PR link and a reminder that the preview will be on dev.dunderquest.com once CI finishes.
+- **Don't ask first.** Committing, pushing and opening the PR are part of finishing the task, not a separate decision: when a change is ready, open the PR (or push to the task's open PR) without stopping to ask "commit?", "push?" or "open a PR?". A task is not done while its changes sit uncommitted or on a branch with no PR.
+- **Turn on auto-merge.** Right after opening the PR, turn on squash auto-merge (`gh pr merge <number> --auto --squash`; where only `gh api` works, the PR's `ccr/auto_merge` endpoint with `merge_method=squash`), so the PR merges by itself once CI is green. Don't ask first, and don't merge by hand before the checks pass. The `main` ruleset requires the **CI passed** job in `.github/workflows/deploy.yml`, which passes only once the build, the dev deploy and every game check the PR needs have passed; that's what auto-merge waits on. A merge to `main` deploys to production. If GitHub says "Auto merge is not allowed for this repository", leave the PR open and say so. (Rule copied from exuvia's AGENTS.md, December 2026, at Rob's request.)
+- **Fix red CI.** After opening the PR, watch its checks. If one fails, read the log, fix it on the same branch and push; auto-merge picks the PR up once it is green. Fix what the failure points at, nothing more. Stop after 3 failed attempts and report which check fails and why.
+
+End with the PR link, whether auto-merge is on, whether CI is green, what you tested and what you didn't, and a reminder that the preview will be on dev.dunderquest.com once CI finishes (and that the PR goes to production by itself once CI is green).
 
 ## Notes go here, not in hidden memory
 

@@ -293,3 +293,26 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  # The check the `main` ruleset requires, by this name. The game checks run
+  # only for the games a pull request touched, so no one of them can be
+  # required; this job always reports, and passes when `changes`, `deploy`
+  # and every game check passed (or were skipped because nothing needed
+  # them). Pull requests auto-merge on it (see AGENTS.md).
+  ci:
+    name: CI passed
+    needs: [changes, check, deploy]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Every job passed or was skipped
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          CHECK: ${{ needs.check.result }}
+          DEPLOY: ${{ needs.deploy.result }}
+        run: |
+          echo "changes: $CHANGES, game checks: $CHECK, deploy: $DEPLOY"
+          [ "$CHANGES" = success ] && [ "$DEPLOY" = success ] || exit 1
+          case "$CHECK" in success|skipped) ;; *) exit 1 ;; esac
