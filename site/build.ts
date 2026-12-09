@@ -1063,7 +1063,7 @@ function buildTerms(prefix: string): string {
   <p class="kicker">Terms</p>
   <h1>Terms of use</h1>
   <p class="lede">Last changed 8 December 2026.</p>
-  <h2>Terms of use</h2>
+  <h2>Playing the games</h2>
   <p>The games on dunderquest.com are free to play in your browser, with no sign-up. The games and this site are provided as they are, without any warranty. We do our best to keep everything working and every lesson correct, but we can't promise either.</p>
   <h2>Your player and what you post</h2>
   <p>Player names, captions on screenshots and anything else you post must not be abusive, hateful, sexual or someone else's personal information. We may hide or delete anything that breaks this, and remove players who keep doing it. Your scores, certificates and the screenshots you choose to upload are public. What we keep, and how to delete it, is on the <a href="${prefix}privacy/">privacy page</a>.</p>
