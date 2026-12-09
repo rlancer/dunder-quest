@@ -171,6 +171,27 @@ def ensure_playlist(yt, title: str) -> str:
     return res["id"]
 
 
+def add_to_playlist(yt, pid: str, vid: str, title: str) -> None:
+    # Straight after a playlist is made or a video uploaded, YouTube sometimes
+    # answers 409 "already exists" or 404 for an item that isn't there (it did
+    # for the first Short, December 2026); the same request a little later
+    # works. Try a few times, then say so rather than stop before processing.
+    from googleapiclient.errors import HttpError
+
+    for tries in range(6):
+        try:
+            yt.playlistItems().insert(part="snippet", body={
+                "snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": vid}},
+            }).execute()
+            print(f"Added to {title!r}")
+            return
+        except HttpError as e:
+            if e.resp.status not in (404, 409, 500, 503) or tries == 5:
+                print(f"Couldn't add it to {title!r} ({e.resp.status}); add it in YouTube Studio.")
+                return
+            time.sleep(5 * (tries + 1))
+
+
 def upload(yt, video: Path, body: dict) -> str:
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
@@ -273,11 +294,7 @@ def main() -> None:
         yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumb), mimetype="image/png")).execute()
 
     for title in form["playlists"]:
-        pid = ensure_playlist(yt, title)
-        yt.playlistItems().insert(part="snippet", body={
-            "snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": vid}},
-        }).execute()
-        print(f"Added to {title!r}")
+        add_to_playlist(yt, ensure_playlist(yt, title), vid, title)
 
     print("Waiting for YouTube to process it", end="", flush=True)
     item = {}

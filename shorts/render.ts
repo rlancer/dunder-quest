@@ -25,7 +25,7 @@
 import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 
@@ -64,7 +64,7 @@ function clipOf(beat: any): string {
 
 // The clip with its long pauses closed up, and the stretches where it talks.
 function tighten(clip: string) {
-  const dest = join(OUT, "tight", clip.split("/").pop()!.replace(/\.ogg$/, ".wav"));
+  const dest = join(OUT, "tight", basename(clip).replace(/\.ogg$/, ".wav"));
   run("ffmpeg", ["-y", "-loglevel", "error", "-i", clip, "-af",
     `silenceremove=stop_periods=-1:stop_duration=${PAUSE}:stop_threshold=-40dB:stop_silence=${PAUSE},atempo=${TEMPO}`, "-ar", "48000", "-ac", "1", dest]);
   const d = duration(dest);
