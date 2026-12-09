@@ -1,6 +1,8 @@
-# The YouTube API audit, ready to submit
+# The YouTube API audit (submitted 9 December 2026)
 
 YouTube locks every video uploaded through an unaudited API project to private (see "From a terminal, through the YouTube Data API" in AGENTS.md). Passing the audit lifts that lock, so `scripts/youtube_upload.py` can publish trailers and Shorts without anyone opening YouTube Studio. This page has every answer the form asks for, drafted in December 2026 from what the form showed then. Only Rob can submit it: it asks for his legal name and address and his own agreement, and it's filed under his Google account. Nothing personal is written here, because this repo is public: the blanks marked **(Rob)** are filled in on the form itself.
+
+**Status:** Rob submitted it on 9 December 2026, with the answers below. Google replies by email to the account that filed it, and may ask questions first. The rest of this page is kept as what was sent, for answering those questions or filing it again.
 
 **Form:** https://support.google.com/youtube/contact/yt_api_form (sign in as the Google account that owns the "Dunder Quest" Cloud project first; it prefills some fields).
 
