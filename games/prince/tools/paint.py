@@ -560,6 +560,7 @@ class Pose:
     nod: float = 0.0
     dagger: bool = False
     rot: float = 0.0
+    air: bool = False                        # off the floor: hung by his hips, not stood on his feet
 
 
 def _legs(hip: Point, pose: Pose) -> list[tuple]:
@@ -571,10 +572,17 @@ def _legs(hip: Point, pose: Pose) -> list[tuple]:
     return out
 
 
+def _reach(pose: Pose) -> float:
+    """How far below his hips his lower ankle is."""
+    return max(a[1] for _, a, _ in _legs((0.0, 0.0), pose))
+
+
 def draw_prince(pose: Pose) -> Image.Image:
-    # Stand him so his lowest slipper touches the frame's bottom row.
-    probe = _legs((0.0, 0.0), pose)
-    hip = (32.0, PF - SOLE - max(a[1] for _, a, _ in probe) - pose.lift)
+    # Stand him so his lowest slipper touches the frame's bottom row. In the
+    # air his hips stay where they are when he stands, and his legs fold up
+    # under him: stood on his feet, his whole body would drop the moment he
+    # jumped and spring back up as he fell.
+    hip = (32.0, PF - SOLE - _reach(Pose() if pose.air else pose) - pose.lift)
     f = Figure(pose.rot)
     legs = _legs(hip, pose)
     up = (math.sin(math.radians(pose.lean)), -math.cos(math.radians(pose.lean)))
@@ -751,13 +759,14 @@ def prince_pose(name: str) -> Pose:
         lift = 2.0 * max(0.0, math.cos(4 * math.pi * (p - 0.45))) ** 2
         return Pose(lean=11, legs=(far, near), arms=(swing(far[0]), swing(near[0])), flow=1.0, lift=lift, nod=0.6)
     if name == "jump":
-        return Pose(lean=5, legs=((-26, 48), (62, 92)), arms=((-40, 30), (115, 25)), flow=0.7, nod=0.4)
+        return Pose(lean=5, legs=((-26, 48), (62, 92)), arms=((-40, 30), (115, 25)), flow=0.7, nod=0.4, air=True)
     if name == "apex":
-        return Pose(lean=7, legs=((22, 92), (52, 104)), arms=((70, 40), (100, 30)), flow=0.5, nod=0.5)
+        return Pose(lean=7, legs=((22, 92), (52, 104)), arms=((70, 40), (100, 30)), flow=0.5, nod=0.5, air=True)
     if name == "fall":
-        return Pose(lean=-3, legs=((-10, 26), (20, 36)), arms=((-140, 20), (140, 28)), flow=0.3)
+        return Pose(lean=-3, legs=((-10, 26), (20, 36)), arms=((-140, 20), (140, 28)), flow=0.3, air=True)
     if name == "land":
-        return Pose(lean=24, legs=((28, 96), (56, 104)), arms=((18, 34), (38, 30)), flow=0.4, nod=0.6)
+        # A give at the knees, both feet down: his hips sink a couple of room pixels, no more.
+        return Pose(lean=16, legs=((16, 62), (40, 70)), arms=((18, 34), (38, 30)), flow=0.4, nod=0.6)
     if name == "dagger":
         return Pose(lean=-3, legs=((-15, 6), (15, 10)), arms=((-22, 22), (112, 6)), flow=0.25, dagger=True)
     if name == "dead":
@@ -769,7 +778,8 @@ def prince_pose(name: str) -> Pose:
 def paint_prince() -> Image.Image:
     sheet = Image.new("RGBA", (PF * len(PRINCE_FRAMES), PF), CLEAR)
     for index, name in enumerate(PRINCE_FRAMES):
-        sheet.alpha_composite(finish(draw_prince(prince_pose(name))), (index * PF, 0))
+        pose = prince_pose(name)
+        sheet.alpha_composite(finish(draw_prince(pose), settle=not pose.air), (index * PF, 0))
     return sheet
 
 

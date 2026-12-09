@@ -326,6 +326,8 @@ func draw_dagger() -> void:
 	if state != "play" and state != "dead":
 		return
 	state = "dagger"
+	# He stops to draw it, so he doesn't slide on when it's put away.
+	prince.vel.x = 0.0
 	prince.dagger_up = prince.alive
 	prince.queue_redraw()
 	Sfx.play(self, "draw")

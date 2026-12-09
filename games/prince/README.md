@@ -42,7 +42,8 @@ godot --headless --path . --script res://tests/replay.gd    # REPLAY result=ok: 
 bun tests/verify_git.ts                                     # the same commands against the real git: same ids, files, conflicts, output
 godot --headless --path . res://tests/bot.tscn              # BOT result=ok: plays every room, making its mistake first
 godot --path . res://tests/shots.tscn -- room=3             # screenshots into tests/shots/ (needs a window)
-bash tests/check.sh                                         # all three, as CI runs them
+godot --headless --fixed-fps 60 --path . res://tests/jitter.tscn   # JITTER result=ok: mashes the controls, and he never shifts when he shouldn't
+bash tests/check.sh                                         # all four, as CI runs them
 ```
 
 ## Trailer
