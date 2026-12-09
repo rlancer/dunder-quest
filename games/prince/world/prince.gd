@@ -8,7 +8,9 @@ extends Node2D
 const SHEET := preload("res://assets/sprites/prince.png")
 const SHARP := preload("res://world/sharp_pixels.gdshader")
 ## A frame of the sheet is 64x64 texels, painted at twice the room's pixel
-## density, and drawn into 32x32 room pixels (tools/paint.py).
+## density, and drawn into 32x32 room pixels (tools/paint.py). On the floor
+## his feet are on the frame's bottom row; in the air his hips are where they
+## are when he stands, so his body keeps its place when the frame changes.
 const TEXELS := Vector2(64, 64)
 const FRAME := Vector2(32, 32)
 ## Frames on the sheet, in tools/paint.py's PRINCE_FRAMES order.
@@ -52,6 +54,11 @@ var _buffer: float = 0.0
 var _clock: float = 0.0
 var _stride: float = 0.0
 var _land: float = 0.0
+## In the air because he jumped, not because he walked off a ledge.
+var _leapt: bool = false
+## Where he stood a step ago and where he stands now: he's drawn between them.
+var _was: Vector2 = Vector2.ZERO
+var _now: Vector2 = Vector2.ZERO
 
 
 func _ready() -> void:
@@ -68,7 +75,11 @@ func place(at: Vector2) -> void:
 	on_floor = true
 	_coyote = 0.0
 	_buffer = 0.0
-	position = pos
+	_leapt = false
+	_land = 0.0
+	_was = pos
+	_now = pos
+	position = _on_screen(pos)
 	queue_redraw()
 
 
@@ -89,6 +100,8 @@ func step(delta: float, dir: float, jump_pressed: bool, jump_held: bool) -> void
 	if not alive:
 		dir = 0.0
 		jump_pressed = false
+	else:
+		_shove_out()
 	vel.x = move_toward(vel.x, dir * RUN, ACCEL * delta)
 	if dir != 0.0:
 		facing = signf(dir)
@@ -100,6 +113,7 @@ func step(delta: float, dir: float, jump_pressed: bool, jump_held: bool) -> void
 		_coyote = 0.0
 		on_floor = false
 		jumped = true
+		_leapt = true
 	elif vel.y < 0.0 and not jump_held:
 		# A short hop for a tap.
 		vel.y = maxf(vel.y, -JUMP * 0.45)
@@ -108,10 +122,69 @@ func step(delta: float, dir: float, jump_pressed: bool, jump_held: bool) -> void
 	var was_on_floor := on_floor
 	_move_y(vel.y * delta)
 	landed = on_floor and not was_on_floor
+	if on_floor:
+		_leapt = false
 	_stride = fmod(_stride + absf(vel.x) * delta, STRIDE) if on_floor else 0.0
 	_land = LAND_TIME if landed else maxf(0.0, _land - delta)
-	position = pos.round()
 	queue_redraw()
+
+
+## Runs after the room's step (a parent goes first), so `_was` and `_now` are
+## his last two places, and the same place twice when he hasn't been moved.
+func _physics_process(_delta: float) -> void:
+	_was = _now
+	_now = pos
+
+
+## Play steps sixty times a second and the screen is drawn at its own rate
+## (144 a second, say, or a browser's uneven frames), so some frames would
+## show two steps and some none, and he'd stutter. He's drawn between his
+## last two places instead, by how far this frame is into the step.
+func _process(_delta: float) -> void:
+	position = _on_screen(_was.lerp(_now, Engine.get_physics_interpolation_fraction()))
+
+
+## The nearest whole screen pixel. Whole room pixels are several screen
+## pixels each, and at 1.6 room pixels a step a run came out as steps of two,
+## one, two: a shudder.
+func _on_screen(at: Vector2) -> Vector2:
+	var zoom := get_viewport().get_stretch_transform().get_scale() if is_inside_tree() else Vector2.ONE
+	if zoom.x <= 0.0 or zoom.y <= 0.0:
+		return at.round()
+	return (at * zoom).round() / zoom
+
+
+## The columns of anything solid his box is in, with his feet at `at`.
+func _solid_columns(at: Vector2) -> Array[int]:
+	var found: Array[int] = []
+	for col in range(floori((at.x - WIDTH / 2.0) / Room.T), floori((at.x + WIDTH / 2.0 - 0.001) / Room.T) + 1):
+		for row in range(floori((at.y - HEIGHT) / Room.T), floori((at.y - 0.001) / Room.T) + 1):
+			if room.is_solid(col, row):
+				found.append(col)
+				break
+	return found
+
+
+## Whether his box, with his feet at `at`, is in something solid.
+func inside_solid(at: Vector2 = pos) -> bool:
+	return not _solid_columns(at).is_empty()
+
+
+## A gate can shut where he stands (a revert, a merge, the Vizier's seal). It
+## shoulders him out to its nearer side: left inside it, a jump would knock
+## him down through the floor.
+func _shove_out() -> void:
+	var columns := _solid_columns(pos)
+	if columns.is_empty():
+		return
+	var left := Vector2(columns[0] * Room.T - WIDTH / 2.0, pos.y)
+	var right := Vector2((columns[-1] + 1) * Room.T + WIDTH / 2.0, pos.y)
+	var sides := [left, right] if pos.x - left.x <= right.x - pos.x else [right, left]
+	for side: Vector2 in sides:
+		if not inside_solid(side):
+			pos.x = side.x
+			vel.x = 0.0
+			return
 
 
 func _move_x(amount: float) -> void:
@@ -158,6 +231,9 @@ func _frame() -> int:
 	if dagger_up:
 		return F_DAGGER
 	if not on_floor:
+		# Off a ledge he just drops; the tucked legs are for a jump.
+		if not _leapt:
+			return F_FALL
 		if vel.y < -90.0:
 			return F_JUMP
 		return F_APEX if vel.y < 90.0 else F_FALL

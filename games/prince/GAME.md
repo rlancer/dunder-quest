@@ -120,6 +120,16 @@ So, in `tools/paint.py`:
 - **Eighteen frames**: two of idle breathing, a ten-frame run cycle (smooth curves through heel strike, push, toe-off, knee drive and reach, with the far arm and leg half a stride behind), take-off, apex, fall, a landing crouch, dead and the raised dagger. The run is paced by distance (`STRIDE` in `world/prince.gd`), so his feet keep up with the floor.
 - **Sharp at every window scale.** At 1080p a texel is exactly 2×2 screen pixels; at the default 3× window it would be 1.5 and come out as uneven stripes. `world/sharp_pixels.gdshader` (on the room and the Prince) keeps every texel a crisp square and blends only the seam between two texels across one screen pixel. It filters by hand with `texelFetch`, so nothing else goes soft, and it is exactly nearest at 2× and 4×. Each tile has a texel of its own edge repeated round it on the sheet, so tiles never bleed into their neighbours.
 
+## How the Prince holds still
+
+Rob played it and said the player shifts around in a bunch of glitches (December 2026). There were five, and `tests/jitter.gd` now fails on each of them:
+
+- **His body dropped when he jumped and sprang back up as he fell.** Every frame of the sheet stood him on his lower foot, so the frames with his legs folded up (take-off, the top of the jump) drew his whole body five room pixels lower, and the next frame put it back. In the air he now hangs by his hips, at the height they are when he stands (`air=True` in `tools/paint.py`), and his legs do the moving. The landing crouch sinks him about three room pixels, where it was nearly seven.
+- **Walking off a ledge tucked his legs up** for a few frames, as if he'd jumped. The tucked frames are now for a jump he made; off a ledge he goes straight to the falling frame.
+- **A run shuddered.** He was drawn at the nearest whole room pixel, and at 1.6 room pixels a step that's steps of two, one, two. He's now drawn at the nearest screen pixel. And play steps sixty times a second whatever the screen does, so on a 144 Hz screen (or a browser dropping frames) some frames showed two steps and some none: he's now drawn between his last two places by how far the frame is into the step (`_process` in `world/prince.gd`). Keep moving him in `step`; don't set `position` anywhere else.
+- **He slid on a few pixels after the dagger was put away**, if he was running when it was drawn. He now stops to draw it.
+- **A gate could shut on him** (a revert of the commit that opened it, a merge that bars it) while he stood in its gateway, and a jump then knocked him down into the floor. A gate now shoulders him out to its nearer side.
+
 ## Controls
 
 - **Keyboard:** arrows or A/D to run, Space/W/Up to jump, E or Down to pull a lever or read a scroll, Q or Tab to draw the dagger. In the dagger, arrows and Enter (or the mouse) pick a command.
@@ -131,3 +141,4 @@ So, in `tools/paint.py`:
 - `tests/replay.gd` runs every level's history, triggers and solution through the in-game Git model and writes what it did (each command, its exit code, output lines, commit ids, branch tips, files) to `tests/out/replay.json`.
 - `tests/verify_git.ts` runs the same commands with the real `git` (fixed author dates, the level's real `pre-commit` hook) and demands the same commit ids, branches, files, conflicts, exit codes and output lines, and that each solution leaves `main` clean with the exit open.
 - `tests/bot.tscn` plays every level with the real input actions and the real dagger buttons, making the level's mistake first (dying uncommitted, resetting to `HEAD` when the Vizier's commit *is* `HEAD`, committing on guarded `main`, picking the wrong side of the conflict), and checks each level clears.
+- `tests/jitter.tscn` mashes the controls and the dagger at random in every room and fails if the Prince ever shifts when he shouldn't (see "How the Prince holds still").
