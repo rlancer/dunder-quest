@@ -399,7 +399,7 @@ ${body}
   <p><img src="${prefix}static/img/tin.png" alt="" width="12" height="12"> ${foot || (site ? `Dunder Quest. Pixel-art games that teach ${topicList()}.` : "Dunder Quest. A squire's quest for the Grail, and six lessons of Python on the way.")}</p>
   <p class="fine">Python is named after Monty Python, so the quest is a Holy Grail homage. Python programmers call names like <code>__init__</code> “dunders”, short for <b>d</b>ouble <b>under</b>score. Say <code>__quest__</code> out loud and you get the name.</p>
   <p class="foot-games">${games}</p>
-  <p><a href="${prefix}">All games</a>${quest} · <a href="${prefix}leaderboards/"${current("leaderboards/")}>Leaderboards</a> · <a href="${prefix}me/"${current("me/")}>Your progress</a> · <a href="${prefix}blog/"${current("blog/")}>Blog</a> · <a href="${prefix}club/"${current("club/")}>Dunder Club</a> · <a href="${prefix}feedback/"${current("feedback/")}>Feedback</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}">Source on GitHub</a> · <a href="${prefix}privacy/"${current("privacy/")}>Privacy</a></p>
+  <p><a href="${prefix}">All games</a>${quest} · <a href="${prefix}leaderboards/"${current("leaderboards/")}>Leaderboards</a> · <a href="${prefix}me/"${current("me/")}>Your progress</a> · <a href="${prefix}blog/"${current("blog/")}>Blog</a> · <a href="${prefix}club/"${current("club/")}>Dunder Club</a> · <a href="${prefix}feedback/"${current("feedback/")}>Feedback</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}">Source on GitHub</a> · <a href="${prefix}privacy/"${current("privacy/")}>Privacy</a> · <a href="${prefix}terms/"${current("terms/")}>Terms</a></p>
   <p><a class="help" href="${prefix}brand/" title="The brand kit">&gt;&gt;&gt; help(dunder_quest)</a></p>
   <p><a class="continue" href="#main"><span aria-hidden="true">CONTINUE? <b>9</b></span><span class="sr">Back to the top</span></a></p>
 </footer>
@@ -1052,6 +1052,32 @@ function buildPrivacy(prefix: string): string {
 </section>`;
   return page("Privacy", body, prefix, {
     description: "What Dunder Quest keeps about players, and how to delete it.", path: "privacy/",
+    ...SITE_PAGE,
+  });
+}
+
+/** /terms/: the terms of use. Rob approved the wording in December 2026; the YouTube API audit links here. */
+function buildTerms(prefix: string): string {
+  const body = `
+<section class="section page-head">
+  <p class="kicker">Terms</p>
+  <h1>Terms of use</h1>
+  <p class="lede">Last changed 8 December 2026.</p>
+  <h2>Terms of use</h2>
+  <p>The games on dunderquest.com are free to play in your browser, with no sign-up. The games and this site are provided as they are, without any warranty. We do our best to keep everything working and every lesson correct, but we can't promise either.</p>
+  <h2>Your player and what you post</h2>
+  <p>Player names, captions on screenshots and anything else you post must not be abusive, hateful, sexual or someone else's personal information. We may hide or delete anything that breaks this, and remove players who keep doing it. Your scores, certificates and the screenshots you choose to upload are public. What we keep, and how to delete it, is on the <a href="${prefix}privacy/">privacy page</a>.</p>
+  <h2>Don't break things</h2>
+  <p>Don't try to cheat the leaderboards with scripts, flood the forms, or get at other players' data.</p>
+  <h2 id="youtube">YouTube</h2>
+  <p>Our videos are on YouTube, and watching them, including the ones embedded on this site, is covered by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. How Google handles your information is in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+  <h2>The code</h2>
+  <p>The source for the site and the games is public <a href="${REPO}">on GitHub</a>. The code is MIT-licensed; the games' art, music, voices, characters and stories are not.</p>
+  <h2>Changes</h2>
+  <p>We may update these terms; the date at the top says when they last changed. Questions: <a href="${REPO}/issues">open an issue on GitHub</a>.</p>
+</section>`;
+  return page("Terms of use", body, prefix, {
+    description: "The terms for playing Dunder Quest's games and using the site.", path: "terms/",
     ...SITE_PAGE,
   });
 }
@@ -4946,6 +4972,7 @@ async function main(): Promise<void> {
   write(join(out, "leaderboards", "index.html"), buildLeaderboards("../"));
   write(join(out, "me", "index.html"), buildMe("../"));
   write(join(out, "privacy", "index.html"), buildPrivacy("../"));
+  write(join(out, "terms", "index.html"), buildTerms("../"));
   write(join(out, "feedback", "index.html"), buildFeedback("../"));
   write(join(out, "club", "index.html"), buildClub("../"));
   write(join(out, "club", "confirm", "index.html"), buildClubConfirm("../../"));
