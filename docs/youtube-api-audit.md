@@ -7,7 +7,7 @@ YouTube locks every video uploaded through an unaudited API project to private (
 ## Before submitting
 
 1. **The privacy policy has a YouTube section**: https://dunderquest.com/privacy/#youtube (added with this page). It says what the uploader does, that it keeps nothing about anyone, how to withdraw its token, and links YouTube's Terms of Service and Google's Privacy Policy, which the form's reviewers look for.
-2. **Terms of service.** The form wants them as an image or PDF, and the site has none. A draft is at the end of this page. Rob to approve or change it; then it becomes a /terms/ page linked from the footer beside Privacy, and the form gets a screenshot or PDF of that page.
+2. **Terms of service**: https://dunderquest.com/terms/ (`buildTerms`), linked from the footer beside Privacy. Rob approved the draft below in December 2026, with a line on the licence added. The form gets a screenshot of that page.
 3. **The project number**: Google Cloud console, project "Dunder Quest" (`dunder-quest`), the number on the Welcome card (digits only, not the id).
 4. **Proof the upload works end to end.** The form says screenshots alone aren't enough for an upload tool: it wants either a complete working upload script or a screencast of an upload through to the video on YouTube. The script is public, so link it: https://github.com/rlancer/dunder-quest/blob/main/scripts/youtube_upload.py. A screencast is better still, if it's no trouble: record `scripts/youtube_upload.py` uploading a Short, through to the video on the channel (private is fine, which is the point of the audit), and upload it unlisted to share the link.
 5. **OAuth screenshots**: the consent screen the first run of the script shows, with the scopes it asks for (`youtube.upload` and `youtube`), and the "Dunder Quest" entry in the Google account's third-party connections, where it can be removed.
@@ -53,7 +53,7 @@ YouTube locks every video uploaded through an unaudited API project to private (
 | Name contains "YouTube" | No |
 | Primary access URL | https://github.com/rlancer/dunder-quest/blob/main/scripts/youtube_upload.py |
 | Privacy policy URL | https://dunderquest.com/privacy/#youtube |
-| Terms of service URL | https://dunderquest.com/terms/ (once it exists; see "Before submitting") |
+| Terms of service URL | https://dunderquest.com/terms/ |
 | Publicly accessible | No |
 | Demo account | None: it's an internal command-line tool with no accounts of its own. Point to the script and the screencast in "Other supporting materials". |
 | Acknowledgment | tick it |
@@ -88,7 +88,7 @@ The script's link, the screencast's link, and anything else the form asks for th
 
 `site/build.ts` makes the pages, so a screenshot of the live site after the privacy change deploys is the one to send: https://dunderquest.com/privacy/#youtube and the bottom of https://dunderquest.com/. Copies taken from the built site in December 2026 were sent to Rob with this page.
 
-## Draft terms of service (for Rob to approve)
+## Terms of service (approved, now /terms/)
 
 > **Terms of use.** The games on dunderquest.com are free to play in your browser, with no sign-up. The games and this site are provided as they are, without any warranty. We do our best to keep everything working and every lesson correct, but we can't promise either.
 >
@@ -98,11 +98,11 @@ The script's link, the screencast's link, and anything else the form asks for th
 >
 > **YouTube.** Our videos are on YouTube, and watching them, including the ones embedded on this site, is covered by the YouTube Terms of Service (https://www.youtube.com/t/terms). How Google handles your information is in the Google Privacy Policy (https://policies.google.com/privacy).
 >
-> **The code.** The source for the site and the games is public on GitHub (https://github.com/rlancer/dunder-quest).
+> **The code.** The source for the site and the games is public on GitHub (https://github.com/rlancer/dunder-quest). The code is MIT-licensed; the games' art, music, voices, characters and stories are not.
 >
 > **Changes.** We may update these terms; the date at the top says when they last changed. Questions: open an issue on GitHub.
 
-The repository has no LICENSE file, so the terms don't name one: public source isn't the same as a licence to reuse it, and choosing one is Rob's call.
+The licence line matches the repository's `LICENSE`: MIT for the code, all rights reserved for the games' content (see AGENTS.md).
 
 ## After it passes
 
