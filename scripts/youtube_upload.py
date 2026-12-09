@@ -1,14 +1,23 @@
-"""Upload a game's trailer to the @dunderquest channel through the YouTube
-Data API v3, from a terminal: the video, its thumbnail, its playlists.
+"""Upload a game's trailer or a YouTube Short to the @dunderquest channel
+through the YouTube Data API v3, from a terminal: the video, its thumbnail
+(trailers), its playlists.
 
     mise exec -- python scripts/youtube_upload.py who --dry-run
     mise exec -- python scripts/youtube_upload.py who
+    mise exec -- python scripts/youtube_upload.py grid-center-a-div --dry-run
 
-Run from the repo root. The title, description, tags and playlist are the
-ones on /brand/youtube/: the script builds the site to a scratch folder with
-bun and reads brand/youtube/uploads.json from it (or give --site with a
-built site). The video and thumbnail are the game's trailer/out/ files,
-named in that JSON; --video and --thumbnail point elsewhere.
+Run from the repo root. The name is a game's folder under games/ or a
+Short's under shorts/.
+
+A trailer's title, description, tags and playlist are the ones on
+/brand/youtube/: the script builds the site to a scratch folder with bun and
+reads brand/youtube/uploads.json from it (or give --site with a built site).
+The video and thumbnail are the game's trailer/out/ files, named in that
+JSON. A Short's form is the "youtube" block of its shorts/<short>/short.json
+(title, description, tags, playlists), and its video is the render,
+shorts/<short>/out/<short>.mp4; the script checks it's vertical and three
+minutes or less, so YouTube makes it a Short. A Short has no thumbnail of
+its own. --video and --thumbnail point elsewhere.
 
 Credentials live outside the repo, in ~/.config/dunder-quest/ (or
 $DQ_YOUTUBE_DIR):
@@ -51,6 +60,25 @@ LANGUAGE = "en"
 TRAILERS_PLAYLIST = "Trailers"
 
 
+def load_short(name: str) -> dict | None:
+    path = ROOT / "shorts" / name / "short.json"
+    if not path.is_file():
+        return None
+    yt = json.loads(path.read_text(encoding="utf-8")).get("youtube")
+    if not yt:
+        sys.exit(f"{path} has no \"youtube\" block (title, description, tags, playlists) to upload it with.")
+    for key in ("title", "description", "tags", "playlists"):
+        if not yt.get(key):
+            sys.exit(f"{path}: its \"youtube\" block has no {key!r}.")
+    return {
+        "kind": "Short", "name": name, "title": yt["title"], "description": yt["description"],
+        "tags": yt["tags"], "playlists": yt["playlists"], "video": yt.get("video", ""),
+        "master": f"shorts/{name}/out/{name}.mp4", "thumbnail": None,
+        "next": f"put it in the \"video\" of shorts/{name}/short.json's \"youtube\" block, and in the "
+                "table in shorts/README.md.",
+    }
+
+
 def load_form(game: str, site: str | None) -> dict:
     if site:
         path = Path(site) / "brand" / "youtube" / "uploads.json"
@@ -61,13 +89,17 @@ def load_form(game: str, site: str | None) -> dict:
         path = out / "brand" / "youtube" / "uploads.json"
     forms = json.loads(path.read_text(encoding="utf-8"))
     if game not in forms:
-        sys.exit(f"No upload form for {game!r}. Games: {', '.join(forms)}")
-    return forms[game]
+        shorts = sorted(p.parent.name for p in (ROOT / "shorts").glob("*/short.json"))
+        sys.exit(f"No upload form for {game!r}. Games: {', '.join(forms)}. Shorts: {', '.join(shorts)}")
+    form = dict(forms[game])
+    form.update(kind="trailer", playlists=[TRAILERS_PLAYLIST, form["playlist"]],
+                next="put it in the game's ..._TRAILER_ID in site/build.ts.")
+    return form
 
 
-def probe(video: Path) -> str:
+def probe(video: Path) -> dict | None:
     if not shutil.which("ffprobe"):
-        return "(ffprobe not found)"
+        return None
     out = subprocess.run(
         ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
          "stream=width,height,r_frame_rate:format=duration", "-of", "json", str(video)],
@@ -75,7 +107,14 @@ def probe(video: Path) -> str:
     info = json.loads(out)
     s = info["streams"][0]
     num, den = (int(x) for x in s["r_frame_rate"].split("/"))
-    return f"{s['width']}×{s['height']}, {num / den:g} fps, {float(info['format']['duration']):.2f} s"
+    return {"width": s["width"], "height": s["height"], "fps": num / den,
+            "duration": float(info["format"]["duration"])}
+
+
+def describe(p: dict | None) -> str:
+    if not p:
+        return "ffprobe not found"
+    return f"{p['width']}×{p['height']}, {p['fps']:g} fps, {p['duration']:.2f} s"
 
 
 def credentials():
@@ -155,34 +194,51 @@ def upload(yt, video: Path, body: dict) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("game", help="the game's folder under games/, e.g. who")
+    ap.add_argument("name", help="a game's folder under games/ (its trailer), e.g. who, "
+                    "or a Short's under shorts/, e.g. grid-center-a-div")
     ap.add_argument("--site", help="a site already built with bun site/build.ts")
-    ap.add_argument("--video", help="the video file (default: the 4K master named on /brand/youtube/)")
-    ap.add_argument("--thumbnail", help="the thumbnail PNG (default: the one beside the master)")
+    ap.add_argument("--video", help="the video file (default: a trailer's 4K master named on "
+                    "/brand/youtube/, a Short's render in its out/)")
+    ap.add_argument("--thumbnail", help="the thumbnail PNG (default: a trailer's beside its master; "
+                    "a Short has none)")
     ap.add_argument("--privacy", default="public", choices=["public", "unlisted", "private"])
     ap.add_argument("--dry-run", action="store_true", help="show the form and check the files; upload nothing")
     ap.add_argument("--yes", action="store_true", help="don't ask before uploading")
     args = ap.parse_args()
 
-    form = load_form(args.game, args.site)
+    form = load_short(args.name) or load_form(args.name, args.site)
+    short = form["kind"] == "Short"
     video = Path(args.video) if args.video else ROOT / form["master"]
-    thumb = Path(args.thumbnail) if args.thumbnail else ROOT / form["thumbnail"]
+    thumb = Path(args.thumbnail) if args.thumbnail else (ROOT / form["thumbnail"] if form["thumbnail"] else None)
     for f in (video, thumb):
-        if not f.is_file():
-            sys.exit(f"Missing {f}")
-    if thumb.stat().st_size > 2 * 1024 * 1024:
+        if f and not f.is_file():
+            hint = f" (render it: bun shorts/render.ts {args.name})" if short and f == video else ""
+            sys.exit(f"Missing {f}{hint}")
+    if thumb and thumb.stat().st_size > 2 * 1024 * 1024:
         sys.exit(f"{thumb} is over YouTube's 2 MB thumbnail limit")
+    info = probe(video)
+    if short:
+        if not info:
+            sys.exit("ffprobe is needed to check a Short is vertical and three minutes or less.")
+        if info["height"] <= info["width"]:
+            sys.exit(f"{video} is {describe(info)}: a Short must be vertical (or square) for YouTube to make it one.")
+        if info["duration"] > 180:
+            sys.exit(f"{video} is {info['duration']:.0f} s: YouTube makes a video a Short only if it's three minutes or less.")
+    if len(form["title"]) > 100:
+        sys.exit(f"The title is {len(form['title'])} characters; YouTube allows 100.")
+    if len(form["description"].encode("utf-8")) > 5000:
+        sys.exit("The description is over YouTube's 5,000 bytes.")
 
-    print(f"\n{form['name']} trailer")
+    print(f"\n{form['name']} {form['kind']}")
     print(f"  Title:       {form['title']}")
     print(f"  Description: {len(form['description'])} characters, first line: {form['description'].splitlines()[0][:80]}...")
     print(f"  Tags:        {', '.join(form['tags'])}")
-    print(f"  Video:       {video} ({video.stat().st_size / 1e6:.1f} MB; {probe(video)})")
-    print(f"  Thumbnail:   {thumb}")
-    print(f"  Playlists:   {TRAILERS_PLAYLIST}, {form['playlist']}")
+    print(f"  Video:       {video} ({video.stat().st_size / 1e6:.1f} MB; {describe(info)})")
+    print(f"  Thumbnail:   {thumb or 'none (YouTube picks a frame)'}")
+    print(f"  Playlists:   {', '.join(form['playlists'])}")
     print(f"  Visibility:  {args.privacy}; Gaming; English; not made for kids; no altered or synthetic content")
     if form["video"]:
-        print(f"\nNote: site/build.ts already has a video ID for it: {form['video']}. Uploading again makes a second copy.")
+        print(f"\nNote: it already has a video ID: {form['video']}. Uploading again makes a second copy.")
     if args.dry_run:
         return
 
@@ -211,11 +267,12 @@ def main() -> None:
     vid = upload(yt, video, body)
     print(f"  video ID {vid}")
 
-    from googleapiclient.http import MediaFileUpload
-    print("Setting the thumbnail")
-    yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumb), mimetype="image/png")).execute()
+    if thumb:
+        from googleapiclient.http import MediaFileUpload
+        print("Setting the thumbnail")
+        yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumb), mimetype="image/png")).execute()
 
-    for title in (TRAILERS_PLAYLIST, form["playlist"]):
+    for title in form["playlists"]:
         pid = ensure_playlist(yt, title)
         yt.playlistItems().insert(part="snippet", body={
             "snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": vid}},
@@ -242,8 +299,8 @@ def main() -> None:
         print("\nYouTube locked it to private: the API project hasn't passed YouTube's audit, so videos it "
               "uploads stay private. Switch it to Public in YouTube Studio (Content → Visibility), or have "
               "the project audited.")
-    print(f"\nWatch: https://www.youtube.com/watch?v={vid}")
-    print(f"Next: put {vid} in the game's ..._TRAILER_ID in site/build.ts.")
+    print(f"\nWatch: https://www.youtube.com/{'shorts/' + vid if short else 'watch?v=' + vid}")
+    print(f"Next: put {vid} in {form['next'].removeprefix('put it in ')}")
 
 
 if __name__ == "__main__":
