@@ -108,4 +108,4 @@ The licence line matches the repository's `LICENSE`: MIT for the code, all right
 
 - `scripts/youtube_upload.py` stops seeing the private lock. Take its warning out, and the "private lock" note in AGENTS.md.
 - Publish the OAuth consent screen (out of "Testing"), so the script's sign-in token doesn't expire every seven days. Google may want the app verified for the upload scope first.
-- Teach the script to upload a Short (`shorts/<short>/short.json` has its title and description), so a Short goes up with one command.
+- Upload the Shorts with it: `scripts/youtube_upload.py <short>` reads the form from the `youtube` block of `shorts/<short>/short.json` (added 9 December 2026, while the audit was waiting).

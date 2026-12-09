@@ -1736,6 +1736,8 @@ const CHANNEL_PLAYLISTS = [
   ["Yes, Shell!", "The shell game: its trailer, and later its Short."],
   ["A Game About Nothing", "The HTTP game: its trailer, and later its Short."],
   ["Docker Who", "The Docker game: its trailer, and later its Short."],
+  ["Grid Designs", "The CSS layout game: its trailer and its Shorts."],
+  ["Shorts", "Every Short, newest first: a quick lesson each, ending on the game that teaches the rest."],
 ];
 // Studio's upload settings that are the same for every video.
 const UPLOAD_SETTINGS = [

@@ -43,12 +43,18 @@ A Short for another game can copy `page.html` and change what it draws: `render.
 
 ## Uploading
 
-Upload in Rob's Chrome, the way AGENTS.md describes for trailers (the Short is under 10 MB, so it goes up in one piece). YouTube makes a vertical video under three minutes a Short by itself. Suggested form for the first one:
+A Short's upload form is the `youtube` block of its `short.json`: `title`, `description`, `tags`, `playlists` (Shorts and the game's), and `video`, its ID once it's up. YouTube makes a vertical video of three minutes or less a Short by itself; there's no flag for it, and a Short has no custom thumbnail.
 
-- **Title:** How to center a div (the way that survives a resize) #css #webdev
-- **Description:** Two lines of CSS, and the box stays in the middle whatever the room does. Big Al measures it; Hugh writes a rule on the room. Flex or grid? Both are two lines. Every room in the game is laid out by a real browser: learn CSS layout by building houses at https://dunderquest.com/grid/ (free, in your browser, no sign-up).
-- **Playlists:** Grid Designs, and a new Shorts playlist.
-- The rest as `UPLOAD_SETTINGS` in `site/build.ts`.
+**From a terminal:** `scripts/youtube_upload.py <short>` (Python from mise) uploads the render in `out/` with that form and the rest of `UPLOAD_SETTINGS`, adds it to its playlists (making either, public, if it's missing) and prints its link. It refuses a render that isn't vertical or is over three minutes. `--dry-run` shows the form and checks the render without signing in. Until YouTube's audit of the API project passes (submitted 9 December 2026, see AGENTS.md), what it uploads stays private and has to be made public in Studio.
+
+```sh
+mise exec -- python scripts/youtube_upload.py grid-center-a-div --dry-run
+mise exec -- python scripts/youtube_upload.py grid-center-a-div
+```
+
+**Or in Rob's Chrome**, the way AGENTS.md describes for trailers (a Short is under 10 MB, so it goes up in one piece), typing the same form.
+
+Then put the video's ID in the `youtube` block's `video` and in the table below.
 
 Not done yet: the brand kit's YouTube page (/brand/youtube/) lists a "Vertical Short" as coming, but doesn't have a form for Shorts. Add one there once the first is up and its form has been tried.
 
