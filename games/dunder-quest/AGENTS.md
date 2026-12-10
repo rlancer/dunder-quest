@@ -5,7 +5,7 @@ Read the root [AGENTS.md](../../AGENTS.md) first: how to finish a change (PR, au
 | | |
 | --- | --- |
 | Folder | `games/dunder-quest/` (its own Godot project) |
-| Settings | `games/dunder-quest/game.json` (name, levels, quiz, trailer, home-page card, certificate) |
+| Settings | `games/dunder-quest/game.json` (name, topic, levels, trailer, home-page card, certificate) |
 | Teaches | Python |
 | Page | `/dunder-quest/` |
 | Game | `/play/` |

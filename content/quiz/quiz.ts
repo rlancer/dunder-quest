@@ -9,6 +9,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { GAMES, RELEASED, type GameKey } from "../../site/static/social/games.ts";
+import { TOPICS, type TopicKey } from "../topics.ts";
 
 export const QUIZ_DIR = dirname(Bun.fileURLToPath(import.meta.url));
 
@@ -112,8 +113,8 @@ export function checkQuiz(quiz: Quiz, file: string): Quiz {
   return quiz;
 }
 
-/** Each quiz's address under /quiz/: what it's about, as people search for it (the game's game.json, `quiz.slug`). */
-export const QUIZ_SLUGS = Object.fromEntries(RELEASED.map((key) => [key, GAMES[key].quiz.slug])) as Record<GameKey, string>;
+/** Each quiz's address under /quiz/: its game's topic (game.json's `topic`, a key of content/topics.json). */
+export const QUIZ_SLUGS = Object.fromEntries(RELEASED.map((key) => [key, GAMES[key].topic])) as Record<GameKey, string>;
 
-/** Each quiz's subject in a word, for /quiz/'s card (`quiz.name`). */
-export const QUIZ_NAMES = Object.fromEntries(RELEASED.map((key) => [key, GAMES[key].quiz.name])) as Record<GameKey, string>;
+/** Each quiz's subject in a word, for /quiz/'s card (the topic's `word`). */
+export const QUIZ_NAMES = Object.fromEntries(RELEASED.map((key) => [key, TOPICS[GAMES[key].topic as TopicKey].word])) as Record<GameKey, string>;

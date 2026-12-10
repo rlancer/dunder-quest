@@ -21,10 +21,7 @@
     { "id": 5, "name": "The Table Read", "lesson": "Tokens: 401 and 403", "max": 4 }
   ],
   "kind": "the HTTP game",
-  "quiz": {
-    "slug": "http",
-    "name": "HTTP"
-  },
+  "topic": "http",
   "shorts": "nothing",
   "home": {
     "cameo": {

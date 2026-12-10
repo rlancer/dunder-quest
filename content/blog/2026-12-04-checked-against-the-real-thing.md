@@ -2,6 +2,7 @@
 title: Checked against the real thing
 date: 2026-12-04
 kind: notes
+topics: rust, git, sql, regex, shell, http, docker, css
 summary: Eight of the games run their own small model of Rust, Git, SQL, regex, the shell, HTTP, Docker or CSS. Each is checked against the real tool on every change, and says where it differs.
 ---
 

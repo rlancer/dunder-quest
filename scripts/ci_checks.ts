@@ -34,8 +34,8 @@ const ROOT = join(dirname(Bun.fileURLToPath(import.meta.url)), "..");
 const SHARED = [".github/", "scripts/"];
 /** What the desktop builds are exported from. */
 const DESKTOP = "games/dunder-quest/";
-/** The quizzes at /quiz/, and what their check leans on (each game's game.json names its quiz). */
-const QUIZ = ["content/quiz/", "site/static/social/games.ts"];
+/** The quizzes at /quiz/, and what their check leans on (each game's game.json names its topic, the quiz's address). */
+const QUIZ = ["content/quiz/", "content/topics.", "site/static/social/games.ts"];
 const GAME_SETTINGS = /^games\/[^/]+\/game\.json$/;
 /** Files in a game's folder that its check never reads: its settings for the site, and its notes for agents. */
 const NOT_CHECKED = /^games\/[^/]+\/(game\.json|AGENTS\.md|CLAUDE\.md)$/;

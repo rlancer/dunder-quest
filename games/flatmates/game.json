@@ -21,10 +21,7 @@
     { "id": 6, "name": "The Wedding", "lesson": "async & await", "max": 6 }
   ],
   "kind": "the JavaScript game",
-  "quiz": {
-    "slug": "javascript",
-    "name": "JavaScript"
-  },
+  "topic": "javascript",
   "shorts": "flatmates",
   "home": {
     "cameo": {

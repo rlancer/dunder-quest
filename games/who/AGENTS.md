@@ -5,7 +5,7 @@ Read the root [AGENTS.md](../../AGENTS.md) first: how to finish a change (PR, au
 | | |
 | --- | --- |
 | Folder | `games/who/` (its own Godot project) |
-| Settings | `games/who/game.json` (name, levels, quiz, trailer, home-page card, certificate) |
+| Settings | `games/who/game.json` (name, topic, levels, trailer, home-page card, certificate) |
 | Teaches | Docker and containers |
 | Page | `/who/` |
 | Game | `/who/play/` |

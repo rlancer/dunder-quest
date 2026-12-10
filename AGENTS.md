@@ -20,7 +20,7 @@ For anything done in a browser (LinkedIn, YouTube Studio, checking the site), us
 
 ## Where things are
 
-See [README.md](README.md) for the folders. The site is built by `site/build.ts`, from a module per page in `site/pages/` (each game's page, stylesheet and playthings together in `site/pages/<game>/`) and what they share in `site/lib.ts`. Each game is its own Godot project in `games/<game>/`, with its own art and trailer tools under `tools/`, run from that game's folder, and its settings for the site in `games/<game>/game.json` (its levels, quiz, trailer ID, home-page card and certificate; `site/static/social/games.ts` imports them all). What's published besides the games is in `content/`: the blog's posts, the quizzes and the Shorts (a folder per game). `bun scripts/check_games.ts` says if any game or Short is missing a piece, and `bun scripts/status.ts` says where every game and Short stands.
+See [README.md](README.md) for the folders. The site is built by `site/build.ts`, from a module per page in `site/pages/` (each game's page, stylesheet and playthings together in `site/pages/<game>/`) and what they share in `site/lib.ts`. Each game is its own Godot project in `games/<game>/`, with its own art and trailer tools under `tools/`, run from that game's folder, and its settings for the site in `games/<game>/game.json` (its topic, levels, trailer ID, home-page card and certificate; `site/static/social/games.ts` imports them all). What's published besides the games is in `content/`: the blog's posts, the quizzes and the Shorts (a folder per game), and the topics they teach (`content/topics.json`). `bun scripts/check_games.ts` says if any game or Short is missing a piece, and `bun scripts/status.ts` says where every game and Short stands.
 
 **Before working on a game** (its folder, its page, its quiz, its Shorts or its trailer), read its own `AGENTS.md`. Claude Code loads it by itself when you work inside the game's folder (through the `CLAUDE.md` beside it), but not when you edit the game's page in `site/`, so open it then.
 
@@ -60,6 +60,7 @@ Each file is a list of decisions made with Rob, with when and why. Read the one 
 - [YouTube Shorts](docs/decisions/shorts.md): quick lessons that market the games, public by default; the steps are in [content/shorts/README.md](content/shorts/README.md).
 - [Trailers and the YouTube channel](docs/decisions/youtube.md): YouTube-first, one channel.
 - [Licence](docs/decisions/licence.md): the code is MIT, the games' content isn't.
+- [Content by topic](docs/decisions/content-by-topic.md): content is grouped by the subject it teaches (`content/topics.json`), not by game.
 - [Games that were dropped](docs/decisions/dropped-games.md): Mission Silicon.
 
 ## Playbooks

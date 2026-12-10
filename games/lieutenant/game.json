@@ -19,10 +19,7 @@
     { "id": 5, "name": "Left for Dead", "lesson": "LEFT JOIN, IS NULL" }
   ],
   "kind": "the SQL game",
-  "quiz": {
-    "slug": "sql",
-    "name": "SQL"
-  },
+  "topic": "sql",
   "shorts": "join",
   "home": {
     "cameo": {

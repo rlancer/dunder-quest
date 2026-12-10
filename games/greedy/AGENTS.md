@@ -5,7 +5,7 @@ Read the root [AGENTS.md](../../AGENTS.md) first: how to finish a change (PR, au
 | | |
 | --- | --- |
 | Folder | `games/greedy/` (its own Godot project) |
-| Settings | `games/greedy/game.json` (name, levels, quiz, trailer, home-page card, certificate) |
+| Settings | `games/greedy/game.json` (name, topic, levels, trailer, home-page card, certificate) |
 | Teaches | regular expressions |
 | Page | `/greedy/` |
 | Game | `/greedy/play/` |

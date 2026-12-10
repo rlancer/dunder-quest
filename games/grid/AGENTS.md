@@ -5,7 +5,7 @@ Read the root [AGENTS.md](../../AGENTS.md) first: how to finish a change (PR, au
 | | |
 | --- | --- |
 | Folder | `games/grid/` (its own Godot project) |
-| Settings | `games/grid/game.json` (name, levels, quiz, trailer, home-page card, certificate) |
+| Settings | `games/grid/game.json` (name, topic, levels, trailer, home-page card, certificate) |
 | Teaches | CSS layout (flexbox and grid) |
 | Page | `/grid/` |
 | Game | `/grid/play/` |

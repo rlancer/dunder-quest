@@ -34,6 +34,8 @@ export interface Post {
   summary: string;
   /** The game it's about, if it's about one: its art heads the post. A key of GAMES in site/static/social/games.ts. */
   game: string;
+  /** The other topics it discusses, beyond its game's (`topics: rust, git` in its front matter): keys of content/topics.json. */
+  topics: string[];
   body: string;
 }
 
@@ -55,7 +57,7 @@ export function readPost(name: string, source: string): Post {
     meta[pair[1]] = pair[2].trim();
   }
   for (const key of Object.keys(meta)) {
-    if (!["title", "date", "kind", "summary", "game"].includes(key)) return bad(`unknown front matter "${key}"`);
+    if (!["title", "date", "kind", "summary", "game", "topics"].includes(key)) return bad(`unknown front matter "${key}"`);
   }
   if (!meta.title) return bad("it needs a title");
   if (!meta.summary) return bad("it needs a summary");
@@ -64,7 +66,10 @@ export function readPost(name: string, source: string): Post {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) return bad(`"${date}" isn't a date`);
   const body = parts[2].trim();
   if (!body) return bad("it has no body");
-  return { slug: file[2], title: meta.title, date, kind: meta.kind as PostKind, summary: meta.summary, game: meta.game ?? "", body };
+  const topics = (meta.topics ?? "").split(",").map((t) => t.trim()).filter(Boolean);
+  if (topics.some((t) => !/^[a-z]+$/.test(t))) return bad(`topics are keys like "sql", split by commas: "${meta.topics}"`);
+  if (new Set(topics).size !== topics.length) return bad("a topic is listed twice");
+  return { slug: file[2], title: meta.title, date, kind: meta.kind as PostKind, summary: meta.summary, game: meta.game ?? "", topics, body };
 }
 
 /** Newest first; two of one day keep their files' order, last first. */

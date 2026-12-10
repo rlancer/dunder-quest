@@ -19,10 +19,7 @@
     { "id": 5, "name": "The Vizier's Gate", "lesson": "Merge conflicts" }
   ],
   "kind": "the Git game",
-  "quiz": {
-    "slug": "git",
-    "name": "Git"
-  },
+  "topic": "git",
   "shorts": "prince",
   "home": {
     "cameo": {
