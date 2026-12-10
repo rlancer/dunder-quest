@@ -270,7 +270,7 @@
         },
         {
           "at": "end+0.6",
-          "stamp": "ONE SHRUB, ONE SQUARE",
+          "stamp": "ONE PLANTED, ONE GREW",
           "ok": true,
           "check": "oneShrub",
           "holds": true,
