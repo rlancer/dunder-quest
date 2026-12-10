@@ -45,7 +45,7 @@ A Short for another game can copy `page.html` and change what it draws: `render.
 
 A Short's upload form is the `youtube` block of its `short.json`: `title`, `description`, `tags`, `playlists` (Shorts and the game's), and `video`, its ID once it's up. YouTube makes a vertical video of three minutes or less a Short by itself; there's no flag for it, and a Short has no custom thumbnail.
 
-**From a terminal:** `scripts/youtube_upload.py <short>` (Python from mise) uploads the render in `out/` with that form and the rest of `UPLOAD_SETTINGS`, adds it to its playlists (making either, public, if it's missing) and prints its link. It refuses a render that isn't vertical or is over three minutes. `--dry-run` shows the form and checks the render without signing in. Until YouTube's audit of the API project passes (submitted 9 December 2026, see AGENTS.md), what it uploads stays private and has to be made public in Studio.
+**From a terminal:** `scripts/youtube_upload.py <short>` (Python from mise) uploads the render in `out/` with that form and the rest of `UPLOAD_SETTINGS`, adds it to its playlists (making either, public, if it's missing) and prints its link. It refuses a render that isn't vertical or is over three minutes. `--dry-run` shows the form and checks the render without signing in. The first Short went up this way and was made public through the API on 9 December 2026, with no audit needed (see AGENTS.md).
 
 ```sh
 mise exec -- python scripts/youtube_upload.py grid-center-a-div --dry-run
@@ -62,4 +62,4 @@ Not done yet: the brand kit's YouTube page (/brand/youtube/) lists a "Vertical S
 
 | Short | Game | Length | Status |
 |---|---|---|---|
-| `grid-center-a-div`: How to center a div | Grid Designs | 46 s | Rendered in a cloud session (December 2026), rendered again on Rob's Windows machine and uploaded with `scripts/youtube_upload.py` on 9 December 2026 as **private** ([vWdi4rjFjX8](https://www.youtube.com/shorts/vWdi4rjFjX8)), in the Shorts and Grid Designs playlists. Nobody has listened to it yet: it was made by an agent that can't hear, so the mix and the readings want an ear before it's made public in Studio. |
+| `grid-center-a-div`: How to center a div | Grid Designs | 46 s | Rendered in a cloud session (December 2026), rendered again on Rob's Windows machine and uploaded with `scripts/youtube_upload.py` on 9 December 2026 as private, then made **public** the same day at Rob's word ([vWdi4rjFjX8](https://www.youtube.com/shorts/vWdi4rjFjX8)), in the Shorts and Grid Designs playlists. |
