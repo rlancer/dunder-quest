@@ -1,0 +1,245 @@
+{
+  "title": "COPY . . copied my secrets: add a .dockerignore",
+  "game": "who",
+  "url": "dunderquest.com/who",
+  "youtube": {
+    "title": "Docker image contains your .env? Add a .dockerignore #docker",
+    "description": "COPY . . copies the whole build context into the image: every file beside the Dockerfile. That includes your .env with its secrets, and all of node_modules. So docker run --rm app cat .env prints the key, to anyone who has the image.\n\nThe fix is a .dockerignore file beside the Dockerfile, one pattern a line:\n\n.env\nnode_modules\n\nBuild again and those files never reach the build: the context sent to Docker drops from 24.01MB to 112B in the Short, and docker run --rm app cat .env answers cat: can't open '.env': No such file or directory.\n\nEvery command in the game answers the way the real Docker does: learn Docker and containers at https://dunderquest.com/who/ (free, in your browser, no sign-up).",
+    "tags": [
+      "dockerignore",
+      ".dockerignore",
+      "docker copy node_modules",
+      "docker build context too large",
+      "docker image contains .env",
+      "docker secrets in image",
+      "dockerfile COPY . .",
+      "docker build context",
+      "dockerfile best practices",
+      "learn docker",
+      "docker tutorial",
+      "devops",
+      "Docker Who",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Docker Who"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "COPY . . takes everything beside the Dockerfile",
+      "code": [
+        "FROM busybox",
+        "WORKDIR /app",
+        "COPY . .",
+        "",
+        "# docker build -t app .        transferring context: 24.01MB",
+        "# docker run --rm app cat .env",
+        "API_KEY=crate-7f3a91"
+      ]
+    },
+    {
+      "label": "A .dockerignore keeps it out",
+      "code": [
+        "# .dockerignore",
+        ".env",
+        "node_modules",
+        "",
+        "# docker build -t app .        transferring context: 112B",
+        "# docker run --rm app cat .env",
+        "cat: can't open '.env': No such file or directory"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.1,
+  "tagline": "Learn Docker in a box that's bigger inside. Free, in your browser.",
+  "background": "games/who/assets/backgrounds/foundry.png",
+  "endBackground": "games/who/assets/backgrounds/berth.png",
+  "music": {
+    "file": "games/who/assets/audio/music_foundry.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/who/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/who/assets/audio/card.wav"
+  },
+  "dockerfile": [
+    "FROM busybox",
+    "WORKDIR /app",
+    "COPY . ."
+  ],
+  "dockerignore": [
+    ".env",
+    "node_modules"
+  ],
+  "context": {
+    ".env": "API_KEY=crate-7f3a91",
+    "app.js": "console.log('hello from the Crate')"
+  },
+  "bigDir": {
+    "name": "node_modules",
+    "file": "node_modules/express/index.js",
+    "bytes": 24000000,
+    "label": "24 MB"
+  },
+  "steps": [
+    {
+      "id": "build",
+      "file": "trap",
+      "before": true,
+      "cmd": "docker build -t app .",
+      "context": "24.01MB",
+      "out": [],
+      "code": 0
+    },
+    {
+      "id": "ls",
+      "file": "trap",
+      "cmd": "docker run --rm app ls -A",
+      "out": [".env", "Dockerfile", "app.js", "node_modules"],
+      "err": [],
+      "code": 0
+    },
+    {
+      "id": "cat",
+      "file": "trap",
+      "cmd": "docker run --rm app cat .env",
+      "out": ["API_KEY=crate-7f3a91"],
+      "err": [],
+      "code": 0
+    },
+    {
+      "id": "build2",
+      "file": "fix",
+      "cmd": "docker build -t app .",
+      "context": "112B",
+      "out": [],
+      "code": 0
+    },
+    {
+      "id": "cat2",
+      "file": "fix",
+      "cmd": "docker run --rm app cat .env",
+      "out": [],
+      "err": ["cat: can't open '.env': No such file or directory"],
+      "code": 1
+    },
+    {
+      "id": "ls2",
+      "file": "fix",
+      "cmd": "docker run --rm app ls -A",
+      "out": [".dockerignore", "Dockerfile", "app.js"],
+      "err": [],
+      "code": 0
+    }
+  ],
+  "cast": {
+    "docker": {
+      "name": "The Docker",
+      "sprite": "games/who/assets/sprites/docker.png",
+      "voice": "callum"
+    },
+    "kit": {
+      "name": "Kit Marlow",
+      "sprite": "games/who/assets/sprites/kit.png",
+      "voice": "jessica"
+    },
+    "pid": {
+      "name": "Pid",
+      "sprite": "games/who/assets/sprites/pid.png",
+      "voice": "liam"
+    }
+  },
+  "beats": [
+    {
+      "who": "kit",
+      "text": "My app's built. Let's see what went in the image.",
+      "say": "[brisk] My app's built. Let's see what went in the image.",
+      "do": [
+        { "at": 0.3, "kind": "cmd", "step": "ls", "type": 1.2, "sfx": "run", "sfxAt": 1.2 }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "kit",
+      "text": "Hang on. My .env is in there? With my API key?",
+      "say": "[alarmed] Hang on. My dot env is in there? [rising] With my A P I key?",
+      "do": [
+        { "at": 0.6, "kind": "cmd", "step": "cat", "type": 1.2, "sfx": "run", "sfxAt": 1.2 },
+        { "at": "end+0.1", "stamp": "KEY IN THE IMAGE", "ok": false, "check": "keyOut", "sfx": "miss" }
+      ],
+      "hold": 1.1
+    },
+    {
+      "who": "docker",
+      "text": "Ah. COPY . . copies the whole build context. Every file beside the Dockerfile.",
+      "say": "[sheepishly] Ah. Copy dot dot copies the whole build context. [quick] Every file beside the Dockerfile.",
+      "do": [
+        { "at": 0.4, "kind": "mark", "line": 2, "dur": 2.6 },
+        { "at": 2.6, "kind": "hot", "files": [".env", "app.js", "node_modules"], "dur": 2.6 }
+      ]
+    },
+    {
+      "who": "docker",
+      "text": "Your key, and 24 MB of node_modules, sent to the build every time.",
+      "say": "[grimacing] Your key, and twenty four megabytes of node modules, sent to the build every time.",
+      "do": [
+        { "at": 1.0, "kind": "ctx", "step": "build", "dur": 3.0 }
+      ]
+    },
+    {
+      "who": "pid",
+      "text": "Pid suggests a .dockerignore. It lists what stays out.",
+      "say": "[flat, small, helpful robot voice] Pid suggests a dot docker ignore. It lists what stays out.",
+      "do": [
+        { "at": 0.0, "kind": "woof", "sfx": "woof" },
+        { "at": 1.2, "kind": "file", "to": "fix", "sfx": "card" }
+      ]
+    },
+    {
+      "who": "docker",
+      "text": "The .env, and node_modules. Now build it again.",
+      "say": "[brightly] The dot env, and node modules. [briskly] Now build it again.",
+      "do": [
+        { "at": "end-0.5", "kind": "cmd", "step": "build2", "type": 0.8, "sfx": "run", "sfxAt": 0.8 }
+      ],
+      "hold": 0.6
+    },
+    {
+      "who": "kit",
+      "text": "112B sent, not 24 MB. And my key?",
+      "say": "[surprised] A hundred and twelve bytes sent, not twenty four megabytes. [cautious] And my key?",
+      "do": [
+        { "at": "end-0.4", "kind": "cmd", "step": "cat2", "type": 1.2, "sfx": "run", "sfxAt": 1.2 },
+        { "at": "end+1.5", "stamp": "KEY LEFT OUT", "ok": true, "check": "keyOut", "holds": true, "sfx": "win_scene" }
+      ],
+      "hold": 2.0
+    },
+    {
+      "who": "docker",
+      "text": "Can't open it. It never reached the build, so it's not in the image.",
+      "say": "[grinning] Can't open it. [beat] It never reached the build, so it's not in the image.",
+      "do": [
+        { "at": 0.8, "kind": "cmd", "step": "ls2", "type": 1.1, "sfx": "tick", "sfxAt": 1.1 }
+      ]
+    },
+    {
+      "who": "docker",
+      "text": "Anything you wouldn't ship goes in the .dockerignore.",
+      "say": "[warm] Anything you wouldn't ship goes in the dot docker ignore.",
+      "hold": 0.4
+    },
+    {
+      "who": "docker",
+      "text": "Docker Who. Learn Docker free, in your browser.",
+      "say": "Docker Who. Learn Docker free, in your browser.",
+      "do": [
+        { "at": 0, "end": true, "sfx": "win" }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "title": "Python: round(2.5) gives 2, not 3",
+  "game": "dunder-quest",
+  "url": "dunderquest.com/dunder-quest",
+  "youtube": {
+    "title": "Python round(2.5) gives 2? Banker's rounding #python",
+    "description": "Python 3's round() sends a half to the nearest even number: round(0.5) is 0, round(1.5) is 2, round(2.5) is 2, round(3.5) is 4. That's banker's rounding, on purpose: over many sums the halves even out instead of drifting up (0.5 + 1.5 + … + 99.5 is 5000; rounded to even it's still 5000, rounded half up it's 5050). To round half up, use decimal with ROUND_HALF_UP, and build the Decimal from a string, not a float: 2.675 is stored as 2.67499999…, which is also why round(2.675, 2) is 2.67. For positive numbers, math.floor(x + 0.5) works too. #learnpython\n\nshare = 5 / 2\nprint(share)         # 2.5\nprint(round(share))  # 2\n\nfrom decimal import Decimal, ROUND_HALF_UP\nshare = Decimal(\"5\") / 2\nprint(share)  # 2.5\nprint(share.quantize(\n    Decimal(\"1\"), rounding=ROUND_HALF_UP))  # 3\n\nLearn Python on a very silly grail quest at https://dunderquest.com/dunder-quest/ (free, in your browser, no sign-up).",
+    "tags": [
+      "python round",
+      "python round 2.5",
+      "python round half up",
+      "python round down .5",
+      "bankers rounding python",
+      "python round half to even",
+      "python decimal round half up",
+      "python rounding",
+      "python round 2.675",
+      "python gotcha",
+      "learn python",
+      "python tips",
+      "python for beginners",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Dunder Quest"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "The trap: round() sends a half to the even number",
+      "code": [
+        "share = 5 / 2",
+        "print(share)  # 2.5",
+        "print(round(share))  # 2"
+      ]
+    },
+    {
+      "label": "The fix: decimal, with ROUND_HALF_UP",
+      "code": [
+        "from decimal import Decimal, ROUND_HALF_UP",
+        "share = Decimal(\"5\") / 2",
+        "print(share)  # 2.5",
+        "print(share.quantize(",
+        "    Decimal(\"1\"), rounding=ROUND_HALF_UP))  # 3"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.14,
+  "tagline": "Learn Python on a very silly grail quest. Free, in your browser.",
+  "background": "games/dunder-quest/assets/backgrounds/wood_far.png",
+  "layers": [
+    "games/dunder-quest/assets/backgrounds/wood_mid.png",
+    "games/dunder-quest/assets/backgrounds/wood_near.png"
+  ],
+  "endBackground": "games/dunder-quest/assets/backgrounds/title_art.png",
+  "music": {
+    "file": "games/dunder-quest/assets/audio/music_march.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/dunder-quest/assets/audio",
+  "sfxFiles": {
+    "card": "games/dunder-quest/assets/audio/pickup.wav",
+    "print": "games/dunder-quest/assets/audio/bump.wav",
+    "show": "games/dunder-quest/assets/audio/jump.wav",
+    "stamp": "games/dunder-quest/assets/audio/stomp.wav",
+    "buzz": "games/dunder-quest/assets/audio/break.wav",
+    "win": "games/dunder-quest/assets/audio/goal.wav",
+    "sting": "games/dunder-quest/assets/audio/coconut.wav"
+  },
+  "file": "coins.py",
+  "code": {
+    "trap": [
+      "share = 5 / 2",
+      "print(share)",
+      "print(round(share))"
+    ],
+    "fixed": [
+      "from decimal import Decimal, ROUND_HALF_UP",
+      "share = Decimal(\"5\") / 2",
+      "print(share)",
+      "print(share.quantize(",
+      "    Decimal(\"1\"), rounding=ROUND_HALF_UP))"
+    ]
+  },
+  "runs": {
+    "trap": [
+      "2.5",
+      "2"
+    ],
+    "fixed": [
+      "2.5",
+      "3"
+    ]
+  },
+  "probes": {
+    "trap": {
+      "label": "round(x)",
+      "make": "{v}",
+      "expr": "round(x)",
+      "rows": [
+        [
+          "0.5",
+          "0"
+        ],
+        [
+          "1.5",
+          "2"
+        ],
+        [
+          "2.5",
+          "2"
+        ],
+        [
+          "3.5",
+          "4"
+        ]
+      ]
+    },
+    "fixed": {
+      "label": "ROUND_HALF_UP",
+      "make": "Decimal(\"{v}\")",
+      "expr": "x.quantize(Decimal(\"1\"), rounding=ROUND_HALF_UP)",
+      "rows": [
+        [
+          "0.5",
+          "1"
+        ],
+        [
+          "1.5",
+          "2"
+        ],
+        [
+          "2.5",
+          "3"
+        ],
+        [
+          "3.5",
+          "4"
+        ]
+      ]
+    }
+  },
+  "aside": {
+    "floor": "math.floor(x + 0.5)"
+  },
+  "captionCode": [
+    "round(share)",
+    "round()",
+    "ROUND_HALF_UP",
+    "decimal",
+    "Decimal",
+    "math.floor(x + 0.5)",
+    "2.5",
+    "0.5",
+    "3.5",
+    "0",
+    "2",
+    "3",
+    "4",
+    "x"
+  ],
+  "cast": {
+    "squire": {
+      "name": "The Squire",
+      "sprite": "games/dunder-quest/assets/sprites/squire.png",
+      "frame": [
+        16,
+        24
+      ],
+      "voice": "will"
+    },
+    "tom": {
+      "name": "Tom the Enchanter",
+      "sprite": "games/dunder-quest/assets/sprites/foe_3.png",
+      "frame": [
+        18,
+        28
+      ],
+      "voice": "callum"
+    }
+  },
+  "beats": [
+    {
+      "who": "squire",
+      "text": "Five coins, two of us. round(share) is my half.",
+      "say": "[proudly] Five coins, two of us! [beat] Round the share, and that's my half.",
+      "do": [
+        {
+          "at": "end-1.8",
+          "kind": "mark",
+          "text": "round(share)",
+          "dur": 2.0
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "2.5 rounds up to 3. Run it!",
+      "say": "Two point five rounds up to three. [beat] Run it!",
+      "do": [
+        {
+          "at": "end",
+          "kind": "print",
+          "run": "trap",
+          "n": 1,
+          "sfx": "print"
+        },
+        {
+          "at": "end+0.5",
+          "kind": "print",
+          "run": "trap",
+          "n": 2,
+          "sfx": "print"
+        }
+      ],
+      "hold": 0.7
+    },
+    {
+      "who": "squire",
+      "text": "2?! Where did my coin go?",
+      "say": "[indignant] Two?! [beat] Where did my coin go?"
+    },
+    {
+      "who": "tom",
+      "text": "round() sends a half to the even number.",
+      "say": "[smugly] Round sends a half... to the even number.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "mark",
+          "text": "round(share)",
+          "dur": 2.4
+        },
+        {
+          "at": "end-0.8",
+          "kind": "show",
+          "sfx": "show"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "0.5 gives 0. 2.5 gives 2. 3.5 gives 4.",
+      "say": "Point five gives zero. [beat] Two point five gives two. [beat] Three point five gives four.",
+      "do": [
+        {
+          "at": "end+0.2",
+          "stamp": "2.5 GIVES 2",
+          "lines": [
+            "✗ 2.5",
+            "GIVES 2"
+          ],
+          "ok": false,
+          "check": "halfUp",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "tom",
+      "text": "Banker's rounding, on purpose. Over many sums, it doesn't drift up.",
+      "say": "Banker's rounding. On purpose! [beat] Over many sums, it doesn't drift up."
+    },
+    {
+      "who": "squire",
+      "text": "So how do I round half up?",
+      "say": "[groans] So how do I round half... up?"
+    },
+    {
+      "who": "tom",
+      "text": "Use decimal, with ROUND_HALF_UP.",
+      "say": "Use decimal, [beat] with round half up.",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "version",
+          "v": "fixed",
+          "sfx": "card"
+        },
+        {
+          "at": "end-1.2",
+          "kind": "mark",
+          "text": "ROUND_HALF_UP",
+          "dur": 2.2
+        }
+      ],
+      "hold": 0.2
+    },
+    {
+      "who": "squire",
+      "text": "Run it again!",
+      "say": "[hopefully] Run it again!",
+      "do": [
+        {
+          "at": "end",
+          "kind": "print",
+          "run": "fixed",
+          "n": 2,
+          "sfx": "print"
+        },
+        {
+          "at": "end+0.6",
+          "kind": "show",
+          "sfx": "show"
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "tom",
+      "text": "3 coins. Every half goes up.",
+      "say": "Three coins. [beat] Every half goes up.",
+      "do": [
+        {
+          "at": "end+0.1",
+          "stamp": "2.5 GIVES 3",
+          "lines": [
+            "✓ 2.5",
+            "GIVES 3"
+          ],
+          "ok": true,
+          "check": "halfUp",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "tom",
+      "text": "Give Decimal a string, not a float. For positive x: math.floor(x + 0.5).",
+      "say": "Give Decimal a string, not a float. [beat] For positive x: math floor, of x plus point five."
+    },
+    {
+      "who": "tom",
+      "text": "Dunder Quest. Learn Python on a very silly grail quest. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

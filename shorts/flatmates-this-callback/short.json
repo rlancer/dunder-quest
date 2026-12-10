@@ -1,0 +1,261 @@
+{
+  "title": "Why is this undefined in a callback?",
+  "game": "flatmates",
+  "url": "dunderquest.com/flatmates",
+  "youtube": {
+    "title": "JavaScript: why is this undefined in a callback? #javascript",
+    "description": "In a JavaScript class, a plain function passed as a callback loses this. class Rota { name = 'Jazz'; read(jobs) { jobs.forEach(function (j) { console.log(this.name, j) }) } } new Rota().read(['bins', 'hob']) throws TypeError: Cannot read properties of undefined (reading 'name'). A function written with the function keyword gets its own this, set by whoever calls it; forEach calls it with none, and code in a class is strict mode, so this is undefined. The fix is an arrow function, jobs.forEach((j) → { console.log(this.name, j) }), which has no this of its own and keeps the this of the code it was written in. (→ stands for the arrow, = followed by the greater-than sign, which YouTube won't take in a description.) Or keep the function and bind it: jobs.forEach(function (j) { console.log(this.name, j) }.bind(this)). Both print Jazz bins, Jazz hob. Outside a class, in sloppy mode, this would be the global object instead, and you'd get undefined bins rather than an error. #webdev\n\nWrite real JavaScript for two flatmates in a very small Croydon flat at https://dunderquest.com/flatmates/ (free, in your browser, no sign-up).",
+    "tags": [
+      "javascript this undefined in callback",
+      "cannot read properties of undefined",
+      "this undefined in forEach",
+      "arrow function this",
+      "javascript this keyword",
+      "bind this javascript",
+      "this in class method callback",
+      "javascript arrow function vs function",
+      "javascript interview question",
+      "learn javascript",
+      "javascript tips",
+      "Flatmates.js",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Flatmates.js"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "The trap: a plain function in forEach gets no this",
+      "code": [
+        "class Rota {",
+        "  name = 'Jazz'",
+        "  read(jobs) {",
+        "    jobs.forEach(function (j) {",
+        "      console.log(this.name, j)",
+        "    })",
+        "  }",
+        "}",
+        "new Rota().read(['bins', 'hob'])",
+        "// TypeError: Cannot read properties of undefined (reading 'name')"
+      ]
+    },
+    {
+      "label": "The fix: an arrow keeps the this of where it was written",
+      "code": [
+        "class Rota {",
+        "  name = 'Jazz'",
+        "  read(jobs) {",
+        "    jobs.forEach((j) => {",
+        "      console.log(this.name, j)",
+        "    })",
+        "  }",
+        "}",
+        "new Rota().read(['bins', 'hob'])",
+        "// Jazz bins, Jazz hob"
+      ]
+    },
+    {
+      "label": "Or bind the function to this",
+      "code": [
+        "class Rota {",
+        "  name = 'Jazz'",
+        "  read(jobs) {",
+        "    jobs.forEach(function (j) {",
+        "      console.log(this.name, j)",
+        "    }.bind(this))",
+        "  }",
+        "}",
+        "new Rota().read(['bins', 'hob'])",
+        "// Jazz bins, Jazz hob"
+      ]
+    }
+  ],
+  "programs": {
+    "trap": {
+      "file": "rota.js",
+      "code": [
+        "class Rota {",
+        "  name = 'Jazz'",
+        "  read(jobs) {",
+        "    jobs.forEach(function (j) {",
+        "      console.log(this.name, j)",
+        "    })",
+        "  }",
+        "}",
+        "new Rota().read(['bins', 'hob'])"
+      ],
+      "err": "TypeError: Cannot read properties of undefined (reading 'name')",
+      "out": []
+    },
+    "fix": {
+      "file": "rota.js",
+      "code": [
+        "class Rota {",
+        "  name = 'Jazz'",
+        "  read(jobs) {",
+        "    jobs.forEach((j) => {",
+        "      console.log(this.name, j)",
+        "    })",
+        "  }",
+        "}",
+        "new Rota().read(['bins', 'hob'])"
+      ],
+      "out": [
+        "Jazz bins",
+        "Jazz hob"
+      ]
+    }
+  },
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn JavaScript in a\nvery small Croydon flat.\nFree, in your browser.",
+  "background": "games/flatmates/assets/backgrounds/flat_far.png",
+  "endBackground": "games/flatmates/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/flatmates/assets/audio/music_flat.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/flatmates/assets/audio",
+  "sfxFiles": {
+    "run": "games/flatmates/assets/audio/pickup.wav",
+    "stamp": "games/flatmates/assets/audio/stomp.wav",
+    "buzz": "games/flatmates/assets/audio/bump.wav",
+    "win": "games/flatmates/assets/audio/goal.wav",
+    "jump": "games/flatmates/assets/audio/jump.wav",
+    "sting": "games/flatmates/assets/audio/strum.wav"
+  },
+  "sfxGain": {
+    "run": -12,
+    "stamp": -10,
+    "jump": -10
+  },
+  "cast": {
+    "clive": {
+      "name": "Clive",
+      "sprite": "games/flatmates/assets/sprites/clive.png",
+      "voice": "daniel",
+      "tint": "#75a8fa",
+      "x": 210
+    },
+    "jazz": {
+      "name": "Jazz",
+      "sprite": "games/flatmates/assets/sprites/jazz.png",
+      "voice": "callum",
+      "tint": "#fa6b61",
+      "x": 370
+    }
+  },
+  "beats": [
+    {
+      "who": "clive",
+      "text": "Jazz. Print the chore rota, please. Who does what.",
+      "say": "[stiffly] Jazz. Print the chore rota, please. Who does what."
+    },
+    {
+      "who": "jazz",
+      "text": "Easy. A class, a `forEach`, and `this.name`.",
+      "say": "[smugly] Easy. A class, a for each, and this dot name.",
+      "do": [
+        {
+          "at": "end+0.1",
+          "kind": "run",
+          "who": "jazz",
+          "program": "trap",
+          "sfx": "run"
+        },
+        {
+          "at": "end+0.9",
+          "stamp": "UNDEFINED?!",
+          "ok": true,
+          "check": "trapUndefined",
+          "tone": "weird",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 1.9
+    },
+    {
+      "who": "jazz",
+      "text": "Undefined? It's right there! I wrote `this`!",
+      "say": "[indignant] Undefined? It's right there! I wrote this!"
+    },
+    {
+      "who": "clive",
+      "text": "A plain `function` gets its own `this`. And `forEach` calls it with none.",
+      "say": "[sighs] A plain function gets its own this. And for each calls it with none."
+    },
+    {
+      "who": "clive",
+      "text": "Code in a class is strict, so that `this` is `undefined`.",
+      "say": "Code in a class is strict, so that this is undefined."
+    },
+    {
+      "who": "jazz",
+      "text": "So I've lost `this`. Typical.",
+      "say": "[sulking] So I've lost this. [beat] Typical."
+    },
+    {
+      "who": "clive",
+      "text": "Use an arrow. It keeps the `this` from where it was written.",
+      "say": "[firmly] Use an arrow. It keeps the this from where it was written.",
+      "do": [
+        {
+          "at": "end-0.7",
+          "kind": "type",
+          "who": "clive",
+          "program": "fix",
+          "edit": [
+            "function (j)",
+            "(j) =>"
+          ],
+          "dur": 0.8
+        },
+        {
+          "at": "end+0.3",
+          "kind": "run",
+          "who": "clive",
+          "program": "fix",
+          "sfx": "run"
+        },
+        {
+          "at": "end+1.1",
+          "stamp": "FIXED.",
+          "ok": true,
+          "check": "fixed",
+          "tone": "good",
+          "sfx": "win"
+        }
+      ],
+      "hold": 2.0
+    },
+    {
+      "who": "jazz",
+      "text": "It works! Wait. It's all me.",
+      "say": "[delighted] It works! [pause] [deflating] Wait. It's all me.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "jump",
+          "who": "jazz",
+          "dur": 0.7,
+          "sfx": "jump"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Flatmates.js. Learn JavaScript in a very small flat. Free, in your browser.",
+      "say": "[wearily] Flatmates dot J S. [beat] Learn JavaScript in a very small flat. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.7
+    }
+  ]
+}

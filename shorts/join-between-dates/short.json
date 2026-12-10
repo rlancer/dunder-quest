@@ -1,0 +1,232 @@
+{
+  "title": "SQL BETWEEN dates missing the last day",
+  "game": "lieutenant",
+  "url": "dunderquest.com/lieutenant",
+  "youtube": {
+    "title": "SQL BETWEEN dates missing the last day? #sql",
+    "description": "BETWEEN includes both ends. But when the column holds a time as well as a date, the end of the range is just the date: in SQLite, where these times are text, '2026-03-31 21:15' sorts after '2026-03-31', so every call on the 31st is left out (even one at 00:00). Use a half-open range instead: on or after the first day, and before the day after the last.\n\nThe call log: Harrow 2026-02-28 23:50, Sloane 2026-03-01 09:30, Voss 2026-03-14 18:20, Brandt 2026-03-31 21:15, Harrow 2026-04-01 10:00\n\nReturns 2 rows (Sloane, Voss), and misses the 31st:\nSELECT caller, at FROM calls\nWHERE at BETWEEN '2026-03-01'\n  AND '2026-03-31'\nORDER BY at;\n\nReturns all 3 calls in March:\nSELECT caller, at FROM calls\nWHERE at ≥ '2026-03-01'\n  AND at ‹ '2026-04-01'\nORDER BY at;\n\n(≥ stands for greater-than-or-equal, written with the greater-than sign and an equals sign, and ‹ for the less-than sign, which YouTube won't take in a description.) A DATETIME or TIMESTAMP column in other databases trips the same way: there '2026-03-31' means midnight at the start of the 31st, so a call at 21:15 is still left out.\n\nEvery query in the game runs as real SQL: learn SQL by solving murders in Just One More JOIN at https://dunderquest.com/lieutenant/ (free, in your browser, no sign-up).",
+    "tags": [
+      "sql between dates",
+      "sql between dates not including end date",
+      "sql between inclusive",
+      "sql date range last day missing",
+      "sql between",
+      "sql date range",
+      "sql datetime between",
+      "sqlite dates",
+      "learn sql",
+      "sql tutorial",
+      "Just One More JOIN",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Just One More JOIN"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "BETWEEN misses every call on the 31st: 2 rows",
+      "code": [
+        "SELECT caller, at FROM calls",
+        "WHERE at BETWEEN '2026-03-01'",
+        "  AND '2026-03-31'",
+        "ORDER BY at;"
+      ]
+    },
+    {
+      "label": "A half-open range gets all of March: 3 rows",
+      "code": [
+        "SELECT caller, at FROM calls",
+        "WHERE at >= '2026-03-01'",
+        "  AND at < '2026-04-01'",
+        "ORDER BY at;"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "He knows who did it. He needs a query that proves it. Learn SQL, free, in your browser.",
+  "background": "games/lieutenant/assets/backgrounds/malibu.png",
+  "endBackground": "games/lieutenant/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/lieutenant/assets/audio/music_case.ogg",
+    "gain_db": -20
+  },
+  "sfx": "games/lieutenant/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/lieutenant/assets/audio/bump.wav",
+    "win": "games/lieutenant/assets/audio/ding.wav",
+    "applause": "games/lieutenant/assets/audio/ding.wav"
+  },
+  "cast": {
+    "lt": {
+      "name": "Lt. Colonna",
+      "sprite": "games/lieutenant/assets/sprites/lt.png",
+      "voice": "chris",
+      "face": [15, 12, 38]
+    },
+    "brandt": {
+      "name": "Mr. Brandt",
+      "sprite": "games/lieutenant/assets/sprites/brandt.png",
+      "voice": "callum",
+      "face": [14, 10, 38]
+    },
+    "doris": {
+      "name": "Doris, Records",
+      "sprite": "shorts/join-between-dates/phone.svg",
+      "voice": "sarah",
+      "phone": true
+    },
+    "null": {
+      "name": "Null",
+      "sprite": "games/lieutenant/assets/sprites/null.png"
+    }
+  },
+  "db": {
+    "setup": [
+      "CREATE TABLE calls (caller TEXT, at TEXT)",
+      "INSERT INTO calls VALUES ('Harrow', '2026-02-28 23:50'), ('Sloane', '2026-03-01 09:30'), ('Voss', '2026-03-14 18:20'), ('Brandt', '2026-03-31 21:15'), ('Harrow', '2026-04-01 10:00')"
+    ],
+    "suspect": "Brandt",
+    "month": "2026-03",
+    "queries": {
+      "trap": [
+        "SELECT caller, at FROM calls",
+        "WHERE at BETWEEN '2026-03-01'",
+        "  AND '2026-03-31'",
+        "ORDER BY at;"
+      ],
+      "fix": [
+        "SELECT caller, at FROM calls",
+        "WHERE at >= '2026-03-01'",
+        "  AND at < '2026-04-01'",
+        "ORDER BY at;"
+      ]
+    },
+    "rule": [
+      "-- BETWEEN: both ends in,",
+      "-- but the end has no time",
+      "WHERE at >= '2026-03-01'",
+      "  AND at < '2026-04-01'"
+    ],
+    "printouts": {
+      "log": {
+        "label": "the call log",
+        "query": "SELECT caller, at FROM calls ORDER BY at;",
+        "columns": ["caller", "at"],
+        "rows": [["Harrow", "2026-02-28 23:50"], ["Sloane", "2026-03-01 09:30"], ["Voss", "2026-03-14 18:20"], ["Brandt", "2026-03-31 21:15"], ["Harrow", "2026-04-01 10:00"]]
+      },
+      "trap": {
+        "label": "Records reads back",
+        "columns": ["caller", "at"],
+        "rows": [["Sloane", "2026-03-01 09:30"], ["Voss", "2026-03-14 18:20"]]
+      },
+      "fix": {
+        "label": "Records reads back",
+        "columns": ["caller", "at"],
+        "rows": [["Sloane", "2026-03-01 09:30"], ["Voss", "2026-03-14 18:20"], ["Brandt", "2026-03-31 21:15"]]
+      }
+    }
+  },
+  "beats": [
+    {
+      "who": "brandt",
+      "text": "I never telephoned that man in March, Lieutenant. Not once.",
+      "say": "[haughtily] I never telephoned that man in March, Lieutenant. Not once."
+    },
+    {
+      "who": "lt",
+      "text": "Of course, sir. Records? Every call on his line in March.",
+      "say": "[politely] Of course, sir. Records? Every call on his line in March.",
+      "do": [
+        { "at": "end+0.05", "kind": "dial", "sfx": "dial" }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "doris",
+      "text": "Records. 2 rows, Lieutenant.",
+      "say": "Records. Two rows, Lieutenant.",
+      "clip": "shorts/join-between-dates/phone/doris_trap.ogg",
+      "do": [
+        { "at": 0, "kind": "print", "set": "trap", "sfx": "teletype" },
+        { "at": "end+0.15", "stamp": "DAY MISSING", "ok": false, "check": "complete" }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "brandt",
+      "text": "The stars never lie, Lieutenant.",
+      "say": "[pleased with himself] The stars never lie, Lieutenant."
+    },
+    {
+      "who": "lt",
+      "text": "Oh, that's mine. BETWEEN does include both ends. But the end is just '2026-03-31', no time on it.",
+      "say": "[thinking aloud] Oh, that's mine. Between does include both ends. [beat] But the end is just March thirty-first, no time on it.",
+      "do": [
+        { "at": 1.6, "kind": "blame", "line": 2, "sfx": "buzz" }
+      ],
+      "hold": 0.2
+    },
+    {
+      "who": "lt",
+      "text": "These times are text, sir. 21:15 on the 31st sorts after plain '2026-03-31'. So your call is left out.",
+      "say": "[mildly] These times are text, sir. Nine-fifteen on the thirty-first sorts after plain March thirty-first. [beat] So your call is left out.",
+      "do": [
+        { "at": 0, "kind": "print", "set": "log", "sfx": "page" },
+        { "at": 1.5, "kind": "spot", "names": ["Brandt"], "cell": 1 }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "lt",
+      "text": "So: on or after the first of March, and before the first of April.",
+      "say": "So: on or after the first of March, [beat] and before the first of April.",
+      "do": [
+        { "at": 0.1, "kind": "query", "set": "fix", "from": "trap", "sfx": "page" },
+        { "at": "end+0.6", "kind": "dial", "sfx": "dial" }
+      ],
+      "hold": 0.9
+    },
+    {
+      "who": "doris",
+      "text": "Records. 3 rows, Lieutenant.",
+      "say": "Records. Three rows, Lieutenant.",
+      "clip": "shorts/join-between-dates/phone/doris_fix.ogg",
+      "do": [
+        { "at": 0, "kind": "print", "set": "fix", "sfx": "teletype" },
+        { "at": "end+0.15", "stamp": "ALL OF MARCH", "ok": true, "holds": true, "check": "complete", "sfx": "win" }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "lt",
+      "text": "21:15 on the 31st, sir. One call.",
+      "say": "[gently] Nine-fifteen on the thirty-first, sir. [beat] One call.",
+      "do": [
+        { "at": 0.1, "kind": "spot", "names": ["Brandt"] }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "lt",
+      "text": "BETWEEN includes both ends. But with times, stop before the next day.",
+      "say": "Between includes both ends. But with times, stop before the next day.",
+      "do": [
+        { "at": 0, "kind": "query", "set": "rule", "sfx": "page" },
+        { "at": 1.0, "kind": "dog", "dur": 3.4 }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "lt",
+      "text": "Just One More JOIN. Every query is real SQL. Free, in your browser.",
+      "do": [
+        { "at": 0, "end": true }
+      ],
+      "hold": 0.7
+    }
+  ]
+}
