@@ -1,0 +1,191 @@
+{
+  "title": "Regex test() true then false? It's the g flag",
+  "game": "greedy",
+  "url": "dunderquest.com/greedy",
+  "youtube": {
+    "title": "Regex test() true then false? It's the g flag #javascript #regex",
+    "description": "In JavaScript a regex with the g (or y) flag remembers where its last match ended, in lastIndex, and test() starts the next search from there, even on a different string. So the same test on the same kind of string can say true, then false, then true. A miss puts lastIndex back to 0, which is why it flips.\n\nconst wanted = /hobson/gi;\nwanted.test(\"Mayor Hobson\")   // true\nwanted.lastIndex               // 12\nwanted.test(\"Gibber Hobson\")  // false\nwanted.lastIndex               // 0\nwanted.test(\"Mayor Hobson\")   // true\n\nThe second search started at 12, but Hobson starts at 7 in \"Gibber Hobson\", so nothing was found.\n\nFor a yes or no, drop the g:\nconst wanted = /hobson/i;\nwanted.test(\"Mayor Hobson\")   // true\nwanted.test(\"Gibber Hobson\")  // true\nwanted.test(\"Mayor Hobson\")   // true\nwanted.lastIndex               // 0\n\nOr, if you need the g, set lastIndex = 0 before each test:\nconst wanted = /hobson/gi;\nwanted.test(\"Mayor Hobson\")   // true\nwanted.lastIndex = 0;\nwanted.test(\"Gibber Hobson\")  // true\n\nLearn regular expressions in a comic western, where every wanted poster is a real regex: https://dunderquest.com/greedy/ (free, in your browser, no sign-up).",
+    "tags": [
+      "regex test true then false",
+      "regex test alternates",
+      "javascript regex test returns false",
+      "regex lastIndex",
+      "regex g flag",
+      "global regex test",
+      "regexp lastIndex javascript",
+      "regex test inconsistent",
+      "regular expressions",
+      "javascript regex",
+      "learn regex",
+      "regex tutorial",
+      "The Good, the Bad and the Greedy",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "The Good, the Bad and the Greedy"
+    ],
+    "video": "L5zNvt-bfKU",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "With g, test() starts where the last match ended",
+      "code": [
+        "const wanted = /hobson/gi;",
+        "wanted.test(\"Mayor Hobson\")   // true",
+        "wanted.lastIndex               // 12",
+        "wanted.test(\"Gibber Hobson\")  // false",
+        "wanted.test(\"Mayor Hobson\")   // true"
+      ]
+    },
+    {
+      "label": "For a yes or no, drop the g",
+      "code": [
+        "const wanted = /hobson/i;",
+        "wanted.test(\"Mayor Hobson\")   // true",
+        "wanted.test(\"Gibber Hobson\")  // true",
+        "wanted.test(\"Mayor Hobson\")   // true"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn regular expressions in a comic western. Free, in your browser.",
+  "background": "games/greedy/assets/backgrounds/street.png",
+  "endBackground": "games/greedy/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/greedy/assets/audio/music_town.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/greedy/assets/audio",
+  "sfxFiles": {
+    "card": "games/greedy/assets/audio/chip.wav",
+    "erase": "games/greedy/assets/audio/erase.wav",
+    "stamp": "games/greedy/assets/audio/draw.wav",
+    "buzz": "games/greedy/assets/audio/buzz.wav",
+    "win": "games/greedy/assets/audio/win.wav",
+    "sting": "games/greedy/assets/audio/sting.wav",
+    "page": "games/greedy/assets/audio/page.wav",
+    "shot": "games/greedy/assets/audio/shot.wav",
+    "tip": "games/greedy/assets/audio/tip.wav",
+    "scratch": "games/greedy/assets/audio/scratch.wav"
+  },
+  "cast": {
+    "sheriff": {
+      "name": "Sheriff Exley",
+      "sprite": "games/greedy/assets/sprites/sheriff.png",
+      "voice": "brian"
+    },
+    "kid": {
+      "name": "The Lazy Kid",
+      "sprite": "games/greedy/assets/sprites/kid.png",
+      "voice": "roger"
+    },
+    "dot": {
+      "name": "Dot Starr",
+      "sprite": "games/greedy/assets/sprites/dot.png",
+      "voice": "laura"
+    }
+  },
+  "faces": {
+    "Mayor Hobson": "games/greedy/assets/sprites/mayor.png",
+    "Gibber Hobson": "games/greedy/assets/sprites/gibber.png"
+  },
+  "codeWords": ["lastIndex", "g", "i", "12", "7", "0", "true", "false", "=", "test()"],
+  "start": { "source": "hobson", "flags": "gi" },
+  "printed": ["true","false","true","12","true","true","true","0"],
+  "probes": [{"row":1,"text":"Gibber Hobson","start":12,"at":7,"len":6,"found":null,"after":0}],
+  "beats": [
+    {
+      "who": "sheriff",
+      "text": "Everybody in Backslash Ridge is a Hobson. Check every one.",
+      "say": "[firm, unhurried] Everybody in Backslash Ridge is a Hobson. [beat] Check every one."
+    },
+    {
+      "who": "kid",
+      "text": "Mayor Hobson: true.",
+      "say": "[lazily] Mayor Hobson. [beat] True.",
+      "do": [
+        { "at": 0.35, "kind": "call", "arg": "Mayor Hobson", "sfx": "card" }
+      ]
+    },
+    {
+      "who": "kid",
+      "text": "Gibber Hobson: false?",
+      "say": "[lazily] Gibber Hobson. [beat] [puzzled] False?",
+      "do": [
+        { "at": 0.35, "kind": "call", "arg": "Gibber Hobson", "sfx": "card" },
+        { "at": "end+0.3", "stamp": "GIBBER WALKED FREE", "ok": false, "check": "allCaught", "sfx": "buzz" }
+      ],
+      "hold": 1.1
+    },
+    {
+      "who": "sheriff",
+      "text": "Same poster, same name. Try the Mayor again.",
+      "say": "[dry, patient] Same poster. Same name. [beat] Try the Mayor again.",
+      "do": [
+        { "at": "end+0.15", "kind": "call", "arg": "Mayor Hobson", "sfx": "card" }
+      ],
+      "hold": 0.7
+    },
+    {
+      "who": "kid",
+      "text": "true again? It flips every time!",
+      "say": "[baffled] True again? [beat] It flips every time!"
+    },
+    {
+      "who": "dot",
+      "text": "That's the g flag. A g regex remembers where its last match ended: lastIndex, 12.",
+      "say": "[amused, knowing] That's the G flag. [beat] A G regex remembers where its last match ended. [beat] Last index. Twelve.",
+      "do": [
+        { "at": "end-0.55", "kind": "call", "prop": "lastIndex", "sfx": "card" }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "dot",
+      "text": "So Gibber's test started at 12. His Hobson starts at 7. Nothing found: false, and lastIndex goes back to 0.",
+      "say": "[patiently, enjoying it] So Gibber's test started at twelve. [beat] His Hobson starts at seven. [beat] Nothing found. False. And last index goes back to zero.",
+      "do": [
+        { "at": 0.2, "kind": "probe", "row": 1, "dur": "line", "sfx": "scratch" }
+      ],
+      "hold": 0.4
+    },
+    {
+      "who": "sheriff",
+      "text": "For a yes or no, drop the g.",
+      "say": "[firm] For a yes or no, [beat] drop the G.",
+      "do": [
+        { "at": "end-0.2", "kind": "flags", "flags": "i", "sfx": "erase" }
+      ],
+      "hold": 0.4
+    },
+    {
+      "who": "kid",
+      "text": "Mayor: true. Gibber: true. Mayor: true. And lastIndex stays 0.",
+      "say": "[unbothered] Mayor, true. Gibber, true. Mayor, true. [beat] And last index stays zero.",
+      "do": [
+        { "at": 0.1, "kind": "call", "arg": "Mayor Hobson", "sfx": "card" },
+        { "at": 1.0, "kind": "call", "arg": "Gibber Hobson", "sfx": "card" },
+        { "at": 1.9, "kind": "call", "arg": "Mayor Hobson", "sfx": "card" },
+        { "at": "end-0.6", "kind": "call", "prop": "lastIndex", "sfx": "card" },
+        { "at": "end+0.3", "stamp": "EVERY HOBSON CAUGHT", "ok": true, "check": "allCaught", "holds": true, "sfx": "win" }
+      ],
+      "hold": 1.2
+    },
+    {
+      "who": "dot",
+      "text": "Need the g? Then set lastIndex = 0 before each test.",
+      "say": "[brightly] Need the G? [beat] Then set last index to zero before each test."
+    },
+    {
+      "who": "sheriff",
+      "text": "The Good, the Bad and the Greedy. Regular expressions, the western way. Free, in your browser.",
+      "do": [
+        { "at": 0, "end": true, "sfx": "shot" }
+      ],
+      "hold": 0.6
+    }
+  ]
+}

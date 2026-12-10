@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: Python list copy with =</title>
+<!--
+  One frame of the Short, drawn by `render(t)` from the timeline that
+  shorts/render.ts works out (window.TL). The code and the console are read
+  from short.json (code, runs), which verify.ts runs through the real python3
+  before a frame is drawn, so the console only ever shows what Python
+  printed. The names-and-lists panel is drawn from short.json's `models`,
+  which verify.ts checks against Python's own objects (which names are the
+  very same list, by `is`, and what each list holds); it stays a "?" until
+  Tom shows it (a `show` action), and goes back to one when the code changes.
+
+  render(t) returns `twoLists`: whether the console, for the code on screen,
+  has printed a pack without the grail and `spare is pack` as False, and the
+  panel on screen shows two lists; the stamps are checked against it. It
+  throws if the panel's pack disagrees with the pack the console printed, if
+  any text leaves its panel or passes x = 940 (YouTube's buttons), or if a
+  stamp covers any code, console or panel text.
+
+  The art, the fonts, the music and the effects are Dunder Quest's own: the
+  shoppe's three parallax layers, the squire, Tom the Enchanter's duel
+  sprite and the grail.
+-->
+<style>
+  * { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; }
+  @font-face { font-family: "Pixelify"; src: url("../../games/dunder-quest/assets/fonts/PixelifySans.ttf"); font-weight: 400 700; }
+  @font-face { font-family: "VT323"; src: url("../../games/dunder-quest/assets/fonts/VT323.ttf"); }
+  :root {
+    --ink: #15122a; --gold: #f2b544; --gold-light: #ffd98a; --cream: #f6ecd2; --parch: #f1e3bf; --parch-dark: #6b4a22;
+    --night: #1d1838; --dim: #8a7f9e; --green: #2f8a4c; --green-light: #8fe09f; --red: #b8352c; --red-light: #ff8a74;
+    --kw: #9a3b8c; --str: #2f7a3c; --fn: #1d4f8a; --num: #b0561c;
+    --sack: #8a5a2b; --sack-dark: #4a2e12;
+  }
+  * { box-sizing: content-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { position: relative; font-family: "Pixelify", sans-serif; color: var(--cream); }
+  .layer { position: absolute; inset: 0; }
+  .pixel { image-rendering: pixelated; }
+  .bg { position: absolute; height: 1920px; left: 50%; top: 0; }
+  #shade { background: linear-gradient(180deg, rgba(12, 8, 28, .66) 0%, rgba(12, 8, 28, .5) 40%, rgba(12, 8, 28, .82) 100%); }
+  .dg { font-family: "VT323"; font-weight: 400; }
+
+  /* The hook: on screen from the first frame to the last, centred over the panels. */
+  #title { position: absolute; left: 36px; width: 884px; top: 40px; text-align: center; font-weight: 700; line-height: 1;
+           text-shadow: 0 6px 0 rgba(0, 0, 0, .6); }
+  #title .small { font-size: 52px; color: var(--cream); letter-spacing: 2px; }
+  #title .big { font-size: 96px; color: var(--gold); margin: 6px 0 4px; }
+  #title .big .dg { font-size: 120px; line-height: 96px; }
+  #title .site { font-size: 30px; font-weight: 400; color: var(--gold-light); margin-top: 10px; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
+  #title span.t { display: inline-block; }
+
+  .panel { position: absolute; border: 4px solid #000; box-shadow: 0 10px 0 rgba(0, 0, 0, .45); }
+  .panel .head { height: 50px; line-height: 52px; padding: 0 18px; font-size: 30px; display: flex; justify-content: space-between; }
+
+  #scroll { left: 36px; width: 884px; background: var(--parch); border-color: #3a2610; }
+  #scroll .head { background: var(--parch-dark); color: var(--cream); }
+  #scroll .head .note { color: var(--gold-light); font-size: 24px; }
+  #code { padding: 12px 22px; font-family: "VT323"; color: var(--ink); white-space: pre; }
+  #code .ln { display: block; border-radius: 6px; margin: 0 -12px; padding: 0 12px; }
+  #code .ln.new { background: rgba(47, 138, 76, .22); box-shadow: inset 6px 0 0 var(--green); }
+  #code .kw { color: var(--kw); }
+  #code .fn { color: var(--fn); }
+  #code .str { color: var(--str); }
+  #code .mark { background: rgba(242, 181, 68, .8); border-radius: 4px; box-shadow: 0 0 0 4px rgba(242, 181, 68, .8); }
+
+  #console { left: 36px; width: 884px; background: var(--night); border-color: #000; }
+  #console .head { background: #0b0918; color: var(--gold); }
+  #console .head .note { color: var(--dim); font-size: 24px; }
+  #out { padding: 12px 22px; font-family: "VT323"; color: var(--cream); white-space: pre; }
+  #out .ln { display: block; }
+  #out .cmd { color: var(--gold); }
+  #out .fresh { color: var(--gold-light); }
+  #out .cursor { display: inline-block; width: 0.5em; height: 0.8em; background: var(--cream); vertical-align: -0.1em; }
+
+  /* Names on the left, the lists they point at on the right, the stamp's corner beyond. */
+  #names { left: 36px; width: 884px; height: 300px; background: rgba(29, 24, 56, .96); border-color: #000; }
+  #names .head { background: #0b0918; color: var(--gold); }
+  #readout { font-family: "VT323"; font-size: 40px; color: var(--gold-light); white-space: pre; }
+  #board { position: absolute; left: 0; top: 54px; width: 876px; height: 242px; }
+  #arrows { position: absolute; left: 0; top: 0; width: 876px; height: 242px; overflow: visible; }
+  .tag { position: absolute; left: 18px; height: 64px; line-height: 64px; padding: 0 16px; font-family: "VT323"; font-size: 50px;
+         background: var(--gold); color: var(--ink); border: 4px solid #000; }
+  .sack { position: absolute; height: 84px; padding: 0 10px; border: 4px solid var(--sack-dark); border-radius: 14px 14px 26px 26px;
+          background: var(--sack); display: flex; align-items: center; gap: 6px; }
+  .sack::before { content: ""; position: absolute; left: 50%; top: -14px; width: 40px; height: 12px; margin-left: -24px;
+                  background: var(--sack-dark); border: 4px solid var(--sack-dark); border-radius: 8px 8px 0 0; }
+  .item { font-family: "VT323"; font-size: 46px; line-height: 56px; height: 56px; padding: 0 8px; background: var(--cream); color: var(--ink);
+          border: 3px solid #000; white-space: pre; display: flex; align-items: center; gap: 4px; }
+  .item.new { background: var(--gold-light); }
+  .item .spr { width: 24px; height: 28px; image-rendering: pixelated; background-size: auto 28px; background-repeat: no-repeat; }
+  #unknown { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center;
+             font-family: "VT323"; font-size: 150px; color: rgba(246, 236, 210, .3); }
+
+  #stamp { position: absolute; font-weight: 700; font-size: 56px; line-height: 60px; padding: 8px 16px; text-align: center;
+           border: 10px solid; border-radius: 16px; white-space: pre; transform-origin: 50% 50%; background: rgba(246, 236, 210, .97); }
+  #stamp.ok { color: var(--green); border-color: var(--green); }
+  #stamp.bad { color: var(--red); border-color: var(--red); }
+
+  #talk { left: 36px; top: 1372px; width: 884px; height: 196px; background: rgba(21, 18, 42, .95); border-color: #000; }
+  #face { position: absolute; left: 12px; top: 12px; width: 172px; height: 172px; background: #3a3358; overflow: hidden; }
+  #sprite { position: absolute; image-rendering: pixelated; background-repeat: no-repeat; }
+  #name { position: absolute; left: 0; top: -44px; height: 40px; line-height: 42px; padding: 0 14px; background: var(--gold); color: var(--ink);
+          font-size: 28px; border: 4px solid #000; border-bottom: none; }
+  #words { position: absolute; left: 206px; top: 10px; right: 18px; bottom: 10px; display: flex; align-items: center; overflow: hidden;
+           font-weight: 700; font-size: 48px; line-height: 58px; color: #fff; }
+  #words .dg { font-size: 60px; background: rgba(242, 181, 68, .22); border-radius: 6px; padding: 0 6px; box-shadow: inset 0 0 0 2px rgba(242, 181, 68, .5); }
+  #words .w.now, #words .w.now .dg { color: var(--gold-light); }
+  #words .w.later { visibility: hidden; }
+
+  #end { opacity: 0; }
+  #endbg { position: absolute; height: 1920px; left: 0; top: 0; transform: translateX(-300px); }
+  #endshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 8, 28, .25) 0%, rgba(12, 8, 28, .55) 45%, rgba(12, 8, 28, .9) 100%); }
+  #endtext { position: absolute; left: 36px; width: 884px; top: 260px; text-align: center; font-weight: 700; text-shadow: 0 8px 0 rgba(0, 0, 0, .6); line-height: .95; }
+  #endtext .dunder { font-size: 200px; color: var(--gold); }
+  #endtext .quest { font-size: 200px; color: var(--cream); }
+  #endtext .tag2 { font-weight: 400; font-size: 46px; line-height: 62px; margin: 48px auto 0; width: 800px;
+                  background: rgba(21, 18, 42, .86); padding: 18px 20px; text-shadow: none; }
+  #endtext .url { display: inline-block; font-size: 44px; color: var(--ink); background: var(--gold);
+                  padding: 14px 30px; margin-top: 40px; text-shadow: none; border: 5px solid #000; }
+</style>
+</head>
+<body>
+  <img id="bg0" class="bg pixel" alt="">
+  <img id="bg1" class="bg pixel" alt="">
+  <img id="bg2" class="bg pixel" alt="">
+  <div id="shade" class="layer"></div>
+
+  <div id="title">
+    <div class="small"><span class="t">PYTHON: I EDITED THE SPARE...</span></div>
+    <div class="big"><span class="t">MY FIRST LIST</span></div>
+    <div class="small"><span class="t">WAS EDITED TOO?!</span></div>
+    <div class="site"><span class="t" id="site"></span></div>
+  </div>
+
+  <div id="scroll" class="panel"><div class="head"><span id="fname"></span><span class="note">packing for the quest</span></div><div id="code"></div></div>
+
+  <div id="console" class="panel"><div class="head"><span>CONSOLE</span><span class="note">real python3</span></div><div id="out"></div></div>
+
+  <div id="names" class="panel"><div class="head"><span id="nameshead">NAMES AND LISTS</span><span id="readout"></span></div>
+    <div id="board"></div>
+  </div>
+
+  <div id="talk" class="panel"><div id="name"></div><div id="face"><div id="sprite"></div></div><div id="words"></div></div>
+
+  <div id="stamp"></div>
+
+  <div id="end" class="layer">
+    <img id="endbg" class="pixel" alt="">
+    <div id="endshade"></div>
+    <div id="endtext">
+      <div class="dunder">DUNDER</div><div class="quest">QUEST</div>
+      <div class="tag2"></div>
+      <div class="url"></div>
+    </div>
+  </div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LOOP = 0.4;            // the last moments fade back to the first frame, so the Short loops
+const SAFE_RIGHT = 940;      // YouTube's buttons are to the right of this
+const ROWS = [54, 188];      // the centre of each name's row on the board
+const SACK_LEFT = 212;       // where the lists start
+const FREE_LEFT = 626;       // the stamp's corner starts here (the lists must end before it)
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+let TL = null, S = null, CODE_FS = 60, CODE_LH = 62, OUT_FS = 60, OUT_LH = 62;
+let grailImg = null;
+const faces = {};
+
+function fitFont(lines, width) {
+  const c = document.createElement("canvas").getContext("2d");
+  c.font = '100px "VT323"';
+  const widest = Math.max(...lines.map((l) => c.measureText(l).width));
+  return Math.floor((width / widest) * 100);
+}
+
+function setup(tl) {
+  TL = tl; S = tl.short;
+  $("bg0").src = tl.background;
+  S.layers.forEach((p, i) => { $("bg" + (i + 1)).src = "../../" + p; });
+  $("endbg").src = tl.endBackground;
+  $("site").textContent = tl.url;
+  $("end").querySelector(".tag2").textContent = tl.tagline;
+  $("end").querySelector(".url").textContent = tl.url;
+  $("fname").textContent = S.file;
+  grailImg = new Image(); grailImg.src = "../../" + S.grail.sprite;
+  for (const [who, c] of Object.entries(tl.cast)) { const i = new Image(); i.src = c.sprite; faces[who] = i; }
+  return Promise.all([document.fonts.load('100px "VT323"'), document.fonts.load('700 50px "Pixelify"'), document.fonts.load('400 30px "Pixelify"')])
+    .then(() => document.fonts.ready)
+    .then(() => Promise.all([...document.images, grailImg, ...Object.values(faces)].map((i) => i.decode().catch(() => null))))
+    .then(() => {
+      const inner = 884 - 44 - 8;
+      const codeLines = Math.max(...Object.values(S.code).map((c) => c.length));
+      const outLines = 1 + Math.max(...Object.values(S.runs).map((r) => r.length));
+      const titleBottom = $("title").getBoundingClientRect().bottom;
+      const scrollTop = Math.ceil(titleBottom) + 26, panelH = 300 + 8, nameTop = 1372 - 44;
+      const room = nameTop - 12 - panelH - 26 - 26 - scrollTop - 2 * (50 + 24 + 8);
+      const lh = Math.floor(room / (codeLines + outLines));
+      CODE_FS = Math.min(84, lh, fitFont(Object.values(S.code).flat(), inner));
+      OUT_FS = Math.min(84, lh, fitFont([...Object.values(S.runs).flat(), `$ python3 ${S.file}`], inner));
+      CODE_LH = CODE_FS; OUT_LH = OUT_FS;
+      $("code").style.fontSize = CODE_FS + "px"; $("code").style.lineHeight = CODE_LH + "px";
+      $("out").style.fontSize = OUT_FS + "px"; $("out").style.lineHeight = OUT_LH + "px";
+      const scrollH = 50 + 24 + codeLines * CODE_LH;
+      $("scroll").style.top = scrollTop + "px"; $("scroll").style.height = scrollH + "px";
+      const conTop = scrollTop + scrollH + 8 + 26, conH = 50 + 24 + outLines * OUT_LH;
+      $("console").style.top = conTop + "px"; $("console").style.height = conH + "px";
+      $("names").style.top = conTop + conH + 8 + 26 + "px";
+    });
+}
+
+// What's on screen at `at`: the code's version, what the console has printed,
+// whether the panel has been shown for this version, and any mark on the code.
+function stateAt(at) {
+  let version = "trap", since = -1, prev = null, run = null, n = 0, printedAt = -1, mark = null, shownAt = -1;
+  for (const a of TL.actions) {
+    if (a.t > at) break;
+    if (a.kind === "version") { prev = version; version = a.v; since = a.t; run = null; n = 0; shownAt = -1; }
+    if (a.kind === "print") { run = a.run; n = a.n; printedAt = a.t; }
+    if (a.kind === "show") shownAt = a.t;
+    if (a.kind === "mark" && at - a.t < a.dur) mark = a;
+  }
+  return { version, since, prev, run, n, printedAt, mark, shownAt };
+}
+
+function highlight(src) {
+  return esc(src)
+    .replace(/"([^"]*)"/g, '<span class="str">"$1"</span>')
+    .replace(/\b(is)\b/g, '<span class="kw">$1</span>')
+    .replace(/\b(print|append|copy)\b/g, '<span class="fn">$1</span>');
+}
+function codeLine(src, mark) {
+  if (!mark || !src.includes(mark)) return highlight(src);
+  const i = src.indexOf(mark);
+  return highlight(src.slice(0, i)) + `<span class="mark">${highlight(mark)}</span>` + highlight(src.slice(i + mark.length));
+}
+
+function inside(r, box, what, text) {
+  const b = box.getBoundingClientRect();
+  if (r.width === 0) return;
+  if (r.left < b.left + 4 - 0.5 || r.right > b.right - 4 + 0.5 || r.top < b.top - 0.5 || r.bottom > b.bottom - 4 + 0.5 || r.right > SAFE_RIGHT)
+    throw new Error(`${what} leaves its panel: ${JSON.stringify(text)} ${JSON.stringify([r.left, r.top, r.right, r.bottom])} in ${JSON.stringify([b.left, b.top, b.right, b.bottom])}`);
+}
+function textBox(el) {
+  const range = document.createRange(); range.selectNodeContents(el);
+  return range.getBoundingClientRect();
+}
+
+// The board: each name's tag, an arrow to the list it names, each list as a sack of its items.
+function drawBoard(model, pop, grailNew) {
+  const names = Object.keys(model.names);
+  const html = [];
+  // A list sits level with its names: one list for two names sits between their rows.
+  const ys = model.lists.map((_, k) => {
+    const rows = names.map((nm, i) => model.names[nm] === k ? ROWS[i] : null).filter((y) => y !== null);
+    return rows.reduce((a, b) => a + b, 0) / rows.length;
+  });
+  model.lists.forEach((items, k) => {
+    const chips = items.map((it) => {
+      const spr = "";
+      return `<span class="item${it === "grail" && grailNew ? " new" : ""}">${spr}${esc(it)}</span>`;
+    }).join("");
+    html.push(`<div class="sack" data-k="${k}" style="left:${SACK_LEFT}px;top:${ys[k] - 46}px;transform:translateY(${(1 - pop) * -24}px);opacity:${pop}">${chips}</div>`);
+  });
+  names.forEach((nm, i) => html.push(`<div class="tag" data-name="${nm}" style="top:${ROWS[i] - 36}px">${esc(nm)}</div>`));
+  html.push(`<svg id="arrows" viewBox="0 0 876 242"></svg>`);
+  $("board").innerHTML = html.join("");
+  // Arrows from each tag's right edge to its sack's left edge, drawn once the boxes are laid out.
+  const b = $("board").getBoundingClientRect();
+  const paths = names.map((nm, i) => {
+    const tag = $("board").querySelector(`.tag[data-name="${nm}"]`).getBoundingClientRect();
+    const sack = $("board").querySelector(`.sack[data-k="${model.names[nm]}"]`).getBoundingClientRect();
+    const x1 = tag.right - b.left + 6, y1 = ROWS[i];
+    const x2 = sack.left - b.left - 8, y2 = sack.top - b.top + sack.height / 2 + (model.names[nm] === 0 && model.lists.length === 1 ? (i === 0 ? -14 : 14) : 0);
+    const ang = Math.atan2(y2 - y1, x2 - x1), hx = x2 - 18 * Math.cos(ang), hy = y2 - 18 * Math.sin(ang);
+    const px = 11 * Math.sin(ang), py = -11 * Math.cos(ang);
+    return `<line x1="${x1}" y1="${y1}" x2="${hx}" y2="${hy}" stroke="#f2b544" stroke-width="7" stroke-linecap="round" opacity="${pop}"/>` +
+           `<polygon points="${x2},${y2} ${hx + px},${hy + py} ${hx - px},${hy - py}" fill="#f2b544" opacity="${pop}"/>`;
+  });
+  $("arrows").innerHTML = paths.join("");
+  for (const s of $("board").querySelectorAll(".sack")) {
+    const r = s.getBoundingClientRect();
+    if (r.right > b.left + FREE_LEFT - 12) throw new Error(`a list runs into the stamp's corner: ${s.textContent} ${r.left - b.left}-${r.right - b.left}`);
+  }
+}
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+  const st = stateAt(at);
+
+  // The shoppe, drifting by.
+  [4, 9, 16].forEach((speed, i) => {
+    $("bg" + i).style.transform = `translateX(calc(-50% + ${-at * speed + 260}px))`;
+  });
+
+  // The spell scroll.
+  const code = S.code[st.version];
+  const before = st.prev ? S.code[st.prev] : code;
+  $("code").innerHTML = code.map((l) => {
+    const isNew = st.since >= 0 && at - st.since < 2.6 && !before.includes(l);
+    return `<span class="ln ${isNew ? "new" : ""}" style="height:${CODE_LH}px">${codeLine(l, st.mark && st.mark.text)}</span>`;
+  }).join("");
+
+  // The console.
+  const printed = st.run ? S.runs[st.run].slice(0, st.n) : [];
+  const out = [];
+  if (st.run) {
+    out.push(`<span class="ln cmd">$ python3 ${esc(S.file)}</span>`);
+    printed.forEach((l, i) => out.push(`<span class="ln ${i === printed.length - 1 && at - st.printedAt < 1.3 ? "fresh" : ""}">${esc(l)}</span>`));
+  } else out.push(`<span class="ln"><span class="cmd">$ </span>${Math.floor(at * 2) % 2 === 0 ? `<span class="cursor"></span>` : ""}</span>`);
+  $("out").innerHTML = out.join("");
+
+  // The names and the lists they point at, once Tom has shown them for this code.
+  const model = st.shownAt >= 0 ? S.models[st.version] : null;
+  if (model) {
+    drawBoard(model, ease((at - st.shownAt) / 0.3), at - st.shownAt < 2.5);
+    $("readout").textContent = `${model.lists.length} ${model.lists.length === 1 ? "list" : "lists"}`;
+    // The panel's pack must be the pack the console printed for this code.
+    if (st.run === st.version && printed.length) {
+      const shown = JSON.stringify(model.lists[model.names.pack]);
+      const said = JSON.stringify(JSON.parse(printed[0].replace(/'/g, '"')));
+      if (shown !== said) throw new Error(`the panel's pack ${shown} isn't the printed ${said}`);
+    }
+  } else {
+    $("board").innerHTML = `<div id="unknown">?</div>`;
+    $("readout").textContent = "";
+  }
+  const packPrinted = st.run === st.version && printed.length >= 1 ? JSON.parse(printed[0].replace(/'/g, '"')) : null;
+  const twoLists = !!model && model.lists.length === 2 && !!packPrinted && !packPrinted.includes("grail") && printed[1] === "False";
+
+  // Who's talking, and the words so far.
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= at) beat = b;
+  const who = S.cast[beat.who];
+  const [fw, fh] = who.frame;
+  const px = Math.floor(165 / fw);
+  const talking = at >= beat.start && at <= beat.end;
+  const sp = $("sprite").style;
+  const img = faces[beat.who];
+  const frames = img.naturalWidth ? Math.max(1, Math.round(img.naturalWidth / fw)) : 1;
+  const frameNo = talking ? Math.floor(at * 5) % frames : 0;
+  sp.backgroundImage = `url("${TL.cast[beat.who].sprite}")`;
+  sp.width = fw * px + "px"; sp.height = fh * px + "px";
+  sp.left = (172 - fw * px) / 2 + "px"; sp.top = "10px";
+  sp.backgroundSize = `auto ${fh * px}px`;
+  sp.backgroundPosition = `${-frameNo * fw * px}px 0`;
+  $("name").textContent = TL.cast[beat.who].name;
+  let sentence = beat.sentences[0];
+  for (const s of beat.sentences) if (s.start <= at) sentence = s;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  // Code words in the code font, on a chip: the names, =, True and False, calls and slices.
+  const codeWord = (w) => /^(pack|spare|=|True|False)$/.test(w) || /[(\[]/.test(w) || /^[a-z]+\.[a-z]+/.test(w);
+  const wordHtml = (w) => {
+    const m = w.match(/^(.*?)([.,!?:]*)$/);
+    let core = m[1], tail = m[2];
+    if (/\)$/.test(core) === false && /\($/.test(core)) { core = w; tail = ""; }
+    return codeWord(core) ? `<span class="dg">${esc(core)}</span>${esc(tail)}` : esc(w);
+  };
+  $("words").innerHTML = "<div>" + sentence.words.map((w, i) => {
+    const cls = i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "");
+    return `<span class="w ${cls}">${wordHtml(w.text)}</span>`;
+  }).join(" ") + "</div>";
+  const words = $("words");
+  if (words.firstChild.offsetHeight > words.clientHeight) throw new Error(`a caption doesn't fit: ${sentence.words.map((w) => w.text).join(" ")}`);
+
+  // The stamp, in the names panel's free corner, right of the lists.
+  const stp = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 1.8) stamp = a;
+  if (stamp) {
+    const p = at - stamp.t;
+    const s = p < 0.12 ? 2.2 - 1.2 * (p / 0.12) : 1;
+    const fade = p > 1.55 ? 1 - (p - 1.55) / 0.25 : 1;
+    stp.textContent = stamp.lines.join("\n");
+    stp.className = stamp.ok ? "ok" : "bad";
+    stp.style.opacity = fade;
+    const m = $("names").getBoundingClientRect();
+    const freeLeft = m.left + 4 + FREE_LEFT;
+    stp.style.left = (freeLeft + m.right - 4) / 2 + "px";
+    stp.style.top = (m.top + 54 + m.bottom - 4) / 2 + "px";
+    stp.style.transform = `translate(-50%, -50%) rotate(-4deg) scale(${s})`;
+    if (s === 1) {
+      const r = stp.getBoundingClientRect();
+      if (r.left < 16 || r.right > SAFE_RIGHT || r.bottom > 1920 - 330) throw new Error(`the stamp leaves the safe area: ${stamp.text}`);
+      if (r.left < freeLeft || r.right > m.right - 4 || r.top < m.top + 54 || r.bottom > m.bottom - 4) throw new Error(`the stamp leaves the panel's free corner: ${stamp.text} ${JSON.stringify([r.left, r.top, r.right, r.bottom])}`);
+      const overlaps = (b) => r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top;
+      for (const el of [$("scroll"), $("console"), $("talk"), $("name"), ...$("names").querySelectorAll(".head span, .tag, .sack, .item")])
+        if (overlaps(el.getBoundingClientRect())) throw new Error(`the stamp covers ${el.id || el.className}: ${stamp.text}`);
+    }
+  } else stp.style.opacity = 0;
+
+  // Nothing leaves its panel.
+  for (const el of $("code").children) inside(textBox(el), $("scroll"), "a code line", el.textContent);
+  for (const el of $("out").children) inside(textBox(el), $("console"), "a console line", el.textContent);
+  for (const el of $("names").querySelectorAll(".tag, .sack, .item")) inside(el.getBoundingClientRect(), $("names"), "a name or list", el.textContent);
+  for (const el of [$("nameshead"), $("readout")]) inside(textBox(el), $("names"), "the panel's heading", el.textContent);
+  if ($("readout").textContent && textBox($("nameshead")).right + 16 > textBox($("readout")).left) throw new Error("the panel's heading runs into its readout");
+  if ($("names").getBoundingClientRect().bottom + 8 > $("name").getBoundingClientRect().top) throw new Error("the names panel runs into the talk panel");
+  if ($("talk").getBoundingClientRect().bottom > 1920 - 330) throw new Error("the talk panel is in YouTube's bottom strip");
+  for (const el of document.querySelectorAll("#title .t, #endtext > div")) {
+    const r = el.getBoundingClientRect();
+    if (r.width && (r.left < 16 || r.right > SAFE_RIGHT)) throw new Error(`the heading passes the safe area: ${el.textContent} ${r.left}-${r.right}`);
+  }
+
+  // The end card, and its fade back to the first frame.
+  const endA = TL.actions.find((a) => a.kind === "end");
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.35) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  $("end").style.transform = looping ? "none" : `translateY(${(1 - e) * 60}px)`;
+
+  return { twoLists, version: st.version, run: st.run, shown: !!model };
+}
+</script>
+</body>
+</html>

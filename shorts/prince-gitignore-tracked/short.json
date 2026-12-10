@@ -1,0 +1,491 @@
+{
+  "title": ".gitignore not working? Untrack the file with git rm --cached",
+  "game": "prince",
+  "url": "dunderquest.com/prince",
+  "youtube": {
+    "title": ".gitignore not working? Untrack the file with git rm --cached #git",
+    "description": "Added a file to .gitignore and git still shows it as modified? .gitignore only stops untracked files from being added. A file git already tracks stays tracked until you take it out of the index:\n\ngit rm --cached vizier.key\ngit add .gitignore\ngit commit -m \"Untrack the key\"\n\n--cached keeps the file on your disk; git just stops watching it. Two catches: everyone who pulls that commit has the file deleted from their copy, and it's still in every old commit (git show 4b6a9ee:vizier.key still prints it). If it was a secret, change the secret.\n\nLearn Git with a dagger that only rewinds to a commit, in a palace where every torch and door is a file in a real Git repo: https://dunderquest.com/prince/ (free, in your browser, no sign-up).",
+    "tags": [
+      ".gitignore not working",
+      "git rm --cached",
+      "gitignore not ignoring file",
+      "git untrack file",
+      "git stop tracking file",
+      "remove file from git but keep local",
+      "gitignore already tracked file",
+      "git remove from index",
+      "committed secret to git",
+      "git status modified ignored file",
+      "learn git",
+      "git tutorial",
+      "Prince of Versions",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Prince of Versions"
+    ],
+    "video": "4Oep9UOfVRs",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "Not this: .gitignore alone (the file is already tracked)",
+      "code": [
+        "echo vizier.key >> .gitignore",
+        "git status --short",
+        "#  M vizier.key"
+      ]
+    },
+    {
+      "label": "This: take it out of the index, keep it on disk, commit",
+      "code": [
+        "git rm --cached vizier.key",
+        "git add .gitignore",
+        "git commit -m \"Untrack the key\""
+      ]
+    },
+    {
+      "label": "Still in history, and a pull deletes others' copies: change any secret it held",
+      "code": [
+        "git show 4b6a9ee:vizier.key"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn Git with a dagger that only rewinds to a commit. Free, in your browser.",
+  "background": "games/prince/assets/backgrounds/hall.png",
+  "endBackground": "games/prince/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/prince/assets/audio/music_room.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/prince/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/prince/assets/audio/lever.wav",
+    "buzz": "games/prince/assets/audio/error.wav",
+    "win": "games/prince/assets/audio/clear.wav",
+    "sting": "games/prince/assets/audio/commit.wav",
+    "applause": "games/prince/assets/audio/gate.wav"
+  },
+  "cast": {
+    "prince": {
+      "name": "The Prince",
+      "sprite": "games/prince/assets/sprites/prince.png",
+      "voice": "harry",
+      "face": [
+        21,
+        2,
+        21,
+        21
+      ]
+    },
+    "princess": {
+      "name": "Princess Shirin",
+      "sprite": "games/prince/assets/sprites/princess.png",
+      "voice": "lily",
+      "face": [
+        12,
+        4,
+        24,
+        24
+      ]
+    },
+    "vizier": {
+      "name": "Grand Vizier Rebasir",
+      "sprite": "games/prince/assets/sprites/vizier.png",
+      "voice": "callum",
+      "face": [
+        10,
+        0,
+        28,
+        28
+      ]
+    },
+    "narrator": {
+      "name": "Prince of Versions",
+      "sprite": "games/prince/assets/sprites/prince.png",
+      "voice": "george",
+      "face": [
+        1109,
+        2,
+        21,
+        21
+      ]
+    }
+  },
+  "git": {
+    "date": "1796896800 +0000",
+    "authors": {
+      "prince": [
+        "The Prince",
+        "prince@palace.example"
+      ]
+    },
+    "setup": [
+      {
+        "author": "prince",
+        "files": {
+          "vizier.key": "sesame"
+        },
+        "commit": "Seal the vault",
+        "date": "1796893200 +0000"
+      }
+    ],
+    "steps": [
+      {
+        "start": true,
+        "exit": 0,
+        "out": [],
+        "log": [
+          "4b6a9ee (HEAD -> main) Seal the vault"
+        ],
+        "key": "sesame",
+        "ignore": null,
+        "tracked": true,
+        "head": "sesame"
+      },
+      {
+        "cmd": "echo vizier.key >> .gitignore",
+        "exit": 0,
+        "out": [],
+        "log": [
+          "4b6a9ee (HEAD -> main) Seal the vault"
+        ],
+        "key": "sesame",
+        "ignore": "vizier.key",
+        "tracked": true,
+        "head": "sesame"
+      },
+      {
+        "files": {
+          "vizier.key": "lotus"
+        },
+        "exit": 0,
+        "out": [],
+        "log": [
+          "4b6a9ee (HEAD -> main) Seal the vault"
+        ],
+        "key": "lotus",
+        "ignore": "vizier.key",
+        "tracked": true,
+        "head": "sesame"
+      },
+      {
+        "cmd": "git status --short",
+        "exit": 0,
+        "out": [
+          " M vizier.key",
+          "?? .gitignore"
+        ],
+        "log": [
+          "4b6a9ee (HEAD -> main) Seal the vault"
+        ],
+        "key": "lotus",
+        "ignore": "vizier.key",
+        "tracked": true,
+        "head": "sesame"
+      },
+      {
+        "cmd": "git rm --cached vizier.key",
+        "exit": 0,
+        "out": [
+          "rm 'vizier.key'"
+        ],
+        "log": [
+          "4b6a9ee (HEAD -> main) Seal the vault"
+        ],
+        "key": "lotus",
+        "ignore": "vizier.key",
+        "tracked": false,
+        "head": "sesame"
+      },
+      {
+        "cmd": "git add .gitignore && git commit -m \"Untrack the key\"",
+        "exit": 0,
+        "out": [
+          "[main 59e428f] Untrack the key",
+          " 2 files changed, 1 insertion(+), 1 deletion(-)",
+          " create mode 100644 .gitignore",
+          " delete mode 100644 vizier.key"
+        ],
+        "log": [
+          "59e428f (HEAD -> main) Untrack the key",
+          "4b6a9ee Seal the vault"
+        ],
+        "key": "lotus",
+        "ignore": "vizier.key",
+        "tracked": false,
+        "head": null
+      },
+      {
+        "files": {
+          "vizier.key": "jasmine"
+        },
+        "exit": 0,
+        "out": [],
+        "log": [
+          "59e428f (HEAD -> main) Untrack the key",
+          "4b6a9ee Seal the vault"
+        ],
+        "key": "jasmine",
+        "ignore": "vizier.key",
+        "tracked": false,
+        "head": null
+      },
+      {
+        "cmd": "git status --short",
+        "exit": 0,
+        "out": [],
+        "log": [
+          "59e428f (HEAD -> main) Untrack the key",
+          "4b6a9ee Seal the vault"
+        ],
+        "key": "jasmine",
+        "ignore": "vizier.key",
+        "tracked": false,
+        "head": null
+      },
+      {
+        "cmd": "ls",
+        "exit": 0,
+        "out": [
+          "vizier.key"
+        ],
+        "log": [
+          "59e428f (HEAD -> main) Untrack the key",
+          "4b6a9ee Seal the vault"
+        ],
+        "key": "jasmine",
+        "ignore": "vizier.key",
+        "tracked": false,
+        "head": null
+      },
+      {
+        "cmd": "git show 4b6a9ee:vizier.key",
+        "exit": 0,
+        "out": [
+          "sesame"
+        ],
+        "log": [
+          "59e428f (HEAD -> main) Untrack the key",
+          "4b6a9ee Seal the vault"
+        ],
+        "key": "jasmine",
+        "ignore": "vizier.key",
+        "tracked": false,
+        "head": null
+      }
+    ]
+  },
+  "beats": [
+    {
+      "who": "vizier",
+      "text": "You committed my secret key to the palace ledger!",
+      "say": "[furious] You committed my secret key to the palace ledger!",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "mark",
+          "target": "log",
+          "line": 0
+        }
+      ]
+    },
+    {
+      "who": "prince",
+      "text": "No matter. I'll put it in .gitignore.",
+      "say": "No matter. I'll put it in dot git ignore.",
+      "do": [
+        {
+          "at": 0.05,
+          "kind": "run",
+          "step": 1,
+          "type": 2.0,
+          "sfx": "draw",
+          "sfxAt": 2.05
+        }
+      ],
+      "hold": 0.4
+    },
+    {
+      "who": "vizier",
+      "text": "Hmph. Now, my new key: lotus.",
+      "say": "[smugly] Hmph. Now, my new key. Lotus.",
+      "do": [
+        {
+          "at": 1.0,
+          "kind": "run",
+          "step": 2,
+          "type": 0,
+          "sfx": "torch",
+          "sfxAt": 0
+        }
+      ]
+    },
+    {
+      "who": "prince",
+      "text": "git status --short",
+      "say": "Git status, dash dash short.",
+      "do": [
+        {
+          "at": 0.05,
+          "kind": "run",
+          "step": 3,
+          "type": 1.2,
+          "sfx": "draw",
+          "sfxAt": 1.25
+        },
+        {
+          "at": "end+0.2",
+          "stamp": "STILL TRACKED",
+          "ok": false,
+          "check": "untracked",
+          "x": 480,
+          "y": 1150,
+          "size": 50,
+          "tilt": -4
+        },
+        {
+          "at": "end+0.2",
+          "kind": "mark",
+          "line": 0
+        }
+      ],
+      "hold": 0.9
+    },
+    {
+      "who": "prince",
+      "text": "Modified? It's in .gitignore!",
+      "say": "[confused] Modified?! It's in dot git ignore!"
+    },
+    {
+      "who": "princess",
+      "text": ".gitignore only stops untracked files. This one's already tracked.",
+      "say": "Dot git ignore only stops untracked files. This one's already tracked."
+    },
+    {
+      "who": "princess",
+      "text": "So take it out of the index, and keep the file.",
+      "say": "So take it out of the index, and keep the file."
+    },
+    {
+      "who": "prince",
+      "text": "git rm --cached vizier.key",
+      "say": "Git R M, dash dash cached, vizier dot key.",
+      "do": [
+        {
+          "at": 0.05,
+          "kind": "run",
+          "step": 4,
+          "type": 1.6,
+          "sfx": "draw",
+          "sfxAt": 1.6500000000000001
+        }
+      ],
+      "hold": 0.4
+    },
+    {
+      "who": "prince",
+      "text": "git add .gitignore && git commit -m \"Untrack the key\"",
+      "say": "Git add dot git ignore, and git commit: untrack the key.",
+      "do": [
+        {
+          "at": 0.05,
+          "kind": "run",
+          "step": 5,
+          "type": 2.8,
+          "sfx": "commit",
+          "sfxAt": 2.8499999999999996
+        }
+      ],
+      "hold": 0.6
+    },
+    {
+      "who": "vizier",
+      "text": "And another new key: jasmine.",
+      "say": "[smugly] And another new key. Jasmine.",
+      "do": [
+        {
+          "at": 0.9,
+          "kind": "run",
+          "step": 6,
+          "type": 0,
+          "sfx": "torch",
+          "sfxAt": 0
+        }
+      ]
+    },
+    {
+      "who": "prince",
+      "text": "git status --short",
+      "say": "Git status, dash dash short.",
+      "do": [
+        {
+          "at": 0.05,
+          "kind": "run",
+          "step": 7,
+          "type": 1.2,
+          "sfx": "draw",
+          "sfxAt": 1.25
+        },
+        {
+          "at": "end+0.3",
+          "stamp": "UNTRACKED",
+          "ok": true,
+          "holds": true,
+          "check": "untracked",
+          "sfx": "win",
+          "x": 480,
+          "y": 1150,
+          "size": 50,
+          "tilt": -3
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "princess",
+      "text": "Not a word about it. And the key's still on disk.",
+      "say": "Not a word about it. And the key's still on disk.",
+      "do": [
+        {
+          "at": 1.2,
+          "kind": "run",
+          "step": 8,
+          "type": 0.4,
+          "sfx": "draw",
+          "sfxAt": 0.45
+        }
+      ]
+    },
+    {
+      "who": "princess",
+      "text": "The old commit still holds it, so change that key!",
+      "say": "[warning] The old commit still holds it, so change that key!",
+      "do": [
+        {
+          "at": 0.05,
+          "kind": "run",
+          "step": 9,
+          "type": 1.6,
+          "sfx": "draw",
+          "sfxAt": 1.6500000000000001
+        }
+      ],
+      "hold": 0.4
+    },
+    {
+      "who": "narrator",
+      "text": "Prince of Versions. Learn Git with a dagger that only rewinds to a commit. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.6
+    }
+  ]
+}

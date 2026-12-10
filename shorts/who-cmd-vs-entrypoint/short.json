@@ -1,0 +1,240 @@
+{
+  "title": "CMD vs ENTRYPOINT in a Dockerfile: what's the difference?",
+  "game": "who",
+  "url": "dunderquest.com/who",
+  "youtube": {
+    "title": "CMD vs ENTRYPOINT in a Dockerfile: what's the difference? #docker",
+    "description": "With CMD [\"echo\", \"hello\"], docker run greeter Kit doesn't print hello Kit: anything after the image name replaces the whole CMD, so Docker tries to run Kit as a program and fails with exec: \"Kit\": executable file not found in $PATH.\n\nENTRYPOINT is the program, and what you type after the image is added to it as arguments:\n\nFROM busybox\nENTRYPOINT [\"echo\", \"hello\"]\n\ndocker run greeter Kit  →  hello Kit\n\nUse both, and CMD becomes the default argument:\n\nFROM busybox\nENTRYPOINT [\"echo\"]\nCMD [\"hello\"]\n\ndocker run greeter      →  hello\ndocker run greeter Kit  →  Kit\n\nThese are the exec form (the square brackets). To swap the ENTRYPOINT itself, docker run --entrypoint.\n\nEvery command in the game answers the way the real Docker does: learn Docker and containers at https://dunderquest.com/who/ (free, in your browser, no sign-up).",
+    "tags": [
+      "docker cmd vs entrypoint",
+      "dockerfile cmd vs entrypoint",
+      "cmd vs entrypoint",
+      "docker entrypoint",
+      "dockerfile cmd",
+      "docker run arguments",
+      "executable file not found in $PATH",
+      "docker run override cmd",
+      "dockerfile tutorial",
+      "learn docker",
+      "docker tutorial",
+      "devops",
+      "Docker Who",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Docker Who"
+    ],
+    "video": "PMp2-7K4Nv8",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "CMD: an argument replaces it",
+      "code": [
+        "FROM busybox",
+        "CMD [\"echo\", \"hello\"]",
+        "",
+        "# docker run greeter      prints: hello",
+        "# docker run greeter Kit  fails:",
+        "# exec: \"Kit\": executable file not found in $PATH"
+      ]
+    },
+    {
+      "label": "ENTRYPOINT: arguments go on the end",
+      "code": [
+        "FROM busybox",
+        "ENTRYPOINT [\"echo\", \"hello\"]",
+        "",
+        "# docker run greeter Kit  prints: hello Kit"
+      ]
+    },
+    {
+      "label": "Both: CMD is the default argument",
+      "code": [
+        "FROM busybox",
+        "ENTRYPOINT [\"echo\"]",
+        "CMD [\"hello\"]",
+        "",
+        "# docker run greeter      prints: hello",
+        "# docker run greeter Kit  prints: Kit"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.1,
+  "tagline": "Learn Docker in a box that's bigger inside. Free, in your browser.",
+  "background": "games/who/assets/backgrounds/lighthouse.png",
+  "endBackground": "games/who/assets/backgrounds/berth.png",
+  "music": {
+    "file": "games/who/assets/audio/music_lighthouse.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/who/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/who/assets/audio/card.wav"
+  },
+  "image": "greeter",
+  "dockerfiles": {
+    "trap": [
+      "FROM busybox",
+      "CMD [\"echo\", \"hello\"]"
+    ],
+    "fix": [
+      "FROM busybox",
+      "ENTRYPOINT [\"echo\", \"hello\"]"
+    ],
+    "both": [
+      "FROM busybox",
+      "ENTRYPOINT [\"echo\"]",
+      "CMD [\"hello\"]"
+    ]
+  },
+  "steps": [
+    {
+      "id": "plain",
+      "file": "trap",
+      "before": true,
+      "cmd": "docker run greeter",
+      "out": ["hello"],
+      "err": [],
+      "code": 0
+    },
+    {
+      "id": "kit",
+      "file": "trap",
+      "cmd": "docker run greeter Kit",
+      "out": [],
+      "errShown": [
+        ["docker: Error response from daemon:"],
+        "…",
+        ["exec: \"Kit\": executable file", "not found in $PATH"]
+      ],
+      "errNote": "(the full error is longer)",
+      "code": 127
+    },
+    {
+      "id": "fixkit",
+      "file": "fix",
+      "cmd": "docker run greeter Kit",
+      "out": ["hello Kit"],
+      "err": [],
+      "code": 0
+    },
+    {
+      "id": "bothplain",
+      "file": "both",
+      "cmd": "docker run greeter",
+      "out": ["hello"],
+      "err": [],
+      "code": 0
+    },
+    {
+      "id": "bothkit",
+      "file": "both",
+      "cmd": "docker run greeter Kit",
+      "out": ["Kit"],
+      "err": [],
+      "code": 0
+    }
+  ],
+  "cast": {
+    "docker": {
+      "name": "The Docker",
+      "sprite": "games/who/assets/sprites/docker.png",
+      "voice": "callum"
+    },
+    "kit": {
+      "name": "Kit Marlow",
+      "sprite": "games/who/assets/sprites/kit.png",
+      "voice": "jessica"
+    },
+    "pid": {
+      "name": "Pid",
+      "sprite": "games/who/assets/sprites/pid.png",
+      "voice": "liam"
+    }
+  },
+  "beats": [
+    {
+      "who": "kit",
+      "text": "My image says CMD echo hello. So greeter Kit should say hello Kit.",
+      "say": "[confidently] My image says C M D, echo hello. So greeter Kit should say: hello, Kit.",
+      "do": [
+        { "at": "end-1.2", "kind": "cmd", "step": "kit", "type": 1.0, "sfx": "run", "sfxAt": 1.0 }
+      ]
+    },
+    {
+      "who": "kit",
+      "text": "It tried to run me. As a program!",
+      "say": "[indignant] It tried to run me. [louder] As a program!",
+      "do": [
+        { "at": 0.1, "stamp": "KIT BECAME THE COMMAND", "ok": false, "check": "kitIsArgument", "sfx": "miss" }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "docker",
+      "text": "Ah. Anything after the image name replaces CMD. The whole of it.",
+      "say": "[sheepishly] Ah. Anything after the image name replaces C M D. [beat] The whole of it.",
+      "do": [
+        { "at": 0.5, "kind": "mark", "line": 1, "dur": 4.0 }
+      ]
+    },
+    {
+      "who": "docker",
+      "text": "So echo and hello are gone, and Kit is the command. There's no program called Kit.",
+      "say": "So echo and hello are gone, and Kit is the command. [grimacing] There's no program called Kit."
+    },
+    {
+      "who": "pid",
+      "text": "Pid suggests: ENTRYPOINT. Arguments go on the end.",
+      "say": "[flat, small, helpful robot voice] Pid suggests: entry point. Arguments go on the end.",
+      "do": [
+        { "at": 0.0, "kind": "woof", "sfx": "woof" }
+      ]
+    },
+    {
+      "who": "docker",
+      "text": "ENTRYPOINT is the program. Whatever you type after the image is handed to it.",
+      "say": "[delighted] Entry point is the program. Whatever you type after the image is handed to it.",
+      "do": [
+        { "at": 0.1, "kind": "file", "to": "fix", "sfx": "card" },
+        { "at": "end-1.0", "kind": "cmd", "step": "fixkit", "type": 1.0, "sfx": "run", "sfxAt": 1.0 },
+        { "at": "end+0.4", "stamp": "KIT PASSED TO ECHO", "ok": true, "check": "kitIsArgument", "holds": true, "sfx": "win_scene" }
+      ],
+      "hold": 1.2
+    },
+    {
+      "who": "kit",
+      "text": "Hello, me! So what's CMD for?",
+      "say": "[pleased] Hello, me! [curious] So what's C M D for?"
+    },
+    {
+      "who": "docker",
+      "text": "Use both. ENTRYPOINT is the program, CMD is its default argument.",
+      "say": "[brightly] Use both. Entry point is the program, C M D is its default argument.",
+      "do": [
+        { "at": 0.1, "kind": "file", "to": "both", "sfx": "card" },
+        { "at": "end-0.9", "kind": "cmd", "step": "bothplain", "type": 0.8, "sfx": "run", "sfxAt": 0.8 },
+        { "at": "end+0.3", "kind": "cmd", "step": "bothkit", "type": 1.0, "sfx": "run", "sfxAt": 1.0 }
+      ],
+      "hold": 1.6
+    },
+    {
+      "who": "kit",
+      "text": "No argument: hello. With one, it replaces the CMD.",
+      "say": "[working it out] No argument: hello. [beat] With one, it replaces the C M D.",
+      "hold": 0.3
+    },
+    {
+      "who": "docker",
+      "text": "Docker Who. Learn Docker free, in your browser.",
+      "say": "Docker Who. Learn Docker free, in your browser.",
+      "do": [
+        { "at": 0, "end": true, "sfx": "win" }
+      ],
+      "hold": 0.9
+    }
+  ]
+}
