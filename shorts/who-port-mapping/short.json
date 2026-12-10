@@ -1,0 +1,449 @@
+{
+  "title": "Docker port mapping not working? -p 8080 vs -p 8080:80",
+  "game": "who",
+  "url": "dunderquest.com/who",
+  "youtube": {
+    "title": "Docker port mapping not working? -p 8080 vs -p 8080:80 #docker",
+    "description": "The server in the box listens on port 80. docker run -d -p 8080 publishes the container's port 8080, where nothing listens, to a random port on the host, so wget localhost:8080 gets Connection refused. docker port tea shows what really got published: 8080/tcp → 0.0.0.0:32768. The fix: -p HOST:CONTAINER. docker run -d -p 8080:80 ... and docker port shows 80/tcp → 0.0.0.0:8080, and localhost:8080 answers. EXPOSE in a Dockerfile publishes nothing: only -p does.\n\nEvery command in the game answers the way the real Docker does: learn Docker and containers at https://dunderquest.com/who/ (free, in your browser, no sign-up).",
+    "tags": [
+      "docker port mapping",
+      "docker port mapping not working",
+      "docker -p",
+      "docker publish port",
+      "docker run -p 8080:80",
+      "docker port",
+      "docker expose vs publish",
+      "docker connection refused",
+      "learn docker",
+      "docker tutorial",
+      "devops",
+      "Docker Who",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Docker Who"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "-p 8080 publishes the box's 8080",
+      "code": [
+        "docker run -d --name tea -p 8080 busybox \\",
+        "  sh -c 'echo two sugars > index.html;",
+        "  httpd -f -p 80'",
+        "wget -qO- localhost:8080",
+        "# wget: can't connect to remote host (127.0.0.1): Connection refused",
+        "docker port tea",
+        "# 8080/tcp -> 0.0.0.0:32768"
+      ]
+    },
+    {
+      "label": "HOST:CONTAINER",
+      "code": [
+        "docker run -d --name tea -p 8080:80 busybox \\",
+        "  sh -c 'echo two sugars > index.html;",
+        "  httpd -f -p 80'",
+        "docker port tea",
+        "# 80/tcp -> 0.0.0.0:8080",
+        "wget -qO- localhost:8080",
+        "# two sugars"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.1,
+  "tagline": "Learn Docker in a box that's bigger inside. Free, in your browser.",
+  "background": "games/who/assets/backgrounds/docks.png",
+  "endBackground": "games/who/assets/backgrounds/berth.png",
+  "music": {
+    "file": "games/who/assets/audio/music_crate.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/who/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/who/assets/audio/card.wav"
+  },
+  "note": "two sugars",
+  "steps": [
+    {
+      "id": "tea",
+      "cmd": [
+        "docker run -d --name tea -p 8080 busybox \\",
+        "  sh -c 'echo two sugars > index.html;",
+        "  httpd -f -p 80'"
+      ],
+      "out": [
+        "@id"
+      ],
+      "err": [],
+      "code": 0,
+      "dock": {
+        "boxes": [
+          {
+            "name": "tea",
+            "status": "Up",
+            "listen": [
+              "80"
+            ],
+            "ports": [
+              [
+                "8080/tcp",
+                "@port"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "refused",
+      "cmd": [
+        "wget -qO- localhost:8080"
+      ],
+      "get": "8080",
+      "out": [],
+      "err": [
+        "wget: can't connect to remote host (127.0.0.1): Connection refused"
+      ],
+      "code": 1,
+      "dock": {
+        "boxes": [
+          {
+            "name": "tea",
+            "status": "Up",
+            "listen": [
+              "80"
+            ],
+            "ports": [
+              [
+                "8080/tcp",
+                "@port"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "port",
+      "cmd": [
+        "docker port tea"
+      ],
+      "out": [
+        "8080/tcp -> 0.0.0.0:@port"
+      ],
+      "err": [],
+      "code": 0,
+      "dock": {
+        "boxes": [
+          {
+            "name": "tea",
+            "status": "Up",
+            "listen": [
+              "80"
+            ],
+            "ports": [
+              [
+                "8080/tcp",
+                "@port"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rm",
+      "cmd": [
+        "docker rm -f tea"
+      ],
+      "out": [
+        "tea"
+      ],
+      "err": [],
+      "code": 0,
+      "dock": {
+        "boxes": []
+      }
+    },
+    {
+      "id": "fixed",
+      "cmd": [
+        "docker run -d --name tea -p 8080:80 busybox \\",
+        "  sh -c 'echo two sugars > index.html;",
+        "  httpd -f -p 80'"
+      ],
+      "out": [
+        "@id"
+      ],
+      "err": [],
+      "code": 0,
+      "dock": {
+        "boxes": [
+          {
+            "name": "tea",
+            "status": "Up",
+            "listen": [
+              "80"
+            ],
+            "ports": [
+              [
+                "80/tcp",
+                "8080"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "port2",
+      "cmd": [
+        "docker port tea"
+      ],
+      "out": [
+        "80/tcp -> 0.0.0.0:8080"
+      ],
+      "err": [],
+      "code": 0,
+      "dock": {
+        "boxes": [
+          {
+            "name": "tea",
+            "status": "Up",
+            "listen": [
+              "80"
+            ],
+            "ports": [
+              [
+                "80/tcp",
+                "8080"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "served",
+      "cmd": [
+        "wget -qO- localhost:8080"
+      ],
+      "get": "8080",
+      "out": [
+        "two sugars"
+      ],
+      "err": [],
+      "code": 0,
+      "dock": {
+        "boxes": [
+          {
+            "name": "tea",
+            "status": "Up",
+            "listen": [
+              "80"
+            ],
+            "ports": [
+              [
+                "80/tcp",
+                "8080"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "cast": {
+    "docker": {
+      "name": "The Docker",
+      "sprite": "games/who/assets/sprites/docker.png",
+      "voice": "callum"
+    },
+    "kit": {
+      "name": "Kit Marlow",
+      "sprite": "games/who/assets/sprites/kit.png",
+      "voice": "jessica"
+    },
+    "pid": {
+      "name": "Pid",
+      "sprite": "games/who/assets/sprites/pid.png",
+      "voice": "liam"
+    },
+    "pruner": {
+      "name": "A Pruner",
+      "sprite": "games/who/assets/sprites/pruner.png",
+      "voice": "adam"
+    }
+  },
+  "beats": [
+    {
+      "who": "docker",
+      "text": "Tea, in a box, on port 8080. Published with -p 8080!",
+      "say": "[delighted] Tea, in a box, on port eighty eighty. [proudly] Published with dash P eighty eighty!",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "cmd",
+          "step": "tea",
+          "type": 2.4,
+          "sfx": "run",
+          "sfxAt": 2.4
+        }
+      ]
+    },
+    {
+      "who": "kit",
+      "text": "So localhost:8080 pours me a cup?",
+      "say": "[dryly] So localhost eighty eighty pours me a cup?",
+      "do": [
+        {
+          "at": 0.4,
+          "kind": "cmd",
+          "step": "refused",
+          "type": 1.2,
+          "sfx": "run",
+          "sfxAt": 1.2
+        },
+        {
+          "at": "end+0.1",
+          "stamp": "NO TEA",
+          "ok": false,
+          "check": "served",
+          "sfx": "miss"
+        }
+      ],
+      "hold": 0.7
+    },
+    {
+      "who": "docker",
+      "text": "Refused? Ask Docker what it really published.",
+      "say": "[wincing] Refused? [quick] Ask Docker what it really published.",
+      "do": [
+        {
+          "at": "end-0.6",
+          "kind": "cmd",
+          "step": "port",
+          "type": 0.8,
+          "sfx": "run",
+          "sfxAt": 0.8
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "kit",
+      "text": "A random port, into the box's 8080. Your tea's on 80!",
+      "say": "[unimpressed] A random port, into the box's eighty eighty. [pointed] Your tea's on eighty!",
+      "do": [
+        {
+          "at": 0.6,
+          "kind": "look",
+          "sfx": "buzz"
+        }
+      ]
+    },
+    {
+      "who": "docker",
+      "text": "One number means the box's port. Give it two: host first, then box.",
+      "say": "[sheepishly] One number means the box's port. [brightly] Give it two: host first, then box."
+    },
+    {
+      "who": "pruner",
+      "text": "Wrong box! Prune!",
+      "say": "[deep, booming, flat, like a foghorn] Wrong box! [shouting] Prune!",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "cmd",
+          "step": "rm",
+          "type": 0.7,
+          "sfx": "prune",
+          "sfxAt": 0.7
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "docker",
+      "text": "-p 8080:80. Host 8080, to the box's 80.",
+      "say": "[cheerfully] Dash P eighty eighty, colon eighty. [quick] Host eighty eighty, to the box's eighty.",
+      "do": [
+        {
+          "at": 0.2,
+          "kind": "cmd",
+          "step": "fixed",
+          "type": 2.4,
+          "sfx": "run",
+          "sfxAt": 2.4
+        },
+        {
+          "at": "end+0.2",
+          "kind": "cmd",
+          "step": "port2",
+          "type": 0.8,
+          "sfx": "ok",
+          "sfxAt": 0.8
+        }
+      ],
+      "hold": 1.4
+    },
+    {
+      "who": "kit",
+      "text": "localhost:8080, one more time.",
+      "say": "[sceptical] Localhost eighty eighty, one more time.",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "cmd",
+          "step": "served",
+          "type": 1.2,
+          "sfx": "run",
+          "sfxAt": 1.2
+        },
+        {
+          "at": "end+0.1",
+          "stamp": "TEA SERVED",
+          "ok": true,
+          "check": "served",
+          "holds": true,
+          "sfx": "win_scene"
+        }
+      ],
+      "hold": 0.9
+    },
+    {
+      "who": "kit",
+      "text": "Two sugars. Finally.",
+      "say": "[surprised, warm] Two sugars. [beat] Finally."
+    },
+    {
+      "who": "pid",
+      "text": "Pid notes: EXPOSE in a Dockerfile publishes nothing. Only -p does.",
+      "say": "[flat, small, helpful robot voice] Pid notes: expose, in a Dockerfile, publishes nothing. Only dash P does.",
+      "do": [
+        {
+          "at": 0.0,
+          "kind": "woof",
+          "sfx": "woof"
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "docker",
+      "text": "Docker Who. Learn Docker free, in your browser.",
+      "say": "Docker Who. Learn Docker free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

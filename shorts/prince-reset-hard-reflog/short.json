@@ -1,0 +1,337 @@
+{
+  "title": "Undo git reset --hard: get your commits back with git reflog",
+  "game": "prince",
+  "url": "dunderquest.com/prince",
+  "youtube": {
+    "title": "Undo git reset --hard? Get your commits back with git reflog #git",
+    "description": "Ran git reset --hard and your last commits vanished from git log? They're not gone yet. git reflog lists everywhere HEAD has been, and HEAD@{1} is where it was one move ago, just before the reset. Reset back to it (or put a branch on it) and the commits are back.\n\ngit reflog\ngit reset --hard HEAD@{1}\n\nor keep them on a new branch: git branch rescue HEAD@{1}\n\nRead the reflog first: every move renumbers it. It only holds commits (uncommitted changes wiped by reset --hard were never in it), only in your own clone, and old entries expire (90 days by default, 30 for commits no branch reaches).\n\nLearn Git with a dagger that only rewinds to a commit, in a palace where every torch and door is a file in a real Git repo: https://dunderquest.com/prince/ (free, in your browser, no sign-up).",
+    "tags": [
+      "undo git reset --hard",
+      "git reflog",
+      "recover lost commits",
+      "git reset --hard",
+      "git reset --hard HEAD~2",
+      "undo git reset",
+      "HEAD@{1}",
+      "git lost commits",
+      "git recover deleted commit",
+      "learn git",
+      "git tutorial",
+      "version control",
+      "Prince of Versions",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Prince of Versions"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "The trap: the last two commits vanish from git log",
+      "code": [
+        "git reset --hard HEAD~2"
+      ]
+    },
+    {
+      "label": "The fix: find where HEAD was, and go back there",
+      "code": [
+        "git reflog",
+        "git reset --hard HEAD@{1}"
+      ]
+    },
+    {
+      "label": "Or keep them on a branch of their own",
+      "code": [
+        "git branch rescue HEAD@{1}"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn Git with a dagger that only rewinds to a commit. Free, in your browser.",
+  "background": "games/prince/assets/backgrounds/hall.png",
+  "endBackground": "games/prince/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/prince/assets/audio/music_room.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/prince/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/prince/assets/audio/lever.wav",
+    "buzz": "games/prince/assets/audio/error.wav",
+    "win": "games/prince/assets/audio/clear.wav",
+    "sting": "games/prince/assets/audio/commit.wav",
+    "applause": "games/prince/assets/audio/gate.wav"
+  },
+  "cast": {
+    "prince": {
+      "name": "The Prince",
+      "sprite": "games/prince/assets/sprites/prince.png",
+      "voice": "harry",
+      "face": [
+        21,
+        2,
+        21,
+        21
+      ]
+    },
+    "princess": {
+      "name": "Princess Shirin",
+      "sprite": "games/prince/assets/sprites/princess.png",
+      "voice": "lily",
+      "face": [
+        12,
+        4,
+        24,
+        24
+      ]
+    },
+    "vizier": {
+      "name": "Grand Vizier Rebasir",
+      "sprite": "games/prince/assets/sprites/vizier.png",
+      "voice": "callum",
+      "face": [
+        10,
+        0,
+        28,
+        28
+      ]
+    },
+    "narrator": {
+      "name": "Prince of Versions",
+      "sprite": "games/prince/assets/sprites/prince.png",
+      "voice": "george",
+      "face": [
+        1109,
+        2,
+        21,
+        21
+      ]
+    }
+  },
+  "git": {
+    "date": "1796896800 +0000",
+    "authors": {
+      "prince": [
+        "The Prince",
+        "prince@palace.example"
+      ],
+      "princess": [
+        "Princess Shirin",
+        "shirin@palace.example"
+      ]
+    },
+    "setup": [
+      {
+        "author": "princess",
+        "files": {
+          "left": "dark",
+          "right": "dark"
+        },
+        "commit": "Dark hall",
+        "date": "1796893200 +0000"
+      },
+      {
+        "author": "prince",
+        "files": {
+          "left": "lit"
+        },
+        "commit": "Light left torch",
+        "date": "1796896500 +0000"
+      }
+    ],
+    "steps": [
+      {
+        "cmd": "git commit -am \"Light right torch\"",
+        "files": {
+          "right": "lit"
+        },
+        "exit": 0,
+        "out": [
+          "[main 0c74279] Light right torch",
+          " 1 file changed, 1 insertion(+), 1 deletion(-)"
+        ],
+        "log": [
+          "0c74279 (HEAD -> main) Light right torch",
+          "af59b41 Light left torch",
+          "0f7c8c0 Dark hall"
+        ],
+        "left": "lit",
+        "right": "lit"
+      },
+      {
+        "cmd": "git reset --hard HEAD~2",
+        "date": "1796897100 +0000",
+        "exit": 0,
+        "out": [
+          "HEAD is now at 0f7c8c0 Dark hall"
+        ],
+        "log": [
+          "0f7c8c0 (HEAD -> main) Dark hall"
+        ],
+        "left": "dark",
+        "right": "dark"
+      },
+      {
+        "cmd": "git reflog",
+        "exit": 0,
+        "out": [
+          "0f7c8c0 (HEAD -> main) HEAD@{0}: reset: moving to HEAD~2",
+          "0c74279 HEAD@{1}: commit: Light right torch",
+          "af59b41 HEAD@{2}: commit: Light left torch",
+          "0f7c8c0 (HEAD -> main) HEAD@{3}: commit (initial): Dark hall"
+        ],
+        "log": [
+          "0f7c8c0 (HEAD -> main) Dark hall"
+        ],
+        "left": "dark",
+        "right": "dark"
+      },
+      {
+        "cmd": "git reset --hard HEAD@{1}",
+        "date": "1796897400 +0000",
+        "exit": 0,
+        "out": [
+          "HEAD is now at 0c74279 Light right torch"
+        ],
+        "log": [
+          "0c74279 (HEAD -> main) Light right torch",
+          "af59b41 Light left torch",
+          "0f7c8c0 Dark hall"
+        ],
+        "left": "lit",
+        "right": "lit"
+      }
+    ]
+  },
+  "beats": [
+    {
+      "who": "vizier",
+      "text": "Crooked torches, boy. Throw them out: reset hard, two commits back.",
+      "say": "[slyly] Crooked torches, boy. Throw them out. Reset hard, two commits back."
+    },
+    {
+      "who": "prince",
+      "text": "git reset --hard HEAD~2",
+      "say": "Git reset, dash dash hard, HEAD tilde two.",
+      "do": [
+        {
+          "at": 0.05,
+          "kind": "run",
+          "step": 1,
+          "type": 2.4,
+          "sfx": "rewind",
+          "sfxAt": 2.45
+        }
+      ],
+      "hold": 0.6
+    },
+    {
+      "who": "prince",
+      "text": "Wait. Both torches, gone from the log! I needed those!",
+      "say": "[pause] Wait. [alarmed] Both torches, gone from the log! I needed those!",
+      "do": [
+        {
+          "at": "end",
+          "stamp": "COMMITS GONE",
+          "ok": false,
+          "check": "restored",
+          "x": 600,
+          "y": 522,
+          "size": 60,
+          "tilt": -4
+        }
+      ],
+      "hold": 0.9
+    },
+    {
+      "who": "princess",
+      "text": "Gone from the log, not from the reflog. Ask where HEAD has been.",
+      "say": "[calmly] Gone from the log. Not from the reflog. Ask where HEAD has been."
+    },
+    {
+      "who": "prince",
+      "text": "git reflog",
+      "say": "Git reflog.",
+      "do": [
+        {
+          "at": 0.05,
+          "kind": "run",
+          "step": 2,
+          "type": 0.9,
+          "sfx": "draw",
+          "sfxAt": 0.95
+        }
+      ],
+      "hold": 1.6
+    },
+    {
+      "who": "princess",
+      "text": "HEAD@{1} is where HEAD was one move ago. Before the reset.",
+      "say": "HEAD at one is where HEAD was one move ago. [pointing] Before the reset.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "mark",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "who": "prince",
+      "text": "git reset --hard HEAD@{1}",
+      "say": "Git reset, dash dash hard, HEAD at one.",
+      "do": [
+        {
+          "at": 0.05,
+          "kind": "run",
+          "step": 3,
+          "type": 2.4,
+          "sfx": "rewind",
+          "sfxAt": 2.45
+        },
+        {
+          "at": "end+0.6",
+          "stamp": "BACK IN THE LOG",
+          "ok": true,
+          "holds": true,
+          "check": "restored",
+          "sfx": "win",
+          "x": 560,
+          "y": 852,
+          "size": 58,
+          "tilt": -3
+        }
+      ],
+      "hold": 1.4
+    },
+    {
+      "who": "princess",
+      "text": "Read the reflog first: every move renumbers it.",
+      "say": "[warning] Read the reflog first. Every move renumbers it."
+    },
+    {
+      "who": "princess",
+      "text": "It only holds commits, only in your clone, and old entries expire.",
+      "say": "It only holds commits, only in your clone, and old entries expire."
+    },
+    {
+      "who": "vizier",
+      "text": "Curses! The sands remember.",
+      "say": "[bitterly] Curses! The sands remember."
+    },
+    {
+      "who": "narrator",
+      "text": "Prince of Versions. Learn Git with a dagger that only rewinds to a commit. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

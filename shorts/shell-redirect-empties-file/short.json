@@ -1,0 +1,215 @@
+{
+  "title": "Why is my file empty after sort file > file? (the shell redirect trap)",
+  "game": "shell",
+  "url": "dunderquest.com/shell",
+  "youtube": {
+    "title": "Why is my file empty after sort? (shell redirect trap) #linux #bash",
+    "description": "Sorted a file back into itself with a redirect (sort orders.txt, redirect into orders.txt) and got an empty file? The shell opens the output file and empties it before sort even starts, so sort reads nothing and writes nothing: 0 bytes. grep, cut and tr do the same.\n\nThe fix for sort: sort -o orders.txt orders.txt (sort's -o is safe to point at its own input).\nThe fix for any command: redirect into a new file, then move it over: grep -v fries orders.txt into new.txt, then mv new.txt orders.txt\n\nLearn the Unix shell in a restaurant kitchen, where every station is a command and the pass is a pipe: https://dunderquest.com/shell/ (free, in your browser, no sign-up).",
+    "tags": [
+      "file empty after redirect",
+      "sort file into same file",
+      "bash redirect empties file",
+      "sort -o",
+      "sort in place linux",
+      "shell output redirection",
+      "grep output to same file",
+      "overwrite file with command output",
+      "linux command line",
+      "bash",
+      "learn bash",
+      "terminal for beginners",
+      "Yes, Shell!",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Yes, Shell!"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "Not this: the shell empties orders.txt before sort reads it",
+      "code": [
+        "sort orders.txt > orders.txt"
+      ]
+    },
+    {
+      "label": "For sort: -o is safe on its own input",
+      "code": [
+        "sort -o orders.txt orders.txt"
+      ]
+    },
+    {
+      "label": "For any command: a new file, then mv",
+      "code": [
+        "grep -v fries orders.txt > new.txt",
+        "mv new.txt orders.txt"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn the Unix shell in a restaurant kitchen. Free, in your browser.",
+  "background": "games/shell/assets/backgrounds/kitchen.png",
+  "endBackground": "games/shell/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/shell/assets/audio/music_service.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/shell/assets/audio",
+  "sfxFiles": {
+    "chip": "games/shell/assets/audio/chip.wav",
+    "printer": "games/shell/assets/audio/printer.wav",
+    "page": "games/shell/assets/audio/page.wav",
+    "miss": "games/shell/assets/audio/miss.wav",
+    "erase": "games/shell/assets/audio/erase.wav",
+    "stamp": "games/shell/assets/audio/plate.wav",
+    "buzz": "games/shell/assets/audio/buzz.wav",
+    "win": "games/shell/assets/audio/win.wav",
+    "sting": "games/shell/assets/audio/sting.wav"
+  },
+  "sfxGain": {
+    "printer": -14,
+    "chip": -10
+  },
+  "cast": {
+    "awk": { "name": "Uncle Awk", "sprite": "games/shell/assets/sprites/awk.png", "voice": "bill" },
+    "chef": { "name": "Chef Bourne", "sprite": "games/shell/assets/sprites/chef.png", "voice": "will" },
+    "shell": { "name": "Shell", "sprite": "games/shell/assets/sprites/shell.png", "voice": "matilda" },
+    "dev": { "name": "Dev Null", "sprite": "games/shell/assets/sprites/dev.png", "voice": "roger" },
+    "narrator": { "name": "", "sprite": "games/shell/assets/sprites/chef.png", "voice": "brian" }
+  },
+  "codeWords": ["sort", "-o", "grep", "cut", "tr", "mv", "wc", "orders.txt", "new.txt", ">"],
+  "files": {
+    "orders.txt": ["tuna melt", "beef dip", "fries", "chicken soup"]
+  },
+  "runs": {
+    "sort orders.txt > orders.txt": {
+      "screen": [],
+      "status": 0,
+      "files": { "orders.txt": [] }
+    },
+    "wc -c orders.txt": {
+      "screen": ["0 orders.txt"],
+      "status": 0,
+      "files": { "orders.txt": [] }
+    },
+    "sort -o orders.txt orders.txt": {
+      "screen": [],
+      "status": 0,
+      "files": { "orders.txt": ["beef dip", "chicken soup", "fries", "tuna melt"] }
+    },
+    "grep -v fries orders.txt > new.txt": {
+      "screen": [],
+      "status": 0,
+      "files": {
+        "new.txt": ["beef dip", "chicken soup", "tuna melt"],
+        "orders.txt": ["beef dip", "chicken soup", "fries", "tuna melt"]
+      }
+    },
+    "mv new.txt orders.txt": {
+      "screen": [],
+      "status": 0,
+      "files": { "orders.txt": ["beef dip", "chicken soup", "tuna melt"] }
+    }
+  },
+  "sameTrap": [
+    "grep -v fries orders.txt > orders.txt",
+    "cut -c 1-4 orders.txt > orders.txt",
+    "tr a-z A-Z < orders.txt > orders.txt"
+  ],
+  "beats": [
+    {
+      "who": "awk",
+      "text": "Chef! Sort the orders. A to Z. Now!",
+      "say": "[shouting] Chef! Sort the orders. A to Z. Now!"
+    },
+    {
+      "who": "chef",
+      "text": "Easy. sort it straight back into itself.",
+      "say": "[confident] Easy. Sort it straight back into itself.",
+      "do": [
+        { "at": 0.3, "kind": "type", "text": "sort orders.txt > orders.txt", "dur": 1.3, "sfx": "chip" },
+        { "at": "end+0.1", "kind": "run", "cmd": "sort orders.txt > orders.txt", "sfx": "erase" },
+        { "at": "end+0.5", "kind": "type", "text": "wc -c orders.txt", "dur": 0.6, "sfx": "chip" },
+        { "at": "end+1.2", "kind": "run", "cmd": "wc -c orders.txt", "sfx": "printer" },
+        { "at": "end+1.35", "kind": "sfx", "sfx": "buzz" }
+      ],
+      "hold": 1.8
+    },
+    {
+      "who": "awk",
+      "text": "Zero bytes?! Where are my orders?!",
+      "say": "[confused, then panicking] Zero bytes?! [beat] Where are my orders?!"
+    },
+    {
+      "who": "shell",
+      "text": "The shell empties the file for > first. Then sort runs, and reads nothing.",
+      "say": "[dry] The shell empties the file for the arrow first. [beat] Then sort runs, and reads nothing.",
+      "do": [
+        { "at": 0.6, "kind": "step", "n": 1, "sfx": "miss" },
+        { "at": "end-1.4", "kind": "step", "n": 2, "sfx": "miss" },
+        { "at": "end+0.1", "stamp": "ORDERS WIPED", "ok": false, "check": "ordersSorted", "x": 489, "y": 1190 }
+      ],
+      "hold": 1.4
+    },
+    {
+      "who": "dev",
+      "text": "grep, cut, tr. Same trap. Your orders are with me now.",
+      "say": "[flat, deadpan] Grep, cut, T R. Same trap. [beat] Your orders are with me now."
+    },
+    {
+      "who": "shell",
+      "text": "Next shift. sort has -o, and it's safe on its own input.",
+      "say": "Next shift. [beat] Sort has dash O, and it's safe on its own input.",
+      "do": [
+        { "at": 0.1, "kind": "restore", "sfx": "page" },
+        { "at": "end-1.6", "kind": "type", "text": "sort -o orders.txt orders.txt", "dur": 1.2, "sfx": "chip" },
+        { "at": "end+0.1", "kind": "run", "cmd": "sort -o orders.txt orders.txt", "sfx": "printer" },
+        { "at": "end+0.5", "stamp": "SORTED", "ok": true, "check": "ordersSorted", "x": 489, "y": 1190, "sfx": "win" }
+      ],
+      "hold": 1.4
+    },
+    {
+      "who": "awk",
+      "text": "Good! Now take the fries off it!",
+      "say": "[shouting] Good! Now take the fries off it!"
+    },
+    {
+      "who": "shell",
+      "text": "Any other command: write a new file, then mv it over.",
+      "say": "Any other command: [beat] write a new file, then move it over.",
+      "do": [
+        { "at": 0.3, "kind": "type", "text": "grep -v fries orders.txt > new.txt", "dur": 1.4, "sfx": "chip" },
+        { "at": "end-0.6", "kind": "run", "cmd": "grep -v fries orders.txt > new.txt", "sfx": "printer" },
+        { "at": "end-0.1", "kind": "type", "text": "mv new.txt orders.txt", "dur": 0.7, "sfx": "chip" },
+        { "at": "end+0.8", "kind": "run", "cmd": "mv new.txt orders.txt", "sfx": "page" },
+        { "at": "end+1.3", "stamp": "SORTED, NO FRIES", "ok": true, "holds": true, "check": "ordersDone", "x": 489, "y": 1190, "sfx": "win" }
+      ],
+      "hold": 2.3
+    },
+    {
+      "who": "chef",
+      "text": "Yes, Shell."
+    },
+    {
+      "who": "dev",
+      "text": "Never redirect into the file you're reading. Unless it's me.",
+      "say": "[flat, deadpan] Never redirect into the file you're reading. [beat] Unless it's me."
+    },
+    {
+      "who": "narrator",
+      "text": "Yes, Shell! Learn the shell in a sandwich shop kitchen. Free, in your browser.",
+      "do": [
+        { "at": 0, "end": true }
+      ],
+      "hold": 0.9
+    }
+  ],
+  "endLines": [
+    "sort -o orders.txt orders.txt",
+    "grep -v fries orders.txt > new.txt",
+    "mv new.txt orders.txt"
+  ]
+}

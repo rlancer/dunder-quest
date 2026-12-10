@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: the redirect that empties the file</title>
+<!--
+  One frame of the Short, drawn by `render(t)` from the timeline that
+  shorts/render.ts works out. Everything shown comes from short.json
+  (timeline.short): the kitchen's file, the lines typed in the terminal, what
+  each command printed, and the files left after it with every line in them,
+  all of which verify.ts holds to the real bash and GNU coreutils byte for
+  byte (the sizes on the tiles are worked out here from those lines, as wc -c
+  counts, and verify.ts checks wc -c agrees). render(t) returns what the
+  stamps claim, worked out from the kitchen's first orders, not from anything
+  the Short prints: `ordersSorted` (orders.txt on screen holds every first
+  order, sorted as the C locale sorts) and `ordersDone` (the same, without
+  fries).
+
+  VT323's ">" is a thin chevron that reads as ")" at this size, and ">" is
+  what the lesson is about, so every ">" is drawn as a bold pixel arrow in
+  the same cell (`.gt`).
+-->
+<style>
+  @font-face { font-family: "Bebas"; src: url("../../games/shell/assets/fonts/BebasNeue.ttf"); }
+  @font-face { font-family: "Pixelify"; src: url("../../games/shell/assets/fonts/PixelifySans.ttf"); font-weight: 400 700; }
+  @font-face { font-family: "VT323"; src: url("../../games/shell/assets/fonts/VT323.ttf"); }
+  :root {
+    --ink: #1a1c21; --paper: #f2f0e6; --paper-dark: #d4d1c4; --paper-line: #9ea19c;
+    --steel: #404a57; --steel-dark: #1c2129; --steel-light: #808f9e;
+    --lamp: #f59e2e; --lamp-light: #ffd16b; --red: #c22b21; --red-light: #f76b54;
+    --green: #21784d; --green-light: #78de91; --cream: #f7f2e0; --dim: #787d85;
+    --term: #0a0f12; --term-text: #d1edd6; --term-dim: #6b8578;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { position: relative; font-family: "Pixelify", sans-serif; color: var(--cream); }
+  .layer { position: absolute; inset: 0; }
+  .pixel { image-rendering: pixelated; }
+  #bg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-50%); }
+  #shade { background: linear-gradient(180deg, rgba(10, 12, 16, .78) 0%, rgba(10, 12, 16, .6) 40%, rgba(10, 12, 16, .84) 100%); }
+
+  /* ">" as a bold pixel arrow, one character cell wide. */
+  .gt { display: inline-block; width: .4em; height: 1em; vertical-align: -0.22em; background: currentColor;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 20' shape-rendering='crispEdges'%3E%3Cpath d='M1 5h2v1h1v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v1h-2v-1h1v-1h1v-1h1v-1h1v-2h-1v-1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+  .code, .c { font-family: "VT323"; }
+
+  /* The hook: on screen from the first frame. */
+  #title { position: absolute; left: 20px; width: 900px; top: 44px; text-align: center; font-family: "Bebas";
+           text-shadow: 0 6px 0 rgba(0, 0, 0, .6); line-height: .9; }
+  #title .small { font-size: 118px; color: var(--cream); letter-spacing: 3px; }
+  #title .code { display: inline-block; font-size: 70px; line-height: 76px; color: var(--lamp-light); white-space: pre;
+                 background: rgba(10, 15, 18, .9); border: 5px solid #000; padding: 6px 26px 8px; margin-top: 10px; text-shadow: none; }
+  #title .code .prompt { color: var(--lamp); }
+  #title .code .gt { color: var(--red-light); }
+  #title .site { font-family: "Pixelify"; font-size: 30px; color: var(--lamp-light); margin-top: 12px; line-height: 1.2; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
+
+  .panel { position: absolute; border: 4px solid #000; box-shadow: 0 10px 0 rgba(0, 0, 0, .45); overflow: hidden; }
+  .panel .head { height: 46px; line-height: 48px; padding: 0 16px; font-size: 28px; display: flex; justify-content: space-between; }
+
+  /* The kitchen's files, every line in them. */
+  #files { left: 36px; top: 380px; width: 906px; height: 330px; background: rgba(28, 33, 41, .92); }
+  #files .head { background: var(--steel-dark); color: var(--lamp-light); }
+  #files .head .note { color: var(--steel-light); font-size: 22px; }
+  .tile { position: absolute; top: 62px; width: 425px; height: 252px; border: 4px solid #000; background: var(--paper); color: var(--ink);
+          transform-origin: 50% 50%; overflow: hidden; }
+  .tile .fname { height: 50px; line-height: 50px; padding: 0 12px; background: var(--paper-dark); border-bottom: 3px solid #000;
+                 font-family: "VT323"; font-size: 46px; display: flex; justify-content: space-between; white-space: pre; }
+  .tile .size { font-size: 40px; padding: 0 10px; background: var(--ink); color: var(--lamp-light); line-height: 42px; margin-top: 4px; height: 42px; }
+  .tile .size.zero { background: var(--red); color: #fff; }
+  .tile .lines { padding: 6px 14px; font-family: "VT323"; font-size: 44px; line-height: 46px; white-space: pre; }
+  .tile.wiped { background: #f3d6d0; }
+  .tile.fresh { box-shadow: inset 0 0 0 6px var(--green-light); }
+  #steps { position: absolute; left: 465px; top: 62px; width: 425px; height: 252px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+  .step { font-family: "Pixelify"; font-weight: 600; font-size: 34px; line-height: 42px; color: #fff; background: rgba(10, 15, 18, .9);
+          border: 4px solid #000; padding: 10px 14px; transform-origin: 0 50%; }
+  .step .n { display: inline-block; width: 44px; height: 44px; line-height: 44px; text-align: center; background: var(--lamp); color: var(--ink);
+             margin-right: 12px; font-family: "VT323"; font-size: 40px; vertical-align: 0; }
+  .step .c { font-size: 42px; color: var(--lamp-light); }
+  .step .gt { color: var(--red-light); }
+  #shift { position: absolute; left: 50%; top: 180px; transform: translate(-50%, -50%) rotate(-4deg); font-family: "Bebas"; font-size: 96px;
+           color: var(--ink); background: var(--lamp); border: 6px solid #000; padding: 4px 34px 0; white-space: nowrap; }
+
+  /* The terminal: what bash printed. */
+  #term { left: 36px; top: 736px; width: 906px; height: 614px; background: var(--term); border-color: #000; }
+  #term .head { background: var(--steel); color: var(--cream); }
+  #term .head .note { color: var(--green-light); font-size: 22px; }
+  #screen { position: absolute; left: 0; right: 0; top: 46px; bottom: 0; padding: 12px 18px; font-family: "VT323"; font-size: 50px; line-height: 50px; color: var(--term-text); }
+  #screen > div { white-space: pre; margin-bottom: 10px; }
+  #screen .prompt { color: var(--lamp); }
+  #screen .cmd { color: #fff; }
+  #screen .cmd .gt { color: var(--lamp-light); }
+  #screen .cursor { display: inline-block; width: 20px; height: 44px; background: var(--term-text); vertical-align: -6px; }
+  #screen .zero { background: var(--red); color: #fff; padding: 0 4px; }
+
+  #stamp { position: absolute; left: 489px; top: 1190px; font-family: "Pixelify"; font-weight: 700; font-size: 66px; padding: 8px 30px;
+           border: 10px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(247, 242, 224, .94); }
+  #stamp.ok { color: var(--green); border-color: var(--green); }
+  #stamp.bad { color: var(--red); border-color: var(--red); }
+
+  #talk { left: 36px; top: 1384px; width: 906px; height: 204px; background: rgba(28, 33, 41, .95); border-color: #000; overflow: visible; }
+  #face { position: absolute; left: 12px; top: 12px; width: 172px; height: 172px; background: var(--steel); overflow: hidden; }
+  #face img { width: 172px; height: 172px; }
+  #name { position: absolute; left: -4px; top: -46px; height: 42px; line-height: 44px; padding: 0 14px; background: var(--lamp); color: var(--ink);
+          font-size: 28px; border: 4px solid #000; border-bottom: none; }
+  #words { position: absolute; left: 204px; top: 10px; right: 16px; bottom: 10px; display: flex; align-items: center;
+           font-family: "Pixelify"; font-weight: 600; font-size: 46px; line-height: 54px; color: #fff; }
+  #words .c { font-size: 58px; color: var(--green-light); }
+  #words .w.now, #words .w.now .c { color: var(--lamp-light); }
+  #words .w.later { visibility: hidden; }
+
+  #end { opacity: 0; }
+  #endbg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-26%); }
+  #endshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 12, 16, .25) 0%, rgba(10, 12, 16, .55) 45%, rgba(10, 12, 16, .9) 100%); }
+  #endtext { position: absolute; left: 20px; width: 900px; top: 300px; text-align: center; font-family: "Bebas";
+             text-shadow: 0 8px 0 rgba(0, 0, 0, .6); line-height: .9; }
+  #endtext .yes { font-size: 240px; color: var(--lamp); }
+  #endtext .line { font-family: "VT323"; font-size: 48px; color: var(--term-text); background: rgba(10, 15, 18, .92); display: inline-block;
+                   padding: 10px 22px; margin-top: 26px; text-shadow: none; border: 4px solid #000; white-space: pre; line-height: 1.15; text-align: left; }
+  #endtext .line .prompt { color: var(--lamp); }
+  #endtext .tag { font-family: "Pixelify"; font-size: 44px; line-height: 60px; margin: 36px auto 0; width: 860px;
+                  background: rgba(28, 33, 41, .88); padding: 18px 20px; text-shadow: none; color: var(--cream); }
+  #endtext .url { display: inline-block; font-family: "Pixelify"; font-size: 60px; color: var(--ink); background: var(--lamp);
+                  padding: 14px 34px; margin-top: 36px; text-shadow: none; border: 5px solid #000; line-height: 1.2; }
+</style>
+</head>
+<body>
+  <img id="bg" class="pixel" alt="">
+  <div id="shade" class="layer"></div>
+
+  <div id="title"><div class="small">WHY IS MY FILE EMPTY?</div><div class="code"></div><div class="site"></div></div>
+
+  <div id="files" class="panel"><div class="head"><span>THE KITCHEN'S FILES</span><span class="note">cat, wc -c</span></div><div id="tiles"></div><div id="steps"></div><div id="shift">NEXT SHIFT</div></div>
+
+  <div id="term" class="panel"><div class="head"><span>TERMINAL</span><span class="note">real bash output</span></div><div id="screen"></div></div>
+
+  <div id="talk" class="panel"><div id="name"></div><div id="face"><img class="pixel" alt=""></div><div id="words"></div></div>
+
+  <div id="stamp"></div>
+
+  <div id="end" class="layer">
+    <img id="endbg" class="pixel" alt="">
+    <div id="endshade"></div>
+    <div id="endtext">
+      <div class="yes">YES, SHELL!</div>
+      <div class="line"></div>
+      <div class="tag"></div>
+      <div class="url"></div>
+    </div>
+  </div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LOOP = 0.4;          // the last moments fade back to the first frame, so the Short loops
+const PRINT = 0.06;        // seconds between one printed line and the next
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+// Code, with every ">" drawn as the pixel arrow.
+const code = (s) => esc(s).replace(/&gt;/g, '<span class="gt"></span>');
+// Bytes as wc -c counts them: every line and its newline.
+const size = (lines) => lines.reduce((n, l) => n + new TextEncoder().encode(l).length + 1, 0);
+const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);   // the C locale: byte order
+
+let TL = null, S = null, FIRST = [], SORTED = [], DONE = [], CODE = new Set();
+const STEPS = [
+  `<span class="n">1</span><span class="gt"></span> EMPTIES <span class="c">orders.txt</span>`,
+  `<span class="n">2</span><span class="c">sort</span> READS: NOTHING`,
+];
+
+function setup(tl) {
+  TL = tl; S = tl.short;
+  CODE = new Set(S.codeWords);
+  FIRST = S.files["orders.txt"].slice();
+  // The truth, from the first orders themselves.
+  SORTED = FIRST.slice().sort(cmp);
+  DONE = SORTED.filter((l) => !/fries/.test(l));
+  $("bg").src = tl.background;
+  $("endbg").src = tl.endBackground;
+  $("title").querySelector(".site").textContent = tl.url;
+  const first = tl.actions.find((a) => a.kind === "run");
+  $("title").querySelector(".code").innerHTML = `<span class="prompt">$ </span>${code(first.cmd)}`;
+  $("end").querySelector(".tag").textContent = tl.tagline;
+  $("end").querySelector(".url").textContent = tl.url;
+  $("end").querySelector(".line").innerHTML = S.endLines.map((c) => `<span class="prompt">$ </span>${code(c)}`).join("\n");
+  $("steps").innerHTML = STEPS.map((h) => `<div class="step">${h}</div>`).join("");
+  return Promise.all([document.fonts.load('50px "VT323"'), document.fonts.load('46px "Pixelify"'), document.fonts.load('600 46px "Pixelify"'),
+                      document.fonts.load('100px "Bebas"'), document.fonts.ready])
+    .then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
+}
+
+// The state of the kitchen at time `at`.
+function stateAt(at) {
+  const s = { typed: "", typeStart: -1, typeDur: 0, hist: [], files: { ...S.files }, changedAt: -99, before: S.files,
+              restoreAt: -99, steps: [], stepAt: [] };
+  for (const a of TL.actions) {
+    if (a.t > at) break;
+    if (a.kind === "type") { s.typed = a.text; s.typeStart = a.t; s.typeDur = a.dur ?? 0.8; }
+    if (a.kind === "run") { s.before = s.files; s.files = S.runs[a.cmd].files; s.changedAt = a.t; s.hist.push({ cmd: a.cmd, at: a.t }); s.typed = ""; s.typeStart = -1; }
+    if (a.kind === "restore") { s.before = s.files; s.files = { ...S.files }; s.restoreAt = a.t; s.changedAt = a.t; s.hist = []; s.typed = ""; s.typeStart = -1; s.steps = []; }
+    if (a.kind === "step") { s.steps.push(a.n); s.stepAt[a.n] = a.t; }
+  }
+  return s;
+}
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+  const s = stateAt(at);
+  const blink = Math.floor(at * 2.5) % 2 === 0;
+
+  // The terminal: every command since the shift began, what it printed, and the line being typed.
+  const rows = [];
+  for (const h of s.hist) {
+    rows.push(`<span class="prompt">$ </span><span class="cmd">${code(h.cmd)}</span>`);
+    const out = S.runs[h.cmd].screen;
+    const n = Math.min(out.length, Math.floor((at - h.at) / PRINT) + 1);
+    for (const l of out.slice(0, n)) rows.push(esc(l).replace(/^0 /, '<span class="zero">0</span> '));
+  }
+  if (s.typeStart >= 0) {
+    const k = clamp((at - s.typeStart) / s.typeDur);
+    const line = s.typed.slice(0, Math.ceil(s.typed.length * k));
+    rows.push(`<span class="prompt">$ </span><span class="cmd">${code(line)}</span>${k < 1 || blink ? '<span class="cursor"></span>' : ""}`);
+  } else rows.push(`<span class="prompt">$ </span>${blink ? '<span class="cursor"></span>' : ""}`);
+  $("screen").innerHTML = rows.map((r) => `<div>${r}</div>`).join("");
+
+  // The files: a tile each, with its size and every line in it.
+  const names = Object.keys(s.files).sort((a, b) => (a === "orders.txt" ? -1 : b === "orders.txt" ? 1 : cmp(a, b)));
+  const since = at - s.changedAt;
+  $("tiles").innerHTML = names.map((f, i) => {
+    const lines = s.files[f];
+    const was = s.before[f];
+    const changed = !was || JSON.stringify(was) !== JSON.stringify(lines);
+    const cls = lines.length === 0 ? "wiped" : (changed && since < 1.2 ? "fresh" : "");
+    return `<div class="tile ${cls}" data-f="${esc(f)}" style="left:${16 + i * 449}px">` +
+      `<div class="fname"><span>${esc(f)}</span><span class="size ${lines.length ? "" : "zero"}">${size(lines)} bytes</span></div>` +
+      `<div class="lines">${lines.map(esc).join("\n")}</div></div>`;
+  }).join("");
+  // A tile that just changed pops; a new one grows in.
+  for (const el of document.querySelectorAll(".tile")) {
+    const f = el.dataset.f;
+    const isNew = !s.before[f];
+    const changed = isNew || JSON.stringify(s.before[f]) !== JSON.stringify(s.files[f]);
+    if (changed && since >= 0 && since < 0.35) {
+      const k = ease(since / 0.35);
+      el.style.transform = isNew ? `scale(${0.6 + 0.4 * k})` : `scale(${1 + 0.06 * Math.sin(Math.PI * k)})`;
+      if (isNew) el.style.opacity = k;
+    }
+    const ln = el.querySelector(".lines"), fn = el.querySelector(".fname");
+    if (ln.scrollWidth > ln.clientWidth + 1 || ln.scrollHeight > ln.clientHeight + 1) throw new Error(`${f}'s lines overflow its tile at ${at.toFixed(2)} s`);
+    if (fn.scrollWidth > fn.clientWidth + 1) throw new Error(`${f}'s name and size overflow its tile at ${at.toFixed(2)} s`);
+  }
+
+  // The two steps, while Shell explains them.
+  const stepEls = [...document.querySelectorAll(".step")];
+  stepEls.forEach((el, i) => {
+    const t0 = s.stepAt[i + 1];
+    const on = s.steps.includes(i + 1) && !s.files["new.txt"];
+    const k = on ? ease((at - t0) / 0.25) : 0;
+    el.style.opacity = k;
+    el.style.transform = `translateX(${(1 - k) * 40}px)`;
+    if (el.scrollWidth > el.clientWidth + 1) throw new Error(`step ${i + 1} overflows`);
+  });
+  const sh = at - s.restoreAt;
+  $("shift").style.opacity = sh >= 0 && sh < 1.4 ? (sh > 1.1 ? 1 - (sh - 1.1) / 0.3 : 1) : 0;
+
+  // Who's talking, and the words so far; code words in the code font.
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= at) beat = b;
+  $("face").querySelector("img").src = TL.cast[beat.who].sprite;
+  $("name").textContent = TL.cast[beat.who].name;
+  $("name").style.display = TL.cast[beat.who].name ? "" : "none";
+  let sentence = beat.sentences[0];
+  for (const x of beat.sentences) if (x.start <= at) sentence = x;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  const word = (w) => {
+    const m = /^(.*?)([,.!?:]*)$/.exec(w);
+    return CODE.has(m[1]) ? `<span class="c">${code(m[1])}</span>${esc(m[2])}` : esc(w);
+  };
+  $("words").innerHTML = "<div>" + sentence.words.map((w, i) =>
+    `<span class="w ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${word(w.text)}</span>`).join(" ") + "</div>";
+
+  // Everything inside its panel, and clear of YouTube's buttons.
+  const scr = $("screen"), last = scr.lastElementChild;
+  if (last && last.offsetTop + last.offsetHeight > scr.clientHeight - 6) throw new Error(`terminal overflows at ${at.toFixed(2)} s`);
+  for (const row of scr.children) if (row.scrollWidth > scr.clientWidth - 36 + 1) throw new Error(`terminal line too wide at ${at.toFixed(2)} s: ${row.textContent}`);
+  const wd = $("words");
+  if (wd.firstElementChild.offsetHeight > wd.clientHeight || wd.scrollWidth > wd.clientWidth + 1) throw new Error(`caption overflows at ${at.toFixed(2)} s`);
+  for (const el of [$("title").querySelector(".code"), $("title").querySelector(".small")]) {
+    const r = el.getBoundingClientRect();
+    if (r.right > 940 || r.left < 0) throw new Error(`title passes x = 940: ${el.textContent}`);
+  }
+
+  // The stamp.
+  const st = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 1.7) stamp = a;
+  if (stamp) {
+    const p = at - stamp.t;
+    const k = p < 0.12 ? 2.2 - 1.2 * (p / 0.12) : 1;
+    const fade = p > 1.45 ? 1 - (p - 1.45) / 0.25 : 1;
+    st.textContent = (stamp.ok ? "✓ " : "✗ ") + stamp.text;
+    st.className = stamp.ok ? "ok" : "bad";
+    st.style.opacity = fade;
+    st.style.left = (stamp.x ?? 489) + "px"; st.style.top = (stamp.y ?? 1190) + "px";
+    st.style.transform = `translate(-50%, -50%) rotate(-7deg) scale(${k})`;
+    if (p > 0.12) { const r = st.getBoundingClientRect(); if (r.right > 940 || r.left < 0) throw new Error(`stamp passes x = 940`); }
+  } else st.style.opacity = 0;
+
+  // The end card, and its fade back to the first frame.
+  const endA = TL.actions.find((a) => a.kind === "end");
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.35) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  $("end").style.transform = looping ? "none" : `translateY(${(1 - e) * 60}px)`;
+  if (e > 0) for (const el of $("endtext").children) {
+    const r = el.getBoundingClientRect();
+    if (r.right > 940 + 1 || r.left < 0) throw new Error(`end card passes x = 940: ${el.textContent}`);
+  }
+
+  // For the renderer's check that every claim the Short makes is true:
+  // orders.txt as it is on screen now, against the first orders sorted.
+  const shown = s.files["orders.txt"] ?? [];
+  const ordersSorted = shown.length > 0 && JSON.stringify(shown) === JSON.stringify(SORTED);
+  const ordersDone = shown.length > 0 && JSON.stringify(shown) === JSON.stringify(DONE) && !s.files["new.txt"];
+  return { orders: shown, ordersSorted, ordersDone };
+}
+</script>
+</body>
+</html>
