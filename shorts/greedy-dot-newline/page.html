@@ -71,6 +71,7 @@
   #note { position: absolute; left: 22px; right: 22px; bottom: 16px; height: 62px; font-family: "VT323"; font-size: 46px; line-height: 62px;
           color: var(--ink); background: var(--paper-dark); padding: 0 16px; white-space: pre; }
   #note b { font-weight: 400; color: var(--red); }
+  #note b, #note i { font-size: 58px; line-height: 40px; }
   #note i { font-style: normal; color: var(--green); }
 
   /* The wire, lit the way the game lights a line-up. */
@@ -91,7 +92,7 @@
   #result .null { color: var(--red-light); }
   #result .yes { color: var(--green-light); }
   #probe { position: absolute; left: 20px; right: 20px; top: 400px; height: 70px; border: 4px dashed var(--red); background: rgba(230, 87, 61, .12); padding: 0 16px;
-           font-family: "VT323"; font-size: 44px; line-height: 62px; color: var(--ink); white-space: pre; display: flex; justify-content: space-between; }
+           font-family: "VT323"; font-size: 42px; line-height: 62px; color: var(--ink); white-space: pre; display: flex; justify-content: space-between; gap: 24px; }
   #probe .got { color: var(--red); }
   #legend { position: absolute; left: 20px; right: 20px; bottom: 14px; height: 40px; font-size: 26px; color: var(--ink); display: flex; gap: 30px; align-items: center; }
   #legend .sw { display: inline-block; width: 44px; height: 28px; background: var(--match); vertical-align: -5px; margin-right: 10px; }
@@ -172,7 +173,7 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 // What the dot means under each set of flags: the poster's note (verify.ts checks the four terminators).
 const NOTE = {
   "": '<b>.</b> = any char but \\n \\r \\u2028 \\u2029',
-  "m": '<b>m</b>: ^ and $ at every line. <b>.</b> unchanged',
+  "m": '<b>m</b>: only ^ and $ change, not <b>.</b>',
   "s": '<i>s</i>: <i>.</i> takes line breaks too',
   "class": '<i>[\\s\\S]</i> = space or not: anything',
 };

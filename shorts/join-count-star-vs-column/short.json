@@ -297,12 +297,12 @@
           "check": "countsRight"
         }
       ],
-      "hold": 0.9
+      "hold": 0.7
     },
     {
       "who": "lt",
-      "text": "Here's the join, before the GROUP BY. Your row has no call in it. Just NULL.",
-      "say": "Here's the join, before the group by. [beat] Your row has no call in it. Just null.",
+      "text": "Here's the join, before the GROUP BY. Your row: no call. Just NULL.",
+      "say": "Here's the join, before the group by. [beat] Your row: no call. Just null.",
       "do": [
         {
           "at": 0.3,
@@ -353,7 +353,7 @@
           "sfx": "dial"
         }
       ],
-      "hold": 0.5
+      "hold": 0.35
     },
     {
       "who": "doris",
@@ -376,7 +376,7 @@
           "sfx": "win"
         }
       ],
-      "hold": 0.8
+      "hold": 0.6
     },
     {
       "who": "lt",

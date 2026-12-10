@@ -279,7 +279,7 @@ function render(t) {
     const p = (at - stamp.t);
     const s = p < 0.12 ? 2.2 - 1.2 * (p / 0.12) : 1;
     const fade = p > 1.45 ? 1 - (p - 1.45) / 0.25 : 1;
-    st.textContent = (stamp.ok ? "✓ " : "✗ ") + stamp.text;
+    st.textContent = (stamp.ok ? "✓\u00a0" : "✗\u00a0") + stamp.text;
     st.className = stamp.ok ? "ok" : "bad";
     st.style.opacity = fade;
     st.style.left = STAMP_X + "px"; st.style.top = (stamp.y ?? 640) + "px";
