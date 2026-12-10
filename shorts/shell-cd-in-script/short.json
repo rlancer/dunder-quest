@@ -147,8 +147,8 @@
     },
     {
       "who": "shell",
-      "text": "Look at the prompt, Chef: still ~. ./go.sh starts a new bash, a child. The child went into the walk-in, listed the fish, and ended.",
-      "say": "[dry] Look at the prompt, Chef: still home. [beat] Dot slash go starts a new bash: a child. [beat] The child went into the walk-in, listed the fish, and ended.",
+      "text": "Look at the prompt, Chef: still ~, home. ./go.sh starts a new bash, a child. The child went into the walk-in, listed the fish, and ended.",
+      "say": "[dry] Look at the prompt, Chef: still tilde, home. [beat] Dot slash go starts a new bash: a child. [beat] The child went into the walk-in, listed the fish, and ended.",
       "do": [
         { "at": "end-6.4", "kind": "proc", "take": 0, "stage": 1, "sfx": "page" },
         { "at": "end-3.4", "kind": "proc", "take": 0, "stage": 2, "sfx": "chip" },
