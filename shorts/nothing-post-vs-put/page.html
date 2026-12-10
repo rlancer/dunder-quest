@@ -44,21 +44,21 @@
   #shade { background: linear-gradient(180deg, rgba(13, 9, 17, .78) 0%, rgba(13, 9, 17, .45) 30%, rgba(13, 9, 17, .55) 60%, rgba(13, 9, 17, .85) 100%); }
 
   /* The hook: on screen from the first frame to the last. */
-  #title { position: absolute; left: 36px; width: 884px; top: 72px; text-align: center; font-family: "Righteous"; text-shadow: 0 7px 0 rgba(0, 0, 0, .6); line-height: 1; }
-  #title .big { display: inline-block; white-space: nowrap; font-size: 128px; color: var(--mustard); letter-spacing: 2px; }
-  #title .big .vs { font-size: 80px; color: var(--cream); margin: 0 22px; position: relative; top: -10px; }
+  #title { position: absolute; left: 36px; width: 884px; top: 64px; text-align: center; font-family: "Righteous"; text-shadow: 0 7px 0 rgba(0, 0, 0, .6); line-height: 1; }
+  #title .big { display: inline-block; white-space: nowrap; font-size: 112px; color: var(--mustard); letter-spacing: 2px; }
+  #title .big .vs { font-size: 72px; color: var(--cream); margin: 0 22px; position: relative; top: -10px; }
   /* Every number is drawn in the code font: Pixelify's 5 reads as S. */
   .code { font-family: "VT323"; }
-  #title .small { font-size: 60px; color: var(--cream); margin-top: 6px; }
+  #title .small { font-size: 54px; color: var(--cream); margin-top: 6px; }
   #title .site { font-family: "Pixelify"; font-size: 30px; color: var(--mustard-light); margin-top: 12px; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
 
   .panel { position: absolute; left: 36px; width: 884px; border: 4px solid var(--plum-dark); box-shadow: 0 10px 0 rgba(0, 0, 0, .45); }
   .panel .head { height: 50px; line-height: 52px; padding: 0 18px; font-size: 30px; display: flex; justify-content: space-between; color: var(--cream); }
-  .lines { padding: 12px 22px 14px; font-family: "VT323"; line-height: 52px; white-space: pre; }
-  .lines .l { height: 52px; position: relative; }
+  .lines { padding: 12px 22px 14px; font-family: "VT323"; line-height: 56px; white-space: pre; }
+  .lines .l { height: 56px; position: relative; }
   .lines .l span { position: relative; }
 
-  #slip { top: 346px; height: 344px; background: var(--paper); border-color: var(--paper-line); }
+  #slip { top: 292px; height: 364px; background: var(--paper); border-color: var(--paper-line); }
   #slip .head { background: var(--brick); }
   #slip .lines { color: var(--ink); }
   #slip .host { color: #6e6458; }
@@ -66,7 +66,7 @@
   #slip .body { color: var(--brick); }
   #slip .l .hi { position: absolute; left: -10px; right: -10px; top: 2px; bottom: 2px; background: var(--mustard-light); }
 
-  #resp { top: 704px; height: 344px; background: var(--glass); }
+  #resp { top: 668px; height: 364px; background: var(--glass); }
   #resp .head { background: var(--teal); }
   #resp .lines { color: var(--glass-text); }
   #resp .ok { color: var(--green-light); }
@@ -75,13 +75,13 @@
   #resp .wait { color: var(--glass-dim); }
   #resp .l .hl { position: absolute; left: -10px; top: 1px; bottom: 1px; border: 4px solid var(--mustard); background: rgba(232, 176, 58, .18); }
 
-  #book { top: 1062px; height: 240px; background: var(--paper-dark); border-color: var(--paper-line); }
+  #book { top: 1044px; height: 252px; background: var(--paper-dark); border-color: var(--paper-line); }
   #book .head { background: var(--plum); }
   #book .lines { color: var(--ink); }
   #book .l .hi { position: absolute; left: -10px; right: -10px; top: 2px; bottom: 2px; background: var(--mustard-light); }
   #book .l .hi.dup { background: var(--brick-light); }
 
-  #stamp { position: absolute; left: 0; top: 0; font-family: "Righteous"; font-size: 38px; padding: 0 16px 4px; border: 9px solid;
+  #stamp { position: absolute; left: 0; top: 0; font-family: "Righteous"; font-size: 36px; padding: 0 14px 4px; border: 9px solid;
            border-radius: 16px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(252, 245, 227, .96); }
   /* The stamp has a place of its own: the right-hand end of the slip's
      request line and Host row, which are short and never change while a
@@ -165,7 +165,7 @@ function setup(tl) {
   $("end").querySelector(".url").textContent = tl.url;
   $("host").textContent = SH.place;
   $("bookpath").textContent = "GET " + SH.collection;
-  return Promise.all(["50px VT323", "64px VT323", "50px Righteous", "128px Righteous", "38px Righteous", "30px Pixelify"].map((f) => document.fonts.load(f))).then(() => document.fonts.ready).then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
+  return Promise.all(["50px VT323", "64px VT323", "50px Righteous", "128px Righteous", "36px Righteous", "56px VT323", "112px Righteous", "30px Pixelify"].map((f) => document.fonts.load(f))).then(() => document.fonts.ready).then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
 }
 
 // When a send's answer has finished coming back.
@@ -265,7 +265,7 @@ function render(t) {
     const fly = age >= 0 && age < FLY ? `transform: translateY(${(-50 * (1 - ease(age / FLY))).toFixed(1)}px) rotate(${(-3 * (1 - ease(age / FLY))).toFixed(2)}deg); opacity:${ease(age / FLY * 1.5).toFixed(3)}` : "";
     return `<div class="l">${hi}<span class="${l.cls}" style="${fly}">${esc(l.text) || " "}</span></div>`;
   }).join("");
-  fit($("sliplines"), 50, 830);
+  fit($("sliplines"), 56, 830);
   $("takes").innerHTML = `TAKE <span class="code">${take}</span>`;
   // The slip jolts as it goes over the counter.
   const since = sent ? at - sent.t : 9;
@@ -292,7 +292,7 @@ function render(t) {
     const hl = hlText && l.text.startsWith(hlText) ? `<div class="hl"></div>` : "";
     return `<div class="l">${hl}<span class="${l.cls}">${esc(l.text) || " "}</span></div>`;
   }).join("");
-  fit($("resplines"), 50, 830);
+  fit($("resplines"), 56, 830);
   // The highlight box sized to its line, now the font is set.
   for (const row of $("resplines").querySelectorAll(".l")) {
     const box = row.querySelector(".hl");
@@ -308,7 +308,7 @@ function render(t) {
     const hi = lit ? `<div class="hi${dup ? " dup" : ""}" style="opacity:${(1 - clamp((bage - GLOW + 0.1) / 0.5)).toFixed(3)}"></div>` : "";
     return `<div class="l">${hi}<span>${esc(r)}</span></div>`;
   }).join("");
-  fit($("booklines"), 50, 830);
+  fit($("booklines"), 56, 830);
 
   // What's on screen, read back off the page, for the stamps' claims.
   const onSlip = [...$("sliplines").querySelectorAll(".l > span")].map((s) => s.textContent);
@@ -377,8 +377,8 @@ function render(t) {
     st.className = stamp.tone;
     st.style.opacity = fade;
     const slipBox = $("slip").getBoundingClientRect();
-    st.style.left = (slipBox.right - 4 - 207) + "px";
-    st.style.top = (slipBox.top + 4 + 50 + 12 + 52) + "px";
+    st.style.left = (932 - st.offsetWidth / 2) + "px";
+    st.style.top = (slipBox.top + 4 + 50 + 12 + 56) + "px";
     st.style.transform = `translate(-50%, -50%) rotate(-3deg) scale(${s})`;
   } else st.style.opacity = 0;
 

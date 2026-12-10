@@ -307,7 +307,7 @@ function render(t) {
       const drop = ease(p / 0.35), slide = ease((p - 0.35) / 0.45);
       s.before.forEach((it, k) => {
         if (k < s.i) html.push(cellHtml(it, k * PITCH));
-        else if (k === s.i) { if (drop < 1) html.push(cellHtml(it, k * PITCH, "", `opacity:${1 - drop};transform:translateY(${drop * 60}px)`)); }
+        else if (k === s.i) { if (drop < 1) html.push(cellHtml(it, k * PITCH, "", `opacity:${1 - drop};transform:scale(${1 - 0.6 * drop})`)); }
         else html.push(cellHtml(it, (k - slide) * PITCH));
       });
       len = slide >= 1 ? s.after.length : s.before.length;

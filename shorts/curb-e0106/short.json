@@ -365,8 +365,8 @@
     {
       "who": "barry",
       "mood": "squint",
-      "text": "So now my reservation depends on your name staying alive.",
-      "say": "[squinting, deadpan] So now MY reservation... depends on YOUR name staying alive.",
+      "text": "So my table depends on your name staying alive.",
+      "say": "[squinting, deadpan] So MY table... depends on YOUR name staying alive.",
       "do": [
         {
           "at": "end+0.1",

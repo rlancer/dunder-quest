@@ -345,7 +345,7 @@ function render(t) {
   if (over.length) throw new Error(`text past its panel at ${t.toFixed(2)} s: ${over.join(", ")}`);
 
   // A stamp never covers code, console or label text, and stays left of YouTube's buttons.
-  if (+st.style.opacity > 0) {
+  if (stamp && at - stamp.t >= 0.12) {   // once it has landed (it pops in from twice its size)
     const sb = st.getBoundingClientRect();
     if (sb.right > 940) throw new Error(`stamp past x = 940 at ${t.toFixed(2)} s`);
     const texts = [...$("log").children, $("cmd"), ...$("out").children, $("roomlabel"), $("file"), ...$("ledger").querySelectorAll(".head span")];

@@ -124,7 +124,7 @@
       "do": [
         {
           "at": "end+0.2",
-          "stamp": "WRONG?!",
+          "stamp": "WHAT?!",
           "ok": true,
           "check": "lastStringOrder",
           "tone": "weird",
@@ -195,7 +195,7 @@
         },
         {
           "at": "end+0.9",
-          "stamp": "SORTED.",
+          "stamp": "FIXED.",
           "ok": true,
           "check": "lastAscending",
           "tone": "good",
@@ -254,7 +254,7 @@
         },
         {
           "at": "end+1.75",
-          "stamp": "LEFT ALONE.",
+          "stamp": "UNCHANGED.",
           "ok": true,
           "check": "lastUnchanged",
           "tone": "good",

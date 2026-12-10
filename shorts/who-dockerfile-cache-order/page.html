@@ -46,15 +46,15 @@
   .panel .head .note { font-size: 24px; }
 
   /* The Dockerfile, and the files beside it in the build context. */
-  #card { left: 36px; top: 332px; width: 904px; height: 330px; background: var(--paper); color: var(--ink); overflow: hidden; }
+  #card { left: 36px; top: 332px; width: 904px; height: 346px; background: var(--paper); color: var(--ink); overflow: hidden; }
   #card .head { background: var(--navy-dark); color: var(--cream); }
   #card .head .note { color: var(--navy-light); }
-  #code { position: absolute; left: 18px; top: 64px; width: 640px; height: 256px; }
-  .cl { position: absolute; left: 0; height: 50px; line-height: 50px; font-family: "VT323"; font-size: 52px; white-space: pre; padding: 0 8px; }
+  #code { position: absolute; left: 14px; top: 62px; width: 650px; height: 272px; }
+  .cl { position: absolute; left: 0; height: 54px; line-height: 54px; font-family: "VT323"; font-size: 60px; white-space: pre; padding: 0 8px; }
   .cl.cmt { color: #5f6b78; }
   .cl .mk { position: absolute; inset: 0; z-index: -1; }
   #code { z-index: 0; }
-  #files { position: absolute; left: 672px; top: 64px; width: 214px; height: 256px; border-left: 4px dashed #b9b6a3; padding-left: 14px; }
+  #files { position: absolute; left: 672px; top: 64px; width: 214px; height: 268px; border-left: 4px dashed #b9b6a3; padding-left: 14px; }
   #files .lab { font-size: 22px; color: var(--dim); height: 30px; }
   .fc { position: relative; height: 48px; line-height: 44px; margin-bottom: 12px; font-family: "VT323"; font-size: 36px; padding: 0 10px;
         background: #e3dfc8; border: 3px solid #000; white-space: nowrap; }
@@ -62,7 +62,7 @@
   .fc .ed { position: absolute; right: 6px; top: 0; font-family: "Pixelify"; font-size: 22px; font-weight: 700; color: var(--rust); }
 
   /* The console: what real docker build printed, trimmed to its steps. */
-  #console { left: 36px; top: 686px; width: 904px; height: 648px; background: var(--glass); }
+  #console { left: 36px; top: 702px; width: 904px; height: 632px; background: var(--glass); }
   #console .head { background: var(--steel); color: var(--cream); }
   #console .head .note { color: #d6f4fa; }
   #screen { position: absolute; left: 20px; right: 20px; top: 62px; bottom: 16px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
@@ -77,7 +77,7 @@
   .gt, .oh { font-family: "Pixelify"; font-weight: 700; font-size: 0.8em; }
   .cur { display: inline-block; width: 20px; height: 38px; background: var(--glass-text); vertical-align: -6px; }
 
-  #stamp { position: absolute; left: 470px; top: 806px; font-family: "VT323"; font-size: 80px; line-height: 70px; padding: 6px 26px 2px;
+  #stamp { position: absolute; left: 470px; top: 814px; font-family: "VT323"; font-size: 80px; line-height: 70px; padding: 6px 26px 2px;
            border: 9px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(250, 247, 230, .97); }
   #stamp.ok { color: var(--green); border-color: var(--green); }
   #stamp.bad { color: var(--rust); border-color: var(--rust); }
@@ -190,7 +190,7 @@ function drawCard(at) {
     for (const m of MARKS) if (m.line === i && at >= m.t && at < m.t + m.dur && FILES.every((x) => x.t > at)) {
       mk = `<div class="mk" style="background: var(--amber)"></div>`;
     }
-    html += `<div class="cl${l.startsWith("#") ? " cmt" : ""}" style="top:${i * 50}px; opacity:${p}; transform: translateX(${(1 - p) * 40}px)">${mk}${term(l)}</div>`;
+    html += `<div class="cl${l.startsWith("#") ? " cmt" : ""}" style="top:${i * 54}px; opacity:${p}; transform: translateX(${(1 - p) * 40}px)">${mk}${term(l)}</div>`;
   });
   $("code").innerHTML = html;
   $("card").querySelector(".head .note").textContent = f.to === "trap" ? "before" : "reordered";
