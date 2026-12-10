@@ -257,7 +257,7 @@ function drawDock(at) {
   if (tea) {
     const isNew = !wasTea || (now && now.s.cmd[0].startsWith("docker run") && since < 0.4);
     const inP = isNew ? ease(since / 0.3) : 1;
-    html += `<div class="blk tea" style="transform: translateY(${(1 - inP) * -120}px); opacity:${inP}"><div class="steel"></div>` +
+    html += `<div class="blk tea" style="opacity:${inP}"><div class="steel"></div>` +
       `<div class="plate">tea · ${esc(tea.status)}</div></div>`;
     const boxRows = {};
     for (const l of tea.listen) boxRows[l] = 0;
