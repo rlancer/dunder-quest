@@ -49,9 +49,9 @@
   #shade { background: linear-gradient(180deg, rgba(8, 12, 22, .74) 0%, rgba(8, 12, 22, .5) 40%, rgba(8, 12, 22, .8) 100%); }
 
   /* The hook: on screen from the first frame to the last. */
-  #title { position: absolute; left: 0; right: 0; top: 40px; text-align: center; text-shadow: 0 6px 0 rgba(0, 0, 0, .55); line-height: .98; }
+  #title { position: absolute; left: 0; width: 960px; top: 40px; text-align: center; text-shadow: 0 6px 0 rgba(0, 0, 0, .55); line-height: .98; }
   #title .small { font-family: "VT323"; font-weight: 400; font-size: 112px; line-height: 96px; color: var(--cream); }
-  #title .big { display: inline-block; font-family: "Josefin"; font-weight: 700; font-size: 96px; margin-top: 10px; color: var(--orange); letter-spacing: 1px; }
+  #title .big { display: inline-block; font-family: "Josefin"; font-weight: 700; font-size: 82px; margin-top: 14px; color: var(--orange); letter-spacing: 1px; }
   #title .site { font-family: "Josefin"; font-weight: 700; font-size: 30px; color: var(--orange-light); margin-top: 10px; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
 
   .panel { position: absolute; border: 4px solid var(--blue-dark); box-shadow: 0 10px 0 rgba(0, 0, 0, .45); }
@@ -172,7 +172,7 @@ function setup(tl) {
   $("shot").style.width = R.w * R.scale + "px"; $("shot").style.height = R.h * R.scale + "px";
   return Promise.all([document.fonts.load('700 60px "Josefin"'), document.fonts.load('64px "VT323"'), document.fonts.load('46px "VT323"'),
                       document.fonts.load('52px "VT323"'), document.fonts.load('112px "VT323"'), document.fonts.load('700 42px "Josefin"'),
-                      document.fonts.load('700 26px "Josefin"'), document.fonts.load('600 42px "Josefin"'), document.fonts.load('700 96px "Josefin"')])
+                      document.fonts.load('700 26px "Josefin"'), document.fonts.load('600 42px "Josefin"'), document.fonts.load('700 82px "Josefin"')])
     .then(() => document.fonts.ready)
     .then(() => Promise.all([...shots, ...[...document.images].filter((i) => i.src).map((i) => i.decode().catch(() => null))]))
     .then(() => {
@@ -278,7 +278,7 @@ function render(t) {
   for (const id of ["plan", "talk", "sheet"]) if ($(id).getBoundingClientRect().right > 940) throw new Error(`${id} passes the buttons at ${t}`);
   if ($("talk").getBoundingClientRect().bottom > 1590) throw new Error("the talk panel reaches YouTube's caption strip");
   if ($("sheet").getBoundingClientRect().bottom > $("name").getBoundingClientRect().top - 8) throw new Error("the stylesheet runs into the name tab");
-  for (const el of $("title").children) if (el.getBoundingClientRect().width > 1080 || [...el.getClientRects()].length > 1 || el.getBoundingClientRect().height > 130) throw new Error(`the title wraps at ${t}`);
+  for (const el of $("title").children) if (el.getBoundingClientRect().width > 1080 || (el.firstChild && (() => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().right > 940; })()) || [...el.getClientRects()].length > 1 || el.getBoundingClientRect().height > 130) throw new Error(`the title wraps at ${t}`);
   if ($("title").getBoundingClientRect().bottom > $("plan").getBoundingClientRect().top) throw new Error("the title runs into the plan");
   const plan = $("plan").getBoundingClientRect(), win = $("win").getBoundingClientRect(), ro = $("readout").getBoundingClientRect();
   if (win.right > plan.right - 8 || win.bottom > ro.top - 6 || ro.bottom > plan.bottom - 6) throw new Error(`the window or the readout leaves the plan at ${t}`);
