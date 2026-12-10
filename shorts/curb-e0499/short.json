@@ -1,0 +1,307 @@
+{
+  "title": "Rust E0499: cannot borrow as mutable more than once. How to fix it",
+  "game": "curb",
+  "url": "dunderquest.com/curb",
+  "youtube": {
+    "title": "Rust E0499: cannot borrow as mutable more than once. How to fix #rust",
+    "description": "Rust's E0499, cannot borrow as mutable more than once at a time, in under a minute. Two mutable borrows of the same Vec can't be alive together: here Barry's &mut is still used after Gil's &mut is made, so rustc stops it. Two &mut borrows are fine one at a time: a borrow ends at its last use, so finish with the first before the second starts.\n\nThe error:\nfn main() {\n    let mut foursome = vec![\"Barry\"];\n    let barry = &mut foursome;\n    let gil = &mut foursome;\n    barry.push(\"Lamont\");\n    gil.push(\"Ted\");\n    println!(\"{foursome:?}\");\n}\nerror[E0499]: cannot borrow `foursome` as mutable more than once at a time\n\nThe fix, use the first borrow before the second one starts:\nfn main() {\n    let mut foursome = vec![\"Barry\"];\n    let barry = &mut foursome;\n    barry.push(\"Lamont\");\n    let gil = &mut foursome;\n    gil.push(\"Ted\");\n    println!(\"{foursome:?}\");\n}\n\nIt prints: [\"Barry\", \"Lamont\", \"Ted\"]\n\nEvery plan in the game is real Rust, checked by the real rustc: learn Rust one petty dispute at a time at https://dunderquest.com/curb/ (free, in your browser, no sign-up). #rustlang",
+    "tags": [
+      "rust E0499",
+      "cannot borrow as mutable more than once at a time",
+      "rust two mutable borrows",
+      "rust &mut",
+      "rust mutable reference",
+      "rust borrow checker",
+      "borrow checker error",
+      "rust non-lexical lifetimes",
+      "rust borrowing",
+      "rust ownership",
+      "learn rust",
+      "rust tutorial",
+      "rustlang",
+      "Curb Your Oxidation",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Curb Your Oxidation"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "error[E0499]: cannot borrow as mutable more than once at a time",
+      "code": [
+        "fn main() {",
+        "    let mut foursome = vec![\"Barry\"];",
+        "    let barry = &mut foursome;",
+        "    let gil = &mut foursome;",
+        "    barry.push(\"Lamont\");",
+        "    gil.push(\"Ted\");",
+        "    println!(\"{foursome:?}\");",
+        "}"
+      ]
+    },
+    {
+      "label": "The fix: finish with the first borrow before the second starts",
+      "code": [
+        "fn main() {",
+        "    let mut foursome = vec![\"Barry\"];",
+        "    let barry = &mut foursome;",
+        "    barry.push(\"Lamont\");",
+        "    let gil = &mut foursome;",
+        "    gil.push(\"Ted\");",
+        "    println!(\"{foursome:?}\");",
+        "}"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.15,
+  "tagline": "Learn Rust, one petty dispute at a time. Free, in your browser.",
+  "background": "games/curb/assets/backgrounds/golf.png",
+  "endBackground": "games/curb/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/curb/assets/audio/music_scene.ogg",
+    "gain_db": -22
+  },
+  "sfx": "games/curb/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/curb/assets/audio/bump.wav",
+    "type": "games/curb/assets/audio/bump.wav",
+    "move": "games/curb/assets/audio/bump.wav",
+    "applause": "games/curb/assets/audio/goal.wav",
+    "buzz": "games/curb/assets/audio/scratch.wav",
+    "sting": "games/curb/assets/audio/sting.wav",
+    "card": "games/curb/assets/audio/bump.wav"
+  },
+  "sfxGain": {
+    "type": -16,
+    "move": -12,
+    "stamp": -12,
+    "buzz": -6,
+    "applause": -9,
+    "sting": -7,
+    "card": -14
+  },
+  "hook": {
+    "small": "RUST ERROR E0499",
+    "big": [
+      "CANNOT BORROW",
+      "AS MUTABLE"
+    ],
+    "rest": "more than once at a time"
+  },
+  "endCard": {
+    "name": [
+      "CURB YOUR",
+      "OXIDATION"
+    ],
+    "scenes": 10
+  },
+  "rust": {
+    "file": "foursome.rs",
+    "preset": [0, 7],
+    "programs": {
+      "broken": {
+        "lines": [
+          "fn main() {",
+          "    let mut foursome = vec![\"Barry\"];",
+          "    let barry = &mut foursome;",
+          "    let gil = &mut foursome;",
+          "    barry.push(\"Lamont\");",
+          "    gil.push(\"Ted\");",
+          "    println!(\"{foursome:?}\");",
+          "}"
+        ],
+        "code": "E0499",
+        "message": "cannot borrow `foursome` as mutable more than once at a time",
+        "line": 4,
+        "labels": [
+          "first mutable borrow occurs here",
+          "second mutable borrow occurs here",
+          "first borrow later used here"
+        ],
+        "shown": [
+          { "text": "error[E0499]: cannot borrow `foursome` as mutable more than once at a time", "kind": "hdr" },
+          { "text": " --> foursome.rs:4:15", "kind": "at" },
+          { "text": "3 |     let barry = &mut foursome;", "kind": "src" },
+          { "text": "  |                 -------------", "kind": "carets" },
+          { "text": "first mutable borrow occurs here", "kind": "label" },
+          { "text": "4 |     let gil = &mut foursome;", "kind": "src" },
+          { "text": "  |               ^^^^^^^^^^^^^", "kind": "carets" },
+          { "text": "second mutable borrow occurs here", "kind": "label" },
+          { "text": "5 |     barry.push(\"Lamont\");", "kind": "src" },
+          { "text": "  |     -----", "kind": "carets" },
+          { "text": "first borrow later used here", "kind": "label" }
+        ]
+      },
+      "fixed": {
+        "lines": [
+          "fn main() {",
+          "    let mut foursome = vec![\"Barry\"];",
+          "    let barry = &mut foursome;",
+          "    barry.push(\"Lamont\");",
+          "    let gil = &mut foursome;",
+          "    gil.push(\"Ted\");",
+          "    println!(\"{foursome:?}\");",
+          "}"
+        ],
+        "stdout": [
+          "[\"Barry\", \"Lamont\", \"Ted\"]"
+        ]
+      }
+    }
+  },
+  "cast": {
+    "barry": {
+      "name": "Barry Danvers",
+      "sprite": "games/curb/assets/sprites/barry.png",
+      "face": "games/curb/assets/sprites/barry_face.png",
+      "voice": "eric"
+    },
+    "sharon": {
+      "name": "Sharon Greene",
+      "sprite": "games/curb/assets/sprites/sharon.png",
+      "face": "games/curb/assets/sprites/sharon_face.png",
+      "voice": "jessica"
+    },
+    "gil": {
+      "name": "Gil Greene",
+      "sprite": "games/curb/assets/sprites/gil.png",
+      "face": "games/curb/assets/sprites/gil_face.png"
+    }
+  },
+  "beats": [
+    {
+      "who": "barry",
+      "text": "Saturday's foursome. I've got the sheet.",
+      "say": "[smugly] Saturday's foursome. I've got the sheet.",
+      "do": [
+        { "at": "end-0.7", "kind": "type", "line": 1, "sfx": "type" }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "My pen on it. A `&mut` borrow.",
+      "say": "My pen, on it. A mutable borrow.",
+      "do": [
+        { "at": "end-0.5", "kind": "type", "line": 2, "sfx": "type" }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "Gil wants a pen too. Fine, Gil. Take a pen.",
+      "say": "[annoyed] Gil wants a pen too. [sighs] Fine, Gil. Take a pen.",
+      "do": [
+        { "at": 0.1, "kind": "walk", "who": "gil", "dur": 1.4 },
+        { "at": "end-0.5", "kind": "type", "line": 3, "sfx": "type" }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "I write Lamont. Gil writes Ted. Print the sheet.",
+      "say": "[briskly] I write Lamont. Gil writes Ted. Print the sheet.",
+      "do": [
+        { "at": 0.9, "kind": "type", "line": 4, "sfx": "type" },
+        { "at": 1.9, "kind": "type", "line": 5, "sfx": "type" },
+        { "at": "end-0.4", "kind": "type", "line": 6, "sfx": "type" },
+        { "at": "end+0.15", "kind": "rehearse", "line": 3 },
+        { "at": "end+0.45", "kind": "rehearse", "line": 4 },
+        { "at": "end+0.8", "kind": "interrupt" },
+        { "at": "end+0.8", "stamp": "WON'T COMPILE", "ok": false, "check": "compiles" }
+      ],
+      "hold": 1.3
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "`E0499`! Two pens on one sheet at the same time!",
+      "say": "[shouting] E, oh four nine nine! Two pens on one sheet, at the SAME time!",
+      "do": [
+        { "at": 0, "kind": "point", "row": 0 }
+      ]
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "Here's your pen.",
+      "say": "[jabbing a finger] Here's YOUR pen.",
+      "do": [
+        { "at": 0, "kind": "point", "row": 2 }
+      ]
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "Here's Gil's pen, while you're still holding yours!",
+      "say": "Here's GIL'S pen, while you're still holding yours!",
+      "do": [
+        { "at": 0, "kind": "point", "row": 5 }
+      ]
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "Because HERE you write with it. After Gil got his!",
+      "say": "[exasperated] Because HERE you write with it. AFTER Gil got his!",
+      "do": [
+        { "at": 0, "kind": "point", "row": 8 }
+      ]
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "So Gil can't have a pen.",
+      "say": "[slowly, suspicious] So Gil... can't have a pen.",
+      "hold": 0.4
+    },
+    {
+      "who": "sharon",
+      "text": "He can. When you're done with yours. Write Lamont first!",
+      "say": "[firmly] He CAN. When you're done with yours. Write Lamont FIRST!",
+      "do": [
+        { "at": 0, "kind": "close" },
+        { "at": "end-0.9", "kind": "program", "name": "fixed", "sfx": "move" }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "sharon",
+      "text": "Two `&mut` borrows are fine, one at a time. Yours ends at its last use.",
+      "say": "[patiently] Two mutable borrows are fine. One at a time. Yours ends at its LAST use.",
+      "do": [
+        { "at": 0.4, "kind": "mark", "line": 3 },
+        { "at": "end-1.1", "kind": "mark", "line": 4 }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "Barry, Lamont, Ted. Fine.",
+      "say": "[grudgingly] Barry, Lamont, Ted. [beat] Fine.",
+      "do": [
+        { "at": 0.1, "kind": "print", "line": 0 },
+        { "at": "end+0.1", "stamp": "IT COMPILES", "ok": true, "check": "runs", "holds": true }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "Twelve thousand a year, and the club has ONE pen.",
+      "say": "[squinting, deadpan] Twelve thousand a year... and the club has ONE pen.",
+      "do": [
+        { "at": "end+0.1", "kind": "freeze", "sfx": "sting", "sfxAt": 0.35 }
+      ],
+      "hold": 1.6
+    },
+    {
+      "who": "sharon",
+      "text": "Curb Your Oxidation. Ten scenes of real Rust. Free, in your browser.",
+      "do": [
+        { "at": 0, "end": true, "sfx": "card" }
+      ],
+      "hold": 0.9
+    }
+  ]
+}
