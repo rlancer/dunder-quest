@@ -1,0 +1,245 @@
+{
+  "title": "z-index not working? It's the stacking context",
+  "game": "grid",
+  "url": "dunderquest.com/grid",
+  "youtube": {
+    "title": "z-index not working? It's the stacking context #css",
+    "description": "z-index: 9999 and it's still behind an element with z-index: 2? Look at its parent. A parent with position: relative and z-index: 1 makes a stacking context: the child's 9999 only competes with the other things inside that parent, and the whole parent, child and all, sits at 1, under the neighbour's 2. Raise the parent, the box that's actually competing, or take its z-index off so it isn't a stacking context. opacity below 1, transform and isolation: isolate make a stacking context too.\n\n.loft { position: relative; z-index: 3; }\n.lamp { position: absolute; z-index: 9999; }\n.hall { position: relative; z-index: 2; }\n\nEvery room in the game is laid out by a real browser: learn CSS layout by building houses at https://dunderquest.com/grid/ (free, in your browser, no sign-up).",
+    "tags": [
+      "z-index not working",
+      "z-index not working css",
+      "stacking context",
+      "css stacking context",
+      "z-index 9999 not working",
+      "z-index parent",
+      "css z-index",
+      "position relative z-index",
+      "dropdown behind content css",
+      "learn css",
+      "web development",
+      "Grid Designs",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Grid Designs"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "Raise the parent that's competing",
+      "code": [
+        ".loft {",
+        "  position: relative;",
+        "  z-index: 3;",
+        "}"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn CSS layout by building houses. Free, in your browser.",
+  "background": "games/grid/assets/backgrounds/devon.png",
+  "endBackground": "games/grid/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/grid/assets/audio/music_devon.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/grid/assets/audio",
+  "cast": {
+    "hugh": {
+      "name": "Hugh Lintel",
+      "sprite": "games/grid/assets/sprites/hugh.png",
+      "voice": "george"
+    },
+    "al": {
+      "name": "Big Al",
+      "sprite": "games/grid/assets/sprites/al.png",
+      "voice": "callum"
+    },
+    "hattie": {
+      "name": "Hattie Fairweather",
+      "sprite": "games/grid/assets/sprites/hattie.png",
+      "voice": "matilda"
+    },
+    "tom": {
+      "name": "Tom Fairweather",
+      "sprite": "games/grid/assets/sprites/tom.png",
+      "voice": "will"
+    }
+  },
+  "page": {
+    "w": 276,
+    "h": 128,
+    "padding": [
+      12,
+      0,
+      0,
+      22
+    ]
+  },
+  "room": {
+    "name": "loft",
+    "w": 232,
+    "h": 46,
+    "css": [
+      "position: relative",
+      "z-index: 1"
+    ]
+  },
+  "item": {
+    "name": "lamp",
+    "w": 34,
+    "h": 70,
+    "left": 120,
+    "top": 10,
+    "css": [
+      "position: absolute"
+    ]
+  },
+  "others": [
+    {
+      "name": "hall",
+      "w": 232,
+      "h": 64,
+      "css": [
+        "position: relative",
+        "z-index: 2"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "who": "hattie",
+      "text": "Our lamp hangs from the loft, down into the hall. So where's the shade gone?",
+      "say": "[puzzled] Our lamp hangs from the loft, down into the hall. [beat] So where's the shade gone?",
+      "hold": 0.1
+    },
+    {
+      "who": "al",
+      "text": "z-index: 9999 on the lamp. Top of the pile.",
+      "say": "[confidently] Z index: nine nine nine nine, on the lamp. [beat] Top of the pile.",
+      "do": [
+        {
+          "at": 0.3,
+          "add": ".lamp",
+          "css": "z-index: 9999"
+        },
+        {
+          "at": "end+0.2",
+          "stamp": "STILL BEHIND",
+          "ok": false,
+          "check": "lampOnTop"
+        }
+      ],
+      "hold": 1.1
+    },
+    {
+      "who": "tom",
+      "text": "Nine thousand nine hundred and ninety-nine, and it's still behind the hall!",
+      "say": "[exasperated] Nine thousand, nine hundred and ninety-nine, and it's still behind the hall!",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "tag",
+          "text": "← behind the hall",
+          "check": "behindHall",
+          "dur": 4.0
+        }
+      ]
+    },
+    {
+      "who": "hugh",
+      "text": "The loft has position and a z-index, so it makes a stacking context. The lamp's 9999 only counts inside it.",
+      "say": "The loft has position and a z index, so it makes a stacking context. [beat] The lamp's nine nine nine nine only counts inside it.",
+      "do": [
+        {
+          "at": 0.4,
+          "kind": "mark",
+          "rule": ".loft",
+          "css": "z-index: 1",
+          "dur": 5.5
+        },
+        {
+          "at": "end-1.6",
+          "kind": "mark",
+          "rule": ".lamp",
+          "css": "z-index: 9999",
+          "dur": 1.8
+        }
+      ]
+    },
+    {
+      "who": "hugh",
+      "text": "Out here, the whole loft is at 1, and the hall is at 2. So the loft, lamp and all, goes under.",
+      "say": "Out here, the whole loft is at one, and the hall is at two. [beat] So the loft, lamp and all, goes under.",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "mark",
+          "rule": ".loft",
+          "css": "z-index: 1",
+          "dur": 4.6
+        },
+        {
+          "at": 1.6,
+          "kind": "mark",
+          "rule": ".hall",
+          "css": "z-index: 2",
+          "dur": 3.3
+        }
+      ]
+    },
+    {
+      "who": "hugh",
+      "text": "Raise the box that's actually competing. The loft, to z-index: 3.",
+      "say": "Raise the box that's actually competing. [beat] The loft, to z index: three.",
+      "do": [
+        {
+          "at": "end-0.8",
+          "swap": ".loft",
+          "css": "z-index: 1",
+          "to": "z-index: 3"
+        },
+        {
+          "at": "end+0.2",
+          "stamp": "SIGNED OFF",
+          "ok": true,
+          "check": "lampOnTop",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "al",
+      "text": "So the 9999 does nothing?",
+      "say": "[deflated] So the nine nine nine nine does nothing?"
+    },
+    {
+      "who": "hugh",
+      "text": "Not out here. Or take the loft's z-index off: no stacking context, and the 9999 takes on the hall itself.",
+      "say": "Not out here. [beat] Or take the loft's z index off: no stacking context, and the nine nine nine nine takes on the hall itself.",
+      "hold": 0.2
+    },
+    {
+      "who": "hugh",
+      "text": "opacity below 1, a transform, or isolation: isolate make one too.",
+      "say": "Opacity below one, a transform, or isolation: isolate, make one too.",
+      "hold": 0.4
+    },
+    {
+      "who": "hugh",
+      "text": "Grid Designs. Twenty rooms, all real CSS. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

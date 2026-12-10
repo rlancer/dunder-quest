@@ -1,0 +1,273 @@
+{
+  "title": "Why does ['1', '2', '3'].map(parseInt) give NaN?",
+  "game": "flatmates",
+  "url": "dunderquest.com/flatmates",
+  "youtube": {
+    "title": "Why does [\"1\",\"2\",\"3\"].map(parseInt) give NaN? #javascript",
+    "description": "In JavaScript [\"1\", \"2\", \"3\"].map(parseInt) gives [1, NaN, NaN]. map calls your function with three arguments: the item, its index and the whole array. parseInt reads its second argument as the radix, the base: so it runs parseInt(\"1\", 0), which is 1 (0 means work the base out yourself), then parseInt(\"2\", 1), which is NaN (there's no base 1), then parseInt(\"3\", 2), which is NaN (3 isn't a binary digit). The same trap makes [\"10\", \"10\", \"10\"].map(parseInt) give [10, NaN, 2]: \"10\" in binary is 2. The fix is to pass the function only the string: .map(Number) gives [1, 2, 3], or .map(function (s) { return parseInt(s, 10) }) says base 10 itself. They aren't quite the same: Number(\"12px\") is NaN where parseInt(\"12px\", 10) is 12, and Number(\"\") is 0. #webdev\n\nWrite real JavaScript for two flatmates in a very small Croydon flat at https://dunderquest.com/flatmates/ (free, in your browser, no sign-up).",
+    "tags": [
+      "map parseint nan",
+      "javascript map parseint",
+      "parseInt radix",
+      "parseInt second argument",
+      "array map index argument",
+      "string array to number array javascript",
+      "map(Number)",
+      "javascript NaN",
+      "javascript interview question",
+      "learn javascript",
+      "javascript tips",
+      "Flatmates.js",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Flatmates.js"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "The trap: map passes the index, and parseInt reads it as the base",
+      "code": [
+        "['1', '2', '3'].map(parseInt)     // [ 1, NaN, NaN ]",
+        "parseInt('2', 1)                  // NaN: there's no base 1",
+        "['10', '10', '10'].map(parseInt)  // [ 10, NaN, 2 ]"
+      ]
+    },
+    {
+      "label": "The fix: pass only the string",
+      "code": [
+        "['1', '2', '3'].map(Number)                  // [ 1, 2, 3 ]",
+        "['1', '2', '3'].map(s => parseInt(s, 10))    // [ 1, 2, 3 ]"
+      ]
+    },
+    {
+      "label": "Not quite the same",
+      "code": [
+        "Number('12px')        // NaN",
+        "parseInt('12px', 10)  // 12"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn JavaScript in a\nvery small Croydon flat.\nFree, in your browser.",
+  "background": "games/flatmates/assets/backgrounds/flat_far.png",
+  "endBackground": "games/flatmates/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/flatmates/assets/audio/music_flat.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/flatmates/assets/audio",
+  "sfxFiles": {
+    "run": "games/flatmates/assets/audio/pickup.wav",
+    "stamp": "games/flatmates/assets/audio/stomp.wav",
+    "buzz": "games/flatmates/assets/audio/bump.wav",
+    "win": "games/flatmates/assets/audio/goal.wav",
+    "jump": "games/flatmates/assets/audio/jump.wav",
+    "sting": "games/flatmates/assets/audio/strum.wav"
+  },
+  "sfxGain": {
+    "run": -12,
+    "stamp": -10,
+    "jump": -10
+  },
+  "cast": {
+    "clive": {
+      "name": "Clive",
+      "sprite": "games/flatmates/assets/sprites/clive.png",
+      "voice": "daniel",
+      "tint": "#75a8fa",
+      "x": 70
+    },
+    "jazz": {
+      "name": "Jazz",
+      "sprite": "games/flatmates/assets/sprites/jazz.png",
+      "voice": "callum",
+      "tint": "#fa6b61",
+      "x": 300
+    }
+  },
+  "preamble": [
+    {
+      "code": "const form = ['1', '2', '3']",
+      "out": "undefined"
+    }
+  ],
+  "beats": [
+    {
+      "who": "clive",
+      "text": "Jazz. The chore form gave me strings. I need numbers.",
+      "say": "[stiffly] Jazz. The chore form gave me strings. I need numbers."
+    },
+    {
+      "who": "jazz",
+      "text": "Easy. `map` it through `parseInt`.",
+      "say": "[breezily] Easy. Map it through parse int.",
+      "do": [
+        {
+          "at": "end-0.3",
+          "kind": "type",
+          "who": "jazz",
+          "code": "form.map(parseInt)",
+          "out": "[ 1, NaN, NaN ]",
+          "dur": 0.6,
+          "sfx": "run",
+          "sfxAt": 0.75
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "jazz",
+      "text": "One, then two not-a-numbers. Nailed it.",
+      "say": "[proudly] One, then two not-a-numbers. [beat] Nailed it.",
+      "do": [
+        {
+          "at": 0.1,
+          "stamp": "NaN?!",
+          "ok": true,
+          "check": "trapNaN",
+          "tone": "weird",
+          "sfx": "buzz"
+        },
+        {
+          "at": 0.3,
+          "kind": "jump",
+          "who": "jazz",
+          "dur": 0.7,
+          "sfx": "jump"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "`map` passes three things: the item, its index, and the array.",
+      "say": "[sighs] Map passes three things: the item, its index, and the array."
+    },
+    {
+      "who": "clive",
+      "text": "And `parseInt` reads the second as a base. So `'2'` went in base `1`.",
+      "say": "And parse int reads the second as a base. So two went in base one.",
+      "do": [
+        {
+          "at": "end-0.3",
+          "kind": "type",
+          "who": "clive",
+          "code": "parseInt('2', 1)",
+          "out": "NaN",
+          "dur": 0.5,
+          "sfx": "run",
+          "sfxAt": 0.65
+        },
+        {
+          "at": "end+0.75",
+          "stamp": "NO BASE 1.",
+          "ok": true,
+          "check": "baseOne",
+          "tone": "weird",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "jazz",
+      "text": "Rubbish. Try ten, ten, ten.",
+      "say": "[scoffs] Rubbish. Try ten, ten, ten.",
+      "do": [
+        {
+          "at": "end-0.2",
+          "kind": "type",
+          "who": "jazz",
+          "code": "['10', '10', '10'].map(parseInt)",
+          "out": "[ 10, NaN, 2 ]",
+          "dur": 0.9,
+          "sfx": "run",
+          "sfxAt": 1.05
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "clive",
+      "text": "The last one's base `2`. And `10` in binary is two.",
+      "say": "[drily] The last one's base two. And ten, in binary, is two.",
+      "do": [
+        {
+          "at": 0.1,
+          "stamp": "BINARY.",
+          "ok": true,
+          "check": "tensBinary",
+          "tone": "weird",
+          "sfx": "buzz"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Pass it only the string. `Number` takes just the one.",
+      "say": "[firmly] Pass it only the string. Number takes just the one.",
+      "do": [
+        {
+          "at": "end-0.3",
+          "kind": "type",
+          "who": "clive",
+          "code": "form.map(Number)",
+          "out": "[ 1, 2, 3 ]",
+          "dur": 0.5,
+          "sfx": "run",
+          "sfxAt": 0.65
+        },
+        {
+          "at": "end+0.75",
+          "stamp": "FIXED.",
+          "ok": true,
+          "check": "lastNumbers",
+          "tone": "good",
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.1
+    },
+    {
+      "who": "clive",
+      "text": "Or keep `parseInt`, and say base `10` yourself.",
+      "say": "Or keep parse int, and say base ten yourself.",
+      "do": [
+        {
+          "at": "end-0.3",
+          "kind": "type",
+          "who": "clive",
+          "code": "form.map(s => parseInt(s, 10))",
+          "out": "[ 1, 2, 3 ]",
+          "dur": 0.9,
+          "sfx": "run",
+          "sfxAt": 1.05
+        },
+        {
+          "at": "end+1.15",
+          "stamp": "BASE 10.",
+          "ok": true,
+          "check": "lastNumbers",
+          "tone": "good",
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.5
+    },
+    {
+      "who": "jazz",
+      "text": "Flatmates.js. Learn JavaScript in a very small flat. Free, in your browser.",
+      "say": "Flatmates dot J S. [beat] Learn JavaScript in a very small flat. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.6
+    }
+  ]
+}

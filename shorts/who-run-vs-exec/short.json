@@ -1,0 +1,368 @@
+{
+  "title": "docker run vs docker exec: what's the difference?",
+  "game": "who",
+  "url": "dunderquest.com/who",
+  "youtube": {
+    "title": "docker run vs docker exec: what's the difference? #docker",
+    "description": "docker run makes a brand-new container from the image every time. So docker run busybox touch /log, then docker run busybox ls /log, fails with ls: /log: No such file or directory: the second command ran in a second, fresh container. The log is still in the first one, which has exited, and docker ps -a lists both, with random names.\n\ndocker exec runs a command in a container that's already running. Start one that stays up, then go into it as often as you like:\n\ndocker run -d --name crate busybox sleep 3600\ndocker exec crate touch /log\ndocker exec crate ls /log\n\nThat prints /log: same container, same file. docker exec only works while the container is running: on a stopped one Docker answers that it is not running.\n\nEvery command in the game answers the way the real Docker does: learn Docker and containers at https://dunderquest.com/who/ (free, in your browser, no sign-up).",
+    "tags": [
+      "docker run vs docker exec",
+      "docker run vs exec",
+      "docker exec",
+      "docker run",
+      "docker exec into container",
+      "docker file disappeared",
+      "docker ps -a",
+      "docker run -d",
+      "learn docker",
+      "docker tutorial",
+      "devops",
+      "Docker Who",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Docker Who"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "docker run: a new container every time",
+      "code": [
+        "docker run busybox touch /log",
+        "docker run busybox ls /log",
+        "# ls: /log: No such file or directory"
+      ]
+    },
+    {
+      "label": "docker exec: into one that's running",
+      "code": [
+        "docker run -d --name crate busybox sleep 3600",
+        "docker exec crate touch /log",
+        "docker exec crate ls /log",
+        "# /log"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.1,
+  "tagline": "Learn Docker in a box that's bigger inside. Free, in your browser.",
+  "background": "games/who/assets/backgrounds/docks.png",
+  "endBackground": "games/who/assets/backgrounds/berth.png",
+  "music": {
+    "file": "games/who/assets/audio/music_docks.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/who/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/who/assets/audio/card.wav"
+  },
+  "file": "/log",
+  "steps": [
+    {
+      "id": "touch",
+      "cmd": [
+        "docker run busybox touch /log"
+      ],
+      "out": [],
+      "err": [],
+      "code": 0,
+      "dock": [
+        {
+          "name": "@touch",
+          "status": "Exited (0)",
+          "diff": [
+            "A /log"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ls",
+      "cmd": [
+        "docker run busybox ls /log"
+      ],
+      "out": [],
+      "err": [
+        "ls: /log: No such file or directory"
+      ],
+      "code": 1,
+      "dock": [
+        {
+          "name": "@touch",
+          "status": "Exited (0)",
+          "diff": [
+            "A /log"
+          ]
+        },
+        {
+          "name": "@ls",
+          "status": "Exited (1)",
+          "diff": []
+        }
+      ]
+    },
+    {
+      "id": "up",
+      "cmd": [
+        "docker run -d --name crate \\",
+        "  busybox sleep 3600"
+      ],
+      "out": [
+        "@id"
+      ],
+      "err": [],
+      "code": 0,
+      "dock": [
+        {
+          "name": "@touch",
+          "status": "Exited (0)",
+          "diff": [
+            "A /log"
+          ]
+        },
+        {
+          "name": "@ls",
+          "status": "Exited (1)",
+          "diff": []
+        },
+        {
+          "name": "crate",
+          "status": "Up",
+          "diff": []
+        }
+      ]
+    },
+    {
+      "id": "exectouch",
+      "cmd": [
+        "docker exec crate touch /log"
+      ],
+      "exec": "crate",
+      "out": [],
+      "err": [],
+      "code": 0,
+      "dock": [
+        {
+          "name": "@touch",
+          "status": "Exited (0)",
+          "diff": [
+            "A /log"
+          ]
+        },
+        {
+          "name": "@ls",
+          "status": "Exited (1)",
+          "diff": []
+        },
+        {
+          "name": "crate",
+          "status": "Up",
+          "diff": [
+            "A /log"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "execls",
+      "cmd": [
+        "docker exec crate ls /log"
+      ],
+      "exec": "crate",
+      "out": [
+        "/log"
+      ],
+      "err": [],
+      "code": 0,
+      "dock": [
+        {
+          "name": "@touch",
+          "status": "Exited (0)",
+          "diff": [
+            "A /log"
+          ]
+        },
+        {
+          "name": "@ls",
+          "status": "Exited (1)",
+          "diff": []
+        },
+        {
+          "name": "crate",
+          "status": "Up",
+          "diff": [
+            "A /log"
+          ]
+        }
+      ]
+    }
+  ],
+  "cast": {
+    "docker": {
+      "name": "The Docker",
+      "sprite": "games/who/assets/sprites/docker.png",
+      "voice": "callum"
+    },
+    "kit": {
+      "name": "Kit Marlow",
+      "sprite": "games/who/assets/sprites/kit.png",
+      "voice": "jessica"
+    },
+    "pid": {
+      "name": "Pid",
+      "sprite": "games/who/assets/sprites/pid.png",
+      "voice": "liam"
+    }
+  },
+  "beats": [
+    {
+      "who": "kit",
+      "text": "Night shift. I'll start my log in a box.",
+      "say": "[brisk] Night shift. I'll start my log in a box.",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "cmd",
+          "step": "touch",
+          "type": 1.4,
+          "sfx": "run",
+          "sfxAt": 1.4
+        }
+      ],
+      "hold": 0.4
+    },
+    {
+      "who": "kit",
+      "text": "Now. Is my log still there?",
+      "say": "[pleased with herself] Now. [beat] Is my log still there?",
+      "do": [
+        {
+          "at": 0.2,
+          "kind": "cmd",
+          "step": "ls",
+          "type": 1.3,
+          "sfx": "run",
+          "sfxAt": 1.3
+        },
+        {
+          "at": "end+0.1",
+          "stamp": "NO LOG",
+          "ok": false,
+          "check": "found",
+          "sfx": "miss"
+        }
+      ],
+      "hold": 0.9
+    },
+    {
+      "who": "kit",
+      "text": "Gone? I only just made it!",
+      "say": "[indignant] Gone? [disbelieving] I only just made it!"
+    },
+    {
+      "who": "docker",
+      "text": "Every docker run makes a brand new box from the image.",
+      "say": "[explaining fast] Every docker run makes a brand new box, from the image."
+    },
+    {
+      "who": "pid",
+      "text": "Pid counts two boxes. Both exited. Your log is in the first one.",
+      "say": "[flat, small, helpful robot voice] Pid counts two boxes. Both exited. Your log is in the first one.",
+      "do": [
+        {
+          "at": 0.0,
+          "kind": "woof",
+          "sfx": "woof"
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "docker",
+      "text": "So run one box that stays up, and call it crate.",
+      "say": "[brightly] So run one box that stays up, [quick] and call it crate.",
+      "do": [
+        {
+          "at": 0.6,
+          "kind": "cmd",
+          "step": "up",
+          "type": 1.6,
+          "sfx": "ok",
+          "sfxAt": 1.6
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "docker",
+      "text": "Then docker exec walks into that same box, every time.",
+      "say": "[grinning] Then docker exec walks into that same box, [beat] every time.",
+      "do": [
+        {
+          "at": 0.4,
+          "kind": "cmd",
+          "step": "exectouch",
+          "type": 1.2,
+          "sfx": "card",
+          "sfxAt": 1.2
+        },
+        {
+          "at": "end+0.0",
+          "kind": "cmd",
+          "step": "execls",
+          "type": 1.1,
+          "sfx": "run",
+          "sfxAt": 1.1
+        },
+        {
+          "at": "end+1.35",
+          "stamp": "LOG KEPT",
+          "ok": true,
+          "check": "found",
+          "holds": true,
+          "sfx": "win_scene"
+        }
+      ],
+      "hold": 2.0
+    },
+    {
+      "who": "kit",
+      "text": "Still there. Same box, same log!",
+      "say": "[surprised, warm] Still there. [delighted] Same box, same log!"
+    },
+    {
+      "who": "pid",
+      "text": "Pid adds. Stop the box, and exec is refused.",
+      "say": "[flat, small, helpful robot voice] Pid adds. Stop the box, and exec is refused.",
+      "do": [
+        {
+          "at": 0.0,
+          "kind": "woof",
+          "sfx": "woof"
+        }
+      ],
+      "hold": 0.2
+    },
+    {
+      "who": "docker",
+      "text": "Run makes a new box every time. Exec steps into one that's up.",
+      "say": "[grinning] Run makes a new box, every time. [beat] Exec steps into one that's up.",
+      "hold": 0.5
+    },
+    {
+      "who": "docker",
+      "text": "Docker Who. Learn Docker free, in your browser.",
+      "say": "Docker Who. Learn Docker free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

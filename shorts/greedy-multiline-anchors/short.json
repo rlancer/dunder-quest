@@ -1,0 +1,232 @@
+{
+  "title": "Regex ^ and $ not matching each line? Use the m flag",
+  "game": "greedy",
+  "url": "dunderquest.com/greedy",
+  "youtube": {
+    "title": "Regex ^ and $ not matching each line? Use the m flag #regex",
+    "description": "Without the m flag, ^ and $ mean the start and end of the whole text, so on text with several lines /^\\d+$/g matches nothing. Add m (multiline) and they mean the start and end of each line, and every line that fits is caught. Keep the g too: without it, match() hands back only the first.\n\nconst board = \"Big Backtrack\\n500\\nGibber Hobson\\n25\\nThe Lazy Kid\\n5\"\nboard.match(/^\\d+$/g)   // null\nboard.match(/^\\d+$/gm)  // [\"500\", \"25\", \"5\"]\nboard.match(/^\\d+$/m)   // [\"500\"], the first only, at index 14\n\nIn JavaScript, $ without m matches only at the very end of the text, not before a final line break (Python and PCRE match there too). And JavaScript's m counts \\r as a line end, so Windows \\r\\n text works:\n\"500\\r\\n25\".match(/^\\d+$/gm)  // [\"500\", \"25\"]\nPython's re.M doesn't: there the \\r is in the way, and only 25 is found.\n\nLearn regular expressions in a comic western, where every wanted poster is a real regex: https://dunderquest.com/greedy/ (free, in your browser, no sign-up).",
+    "tags": [
+      "regex multiline",
+      "regex ^ $ multiline",
+      "regex match each line",
+      "regex m flag",
+      "regex anchors",
+      "regex start of line",
+      "regex end of line",
+      "javascript regex multiline",
+      "regex caret dollar",
+      "regular expressions",
+      "javascript regex",
+      "learn regex",
+      "regex tutorial",
+      "The Good, the Bad and the Greedy",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "The Good, the Bad and the Greedy"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "Without m, ^ and $ are the start and end of the whole text",
+      "code": [
+        "board.match(/^\\d+$/g)   // null"
+      ]
+    },
+    {
+      "label": "With m, they're the start and end of every line",
+      "code": [
+        "board.match(/^\\d+$/gm)  // [\"500\", \"25\", \"5\"]"
+      ]
+    },
+    {
+      "label": "Keep the g: without it, only the first",
+      "code": [
+        "board.match(/^\\d+$/m)   // [\"500\"], the first only, at index 14"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn regular expressions in a comic western. Free, in your browser.",
+  "background": "games/greedy/assets/backgrounds/camp.png",
+  "endBackground": "games/greedy/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/greedy/assets/audio/music_title.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/greedy/assets/audio",
+  "sfxFiles": {
+    "card": "games/greedy/assets/audio/chip.wav",
+    "erase": "games/greedy/assets/audio/erase.wav",
+    "stamp": "games/greedy/assets/audio/draw.wav",
+    "buzz": "games/greedy/assets/audio/buzz.wav",
+    "win": "games/greedy/assets/audio/win.wav",
+    "sting": "games/greedy/assets/audio/sting.wav",
+    "page": "games/greedy/assets/audio/page.wav",
+    "shot": "games/greedy/assets/audio/shot.wav",
+    "scratch": "games/greedy/assets/audio/scratch.wav",
+    "tip": "games/greedy/assets/audio/tip.wav"
+  },
+  "cast": {
+    "sheriff": {
+      "name": "Sheriff Exley",
+      "sprite": "games/greedy/assets/sprites/sheriff.png",
+      "voice": "brian"
+    },
+    "kid": {
+      "name": "The Lazy Kid",
+      "sprite": "games/greedy/assets/sprites/kid.png",
+      "voice": "roger"
+    },
+    "dot": {
+      "name": "Dot Starr",
+      "sprite": "games/greedy/assets/sprites/dot.png",
+      "voice": "laura"
+    }
+  },
+  "board": {
+    "label": "REWARD BOARD",
+    "text": "Big Backtrack\n500\nGibber Hobson\n25\nThe Lazy Kid\n5"
+  },
+  "start": {
+    "chips": [],
+    "flags": ""
+  },
+  "codeWords": [
+    "^",
+    "\\d+",
+    "$",
+    "g",
+    "m",
+    "500",
+    "25",
+    "5",
+    "match"
+  ],
+  "shows": {"^/":{"out":"[\"\"], index 0","spans":[[0,0]]},"^\\d/":{"out":"null","spans":[]},"^\\d+/":{"out":"null","spans":[]},"^\\d+$/":{"out":"null","spans":[]},"^\\d+$/g":{"out":"null","spans":[]},"^\\d+$/gm":{"out":"[\"500\", \"25\", \"5\"]","spans":[[14,17],[32,34],[48,49]]},"^\\d+$/m":{"out":"[\"500\"], index 14","spans":[[14,17]]}},
+  "anchors": {"":{"^":[0],"$":[49]},"m":{"^":[0,14,18,32,35,48],"$":[13,17,31,34,47,49]}},
+  "beats": [
+    {
+      "who": "sheriff",
+      "text": "Kid, read me the rewards off the board. Every line that's just a number.",
+      "say": "[gruff, unhurried] Kid. Read me the rewards off the board. [beat] Every line that's just a number."
+    },
+    {
+      "who": "kid",
+      "text": "Easy. ^ \\d+ $. And g, for all of them.",
+      "say": "[lazily] Easy. Caret, backslash D plus, dollar. [beat] And G, for all of them.",
+      "do": [
+        {
+          "at": 0.6,
+          "kind": "chip",
+          "chip": "^",
+          "sfx": "card"
+        },
+        {
+          "at": 1.2,
+          "kind": "chip",
+          "chip": "\\d",
+          "sfx": "card"
+        },
+        {
+          "at": 1.7,
+          "kind": "chip",
+          "chip": "+",
+          "sfx": "card"
+        },
+        {
+          "at": 2.2,
+          "kind": "chip",
+          "chip": "$",
+          "sfx": "card"
+        },
+        {
+          "at": "end-0.6",
+          "kind": "flag",
+          "flags": "g",
+          "sfx": "card"
+        },
+        {
+          "at": "end+0.4",
+          "stamp": "NO MATCH",
+          "ok": false,
+          "check": "everyReward",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 1.4
+    },
+    {
+      "who": "dot",
+      "text": "Without the m flag, ^ is the start of the whole board and $ the very end. And the board starts with a name.",
+      "say": "[amused, purring] Without the M flag, caret is the start of the whole board, [beat] and dollar, the very end. [smugly] And the board starts with a name.",
+      "do": [
+        {
+          "at": 0.4,
+          "kind": "probe",
+          "dur": 5.0,
+          "sfx": "scratch",
+          "sfxAt": 0.0
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "sheriff",
+      "text": "Add m, for multiline. Then ^ and $ mean the start and end of every line.",
+      "say": "[dry, patient] Add M, for multi-line. [beat] Then caret and dollar mean the start and end of every line.",
+      "do": [
+        {
+          "at": 0.7,
+          "kind": "flag",
+          "flags": "gm",
+          "sfx": "card"
+        },
+        {
+          "at": "end+0.3",
+          "stamp": "EVERY REWARD",
+          "ok": true,
+          "check": "everyReward",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.3
+    },
+    {
+      "who": "kid",
+      "text": "500. 25. 5? Five dollars? That's my own bounty!",
+      "say": "[reading slowly] Five hundred. Twenty-five. [beat] Five? [offended] Five dollars? That's my own bounty!"
+    },
+    {
+      "who": "dot",
+      "text": "And keep the g, Kid. Without it, match hands back only the first.",
+      "say": "[sweetly, teasing] And keep the G, Kid. [beat] Without it, match hands back only the first.",
+      "do": [
+        {
+          "at": 1.0,
+          "kind": "aside",
+          "flags": "m",
+          "dur": 4.5,
+          "sfx": "page"
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "sheriff",
+      "text": "The Good, the Bad and the Greedy. Regular expressions, the western way. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true,
+          "sfx": "shot"
+        }
+      ],
+      "hold": 0.6
+    }
+  ]
+}
