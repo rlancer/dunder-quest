@@ -268,6 +268,8 @@ function render(t) {
   $("out").innerHTML = answered ? rows(step).map((r) =>
     r.trim ? `<div class="trim">${r.html}</div>` : `<div class="${[/^(error|fatal):/.test(step.out[r.i]) ? "err" : "", markOf(r.i)].join(" ").trim()}">${r.html}</div>`).join("") : "";
   if (answered && step.out.length) fitOut();
+  // git branch prints nothing when it works: say so in the page's own note, never as git's text.
+  if (answered && cmd && !step.out.length) $("out").innerHTML = `<div class="trim">no output: git ${esc(cmd.split(" ")[1])} prints nothing when it works</div>`;
 
   // The room, drawn from the two torch files. The dagger comes out when the checkout takes him back.
   const litL = shown.left === "lit", litR = shown.right === "lit";
