@@ -145,7 +145,7 @@ try {
   const id = (line: string) => line.slice(0, 7);
 
   // -am left the new torch out: right is untracked after it.
-  same("after commit -am: git status --short", sh(replay(typo), "git status --short").lines, [" M left".slice(0, 0) || "?? right"]);
+  same("after commit -am: git status --short", sh(replay(typo), "git status --short").lines, ["?? right"]);
   // The trap: a second commit on top, the typo still in the history.
   same("the trap: commits in the log", said[fix].log.length, 3);
   if (!said[fix].log.some((l: string) => l.endsWith(" Lihgt torches"))) problems.push("the trap: the typo isn't in the history");
