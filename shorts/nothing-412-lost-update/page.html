@@ -293,9 +293,10 @@ function render(t) {
 
   // The counter's answer, a line at a time.
   let shown = [], done = false;
-  $("resphead").textContent = sent && !(slip && slip.t > sent.t) ? `RESPONSE · to ${TL.cast[sent.who].name.split(" ")[0]}` : "RESPONSE";
-  // A new slip up clears the glass until it's sent.
-  const unsent = slip && sent && slip.t > sent.t;
+  $("resphead").textContent = sent && !(slip && slip.t > sent.t && slip.who === sent.who) ? `RESPONSE · to ${TL.cast[sent.who].name.split(" ")[0]}` : "RESPONSE";
+  // A new slip up from the same person clears the glass until it's sent
+  // (another person's answer stays up, labelled with whom it went to).
+  const unsent = slip && sent && slip.t > sent.t && slip.who === sent.who;
   if (!sent || unsent) shown = [{ text: unsent ? "Not sent yet." : "Nothing sent yet.", cls: "wait" }];
   else if (since < OVER) shown = [{ text: "Over the counter it goes...", cls: "wait" }];
   else {

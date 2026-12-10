@@ -442,7 +442,7 @@
           }
         }
       ],
-      "hold": 0.6
+      "hold": 0.9
     },
     {
       "who": "dana",
@@ -450,7 +450,13 @@
       "say": "[dry] Version three. If-Match: v three. [icy] Back to me anyway.",
       "do": [
         {
-          "at": 0.8,
+          "at": 0.1,
+          "kind": "hl",
+          "panel": "resp",
+          "line": "ETag"
+        },
+        {
+          "at": 1.6,
           "kind": "slip",
           "who": "dana",
           "counter": "post",
