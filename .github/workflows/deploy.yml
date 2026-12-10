@@ -27,6 +27,7 @@ jobs:
       pull-requests: read
     outputs:
       games: ${{ steps.pick.outputs.games }}
+      quiz: ${{ steps.pick.outputs.quiz }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -84,6 +85,32 @@ jobs:
 
       - name: Check ${{ matrix.game }}
         run: bash "games/${{ matrix.game }}/tests/check.sh"
+
+  # The quizzes at /quiz/ (site/quiz/*.json): every answer run through the
+  # real tool it's about, python3, node, rustc, git, SQLite, bash, Bun's
+  # HTTP server and fetch, a pinned Docker and Chrome (site/quiz/verify.ts),
+  # when a pull request touched them and on every push. Named like a game's
+  # check, so a push waits for it before deploying.
+  quiz:
+    name: check (quiz)
+    needs: changes
+    if: needs.changes.outputs.quiz == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            site
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+
+      - name: Check every quiz answer against the real tools
+        run: bun site/quiz/verify.ts --require
 
   # Builds the site and every game, and deploys them: a pull request to
   # dev.dunderquest.com straight away, without waiting for the checks, and
@@ -297,11 +324,11 @@ jobs:
   # The check the `main` ruleset requires, by this name. The game checks run
   # only for the games a pull request touched, so no one of them can be
   # required; this job always reports, and passes when `changes`, `deploy`
-  # and every game check passed (or were skipped because nothing needed
-  # them). Pull requests auto-merge on it (see AGENTS.md).
+  # and every game check and the quizzes' check passed (or were skipped
+  # because nothing needed them). Pull requests auto-merge on it (see AGENTS.md).
   ci:
     name: CI passed
-    needs: [changes, check, deploy]
+    needs: [changes, check, quiz, deploy]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -311,8 +338,10 @@ jobs:
         env:
           CHANGES: ${{ needs.changes.result }}
           CHECK: ${{ needs.check.result }}
+          QUIZ: ${{ needs.quiz.result }}
           DEPLOY: ${{ needs.deploy.result }}
         run: |
-          echo "changes: $CHANGES, game checks: $CHECK, deploy: $DEPLOY"
+          echo "changes: $CHANGES, game checks: $CHECK, quiz check: $QUIZ, deploy: $DEPLOY"
           [ "$CHANGES" = success ] && [ "$DEPLOY" = success ] || exit 1
           case "$CHECK" in success|skipped) ;; *) exit 1 ;; esac
+          case "$QUIZ" in success|skipped) ;; *) exit 1 ;; esac

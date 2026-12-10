@@ -1,0 +1,97 @@
+{
+  "game": "curb",
+  "title": "The Rust quiz",
+  "topic": "Rust",
+  "tool": "rust",
+  "lang": "Rust",
+  "host": { "name": "Sharon Greene", "img": "curb/sharon_face.png" },
+  "blurb": "Barry thinks the borrow checker is just my opinion. Ten questions on Rust, every one settled by the real compiler, and then we'll see whose opinion it is.",
+  "ranks": [
+    { "min": 0, "title": "Uninvited", "line": "Nobody's mad, they just didn't save you a seat. Ten scenes of Curb Your Oxidation and you'd know the rules." },
+    { "min": 4, "title": "Plus-One", "line": "You got in the door. Now learn which rules are written down and which ones Sharon enforces anyway." },
+    { "min": 7, "title": "Dinner Party Regular", "line": "Seated, served and only one small faux pas. The compiler barely raised an eyebrow." },
+    { "min": 10, "title": "Keeper of the Unwritten Rules", "line": "Ten out of ten. Sharon has nothing to say, and she's furious about it." }
+  ],
+  "questions": [
+    {
+      "ask": "Does it compile?",
+      "code": "fn main() {\n    let lattes = 1;\n    lattes = 2;\n    println!(\"{lattes}\");\n}",
+      "choices": ["Yes, and it prints 2", "No: lattes isn't mut", "No: 2 is the wrong type"],
+      "answer": 1,
+      "why": "A let binding can't change unless you say so: that's error E0384. Write let mut lattes = 1, and admit up front you might want a second one.",
+      "run": { "out": "!E0384" }
+    },
+    {
+      "ask": "What does this print?",
+      "code": "fn main() {\n    let bill = 7;\n    println!(\"{}\", bill / 2);\n}",
+      "choices": ["3.5", "4", "3"],
+      "answer": 2,
+      "why": "Both sides are integers, so it's integer division, and the remainder is dropped, not rounded. For 3.5, use floats: 7.0 / 2.0.",
+      "run": {}
+    },
+    {
+      "ask": "Does it compile?",
+      "code": "fn main() {\n    let wine = String::from(\"Pinot\");\n    let gift = wine;\n    println!(\"{wine}\");\n}",
+      "choices": ["No: wine was moved into gift", "Yes, and it prints Pinot", "No: gift is never used"],
+      "answer": 0,
+      "why": "A String has one owner. let gift = wine hands the bottle over, so wine is empty-handed, and using it is E0382. Bring your own: let gift = wine.clone().",
+      "run": { "out": "!E0382" }
+    },
+    {
+      "ask": "What does this print?",
+      "code": "fn main() {\n    let x = 5;\n    let x = x * 2;\n    {\n        let x = x + 1;\n    }\n    println!(\"{x}\");\n}",
+      "choices": ["5", "10", "11"],
+      "answer": 1,
+      "why": "Each let makes a new x that hides the old one (shadowing). The one in braces only lasts until the closing brace, so outside, x is still 10.",
+      "run": {}
+    },
+    {
+      "ask": "Does it compile?",
+      "code": "fn tip(bill: i32) -> i32 {\n    bill * 20 / 100;\n}\n\nfn main() {\n    println!(\"{}\", tip(50));\n}",
+      "choices": ["Yes, and it prints 10", "Yes, and it prints 0", "No: 20 / 100 needs floats", "No: the ; means tip returns nothing"],
+      "answer": 3,
+      "why": "A function returns its last expression, and the semicolon turns it into a statement, so tip returns () where it promised an i32: E0308. Drop the semicolon.",
+      "run": { "out": "!E0308" }
+    },
+    {
+      "ask": "What does this print?",
+      "code": "fn main() {\n    let order = \"café\";\n    println!(\"{}\", order.len());\n}",
+      "choices": ["4", "6", "5"],
+      "answer": 2,
+      "why": "len() counts bytes, not letters, and Rust strings are UTF-8: é takes two bytes. order.chars().count() gives the 4 you were expecting.",
+      "run": {}
+    },
+    {
+      "ask": "Does it compile?",
+      "code": "fn main() {\n    let mut line = vec![\"Gil\"];\n    let first = &line[0];\n    line.push(\"Barry\");\n    println!(\"{first}\");\n}",
+      "choices": ["No: line can't grow while first is held", "Yes, and it prints Gil", "Yes, and it prints Barry"],
+      "answer": 0,
+      "why": "push may move the whole Vec to a bigger spot, which would leave first pointing at nothing, so the borrow checker refuses with E0502. Read first before you push.",
+      "run": { "out": "!E0502" }
+    },
+    {
+      "ask": "What happens?",
+      "code": "fn main() {\n    let line = vec![\"Gil\", \"Barry\", \"Sharon\"];\n    println!(\"{}\", line[3]);\n}",
+      "choices": ["It prints Sharon", "It prints nothing", "It doesn't compile", "It compiles, then panics"],
+      "answer": 3,
+      "why": "Indexes start at 0, so the last of three is line[2]. Rust checks every index as it runs and panics rather than read past the end. line.get(3) gives None instead.",
+      "run": { "out": "!panic" }
+    },
+    {
+      "ask": "Does it compile?",
+      "code": "fn main() {\n    let tip = 15;\n    let verdict = match tip {\n        0 => \"rude\",\n        15 | 20 => \"fine\",\n    };\n    println!(\"{verdict}\");\n}",
+      "choices": ["Yes, and it prints fine", "No: the match doesn't cover every i32", "No: 15 | 20 isn't a pattern"],
+      "answer": 1,
+      "why": "A match must cover every value the type can hold, even ones that can't happen here: E0004. Add a catch-all arm, _ => \"insulting\".",
+      "run": { "out": "!E0004" }
+    },
+    {
+      "ask": "What does this print?",
+      "code": "struct Guest(&'static str);\nimpl Drop for Guest {\n    fn drop(&mut self) { print!(\"{} \", self.0); }\n}\nfn main() {\n    let _a = Guest(\"Gil\");\n    let _ = Guest(\"Lamont\");\n    let _c = Guest(\"Carol\");\n}",
+      "choices": ["Gil Lamont Carol", "Carol Lamont Gil", "Lamont Carol Gil", "Carol Gil"],
+      "answer": 2,
+      "why": "let _ binds nothing, so Lamont is dropped on the spot. The rest leave when main ends, last in, first out: Carol, then Gil. Named _a, he'd have stayed the night.",
+      "run": {}
+    }
+  ]
+}

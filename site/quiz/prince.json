@@ -1,0 +1,97 @@
+{
+  "game": "prince",
+  "title": "The Git quiz",
+  "topic": "Git",
+  "tool": "git",
+  "lang": "Git",
+  "host": { "name": "Princess Shirin", "img": "prince/cast_princess.png" },
+  "blurb": "From up in this tower I keep the palace ledger, and the Vizier keeps trying to rewrite it. Ten questions on Git, every one run through the real git: show me you can keep history straight.",
+  "ranks": [
+    { "min": 0, "title": "Lost in the Sands", "line": "The sand ran out before the answers did. Five rooms of Prince of Versions and you'd know where every commit went." },
+    { "min": 4, "title": "Torch Bearer", "line": "You can light a torch and seal it. It's the branches and the rewinds where the palace bites." },
+    { "min": 7, "title": "Bearer of the Dagger", "line": "You know where the dagger can take you, and where it can't. Only a stray conflict between you and the tower." },
+    { "min": 10, "title": "Keeper of the Ledger", "line": "Ten out of ten. Shirin has sealed your score into the ledger, and the Vizier can't revert it." }
+  ],
+  "questions": [
+    {
+      "ask": "What does the last line print?",
+      "code": "git init -q\necho out > torch\ngit add torch\ngit commit -qm \"Enter the room\"\necho lit > torch\ngit reset -q --hard\ncat torch",
+      "choices": ["lit", "out", "Enter the room"],
+      "answer": 1,
+      "why": "reset --hard puts every tracked file back as the last commit had it. The lit torch was never committed, so it's gone for good. Commit before you jump.",
+      "run": {}
+    },
+    {
+      "ask": "Everything so far is committed. What does the last line print?",
+      "code": "echo open > gate\ngit add gate\ngit status --short",
+      "choices": ["?? gate", " M gate", "A  gate", "M  gate"],
+      "answer": 2,
+      "why": "The first column is what's staged, the second what's changed since. A means a new file added to the next commit; before git add it would have been ?? (untracked).",
+      "run": { "setup": "git init -q\necho out > torch\ngit add torch\ngit commit -qm \"Enter the room\"" }
+    },
+    {
+      "ask": "Only torch has ever been committed. What does the last line print?",
+      "code": "echo lit > torch\necho open > gate\ngit commit -qam \"Light and open\"\ngit status --short",
+      "choices": ["?? gate", " M torch", "A  gate", "Nothing at all"],
+      "answer": 0,
+      "why": "-a stages changes to files Git already tracks, and nothing else. torch went into the commit; the new gate didn't, so it's still untracked. git add gate first.",
+      "run": { "setup": "git init -q\necho out > torch\ngit add torch\ngit commit -qm \"Enter the room\"" }
+    },
+    {
+      "ask": "The log has four commits. What does this print?",
+      "code": "git reset -q --hard HEAD~2\ngit log --oneline | wc -l",
+      "choices": ["4", "3", "1", "2"],
+      "answer": 3,
+      "why": "HEAD~2 is two commits back, and reset --hard moves the branch there, so the two after it leave the log (the reflog still remembers them, for a while).",
+      "run": { "setup": "git init -q\necho out > torch\ngit add torch\ngit commit -qm \"Enter the room\"\necho lit > torch\ngit commit -qam \"Light the torch\"\necho open > gate\ngit add gate\ngit commit -qm \"Open the gate\"\necho down > bridge\ngit add bridge\ngit commit -qm \"Lower the bridge\"" }
+    },
+    {
+      "ask": "The log has three commits. What does this print?",
+      "code": "git revert --no-edit HEAD > /dev/null\ngit log --oneline | wc -l",
+      "choices": ["4", "2", "3"],
+      "answer": 0,
+      "why": "revert doesn't rewind: it adds a new commit that undoes the old one, so history only grows. That's why it's the safe undo for work other people already have.",
+      "run": { "setup": "git init -q\necho out > torch\ngit add torch\ngit commit -qm \"Enter the room\"\necho lit > torch\ngit commit -qam \"Light the torch\"\necho open > gate\ngit add gate\ngit commit -qm \"Open the gate\"" }
+    },
+    {
+      "ask": "On main, torch says out, committed. What does the last line print?",
+      "code": "git switch -qc dark\necho lit > torch\ngit commit -qam \"Light it\"\ngit switch -q main\ncat torch",
+      "choices": ["out", "lit", "Nothing: torch is on dark"],
+      "answer": 0,
+      "why": "Switching branches swaps the files for the ones on that branch. The lit torch was committed on dark, so main still has it out, until you merge.",
+      "run": { "setup": "git init -q\necho out > torch\ngit add torch\ngit commit -qm \"Enter the room\"" }
+    },
+    {
+      "ask": "On main, torch says out, committed. What does the last line print?",
+      "code": "echo lit > torch\ngit switch -qc side\ngit switch -q main\ncat torch",
+      "choices": ["out", "lit", "Nothing: git won't switch"],
+      "answer": 1,
+      "why": "Changes you haven't committed belong to no branch, so they come with you when you switch (unless the switch would overwrite them). Commit or stash them first.",
+      "run": { "setup": "git init -q\necho out > torch\ngit add torch\ngit commit -qm \"Enter the room\"" }
+    },
+    {
+      "ask": "main has two commits. side split off after the first and made one of its own. What does this print?",
+      "code": "git merge -q --no-edit side\ngit log --oneline | wc -l",
+      "choices": ["2", "3", "4", "5"],
+      "answer": 2,
+      "why": "Both lines moved on, so Git can't just slide main forward: it makes a merge commit with two parents. Two on main, one from side, plus the merge: four.",
+      "run": { "setup": "git init -q\necho out > torch\ngit add torch\ngit commit -qm \"Enter the room\"\ngit switch -qc side\necho open > gate\ngit add gate\ngit commit -qm \"Open the gate\"\ngit switch -q main\necho lit > torch\ngit commit -qam \"Light the torch\"" }
+    },
+    {
+      "ask": "Since they split, main and side have each changed torch's only line. What does the last line print?",
+      "code": "git merge side > /dev/null\ngit status --short",
+      "choices": ["M  torch", " M torch", "AA torch", "UU torch"],
+      "answer": 3,
+      "why": "UU means unmerged, changed on both sides: a conflict. torch now holds both versions between <<<<<<< and >>>>>>>. Pick one, git add torch, then commit.",
+      "run": { "setup": "git init -q\necho out > torch\ngit add torch\ngit commit -qm \"Enter the room\"\ngit switch -qc side\necho smoke > torch\ngit commit -qam \"Smoke the torch\"\ngit switch -q main\necho lit > torch\ngit commit -qam \"Light the torch\"" }
+    },
+    {
+      "ask": "The last commit lit the torch. What does the last line print?",
+      "code": "git reset -q --soft HEAD~1\ngit status --short",
+      "choices": ["Nothing at all", " M torch", "M  torch", "?? torch"],
+      "answer": 2,
+      "why": "--soft moves the branch back and touches nothing else, so the commit's changes wait staged, ready to commit again. --mixed would unstage them; only --hard throws them away.",
+      "run": { "setup": "git init -q\necho out > torch\ngit add torch\ngit commit -qm \"Enter the room\"\necho lit > torch\ngit commit -qam \"Light the torch\"" }
+    }
+  ]
+}

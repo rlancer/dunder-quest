@@ -1,0 +1,97 @@
+{
+  "game": "grid",
+  "title": "The CSS layout quiz",
+  "topic": "CSS flexbox and grid",
+  "tool": "chrome",
+  "lang": "CSS",
+  "host": { "name": "Hugh Lintel", "img": "grid/cast_hugh.png" },
+  "blurb": "Ten rooms, ten little stylesheets, and a real browser to lay them out. I'm sure it'll all be fine. I'm sure.",
+  "ranks": [
+    { "min": 0, "title": "Napkin Sketch", "line": "Lovely idea, nothing measured. Five builds of Grid Designs and the plans will start to add up." },
+    { "min": 4, "title": "Over Budget", "line": "The walls are up, but the glass is late and the sofa's in the hall." },
+    { "min": 7, "title": "Signed Off", "line": "The inspector found one or two things. Hugh is quietly impressed." },
+    { "min": 10, "title": "The Reveal", "line": "Ten out of ten, on time and on budget. Hugh has never said that before." }
+  ],
+  "questions": [
+    {
+      "ask": "The room is 600px wide. How wide is the rug?",
+      "code": ".room { display: flex; width: 600px; }\n.sofa { width: 200px; }\n.rug { flex: 1; }",
+      "choices": ["200", "300", "400", "600"],
+      "answer": 2,
+      "why": "flex: 1 says \"take whatever's left\". The sofa keeps its 200px and the rug grows into the other 400.",
+      "run": { "html": "<div class=\"room\">\n  <div class=\"sofa\"></div>\n  <div class=\"rug\"></div>\n</div>", "probe": "document.querySelector('.rug').offsetWidth" }
+    },
+    {
+      "ask": "Left to right, in what order do the pieces stand?",
+      "code": ".room { display: flex; }\n.sofa { order: 1; }",
+      "choices": ["sofa lamp rug", "lamp rug sofa", "lamp sofa rug"],
+      "answer": 1,
+      "why": "order isn't a position, it's a number to sort by, and everything starts at 0. So order: 1 sends the sofa to the far end. To bring it to the front, use order: -1.",
+      "run": { "html": "<div class=\"room\">\n  <div class=\"sofa\">sofa</div>\n  <div class=\"lamp\">lamp</div>\n  <div class=\"rug\">rug</div>\n</div>", "probe": "[...document.querySelectorAll('.room > div')].sort((a, b) => a.offsetLeft - b.offsetLeft).map(d => d.className).join(' ')" }
+    },
+    {
+      "ask": "How wide is each crate?",
+      "code": ".room {\n  display: flex;\n  gap: 30px;\n  width: 600px;\n}\n.room > div { flex: 1; }",
+      "choices": ["200 200 200", "180 180 180", "190 190 190", "170 170 170"],
+      "answer": 1,
+      "why": "A gap sits between pieces, not round them: three crates have two gaps, 60px in all. The other 540px is split three ways.",
+      "run": { "html": "<div class=\"room\">\n  <div class=\"crate\"></div>\n  <div class=\"crate\"></div>\n  <div class=\"crate\"></div>\n</div>", "probe": "[...document.querySelectorAll('.room > div')].map(d => d.offsetWidth).join(' ')" }
+    },
+    {
+      "ask": "How wide is the rug, border and all?",
+      "code": ".rug {\n  width: 200px;\n  padding: 20px;\n  border: 5px solid;\n}",
+      "choices": ["250", "200", "240", "210"],
+      "answer": 0,
+      "why": "By default width is the inside only, and the padding and border go on top: 200 + 40 + 10. With box-sizing: border-box, the 200px would include them.",
+      "run": { "html": "<div class=\"rug\"></div>", "probe": "document.querySelector('.rug').offsetWidth" }
+    },
+    {
+      "ask": "The room is 600px wide and each chair 100px. Where does each chair's left edge land?",
+      "code": ".room {\n  display: flex;\n  justify-content: space-between;\n  width: 600px;\n}\n.room > div { width: 100px; }",
+      "choices": ["0 100 200", "50 250 450", "75 250 425", "0 250 500"],
+      "answer": 3,
+      "why": "space-between puts the first and last pieces against the walls and shares the 300px left over between the gaps: 150 each. space-around and space-evenly would leave room at the walls.",
+      "run": { "html": "<div class=\"room\">\n  <div class=\"chair\"></div>\n  <div class=\"chair\"></div>\n  <div class=\"chair\"></div>\n</div>", "probe": "[...document.querySelectorAll('.room > div')].map(d => d.offsetLeft).join(' ')" }
+    },
+    {
+      "ask": "How wide is the sofa?",
+      "code": ".room { display: flex; width: 600px; }\n.sofa {\n  width: 100px;\n  flex-basis: 200px;\n}",
+      "choices": ["100", "600", "200"],
+      "answer": 2,
+      "why": "In a flex row, flex-basis wins over width: it's the size the piece starts from. The sofa doesn't grow, because flex-grow is 0 unless you say so.",
+      "run": { "html": "<div class=\"room\">\n  <div class=\"sofa\"></div>\n</div>", "probe": "document.querySelector('.sofa').offsetWidth" }
+    },
+    {
+      "ask": "The room is 740px wide. How wide is each column?",
+      "code": ".room {\n  display: grid;\n  grid-template-columns: 100px 1fr 2fr;\n  gap: 20px;\n  width: 740px;\n}",
+      "choices": ["100 200 400", "100 213 427", "100 300 300", "247 247 247"],
+      "answer": 0,
+      "why": "fr shares out only what's left after the fixed tracks and the gaps: 740 - 100 - 40 = 600. One part for the kitchen, two for the lounge.",
+      "run": { "html": "<div class=\"room\">\n  <div class=\"hall\"></div>\n  <div class=\"kitchen\"></div>\n  <div class=\"lounge\"></div>\n</div>", "probe": "[...document.querySelectorAll('.room > div')].map(d => d.offsetWidth).join(' ')" }
+    },
+    {
+      "ask": "Each piece starts at 200px and may grow. How wide does each end up?",
+      "code": ".room {\n  display: flex;\n  flex-wrap: wrap;\n  width: 500px;\n}\n.room > div { flex: 1 1 200px; }",
+      "choices": ["200 200 200", "167 167 167", "250 250 500", "250 250 250"],
+      "answer": 2,
+      "why": "Two 200px pieces fit on a 500px line and the third wraps. Each line grows on its own, so the shelf, alone on the second line, takes all 500.",
+      "run": { "html": "<div class=\"room\">\n  <div class=\"bed\"></div>\n  <div class=\"desk\"></div>\n  <div class=\"shelf\"></div>\n</div>", "probe": "[...document.querySelectorAll('.room > div')].map(d => d.offsetWidth).join(' ')" }
+    },
+    {
+      "ask": "The tiles are 100px wide and the rows 100px tall. Where does the clock go (left, top)?",
+      "code": ".room {\n  display: grid;\n  grid-template-columns: repeat(3, 100px);\n  grid-auto-rows: 100px;\n}\n.sink { grid-column: span 2; }",
+      "choices": ["200 0", "0 100", "100 100", "200 100"],
+      "answer": 3,
+      "why": "The sink needs two columns, so it can't fit in the last one and drops to the next row. Auto-placement never goes back, so the clock goes after the sink and the hole stays. grid-auto-flow: dense fills it.",
+      "run": { "html": "<div class=\"room\">\n  <div class=\"oven\"></div>\n  <div class=\"fridge\"></div>\n  <div class=\"sink\"></div>\n  <div class=\"clock\"></div>\n</div>", "probe": "(c => c.offsetLeft + ' ' + c.offsetTop)(document.querySelector('.clock'))" }
+    },
+    {
+      "ask": "The room is 400px wide, and the plank inside .main is 300px. How wide are the side and the main?",
+      "code": ".room { display: flex; width: 400px; }\n.side { width: 200px; }\n.main { flex: 1; }\n.plank { width: 300px; }",
+      "choices": ["200 200", "100 300", "200 300", "133 267"],
+      "answer": 1,
+      "why": "A flex item won't get narrower than its contents (min-width: auto), so .main insists on 300px, and the side shrinks to make room. Give .main min-width: 0 and they'd share it, 200 each.",
+      "run": { "html": "<div class=\"room\">\n  <div class=\"side\"></div>\n  <div class=\"main\">\n    <div class=\"plank\"></div>\n  </div>\n</div>", "probe": "[...document.querySelectorAll('.room > div')].map(d => d.offsetWidth).join(' ')" }
+    }
+  ]
+}
