@@ -5,16 +5,52 @@
   "youtube": {
     "title": "Regex matching too much? Greedy .* vs lazy .*? #regex #javascript",
     "description": "Your regex takes too much because .* is greedy: it runs to the end of the line, then backs up only as far as the LAST quote. Put a ? after the star and .*? turns lazy: it stops at the first quote it can. The same goes for HTML tags.\n\n'she said \"reach\" and \"skyward\"'.match(/\".*\"/)[0]   // \"reach\" and \"skyward\"\n'she said \"reach\" and \"skyward\"'.match(/\".*?\"/)[0]  // \"reach\"\n\nLearn regular expressions in a comic western, where every wanted poster is a real regex: https://dunderquest.com/greedy/ (free, in your browser, no sign-up).",
-    "tags": ["regex matching too much", "regex greedy vs lazy", "non-greedy regex", "lazy quantifier", "regex dot star", "regex match between quotes", "regular expressions", "javascript regex", "learn regex", "regex tutorial", "The Good, the Bad and the Greedy", "Dunder Quest"],
-    "playlists": ["Shorts", "The Good, the Bad and the Greedy"],
-    "video": ""
+    "tags": [
+      "regex matching too much",
+      "regex greedy vs lazy",
+      "non-greedy regex",
+      "lazy quantifier",
+      "regex dot star",
+      "regex match between quotes",
+      "regular expressions",
+      "javascript regex",
+      "learn regex",
+      "regex tutorial",
+      "The Good, the Bad and the Greedy",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "The Good, the Bad and the Greedy"
+    ],
+    "video": "3Z8zMAkkC3s",
+    "published": "2026-12-10"
   },
+  "lesson": [
+    {
+      "label": "Greedy: to the last quote",
+      "code": [
+        "'she said \"reach\" and \"skyward\"'.match(/\".*\"/)[0]",
+        "// '\"reach\" and \"skyward\"'"
+      ]
+    },
+    {
+      "label": "Lazy: to the first quote it can",
+      "code": [
+        "'she said \"reach\" and \"skyward\"'.match(/\".*?\"/)[0]",
+        "// '\"reach\"'"
+      ]
+    }
+  ],
   "fps": 30,
   "tempo": 1.08,
   "tagline": "Learn regular expressions in a comic western. Free, in your browser.",
   "background": "games/greedy/assets/backgrounds/saloon.png",
   "endBackground": "games/greedy/assets/backgrounds/title.png",
-  "music": {"file": "games/greedy/assets/audio/music_showdown.ogg", "gain_db": -21},
+  "music": {
+    "file": "games/greedy/assets/audio/music_showdown.ogg",
+    "gain_db": -21
+  },
   "sfx": "games/greedy/assets/audio",
   "sfxFiles": {
     "card": "games/greedy/assets/audio/chip.wav",
@@ -27,62 +63,333 @@
     "shot": "games/greedy/assets/audio/shot.wav"
   },
   "cast": {
-    "sheriff": {"name": "Sheriff Exley", "sprite": "games/greedy/assets/sprites/sheriff.png", "voice": "brian"},
-    "kid": {"name": "The Lazy Kid", "sprite": "games/greedy/assets/sprites/kid.png", "voice": "roger"},
-    "dot": {"name": "Dot Starr", "sprite": "games/greedy/assets/sprites/dot.png", "voice": "laura"}
+    "sheriff": {
+      "name": "Sheriff Exley",
+      "sprite": "games/greedy/assets/sprites/sheriff.png",
+      "voice": "brian"
+    },
+    "kid": {
+      "name": "The Lazy Kid",
+      "sprite": "games/greedy/assets/sprites/kid.png",
+      "voice": "roger"
+    },
+    "dot": {
+      "name": "Dot Starr",
+      "sprite": "games/greedy/assets/sprites/dot.png",
+      "voice": "laura"
+    }
   },
-  "start": {"lineup": "quotes", "chips": []},
+  "start": {
+    "lineup": "quotes",
+    "chips": []
+  },
   "lineups": {
-    "quotes": {"label": "WITNESS STATEMENTS", "lines": [
-      {"text": "she said \"reach\" and \"skyward\"", "want": "\"reach\""},
-      {"text": "\"hands up\" then \"please\" I think", "want": "\"hands up\""},
-      {"text": "he hollered \"beans\" and ran", "want": "\"beans\""}
-    ]},
-    "tags": {"label": "DOT'S WEB PAGE", "lines": [
-      {"text": "<b>WANTED</b> Dot Starr", "want": "<b>"},
-      {"text": "<i>dead</i> or <i>alive</i>", "want": "<i>"},
-      {"text": "<br> reward: $500", "want": "<br>"}
-    ]}
+    "quotes": {
+      "label": "WITNESS STATEMENTS",
+      "lines": [
+        {
+          "text": "she said \"reach\" and \"skyward\"",
+          "want": "\"reach\""
+        },
+        {
+          "text": "\"hands up\" then \"please\" I think",
+          "want": "\"hands up\""
+        },
+        {
+          "text": "he hollered \"beans\" and ran",
+          "want": "\"beans\""
+        }
+      ]
+    },
+    "tags": {
+      "label": "DOT'S WEB PAGE",
+      "lines": [
+        {
+          "text": "<b>WANTED</b> Dot Starr",
+          "want": "<b>"
+        },
+        {
+          "text": "<i>dead</i> or <i>alive</i>",
+          "want": "<i>"
+        },
+        {
+          "text": "<br> reward: $500",
+          "want": "<br>"
+        }
+      ]
+    }
   },
-  "shows": {"quotes":{"\"":[[9,"\""],[0,"\""],[12,"\""]],"\".":[[9,"\"r"],[0,"\"h"],[12,"\"b"]],"\".*":[[9,"\"reach\" and \"skyward\""],[0,"\"hands up\" then \"please\" I think"],[12,"\"beans\" and ran"]],"\".*\"":[[9,"\"reach\" and \"skyward\""],[0,"\"hands up\" then \"please\""],[12,"\"beans\""]],"\".*?\"":[[9,"\"reach\""],[0,"\"hands up\""],[12,"\"beans\""]]},"tags":{"<.*>":[[0,"<b>WANTED</b>"],[0,"<i>dead</i> or <i>alive</i>"],[0,"<br>"]],"<.*?>":[[0,"<b>"],[0,"<i>"],[0,"<br>"]]}},
+  "shows": {
+    "quotes": {
+      "\"": [
+        [
+          9,
+          "\""
+        ],
+        [
+          0,
+          "\""
+        ],
+        [
+          12,
+          "\""
+        ]
+      ],
+      "\".": [
+        [
+          9,
+          "\"r"
+        ],
+        [
+          0,
+          "\"h"
+        ],
+        [
+          12,
+          "\"b"
+        ]
+      ],
+      "\".*": [
+        [
+          9,
+          "\"reach\" and \"skyward\""
+        ],
+        [
+          0,
+          "\"hands up\" then \"please\" I think"
+        ],
+        [
+          12,
+          "\"beans\" and ran"
+        ]
+      ],
+      "\".*\"": [
+        [
+          9,
+          "\"reach\" and \"skyward\""
+        ],
+        [
+          0,
+          "\"hands up\" then \"please\""
+        ],
+        [
+          12,
+          "\"beans\""
+        ]
+      ],
+      "\".*?\"": [
+        [
+          9,
+          "\"reach\""
+        ],
+        [
+          0,
+          "\"hands up\""
+        ],
+        [
+          12,
+          "\"beans\""
+        ]
+      ]
+    },
+    "tags": {
+      "<.*>": [
+        [
+          0,
+          "<b>WANTED</b>"
+        ],
+        [
+          0,
+          "<i>dead</i> or <i>alive</i>"
+        ],
+        [
+          0,
+          "<br>"
+        ]
+      ],
+      "<.*?>": [
+        [
+          0,
+          "<b>"
+        ],
+        [
+          0,
+          "<i>"
+        ],
+        [
+          0,
+          "<br>"
+        ]
+      ]
+    }
+  },
   "beats": [
-    {"who": "sheriff", "text": "Kid, the judge wants what each witness said. The first thing in quotes. No more.",
-     "say": "[calm, unhurried] Kid. The judge wants what each witness said. The first thing in quotes. [beat] No more."},
-    {"who": "kid", "text": "Easy. Quote, dot star, quote.",
-     "say": "[lazily] Easy. Quote. Dot star. Quote.",
-     "do": [{"at": 0.5, "kind": "chip", "chip": "\"", "sfx": "card"},
-            {"at": 1.3, "kind": "chip", "chip": ".", "sfx": "card"},
-            {"at": 1.9, "kind": "chip", "chip": "*", "sfx": "card"},
-            {"at": 2.45, "kind": "chip", "chip": "\"", "sfx": "card"},
-            {"at": "end+0.7", "stamp": "TOOK TOO MUCH", "ok": false, "check": "right", "sfx": "buzz"}],
-     "hold": 1.5},
-    {"who": "dot", "text": "Dot, as in any character. Star, as in as many as I please.",
-     "say": "[amused, purring] Dot, as in any character. Star, as in as many as I please.",
-     "do": [{"at": 0, "kind": "cue", "sfx": "sting"}]},
-    {"who": "dot", "text": "I run clear to the end of the line, then back up only as far as the last quote. Greedy.",
-     "say": "I run clear to the end of the line, [beat] then back up only as far as the last quote. [smugly] Greedy.",
-     "do": [{"at": 0.3, "kind": "ghost", "n": 1, "sfx": "erase"},
-            {"at": 2.9, "kind": "ghost", "n": 0, "sfx": "card"}],
-     "hold": 0.4},
-    {"who": "kid", "text": "Then hang a question mark on her star.",
-     "say": "[drawling] Then hang a question mark on her star.",
-     "do": [{"at": 1.5, "kind": "chip", "chip": "?", "index": 3, "sfx": "card"}]},
-    {"who": "kid", "text": "Lazy. Stops at the first quote it can. Like me.",
-     "say": "[satisfied] Lazy. Stops at the first quote it can. [yawns] Like me.",
-     "do": [{"at": 2.4, "stamp": "JUST RIGHT", "ok": true, "check": "right", "sfx": "win"}],
-     "hold": 0.3},
-    {"who": "dot", "text": "HTML, then. I take from the first bracket to the last.",
-     "say": "[sweetly] H T M L, then. [beat] I take from the first bracket to the last.",
-     "do": [{"at": 0.2, "kind": "lineup", "to": "tags", "chips": ["<", ".", "*", ">"], "sfx": "page"},
-            {"at": "end+0.2", "stamp": "TOOK TOO MUCH", "ok": false, "check": "right", "sfx": "buzz"}],
-     "hold": 1.2},
-    {"who": "kid", "text": "Question mark. One tag apiece.",
-     "say": "[lazily] Question mark. [beat] One tag apiece.",
-     "do": [{"at": 0.7, "kind": "chip", "chip": "?", "index": 3, "sfx": "card"},
-            {"at": "end+0.1", "stamp": "ONE TAG APIECE", "ok": true, "check": "right", "holds": true, "sfx": "win"}],
-     "hold": 1.0},
-    {"who": "sheriff", "text": "The Good, the Bad and the Greedy. Regular expressions, the western way. Free, in your browser.",
-     "do": [{"at": 0, "end": true, "sfx": "shot"}],
-     "hold": 0.9}
+    {
+      "who": "sheriff",
+      "text": "Kid, the judge wants what each witness said. The first thing in quotes. No more.",
+      "say": "[calm, unhurried] Kid. The judge wants what each witness said. The first thing in quotes. [beat] No more."
+    },
+    {
+      "who": "kid",
+      "text": "Easy. Quote, dot star, quote.",
+      "say": "[lazily] Easy. Quote. Dot star. Quote.",
+      "do": [
+        {
+          "at": 0.5,
+          "kind": "chip",
+          "chip": "\"",
+          "sfx": "card"
+        },
+        {
+          "at": 1.3,
+          "kind": "chip",
+          "chip": ".",
+          "sfx": "card"
+        },
+        {
+          "at": 1.9,
+          "kind": "chip",
+          "chip": "*",
+          "sfx": "card"
+        },
+        {
+          "at": 2.45,
+          "kind": "chip",
+          "chip": "\"",
+          "sfx": "card"
+        },
+        {
+          "at": "end+0.7",
+          "stamp": "TOOK TOO MUCH",
+          "ok": false,
+          "check": "right",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 1.5
+    },
+    {
+      "who": "dot",
+      "text": "Dot, as in any character. Star, as in as many as I please.",
+      "say": "[amused, purring] Dot, as in any character. Star, as in as many as I please.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "cue",
+          "sfx": "sting"
+        }
+      ]
+    },
+    {
+      "who": "dot",
+      "text": "I run clear to the end of the line, then back up only as far as the last quote. Greedy.",
+      "say": "I run clear to the end of the line, [beat] then back up only as far as the last quote. [smugly] Greedy.",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "ghost",
+          "n": 1,
+          "sfx": "erase"
+        },
+        {
+          "at": 2.9,
+          "kind": "ghost",
+          "n": 0,
+          "sfx": "card"
+        }
+      ],
+      "hold": 0.4
+    },
+    {
+      "who": "kid",
+      "text": "Then hang a question mark on her star.",
+      "say": "[drawling] Then hang a question mark on her star.",
+      "do": [
+        {
+          "at": 1.5,
+          "kind": "chip",
+          "chip": "?",
+          "index": 3,
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "kid",
+      "text": "Lazy. Stops at the first quote it can. Like me.",
+      "say": "[satisfied] Lazy. Stops at the first quote it can. [yawns] Like me.",
+      "do": [
+        {
+          "at": 2.4,
+          "stamp": "JUST RIGHT",
+          "ok": true,
+          "check": "right",
+          "sfx": "win"
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "dot",
+      "text": "HTML, then. I take from the first bracket to the last.",
+      "say": "[sweetly] H T M L, then. [beat] I take from the first bracket to the last.",
+      "do": [
+        {
+          "at": 0.2,
+          "kind": "lineup",
+          "to": "tags",
+          "chips": [
+            "<",
+            ".",
+            "*",
+            ">"
+          ],
+          "sfx": "page"
+        },
+        {
+          "at": "end+0.2",
+          "stamp": "TOOK TOO MUCH",
+          "ok": false,
+          "check": "right",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 1.2
+    },
+    {
+      "who": "kid",
+      "text": "Question mark. One tag apiece.",
+      "say": "[lazily] Question mark. [beat] One tag apiece.",
+      "do": [
+        {
+          "at": 0.7,
+          "kind": "chip",
+          "chip": "?",
+          "index": 3,
+          "sfx": "card"
+        },
+        {
+          "at": "end+0.1",
+          "stamp": "ONE TAG APIECE",
+          "ok": true,
+          "check": "right",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "sheriff",
+      "text": "The Good, the Bad and the Greedy. Regular expressions, the western way. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true,
+          "sfx": "shot"
+        }
+      ],
+      "hold": 0.9
+    }
   ]
 }

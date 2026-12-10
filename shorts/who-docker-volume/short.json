@@ -4,7 +4,7 @@
   "url": "dunderquest.com/who",
   "youtube": {
     "title": "Docker container data lost after rm? Keep it in a volume #docker",
-    "description": "Whatever a container writes inside itself goes when the container is removed; stopping or restarting it keeps it. A named volume lives outside the box: docker run --name brain -v notes:/notes busybox sh -c 'echo Kit is a friend > /notes/diary', then docker rm brain, and docker run --rm -v notes:/notes busybox cat /notes/diary still prints Kit is a friend.\n\nEvery command in the game answers the way the real Docker does: learn Docker and containers at https://dunderquest.com/who/ (free, in your browser, no sign-up).",
+    "description": "Whatever a container writes inside itself goes when the container is removed; stopping or restarting it keeps it. A named volume lives outside the box: write the note to /notes/diary in a container run with -v notes:/notes, then docker rm it, and docker run --rm -v notes:/notes busybox cat /notes/diary still prints Kit is a friend.\n\nEvery command in the game answers the way the real Docker does: learn Docker and containers at https://dunderquest.com/who/ (free, in your browser, no sign-up).",
     "tags": [
       "docker volume",
       "docker data lost",
@@ -23,8 +23,33 @@
       "Shorts",
       "Docker Who"
     ],
-    "video": ""
+    "video": "U1X-EIeqO5g",
+    "published": "2026-12-10"
   },
+  "lesson": [
+    {
+      "label": "Gone with the container",
+      "code": [
+        "docker run --name brain busybox \\",
+        "  sh -c 'echo Kit is a friend > /diary'",
+        "docker rm brain",
+        "docker run --rm busybox cat /diary",
+        "# cat: can't open '/diary': No such file or directory"
+      ]
+    },
+    {
+      "label": "Kept in a named volume",
+      "code": [
+        "docker run --name brain \\",
+        "  -v notes:/notes busybox \\",
+        "  sh -c 'echo Kit is a friend > /notes/diary'",
+        "docker rm brain",
+        "docker run --rm -v notes:/notes busybox \\",
+        "  cat /notes/diary",
+        "# Kit is a friend"
+      ]
+    }
+  ],
   "fps": 30,
   "tempo": 1.1,
   "tagline": "Learn Docker in a box that's bigger inside. Free, in your browser.",
