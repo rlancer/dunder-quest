@@ -120,9 +120,11 @@
       ]
     },
     "rule": [
-      "UNION     -- drops repeats",
-      "             (even in one table)",
-      "UNION ALL -- keeps every row"
+      "UNION",
+      "  -- drops repeats,",
+      "  -- even in one table",
+      "UNION ALL",
+      "  -- keeps every row"
     ],
     "printouts": {
       "trap": {

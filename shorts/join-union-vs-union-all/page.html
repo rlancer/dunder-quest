@@ -51,13 +51,13 @@
   .panel .head { height: 50px; line-height: 50px; padding: 0 18px; font-size: 30px; display: flex; justify-content: space-between; white-space: nowrap; }
 
   /* The Lieutenant's notebook: the question, in SQL. */
-  #query { top: 392px; height: 462px; background: var(--note);
-           background-image: repeating-linear-gradient(180deg, transparent 0 62px, var(--note-rule) 62px 64px); background-position: 0 64px; }
+  #query { top: 392px; height: 498px; background: var(--note);
+           background-image: repeating-linear-gradient(180deg, transparent 0 68px, var(--note-rule) 68px 70px); background-position: 0 64px; }
   #query .head { background: var(--cover); color: var(--cream); }
   #query .head .note { color: var(--raincoat); font-size: 26px; }
-  #code { position: relative; padding: 14px 26px; font-family: "VT323"; font-size: 72px; line-height: 64px; color: var(--note-ink); white-space: pre; }
-  #code .line { position: relative; height: 64px; }
-  #code.rule { font-size: 66px; padding-top: 78px; }
+  #code { position: relative; padding: 14px 26px; font-family: "VT323"; font-size: 86px; line-height: 70px; color: var(--note-ink); white-space: pre; }
+  #code .line { position: relative; height: 70px; }
+  #code.rule { font-size: 76px; padding-top: 42px; }
   #code.rule .cm { color: var(--note-ink); }
   #code .cm { color: #6d6a80; }
   #code .kw { color: var(--kw); }
@@ -70,19 +70,19 @@
   #code .cursor { display: inline-block; width: 30px; height: 56px; background: var(--note-ink); vertical-align: -8px; }
 
   /* Records' green-bar printout. */
-  #print { top: 874px; background: var(--bar-light); }
+  #print { top: 908px; background: var(--bar-light); }
   #print .head { background: #26302a; color: var(--cream); }
   #print .head .note { color: #a6d9ae; font-size: 26px; }
   .head .c { font-family: "VT323"; font-size: 42px; background: rgba(255, 255, 255, .14); padding: 0 6px; border-radius: 4px; }
-  #paper { padding: 8px 0 12px; font-family: "VT323"; font-size: 60px; line-height: 56px; color: var(--bar-ink); white-space: pre; }
-  #paper .row { position: relative; height: 56px; padding: 0 26px; display: flex; }
+  #paper { padding: 8px 0 12px; font-family: "VT323"; font-size: 66px; line-height: 58px; color: var(--bar-ink); white-space: pre; }
+  #paper .row { position: relative; height: 58px; padding: 0 26px; display: flex; }
   #paper .row:nth-child(odd) { background: var(--bar-green); }
   #paper .row.cols { color: var(--kw); background: transparent; border-bottom: 3px solid #7fa38a; height: 60px; margin-bottom: 2px; }
   #paper .cell { flex: none; }
   #paper .ledgers { display: flex; }
   #paper .ledger { flex: 1 1 0; }
   #paper .ledger + .ledger { border-left: 4px solid #7fa38a; }
-  #paper .row.tname { color: var(--bar-ink); background: #c4d9c8; font-size: 60px; }
+  #paper .row.tname { color: var(--bar-ink); background: #c4d9c8; }
   #paper .null { color: var(--fn); }
   #paper .row.struck { color: rgba(26, 43, 33, .38); }
   #paper .row.struck::after { content: ""; position: absolute; left: 18px; right: 18px; top: 28px; height: 5px; background: var(--red); }
@@ -240,8 +240,8 @@ function drawPrint(at) {
     // The two ledgers, side by side, as SQLite reads them back (verify.ts).
     const html = Object.entries(DB.ledgers).map(([name, L]) => {
       const widths = L.columns.map((c, j) => Math.max(c.length, ...L.rows.map((r) => String(r[j]).length)));
-      const cell = (v, j, extra = "") => `<span class="cell${extra}" style="width:${widths[j] * 27 + 22}px">${esc(v)}</span>`;
-      let h = `<div class="ledger"><div class="row tname"><span class="cell" style="width:${name.length * 27 + 22}px">${esc(name)}</span></div>`;
+      const cell = (v, j, extra = "") => `<span class="cell${extra}" style="width:${widths[j] * 29 + 22}px">${esc(v)}</span>`;
+      let h = `<div class="ledger"><div class="row tname"><span class="cell" style="width:${name.length * 29 + 22}px">${esc(name)}</span></div>`;
       h += `<div class="row cols">${L.columns.map((c, j) => cell(c, j)).join("")}</div>`;
       L.rows.forEach((r) => {
         const isSpot = spot && spot.names.includes(r[0]) && (!spot.table || spot.table === name);
@@ -252,7 +252,7 @@ function drawPrint(at) {
     $("paper").innerHTML = `<div class="ledgers">${html}</div>`;
     $("paper").className = dial ? "dim" : "";
     const rows = Math.max(...Object.values(DB.ledgers).map((L) => L.rows.length));
-    $("print").style.height = (50 + 8 + 56 + 62 + rows * 56 + 12 + 8) + "px";
+    $("print").style.height = (50 + 8 + 58 + 62 + rows * 58 + 12 + 8) + "px";
   } else {
     if (p.error !== undefined) {
       const lines = ["Error:", p.error];
@@ -261,7 +261,7 @@ function drawPrint(at) {
       $("print").style.height = (50 + 8 + lines.length * 56 + 12 + 8) + "px";
     } else {
     const widths = p.columns.map((c, j) => Math.max(c.length, ...p.rows.map((r) => (r[j] === null ? "NULL" : String(r[j])).length)));
-    const cell = (v, j, extra = "") => `<span class="cell${v === null ? " null" : ""}${extra}" style="width:${widths[j] * 28 + 30}px">${esc(v === null ? "NULL" : v)}</span>`;
+    const cell = (v, j, extra = "") => `<span class="cell${v === null ? " null" : ""}${extra}" style="width:${widths[j] * 29 + 30}px">${esc(v === null ? "NULL" : v)}</span>`;
     let html = `<div class="row cols">${p.columns.map((c, j) => cell(c, j)).join("")}</div>`;
     p.rows.slice(0, shown).forEach((r) => {
       const isSpot = spot && spot.names.includes(r[0]);
@@ -270,7 +270,7 @@ function drawPrint(at) {
     });
     $("paper").innerHTML = html;
     $("paper").className = dial ? "dim" : "";
-    $("print").style.height = (50 + 8 + 62 + p.rows.length * 56 + 12 + 8) + "px";
+    $("print").style.height = (50 + 8 + 62 + p.rows.length * 58 + 12 + 8) + "px";
     }
   }
   if (dial) {

@@ -241,7 +241,7 @@ function drawDock(at) {
     const newDiff = old && b.diff.length > old.diff.length;
     const mark = (pidOn && i < 2) || (exec && exec.s.exec === b.name);
     const pop = newDiff ? 0.6 + 0.4 * ease(since / 0.3) : (pidOn && i === 0 ? 1 + 0.12 * Math.sin(Math.min(1, (at - woof.t) / 0.6) * Math.PI) : 1);
-    html += `<div class="row${mark ? " mark" : ""}" style="top:${10 + i * ROW}px; opacity:${inP}; transform: translateX(${(1 - inP) * -80}px)">` +
+    html += `<div class="row${mark ? " mark" : ""}" style="top:${10 + i * ROW}px; opacity:${inP}; transform: translateX(${(1 - inP) * -12}px)">` +
       `<div class="icon${b.status === "Up" ? "" : " off"}"></div>` +
       `<div class="name">${esc(b.name)}</div>` +
       `<div class="line2"><span class="chip ${b.status === "Up" ? "up" : "exited"}">${esc(b.status)}</span>` +

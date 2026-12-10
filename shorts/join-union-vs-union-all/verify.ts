@@ -110,7 +110,7 @@ check(/TEMP B-TREE/.test(plan("UNION")), `SQLite's UNION plan has no temp B-tree
 check(!/TEMP B-TREE/.test(plan("UNION ALL")) && /UNION ALL/.test(plan("UNION ALL")), `SQLite's UNION ALL plan isn't a plain read: ${plan("UNION ALL")}`);
 
 // The rule card.
-check(same(D.rule, ["UNION     -- drops repeats", "             (even in one table)", "UNION ALL -- keeps every row"]), `the rule card says ${JSON.stringify(D.rule)}`);
+check(same(D.rule, ["UNION", "  -- drops repeats,", "  -- even in one table", "UNION ALL", "  -- keeps every row"]), `the rule card says ${JSON.stringify(D.rule)}`);
 
 // The lesson block and the description say the same as the notebook.
 check(same(short.lesson.map((l: any) => l.code), [D.queries.trap, D.queries.fix]), "the lesson's code isn't the Short's");
