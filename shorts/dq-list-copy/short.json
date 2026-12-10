@@ -134,8 +134,8 @@
   "beats": [
     {
       "who": "squire",
-      "text": "A spare pack for the quest. spare = pack.",
-      "say": "[cheerfully] A spare pack, for the quest! [beat] Spare equals pack.",
+      "text": "Packing a second one for the quest. spare = pack.",
+      "say": "[cheerfully] Packing a second one, for the quest! [beat] Spare equals pack.",
       "do": [
         { "at": "end-0.9", "kind": "mark", "text": "spare = pack", "dur": 1.6 }
       ]

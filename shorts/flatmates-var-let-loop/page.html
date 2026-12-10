@@ -19,6 +19,8 @@
 -->
 <style>
   @font-face { font-family: "Pixelify"; src: url("../../games/flatmates/assets/fonts/PixelifySans.ttf"); font-weight: 400 700; }
+  /* Captions: Libre Franklin (OFL), because Pixelify's capitals misread (C as O, B as 8). */
+  @font-face { font-family: "Franklin"; src: url("../../games/curb/assets/fonts/LibreFranklin.ttf"); font-weight: 100 900; }
   @font-face { font-family: "VT323"; src: url("../../games/flatmates/assets/fonts/VT323.ttf"); }
   :root {
     /* games/flatmates/core/palette.gd */
@@ -94,7 +96,7 @@
   #name { position: absolute; left: -5px; top: -50px; height: 46px; line-height: 48px; padding: 0 16px; color: var(--ink);
           font-family: "VT323"; font-size: 44px; border: 5px solid #000; border-bottom: none; }
   #words { position: absolute; left: 180px; top: 10px; right: 18px; bottom: 10px; display: flex; align-items: center;
-           font-family: "Pixelify"; font-weight: 700; font-size: 48px; line-height: 58px; color: #fff; }
+           font-family: "Franklin"; font-weight: 800; font-size: 48px; line-height: 58px; color: #fff; }
   #words .w.now { color: var(--js); }
   /* A code word in a caption: the code font, a size up, on a chip. */
   #words .w.code { font-family: "VT323"; font-weight: 400; font-size: 64px; color: var(--str); background: #33384f; border-radius: 6px; padding: 0 8px; }
@@ -214,6 +216,7 @@ async function setup(tl) {
   await document.fonts.load('700 48px "Pixelify"');
   await document.fonts.load('400 44px "Pixelify"');
   await document.fonts.load('58px "VT323"');
+  await document.fonts.load('800 48px "Franklin"');
   await document.fonts.ready;
   await Promise.all([...document.images].map((i) => i.decode().catch(() => null)));
   for (const name of Object.keys(tl.short.programs)) { $("code").innerHTML = codeHtml(tl.short.programs[name].code.join("\n"), -1, -1, false); fits($("code"), "editor: " + name); }
