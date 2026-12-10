@@ -55,8 +55,8 @@
   #world { position: absolute; left: 0; top: 0; width: 1008px; height: 300px; transform-origin: 170px 220px; }
   #bg { position: absolute; width: 2400px; height: 1350px; }
   .actor { position: absolute; width: 120px; height: 240px; background-repeat: no-repeat; background-size: 720px 240px; image-rendering: pixelated; }
-  .hi { position: absolute; padding: 0 12px; height: 44px; line-height: 44px; background: var(--paper); color: var(--ink); border: 4px solid #000;
-        font-family: "VT323"; font-size: 38px; white-space: nowrap; opacity: 0; transform: translateX(-50%); }
+  .hi { position: absolute; padding: 0 8px; height: 40px; line-height: 36px; background: var(--paper); color: var(--ink); border: 4px solid #000;
+        font-family: "VT323"; font-size: 32px; white-space: nowrap; opacity: 0; transform: translateX(-50%); }
   #sepia { position: absolute; inset: 0; background: rgba(199, 158, 107, .38); mix-blend-mode: multiply; opacity: 0; }
   #place { position: absolute; left: 12px; top: 10px; padding: 2px 12px; background: rgba(0,0,0,.6); font-family: "Pixelify"; font-size: 26px; color: var(--paper); text-shadow: 0 3px 0 #000; }
   #closeup { position: absolute; left: 30px; top: 20px; width: 260px; height: 260px; border: 6px solid var(--paper); box-shadow: 0 10px 0 rgba(0,0,0,.5);
@@ -219,7 +219,8 @@ function stateAt(at) {
               diagAt: null, closedAt: null, point: false, mark: -1, markAt: -1, printed: [], freezeAt: null, interruptAt: null };
   for (const a of TL.actions) {
     if (a.t > at) break;
-    if (a.kind === "type") s.typed[a.line] = a.t;
+    if (a.kind === "type") { s.typed[a.line] = a.t; s.mark = -1; }
+    if (a.kind === "rehearse") { s.mark = -1; }
     if (a.kind === "rehearse") { s.rehearse = a.line; s.rehearseAt = a.t; if (s.sepiaAt === null) s.sepiaAt = a.t; }
     if (a.kind === "interrupt") { s.diagAt = a.t; s.interruptAt = a.t; }
     if (a.kind === "point") s.point = true;
