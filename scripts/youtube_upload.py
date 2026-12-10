@@ -11,15 +11,15 @@ through the YouTube Data API v3, from a terminal: the video, its thumbnail
     mise exec -- python scripts/youtube_upload.py grid-center-a-div --update
 
 Run from the repo root. The name is a game's folder under games/ or a
-Short's under content/shorts/<game>/.
+Short's under content/shorts/<topic>/.
 
 A trailer's title, description, tags and playlist are the ones on
 /brand/youtube/: the script builds the site to a scratch folder with bun and
 reads brand/youtube/uploads.json from it (or give --site with a built site).
 The video and thumbnail are the game's trailer/out/ files, named in that
-JSON. A Short's form is the "youtube" block of its content/shorts/<game>/<short>/short.json
+JSON. A Short's form is the "youtube" block of its content/shorts/<topic>/<short>/short.json
 (title, description, tags, playlists), and its video is the render,
-content/shorts/<game>/<short>/out/<short>.mp4; the script checks it's vertical and three
+content/shorts/<topic>/<short>/out/<short>.mp4; the script checks it's vertical and three
 minutes or less, so YouTube makes it a Short. A Short has no thumbnail of
 its own. --video and --thumbnail point elsewhere.
 
@@ -79,7 +79,7 @@ TRAILERS_PLAYLIST = "Trailers"
 
 
 def load_short(name: str) -> dict | None:
-    # A Short's folder is content/shorts/<game>/<name>/, whichever game it's under.
+    # A Short's folder is content/shorts/<topic>/<name>/, whichever topic it's under.
     found = sorted((ROOT / "content" / "shorts").glob(f"*/{name}/short.json"))
     if not found:
         return None
@@ -352,7 +352,7 @@ def change_existing(form: dict, args) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("name", help="a game's folder under games/ (its trailer), e.g. who, "
-                    "or a Short's under content/shorts/<game>/, e.g. grid-center-a-div")
+                    "or a Short's under content/shorts/<topic>/, e.g. grid-center-a-div")
     ap.add_argument("--site", help="a site already built with bun site/build.ts")
     ap.add_argument("--video", help="the video file (default: a trailer's 4K master named on "
                     "/brand/youtube/, a Short's render in its out/)")

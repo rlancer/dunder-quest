@@ -2,7 +2,7 @@
 
 Short, vertical lessons that bring people to the games. Each one teaches one thing a programmer can use the same day, in under a minute, with the games' own characters, art, voices and sound, and ends on the game that teaches the rest. The first is **How to center a div** (`grid/grid-center-a-div/`), for Grid Designs.
 
-Each Short is a folder in its game's folder, `content/shorts/<game>/<short>/` (the game's key, as in `games/<game>/`), named with the game's `shorts` prefix from its `game.json` (`dq-`, `join-`, otherwise the key). The tools take just the Short's name and find it: `python3 content/shorts/voice.py grid-center-a-div`. `bun scripts/status.ts` says where every game and Short stands: which are public, which are due their numbers, and the numbers so far. It started in December 2026, when Rob asked to explore Shorts as a marketing strategy, with the hope that some go viral. A lesson doesn't have to come from the game, but this one does: centring a box is Build 3's first room, and Hugh already says in the game that it takes two lines.
+Each Short is a folder in its topic's folder, `content/shorts/<topic>/<short>/` (what it teaches, a key of `content/topics.json`: `sql`, `css`), named with the `shorts` prefix from the `game.json` of the game whose cast acts it (`dq-`, `join-`, otherwise the game's key; its `short.json` names that game). A Short can teach something beside its game's curriculum; it goes under the topic it teaches. The tools take just the Short's name and find it: `python3 content/shorts/voice.py grid-center-a-div`. `bun scripts/status.ts` says where every game and Short stands: which are public, which are due their numbers, and the numbers so far. It started in December 2026, when Rob asked to explore Shorts as a marketing strategy, with the hope that some go viral. A lesson doesn't have to come from the game, but this one does: centring a box is Build 3's first room, and Hugh already says in the game that it takes two lines.
 
 ## The process, from idea to public
 
@@ -51,9 +51,9 @@ The first queue (one per game) was all made on 10 December 2026, the second, thi
 Run from the repo root. Python is plain `python3` in a cloud session (or `mise exec -- python`); the renderer runs on Bun with Playwright's Chromium, which a cloud session has installed globally (hence `NODE_PATH`).
 
 ```sh
-python3 content/shorts/voice.py grid-center-a-div                                       # the voices -> content/shorts/<game>/<short>/voice/ (OpenRouter, key in .env)
+python3 content/shorts/voice.py grid-center-a-div                                       # the voices -> content/shorts/<topic>/<short>/voice/ (OpenRouter, key in .env)
 NODE_PATH=$(npm root -g) bun content/shorts/render.ts grid-center-a-div --stills        # check: a contact sheet, a frame at the end of every line
-NODE_PATH=$(npm root -g) bun content/shorts/render.ts grid-center-a-div                 # -> content/shorts/<game>/<short>/out/<short>.mp4 (about two minutes)
+NODE_PATH=$(npm root -g) bun content/shorts/render.ts grid-center-a-div                 # -> content/shorts/<topic>/<short>/out/<short>.mp4 (about two minutes)
 ```
 
 `--at 3.2 11.9` renders just those frames; `--audio-only` mixes the sound again onto the last render's picture.

@@ -10,7 +10,7 @@ Read the root [AGENTS.md](../../AGENTS.md) first: how to finish a change (PR, au
 | Page | `/lieutenant/` |
 | Game | `/lieutenant/play/` |
 | Checks | `bash games/lieutenant/tests/check.sh` (CI's `check (lieutenant)`) |
-| Shorts | `content/shorts/lieutenant/` (named `join-*`) |
+| Shorts | `content/shorts/sql/` (named `join-*`) |
 
 ## What it is, and its rules
 

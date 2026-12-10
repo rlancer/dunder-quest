@@ -4,7 +4,7 @@
 import { gameIcon, gamePage } from "../static/social/bar.ts";
 import { clubJoinHtml } from "../static/social/club_button.ts";
 import { GAMES, RELEASED, isNew, type GameKey } from "../static/social/games.ts";
-import { QUIZ_NAMES } from "../../content/quiz/quiz.ts";
+import { quizWord } from "../../content/quiz/quiz.ts";
 import { type Post } from "../../deploy/src/post.ts";
 import { CHANNEL, CURB, FLATMATES, LIEUTENANT, PRINCE, QUEST, QUEST_PAGE, SITE_PAGE, WORDMARK, esc, page, resumePanel, topic, trailerPlayer } from "../lib.ts";
 import { postCard } from "./blog.ts";
@@ -105,7 +105,7 @@ export function buildSplash(posts: Post[], prefix = ""): string {
   // The subjects lead to their quizzes, oldest game first, like /quiz/.
   const quizzes = allQuizzes();
   const chips = quizzes.map((quiz) =>
-    `<li><a href="${prefix}quiz/${quizSlug(quiz)}/" style="--accent:${GAMES[quiz.game].accent}">${esc(QUIZ_NAMES[quiz.game])}</a></li>`).join("");
+    `<li><a href="${prefix}quiz/${quizSlug(quiz)}/" style="--accent:${GAMES[quiz.game].accent}">${esc(quizWord(quiz))}</a></li>`).join("");
   const shorts = allShorts();
   // The newest four, one a game, so the band shows four subjects.
   const picked = shorts.filter((s, i) => shorts.findIndex((t) => t.game === s.game) === i).slice(0, 4);

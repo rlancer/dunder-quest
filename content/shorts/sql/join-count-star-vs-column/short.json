@@ -1,0 +1,429 @@
+{
+  "title": "SQL COUNT(*) vs COUNT(column)",
+  "game": "lieutenant",
+  "url": "dunderquest.com/lieutenant",
+  "youtube": {
+    "title": "SQL COUNT(*) vs COUNT(column): why your count is wrong #sql",
+    "description": "Counting with a LEFT JOIN and GROUP BY, a row with nothing to join comes out as 1, not 0. The LEFT JOIN keeps it as one row of NULLs, and COUNT(*) counts rows. Count a column from the right-hand table instead: COUNT(column) counts only the values that aren't NULL, so it's 0. (COUNT(DISTINCT column) counts the different non-NULL values.)\n\nSays 1 for a suspect who made no calls:\nSELECT name, COUNT(*)\nFROM suspects\nLEFT JOIN calls\n  ON caller = name\nGROUP BY name;\n\nSays 0:\nSELECT name, COUNT(calls.id)\nFROM suspects\nLEFT JOIN calls\n  ON caller = name\nGROUP BY name;\n\nEvery query in the game runs as real SQL: learn SQL by solving murders in Just One More JOIN at https://dunderquest.com/lieutenant/ (free, in your browser, no sign-up).",
+    "tags": [
+      "sql count",
+      "count(*) vs count(column)",
+      "sql count null",
+      "sql count returns 1 instead of 0",
+      "left join count",
+      "sql group by count",
+      "count distinct",
+      "sql null",
+      "sqlite",
+      "learn sql",
+      "sql tutorial",
+      "Just One More JOIN",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Just One More JOIN"
+    ],
+    "video": "oJzW3p4E3ww",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "Counts 1 for nobody",
+      "code": [
+        "SELECT name, COUNT(*)",
+        "FROM suspects",
+        "LEFT JOIN calls",
+        "  ON caller = name",
+        "GROUP BY name;"
+      ]
+    },
+    {
+      "label": "Counts 0",
+      "code": [
+        "SELECT name, COUNT(calls.id)",
+        "FROM suspects",
+        "LEFT JOIN calls",
+        "  ON caller = name",
+        "GROUP BY name;"
+      ]
+    },
+    {
+      "label": "The rule",
+      "code": [
+        "COUNT(*)            -- rows",
+        "COUNT(col)          -- not NULL",
+        "COUNT(DISTINCT col) -- different"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "He knows who did it. He needs a query that proves it. Learn SQL, free, in your browser.",
+  "background": "games/lieutenant/assets/backgrounds/office.png",
+  "endBackground": "games/lieutenant/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/lieutenant/assets/audio/music_case.ogg",
+    "gain_db": -20
+  },
+  "sfx": "games/lieutenant/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/lieutenant/assets/audio/bump.wav",
+    "win": "games/lieutenant/assets/audio/ding.wav",
+    "applause": "games/lieutenant/assets/audio/ding.wav"
+  },
+  "cast": {
+    "lt": {
+      "name": "Lt. Colonna",
+      "sprite": "games/lieutenant/assets/sprites/lt.png",
+      "voice": "chris",
+      "face": [
+        15,
+        12,
+        38
+      ]
+    },
+    "sloane": {
+      "name": "Mrs. Sloane",
+      "sprite": "games/lieutenant/assets/sprites/sloane.png",
+      "voice": "matilda",
+      "face": [
+        13,
+        11,
+        38
+      ]
+    },
+    "doris": {
+      "name": "Doris, Records",
+      "sprite": "content/shorts/sql/join-count-star-vs-column/phone.svg",
+      "voice": "sarah",
+      "phone": true
+    },
+    "null": {
+      "name": "Null",
+      "sprite": "games/lieutenant/assets/sprites/null.png"
+    }
+  },
+  "db": {
+    "setup": [
+      "CREATE TABLE suspects (name TEXT)",
+      "INSERT INTO suspects VALUES ('Voss'), ('Bannister'), ('Brandt'), ('Sloane'), ('Harrow')",
+      "CREATE TABLE calls (id INTEGER, caller TEXT)",
+      "INSERT INTO calls VALUES (101, 'Voss'), (102, 'Bannister'), (103, 'Voss'), (104, 'Brandt'), (105, 'Harrow')"
+    ],
+    "suspect": "Sloane",
+    "queries": {
+      "trap": [
+        "SELECT name, COUNT(*)",
+        "FROM suspects",
+        "LEFT JOIN calls",
+        "  ON caller = name",
+        "GROUP BY name;"
+      ],
+      "fix": [
+        "SELECT name, COUNT(calls.id)",
+        "FROM suspects",
+        "LEFT JOIN calls",
+        "  ON caller = name",
+        "GROUP BY name;"
+      ]
+    },
+    "joined": "SELECT name, calls.id AS \"calls.id\" FROM suspects LEFT JOIN calls ON caller = name ORDER BY name, calls.id",
+    "rule": [
+      "COUNT(*)            -- rows",
+      "COUNT(col)          -- not NULL",
+      "COUNT(DISTINCT col) -- different"
+    ],
+    "truth": "SELECT caller, COUNT(*) FROM calls GROUP BY caller",
+    "probe": "SELECT COUNT(*), COUNT(caller), COUNT(DISTINCT caller) FROM suspects LEFT JOIN calls ON caller = name",
+    "printouts": {
+      "trap": {
+        "label": "Records reads back",
+        "columns": [
+          "name",
+          "COUNT(*)"
+        ],
+        "rows": [
+          [
+            "Bannister",
+            1
+          ],
+          [
+            "Brandt",
+            1
+          ],
+          [
+            "Harrow",
+            1
+          ],
+          [
+            "Sloane",
+            1
+          ],
+          [
+            "Voss",
+            2
+          ]
+        ]
+      },
+      "joined": {
+        "label": "the join, before GROUP BY",
+        "columns": [
+          "name",
+          "calls.id"
+        ],
+        "rows": [
+          [
+            "Bannister",
+            102
+          ],
+          [
+            "Brandt",
+            104
+          ],
+          [
+            "Harrow",
+            105
+          ],
+          [
+            "Sloane",
+            null
+          ],
+          [
+            "Voss",
+            101
+          ],
+          [
+            "Voss",
+            103
+          ]
+        ]
+      },
+      "fix": {
+        "label": "Records reads back",
+        "columns": [
+          "name",
+          "COUNT(calls.id)"
+        ],
+        "rows": [
+          [
+            "Bannister",
+            1
+          ],
+          [
+            "Brandt",
+            1
+          ],
+          [
+            "Harrow",
+            1
+          ],
+          [
+            "Sloane",
+            0
+          ],
+          [
+            "Voss",
+            2
+          ]
+        ]
+      }
+    },
+    "calls": {
+      "Voss": 2,
+      "Bannister": 1,
+      "Brandt": 1,
+      "Sloane": 0,
+      "Harrow": 1
+    }
+  },
+  "beats": [
+    {
+      "who": "sloane",
+      "text": "I was on the phone to him at nine, Lieutenant. All night.",
+      "say": "[smugly] I was on the phone to him at nine, Lieutenant. All night."
+    },
+    {
+      "who": "lt",
+      "text": "Yes, ma'am. Records? Calls to his line, for every suspect.",
+      "say": "[politely] Yes, ma'am. Records? Calls to his line, for every suspect.",
+      "do": [
+        {
+          "at": "end+0.05",
+          "kind": "dial",
+          "sfx": "dial"
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "doris",
+      "text": "Records. 5 rows, Lieutenant.",
+      "say": "Records. Five rows, Lieutenant.",
+      "clip": "content/shorts/sql/join-count-star-vs-column/phone/doris_trap.ogg",
+      "do": [
+        {
+          "at": 0,
+          "kind": "print",
+          "set": "trap",
+          "sfx": "teletype"
+        }
+      ],
+      "hold": 0.2
+    },
+    {
+      "who": "sloane",
+      "text": "There. 1 call. Mine.",
+      "say": "[smugly] There. One call. Mine.",
+      "do": [
+        {
+          "at": 0.4,
+          "kind": "spot",
+          "names": [
+            "Sloane"
+          ],
+          "cell": 1
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Oh, I see a 1. But the phone log hasn't got one call from you, ma'am.",
+      "say": "[thinking aloud] Oh, I see a one. But the phone log hasn't got one call from you, ma'am.",
+      "do": [
+        {
+          "at": "end+0.1",
+          "stamp": "WRONG COUNT",
+          "ok": false,
+          "check": "countsRight"
+        }
+      ],
+      "hold": 0.6
+    },
+    {
+      "who": "lt",
+      "text": "Here's the join, before the GROUP BY. Your row: no call. Just NULL.",
+      "say": "Here's the join, before the group by. [beat] Your row: no call. Just null.",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "print",
+          "set": "joined",
+          "sfx": "teletype"
+        },
+        {
+          "at": "end-1.0",
+          "kind": "spot",
+          "names": [
+            "Sloane"
+          ],
+          "cell": 1
+        }
+      ],
+      "hold": 0.2
+    },
+    {
+      "who": "lt",
+      "text": "The LEFT JOIN keeps you anyway, as one row. And COUNT(*) counts rows. So: 1.",
+      "say": "[thinking aloud] The left join keeps you anyway, as one row. And count star counts rows. [beat] So... one.",
+      "do": [
+        {
+          "at": "end-2.2",
+          "kind": "blame",
+          "line": 0,
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "lt",
+      "text": "So count a column from the calls table. COUNT(calls.id) skips the NULLs.",
+      "say": "So count a column from the calls table. Count calls dot I D skips the nulls.",
+      "do": [
+        {
+          "at": 0.5,
+          "kind": "query",
+          "set": "fix",
+          "edit": true,
+          "sfx": "page"
+        },
+        {
+          "at": "end+0.05",
+          "kind": "dial",
+          "sfx": "dial"
+        }
+      ],
+      "hold": 0.35
+    },
+    {
+      "who": "doris",
+      "text": "Records. 5 rows, Lieutenant.",
+      "say": "Records. Five rows, Lieutenant.",
+      "clip": "content/shorts/sql/join-count-star-vs-column/phone/doris_fix.ogg",
+      "do": [
+        {
+          "at": 0,
+          "kind": "print",
+          "set": "fix",
+          "sfx": "teletype"
+        },
+        {
+          "at": "end+0.15",
+          "stamp": "RIGHT COUNT",
+          "ok": true,
+          "holds": true,
+          "check": "countsRight",
+          "sfx": "win"
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "lt",
+      "text": "0 calls, ma'am. You never phoned him at all.",
+      "say": "[gently] Zero calls, ma'am. [beat] You never phoned him at all.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "spot",
+          "names": [
+            "Sloane"
+          ],
+          "cell": 1
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "lt",
+      "text": "COUNT(*) counts rows. COUNT(column) skips the NULLs. COUNT(DISTINCT column) counts the different ones.",
+      "say": "Count star counts rows. Count of a column skips the nulls. Count distinct counts the different ones.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "query",
+          "set": "rule",
+          "sfx": "page"
+        },
+        {
+          "at": 1.0,
+          "kind": "dog",
+          "dur": 3.4
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "lt",
+      "text": "Just One More JOIN. Every query is real SQL. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.7
+    }
+  ]
+}

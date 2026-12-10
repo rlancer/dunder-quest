@@ -6,24 +6,25 @@ import { gamePage } from "../static/social/bar.ts";
 import { GAMES, type GameKey } from "../static/social/games.ts";
 import { longDate } from "../../deploy/src/post.ts";
 import { CHANNEL, Json, ROOT, SITE_PAGE, SITE_URL, esc, page, read } from "../lib.ts";
+import { type TopicKey, isTopic } from "../../content/topics.ts";
 
-/** A YouTube Short, from its content/shorts/<game>/<name>/short.json (content/shorts/README.md). */
+/** A YouTube Short, from its content/shorts/<topic>/<name>/short.json (content/shorts/README.md). `game` is whose cast acts it. */
 export type Short = {
-  name: string; game: GameKey; title: string; lesson: string; video: string; published: string; background: string;
+  name: string; topic: TopicKey; game: GameKey; title: string; lesson: string; video: string; published: string; background: string;
   code: { label: string; code: string[] }[]; script: { who: string; text: string }[];
 };
 
 export const SHORTS_DESC = "One-minute programming lessons from the Dunder Quest games: the trap first, then the fix, shown working, with the code and every word that's said.";
 
-/** Where the Shorts are: content/shorts/<game>/<name>/, a folder per game. */
+/** Where the Shorts are: content/shorts/<topic>/<name>/, a folder per topic (content/topics.json). */
 export const SHORTS = join(ROOT, "content", "shorts");
 
-/** Every Short's folder, by name (each game's Shorts are in a folder of its own, named for the game's key). */
-export function shortFolders(): { game: string; name: string }[] {
-  const all: { game: string; name: string }[] = [];
-  for (const game of readdirSync(SHORTS)) {
-    if (!statSync(join(SHORTS, game)).isDirectory()) continue;
-    for (const name of readdirSync(join(SHORTS, game))) all.push({ game, name });
+/** Every Short's folder, by name (each topic's Shorts are in a folder of its own, named for the topic's key). */
+export function shortFolders(): { topic: string; name: string }[] {
+  const all: { topic: string; name: string }[] = [];
+  for (const topic of readdirSync(SHORTS)) {
+    if (!statSync(join(SHORTS, topic)).isDirectory()) continue;
+    for (const name of readdirSync(join(SHORTS, topic))) all.push({ topic, name });
   }
   return all.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
 }
@@ -31,12 +32,12 @@ export function shortFolders(): { game: string; name: string }[] {
 /** Every Short that's public on YouTube, newest first: one with a video ID and the date it went public (`youtube.published`, which `--publish` writes). */
 export function loadShorts(): Short[] {
   const shorts: Short[] = [];
-  for (const { game, name } of shortFolders()) {
-    const file = join(SHORTS, game, name, "short.json");
+  for (const { topic, name } of shortFolders()) {
+    const file = join(SHORTS, topic, name, "short.json");
     if (!existsSync(file)) continue;
     const data = JSON.parse(read(file));
-    const where = `content/shorts/${game}/${name}/short.json`;
-    if (data.game !== game) throw new Error(`${where}: "game" is ${data.game}, but it's in ${game}'s folder`);
+    const where = `content/shorts/${topic}/${name}/short.json`;
+    if (!isTopic(topic)) throw new Error(`${where}: ${topic} isn't a topic in content/topics.json`);
     const yt = data.youtube ?? {};
     if (!yt.video || !yt.published) continue;
     if (!(data.game in GAMES)) throw new Error(`${where}: "game" ${data.game} isn't in games.ts`);
@@ -63,7 +64,7 @@ export function loadShorts(): Short[] {
       }
     }
     shorts.push({
-      name, game: data.game, video: yt.video, published: yt.published, background: data.background,
+      name, topic, game: data.game, video: yt.video, published: yt.published, background: data.background,
       title: yt.title.replace(/\s*#\w+/g, "").trim(),
       lesson: yt.description.split("\n\n")[0],
       code: data.lesson,

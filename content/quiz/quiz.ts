@@ -1,6 +1,7 @@
-// The quizzes at /quiz/: ten questions on each game's subject, asked by one
-// of its characters, with a score to share. One file per game,
-// content/quiz/<game>.json, keyed like games.ts. site/build.ts draws the pages
+// The quizzes at /quiz/: ten questions on each topic, asked by one of the
+// characters of a game that teaches it, with a score to share. One file per
+// topic, content/quiz/<topic>.json, keyed like content/topics.json (the key is
+// the quiz's address, /quiz/<topic>/). site/build.ts draws the pages
 // and the share cards from them, and content/quiz/verify.ts holds every answer
 // to the real tool (python3, node, rustc, git, SQLite, bash, a real HTTP
 // server and fetch, Docker, Chrome), so no quiz ever marks a wrong answer
@@ -9,7 +10,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { GAMES, RELEASED, type GameKey } from "../../site/static/social/games.ts";
-import { TOPICS, type TopicKey } from "../topics.ts";
+import { TOPICS, type TopicKey, isTopic } from "../topics.ts";
 
 export const QUIZ_DIR = dirname(Bun.fileURLToPath(import.meta.url));
 
@@ -49,6 +50,9 @@ export type Question = {
 export type Rank = { min: number; title: string; line: string };
 
 export type Quiz = {
+  /** Its topic, from its file's name (content/quiz/<topic>.json): its address, /quiz/<topic>/. */
+  key: TopicKey;
+  /** The game whose cast asks it, which must teach its topic. */
   game: GameKey;
   /** "The Rust quiz". */
   title: string;
@@ -68,10 +72,10 @@ export type Quiz = {
   questions: Question[];
 };
 
-/** Every quiz, in the order the games came out. */
+/** Every quiz, in the order their hosts' games came out. */
 export function loadQuizzes(): Quiz[] {
   const files = readdirSync(QUIZ_DIR).filter((f) => f.endsWith(".json"));
-  const quizzes = files.map((f) => checkQuiz(JSON.parse(readFileSync(join(QUIZ_DIR, f), "utf8")), f));
+  const quizzes = files.map((f) => checkQuiz({ ...JSON.parse(readFileSync(join(QUIZ_DIR, f), "utf8")), key: f.replace(/\.json$/, "") }, f));
   return quizzes.sort((a, b) => RELEASED.indexOf(a.game) - RELEASED.indexOf(b.game));
 }
 
@@ -85,7 +89,8 @@ export function checkQuiz(quiz: Quiz, file: string): Quiz {
   const where = `content/quiz/${file}`;
   const fail = (why: string) => { throw new Error(`${where}: ${why}`); };
   if (!(quiz.game in GAMES)) fail(`"game" ${quiz.game} isn't in games.ts`);
-  if (file !== `${quiz.game}.json`) fail(`should be named ${quiz.game}.json`);
+  if (!isTopic(quiz.key)) fail(`should be named for a topic in content/topics.json, like sql.json`);
+  if (GAMES[quiz.game].topic !== quiz.key) fail(`is asked by ${quiz.game}'s cast, but that game teaches ${GAMES[quiz.game].topic}`);
   if (!TOOLS.includes(quiz.tool)) fail(`"tool" should be one of ${TOOLS.join(", ")}`);
   for (const key of ["title", "topic", "lang", "blurb"] as const) if (!quiz[key]) fail(`needs a "${key}"`);
   if (!quiz.host?.name || !quiz.host?.img) fail(`needs a "host" with a name and an img`);
@@ -113,8 +118,5 @@ export function checkQuiz(quiz: Quiz, file: string): Quiz {
   return quiz;
 }
 
-/** Each quiz's address under /quiz/: its game's topic (game.json's `topic`, a key of content/topics.json). */
-export const QUIZ_SLUGS = Object.fromEntries(RELEASED.map((key) => [key, GAMES[key].topic])) as Record<GameKey, string>;
-
-/** Each quiz's subject in a word, for /quiz/'s card (the topic's `word`). */
-export const QUIZ_NAMES = Object.fromEntries(RELEASED.map((key) => [key, TOPICS[GAMES[key].topic as TopicKey].word])) as Record<GameKey, string>;
+/** A quiz's subject in a word, for /quiz/'s card and the home page's chips (the topic's `word`). */
+export const quizWord = (quiz: Quiz) => TOPICS[quiz.key].word;

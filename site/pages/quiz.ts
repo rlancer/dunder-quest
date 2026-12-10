@@ -5,10 +5,10 @@ import { gamePage } from "../static/social/bar.ts";
 import { GAMES, type GameKey } from "../static/social/games.ts";
 import { Pixels } from "../../deploy/src/png.ts";
 import { THEMES } from "../../deploy/src/cards.ts";
-import { QUESTIONS, QUIZ_NAMES, QUIZ_SLUGS, type Quiz, loadQuizzes, rankFor } from "../../content/quiz/quiz.ts";
+import { QUESTIONS, type Quiz, loadQuizzes, quizWord, rankFor } from "../../content/quiz/quiz.ts";
 import { SITE_PAGE, esc, page, topic } from "../lib.ts";
 
-// The quizzes (content/quiz/<game>.json; content/quiz/quiz.ts says what's in one
+// The quizzes (content/quiz/<topic>.json; content/quiz/quiz.ts says what's in one
 // and content/quiz/verify.ts holds every answer to the real tool). /quiz/ lists
 // them, /quiz/<slug>/ is one quiz, played by static/quiz.ts, and
 // /quiz/<slug>/<score>/ is the page a shared score links to, with a card of
@@ -17,7 +17,7 @@ import { SITE_PAGE, esc, page, topic } from "../lib.ts";
 export const QUIZ_DESC = "Ten-question quizzes on Python, JavaScript, Rust, Git, SQL, regex, the shell, HTTP, Docker and CSS, asked by the characters of the Dunder Quest games. Every answer is checked by running it.";
 export let quizzesRead: Quiz[] | undefined;
 export const allQuizzes = (): Quiz[] => (quizzesRead ??= loadQuizzes());
-export const quizSlug = (quiz: Quiz) => QUIZ_SLUGS[quiz.game];
+export const quizSlug = (quiz: Quiz) => quiz.key;
 /** "Python", "the shell": what the quiz asks about, mid-sentence. */
 export const quizTopic = (quiz: Quiz) => quiz.topic;
 /** What the real tool is called in "every answer was checked by running it in ...". */
@@ -59,10 +59,10 @@ export async function quizPng(quiz: Quiz, score: number | null): Promise<Uint8Ar
   return p.png(2);
 }
 
-/** "Take the Rust quiz", linking to a game's quiz, for its own page ("" if it has none). */
+/** "Take the Rust quiz", linking to the quiz on a game's topic, for its own page ("" if there's none). */
 export function quizLink(key: GameKey, prefix: string, cls: string): string {
-  const quiz = allQuizzes().find((q) => q.game === key);
-  return quiz ? `<a class="${cls}" href="${prefix}quiz/${quizSlug(quiz)}/">Take the ${esc(QUIZ_NAMES[key])} quiz${cls.endsWith("-more") ? " →" : ""}</a>` : "";
+  const quiz = allQuizzes().find((q) => q.key === GAMES[key].topic);
+  return quiz ? `<a class="${cls}" href="${prefix}quiz/${quizSlug(quiz)}/">Take the ${esc(quizWord(quiz))} quiz${cls.endsWith("-more") ? " →" : ""}</a>` : "";
 }
 
 /** /quiz/'s card: every subject, in the colours of its game. */
@@ -75,7 +75,7 @@ export async function quizIndexPng(quizzes: Quiz[]): Promise<Uint8Array> {
   let x = 32;
   let y = 130;
   for (const quiz of quizzes) {
-    const name = QUIZ_NAMES[quiz.game];
+    const name = quizWord(quiz);
     const w = p.measure(name, 2) + 20;
     if (x + w > 568) { x = 32; y += 44; }
     p.rect(x, y, w, 36, "#15122a");

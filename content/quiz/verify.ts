@@ -4,7 +4,7 @@
 //
 //     bun content/quiz/verify.ts                 every quiz; skips a tool that isn't here
 //     bun content/quiz/verify.ts --require       fails instead of skipping (CI)
-//     bun content/quiz/verify.ts --only curb     one quiz (or several, comma-separated)
+//     bun content/quiz/verify.ts --only rust     one quiz, by its topic (or several, comma-separated)
 //
 // How a question is run. `setup` (the quiz's, then the question's) runs
 // first and isn't shown; its output is thrown away, and it must succeed. Then `code`, exactly as
@@ -291,12 +291,12 @@ const skipped: string[] = [];
 
 async function verify(quiz: Quiz): Promise<void> {
   if (!(await have(quiz.tool))) {
-    if (REQUIRE) problems.push(`${quiz.game}: ${quiz.tool} isn't here`);
-    else skipped.push(`${quiz.game} (no ${quiz.tool})`);
+    if (REQUIRE) problems.push(`${quiz.key}: ${quiz.tool} isn't here`);
+    else skipped.push(`${quiz.key} (no ${quiz.tool})`);
     return;
   }
   for (const [i, q] of quiz.questions.entries()) {
-    const at = `${quiz.game} question ${i + 1}`;
+    const at = `${quiz.key} question ${i + 1}`;
     let got: string;
     try {
       got = await RUNNERS[quiz.tool](q, quiz);
@@ -318,7 +318,7 @@ async function verify(quiz: Quiz): Promise<void> {
 }
 
 if (import.meta.main) {
-  const quizzes = loadQuizzes().filter((quiz) => !only || only.includes(quiz.game));
+  const quizzes = loadQuizzes().filter((quiz) => !only || only.includes(quiz.key));
   if (only && !quizzes.length) throw new Error(`no quiz called ${only.join(", ")}`);
   try {
     // Docker and Chrome are heavy: those run one at a time, the rest side by side.
