@@ -163,7 +163,7 @@ jobs:
 
       # Every game has its game.json, its notes, its check, its quiz and its
       # page's files, so a new game can't be half wired in; and every Short
-      # is in its game's folder, content/shorts/<game>/.
+      # is in its topic's folder, content/shorts/<topic>/.
       - name: Check every game has what it needs
         run: bun scripts/check_games.ts
 

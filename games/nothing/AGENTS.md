@@ -10,7 +10,7 @@ Read the root [AGENTS.md](../../AGENTS.md) first: how to finish a change (PR, au
 | Page | `/nothing/` |
 | Game | `/nothing/play/` |
 | Checks | `bash games/nothing/tests/check.sh` (CI's `check (nothing)`) |
-| Shorts | `content/shorts/nothing/` (named `nothing-*`) |
+| Shorts | `content/shorts/http/` (named `nothing-*`) |
 
 ## What it is, and its rules
 

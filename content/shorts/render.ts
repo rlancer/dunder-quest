@@ -1,5 +1,5 @@
 // Renders a YouTube Short: 1080x1920, 30 fps, H.264 and AAC, from
-// content/shorts/<game>/<short>/short.json (the script), content/shorts/<game>/<short>/page.html (one frame,
+// content/shorts/<topic>/<short>/short.json (the script), content/shorts/<topic>/<short>/page.html (one frame,
 // drawn by its render(t)) and the clips content/shorts/voice.py made.
 //
 //   NODE_PATH=$(npm root -g) bun content/shorts/render.ts grid-center-a-div
@@ -15,7 +15,7 @@
 // timed by where the voice is talking.
 //
 // Before it writes a frame it checks the Short tells the truth, twice. First,
-// if the Short's folder has a verify.ts, it runs it (bun content/shorts/<game>/<short>/verify.ts)
+// if the Short's folder has a verify.ts, it runs it (bun content/shorts/<topic>/<short>/verify.ts)
 // and stops if it fails: that's where a Short runs its commands, queries or
 // code through the real thing (git, SQLite, bash, Node, rustc, a real
 // RegExp) and demands the output it shows. Second, at every stamp, the page's
@@ -34,7 +34,7 @@
 // .ogg), or the file a Short's "sfxFiles" maps the name to.
 //
 // Needs ffmpeg, and Playwright with its Chromium (NODE_PATH finds the global
-// install in a cloud session). Writes content/shorts/<game>/<short>/out/ (git-ignored).
+// install in a cloud session). Writes content/shorts/<topic>/<short>/out/ (git-ignored).
 
 import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -48,9 +48,9 @@ const REPO = resolve(HERE, "..", "..");
 const args = process.argv.slice(2);
 const id = args.find((a) => !a.startsWith("--") && !/^[\d.]+$/.test(a));
 if (!id) throw new Error("usage: bun content/shorts/render.ts <short> [--stills] [--at t ...]");
-// A Short's folder is content/shorts/<game>/<short>/: found by its name, whichever game it's under.
+// A Short's folder is content/shorts/<topic>/<short>/: found by its name, whichever topic it's under.
 const DIR = readdirSync(HERE).map((game) => join(HERE, game, id)).find((d) => existsSync(join(d, "short.json")))
-  ?? (() => { throw new Error(`no Short called ${id} under content/shorts/<game>/`); })();
+  ?? (() => { throw new Error(`no Short called ${id} under content/shorts/<topic>/`); })();
 const OUT = join(DIR, "out");
 mkdirSync(join(OUT, "tight"), { recursive: true });
 const short = JSON.parse(readFileSync(join(DIR, "short.json"), "utf8"));

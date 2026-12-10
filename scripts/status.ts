@@ -26,9 +26,9 @@ export type ShortStatus = {
 /** Every Short, by name: what its short.json says about where it is on YouTube. */
 export function loadShortStatus(): ShortStatus[] {
   const all: ShortStatus[] = [];
-  for (const game of readdirSync(SHORTS, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)) {
-    for (const name of readdirSync(join(SHORTS, game))) {
-      const file = join(SHORTS, game, name, "short.json");
+  for (const topic of readdirSync(SHORTS, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)) {
+    for (const name of readdirSync(join(SHORTS, topic))) {
+      const file = join(SHORTS, topic, name, "short.json");
       if (!existsSync(file)) continue;
       const json = JSON.parse(readFileSync(file, "utf8"));
       all.push({ name, game: json.game, title: json.title, video: json.youtube?.video ?? "", published: json.youtube?.published ?? "", numbers: json.numbers });

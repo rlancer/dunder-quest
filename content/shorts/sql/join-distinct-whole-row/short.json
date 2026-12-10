@@ -1,0 +1,418 @@
+{
+  "title": "SQL DISTINCT applies to the whole row",
+  "game": "lieutenant",
+  "url": "dunderquest.com/lieutenant",
+  "youtube": {
+    "title": "SQL DISTINCT not working? It applies to the whole row #sql",
+    "description": "SELECT DISTINCT doesn't make one column distinct: it keeps each different row. With two columns, every different (suspect, city) pair stays, so a suspect seen in two cities comes back twice. To get each suspect once, select only that column. If you need something about each one as well, GROUP BY it with an aggregate such as COUNT(*).\n\nThe table:\nsightings: Voss Reno, Bannister Tahoe, Voss Tahoe, Voss Reno\n\nReturns 3 rows (Voss twice: Reno and Tahoe):\nSELECT DISTINCT\n  suspect, city\nFROM sightings\nORDER BY\n  suspect, city;\n\nReturns 2 rows (Bannister, Voss):\nSELECT DISTINCT\n  suspect\nFROM sightings\nORDER BY\n  suspect;\n\nOne row each, with a count (Bannister 1, Voss 3):\nSELECT suspect,\n  COUNT(*) AS seen\nFROM sightings\nGROUP BY suspect\nORDER BY suspect;\n\nEvery query in the game runs as real SQL: learn SQL by solving murders in Just One More JOIN at https://dunderquest.com/lieutenant/ (free, in your browser, no sign-up).",
+    "tags": [
+      "sql distinct",
+      "sql distinct not working",
+      "sql distinct multiple columns",
+      "sql distinct one column",
+      "select distinct",
+      "distinct vs group by",
+      "sql remove duplicates",
+      "sql duplicate rows",
+      "sqlite",
+      "learn sql",
+      "sql tutorial",
+      "Just One More JOIN",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Just One More JOIN"
+    ],
+    "video": "J6V4JnPDgVU",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "DISTINCT keeps each different row: Voss twice",
+      "code": [
+        "SELECT DISTINCT",
+        "  suspect, city",
+        "FROM sightings",
+        "ORDER BY",
+        "  suspect, city;"
+      ]
+    },
+    {
+      "label": "Only the column you want distinct: each suspect once",
+      "code": [
+        "SELECT DISTINCT",
+        "  suspect",
+        "FROM sightings",
+        "ORDER BY",
+        "  suspect;"
+      ]
+    },
+    {
+      "label": "One row each, and something about it: GROUP BY",
+      "code": [
+        "SELECT suspect,",
+        "  COUNT(*) AS seen",
+        "FROM sightings",
+        "GROUP BY suspect",
+        "ORDER BY suspect;"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "He knows who did it. He needs a query that proves it. Learn SQL, free, in your browser.",
+  "background": "games/lieutenant/assets/backgrounds/office.png",
+  "endBackground": "games/lieutenant/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/lieutenant/assets/audio/music_case.ogg",
+    "gain_db": -20
+  },
+  "sfx": "games/lieutenant/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/lieutenant/assets/audio/bump.wav",
+    "win": "games/lieutenant/assets/audio/ding.wav",
+    "applause": "games/lieutenant/assets/audio/ding.wav"
+  },
+  "cast": {
+    "lt": {
+      "name": "Lt. Colonna",
+      "sprite": "games/lieutenant/assets/sprites/lt.png",
+      "voice": "chris",
+      "face": [
+        15,
+        12,
+        38
+      ]
+    },
+    "voss": {
+      "name": "Mr. Voss",
+      "sprite": "games/lieutenant/assets/sprites/voss.png",
+      "voice": "roger",
+      "face": [
+        15,
+        11,
+        38
+      ]
+    },
+    "doris": {
+      "name": "Doris, Records",
+      "sprite": "content/shorts/sql/join-distinct-whole-row/phone.svg",
+      "voice": "sarah",
+      "phone": true
+    },
+    "null": {
+      "name": "Null",
+      "sprite": "games/lieutenant/assets/sprites/null.png"
+    }
+  },
+  "db": {
+    "setup": [
+      "CREATE TABLE sightings (suspect TEXT, city TEXT)",
+      "INSERT INTO sightings VALUES ('Voss', 'Reno'), ('Bannister', 'Tahoe'), ('Voss', 'Tahoe'), ('Voss', 'Reno')"
+    ],
+    "suspect": "Voss",
+    "ledgers": {
+      "sightings": {
+        "query": "SELECT suspect, city FROM sightings ORDER BY rowid;",
+        "columns": [
+          "suspect",
+          "city"
+        ],
+        "rows": [
+          [
+            "Voss",
+            "Reno"
+          ],
+          [
+            "Bannister",
+            "Tahoe"
+          ],
+          [
+            "Voss",
+            "Tahoe"
+          ],
+          [
+            "Voss",
+            "Reno"
+          ]
+        ]
+      }
+    },
+    "queries": {
+      "trap": [
+        "SELECT DISTINCT",
+        "  suspect, city",
+        "FROM sightings",
+        "ORDER BY",
+        "  suspect, city;"
+      ],
+      "fix": [
+        "SELECT DISTINCT",
+        "  suspect",
+        "FROM sightings",
+        "ORDER BY",
+        "  suspect;"
+      ],
+      "group": [
+        "SELECT suspect,",
+        "  COUNT(*) AS seen",
+        "FROM sightings",
+        "GROUP BY suspect",
+        "ORDER BY suspect;"
+      ]
+    },
+    "rule": [
+      "DISTINCT a, b",
+      "  -- each (a, b) once",
+      "DISTINCT a",
+      "  -- each a once",
+      "GROUP BY a  -- + COUNT"
+    ],
+    "printouts": {
+      "trap": {
+        "label": "Records reads back",
+        "columns": [
+          "suspect",
+          "city"
+        ],
+        "rows": [
+          [
+            "Bannister",
+            "Tahoe"
+          ],
+          [
+            "Voss",
+            "Reno"
+          ],
+          [
+            "Voss",
+            "Tahoe"
+          ]
+        ]
+      },
+      "fix": {
+        "label": "Records reads back",
+        "columns": [
+          "suspect"
+        ],
+        "rows": [
+          [
+            "Bannister"
+          ],
+          [
+            "Voss"
+          ]
+        ]
+      },
+      "group": {
+        "label": "Records reads back",
+        "columns": [
+          "suspect",
+          "seen"
+        ],
+        "rows": [
+          [
+            "Bannister",
+            1
+          ],
+          [
+            "Voss",
+            3
+          ]
+        ]
+      }
+    }
+  },
+  "beats": [
+    {
+      "who": "lt",
+      "text": "Records? Every suspect who was seen. Each name once, so I wrote DISTINCT.",
+      "say": "[politely] Records? Every suspect who was seen. Each name once, so I wrote distinct.",
+      "do": [
+        {
+          "at": "end+0.05",
+          "kind": "dial",
+          "sfx": "dial"
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "doris",
+      "text": "Records. 3 rows, Lieutenant.",
+      "say": "Records. Three rows, Lieutenant.",
+      "clip": "content/shorts/sql/join-distinct-whole-row/phone/doris_trap.ogg",
+      "do": [
+        {
+          "at": 0,
+          "kind": "print",
+          "set": "trap",
+          "sfx": "teletype"
+        },
+        {
+          "at": "end+0.15",
+          "stamp": "VOSS TWICE",
+          "ok": false,
+          "check": "onePer"
+        }
+      ],
+      "hold": 0.7
+    },
+    {
+      "who": "voss",
+      "text": "My name twice? I hope that's a misprint, Lieutenant.",
+      "say": "[smugly] My name twice? I hope that's a misprint, Lieutenant.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "spot",
+          "names": [
+            "Voss"
+          ]
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "lt",
+      "text": "No, sir, that's mine. DISTINCT works on the whole row. Voss in Reno, Voss in Tahoe: two different rows.",
+      "say": "[thinking aloud] No, sir, that's mine. Distinct works on the whole row. [beat] Voss in Reno, Voss in Tahoe: two different rows.",
+      "do": [
+        {
+          "at": 1.2,
+          "kind": "blame",
+          "lines": [
+            0,
+            1
+          ],
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 0.2
+    },
+    {
+      "who": "lt",
+      "text": "Just the one column, then.",
+      "say": "Just the one column, then.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "query",
+          "set": "fix",
+          "from": "trap",
+          "sfx": "page"
+        },
+        {
+          "at": "end+0.6",
+          "kind": "dial",
+          "sfx": "dial"
+        }
+      ],
+      "hold": 0.9
+    },
+    {
+      "who": "doris",
+      "text": "Records. 2 rows, Lieutenant.",
+      "say": "Records. Two rows, Lieutenant.",
+      "clip": "content/shorts/sql/join-distinct-whole-row/phone/doris_fix.ogg",
+      "do": [
+        {
+          "at": 0,
+          "kind": "print",
+          "set": "fix",
+          "sfx": "teletype"
+        },
+        {
+          "at": "end+0.15",
+          "stamp": "ONE EACH",
+          "ok": true,
+          "check": "onePer",
+          "sfx": "win"
+        }
+      ],
+      "hold": 0.4
+    },
+    {
+      "who": "lt",
+      "text": "And to count them as well? GROUP BY suspect.",
+      "say": "And to count them as well? Group by suspect.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "query",
+          "set": "group",
+          "from": "fix",
+          "sfx": "page"
+        },
+        {
+          "at": "end+0.3",
+          "kind": "print",
+          "set": "group",
+          "sfx": "teletype"
+        }
+      ],
+      "hold": 0.4
+    },
+    {
+      "who": "lt",
+      "text": "3 sightings, sir. Reno twice.",
+      "say": "[gently] Three sightings, sir. [beat] Reno twice.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "spot",
+          "names": [
+            "Voss"
+          ],
+          "cell": 1
+        },
+        {
+          "at": "end+0.1",
+          "stamp": "ONE EACH",
+          "ok": true,
+          "holds": true,
+          "check": "onePer",
+          "sfx": "win"
+        }
+      ],
+      "hold": 0.4
+    },
+    {
+      "who": "voss",
+      "text": "Reno is lovely in the spring.",
+      "say": "[stiffly] Reno is lovely in the spring.",
+      "hold": 0.2
+    },
+    {
+      "who": "lt",
+      "text": "DISTINCT keeps each different row. For one per suspect, select just that column, or GROUP BY it.",
+      "say": "Distinct keeps each different row. For one per suspect, select just that column, or group by it.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "query",
+          "set": "rule",
+          "sfx": "page"
+        },
+        {
+          "at": 1.0,
+          "kind": "dog",
+          "dur": 3.4
+        }
+      ],
+      "hold": 0.6
+    },
+    {
+      "who": "lt",
+      "text": "Just One More JOIN. Every query is real SQL. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 1.0
+    }
+  ]
+}

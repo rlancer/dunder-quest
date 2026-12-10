@@ -1,7 +1,7 @@
 """Voice a Short's lines with ElevenLabs, through OpenRouter.
 
-Reads content/shorts/<game>/<short>/short.json and makes a clip for every beat that's
-missing from content/shorts/<game>/<short>/voice/, named for who says it and what they say
+Reads content/shorts/<topic>/<short>/short.json and makes a clip for every beat that's
+missing from content/shorts/<topic>/<short>/voice/, named for who says it and what they say
 (as the games name theirs), so editing a line and running this again makes
 just that clip. The model and the voices are the games' own: ElevenLabs' v4,
 the stock voice each game's tools/voice.py casts for that character. A beat's
@@ -34,10 +34,10 @@ REPO = HERE.parents[1]
 
 
 def short_folder(name: str) -> Path:
-    """A Short's folder, content/shorts/<game>/<name>/, whichever game it's under."""
+    """A Short's folder, content/shorts/<topic>/<name>/, whichever topic it's under."""
     found = [p.parent for p in HERE.glob(f"*/{name}/short.json")]
     if not found:
-        raise SystemExit(f"no Short called {name} under content/shorts/<game>/")
+        raise SystemExit(f"no Short called {name} under content/shorts/<topic>/")
     return found[0]
 MODEL = "elevenlabs/eleven-v4"
 LOUDNESS = -16.0

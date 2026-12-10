@@ -16,8 +16,9 @@
 //     site/build.ts, its stylesheet and playthings beside the page
 //     (style.css, fun.ts), and its pictures in site/static/img/<game>/, with
 //     the portraits its home-page cameo names and its trailer's thumbnail
-// And every Short is in content/shorts/<game>/<short>/, under the game its
-// short.json names, with a name that starts with that game's "shorts" prefix,
+// And every Short is in content/shorts/<topic>/<short>/, under the topic it
+// teaches, with a name that starts with the "shorts" prefix of the game whose
+// cast acts it (its short.json's "game"),
 // and its "numbers" (content/shorts/README.md) in shape if it has them.
 // Exits 1 and says what's missing.
 
@@ -116,17 +117,17 @@ export function check(): string[] {
   }
 
   const shorts = "content/shorts";
-  for (const game of readdirSync(join(ROOT, shorts), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)) {
-    if (!(game in GAMES)) { say(game, `${shorts}/${game}/ isn't a game's key`); continue; }
-    const prefix = (GAMES as any)[game].shorts;
-    for (const name of readdirSync(join(ROOT, shorts, game))) {
-      const where = `${shorts}/${game}/${name}`;
-      if (!has(`${where}/short.json`)) { say(game, `${where}/ has no short.json`); continue; }
+  for (const topic of readdirSync(join(ROOT, shorts), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)) {
+    if (!isTopic(topic)) { say(topic, `${shorts}/${topic}/ isn't a topic in content/topics.json`); continue; }
+    for (const name of readdirSync(join(ROOT, shorts, topic))) {
+      const where = `${shorts}/${topic}/${name}`;
+      if (!has(`${where}/short.json`)) { say(topic, `${where}/ has no short.json`); continue; }
       let json: any;
-      try { json = JSON.parse(read(`${where}/short.json`)); } catch (error) { say(game, `${where}/short.json doesn't parse: ${error}`); continue; }
-      if (json.game !== game) say(game, `${where}/short.json says its game is ${json.game}`);
-      if (!name.startsWith(`${prefix}-`)) say(game, `${where}: a ${game} Short's name starts with "${prefix}-"`);
-      for (const problem of numbersProblems(json.numbers)) say(game, `${where}/short.json: "numbers" ${problem}`);
+      try { json = JSON.parse(read(`${where}/short.json`)); } catch (error) { say(topic, `${where}/short.json doesn't parse: ${error}`); continue; }
+      if (!(json.game in GAMES)) { say(topic, `${where}/short.json: "game" ${json.game} isn't a game's key`); continue; }
+      const prefix = (GAMES as any)[json.game].shorts;
+      if (!name.startsWith(`${prefix}-`)) say(topic, `${where}: a ${json.game} Short's name starts with "${prefix}-"`);
+      for (const problem of numbersProblems(json.numbers)) say(topic, `${where}/short.json: "numbers" ${problem}`);
     }
   }
   return problems;
