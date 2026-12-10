@@ -2,12 +2,16 @@ class_name Fit
 extends RefCounted
 
 ## Every piece of text in the game is drawn through here, inside the panel
-## it belongs to: `Fit.begin(rect, "the script")`, the text, `Fit.end()`.
+## it belongs to: `Fit.begin(rect, "the panel's name")`, the text, `Fit.end()`.
 ## In play that's all it is. With `audit` on (tests/layout.tscn and the
 ## bot), any text that reaches past its panel's edge is written down in
 ## `breaks`, so a line that's grown too long for its box fails a test
 ## instead of being found by a player. Long text is wrapped (`para`), never
-## cut. (The same idea as Just One More JOIN's and Yes, Shell!'s ui/fit.gd.)
+## cut.
+##
+## Every game that has a ui/fit.gd has this same file: edit
+## shared/godot/ui/fit.gd, at the repo's root, and run `bun scripts/shared.ts`
+## to copy it into each game (CI fails while a copy differs).
 
 const SCREEN := Rect2(0, 0, 480, 270)
 ## How far a glyph reaches above and below its baseline, as a share of the

@@ -3,6 +3,10 @@
 The key lives in `.env` at the repo root. In a git worktree there is no
 `.env` (it's ignored), so this also looks beside the main checkout. The key
 is only ever read into memory, never printed.
+
+Every game that has a tools/common.py has this same file: edit
+shared/tools/common.py, at the repo's root, and run `bun scripts/shared.ts`
+to copy it into each game (CI fails while a copy differs).
 """
 
 from __future__ import annotations

@@ -166,6 +166,11 @@ jobs:
       - name: Check every game has what it needs
         run: bun scripts/check_games.ts
 
+      # ui/fit.gd and tools/common.py are the same in every game that has
+      # them, copied from shared/ (scripts/shared.ts).
+      - name: Check every game's shared files match shared/
+        run: bun scripts/shared.ts --check
+
       # The site's browser code (site/static/**/*.ts) is TypeScript, compiled
       # by site/build.ts with Bun.build; this fails the build on a type error.
       - name: Type-check the site's browser code
