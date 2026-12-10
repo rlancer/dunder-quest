@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: Python remove from a list while looping</title>
+<!--
+  One frame of the Short, drawn by `render(t)` from the timeline that
+  shorts/render.ts works out (window.TL). The code and the console are read
+  from short.json (code, runs), which verify.ts runs through the real
+  python3 before a frame is drawn, so the console only ever shows what
+  Python printed. The list panel is drawn two ways: after a run, from the
+  list the console printed; during the walk-through, from short.json's
+  `trace`, which verify.ts records from the trap's own loop (the index, the
+  item, the list before and after each pass, where it stops).
+
+  render(t) returns `clear`: whether the list on screen, read back off the
+  console, holds no knight, and the code that printed it is the code on
+  screen; the stamps are checked against it. It throws if any text leaves
+  its panel or passes x = 940 (YouTube's buttons), or if a stamp covers any
+  code, console or list text.
+
+  The art, the fonts, the music and the effects are Dunder Quest's own: the
+  Bridge of Peril's three parallax layers, the squire, Tom the Enchanter's
+  and the Knight Who Says Mi's duel sprites, the shrub and the grail.
+-->
+<style>
+  * { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; }
+  @font-face { font-family: "Pixelify"; src: url("../../games/dunder-quest/assets/fonts/PixelifySans.ttf"); font-weight: 400 700; }
+  @font-face { font-family: "VT323"; src: url("../../games/dunder-quest/assets/fonts/VT323.ttf"); }
+  :root {
+    --ink: #15122a; --gold: #f2b544; --gold-light: #ffd98a; --cream: #f6ecd2; --parch: #f1e3bf; --parch-dark: #6b4a22;
+    --night: #1d1838; --dim: #8a7f9e; --green: #2f8a4c; --green-light: #8fe09f; --red: #b8352c; --red-light: #ff8a74;
+    --kw: #9a3b8c; --str: #2f7a3c; --fn: #1d4f8a; --num: #b0561c;
+  }
+  * { box-sizing: content-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { position: relative; font-family: "Pixelify", sans-serif; color: var(--cream); }
+  .layer { position: absolute; inset: 0; }
+  .pixel { image-rendering: pixelated; }
+  .bg { position: absolute; height: 1920px; left: 50%; top: 0; }
+  #shade { background: linear-gradient(180deg, rgba(12, 8, 28, .66) 0%, rgba(12, 8, 28, .5) 40%, rgba(12, 8, 28, .82) 100%); }
+  .dg { font-family: "VT323"; font-weight: 400; }
+
+  /* The hook: on screen from the first frame to the last, centred over the panels. */
+  #title { position: absolute; left: 36px; width: 884px; top: 40px; text-align: center; font-weight: 700; line-height: 1;
+           text-shadow: 0 6px 0 rgba(0, 0, 0, .6); }
+  #title .small { font-size: 52px; color: var(--cream); letter-spacing: 2px; }
+  #title .big { font-size: 100px; color: var(--gold); margin: 4px 0 2px; }
+  #title .site { font-size: 30px; font-weight: 400; color: var(--gold-light); margin-top: 10px; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
+  #title span.t { display: inline-block; }
+
+  .panel { position: absolute; border: 4px solid #000; box-shadow: 0 10px 0 rgba(0, 0, 0, .45); }
+  .panel .head { height: 50px; line-height: 52px; padding: 0 18px; font-size: 30px; display: flex; justify-content: space-between; }
+
+  #scroll { left: 36px; width: 884px; background: var(--parch); border-color: #3a2610; }
+  #scroll .head { background: var(--parch-dark); color: var(--cream); }
+  #scroll .head .note { color: var(--gold-light); font-size: 24px; }
+  #code { padding: 12px 22px; font-family: "VT323"; color: var(--ink); white-space: pre; }
+  #code .ln { display: block; border-radius: 6px; margin: 0 -12px; padding: 0 12px; }
+  #code .ln.new { background: rgba(47, 138, 76, .22); box-shadow: inset 6px 0 0 var(--green); }
+  #code .kw { color: var(--kw); }
+  #code .fn { color: var(--fn); }
+  #code .str { color: var(--str); }
+  #code .mark { background: rgba(242, 181, 68, .8); border-radius: 4px; box-shadow: 0 0 0 4px rgba(242, 181, 68, .8); }
+
+  #console { left: 36px; width: 884px; background: var(--night); border-color: #000; }
+  #console .head { background: #0b0918; color: var(--gold); }
+  #console .head .note { color: var(--dim); font-size: 24px; }
+  #out { padding: 12px 22px; font-family: "VT323"; color: var(--cream); white-space: pre; }
+  #out .ln { display: block; }
+  #out .cmd { color: var(--gold); }
+  #out .fresh { color: var(--gold-light); }
+  #out .cursor { display: inline-block; width: 0.5em; height: 0.8em; background: var(--cream); vertical-align: -0.1em; }
+
+  /* The list, cell by cell: the loop's index under it. */
+  #list { left: 36px; width: 884px; height: 350px; background: rgba(29, 24, 56, .96); border-color: #000; }
+  #list .head { background: #0b0918; color: var(--gold); }
+  #readout { font-family: "VT323"; font-size: 40px; color: var(--gold-light); white-space: pre; }
+  #cells { position: absolute; left: 18px; top: 58px; width: 500px; height: 220px; }
+  .slot { position: absolute; top: 38px; width: 104px; height: 104px; border: 3px dashed rgba(246, 236, 210, .28); }
+  .idx { position: absolute; top: 0; width: 110px; text-align: center; font-family: "VT323"; font-size: 40px; line-height: 36px; color: var(--cream); }
+  .idx.past { color: var(--dim); }
+  .cell { position: absolute; top: 38px; width: 104px; height: 104px; border: 3px solid #000; background: #4a4170; }
+  .cell.skip { background: var(--red); }
+  .cell .spr { position: absolute; left: 50%; bottom: 4px; image-rendering: pixelated; background-repeat: no-repeat; transform: translateX(-50%); }
+  #arrow { position: absolute; top: 150px; width: 0; height: 0; border-left: 24px solid transparent; border-right: 24px solid transparent; border-bottom: 34px solid var(--gold); }
+  #arrowlab { position: absolute; top: 184px; width: 110px; text-align: center; font-family: "VT323"; font-size: 36px; line-height: 30px; color: var(--gold); }
+  #skiplab { position: absolute; top: 152px; width: 110px; height: 52px; line-height: 54px; text-align: center; font-size: 25px; font-weight: 700;
+             background: var(--red); color: #fff; border: 3px solid #000; box-sizing: border-box; }
+
+  #stamp { position: absolute; font-weight: 700; font-size: 66px; line-height: 70px; padding: 8px 22px; text-align: center;
+           border: 10px solid; border-radius: 16px; white-space: pre; transform-origin: 50% 50%; background: rgba(246, 236, 210, .96); }
+  #stamp.ok { color: var(--green); border-color: var(--green); }
+  #stamp.bad { color: var(--red); border-color: var(--red); }
+
+  #talk { left: 36px; top: 1372px; width: 884px; height: 196px; background: rgba(21, 18, 42, .95); border-color: #000; }
+  #face { position: absolute; left: 12px; top: 12px; width: 172px; height: 172px; background: #3a3358; overflow: hidden; }
+  #sprite { position: absolute; image-rendering: pixelated; background-repeat: no-repeat; }
+  #name { position: absolute; left: 0; top: -44px; height: 40px; line-height: 42px; padding: 0 14px; background: var(--gold); color: var(--ink);
+          font-size: 28px; border: 4px solid #000; border-bottom: none; }
+  #words { position: absolute; left: 206px; top: 10px; right: 18px; bottom: 10px; display: flex; align-items: center; overflow: hidden;
+           font-weight: 700; font-size: 48px; line-height: 56px; color: #fff; }
+  #words .dg { font-size: 60px; }
+  #words .w.now { color: var(--gold-light); }
+  #words .w.later { visibility: hidden; }
+
+  #end { opacity: 0; }
+  #endbg { position: absolute; height: 1920px; left: 0; top: 0; transform: translateX(-300px); }
+  #endshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 8, 28, .25) 0%, rgba(12, 8, 28, .55) 45%, rgba(12, 8, 28, .9) 100%); }
+  #endtext { position: absolute; left: 36px; width: 884px; top: 260px; text-align: center; font-weight: 700; text-shadow: 0 8px 0 rgba(0, 0, 0, .6); line-height: .95; }
+  #endtext .dunder { font-size: 200px; color: var(--gold); }
+  #endtext .quest { font-size: 200px; color: var(--cream); }
+  #endtext .tag { font-weight: 400; font-size: 46px; line-height: 62px; margin: 48px auto 0; width: 800px;
+                  background: rgba(21, 18, 42, .86); padding: 18px 20px; text-shadow: none; }
+  #endtext .url { display: inline-block; font-size: 44px; color: var(--ink); background: var(--gold);
+                  padding: 14px 30px; margin-top: 40px; text-shadow: none; border: 5px solid #000; }
+</style>
+</head>
+<body>
+  <img id="bg0" class="bg pixel" alt="">
+  <img id="bg1" class="bg pixel" alt="">
+  <img id="bg2" class="bg pixel" alt="">
+  <div id="shade" class="layer"></div>
+
+  <div id="title">
+    <div class="small"><span class="t">PYTHON: REMOVE FROM A LIST</span></div>
+    <div class="big"><span class="t">IN A FOR LOOP?</span></div>
+    <div class="small"><span class="t">ONE SLIPS PAST.</span></div>
+    <div class="site"><span class="t" id="site"></span></div>
+  </div>
+
+  <div id="scroll" class="panel"><div class="head"><span id="fname"></span><span class="note">the squire's clearing spell</span></div><div id="code"></div></div>
+
+  <div id="console" class="panel"><div class="head"><span>CONSOLE</span><span class="note">real python3</span></div><div id="out"></div></div>
+
+  <div id="list" class="panel"><div class="head"><span id="listhead">THE LIST</span><span id="readout"></span></div>
+    <div id="cells"></div>
+  </div>
+
+  <div id="talk" class="panel"><div id="name"></div><div id="face"><div id="sprite"></div></div><div id="words"></div></div>
+
+  <div id="stamp"></div>
+
+  <div id="end" class="layer">
+    <img id="endbg" class="pixel" alt="">
+    <div id="endshade"></div>
+    <div id="endtext">
+      <div class="dunder">DUNDER</div><div class="quest">QUEST</div>
+      <div class="tag"></div>
+      <div class="url"></div>
+    </div>
+  </div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LOOP = 0.4;            // the last moments fade back to the first frame, so the Short loops
+const SAFE_RIGHT = 940;      // YouTube's buttons are to the right of this
+const PITCH = 116;           // one list cell to the next
+const SLOTS = 4;             // the list's length at the start
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+let TL = null, S = null, CODE_FS = 60, CODE_LH = 62, OUT_FS = 60, OUT_LH = 62;
+const imgs = {};
+
+// The widest line, measured in VT323 once it has loaded, sets the code's size:
+// the code as big as the card allows, the card as tall as the code.
+function fitFont(lines, width) {
+  const c = document.createElement("canvas").getContext("2d");
+  c.font = '100px "VT323"';
+  const widest = Math.max(...lines.map((l) => c.measureText(l).width));
+  return Math.floor((width / widest) * 100);
+}
+
+function setup(tl) {
+  TL = tl; S = tl.short;
+  $("bg0").src = tl.background;
+  S.layers.forEach((p, i) => { $("bg" + (i + 1)).src = "../../" + p; });
+  $("endbg").src = tl.endBackground;
+  $("site").textContent = tl.url;
+  $("end").querySelector(".tag").textContent = tl.tagline;
+  $("end").querySelector(".url").textContent = tl.url;
+  $("fname").textContent = S.file;
+  for (const [k, it] of Object.entries(S.items)) { const i = new Image(); i.src = "../../" + it.sprite; imgs[k] = i; }
+  for (const [who, c] of Object.entries(tl.cast)) { const i = new Image(); i.src = c.sprite; imgs["_" + who] = i; }
+  return Promise.all([document.fonts.load('100px "VT323"'), document.fonts.load('700 50px "Pixelify"'), document.fonts.load('400 30px "Pixelify"')])
+    .then(() => document.fonts.ready)
+    .then(() => Promise.all([...document.images, ...Object.values(imgs)].map((i) => i.decode().catch(() => null))))
+    .then(() => {
+      const inner = 884 - 44 - 8;
+      const codeLines = Math.max(...Object.values(S.code).map((c) => c.length));
+      const outLines = 1 + Math.max(...Object.values(S.runs).map((r) => r.length));
+      // As wide as the card allows, and no taller than the room above the list panel.
+      const scrollTop = 336, listH = 350 + 8, nameTop = 1372 - 44;
+      const room = nameTop - 12 - listH - 26 - 26 - scrollTop - 2 * (50 + 24 + 8);
+      const lh = Math.floor(room / (codeLines + outLines));
+      CODE_FS = Math.min(84, lh, fitFont(Object.values(S.code).flat(), inner));
+      OUT_FS = Math.min(84, lh, fitFont([...Object.values(S.runs).flat(), `$ python3 ${S.file}`], inner));
+      CODE_LH = CODE_FS; OUT_LH = OUT_FS;
+      $("code").style.fontSize = CODE_FS + "px"; $("code").style.lineHeight = CODE_LH + "px";
+      $("out").style.fontSize = OUT_FS + "px"; $("out").style.lineHeight = OUT_LH + "px";
+      const scrollH = 50 + 24 + codeLines * CODE_LH;
+      $("scroll").style.top = scrollTop + "px"; $("scroll").style.height = scrollH + "px";
+      const conTop = scrollTop + scrollH + 8 + 26, conH = 50 + 24 + outLines * OUT_LH;
+      $("console").style.top = conTop + "px"; $("console").style.height = conH + "px";
+      $("list").style.top = conTop + conH + 8 + 26 + "px";
+    });
+}
+
+// What's on screen at `at`: the code's version, what the console has printed,
+// and what the list panel is showing (the code's list, a printed list, or a
+// pass of the loop).
+function stateAt(at) {
+  let version = "trap", since = -1, prev = null, run = null, n = 0, printedAt = -1, mark = null;
+  let mode = "code", modeAt = -1, step = -1, stepAt = -1, lastI = 0, removeAt = -1, skipAt = -1;
+  for (const a of TL.actions) {
+    if (a.t > at) break;
+    if (a.kind === "version") { prev = version; version = a.v; since = a.t; run = null; n = 0; mode = "code"; modeAt = a.t; }
+    if (a.kind === "print") { run = a.run; n = a.n; printedAt = a.t; mode = "print"; modeAt = a.t; }
+    if (a.kind === "step") { lastI = mode === "trace" && step >= 0 ? S.trace[step].i : S.trace[a.n].i; step = a.n; stepAt = a.t; removeAt = -1; mode = "trace"; modeAt = a.t; }
+    if (a.kind === "remove") removeAt = a.t;
+    if (a.kind === "skip") skipAt = a.t;
+    if (a.kind === "mark" && at - a.t < a.dur) mark = a;
+  }
+  return { version, since, prev, run, n, printedAt, mark, mode, modeAt, step, stepAt, lastI, removeAt, skipAt };
+}
+
+function highlight(src) {
+  return esc(src)
+    .replace(/"([^"]*)"/g, '<span class="str">"$1"</span>')
+    .replace(/\b(for|in|if)\b/g, '<span class="kw">$1</span>')
+    .replace(/\b(print|remove)\b/g, '<span class="fn">$1</span>');
+}
+function codeLine(src, mark) {
+  if (!mark || !src.includes(mark)) return highlight(src);
+  const i = src.indexOf(mark);
+  return highlight(src.slice(0, i)) + `<span class="mark">${highlight(mark)}</span>` + highlight(src.slice(i + mark.length));
+}
+
+// Text must stay inside its box and left of YouTube's buttons.
+function inside(r, box, what, text) {
+  const b = box.getBoundingClientRect();
+  if (r.width === 0) return;
+  if (r.left < b.left + 4 - 0.5 || r.right > b.right - 4 + 0.5 || r.top < b.top - 0.5 || r.bottom > b.bottom - 4 + 0.5 || r.right > SAFE_RIGHT)
+    throw new Error(`${what} leaves its panel: ${JSON.stringify(text)} ${JSON.stringify([r.left, r.top, r.right, r.bottom])} in ${JSON.stringify([b.left, b.top, b.right, b.bottom])}`);
+}
+function textBox(el) {
+  const range = document.createRange(); range.selectNodeContents(el);
+  return range.getBoundingClientRect();
+}
+
+// One cell with its item, drawn at slot x.
+function cellHtml(item, x, extra = "", style = "") {
+  const it = S.items[item];
+  const [fw, fh] = it.frame;
+  const spr = `<div class="spr" style="width:${fw * it.px}px;height:${fh * it.px}px;background-image:url('${imgs[item].src}');background-size:auto ${fh * it.px}px"></div>`;
+  return `<div class="cell ${extra}" style="left:${x}px;${style}">${spr}</div>`;
+}
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+  const st = stateAt(at);
+
+  // The Bridge of Peril, drifting by.
+  [4, 9, 16].forEach((speed, i) => {
+    $("bg" + i).style.transform = `translateX(calc(-50% + ${-at * speed + 260}px))`;
+  });
+
+  // The spell scroll.
+  const code = S.code[st.version];
+  const before = st.prev ? S.code[st.prev] : code;
+  $("code").innerHTML = code.map((l) => {
+    const isNew = st.since >= 0 && at - st.since < 2.6 && !before.includes(l);
+    return `<span class="ln ${isNew ? "new" : ""}" style="height:${CODE_LH}px">${codeLine(l, st.mark && st.mark.text)}</span>`;
+  }).join("");
+
+  // The console.
+  const printed = st.run ? S.runs[st.run].slice(0, st.n) : [];
+  const out = [];
+  if (st.run) {
+    out.push(`<span class="ln cmd">$ python3 ${esc(S.file)}</span>`);
+    printed.forEach((l, i) => out.push(`<span class="ln ${i === printed.length - 1 && at - st.printedAt < 1.3 ? "fresh" : ""}">${esc(l)}</span>`));
+  } else out.push(`<span class="ln"><span class="cmd">$ </span>${Math.floor(at * 2) % 2 === 0 ? `<span class="cursor"></span>` : ""}</span>`);
+  $("out").innerHTML = out.join("");
+
+  // The list panel.
+  const html = [];
+  for (let k = 0; k < SLOTS; k++) html.push(`<div class="slot" style="left:${k * PITCH}px"></div>`);
+  let items = S.trace[0].before, readout = "", head = "THE LIST", arrowAt = null, skipAt = null, len = items.length;
+  let lastList = null;
+  if (st.mode === "print" && printed.length) {
+    lastList = JSON.parse(printed[printed.length - 1].replace(/'/g, '"'));
+    items = lastList; len = items.length;
+    head = "THE LIST, AS PRINTED";
+    const pop = ease((at - st.printedAt) / 0.3);
+    items.forEach((it, k) => html.push(cellHtml(it, k * PITCH, "", `transform: translateY(${(1 - pop) * -30}px)`)));
+  } else if (st.mode === "trace") {
+    const s = S.trace[st.step];
+    head = "INSIDE THE LOOP";
+    const removes = s.before.length !== s.after.length;
+    const p = removes && st.removeAt >= 0 ? at - st.removeAt : -1;
+    if (removes && p >= 0) {
+      // The item at the loop's index drops out, then everything after it slides left one place.
+      const drop = ease(p / 0.35), slide = ease((p - 0.35) / 0.45);
+      s.before.forEach((it, k) => {
+        if (k < s.i) html.push(cellHtml(it, k * PITCH));
+        else if (k === s.i) { if (drop < 1) html.push(cellHtml(it, k * PITCH, "", `opacity:${1 - drop};transform:scale(${1 - 0.6 * drop})`)); }
+        else html.push(cellHtml(it, (k - slide) * PITCH));
+      });
+      len = slide >= 1 ? s.after.length : s.before.length;
+    } else {
+      items = s.before;
+      const skipping = st.skipAt >= 0 && st.step >= 2;
+      items.forEach((it, k) => html.push(cellHtml(it, k * PITCH, skipping && k === S.skipped ? "skip" : "")));
+      if (skipping) skipAt = S.skipped;
+      len = items.length;
+    }
+    // The index arrow glides from the last pass's index to this one.
+    const glide = ease((at - st.stepAt) / 0.3);
+    arrowAt = st.lastI + (s.i - st.lastI) * glide;
+    readout = s.stop ? `i = ${s.i}  len = ${len}: stop` : `i = ${s.i}  x = "${s.x}"`;
+    if (!s.stop && removes && p >= 0.8) readout = `i = ${s.i}  len = ${len}`;
+  } else items.forEach((it, k) => html.push(cellHtml(it, k * PITCH)));
+  for (let k = 0; k < SLOTS; k++) html.push(`<div class="idx${k >= len ? " past" : ""}" style="left:${k * PITCH}px">${k}</div>`);
+  if (arrowAt !== null) {
+    html.push(`<div id="arrow" style="left:${arrowAt * PITCH + 55 - 24}px"></div>`);
+    html.push(`<div id="arrowlab" style="left:${arrowAt * PITCH}px">i</div>`);
+  }
+  if (skipAt !== null) html.push(`<div id="skiplab" style="left:${skipAt * PITCH}px">SKIPPED</div>`);
+  $("cells").innerHTML = html.join("");
+  $("listhead").textContent = head;
+  $("readout").textContent = readout;
+  const clear = st.mode === "print" && st.run === st.version && !!lastList && !lastList.includes("knight");
+
+  // Who's talking, and the words so far.
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= at) beat = b;
+  const who = S.cast[beat.who];
+  const [fw, fh] = who.frame;
+  const px = Math.floor(165 / fw);
+  const frames = imgs["_" + beat.who] ? Math.max(1, Math.round(imgs["_" + beat.who].naturalWidth / fw)) : 1;
+  const talking = at >= beat.start && at <= beat.end;
+  const frameNo = talking ? Math.floor(at * 5) % frames : 0;
+  const sp = $("sprite").style;
+  sp.backgroundImage = `url("${TL.cast[beat.who].sprite}")`;
+  sp.width = fw * px + "px"; sp.height = fh * px + "px";
+  sp.left = (172 - fw * px) / 2 + "px"; sp.top = "10px";
+  sp.backgroundSize = `auto ${fh * px}px`;
+  sp.backgroundPosition = `${-frameNo * fw * px}px 0`;
+  $("name").textContent = TL.cast[beat.who].name;
+  let sentence = beat.sentences[0];
+  for (const s of beat.sentences) if (s.start <= at) sentence = s;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  // Code, numbers and Python's names in the code font: Pixelify's 5 reads as S.
+  const codeWord = (w) => /[\d\[\]*=()_:]{2,}|\d/.test(w) || /^x\W*$/.test(w) || /Error/.test(w);
+  $("words").innerHTML = "<div>" + sentence.words.map((w, i) => {
+    const cls = i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "");
+    return `<span class="w ${cls}">${codeWord(w.text) ? `<span class="dg">${esc(w.text)}</span>` : esc(w.text)}</span>`;
+  }).join(" ") + "</div>";
+  const words = $("words");
+  if (words.firstChild.offsetHeight > words.clientHeight) throw new Error(`a caption doesn't fit: ${sentence.words.map((w) => w.text).join(" ")}`);
+
+  // The stamp, in the list panel's free corner, right of the cells.
+  const stp = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 1.8) stamp = a;
+  if (stamp) {
+    const p = at - stamp.t;
+    const s = p < 0.12 ? 2.2 - 1.2 * (p / 0.12) : 1;
+    const fade = p > 1.55 ? 1 - (p - 1.55) / 0.25 : 1;
+    stp.textContent = stamp.lines.join("\n");
+    stp.className = stamp.ok ? "ok" : "bad";
+    stp.style.opacity = fade;
+    const m = $("list").getBoundingClientRect(), c = $("cells").getBoundingClientRect();
+    const freeLeft = c.left + SLOTS * PITCH;
+    stp.style.left = (freeLeft + m.right - 4) / 2 + "px";
+    stp.style.top = (m.top + 54 + m.bottom - 4) / 2 + "px";
+    stp.style.transform = `translate(-50%, -50%) rotate(-4deg) scale(${s})`;
+    if (s === 1) {
+      const r = stp.getBoundingClientRect();
+      if (r.left < 16 || r.right > SAFE_RIGHT || r.bottom > 1920 - 330) throw new Error(`the stamp leaves the safe area: ${stamp.text}`);
+      if (r.left < freeLeft || r.right > m.right - 4 || r.top < m.top + 54 || r.bottom > m.bottom - 4) throw new Error(`the stamp leaves the list's free corner: ${stamp.text} ${JSON.stringify([r.left, r.top, r.right, r.bottom])}`);
+      const overlaps = (b) => r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top;
+      for (const el of [$("scroll"), $("console"), $("talk"), $("name"), ...$("list").querySelectorAll(".head span, .cell, .idx, .slot, #arrow, #arrowlab, #skiplab")])
+        if (overlaps(el.getBoundingClientRect())) throw new Error(`the stamp covers ${el.id || el.className}: ${stamp.text}`);
+    }
+  } else stp.style.opacity = 0;
+
+  // Nothing leaves its panel.
+  for (const el of $("code").children) inside(textBox(el), $("scroll"), "a code line", el.textContent);
+  for (const el of $("out").children) inside(textBox(el), $("console"), "a console line", el.textContent);
+  for (const el of $("list").querySelectorAll(".cell, .idx, .slot, #arrow, #arrowlab, #skiplab")) inside(el.getBoundingClientRect(), $("list"), "a list cell", el.className);
+  for (const el of [$("listhead"), $("readout")]) inside(textBox(el), $("list"), "the list's heading", el.textContent);
+  if (textBox($("listhead")).right + 16 > textBox($("readout")).left && $("readout").textContent) throw new Error("the list's heading runs into its readout");
+  if ($("list").getBoundingClientRect().bottom + 8 > $("name").getBoundingClientRect().top) throw new Error("the list panel runs into the talk panel");
+  if ($("talk").getBoundingClientRect().bottom > 1920 - 330) throw new Error("the talk panel is in YouTube's bottom strip");
+  for (const el of document.querySelectorAll("#title .t, #endtext > div")) {
+    const r = el.getBoundingClientRect();
+    if (r.width && (r.left < 16 || r.right > SAFE_RIGHT)) throw new Error(`the heading passes the safe area: ${el.textContent} ${r.left}-${r.right}`);
+  }
+
+  // The end card, and its fade back to the first frame.
+  const endA = TL.actions.find((a) => a.kind === "end");
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.35) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  $("end").style.transform = looping ? "none" : `translateY(${(1 - e) * 60}px)`;
+
+  return { clear, mode: st.mode, version: st.version, run: st.run, list: lastList };
+}
+</script>
+</body>
+</html>

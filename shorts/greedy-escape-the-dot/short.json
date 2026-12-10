@@ -1,0 +1,168 @@
+{
+  "title": "Regex: why does . match everything? Escape the dot",
+  "game": "greedy",
+  "url": "dunderquest.com/greedy",
+  "youtube": {
+    "title": "Regex: why does . match everything? Escape the dot #regex #javascript",
+    "description": "In a regex a bare . means any character (except a line break), not a dot. So an IP address pattern written with plain dots catches dashes, commas, even pi: the dot eats a digit when it has to. Escape it: \\. matches only a real dot, and so does [.] inside a set.\n\nBare dots:\n/^\\d+.\\d+.\\d+.\\d+$/.test(\"192.168.1.1\")  // true\n/^\\d+.\\d+.\\d+.\\d+$/.test(\"10-0-0-1\")  // true\n/^\\d+.\\d+.\\d+.\\d+$/.test(\"1,000,000,000\")  // true\n/^\\d+.\\d+.\\d+.\\d+$/.test(\"3.14159\")  // true\n\nEscaped dots:\n/^\\d+\\.\\d+\\.\\d+\\.\\d+$/.test(\"192.168.1.1\")  // true\n/^\\d+\\.\\d+\\.\\d+\\.\\d+$/.test(\"10-0-0-1\")  // false\n/^\\d+\\.\\d+\\.\\d+\\.\\d+$/.test(\"1,000,000,000\")  // false\n/^\\d+\\.\\d+\\.\\d+\\.\\d+$/.test(\"3.14159\")  // false\n/^\\d+[.]\\d+[.]\\d+[.]\\d+$/.test(\"3.14159\")  // false\n\nIt checks the shape, not the numbers: /^\\d+\\.\\d+\\.\\d+\\.\\d+$/.test(\"999.999.999.999\")  // true, so check each part is 0 to 255 if that matters.\n\nLearn regular expressions in a comic western, where every wanted poster is a real regex: https://dunderquest.com/greedy/ (free, in your browser, no sign-up).",
+    "tags": [
+      "regex escape dot",
+      "regex match period",
+      "regex dot matches everything",
+      "ip address regex",
+      "regex ip address",
+      "regex literal dot",
+      "escape special characters regex",
+      "regex backslash dot",
+      "regular expressions",
+      "javascript regex",
+      "learn regex",
+      "regex tutorial",
+      "The Good, the Bad and the Greedy",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "The Good, the Bad and the Greedy"
+    ],
+    "video": "-ELrLL9oAzo",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "A bare dot is any character: fakes get through",
+      "code": [
+        "/^\\d+.\\d+.\\d+.\\d+$/.test(\"10-0-0-1\")  // true",
+        "/^\\d+.\\d+.\\d+.\\d+$/.test(\"3.14159\")  // true"
+      ]
+    },
+    {
+      "label": "Escape it: \\. (or [.]) is only a dot",
+      "code": [
+        "/^\\d+\\.\\d+\\.\\d+\\.\\d+$/.test(\"192.168.1.1\")  // true",
+        "/^\\d+\\.\\d+\\.\\d+\\.\\d+$/.test(\"10-0-0-1\")  // false",
+        "/^\\d+\\.\\d+\\.\\d+\\.\\d+$/.test(\"3.14159\")  // false"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn regular expressions in a comic western. Free, in your browser.",
+  "background": "games/greedy/assets/backgrounds/decoy.png",
+  "endBackground": "games/greedy/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/greedy/assets/audio/music_showdown.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/greedy/assets/audio",
+  "sfxFiles": {
+    "card": "games/greedy/assets/audio/chip.wav",
+    "erase": "games/greedy/assets/audio/erase.wav",
+    "stamp": "games/greedy/assets/audio/draw.wav",
+    "buzz": "games/greedy/assets/audio/buzz.wav",
+    "win": "games/greedy/assets/audio/win.wav",
+    "sting": "games/greedy/assets/audio/sting.wav",
+    "page": "games/greedy/assets/audio/page.wav",
+    "shot": "games/greedy/assets/audio/shot.wav",
+    "tip": "games/greedy/assets/audio/tip.wav",
+    "scratch": "games/greedy/assets/audio/scratch.wav"
+  },
+  "cast": {
+    "sheriff": {
+      "name": "Sheriff Exley",
+      "sprite": "games/greedy/assets/sprites/sheriff.png",
+      "voice": "brian"
+    },
+    "kid": {
+      "name": "The Lazy Kid",
+      "sprite": "games/greedy/assets/sprites/kid.png",
+      "voice": "roger"
+    },
+    "dot": {
+      "name": "Dot Starr",
+      "sprite": "games/greedy/assets/sprites/dot.png",
+      "voice": "laura"
+    }
+  },
+  "start": {
+    "lineup": "ip",
+    "chips": []
+  },
+  "lineups": {
+    "ip": {
+      "label": "THE TELEGRAPH'S IP ADDRESSES",
+      "lines": [
+        { "text": "192.168.1.1", "want": "catch" },
+        { "text": "10.0.0.1", "want": "catch" },
+        { "text": "8.8.8.8", "want": "catch" },
+        { "text": "10-0-0-1", "want": "free" },
+        { "text": "1,000,000,000", "want": "free" },
+        { "text": "3.14159", "want": "free" }
+      ]
+    }
+  },
+  "shows": {"ip":{"\\d+":[[0,"192"],[0,"10"],[0,"8"],[0,"10"],[0,"1"],[0,"3"]],"\\d+.":[[0,"192."],[0,"10."],[0,"8."],[0,"10-"],[0,"1,"],[0,"3."]],"\\d+.\\d+":[[0,"192.168"],[0,"10.0"],[0,"8.8"],[0,"10-0"],[0,"1,000"],[0,"3.14159"]],"\\d+.\\d+.":[[0,"192.168."],[0,"10.0."],[0,"8.8."],[0,"10-0-"],[0,"1,000,"],[0,"3.14159"]],"\\d+.\\d+.\\d+":[[0,"192.168.1"],[0,"10.0.0"],[0,"8.8.8"],[0,"10-0-0"],[0,"1,000,000"],[0,"3.14159"]],"\\d+.\\d+.\\d+.":[[0,"192.168.1."],[0,"10.0.0."],[0,"8.8.8."],[0,"10-0-0-"],[0,"1,000,000,"],[0,"3.14159"]],"\\d+.\\d+.\\d+.\\d+":[[0,"192.168.1.1"],[0,"10.0.0.1"],[0,"8.8.8.8"],[0,"10-0-0-1"],[0,"1,000,000,000"],[0,"3.14159"]],"^\\d+.\\d+.\\d+.\\d+":[[0,"192.168.1.1"],[0,"10.0.0.1"],[0,"8.8.8.8"],[0,"10-0-0-1"],[0,"1,000,000,000"],[0,"3.14159"]],"^\\d+.\\d+.\\d+.\\d+$":[[0,"192.168.1.1"],[0,"10.0.0.1"],[0,"8.8.8.8"],[0,"10-0-0-1"],[0,"1,000,000,000"],[0,"3.14159"]],"^\\d+\\.\\d+.\\d+.\\d+$":[[0,"192.168.1.1"],[0,"10.0.0.1"],[0,"8.8.8.8"],null,null,[0,"3.14159"]],"^\\d+\\.\\d+\\.\\d+.\\d+$":[[0,"192.168.1.1"],[0,"10.0.0.1"],[0,"8.8.8.8"],null,null,null],"^\\d+\\.\\d+\\.\\d+\\.\\d+$":[[0,"192.168.1.1"],[0,"10.0.0.1"],[0,"8.8.8.8"],null,null,null]}},
+  "dots": {"^\\d+.\\d+.\\d+.\\d+$":[[3,7,9],[2,4,6],[1,3,5],[2,4,6],[1,5,9],[1,3,5]]},
+  "beats": [
+    {
+      "who": "sheriff",
+      "text": "The telegraph wants IP addresses. Catch the real ones. Free the fakes.",
+      "say": "[firm, unhurried] The telegraph wants I P addresses. [beat] Catch the real ones. Free the fakes."
+    },
+    {
+      "who": "kid",
+      "text": "Easy. Digits, dot, digits, dot, digits, dot, digits. Start to end.",
+      "say": "[lazily] Easy. Digits, dot, digits, dot, digits, dot, digits. [beat] Start to end.",
+      "do": [
+        { "at": 0.7, "kind": "chip", "chip": "\\d+", "sfx": "card" },
+        { "at": 1.2, "kind": "chip", "chip": ".", "sfx": "card" },
+        { "at": 1.6, "kind": "chip", "chip": "\\d+", "sfx": "card" },
+        { "at": 2.0, "kind": "chip", "chip": ".", "sfx": "card" },
+        { "at": 2.4, "kind": "chip", "chip": "\\d+", "sfx": "card" },
+        { "at": 2.8, "kind": "chip", "chip": ".", "sfx": "card" },
+        { "at": 3.2, "kind": "chip", "chip": "\\d+", "sfx": "card" },
+        { "at": "end-0.9", "kind": "chip", "index": 0, "chip": "^", "sfx": "card" },
+        { "at": "end-0.3", "kind": "chip", "chip": "$", "sfx": "card" },
+        { "at": "end+0.5", "stamp": "CAUGHT THE FAKES", "ok": false, "check": "right", "sfx": "buzz" }
+      ],
+      "hold": 1.4
+    },
+    {
+      "who": "sheriff",
+      "text": "Kid, you caught a dash. A comma. Even pi.",
+      "say": "[dry, patient] Kid. You caught a dash. A comma. [beat] Even pi.",
+      "do": [
+        { "at": 0.6, "kind": "point", "rows": [3, 4, 5], "dur": 3.6, "sfx": "tip" }
+      ]
+    },
+    {
+      "who": "dot",
+      "text": "A bare dot is me: any character at all. A dash, a comma, even a digit.",
+      "say": "[amused, purring] A bare dot is me. Any character at all. [smugly] A dash, a comma, even a digit.",
+      "do": [
+        { "at": 0.9, "kind": "probe", "dur": 5.6, "sfx": "scratch" }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "kid",
+      "text": "Then a backslash in front. Backslash dot, \\., means a real dot, and only a dot.",
+      "say": "[unbothered] Then a backslash in front. [beat] Backslash dot means a real dot, and only a dot.",
+      "do": [
+        { "at": 0.9, "kind": "set", "index": 2, "chip": "\\.", "sfx": "card" },
+        { "at": 1.3, "kind": "set", "index": 4, "chip": "\\.", "sfx": "card" },
+        { "at": 1.7, "kind": "set", "index": 6, "chip": "\\.", "sfx": "card" },
+        { "at": "end+0.4", "stamp": "ONLY REAL ADDRESSES", "ok": true, "check": "right", "holds": true, "sfx": "win" }
+      ],
+      "hold": 1.6
+    },
+    {
+      "who": "sheriff",
+      "text": "The Good, the Bad and the Greedy. Regular expressions, the western way. Free, in your browser.",
+      "do": [
+        { "at": 0, "end": true, "sfx": "shot" }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

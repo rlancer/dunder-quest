@@ -1,0 +1,394 @@
+{
+  "title": "Rust E0106: missing lifetime specifier. How to fix it",
+  "game": "curb",
+  "url": "dunderquest.com/curb",
+  "youtube": {
+    "title": "Rust E0106: missing lifetime specifier. How to fix it #rust",
+    "description": "Rust's E0106, missing lifetime specifier, in under a minute. A function that takes two references and returns one won't compile: rustc can't tell whether the answer is borrowed from a or from b, so it can't tell how long the answer may live. Name one lifetime, 'a, on both inputs and on the return type, and the answer lives only as long as both names do. rustc's own help suggests exactly that.\n\n(YouTube won't take angle brackets, so below → is Rust's arrow and ‹ › are its angle brackets.)\n\nThe error:\nfn longer(a: &str, b: &str) → &str {\n    if a.len() › b.len() { a } else { b }\n}\n\nfn main() {\n    let name = longer(\"Danvers\", \"Greene\");\n    println!(\"Table under {name}.\");\n}\nerror[E0106]: missing lifetime specifier\n= help: this function's return type contains a borrowed value, but the signature does not say whether it is borrowed from `a` or `b`\n\nThe fix, name the lifetime:\nfn longer‹'a›(a: &'a str, b: &'a str) → &'a str {\n    if a.len() › b.len() { a } else { b }\n}\n\nfn main() {\n    let name = longer(\"Danvers\", \"Greene\");\n    println!(\"Table under {name}.\");\n}\n\nIt prints: Table under Danvers.\n\nEvery plan in the game is real Rust, checked by the real rustc: learn Rust one petty dispute at a time at https://dunderquest.com/curb/ (free, in your browser, no sign-up). #rustlang",
+    "tags": [
+      "rust E0106",
+      "missing lifetime specifier",
+      "expected named lifetime parameter",
+      "rust lifetimes",
+      "rust lifetime annotation",
+      "rust 'a",
+      "rust return reference",
+      "rust borrow checker",
+      "rust borrowing",
+      "learn rust",
+      "rust tutorial",
+      "rustlang",
+      "Curb Your Oxidation",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Curb Your Oxidation"
+    ],
+    "video": "r1JJH0ZXrro",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "error[E0106]: missing lifetime specifier",
+      "code": [
+        "fn longer(a: &str, b: &str) -> &str {",
+        "    if a.len() > b.len() { a } else { b }",
+        "}",
+        "",
+        "fn main() {",
+        "    let name = longer(\"Danvers\", \"Greene\");",
+        "    println!(\"Table under {name}.\");",
+        "}"
+      ]
+    },
+    {
+      "label": "The fix: one named lifetime on both inputs and the result",
+      "code": [
+        "fn longer<'a>(a: &'a str, b: &'a str) -> &'a str {",
+        "    if a.len() > b.len() { a } else { b }",
+        "}",
+        "",
+        "fn main() {",
+        "    let name = longer(\"Danvers\", \"Greene\");",
+        "    println!(\"Table under {name}.\");",
+        "}"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.15,
+  "tagline": "Learn Rust, one petty dispute at a time. Free, in your browser.",
+  "background": "games/curb/assets/backgrounds/bistro.png",
+  "endBackground": "games/curb/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/curb/assets/audio/music_scene.ogg",
+    "gain_db": -22
+  },
+  "sfx": "games/curb/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/curb/assets/audio/bump.wav",
+    "type": "games/curb/assets/audio/bump.wav",
+    "move": "games/curb/assets/audio/bump.wav",
+    "applause": "games/curb/assets/audio/goal.wav",
+    "buzz": "games/curb/assets/audio/scratch.wav",
+    "sting": "games/curb/assets/audio/sting.wav",
+    "card": "games/curb/assets/audio/bump.wav"
+  },
+  "sfxGain": {
+    "type": -16,
+    "move": -12,
+    "stamp": -12,
+    "buzz": -6,
+    "applause": -9,
+    "sting": -7,
+    "card": -14
+  },
+  "hook": {
+    "small": "RUST ERROR E0106",
+    "big": [
+      "MISSING LIFETIME",
+      "SPECIFIER"
+    ],
+    "rest": "and the one-line fix rustc suggests"
+  },
+  "endCard": {
+    "name": [
+      "CURB YOUR",
+      "OXIDATION"
+    ],
+    "scenes": 10
+  },
+  "rust": {
+    "file": "longer.rs",
+    "preset": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7
+    ],
+    "programs": {
+      "broken": {
+        "lines": [
+          "fn longer(a: &str, b: &str) -> &str {",
+          "    if a.len() > b.len() { a } else { b }",
+          "}",
+          "",
+          "fn main() {",
+          "    let name = longer(\"Danvers\", \"Greene\");",
+          "    println!(\"Table under {name}.\");",
+          "}"
+        ],
+        "code": "E0106",
+        "message": "missing lifetime specifier",
+        "line": 1,
+        "shown": [
+          {
+            "text": "error[E0106]: missing lifetime specifier",
+            "kind": "hdr"
+          },
+          {
+            "text": " --> longer.rs:1:32",
+            "kind": "at"
+          },
+          {
+            "text": "1 | fn longer(a: &str, b: &str) -> &str {",
+            "kind": "src"
+          },
+          {
+            "text": "  |              ----     ----     ^",
+            "kind": "carets"
+          },
+          {
+            "text": "expected named lifetime parameter",
+            "kind": "label"
+          },
+          {
+            "text": "  = help: this function's return type contains a borrowed value, but the signature does not say whether it is borrowed from `a` or `b`",
+            "kind": "help"
+          },
+          {
+            "text": "help: consider introducing a named lifetime parameter",
+            "kind": "sugg"
+          },
+          {
+            "text": "1 | fn longer<'a>(a: &'a str, b: &'a str) -> &'a str {",
+            "kind": "src"
+          },
+          {
+            "text": "  |          ++++     ++          ++          ++",
+            "kind": "plus"
+          }
+        ]
+      },
+      "fixed": {
+        "lines": [
+          "fn longer<'a>(a: &'a str, b: &'a str) -> &'a str {",
+          "    if a.len() > b.len() { a } else { b }",
+          "}",
+          "",
+          "fn main() {",
+          "    let name = longer(\"Danvers\", \"Greene\");",
+          "    println!(\"Table under {name}.\");",
+          "}"
+        ],
+        "stdout": [
+          "Table under Danvers."
+        ]
+      }
+    }
+  },
+  "cast": {
+    "barry": {
+      "name": "Barry Danvers",
+      "sprite": "games/curb/assets/sprites/barry.png",
+      "face": "games/curb/assets/sprites/barry_face.png",
+      "voice": "eric"
+    },
+    "sharon": {
+      "name": "Sharon Greene",
+      "sprite": "games/curb/assets/sprites/sharon.png",
+      "face": "games/curb/assets/sprites/sharon_face.png",
+      "voice": "jessica"
+    },
+    "philippe": {
+      "name": "Philippe",
+      "sprite": "games/curb/assets/sprites/philippe.png",
+      "face": "games/curb/assets/sprites/philippe_face.png"
+    }
+  },
+  "beats": [
+    {
+      "who": "barry",
+      "text": "The table goes under the longer name. They take you more seriously.",
+      "say": "[confidently] The table goes under the LONGER name. They take you more seriously.",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "mark",
+          "line": 0
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "Danvers or Greene. Longer wins.",
+      "say": "Danvers... or Greene. [beat] Longer wins.",
+      "do": [
+        {
+          "at": "end-0.6",
+          "kind": "type",
+          "line": 5,
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "Table under Danvers. Write it down, Philippe.",
+      "say": "[smugly] Table under Danvers. Write it down, Philippe.",
+      "do": [
+        {
+          "at": "end-0.7",
+          "kind": "type",
+          "line": 6,
+          "sfx": "type"
+        },
+        {
+          "at": "end+0.15",
+          "kind": "rehearse",
+          "line": 6
+        },
+        {
+          "at": "end+0.45",
+          "kind": "rehearse",
+          "line": 1
+        },
+        {
+          "at": "end+0.8",
+          "kind": "interrupt"
+        },
+        {
+          "at": "end+0.8",
+          "stamp": "WON'T COMPILE",
+          "ok": false,
+          "check": "compiles"
+        }
+      ],
+      "hold": 1.3
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "`E0106`! Missing lifetime specifier!",
+      "say": "[shouting] E, oh one oh six! Missing lifetime specifier!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "point",
+          "row": 0
+        }
+      ]
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "You hand back a borrow. Borrowed from WHICH name? `a` or `b`?",
+      "say": "[exasperated] You hand back a borrow. Borrowed from WHICH name? A, or B?",
+      "do": [
+        {
+          "at": 0,
+          "kind": "point",
+          "row": 5
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "Does it matter? It's a name.",
+      "say": "[slowly, suspicious] Does it matter? It's a name."
+    },
+    {
+      "who": "sharon",
+      "text": "Rust needs to know how long the answer lives!",
+      "say": "[firmly] Rust needs to know how long the answer LIVES!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "point",
+          "row": 3
+        }
+      ]
+    },
+    {
+      "who": "sharon",
+      "text": "And rustc wrote you the fix. Read the help!",
+      "say": "[pointed] And rustc WROTE you the fix. Read the help!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "point",
+          "row": 7
+        }
+      ]
+    },
+    {
+      "who": "sharon",
+      "text": "One lifetime, `'a`, on both names and on the answer.",
+      "say": "One lifetime, tick A, on both names, and on the answer.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "close"
+        },
+        {
+          "at": 0.2,
+          "kind": "program",
+          "name": "fixed",
+          "sfx": "move"
+        },
+        {
+          "at": "end-0.3",
+          "kind": "mark",
+          "line": 0
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "barry",
+      "text": "Table under Danvers. Thank you.",
+      "say": "[grudgingly] Table under Danvers. [beat] Thank you.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "print",
+          "line": 0
+        },
+        {
+          "at": "end+0.1",
+          "stamp": "IT COMPILES",
+          "ok": true,
+          "check": "runs",
+          "holds": true
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "sharon",
+      "text": "The answer can't outlive either name. That's all `'a` says.",
+      "say": "[sweetly] The answer can't outlive either name. That's all tick A says."
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "So my table depends on your name staying alive.",
+      "say": "[squinting, deadpan] So MY table... depends on YOUR name staying alive.",
+      "do": [
+        {
+          "at": "end+0.1",
+          "kind": "freeze",
+          "sfx": "sting",
+          "sfxAt": 0.35
+        }
+      ],
+      "hold": 1.6
+    },
+    {
+      "who": "sharon",
+      "text": "Curb Your Oxidation. Ten scenes of real Rust. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true,
+          "sfx": "card"
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

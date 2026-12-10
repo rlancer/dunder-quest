@@ -1,0 +1,353 @@
+{
+  "title": "POST vs PUT: what's the difference?",
+  "game": "nothing",
+  "url": "dunderquest.com/nothing",
+  "youtube": {
+    "title": "POST vs PUT: what's the difference? #http #restapi",
+    "description": "Send the same POST twice (a retry, a double-click) and you get two of everything: POST means \"make a new one\", so each one is a new 201 Created with a new Location. PUT puts the whole thing at an address you already know, so sending it twice leaves the same state as sending it once: PUT is idempotent, POST isn't.\n\nPOST /tables {\"name\":\"Kaplan\",\"size\":6} → HTTP/1.1 201 Created, Location: /tables/2\nPOST /tables {\"name\":\"Kaplan\",\"size\":6} → HTTP/1.1 201 Created, Location: /tables/3\nPUT /tables/1 {\"name\":\"Kaplan\",\"size\":6} → HTTP/1.1 200 OK\nPUT /tables/1 {\"name\":\"Kaplan\",\"size\":6} → HTTP/1.1 200 OK, still one table\n\nEvery answer in the game comes from a real HTTP server: learn HTTP and REST one counter at a time at https://dunderquest.com/nothing/ (free, in your browser, no sign-up).",
+    "tags": [
+      "post vs put",
+      "http post vs put",
+      "idempotent",
+      "idempotency",
+      "put vs post rest api",
+      "http methods",
+      "rest api",
+      "201 created",
+      "duplicate requests",
+      "learn http",
+      "web development",
+      "A Game About Nothing",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "A Game About Nothing"
+    ],
+    "video": "nDxIRq3yiPw",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "POST twice: two new ones",
+      "code": [
+        "POST /tables HTTP/1.1",
+        "Content-Type: application/json",
+        "",
+        "{\"name\":\"Kaplan\",\"size\":6}",
+        "",
+        "HTTP/1.1 201 Created",
+        "Location: /tables/2",
+        "",
+        "HTTP/1.1 201 Created",
+        "Location: /tables/3"
+      ]
+    },
+    {
+      "label": "PUT twice: the same as once",
+      "code": [
+        "PUT /tables/1 HTTP/1.1",
+        "Content-Type: application/json",
+        "",
+        "{\"name\":\"Kaplan\",\"size\":6}",
+        "",
+        "HTTP/1.1 200 OK",
+        "{\"id\":1,\"name\":\"Kaplan\",\"size\":6}"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn HTTP one counter at a time. Free, in your browser.",
+  "background": "games/nothing/assets/backgrounds/restaurant.png",
+  "stageBackground": "games/nothing/assets/backgrounds/club.png",
+  "endBackground": "games/nothing/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/nothing/assets/audio/music_restaurant.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/nothing/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/nothing/assets/audio/card.wav",
+    "sting": "games/nothing/assets/audio/sting_5.ogg"
+  },
+  "cast": {
+    "stu": {
+      "name": "Stu Lerner",
+      "sprite": "games/nothing/assets/sprites/stu.png",
+      "voice": "chris"
+    },
+    "lenny": {
+      "name": "Lenny Kaplan",
+      "sprite": "games/nothing/assets/sprites/lenny.png",
+      "voice": "liam"
+    },
+    "dana": {
+      "name": "Dana Wexler",
+      "sprite": "games/nothing/assets/sprites/dana.png",
+      "voice": "jessica"
+    }
+  },
+  "counter": "jade",
+  "host": "jade.example",
+  "place": "the Jade Lantern",
+  "collection": "/tables",
+  "data": {
+    "tables": [
+      {
+        "id": 1,
+        "name": "Kaplan",
+        "size": 4
+      }
+    ]
+  },
+  "versions": {},
+  "book": [
+    "{\"id\":1,\"name\":\"Kaplan\",\"size\":4}"
+  ],
+  "slip": [
+    "POST",
+    "/tables",
+    "Content-Type: application/json"
+  ],
+  "claims": [
+    {
+      "why": "Stu: PUT once or ten times, the same result",
+      "slip": [
+        "PUT",
+        "/tables/1",
+        "Content-Type: application/json",
+        "{\"name\":\"Kaplan\",\"size\":6}"
+      ],
+      "times": 10,
+      "response": [
+        "HTTP/1.1 200 OK",
+        "Content-Type: application/json",
+        "",
+        "{\"id\":1,\"name\":\"Kaplan\",\"size\":6}"
+      ],
+      "book": [
+        "{\"id\":1,\"name\":\"Kaplan\",\"size\":6}"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "who": "stu",
+      "stage": true,
+      "text": "POST and PUT. Send either one twice. Only one of them books two tables.",
+      "say": "[dry, wry] Post and put. [beat] Send either one twice. Only one of them books two tables."
+    },
+    {
+      "who": "dana",
+      "text": "Zelnick's coming. Our table seats four. Make it six.",
+      "say": "[quick, sardonic] Zelnick's coming. Our table seats four. [beat] Make it six."
+    },
+    {
+      "who": "lenny",
+      "text": "Easy! POST it. Kaplan, six. Send!",
+      "say": "[eager, fast] Easy! Post it. Kaplan, six. Send!",
+      "do": [
+        {
+          "at": 0.6,
+          "kind": "card",
+          "op": "add",
+          "index": 3,
+          "card": "{\"name\":\"Kaplan\",\"size\":6}",
+          "sfx": "card"
+        },
+        {
+          "at": "end",
+          "kind": "send",
+          "sfx": "roll",
+          "slip": [
+            "POST",
+            "/tables",
+            "Content-Type: application/json",
+            "{\"name\":\"Kaplan\",\"size\":6}"
+          ],
+          "response": [
+            "HTTP/1.1 201 Created",
+            "Content-Type: application/json",
+            "Location: /tables/2",
+            "",
+            "{\"id\":2,\"name\":\"Kaplan\",\"size\":6}"
+          ],
+          "book": [
+            "{\"id\":1,\"name\":\"Kaplan\",\"size\":4}",
+            "{\"id\":2,\"name\":\"Kaplan\",\"size\":6}"
+          ]
+        }
+      ],
+      "hold": 0.9
+    },
+    {
+      "who": "lenny",
+      "text": "Did it go? Again, to be safe!",
+      "say": "[nervous, fast] Did it go? Again, to be safe!",
+      "do": [
+        {
+          "at": "end",
+          "kind": "send",
+          "sfx": "roll",
+          "slip": [
+            "POST",
+            "/tables",
+            "Content-Type: application/json",
+            "{\"name\":\"Kaplan\",\"size\":6}"
+          ],
+          "response": [
+            "HTTP/1.1 201 Created",
+            "Content-Type: application/json",
+            "Location: /tables/3",
+            "",
+            "{\"id\":3,\"name\":\"Kaplan\",\"size\":6}"
+          ],
+          "book": [
+            "{\"id\":1,\"name\":\"Kaplan\",\"size\":4}",
+            "{\"id\":2,\"name\":\"Kaplan\",\"size\":6}",
+            "{\"id\":3,\"name\":\"Kaplan\",\"size\":6}"
+          ]
+        },
+        {
+          "at": "end+1.1",
+          "stamp": "TWICE = TWO NEW",
+          "ok": true,
+          "tone": "bad",
+          "check": "twoMade",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 1.5
+    },
+    {
+      "who": "dana",
+      "text": "Three tables, Lenny. Three Kaplans. Who are you expecting?",
+      "say": "[deadpan] Three tables, Lenny. Three Kaplans. [beat] Who are you expecting?"
+    },
+    {
+      "who": "stu",
+      "stage": true,
+      "text": "POST means: make a new one. Every time. Two sends, two 201s, two new addresses.",
+      "say": "[patient] Post means: make a new one. Every time. [beat] Two sends, two two-oh-ones, two new addresses.",
+      "do": [
+        {
+          "at": "end-1.6",
+          "kind": "hl",
+          "line": "Location:"
+        }
+      ]
+    },
+    {
+      "who": "stu",
+      "text": "Take two. Your table has an address. PUT the whole booking there.",
+      "say": "[dry] Take two. [beat] Your table has an address. Put the whole booking there.",
+      "do": [
+        {
+          "at": 0.4,
+          "kind": "reset",
+          "sfx": "erase",
+          "book": [
+            "{\"id\":1,\"name\":\"Kaplan\",\"size\":4}"
+          ]
+        },
+        {
+          "at": "end-0.9",
+          "kind": "card",
+          "op": "replace",
+          "from": "POST",
+          "card": "PUT",
+          "sfx": "card"
+        },
+        {
+          "at": "end-0.5",
+          "kind": "card",
+          "op": "replace",
+          "from": "/tables",
+          "card": "/tables/1",
+          "sfx": "card"
+        },
+        {
+          "at": "end+0.2",
+          "kind": "send",
+          "sfx": "roll",
+          "slip": [
+            "PUT",
+            "/tables/1",
+            "Content-Type: application/json",
+            "{\"name\":\"Kaplan\",\"size\":6}"
+          ],
+          "response": [
+            "HTTP/1.1 200 OK",
+            "Content-Type: application/json",
+            "",
+            "{\"id\":1,\"name\":\"Kaplan\",\"size\":6}"
+          ],
+          "book": [
+            "{\"id\":1,\"name\":\"Kaplan\",\"size\":6}"
+          ]
+        }
+      ],
+      "hold": 0.9
+    },
+    {
+      "who": "lenny",
+      "text": "Did it go? Again! Again!",
+      "say": "[nervous, fast] Did it go? Again! [louder] Again!",
+      "do": [
+        {
+          "at": "end",
+          "kind": "send",
+          "sfx": "roll",
+          "slip": [
+            "PUT",
+            "/tables/1",
+            "Content-Type: application/json",
+            "{\"name\":\"Kaplan\",\"size\":6}"
+          ],
+          "response": [
+            "HTTP/1.1 200 OK",
+            "Content-Type: application/json",
+            "",
+            "{\"id\":1,\"name\":\"Kaplan\",\"size\":6}"
+          ],
+          "book": [
+            "{\"id\":1,\"name\":\"Kaplan\",\"size\":6}"
+          ]
+        },
+        {
+          "at": "end+1.1",
+          "stamp": "TWICE = ONCE",
+          "ok": true,
+          "tone": "good",
+          "check": "stillOne",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.5
+    },
+    {
+      "who": "lenny",
+      "text": "One table. Six seats. I sent it twice!",
+      "say": "[delighted, disbelieving] One table. Six seats. I sent it twice!"
+    },
+    {
+      "who": "stu",
+      "stage": true,
+      "text": "PUT: once or ten times, same result. That's idempotent. POST isn't.",
+      "say": "Put: once or ten times, same result. [beat] That's idempotent. [deadpan] Post isn't."
+    },
+    {
+      "who": "stu",
+      "text": "A Game About Nothing. HTTP, one counter at a time. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

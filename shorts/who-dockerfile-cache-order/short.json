@@ -1,0 +1,252 @@
+{
+  "title": "Why does Docker rebuild everything? Order your Dockerfile for the cache",
+  "game": "who",
+  "url": "dunderquest.com/who",
+  "youtube": {
+    "title": "Why does Docker rebuild everything? Dockerfile cache order #docker",
+    "description": "With COPY . . above the install step, changing any file (even one comment in app.js) changes that layer, so every line under it runs again: the install is never CACHED. Copy the dependency list first, install, then copy the rest:\n\nFROM busybox\nCOPY package.json .\nRUN npm install   (in the Short, a stand-in: RUN cp package.json deps)\nCOPY . .\n\nNow a change to app.js only reruns the last COPY, and docker build shows the install step as CACHED. What changes least goes at the top.\n\nEvery command in the game answers the way the real Docker does: learn Docker and containers at https://dunderquest.com/who/ (free, in your browser, no sign-up).",
+    "tags": [
+      "docker build cache",
+      "docker build cache not working",
+      "docker npm install every build",
+      "dockerfile copy order",
+      "dockerfile layer caching",
+      "docker build slow",
+      "dockerfile best practices",
+      "docker CACHED",
+      "learn docker",
+      "docker tutorial",
+      "devops",
+      "Docker Who",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Docker Who"
+    ],
+    "video": "3NcRlGail4c",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "Any change reruns the install",
+      "code": [
+        "FROM busybox",
+        "COPY . .",
+        "# stand-in for npm install",
+        "RUN cp package.json deps",
+        "",
+        "# after echo '// tweak' >> app.js, docker build -t app . shows:",
+        "# [2/3] COPY . .                    DONE",
+        "# [3/3] RUN cp package.json deps    DONE"
+      ]
+    },
+    {
+      "label": "The dependency list first, the rest last",
+      "code": [
+        "FROM busybox",
+        "COPY package.json .",
+        "# stand-in for npm install",
+        "RUN cp package.json deps",
+        "COPY . .",
+        "",
+        "# after echo '// tweak' >> app.js, docker build -t app . shows:",
+        "# [2/4] COPY package.json .         CACHED",
+        "# [3/4] RUN cp package.json deps    CACHED",
+        "# [4/4] COPY . .                    DONE"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.1,
+  "tagline": "Learn Docker in a box that's bigger inside. Free, in your browser.",
+  "background": "games/who/assets/backgrounds/foundry.png",
+  "endBackground": "games/who/assets/backgrounds/berth.png",
+  "music": {
+    "file": "games/who/assets/audio/music_foundry.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/who/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/who/assets/audio/card.wav"
+  },
+  "context": {
+    "package.json": "{\"dependencies\": {\"express\": \"^4.21.2\"}}",
+    "app.js": "console.log('hello from the Crate')"
+  },
+  "dockerfiles": {
+    "trap": [
+      "FROM busybox",
+      "COPY . .",
+      "# stand-in for npm install",
+      "RUN cp package.json deps"
+    ],
+    "fix": [
+      "FROM busybox",
+      "COPY package.json .",
+      "# stand-in for npm install",
+      "RUN cp package.json deps",
+      "COPY . ."
+    ]
+  },
+  "steps": [
+    {
+      "id": "first",
+      "file": "trap",
+      "before": true,
+      "cmd": "docker build -t app .",
+      "build": [
+        ["2/3", "COPY . .", "DONE"],
+        ["3/3", "RUN cp package.json deps", "DONE"]
+      ]
+    },
+    {
+      "id": "edit",
+      "file": "trap",
+      "cmd": "echo '// tweak' >> app.js",
+      "edits": "app.js"
+    },
+    {
+      "id": "again",
+      "file": "trap",
+      "cmd": "docker build -t app .",
+      "build": [
+        ["2/3", "COPY . .", "DONE"],
+        ["3/3", "RUN cp package.json deps", "DONE"]
+      ]
+    },
+    {
+      "id": "fixfirst",
+      "file": "fix",
+      "cmd": "docker build -t app .",
+      "build": [
+        ["2/4", "COPY package.json .", "DONE"],
+        ["3/4", "RUN cp package.json deps", "DONE"],
+        ["4/4", "COPY . .", "DONE"]
+      ]
+    },
+    {
+      "id": "edit2",
+      "file": "fix",
+      "cmd": "echo '// tweak' >> app.js",
+      "edits": "app.js"
+    },
+    {
+      "id": "fixagain",
+      "file": "fix",
+      "cmd": "docker build -t app .",
+      "build": [
+        ["2/4", "COPY package.json .", "CACHED"],
+        ["3/4", "RUN cp package.json deps", "CACHED"],
+        ["4/4", "COPY . .", "DONE"]
+      ]
+    }
+  ],
+  "cast": {
+    "docker": {
+      "name": "The Docker",
+      "sprite": "games/who/assets/sprites/docker.png",
+      "voice": "callum"
+    },
+    "kit": {
+      "name": "Kit Marlow",
+      "sprite": "games/who/assets/sprites/kit.png",
+      "voice": "jessica"
+    },
+    "pid": {
+      "name": "Pid",
+      "sprite": "games/who/assets/sprites/pid.png",
+      "voice": "liam"
+    }
+  },
+  "beats": [
+    {
+      "who": "kit",
+      "text": "I added one comment to app.js.",
+      "say": "[dryly] I added one comment to app dot J S.",
+      "do": [
+        { "at": 0.2, "kind": "cmd", "step": "edit", "type": 1.1, "sfx": "tick", "sfxAt": 1.1 }
+      ]
+    },
+    {
+      "who": "kit",
+      "text": "And the build runs the install again. Every single time!",
+      "say": "[exasperated] And the build runs the install again. [louder] Every single time!",
+      "do": [
+        { "at": 0.0, "kind": "cmd", "step": "again", "type": 0.8, "sfx": "run", "sfxAt": 0.8 },
+        { "at": "end+0.1", "stamp": "INSTALL RAN AGAIN", "ok": false, "check": "installCached", "sfx": "miss" }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "docker",
+      "text": "Ah. Pretend that RUN line is npm install. The slow bit.",
+      "say": "[sheepishly] Ah. Pretend that run line is N P M install. [grimacing] The slow bit.",
+      "do": [
+        { "at": 0.4, "kind": "mark", "line": 3, "dur": 3.2 }
+      ]
+    },
+    {
+      "who": "docker",
+      "text": "Now look above it. Line two copies everything, app.js too.",
+      "say": "[brightly] Now look above it. Line two copies everything, app dot J S too.",
+      "do": [
+        { "at": 0.6, "kind": "mark", "line": 1, "dur": 3.4 }
+      ]
+    },
+    {
+      "who": "docker",
+      "text": "Change any file, and that layer changes. Every line under it runs again.",
+      "say": "Change any file, and that layer changes. [beat] Every line under it runs again."
+    },
+    {
+      "who": "pid",
+      "text": "Pid suggests: copy package.json first. Install. Then copy the rest.",
+      "say": "[flat, small, helpful robot voice] Pid suggests: copy package dot jason first. Install. Then copy the rest.",
+      "do": [
+        { "at": 0.0, "kind": "woof", "sfx": "woof" }
+      ]
+    },
+    {
+      "who": "docker",
+      "text": "The list of packages, the install, then everything else. Build it once.",
+      "say": "[delighted] The list of packages, the install, then everything else. [briskly] Build it once.",
+      "do": [
+        { "at": 0.1, "kind": "file", "to": "fix", "sfx": "card" },
+        { "at": "end-0.6", "kind": "cmd", "step": "fixfirst", "type": 0.8, "sfx": "run", "sfxAt": 0.8 }
+      ],
+      "hold": 0.8
+    },
+    {
+      "who": "kit",
+      "text": "Now the same comment again.",
+      "say": "[sceptical] Now the same comment again.",
+      "do": [
+        { "at": 0.1, "kind": "cmd", "step": "edit2", "type": 1.1, "sfx": "tick", "sfxAt": 1.1 },
+        { "at": "end+0.1", "kind": "cmd", "step": "fixagain", "type": 0.8, "sfx": "run", "sfxAt": 0.8 },
+        { "at": "end+1.2", "stamp": "INSTALL CACHED", "ok": true, "check": "installCached", "holds": true, "sfx": "win_scene" }
+      ],
+      "hold": 2.2
+    },
+    {
+      "who": "kit",
+      "text": "It kept the install! Only the last COPY ran.",
+      "say": "[surprised, warm] It kept the install! Only the last copy ran."
+    },
+    {
+      "who": "docker",
+      "text": "What changes least goes at the top. What changes most, at the bottom.",
+      "say": "[grinning] What changes least goes at the top. [beat] What changes most, at the bottom.",
+      "hold": 0.4
+    },
+    {
+      "who": "docker",
+      "text": "Docker Who. Learn Docker free, in your browser.",
+      "say": "Docker Who. Learn Docker free, in your browser.",
+      "do": [
+        { "at": 0, "end": true, "sfx": "win" }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

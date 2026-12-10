@@ -1,0 +1,280 @@
+{
+  "title": "Why does JavaScript sort numbers wrong?",
+  "game": "flatmates",
+  "url": "dunderquest.com/flatmates",
+  "youtube": {
+    "title": "Why does JavaScript sort numbers wrong? [1, 10, 2].sort() #javascript",
+    "description": "In JavaScript [1, 10, 2, 25, 100].sort() gives [1, 10, 100, 2, 25]. With no compare function, sort() turns every item into a string and compares them character by character, so the string '100' comes before '2'. To sort numbers, pass a compare function that returns a minus b: .sort(function (a, b) { return a - b }) gives [1, 2, 10, 25, 100], and b minus a sorts biggest first. sort() also changes the array itself; toSorted() returns a new sorted array and leaves the original alone. #webdev\n\nWrite real JavaScript for two flatmates in a very small Croydon flat at https://dunderquest.com/flatmates/ (free, in your browser, no sign-up).",
+    "tags": [
+      "javascript sort numbers",
+      "js sort not working numbers",
+      "array sort javascript",
+      "sort compare function",
+      "a - b sort",
+      "javascript sort descending",
+      "toSorted",
+      "sort numbers as strings",
+      "learn javascript",
+      "javascript tips",
+      "Flatmates.js",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Flatmates.js"
+    ],
+    "video": "a52ZOf0u120",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "The trap: sort() compares as strings",
+      "code": [
+        "[1, 10, 2, 25, 100].sort()  // [ 1, 10, 100, 2, 25 ]",
+        "'100' < '2'                 // true"
+      ]
+    },
+    {
+      "label": "The fix: a compare function",
+      "code": [
+        "owed.sort((a, b) => a - b)  // [ 1, 2, 10, 25, 100 ]",
+        "owed.sort((a, b) => b - a)  // [ 100, 25, 10, 2, 1 ]"
+      ]
+    },
+    {
+      "label": "sort() changes the array; toSorted() makes a new one",
+      "code": [
+        "owed.toSorted((a, b) => a - b)  // [ 1, 2, 10, 25, 100 ]",
+        "owed                            // [ 100, 25, 10, 2, 1 ]"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn JavaScript in a\nvery small Croydon flat.\nFree, in your browser.",
+  "background": "games/flatmates/assets/backgrounds/flat_far.png",
+  "endBackground": "games/flatmates/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/flatmates/assets/audio/music_flat.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/flatmates/assets/audio",
+  "sfxFiles": {
+    "run": "games/flatmates/assets/audio/pickup.wav",
+    "stamp": "games/flatmates/assets/audio/stomp.wav",
+    "buzz": "games/flatmates/assets/audio/bump.wav",
+    "win": "games/flatmates/assets/audio/goal.wav",
+    "jump": "games/flatmates/assets/audio/jump.wav",
+    "sting": "games/flatmates/assets/audio/strum.wav"
+  },
+  "sfxGain": {
+    "run": -12,
+    "stamp": -10,
+    "jump": -10
+  },
+  "cast": {
+    "clive": {
+      "name": "Clive",
+      "sprite": "games/flatmates/assets/sprites/clive.png",
+      "voice": "daniel",
+      "tint": "#75a8fa",
+      "x": 70
+    },
+    "jazz": {
+      "name": "Jazz",
+      "sprite": "games/flatmates/assets/sprites/jazz.png",
+      "voice": "callum",
+      "tint": "#fa6b61",
+      "x": 300
+    }
+  },
+  "preamble": [
+    {
+      "code": "const owed = [1, 10, 2, 25, 100]",
+      "out": "undefined"
+    }
+  ],
+  "beats": [
+    {
+      "who": "clive",
+      "text": "Jazz. Your IOUs. Smallest first, please.",
+      "say": "[stiffly] Jazz. Your I O Us. Smallest first, please."
+    },
+    {
+      "who": "jazz",
+      "text": "Easy. JavaScript's got `sort`.",
+      "say": "[breezily] Easy. JavaScript's got sort.",
+      "do": [
+        {
+          "at": "end-0.3",
+          "kind": "type",
+          "who": "jazz",
+          "code": "owed.sort()",
+          "out": "[ 1, 10, 100, 2, 25 ]",
+          "dur": 0.5,
+          "sfx": "run",
+          "sfxAt": 0.65
+        }
+      ],
+      "hold": 0.6
+    },
+    {
+      "who": "jazz",
+      "text": "One, ten, a hundred, two. Sorted.",
+      "say": "[proudly] One, ten, a hundred, two. Sorted.",
+      "do": [
+        {
+          "at": "end+0.2",
+          "stamp": "WHAT?!",
+          "ok": true,
+          "check": "lastStringOrder",
+          "tone": "weird",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 0.9
+    },
+    {
+      "who": "clive",
+      "text": "With no compare function, `sort` turns every number into a string. Then it compares them like words.",
+      "say": "[sighs] With no compare function, sort turns every number into a string. Then it compares them like words."
+    },
+    {
+      "who": "clive",
+      "text": "And the string `'100'` comes before `'2'`.",
+      "say": "And the string one hundred comes before two.",
+      "do": [
+        {
+          "at": "end-0.2",
+          "kind": "type",
+          "who": "clive",
+          "code": "'100' < '2'",
+          "out": "true",
+          "dur": 0.5,
+          "sfx": "run",
+          "sfxAt": 0.65
+        },
+        {
+          "at": "end+0.75",
+          "stamp": "STRINGS.",
+          "ok": true,
+          "check": "lastTrue",
+          "tone": "weird",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "jazz",
+      "text": "So `sort` is broken! I'm not paying till it's fixed!",
+      "say": "[gleefully] So sort is broken! I'm not paying till it's fixed!",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "jump",
+          "who": "jazz",
+          "dur": 0.7,
+          "sfx": "jump"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Give it a compare function. `a` minus `b`: smallest first.",
+      "say": "[firmly] Give it a compare function. A minus B: smallest first.",
+      "do": [
+        {
+          "at": "end-0.3",
+          "kind": "type",
+          "who": "clive",
+          "code": "owed.sort((a, b) => a - b)",
+          "out": "[ 1, 2, 10, 25, 100 ]",
+          "dur": 0.9,
+          "sfx": "run",
+          "sfxAt": 1.05
+        },
+        {
+          "at": "end+0.9",
+          "stamp": "FIXED.",
+          "ok": true,
+          "check": "lastAscending",
+          "tone": "good",
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.2
+    },
+    {
+      "who": "clive",
+      "text": "Biggest first? `b` minus `a`.",
+      "say": "Biggest first? B minus A.",
+      "do": [
+        {
+          "at": "end-0.2",
+          "kind": "type",
+          "who": "clive",
+          "code": "owed.sort((a, b) => b - a)",
+          "out": "[ 100, 25, 10, 2, 1 ]",
+          "dur": 0.9,
+          "sfx": "run",
+          "sfxAt": 1.05
+        }
+      ],
+      "hold": 0.8
+    },
+    {
+      "who": "jazz",
+      "text": "Hang on. Did that just rearrange my actual IOUs?",
+      "say": "[suspiciously] Hang on. Did that just rearrange my actual I O Us?"
+    },
+    {
+      "who": "clive",
+      "text": "It did. `sort` changes the array. `toSorted` gives you a new one.",
+      "say": "It did. Sort changes the array. To sorted gives you a new one.",
+      "do": [
+        {
+          "at": "end-0.3",
+          "kind": "type",
+          "who": "clive",
+          "code": "owed.toSorted((a, b) => a - b)",
+          "out": "[ 1, 2, 10, 25, 100 ]",
+          "dur": 0.9,
+          "sfx": "run",
+          "sfxAt": 1.05
+        },
+        {
+          "at": "end+1.0",
+          "kind": "type",
+          "who": "clive",
+          "code": "owed",
+          "out": "[ 100, 25, 10, 2, 1 ]",
+          "dur": 0.3,
+          "sfx": "run",
+          "sfxAt": 0.45
+        },
+        {
+          "at": "end+1.75",
+          "stamp": "UNCHANGED.",
+          "ok": true,
+          "check": "lastUnchanged",
+          "tone": "good",
+          "sfx": "win"
+        }
+      ],
+      "hold": 2.6
+    },
+    {
+      "who": "jazz",
+      "text": "Flatmates.js. Learn JavaScript in a very small flat. Free, in your browser.",
+      "say": "Flatmates dot J S. [beat] Learn JavaScript in a very small flat. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.6
+    }
+  ]
+}
