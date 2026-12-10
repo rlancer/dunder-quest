@@ -8,14 +8,16 @@
 // shows. When the steps reach the fix, the .dockerignore the card shows is
 // written beside it, and nothing else changes. For every `docker run` the
 // console shows, this demands exactly its stdout, its stderr and its exit
-// code. For every `docker build` it must exit 0, every step of the Dockerfile
-// must be in its log, and the one line the console keeps of it, the build
-// context's "transferring context: <size>" (without the clock and the #id),
-// must be the size the console shows: the whole context the first time, and
-// with the .dockerignore, what's left (sent after the first build, so BuildKit
-// sends what changed; the Short shows that run, in that order, as it is).
-// The size line read is the build context's, not the .dockerignore's own
-// "load .dockerignore" line, which says "transferring context" too.
+// code. For every `docker build` it must exit 0 and every step of the
+// Dockerfile must be in its log. The console keeps one line of the first
+// build's log, the build context's "transferring context: <size>" (without
+// the clock and the #id), which must be the size shown: the whole context,
+// node_modules and all. It reads the build context's line, not the "load
+// .dockerignore" line, which says "transferring context" too. The fix's build
+// shows no size, on purpose: BuildKit syncs the context incrementally, so a
+// second build sends only what changed (about 200B here even with no
+// .dockerignore at all), and a small number there would credit the
+// .dockerignore with what the sync did. So the Short shows the size once.
 //
 // It also checks the claims the card and the words make: the big folder is
 // the size its tag says, and the .env and node_modules are in the first
@@ -115,7 +117,8 @@ try {
     same(`${step.id}: exit code of ${step.cmd}`, got.code, step.code);
     if (step.cmd.startsWith("docker build")) {
       const log = buildLog(got.out + got.err);
-      same(`${step.id}: the build context's size`, log.context, step.context);
+      if (step.context !== undefined) same(`${step.id}: the build context's size`, log.context, step.context);
+      else if (log.context === null) problems.push(`${step.id}: no build context line in the log`);
       same(`${step.id}: the Dockerfile's steps after FROM all ran`, log.steps.filter((s) => !s.startsWith("FROM ")), want);
     } else {
       same(`${step.id}: stdout of ${step.cmd}`, lines(got.out), step.out);

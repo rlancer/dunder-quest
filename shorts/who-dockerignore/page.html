@@ -9,10 +9,12 @@
   on the card are short.json's `dockerfile` and `dockerignore`, the files
   beside them its `context` and `bigDir`, and everything the console prints is
   short.json's `steps`, which verify.ts runs through a real Docker daemon in
-  one build context (each docker run's stdout, stderr and exit code, and each
-  docker build's context size), so the page draws only what real Docker did.
-  docker build's plain output is trimmed to the build context's
-  "transferring context" line, without the clock or the #id. No ids or random
+  one build context (each docker run's stdout, stderr and exit code, and the
+  first docker build's context size), so the page draws only what real Docker
+  did. The first build's plain output is trimmed to the build context's
+  "transferring context" line, without the clock or the #id; the second
+  build's isn't shown (BuildKit sends only what changed, so its size would
+  mislead: see verify.ts). No ids or random
   names are shown (every run is --rm). render(t) returns `keyOut`: whether the
   last `cat .env` on the console failed and printed nothing, the claim the
   stamps make.
@@ -21,7 +23,6 @@
   * { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
   @font-face { font-family: "Audiowide"; src: url("../../games/who/assets/fonts/Audiowide.ttf"); }
   @font-face { font-family: "VT323"; src: url("../../games/who/assets/fonts/VT323.ttf"); }
-  @font-face { font-family: "Pixelify"; src: url("../../games/who/assets/fonts/PixelifySans.ttf"); font-weight: 400 700; }
   @font-face { font-family: "Franklin"; src: url("../../games/curb/assets/fonts/LibreFranklin.ttf"); font-weight: 100 900; }
   :root {
     --ink: #12172a; --paper: #f2f0e0; --navy: #1a3870; --navy-dark: #0a1733; --navy-light: #5c8cd1;
@@ -38,7 +39,8 @@
 
   /* The hook: on screen from the first frame to the last. */
   #title { position: absolute; left: 0; right: 140px; top: 34px; text-align: center; text-shadow: 0 6px 0 rgba(0, 0, 0, .6); }
-  #title .cmd { font-family: "VT323"; font-size: 132px; line-height: 104px; color: var(--amber); }
+  #title .cmd { font-family: "Franklin"; font-weight: 900; font-size: 104px; line-height: 124px; color: var(--amber); margin-bottom: 6px; }
+  #title .cmd .chip { display: inline-block; background: rgba(8, 15, 20, .85); border: 5px solid #000; padding: 0 30px; letter-spacing: 6px; word-spacing: 28px; text-shadow: none; }
   #title .q { font-family: "Audiowide"; font-size: 66px; line-height: 80px; color: var(--cream); }
   #title .site { font-family: "Franklin"; font-weight: 700; font-size: 28px; line-height: 40px; color: var(--amber-light); text-shadow: 0 3px 0 rgba(0, 0, 0, .6); margin-top: 4px; }
 
@@ -47,16 +49,16 @@
   .panel .head .note { font-family: "Franklin"; font-weight: 600; font-size: 22px; line-height: 50px; }
 
   /* The Dockerfile, the .dockerignore under it, and the files beside them in the build context. */
-  #card { left: 36px; top: 300px; width: 904px; height: 420px; background: var(--paper); color: var(--ink); overflow: hidden; }
+  #card { left: 36px; top: 318px; width: 904px; height: 412px; background: var(--paper); color: var(--ink); overflow: hidden; }
   #card .head { background: var(--navy-dark); color: var(--cream); }
   #card .head .note { color: var(--navy-light); }
-  #code { position: absolute; left: 14px; top: 62px; width: 440px; height: 346px; z-index: 0; }
+  #code { position: absolute; left: 14px; top: 60px; width: 440px; height: 342px; z-index: 0; }
   .cl { position: absolute; left: 0; height: 54px; line-height: 54px; font-family: "VT323"; font-size: 62px; white-space: pre; padding: 0 8px; }
   .cl .mk { position: absolute; inset: 0; z-index: -1; }
-  .sub { position: absolute; left: 0; width: 430px; height: 44px; line-height: 46px; padding: 0 10px; font-family: "Franklin"; font-weight: 800; font-size: 28px;
+  .sub { position: absolute; left: 0; width: 430px; height: 48px; line-height: 44px; padding: 0 10px; font-family: "Franklin"; font-weight: 800; font-size: 28px;
          background: var(--navy); color: var(--cream); border: 3px solid #000; }
   .sub .f { font-family: "VT323"; font-weight: 400; font-size: 40px; }
-  #files { position: absolute; left: 468px; top: 62px; width: 420px; height: 346px; border-left: 4px dashed #b9b6a3; padding-left: 14px; }
+  #files { position: absolute; left: 468px; top: 60px; width: 420px; height: 342px; border-left: 4px dashed #b9b6a3; padding-left: 14px; }
   #files .lab { font-family: "Franklin"; font-weight: 700; font-size: 22px; color: var(--dim); height: 32px; line-height: 28px; }
   .fc { position: relative; height: 50px; line-height: 44px; margin-bottom: 12px; font-family: "VT323"; font-size: 40px; padding: 0 10px;
         background: #e3dfc8; border: 3px solid #000; white-space: nowrap; display: flex; justify-content: space-between; }
@@ -76,12 +78,12 @@
   .row.out { color: var(--green-light); }
   .row.err { color: var(--rust-light); }
   .row.ctx { color: #9fb5b8; padding-left: 26px; }
-  .row .sz { color: var(--glass-text); padding: 0 6px; }
-  .row .sz.mk { background: var(--amber); color: var(--ink); }
+  .row .sz { color: var(--glass-text); }
+  .row .sz.mk { background: var(--amber); color: var(--ink); box-shadow: 0 0 0 6px var(--amber); }
   .row.key { color: var(--ink); }
   .row.key .tx { background: var(--rust-light); padding: 0 8px; }
-  /* VT323's O reads as zero: a capital O gets a clearer face. */
-  .oh { font-family: "Pixelify"; font-weight: 700; font-size: 0.8em; }
+  /* VT323's O reads as zero: a capital O gets Libre Franklin's round one. */
+  .oh { font-family: "Franklin"; font-weight: 700; font-size: 0.8em; }
   .cur { display: inline-block; width: 20px; height: 38px; background: var(--glass-text); vertical-align: -6px; }
 
   #stamp { position: absolute; left: 488px; top: 866px; font-family: "Franklin"; font-weight: 900; font-size: 56px; line-height: 60px; padding: 2px 26px;
@@ -120,7 +122,7 @@
   <div id="shade" class="layer"></div>
 
   <div id="title">
-    <div class="cmd">C<span class="oh">O</span>PY . .</div>
+    <div class="cmd"><span class="chip">COPY . .</span></div>
     <div class="q">COPIED MY SECRETS</div>
     <div class="site"></div>
   </div>
@@ -132,7 +134,7 @@
   </div>
 
   <div id="console" class="panel">
-    <div class="head"><span>CONSOLE</span><span class="note">real Docker; docker build trimmed to its context size</span></div>
+    <div class="head"><span>CONSOLE</span><span class="note">real Docker; docker build's log trimmed</span></div>
     <div id="screen"></div>
   </div>
 
@@ -179,7 +181,7 @@ function setup(tl) {
   $("end").querySelector(".tag").textContent = tl.tagline;
   $("end").querySelector(".url").textContent = tl.url;
   return Promise.all([
-    document.fonts.load('44px "VT323"'), document.fonts.load('700 36px "Pixelify"'), document.fonts.load('700 44px "Franklin"'),
+    document.fonts.load('44px "VT323"'), document.fonts.load('900 104px "Franklin"'), document.fonts.load('700 44px "Franklin"'),
     document.fonts.load('900 56px "Franklin"'), document.fonts.load('600 22px "Franklin"'), document.fonts.load('800 28px "Franklin"'),
     document.fonts.load('66px "Audiowide"'),
   ]).then(() => document.fonts.ready).then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
@@ -208,7 +210,7 @@ function drawCard(at) {
     html += `<div class="sub" style="top:${top}px; opacity:${p}; transform: translateY(${(1 - p) * 30}px)"><span class="f">.dockerignore</span> &nbsp;beside it</div>`;
     TL.short.dockerignore.forEach((l, i) => {
       const mk = fresh ? `<div class="mk" style="background: var(--green-light)"></div>` : "";
-      html += `<div class="cl" style="top:${top + 52 + i * LH}px; opacity:${p}; transform: translateY(${(1 - p) * 30}px)">${mk}${term(l)}</div>`;
+      html += `<div class="cl" style="top:${top + 54 + i * LH}px; opacity:${p}; transform: translateY(${(1 - p) * 30}px)">${mk}${term(l)}</div>`;
     });
   }
   $("code").innerHTML = html;
@@ -263,7 +265,7 @@ function drawConsole(at) {
     if (at < c.printed) continue;
     if (c.s.context) {
       const mk = ctxMark && ctxMark.step === c.s.id;
-      rows.push(`<div class="row ctx"><span class="tx">transferring context:<span class="sz${mk ? " mk" : ""}">${esc(c.s.context)}</span></span></div>`);
+      rows.push(`<div class="row ctx"><span class="tx">transferring context: <span class="sz${mk ? " mk" : ""}">${esc(c.s.context)}</span></span></div>`);
     }
     // The key itself, when cat prints it, gets a red block behind it.
     const isKey = (l) => l === TL.short.context[".env"];
@@ -364,7 +366,7 @@ function render(t) {
     st.textContent = (stamp.ok ? "✓ " : "✗ ") + stamp.text;
     st.className = stamp.ok ? "ok" : "bad";
     // A place of its own: before the fix, the card's empty bottom band; after it, the console's empty top band.
-    st.style.top = fileAt(at).to === "trap" ? "654px" : "872px";
+    st.style.top = fileAt(at).to === "trap" ? "668px" : "872px";
     st.style.opacity = fade;
     st.dataset.rest = p >= 0.12 ? "1" : "0";
     st.style.transform = `translate(-50%, -50%) rotate(-3deg) scale(${s})`;
