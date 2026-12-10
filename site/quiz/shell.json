@@ -1,0 +1,97 @@
+{
+  "game": "shell",
+  "title": "The shell quiz",
+  "topic": "The Unix shell",
+  "tool": "bash",
+  "lang": "bash",
+  "host": { "name": "Michelle \"Shell\" Tee", "img": "shell/cast_shell.png" },
+  "blurb": "Tickets are printing, Chef. Ten of them, every one a line of real bash: tell me what reaches the pass before it gets there.",
+  "ranks": [
+    { "min": 0, "title": "Dish Pit", "line": "Dev Null has an apron for you. Every line you sent went straight to /dev/null." },
+    { "min": 4, "title": "Line Cook", "line": "You can work a station. The pipes are where the kitchen gets hot." },
+    { "min": 7, "title": "Sous Chef", "line": "Nearly a clean service. A quote or two went out cold." },
+    { "min": 10, "title": "Runs the Pass", "line": "Ten out of ten. Every ticket out, in order, and the critic at table one asked for seconds." }
+  ],
+  "questions": [
+    {
+      "ask": "What does this print?",
+      "code": "chef=\"Ash\"\necho 'Heard, $chef'",
+      "choices": ["Heard, Ash", "Heard,", "Heard, $chef"],
+      "answer": 2,
+      "why": "Single quotes keep everything just as it's written, dollar sign and all. Double quotes let the variable through: echo \"Heard, $chef\".",
+      "run": {}
+    },
+    {
+      "ask": "What does this print?",
+      "code": "echo beef > order.txt\necho tuna > order.txt\necho club >> order.txt\nwc -l < order.txt",
+      "choices": ["2", "1", "3"],
+      "answer": 0,
+      "why": "> empties the file before it writes, and >> adds to the end. So tuna wipes out beef, and club goes on after tuna: two lines.",
+      "run": {}
+    },
+    {
+      "ask": "What does this print?",
+      "code": "printf '9\\n12\\n100\\n' | sort | head -n 1",
+      "choices": ["9", "100", "12"],
+      "answer": 1,
+      "why": "sort compares text, a character at a time, and 1 comes before 9, so 100 sorts first. sort -n compares them as numbers.",
+      "run": {}
+    },
+    {
+      "ask": "How many lines does this count?",
+      "code": "printf 'beef\\ntuna\\nbeef\\n' | uniq | wc -l",
+      "choices": ["1", "2", "3"],
+      "answer": 2,
+      "why": "uniq only folds lines that sit next to each other, and the two beefs don't. Sort first: sort | uniq, or sort -u.",
+      "run": {}
+    },
+    {
+      "ask": "The folder starts empty. What does this print?",
+      "code": "item=\"beef dip\"\ntouch $item\nls | wc -l",
+      "choices": ["2", "1", "0"],
+      "answer": 0,
+      "why": "Unquoted, $item is split at the space into two words, so touch makes a file called beef and another called dip. Quote it: touch \"$item\".",
+      "run": {}
+    },
+    {
+      "ask": "The folder holds orders.txt and menu.txt, and no .csv files. What happens?",
+      "code": "echo *.csv",
+      "choices": ["It prints a blank line", "It prints *.csv", "It prints an error: no such file"],
+      "answer": 1,
+      "why": "When a pattern matches nothing, bash leaves it as it is, so echo gets the text *.csv. Turn on shopt -s nullglob and it vanishes instead.",
+      "run": { "setup": "touch orders.txt menu.txt", "out": "*.csv" }
+    },
+    {
+      "ask": "orders.txt has three lines. How many has it got afterwards?",
+      "code": "sort orders.txt > orders.txt\nwc -l < orders.txt",
+      "choices": ["3", "6", "1", "0"],
+      "answer": 3,
+      "why": "The shell opens orders.txt for writing, which empties it, before sort even starts, so sort reads an empty file. Write somewhere else, or use sort -o orders.txt orders.txt.",
+      "run": { "setup": "printf 'tuna\\nbeef\\nclub\\n' > orders.txt" }
+    },
+    {
+      "ask": "menu.txt has no tuna on it. What does this print?",
+      "code": "grep tuna menu.txt | sort\necho $?",
+      "choices": ["0", "1", "2"],
+      "answer": 0,
+      "why": "A pipeline's exit status is its last command's. grep found nothing (1), but sort did fine (0). set -o pipefail makes a pipeline fail when any part of it does.",
+      "run": { "setup": "printf 'beef dip\\nturkey club\\nfries\\n' > menu.txt" }
+    },
+    {
+      "ask": "menu.txt has no tuna on it. What happens?",
+      "code": "grep -q tuna menu.txt ||\n  echo \"86 tuna\" && echo \"order up\"",
+      "choices": ["It prints only 86 tuna", "It prints only order up", "It prints nothing", "It prints 86 tuna, then order up"],
+      "answer": 3,
+      "why": "&& and || simply go left to right. grep fails, so the echo after || runs, and it succeeds, so the echo after && runs too. Use if, then, else for an either-or.",
+      "run": { "setup": "printf 'beef dip\\nturkey club\\nfries\\n' > menu.txt", "out": "86 tuna\norder up" }
+    },
+    {
+      "ask": "orders.txt has three lines. What does this print?",
+      "code": "count=0\ncat orders.txt | while read -r o; do\n  count=$((count + 1))\ndone\necho \"$count orders\"",
+      "choices": ["3 orders", "0 orders", "4 orders"],
+      "answer": 1,
+      "why": "Each part of a pipeline runs in a subshell of its own, so the loop counts up a copy of count that's thrown away when it ends. Skip the pipe: done < orders.txt.",
+      "run": { "setup": "printf 'tuna\\nbeef\\nclub\\n' > orders.txt" }
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "game": "greedy",
+  "title": "The regex quiz",
+  "topic": "Regular expressions",
+  "tool": "node",
+  "lang": "JavaScript",
+  "host": { "name": "Sheriff Reg Exley", "img": "greedy/cast_sheriff.png" },
+  "blurb": "Howdy, stranger. In Backslash Ridge a wanted poster catches whatever fits what's written on it, not who you meant. Ten posters, all real JavaScript regex: tell me what each one catches.",
+  "ranks": [
+    { "min": 0, "title": "Tumbleweed", "line": "Blew clean through town and caught nothing. Even Gibber Hobson would read these better." },
+    { "min": 4, "title": "Deputy", "line": "You can pin up a poster. Mind what else it catches when you're not looking." },
+    { "min": 7, "title": "Bounty Hunter", "line": "Quick on the draw. Only a lazy quantifier or two got away from you." },
+    { "min": 10, "title": "Sheriff of Backslash Ridge", "line": "Ten out of ten. Every poster caught its man and let the Hobsons go." }
+  ],
+  "questions": [
+    {
+      "ask": "What does this print?",
+      "code": "const town = \"Hobson hobson HOBSON\";\nconsole.log(town.match(/hobson/g));",
+      "choices": ["[ 'hobson' ]", "[ 'Hobson', 'hobson', 'HOBSON' ]", "[ 'Hobson' ]", "3"],
+      "answer": 0,
+      "why": "A pattern matches letters exactly, capitals and all. /g finds every match, but only one is spelled that way. Add the i flag, /hobson/gi, to catch all three.",
+      "run": {}
+    },
+    {
+      "ask": "The poster wants the price 1.5. What does it catch?",
+      "code": "console.log(\"1.5 or 1x5\".match(/1.5/g));",
+      "choices": ["[ '1.5' ]", "null", "[ '1.5', '1x5' ]"],
+      "answer": 2,
+      "why": "A dot matches any one character, so 1x5 fits too. To mean a real full stop, escape it: /1\\.5/g.",
+      "run": {}
+    },
+    {
+      "ask": "What does this print?",
+      "code": "const law = \"Slim and Slimmer\";\nconsole.log(law.replace(/Slim/g, \"Jim\"));",
+      "choices": ["Jim and Slimmer", "Jim and Jimmer", "Jim and Jim"],
+      "answer": 1,
+      "why": "A pattern doesn't care where a word starts or stops, so it catches the Slim inside Slimmer. \\b marks a word's edge: /\\bSlim\\b/g leaves Slimmer alone.",
+      "run": {}
+    },
+    {
+      "ask": "What does this print?",
+      "code": "console.log(\"Dot Starr\".match(/[a-z]+/g));",
+      "choices": ["[ 'Dot', 'Starr' ]", "[ 'Dot Starr' ]", "[ 'ot', 'tarr' ]", "null"],
+      "answer": 2,
+      "why": "[a-z] is lower-case letters only, so the capitals D and S don't fit, and the space breaks it in two. [A-Za-z]+ catches both names whole.",
+      "run": {}
+    },
+    {
+      "ask": "What does this print?",
+      "code": "const sign = 'Wanted: \"Dot\" or \"Reg\"';\nconsole.log(sign.match(/\".*\"/)[0]);",
+      "choices": ["\"Dot\"", "Dot", "\"Reg\"", "\"Dot\" or \"Reg\""],
+      "answer": 3,
+      "why": "* is greedy: .* runs to the end of the line, then backs up only as far as the last quote. The lazy /\".*?\"/ stops at the first closing quote instead.",
+      "run": {}
+    },
+    {
+      "ask": "What does this print?",
+      "code": "console.log(\"Dottie\".match(/Dot|Dottie/)[0]);",
+      "choices": ["Dot", "Dottie", "undefined"],
+      "answer": 0,
+      "why": "Alternatives are tried left to right, and the first that fits wins, not the longest. Dot fits, so Dottie is never tried. Put the longer one first, or write /Dot(tie)?/.",
+      "run": {}
+    },
+    {
+      "ask": "The poster is meant for exactly Dot or exactly Reg. Who does it catch?",
+      "code": "const posse = [\"Dot\", \"Dotty\", \"Big Reg\"];\nconst rx = /^Dot|Reg$/;\nconsole.log(posse.filter((n) => rx.test(n)));",
+      "choices": ["[ 'Dot' ]", "[ 'Dot', 'Big Reg' ]", "[ 'Dot', 'Dotty', 'Big Reg' ]"],
+      "answer": 2,
+      "why": "| splits the whole pattern, so this is ^Dot or Reg$: starts with Dot, or ends with Reg. Group the choice to anchor both: /^(Dot|Reg)$/.",
+      "run": {}
+    },
+    {
+      "ask": "What does this print?",
+      "code": "const rx = new RegExp(\"\\d+\");\nconsole.log(rx.test(\"42\"));",
+      "choices": ["It prints true", "It prints false", "It throws a SyntaxError"],
+      "answer": 1,
+      "why": "In a string, \"\\d\" is just the letter d, so the pattern is /d+/, and 42 has no d. Double the backslash in a string, \"\\\\d+\", or write the literal /\\d+/.",
+      "run": { "out": "false" }
+    },
+    {
+      "ask": "What does this print?",
+      "code": "const wanted = /slim/g;\nconsole.log(wanted.test(\"slim\"), wanted.test(\"slim\"));",
+      "choices": ["true true", "false false", "false true", "true false"],
+      "answer": 3,
+      "why": "A /g pattern remembers where its last match ended (lastIndex, here 4), and the next test starts there, past the end of \"slim\". Leave off /g when all you want is yes or no.",
+      "run": {}
+    },
+    {
+      "ask": "What does this print?",
+      "code": "console.log(\"b55\".match(/\\d*/g));",
+      "choices": ["[ '55' ]", "[ '', '55', '' ]", "[ 'b', '55' ]", "[ '', '5', '5', '' ]"],
+      "answer": 1,
+      "why": "* means zero or more, so before the b, and again at the very end, it matches nothing at all, and /g collects those empty matches too. Use + for one or more: /\\d+/g.",
+      "run": {}
+    }
+  ]
+}
