@@ -261,7 +261,7 @@ function drawPrint(at) {
       $("print").style.height = (50 + 8 + lines.length * 56 + 12 + 8) + "px";
     } else {
     const widths = p.columns.map((c, j) => Math.max(c.length, ...p.rows.map((r) => (r[j] === null ? "NULL" : String(r[j])).length)));
-    const cell = (v, j, extra = "") => `<span class="cell${v === null ? " null" : ""}${extra}" style="width:${widths[j] * 30 + 40}px">${esc(v === null ? "NULL" : v)}</span>`;
+    const cell = (v, j, extra = "") => `<span class="cell${v === null ? " null" : ""}${extra}" style="width:${widths[j] * 28 + 30}px">${esc(v === null ? "NULL" : v)}</span>`;
     let html = `<div class="row cols">${p.columns.map((c, j) => cell(c, j)).join("")}</div>`;
     p.rows.slice(0, shown).forEach((r) => {
       const isSpot = spot && spot.names.includes(r[0]);
@@ -383,7 +383,7 @@ function render(t) {
     st.className = stamp.ok ? "ok" : "bad";
     st.style.opacity = fade;
     const pr = $("print").getBoundingClientRect();
-    st.style.left = "705px";
+    st.style.left = "720px";
     st.style.top = (pr.top + 50 + (pr.height - 50) / 2 + 10) + "px";
     st.style.transform = `translate(-50%, -50%) rotate(-4deg) scale(${s})`;
     if (p > 0.12) {
@@ -392,7 +392,7 @@ function render(t) {
       if (sr.bottom > pr.bottom || sr.top < pr.top + 50) throw new Error("the stamp leaves the printout's paper");
       for (const span of [...$("code").querySelectorAll(".line > span"), ...$("paper").querySelectorAll(".cell"), $("plabel"), $("pnote")]) {
         const r = span.getBoundingClientRect();
-        if (r.width && r.right > sr.left && r.left < sr.right && r.bottom > sr.top && r.top < sr.bottom) throw new Error(`the stamp covers "${span.textContent}"`);
+        if (r.width && r.right > sr.left && r.left < sr.right && r.bottom > sr.top && r.top < sr.bottom) throw new Error(`the stamp covers "${span.textContent}" ${JSON.stringify(r)} ${JSON.stringify(sr)}`);
       }
     }
   } else st.style.opacity = 0;

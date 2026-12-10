@@ -44,7 +44,7 @@
   .mono { font-family: "VT323"; white-space: pre; }
 
   /* The Prince's copy of hall.txt, the commit HEAD is at, and the stash. */
-  #hall { top: 318px; height: 292px; background: rgba(18, 13, 26, .95); }
+  #hall { top: 318px; height: 302px; background: rgba(18, 13, 26, .95); }
   #hall .head { background: var(--stone); color: var(--sand-pale); }
   #hall .head .code { color: var(--paper); }
   #hall .head .id { color: var(--sand); }
@@ -64,7 +64,7 @@
   #stashrow .val .id { color: var(--sand); }
   #stashrow.fresh .val:not(.empty) { background: rgba(110, 200, 204, .3); padding: 0 8px; }
 
-  #console { top: 634px; height: 470px; background: rgba(8, 9, 18, .96); }
+  #console { top: 644px; height: 460px; background: rgba(8, 9, 18, .96); }
   #console .head { background: #3b2a12; color: var(--sand); }
   #console .head .note { color: var(--sand-pale); font-size: 22px; font-weight: 600; opacity: .85; }
   #cmd { padding: 10px 20px 2px; font-size: 56px; line-height: 58px; color: var(--sand-pale); height: 58px; }
@@ -82,12 +82,12 @@
   #roombg { position: absolute; left: -300px; top: -620px; width: 1920px; height: 1080px; }
   #floor { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; background: #2a2238; box-shadow: inset 0 6px 0 #5c4f73, inset 0 10px 0 #3a3150; }
   #dark { position: absolute; inset: 0; background: rgba(4, 4, 14, .55); }
-  #glow { position: absolute; inset: 0; background: radial-gradient(ellipse 300px 170px at 452px 70px, rgba(255, 170, 60, .55), rgba(255, 140, 40, 0) 100%); mix-blend-mode: screen; }
-  #torch { position: absolute; left: 410px; top: 26px; width: 85px; height: 85px;
+  #glow { position: absolute; inset: 0; background: radial-gradient(ellipse 300px 170px at 238px 70px, rgba(255, 170, 60, .55), rgba(255, 140, 40, 0) 100%); mix-blend-mode: screen; }
+  #torch { position: absolute; left: 196px; top: 26px; width: 85px; height: 85px;
            background-image: url(../../games/prince/assets/sprites/tiles.png); background-size: 1360px 85px; background-repeat: no-repeat; }
-  #door { position: absolute; right: 90px; bottom: 26px; width: 120px; height: 160px; background-image: url(../../games/prince/assets/sprites/door.png);
+  #door { position: absolute; left: 304px; bottom: 26px; width: 120px; height: 160px; background-image: url(../../games/prince/assets/sprites/door.png);
           background-size: 360px 160px; background-repeat: no-repeat; }
-  #prince { position: absolute; left: 120px; bottom: 22px; width: 160px; height: 160px; background-size: 2880px 160px; background-repeat: no-repeat; }
+  #prince { position: absolute; left: 0px; bottom: 22px; width: 192px; height: 192px; background-size: 3456px 192px; background-repeat: no-repeat; }
 
   #stamp { position: absolute; font-family: "Franklin"; font-weight: 900; letter-spacing: 1px; padding: 6px 28px;
            border: 9px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(245, 235, 204, .95); }
@@ -99,7 +99,7 @@
   #name { position: absolute; left: 0; top: -44px; height: 40px; line-height: 42px; padding: 0 14px; background: var(--sand); color: var(--ink);
           font-family: "Franklin"; font-weight: 800; font-size: 28px; border: 4px solid #000; border-bottom: none; white-space: nowrap; }
   #words { position: absolute; left: 194px; top: 12px; right: 18px; bottom: 12px; display: flex; align-items: center;
-           font-family: "Franklin"; font-weight: 700; font-size: 44px; line-height: 56px; color: #fff; }
+           font-family: "Franklin"; font-weight: 700; font-size: 42px; line-height: 50px; color: #fff; }
   #words.code { font-family: "VT323"; font-weight: 400; font-size: 72px; }
   #words .w.now { color: var(--sand); }
   #words:not(.code) .w.mono-w { font-family: "VT323"; font-weight: 400; font-size: 1.3em; color: var(--sand-pale); background: rgba(0, 0, 0, .55);
@@ -164,17 +164,17 @@
 const $ = (id) => document.getElementById(id);
 const LOOP = 0.4;            // the last moments fade back to the first frame, so the Short loops
 const TYPE = 0.45;           // how long a command takes to type, unless the action says
-const PF = 64, PSCALE = 2.5; // the Prince's frames on his sheet, and how big he's drawn
+const PF = 64, PSCALE = 3; // the Prince's frames on his sheet, and how big he's drawn
 const TILE = { torch_dark: 10, torch_a: 11, torch_b: 12 }; // on tiles.png, 34-texel cells
 const tileAt = (name) => `${-TILE[name] * 34 * 2.5}px 0px`;
 const DOOR = { shut: 0, open: 1 };
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
 // VT323 draws ~ up high and small, where it reads as a superscript n, and > like a ): draw them in a plain monospace.
-const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/&gt;/g, '<span class="tl">&gt;</span>').replace(/~/g, '<span class="tl">~</span>');
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/&gt;/g, '<span class="tl">&gt;</span>').replace(/&lt;/g, '<span class="tl">&lt;</span>').replace(/~/g, '<span class="tl">~</span>');
 const ids = (html) => html.replace(/\b([0-9a-f]{7})\b/g, '<span class="id">$1</span>');
 // A word in a caption that is code (a file name, a git command, an id), drawn in the console's font on a chip.
-const CODE = /hall\.txt|--|\b[0-9a-f]{7}\b|\d|^stash\b|^pull\b|^pop\b/;
+const CODE = /hall\.txt|--|\b[0-9a-f]{7}\b|\d|^git\b|^stash\b|^pull\b|^pop\b/;
 
 let TL = null, G = null, RUNS = [];
 function setup(tl) {
@@ -297,9 +297,9 @@ function render(t) {
     st.textContent = (stamp.ok ? "✓ " : "✗ ") + stamp.text;
     st.className = stamp.ok ? "ok" : "bad";
     st.style.opacity = fade;
-    st.style.left = (stamp.x ?? 470) + "px";
+    st.style.left = (stamp.x ?? 680) + "px";
     st.style.top = (stamp.y ?? 1240) + "px";
-    st.style.fontSize = (stamp.size ?? 54) + "px";
+    st.style.fontSize = (stamp.size ?? 42) + "px";
     st.style.transform = `translate(-50%, -50%) rotate(${stamp.tilt ?? -4}deg) scale(${sc})`;
   } else st.style.opacity = 0;
 

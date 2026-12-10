@@ -254,7 +254,7 @@
           "sfx": "miss"
         }
       ],
-      "hold": 0.9
+      "hold": 1.1
     },
     {
       "who": "kit",
@@ -277,12 +277,17 @@
           "sfx": "woof"
         }
       ],
-      "hold": 0.3
+      "hold": 0.6
+    },
+    {
+      "who": "kit",
+      "text": "So how do I keep one box?",
+      "say": "[exasperated] So how do I keep one box?"
     },
     {
       "who": "docker",
-      "text": "So run one box that stays up, and call it crate.",
-      "say": "[brightly] So run one box that stays up, [quick] and call it crate.",
+      "text": "Run one box that stays up, and call it crate.",
+      "say": "[brightly] Run one box that stays up, [quick] and call it crate.",
       "do": [
         {
           "at": 0.6,
@@ -293,7 +298,7 @@
           "sfxAt": 1.6
         }
       ],
-      "hold": 0.5
+      "hold": 0.8
     },
     {
       "who": "docker",

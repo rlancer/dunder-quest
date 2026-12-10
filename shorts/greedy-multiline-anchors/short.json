@@ -106,8 +106,87 @@
     "5",
     "match"
   ],
-  "shows": {"^/":{"out":"[\"\"], index 0","spans":[[0,0]]},"^\\d/":{"out":"null","spans":[]},"^\\d+/":{"out":"null","spans":[]},"^\\d+$/":{"out":"null","spans":[]},"^\\d+$/g":{"out":"null","spans":[]},"^\\d+$/gm":{"out":"[\"500\", \"25\", \"5\"]","spans":[[14,17],[32,34],[48,49]]},"^\\d+$/m":{"out":"[\"500\"], index 14","spans":[[14,17]]}},
-  "anchors": {"":{"^":[0],"$":[49]},"m":{"^":[0,14,18,32,35,48],"$":[13,17,31,34,47,49]}},
+  "shows": {
+    "^/": {
+      "out": "[\"\"], index 0",
+      "spans": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "^\\d/": {
+      "out": "null",
+      "spans": []
+    },
+    "^\\d+/": {
+      "out": "null",
+      "spans": []
+    },
+    "^\\d+$/": {
+      "out": "null",
+      "spans": []
+    },
+    "^\\d+$/g": {
+      "out": "null",
+      "spans": []
+    },
+    "^\\d+$/gm": {
+      "out": "[\"500\", \"25\", \"5\"]",
+      "spans": [
+        [
+          14,
+          17
+        ],
+        [
+          32,
+          34
+        ],
+        [
+          48,
+          49
+        ]
+      ]
+    },
+    "^\\d+$/m": {
+      "out": "[\"500\"], index 14",
+      "spans": [
+        [
+          14,
+          17
+        ]
+      ]
+    }
+  },
+  "anchors": {
+    "": {
+      "^": [
+        0
+      ],
+      "$": [
+        49
+      ]
+    },
+    "m": {
+      "^": [
+        0,
+        14,
+        18,
+        32,
+        35,
+        48
+      ],
+      "$": [
+        13,
+        17,
+        31,
+        34,
+        47,
+        49
+      ]
+    }
+  },
   "beats": [
     {
       "who": "sheriff",
@@ -116,35 +195,35 @@
     },
     {
       "who": "kid",
-      "text": "Easy. ^ \\d+ $. And g, for all of them.",
+      "text": "Easy. Caret ^, backslash d plus \\d+, dollar $. And g, for all of them.",
       "say": "[lazily] Easy. Caret, backslash D plus, dollar. [beat] And G, for all of them.",
       "do": [
         {
-          "at": 0.6,
+          "at": 1.0,
           "kind": "chip",
           "chip": "^",
           "sfx": "card"
         },
         {
-          "at": 1.2,
+          "at": 1.75,
           "kind": "chip",
           "chip": "\\d",
           "sfx": "card"
         },
         {
-          "at": 1.7,
+          "at": 2.3,
           "kind": "chip",
           "chip": "+",
           "sfx": "card"
         },
         {
-          "at": 2.2,
+          "at": 2.75,
           "kind": "chip",
           "chip": "$",
           "sfx": "card"
         },
         {
-          "at": "end-0.6",
+          "at": 3.15,
           "kind": "flag",
           "flags": "g",
           "sfx": "card"
@@ -161,13 +240,13 @@
     },
     {
       "who": "dot",
-      "text": "Without the m flag, ^ is the start of the whole board and $ the very end. And the board starts with a name.",
+      "text": "Without the m flag, caret ^ is the start of the whole board, and dollar $ the very end. And the board starts with a name.",
       "say": "[amused, purring] Without the M flag, caret is the start of the whole board, [beat] and dollar, the very end. [smugly] And the board starts with a name.",
       "do": [
         {
-          "at": 0.4,
+          "at": 0.8,
           "kind": "probe",
-          "dur": 5.0,
+          "dur": 7.4,
           "sfx": "scratch",
           "sfxAt": 0.0
         }
@@ -176,11 +255,11 @@
     },
     {
       "who": "sheriff",
-      "text": "Add m, for multiline. Then ^ and $ mean the start and end of every line.",
+      "text": "Add m, for multiline. Then caret ^ and dollar $ mean the start and end of every line.",
       "say": "[dry, patient] Add M, for multi-line. [beat] Then caret and dollar mean the start and end of every line.",
       "do": [
         {
-          "at": 0.7,
+          "at": 0.5,
           "kind": "flag",
           "flags": "gm",
           "sfx": "card"
@@ -207,10 +286,10 @@
       "say": "[sweetly, teasing] And keep the G, Kid. [beat] Without it, match hands back only the first.",
       "do": [
         {
-          "at": 1.0,
+          "at": 1.3,
           "kind": "aside",
           "flags": "m",
-          "dur": 4.5,
+          "dur": 4.0,
           "sfx": "page"
         }
       ],

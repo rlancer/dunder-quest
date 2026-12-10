@@ -120,7 +120,7 @@ if (asides.length !== 1 || pattern(asides[0].s) !== "^\\d+$" || asides[0].s.flag
 
 // The words on screen.
 const said = short.beats.map((b: any) => b.text).join(" ");
-for (const w of ["^ is the start of the whole board and $ the very end", "starts with a name", "start and end of every line", "500. 25. 5?", "only the first"])
+for (const w of ["^ is the start of the whole board, and dollar $ the very end", "starts with a name", "start and end of every line", "500. 25. 5?", "only the first"])
   if (!said.includes(w)) fail(`a line should say "${w}"`);
 
 // The timeline (when render.ts has written one) happens in the order checked here.

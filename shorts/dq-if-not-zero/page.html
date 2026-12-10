@@ -51,7 +51,7 @@
   #title .small { font-family: "Franklin"; font-weight: 800; font-size: 54px; color: var(--cream); letter-spacing: 1px; }
   #title .big { margin: 10px 0 8px; }
   #title .big .dg { font-size: 128px; line-height: 104px; color: var(--gold); }
-  #title .small .dg { font-family: "VT323"; font-weight: 400; font-size: 70px; color: var(--gold); }
+  #title .small .dg { font-family: "VT323"; font-weight: 400; font-size: 78px; line-height: 54px; color: var(--ink); background: var(--gold); padding: 0 12px; border-radius: 6px; text-shadow: none; display: inline-block; vertical-align: -4px; }
   #title .site { font-family: "Franklin"; font-size: 30px; font-weight: 600; color: var(--gold-light); margin-top: 10px; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
   #title span.t { display: inline-block; }
 
@@ -98,6 +98,10 @@
 
   #stamp { position: absolute; font-family: "Franklin"; font-weight: 900; font-size: 50px; line-height: 60px; padding: 8px 16px; text-align: center;
            border: 10px solid; border-radius: 16px; white-space: pre; transform-origin: 50% 50%; background: rgba(246, 236, 210, .97); }
+  #stamp .dg { font-family: "VT323"; font-weight: 400; font-size: 76px; line-height: 54px; padding: 0 10px; border-radius: 6px; color: var(--cream);
+               display: inline-block; vertical-align: -2px; }
+  #stamp.bad .dg { background: var(--red); }
+  #stamp.ok .dg { background: var(--green); }
   #stamp.ok { color: var(--green); border-color: var(--green); }
   #stamp.bad { color: var(--red); border-color: var(--red); }
 
@@ -362,7 +366,7 @@ function render(t) {
     const p = at - stamp.t;
     const s = p < 0.12 ? 2.2 - 1.2 * (p / 0.12) : 1;
     const fade = p > 1.55 ? 1 - (p - 1.55) / 0.25 : 1;
-    stp.textContent = stamp.lines.join("\n");
+    stp.innerHTML = stamp.lines.map((l) => esc(l).replace(/\d+/g, (d) => `<span class="dg">${d}</span>`)).join("\n");
     stp.className = stamp.ok ? "ok" : "bad";
     stp.style.opacity = fade;
     const m = $("names").getBoundingClientRect();

@@ -73,7 +73,7 @@
   #laptop .head .tab { color: var(--js); }
   #laptop .head .note { color: #a9b2cf; font-size: 34px; }
   #repl { position: absolute; left: 0; top: 50px; right: 0; bottom: 0; padding: 8px 20px; overflow: hidden;
-          font-family: "VT323"; font-size: 60px; line-height: 66px; color: var(--code); white-space: pre; }
+          font-family: "VT323"; font-size: 58px; line-height: 66px; color: var(--code); white-space: pre; }
   #repl .line { height: 66px; }
   #repl .p { color: var(--cmt); }
   /* VT323's < and > read as ( and ): those two are drawn in Pixelify, which draws them as arrows. */
@@ -210,7 +210,8 @@ function setup(tl) {
     const cw = probe.getBoundingClientRect().width / 40;
     repl.removeChild(probe);
     const cs = getComputedStyle(repl);
-    COLS = Math.floor((repl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) / cw);
+    // less one, for the cursor that follows the line while it is typed
+    COLS = Math.floor((repl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) / cw) - 1;
     for (const a of TYPED) { a.rows = wrap("> " + a.code); if (a.out.length > COLS) throw new Error(`${a.out} is wider than the console`); }
   }).then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
 }

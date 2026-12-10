@@ -309,9 +309,9 @@
           "stamp": "PULL REFUSED",
           "ok": false,
           "check": "both",
-          "x": 470,
-          "y": 1240,
-          "size": 54,
+          "x": 680,
+          "y": 1232,
+          "size": 42,
           "tilt": -4
         }
       ],
@@ -321,6 +321,11 @@
       "who": "prince",
       "text": "Aborting? I only opened the gate!",
       "say": "[indignant] Aborting?! I only opened the gate!"
+    },
+    {
+      "who": "vizier",
+      "text": "Refused! Your gate or her torch, Prince. Choose!",
+      "say": "[gleefully] Refused! Your gate, or her torch, Prince. Choose!"
     },
     {
       "who": "princess",
@@ -394,9 +399,9 @@
           "holds": true,
           "check": "both",
           "sfx": "win",
-          "x": 470,
-          "y": 1240,
-          "size": 54,
+          "x": 680,
+          "y": 1232,
+          "size": 42,
           "tilt": -3
         }
       ],
@@ -411,6 +416,11 @@
       "who": "vizier",
       "text": "Change the same line, though, and pop stops with a conflict.",
       "say": "[slyly] Change the same line, though, and pop stops with a conflict."
+    },
+    {
+      "who": "princess",
+      "text": "Or let git pull --autostash do all three.",
+      "say": "Or let git pull, dash dash autostash, do all three."
     },
     {
       "who": "narrator",
