@@ -4,7 +4,7 @@
   "url": "dunderquest.com/flatmates",
   "youtube": {
     "title": "Why does JavaScript sort numbers wrong? [1, 10, 2].sort() #javascript",
-    "description": "In JavaScript [1, 10, 2, 25, 100].sort() gives [1, 10, 100, 2, 25]. With no compare function, sort() turns every item into a string and compares them character by character, so '100' comes before '2' ('100' < '2' is true). To sort numbers, pass a compare function: .sort((a, b) => a - b) gives [1, 2, 10, 25, 100], and (a, b) => b - a sorts biggest first. sort() also changes the array itself; toSorted() returns a new sorted array and leaves the original alone. #webdev\n\nWrite real JavaScript for two flatmates in a very small Croydon flat at https://dunderquest.com/flatmates/ (free, in your browser, no sign-up).",
+    "description": "In JavaScript [1, 10, 2, 25, 100].sort() gives [1, 10, 100, 2, 25]. With no compare function, sort() turns every item into a string and compares them character by character, so the string '100' comes before '2'. To sort numbers, pass a compare function that returns a minus b: .sort(function (a, b) { return a - b }) gives [1, 2, 10, 25, 100], and b minus a sorts biggest first. sort() also changes the array itself; toSorted() returns a new sorted array and leaves the original alone. #webdev\n\nWrite real JavaScript for two flatmates in a very small Croydon flat at https://dunderquest.com/flatmates/ (free, in your browser, no sign-up).",
     "tags": [
       "javascript sort numbers",
       "js sort not working numbers",

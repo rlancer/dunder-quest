@@ -367,7 +367,7 @@
         },
         {
           "at": "end+0.5",
-          "stamp": "ONE CLEAN COMMIT",
+          "stamp": "TIDY HISTORY",
           "ok": true,
           "holds": true,
           "check": "tidy",

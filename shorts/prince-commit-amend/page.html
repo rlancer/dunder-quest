@@ -35,7 +35,7 @@
   /* The hook: on screen from the first frame to the last. */
   #title { position: absolute; left: 36px; width: 904px; top: 80px; text-align: center; font-family: "Pixelify"; font-weight: 700;
            text-shadow: 0 6px 0 rgba(0, 0, 0, .6); line-height: 1; }
-  #title .small { font-size: 58px; color: var(--paper); letter-spacing: 2px; }
+  #title .small { font-size: 62px; color: var(--paper); letter-spacing: 1px; }
   #title .big { font-family: "VT323"; font-size: 104px; color: var(--sand); margin-top: 4px; white-space: nowrap; }
   #title .site { font-size: 30px; color: var(--sand-pale); margin-top: 16px; font-weight: 400; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
 
@@ -127,9 +127,9 @@
   <img id="bg" class="pixel" alt="">
   <div id="shade" class="layer"></div>
 
-  <div id="title"><div class="small">TYPO IN YOUR LAST COMMIT?</div><div class="big">git commit --amend</div><div class="site"></div></div>
+  <div id="title"><div class="small">Typo in your last commit?</div><div class="big">git commit --amend</div><div class="site"></div></div>
 
-  <div id="ledger" class="panel"><div class="head"><span id="takehead">HISTORY · TAKE 1</span><span class="cmd">$ git log --oneline</span></div><div id="log" class="mono"></div></div>
+  <div id="ledger" class="panel"><div class="head"><span>HISTORY · TAKE <span id="takehead" class="mono" style="font-size:36px">1</span></span><span class="cmd">$ git log --oneline</span></div><div id="log" class="mono"></div></div>
 
   <div id="console" class="panel"><div class="head"><span>THE DAGGER'S CONSOLE</span><span class="note">real git, real output</span></div>
     <div id="cmd" class="mono"></div><div id="out" class="mono"></div></div>
@@ -258,7 +258,7 @@ function render(t) {
   $("file").innerHTML = tv("right");
   const takeRun = RUNS.find((r) => r.t <= at && at < r.t + REWIND + 0.4 && G.steps[r.step].rewind !== undefined);
   const taken = RUNS.some((r) => r.t <= at && G.steps[r.step].rewind !== undefined);
-  $("takehead").textContent = `HISTORY · TAKE ${taken ? 2 : 1}`;
+  $("takehead").textContent = taken ? "2" : "1";
   $("take").style.opacity = takeRun ? clamp(Math.min((at - takeRun.t) / 0.15, (takeRun.t + REWIND + 0.4 - at) / 0.25)).toFixed(3) : 0;
   const daggerRun = takeRun;
   const frame = daggerRun ? DAGGER : Math.floor(at / 0.7) % 2;

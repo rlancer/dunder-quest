@@ -49,6 +49,8 @@ const claims: [string, string][] = [
   ["const a = [1, 10, 2, 25, 100]; JSON.stringify(a.slice().sort()) === JSON.stringify(a.map(String).sort().map(Number))", "the default sort is the strings' order"],
   // sort() returns the same array it changed
   ["const a = [1, 10, 2, 25, 100]; a.sort() === a", "sort() returns the array itself"],
+  // the description's spelling of the fix, a plain function, and the title's [1, 10, 2].sort()
+  ["JSON.stringify([1, 10, 2, 25, 100].sort(function (a, b) { return a - b })) === '[1,2,10,25,100]' && JSON.stringify([1, 10, 2].sort()) === '[1,10,2]'", "the description's code"],
   // toSorted() returns a new array and leaves the original alone
   ["const a = [100, 25, 10, 2, 1]; const b = a.toSorted((x, y) => x - y); b !== a && JSON.stringify(a) === '[100,25,10,2,1]'", "toSorted() leaves the original alone"],
 ];

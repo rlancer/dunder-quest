@@ -18,7 +18,7 @@
   exactly what it printed (`runs`); the stamps are held to those. It throws
   if any text reaches past its panel or x = 940, or if a stamp covers code.
 
-  VT323 draws `>` so it reads as `)`, so every `>` in code is drawn in
+  VT323 draws `>` and `<` so they read as `)` and `(`, so every one in code is drawn in
   Libre Franklin, in a box exactly one VT323 cell wide, so columns (and
   rustc's carets) still line up.
 
@@ -56,7 +56,7 @@
   #bg { position: absolute; width: 2400px; height: 1350px; }
   .actor { position: absolute; width: 120px; height: 240px; background-repeat: no-repeat; background-size: 720px 240px; image-rendering: pixelated; }
   #sepia { position: absolute; inset: 0; background: rgba(199, 158, 107, .38); mix-blend-mode: multiply; opacity: 0; }
-  #place { position: absolute; left: 12px; top: 10px; padding: 2px 12px; background: rgba(0,0,0,.6); font-family: "Pixelify"; font-size: 26px; color: var(--paper); text-shadow: 0 3px 0 #000; }
+  #place { position: absolute; left: 12px; top: 10px; padding: 2px 12px; background: rgba(0,0,0,.6); font-weight: 700; font-size: 26px; letter-spacing: 1px; color: var(--paper); text-shadow: 0 3px 0 #000; }
   #closeup { position: absolute; left: 30px; top: 20px; width: 260px; height: 260px; border: 6px solid var(--paper); box-shadow: 0 10px 0 rgba(0,0,0,.5);
              background-size: 1040px 260px; image-rendering: pixelated; opacity: 0; }
 
@@ -170,8 +170,8 @@ const clamp = (x) => Math.max(0, Math.min(1, x));
 const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
 const easeIO = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-// Every `>` drawn in Franklin, in one VT323 cell.
-const gt = (html) => html.replace(/&gt;/g, '<span class="gt">&gt;</span>');
+// Every `>` and `<` drawn in Franklin, in one VT323 cell (VT323's read as `)` and `(`).
+const gt = (html) => html.replace(/&gt;|&lt;/g, (c) => `<span class="gt">${c}</span>`);
 const ticks = (s) => esc(s).replace(/`([^`]+)`/g, (_, c) => `<span class="code">${gt(c)}</span>`);
 const up = (p) => "../../" + p;
 
