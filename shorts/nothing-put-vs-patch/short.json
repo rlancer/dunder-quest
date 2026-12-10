@@ -1,0 +1,265 @@
+{
+  "title": "PUT vs PATCH: what's the difference?",
+  "game": "nothing",
+  "url": "dunderquest.com/nothing",
+  "youtube": {
+    "title": "PUT vs PATCH: what's the difference? #http #restapi",
+    "description": "PUT replaces the whole resource, so its body has to be all of it: send only the field you want to change and you've sent half a booking. PATCH changes only the fields you send and leaves the rest where it was.\n\nPUT /tables/3 {\"size\":6} → HTTP/1.1 400 Bad Request, {\"error\":\"Missing field: name\"}\nPATCH /tables/3 {\"size\":6} → HTTP/1.1 200 OK, {\"id\":3,\"name\":\"Kaplan\",\"size\":6}\nPUT /tables/3 {\"name\":\"Kaplan\",\"size\":6} → HTTP/1.1 200 OK\n\nEvery answer in the game comes from a real HTTP server: learn HTTP and REST one counter at a time at https://dunderquest.com/nothing/ (free, in your browser, no sign-up).",
+    "tags": [
+      "put vs patch",
+      "http put",
+      "http patch",
+      "put vs patch rest api",
+      "http methods",
+      "rest api",
+      "partial update",
+      "400 bad request",
+      "learn http",
+      "web development",
+      "A Game About Nothing",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "A Game About Nothing"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "PUT: the whole thing",
+      "code": [
+        "PUT /tables/3 HTTP/1.1",
+        "Content-Type: application/json",
+        "",
+        "{\"name\":\"Kaplan\",\"size\":6}"
+      ]
+    },
+    {
+      "label": "PATCH: just the change",
+      "code": [
+        "PATCH /tables/3 HTTP/1.1",
+        "Content-Type: application/json",
+        "",
+        "{\"size\":6}",
+        "",
+        "HTTP/1.1 200 OK",
+        "{\"id\":3,\"name\":\"Kaplan\",\"size\":6}"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn HTTP one counter at a time. Free, in your browser.",
+  "background": "games/nothing/assets/backgrounds/restaurant.png",
+  "stageBackground": "games/nothing/assets/backgrounds/club.png",
+  "endBackground": "games/nothing/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/nothing/assets/audio/music_restaurant.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/nothing/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/nothing/assets/audio/card.wav",
+    "sting": "games/nothing/assets/audio/sting_3.ogg"
+  },
+  "cast": {
+    "stu": {
+      "name": "Stu Lerner",
+      "sprite": "games/nothing/assets/sprites/stu.png",
+      "voice": "chris"
+    },
+    "lenny": {
+      "name": "Lenny Kaplan",
+      "sprite": "games/nothing/assets/sprites/lenny.png",
+      "voice": "liam"
+    },
+    "dana": {
+      "name": "Dana Wexler",
+      "sprite": "games/nothing/assets/sprites/dana.png",
+      "voice": "jessica"
+    }
+  },
+  "counter": "jade",
+  "host": "jade.example",
+  "place": "the Jade Lantern",
+  "item": "/tables/3",
+  "data": {
+    "tables": [
+      {
+        "id": 3,
+        "name": "Kaplan",
+        "size": 4
+      }
+    ]
+  },
+  "versions": {},
+  "book": "{\"id\":3,\"name\":\"Kaplan\",\"size\":4}",
+  "slip": [
+    "PUT",
+    "/tables/3",
+    "Content-Type: application/json"
+  ],
+  "claims": [
+    {
+      "why": "Stu: PUT means the whole booking (sent whole, it's taken)",
+      "slip": [
+        "PUT",
+        "/tables/3",
+        "Content-Type: application/json",
+        "{\"name\":\"Kaplan\",\"size\":6}"
+      ],
+      "response": [
+        "HTTP/1.1 200 OK",
+        "Content-Type: application/json",
+        "",
+        "{\"id\":3,\"name\":\"Kaplan\",\"size\":6}"
+      ],
+      "book": "{\"id\":3,\"name\":\"Kaplan\",\"size\":6}"
+    }
+  ],
+  "beats": [
+    {
+      "who": "stu",
+      "stage": true,
+      "text": "PUT and PATCH. Both change things. Only one changes just the thing.",
+      "say": "[dry, wry] Put and patch. [beat] Both change things. Only one changes just the thing."
+    },
+    {
+      "who": "dana",
+      "text": "Zelnick's bringing a date. Table 3 seats six now. Change nothing else.",
+      "say": "[quick, sardonic] Zelnick's bringing a date. Table three seats six now. [beat] Change nothing else."
+    },
+    {
+      "who": "lenny",
+      "text": "Easy! PUT the new size. Six!",
+      "say": "[eager, fast] Easy! Put the new size. Six!",
+      "do": [
+        {
+          "at": 0.5,
+          "kind": "card",
+          "op": "add",
+          "index": 3,
+          "card": "{\"size\":6}",
+          "sfx": "card"
+        },
+        {
+          "at": "end",
+          "kind": "send",
+          "sfx": "roll",
+          "slip": [
+            "PUT",
+            "/tables/3",
+            "Content-Type: application/json",
+            "{\"size\":6}"
+          ],
+          "response": [
+            "HTTP/1.1 400 Bad Request",
+            "Content-Type: application/json",
+            "",
+            "{\"error\":\"Missing field: name\"}"
+          ],
+          "book": "{\"id\":3,\"name\":\"Kaplan\",\"size\":4}"
+        },
+        {
+          "at": "end+1.0",
+          "stamp": "400 · NO NAME",
+          "ok": true,
+          "tone": "bad",
+          "check": "refused",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 1.5
+    },
+    {
+      "who": "lenny",
+      "text": "Missing field? It's my table! I'm the name!",
+      "say": "[outraged] Missing field?! It's my table! I'm the name!"
+    },
+    {
+      "who": "stu",
+      "stage": true,
+      "text": "PUT means: here's the whole booking. Replace it with this.",
+      "say": "[patient] Put means: here's the whole booking. [beat] Replace it with this."
+    },
+    {
+      "who": "stu",
+      "stage": true,
+      "text": "You sent a size. No name. Half a booking. So: 400.",
+      "say": "You sent a size. [beat] No name. Half a booking. [deadpan] So: four hundred.",
+      "do": [
+        {
+          "at": 0.9,
+          "kind": "hl",
+          "line": "{\"error\""
+        }
+      ]
+    },
+    {
+      "who": "stu",
+      "text": "Changing one thing? That's PATCH.",
+      "say": "[dry] Changing one thing? That's patch.",
+      "do": [
+        {
+          "at": "end-0.4",
+          "kind": "card",
+          "op": "replace",
+          "from": "PUT",
+          "card": "PATCH",
+          "sfx": "card"
+        },
+        {
+          "at": "end+0.3",
+          "kind": "send",
+          "sfx": "roll",
+          "slip": [
+            "PATCH",
+            "/tables/3",
+            "Content-Type: application/json",
+            "{\"size\":6}"
+          ],
+          "response": [
+            "HTTP/1.1 200 OK",
+            "Content-Type: application/json",
+            "",
+            "{\"id\":3,\"name\":\"Kaplan\",\"size\":6}"
+          ],
+          "book": "{\"id\":3,\"name\":\"Kaplan\",\"size\":6}"
+        },
+        {
+          "at": "end+1.3",
+          "stamp": "200 · STILL KAPLAN",
+          "ok": true,
+          "tone": "good",
+          "check": "patched",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.7
+    },
+    {
+      "who": "lenny",
+      "text": "Six! And my name's still on it!",
+      "say": "[delighted, relieved] Six! And my name's still on it!"
+    },
+    {
+      "who": "stu",
+      "stage": true,
+      "text": "PATCH: just the change. PUT: the whole thing, every time.",
+      "say": "Patch: just the change. [beat] Put: the whole thing, every time."
+    },
+    {
+      "who": "stu",
+      "text": "A Game About Nothing. HTTP, one counter at a time. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

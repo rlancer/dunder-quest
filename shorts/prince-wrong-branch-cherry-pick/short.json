@@ -6,19 +6,75 @@
     "remote": "../ledger.git",
     "date": "1796896800 +0000",
     "authors": {
-      "prince": ["The Prince", "prince@palace.example"],
-      "princess": ["Princess Shirin", "shirin@palace.example"]
+      "prince": [
+        "The Prince",
+        "prince@palace.example"
+      ],
+      "princess": [
+        "Princess Shirin",
+        "shirin@palace.example"
+      ]
     },
     "setup": [
-      { "author": "princess", "files": { "torch": "dark", "door": "open" }, "commit": "Build the hall", "push": true },
-      { "author": "prince", "branch": "feature" }
+      {
+        "author": "princess",
+        "files": {
+          "torch": "dark"
+        },
+        "commit": "Build the hall",
+        "push": true
+      },
+      {
+        "author": "prince",
+        "branch": "feature"
+      }
     ],
     "steps": [
-      { "cmd": "git commit -am \"Light the torch\"", "files": { "torch": "lit" }, "date": "1796897100 +0000", "exit": 0, "out": [], "log": [], "branch": "", "torch": "" },
-      { "cmd": "git switch feature", "exit": 0, "out": [], "log": [], "branch": "", "torch": "" },
-      { "cmd": "git cherry-pick X", "date": "1796897340 +0000", "exit": 0, "out": [], "log": [], "branch": "", "torch": "" },
-      { "cmd": "git switch main", "exit": 0, "out": [], "log": [], "branch": "", "torch": "" },
-      { "cmd": "git reset --hard HEAD~1", "exit": 0, "out": [], "log": [], "branch": "", "torch": "" }
+      {
+        "cmd": "git commit -am \"Light the torch\"",
+        "files": {
+          "torch": "lit"
+        },
+        "date": "1796897100 +0000",
+        "exit": 0,
+        "out": [],
+        "log": [],
+        "branch": "",
+        "torch": ""
+      },
+      {
+        "cmd": "git switch feature",
+        "exit": 0,
+        "out": [],
+        "log": [],
+        "branch": "",
+        "torch": ""
+      },
+      {
+        "cmd": "git cherry-pick 45a9e5f",
+        "date": "1796897340 +0000",
+        "exit": 0,
+        "out": [],
+        "log": [],
+        "branch": "",
+        "torch": ""
+      },
+      {
+        "cmd": "git switch main",
+        "exit": 0,
+        "out": [],
+        "log": [],
+        "branch": "",
+        "torch": ""
+      },
+      {
+        "cmd": "git reset --hard HEAD~1",
+        "exit": 0,
+        "out": [],
+        "log": [],
+        "branch": "",
+        "torch": ""
+      }
     ]
   },
   "beats": []

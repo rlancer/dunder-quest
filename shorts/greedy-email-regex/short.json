@@ -1,0 +1,174 @@
+{
+  "title": "Regex to validate an email, and why not to write a strict one",
+  "game": "greedy",
+  "url": "dunderquest.com/greedy",
+  "youtube": {
+    "title": "Email validation regex: why yours is too strict #regex #javascript",
+    "description": "A strict email regex turns away real addresses: plus signs, subdomains, apostrophes and long endings like .studio are all allowed. Check loosely, just to catch typos, then send a confirmation email: the only real proof an address works.\n\nToo strict:\n/^[a-zA-Z0-9._]+@[a-zA-Z]+\\.[a-zA-Z]{2,3}$/.test(\"reg+posters@example.com\")  // false\n/^[a-zA-Z0-9._]+@[a-zA-Z]+\\.[a-zA-Z]{2,3}$/.test(\"dot@mail.example.co.uk\")  // false\n/^[a-zA-Z0-9._]+@[a-zA-Z]+\\.[a-zA-Z]{2,3}$/.test(\"o'hobson@example.studio\")  // false\n\nLoose, a typo filter:\n/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(\"reg+posters@example.com\")  // true\n/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(\"reg exley@example.com\")  // false\n/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(\"dot@example.cm\")  // true, so send a confirmation email\n\nLearn regular expressions in a comic western, where every wanted poster is a real regex: https://dunderquest.com/greedy/ (free, in your browser, no sign-up).",
+    "tags": [
+      "email validation regex",
+      "regex for email",
+      "validate email javascript",
+      "email regex javascript",
+      "regex email address",
+      "email validation",
+      "confirmation email",
+      "regular expressions",
+      "javascript regex",
+      "learn regex",
+      "regex tutorial",
+      "The Good, the Bad and the Greedy",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "The Good, the Bad and the Greedy"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "Too strict: turns away real addresses",
+      "code": [
+        "/^[a-zA-Z0-9._]+@[a-zA-Z]+\\.[a-zA-Z]{2,3}$/.test(\"reg+posters@example.com\")  // false",
+        "/^[a-zA-Z0-9._]+@[a-zA-Z]+\\.[a-zA-Z]{2,3}$/.test(\"o'hobson@example.studio\")  // false"
+      ]
+    },
+    {
+      "label": "Loose: catches typos, then send a confirmation email",
+      "code": [
+        "/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(\"reg+posters@example.com\")  // true",
+        "/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(\"reg exley@example.com\")  // false",
+        "/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(\"dot@example.cm\")  // true: only the email can tell"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn regular expressions in a comic western. Free, in your browser.",
+  "background": "games/greedy/assets/backgrounds/street.png",
+  "endBackground": "games/greedy/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/greedy/assets/audio/music_town.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/greedy/assets/audio",
+  "sfxFiles": {
+    "card": "games/greedy/assets/audio/chip.wav",
+    "erase": "games/greedy/assets/audio/erase.wav",
+    "stamp": "games/greedy/assets/audio/draw.wav",
+    "buzz": "games/greedy/assets/audio/buzz.wav",
+    "win": "games/greedy/assets/audio/win.wav",
+    "sting": "games/greedy/assets/audio/sting.wav",
+    "page": "games/greedy/assets/audio/page.wav",
+    "shot": "games/greedy/assets/audio/shot.wav",
+    "tip": "games/greedy/assets/audio/tip.wav"
+  },
+  "cast": {
+    "sheriff": {
+      "name": "Sheriff Exley",
+      "sprite": "games/greedy/assets/sprites/sheriff.png",
+      "voice": "brian"
+    },
+    "kid": {
+      "name": "The Lazy Kid",
+      "sprite": "games/greedy/assets/sprites/kid.png",
+      "voice": "roger"
+    },
+    "dot": {
+      "name": "Dot Starr",
+      "sprite": "games/greedy/assets/sprites/dot.png",
+      "voice": "laura"
+    }
+  },
+  "start": {
+    "lineup": "mail",
+    "chips": []
+  },
+  "lineups": {
+    "mail": {
+      "label": "THE TOWN MAILING LIST",
+      "lines": [
+        { "text": "reg.exley@example.com", "want": "catch" },
+        { "text": "reg+posters@example.com", "want": "catch" },
+        { "text": "dot@mail.example.co.uk", "want": "catch" },
+        { "text": "o'hobson@example.studio", "want": "catch" },
+        { "text": "dot.starr@example", "want": "free" },
+        { "text": "reg exley@example.com", "want": "free" },
+        { "text": "dot@example.cm", "want": "unknown" }
+      ]
+    }
+  },
+  "shows": {},
+  "beats": [
+    {
+      "who": "sheriff",
+      "text": "Backslash Ridge is starting a mailing list. Catch every real address. Free the typos.",
+      "say": "[firm, unhurried] Backslash Ridge is starting a mailing list. [beat] Catch every real address. Free the typos."
+    },
+    {
+      "who": "dot",
+      "text": "Leave it to me. Letters, digits and dots. An at. A name. A dot. Two or three letters. Done.",
+      "say": "[confident, brisk] Leave it to me. Letters, digits and dots. An at. A name. A dot. Two or three letters. [smugly] Done.",
+      "do": [
+        { "at": 0.2, "kind": "chip", "chip": "^", "sfx": "card" },
+        { "at": 1.2, "kind": "chip", "chip": "[a-zA-Z0-9._]+", "sfx": "card" },
+        { "at": 2.4, "kind": "chip", "chip": "@", "sfx": "card" },
+        { "at": 3.0, "kind": "chip", "chip": "[a-zA-Z]+", "sfx": "card" },
+        { "at": 3.6, "kind": "chip", "chip": "\\.", "sfx": "card" },
+        { "at": 4.3, "kind": "chip", "chip": "[a-zA-Z]{2,3}", "sfx": "card" },
+        { "at": "end-0.3", "kind": "chip", "chip": "$", "sfx": "card" },
+        { "at": "end+0.5", "stamp": "TURNED AWAY REAL MAIL", "ok": false, "check": "right", "sfx": "buzz" }
+      ],
+      "hold": 1.5
+    },
+    {
+      "who": "sheriff",
+      "text": "Dot, those are four real addresses. Plus signs, subdomains, apostrophes, long endings. All allowed.",
+      "say": "[dry, patient] Dot. Those are four real addresses. Plus signs. Subdomains. Apostrophes. Long endings. [beat] All allowed.",
+      "do": [
+        { "at": 0.8, "kind": "point", "rows": [1, 2, 3], "dur": 5.0, "sfx": "tip" }
+      ]
+    },
+    {
+      "who": "kid",
+      "text": "Too fussy. Anything but a space or an at. There, there and there.",
+      "say": "[lazily] Too fussy. Anything but a space or an at. [beat] There, there, and there.",
+      "do": [
+        { "at": "end-1.5", "kind": "set", "index": 1, "chip": "[^\\s@]+", "sfx": "card" },
+        { "at": "end-0.9", "kind": "set", "index": 3, "chip": "[^\\s@]+", "sfx": "card" },
+        { "at": "end-0.3", "kind": "set", "index": 5, "chip": "[^\\s@]+", "sfx": "card" },
+        { "at": "end+0.5", "stamp": "EVERY REAL ONE CAUGHT", "ok": true, "check": "right", "sfx": "win" }
+      ],
+      "hold": 1.5
+    },
+    {
+      "who": "dot",
+      "text": "And dot at example dot C M? A typo for com. Your poster lets it right through.",
+      "say": "[sweetly] And dot at example dot C M? [beat] A typo for com. [teasing] Your poster lets it right through.",
+      "do": [
+        { "at": 0.2, "kind": "point", "rows": [6], "dur": 4.5, "sfx": "tip" },
+        { "at": "end+0.1", "stamp": "NO REGEX CAN TELL", "ok": true, "check": "fooled", "sfx": "buzz" }
+      ],
+      "hold": 1.2
+    },
+    {
+      "who": "kid",
+      "text": "So the regex just stops typos. Then send a confirmation email. If they click the link, it's real.",
+      "say": "[unbothered] So the regex just stops typos. [beat] Then send a confirmation email. If they click the link, it's real.",
+      "do": [
+        { "at": 1.8, "kind": "mail", "sfx": "page" },
+        { "at": "end+0.1", "stamp": "SEND A CONFIRMATION", "ok": true, "check": "right", "holds": true, "sfx": "win" }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "sheriff",
+      "text": "The Good, the Bad and the Greedy. Regular expressions, the western way. Free, in your browser.",
+      "do": [
+        { "at": 0, "end": true, "sfx": "shot" }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

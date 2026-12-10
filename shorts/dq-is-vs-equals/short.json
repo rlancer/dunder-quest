@@ -1,0 +1,263 @@
+{
+  "title": "Python is vs ==: the same number that isn't",
+  "game": "dunder-quest",
+  "url": "dunderquest.com/dunder-quest",
+  "youtube": {
+    "title": "Python is vs ==: why 257 is 257 can be False #python",
+    "description": "In Python, == asks whether two things have the same value; is asks whether they are the very same object. CPython keeps one copy of the small numbers -5 to 256, so a is b looks right for 256 and then fails at 257. Two equal lists are == but not is. Use == for values, and is only for None. #learnpython\n\n>>> a = 257\n>>> b = 257\n>>> a is b\nFalse\n>>> a == b\nTrue\n\n>>> x = None\n>>> x is None\nTrue\n\nLearn Python on a very silly grail quest at https://dunderquest.com/dunder-quest/ (free, in your browser, no sign-up).",
+    "tags": [
+      "python is vs ==",
+      "python is operator",
+      "is vs == python",
+      "python identity vs equality",
+      "python is None",
+      "python 257 is 257",
+      "python small integer cache",
+      "python gotcha",
+      "learn python",
+      "python tips",
+      "python for beginners",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Dunder Quest"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "The trap: is checks the object, not the value",
+      "code": [
+        ">>> a = 256",
+        ">>> b = 256",
+        ">>> a is b",
+        "True",
+        ">>> a = 257",
+        ">>> b = 257",
+        ">>> a is b",
+        "False",
+        ">>> [1, 2] is [1, 2]",
+        "False"
+      ]
+    },
+    {
+      "label": "The fix: == for values, is for None",
+      "code": [
+        ">>> a = 257",
+        ">>> b = 257",
+        ">>> a == b",
+        "True",
+        ">>> x = None",
+        ">>> x is None",
+        "True"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn Python on a very silly grail quest. Free, in your browser.",
+  "background": "games/dunder-quest/assets/backgrounds/gorge_far.png",
+  "layers": [
+    "games/dunder-quest/assets/backgrounds/gorge_mid.png",
+    "games/dunder-quest/assets/backgrounds/gorge_near.png"
+  ],
+  "endBackground": "games/dunder-quest/assets/backgrounds/title_art.png",
+  "music": {
+    "file": "games/dunder-quest/assets/audio/music_gorge.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/dunder-quest/assets/audio",
+  "sfxFiles": {
+    "key": "games/dunder-quest/assets/audio/jump.wav",
+    "print": "games/dunder-quest/assets/audio/bump.wav",
+    "card": "games/dunder-quest/assets/audio/pickup.wav",
+    "stamp": "games/dunder-quest/assets/audio/stomp.wav",
+    "buzz": "games/dunder-quest/assets/audio/break.wav",
+    "win": "games/dunder-quest/assets/audio/goal.wav",
+    "sting": "games/dunder-quest/assets/audio/coconut.wav"
+  },
+  "sfxGain": {
+    "key": -16
+  },
+  "repl": {
+    "numbers": [
+      ">>> a = 256",
+      ">>> b = 256",
+      ">>> a is b",
+      "True",
+      ">>> a = 257",
+      ">>> b = 257",
+      ">>> a is b",
+      "False"
+    ],
+    "lists": [
+      ">>> a = [1, 2]",
+      ">>> b = [1, 2]",
+      ">>> a == b",
+      "True",
+      ">>> a is b",
+      "False",
+      ">>> c = a",
+      ">>> c is a",
+      "True"
+    ],
+    "fixed": [
+      ">>> a = 257",
+      ">>> b = 257",
+      ">>> a == b",
+      "True",
+      ">>> x = None",
+      ">>> x is None",
+      "True"
+    ]
+  },
+  "cast": {
+    "squire": {
+      "name": "The Squire",
+      "sprite": "games/dunder-quest/assets/sprites/squire.png",
+      "frame": [16, 24],
+      "voice": "will"
+    },
+    "tom": {
+      "name": "Tom the Enchanter",
+      "sprite": "games/dunder-quest/assets/sprites/foe_3.png",
+      "frame": [18, 28],
+      "voice": "callum"
+    }
+  },
+  "beats": [
+    {
+      "who": "squire",
+      "text": "Python's is reads nicer than double equals. Watch.",
+      "say": "[cheerfully] Python's 'is' reads nicer than double equals. [beat] Watch.",
+      "do": [
+        { "at": 0.1, "kind": "show", "scene": "numbers", "n": 1, "sfx": "key" },
+        { "at": 0.9, "kind": "show", "scene": "numbers", "n": 2, "sfx": "key" },
+        { "at": "end-0.5", "kind": "show", "scene": "numbers", "n": 3, "sfx": "key" }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "squire",
+      "text": "True! Now 257.",
+      "say": "[pleased] True! [beat] Now two fifty-seven.",
+      "do": [
+        { "at": 0, "kind": "show", "scene": "numbers", "n": 4, "sfx": "print" },
+        { "at": "end-0.6", "kind": "show", "scene": "numbers", "n": 5, "sfx": "key" },
+        { "at": "end-0.1", "kind": "show", "scene": "numbers", "n": 6, "sfx": "key" },
+        { "at": "end+0.4", "kind": "show", "scene": "numbers", "n": 7, "sfx": "key" }
+      ],
+      "hold": 0.9
+    },
+    {
+      "who": "squire",
+      "text": "False? It's the same number!",
+      "say": "[baffled] False?! It's the same number!",
+      "do": [
+        { "at": 0, "kind": "show", "scene": "numbers", "n": 8, "sfx": "print" },
+        { "at": "end+0.2", "stamp": "SAME VALUE, NOT is", "ok": false, "check": "isMatchesValue" }
+      ],
+      "hold": 1.5
+    },
+    {
+      "who": "tom",
+      "text": "is doesn't ask: same value? It asks: same object?",
+      "say": "[smugly] 'Is' doesn't ask, same value? [beat] It asks, same object?",
+      "do": [
+        { "at": 0.1, "kind": "mark", "text": " is ", "dur": 4.5 }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "CPython keeps one copy of each small number, -5 to 256. Past that, each one is new.",
+      "say": "C Python keeps one copy of each small number, minus five to two fifty-six. [beat] Past that, each one is new."
+    },
+    {
+      "who": "tom",
+      "text": "Lists are worse. Same items:",
+      "say": "[darkly] Lists are worse. [beat] Same items:",
+      "do": [
+        { "at": 0.2, "kind": "show", "scene": "lists", "n": 0 },
+        { "at": "end-0.8", "kind": "show", "scene": "lists", "n": 1, "sfx": "key" },
+        { "at": "end-0.2", "kind": "show", "scene": "lists", "n": 2, "sfx": "key" }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "tom",
+      "text": "Equal. But not the same list.",
+      "say": "Equal. [beat] But not the same list.",
+      "do": [
+        { "at": 0, "kind": "show", "scene": "lists", "n": 3, "sfx": "key" },
+        { "at": 0.4, "kind": "show", "scene": "lists", "n": 4, "sfx": "print" },
+        { "at": "end-0.6", "kind": "show", "scene": "lists", "n": 5, "sfx": "key" },
+        { "at": "end-0.1", "kind": "show", "scene": "lists", "n": 6, "sfx": "print" },
+        { "at": "end+0.3", "stamp": "EQUAL, BUT NOT THE SAME", "ok": true, "check": "equalNotSame", "tone": "info", "sfx": "card" }
+      ],
+      "hold": 1.4
+    },
+    {
+      "who": "tom",
+      "text": "c = a is the same list with a new name. That one is.",
+      "say": "C equals A is the same list, with a new name. [beat] That one is.",
+      "do": [
+        { "at": 0.1, "kind": "show", "scene": "lists", "n": 7, "sfx": "key" },
+        { "at": "end-1.0", "kind": "show", "scene": "lists", "n": 8, "sfx": "key" },
+        { "at": "end-0.2", "kind": "show", "scene": "lists", "n": 9, "sfx": "print" }
+      ],
+      "hold": 0.4
+    },
+    {
+      "who": "squire",
+      "text": "So when do I use is?",
+      "say": "[groans] So when do I use 'is'?",
+      "do": [
+        { "at": 0.2, "kind": "show", "scene": "fixed", "n": 0 }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Double equals for values. Every time.",
+      "say": "Double equals for values. [beat] Every time.",
+      "do": [
+        { "at": 0, "kind": "show", "scene": "fixed", "n": 1, "sfx": "key" },
+        { "at": 0.5, "kind": "show", "scene": "fixed", "n": 2, "sfx": "key" },
+        { "at": "end-0.6", "kind": "show", "scene": "fixed", "n": 3, "sfx": "key" },
+        { "at": "end-0.1", "kind": "show", "scene": "fixed", "n": 4, "sfx": "print" }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "tom",
+      "text": "And is for None. That's about it.",
+      "say": "And 'is' for None. [beat] That's about it.",
+      "do": [
+        { "at": 0, "kind": "show", "scene": "fixed", "n": 5, "sfx": "key" },
+        { "at": 0.6, "kind": "show", "scene": "fixed", "n": 6, "sfx": "key" },
+        { "at": "end-0.3", "kind": "show", "scene": "fixed", "n": 7, "sfx": "print" },
+        { "at": "end+0.3", "stamp": "== FOR VALUES, is FOR None", "ok": true, "check": "fixed", "holds": true, "sfx": "win" }
+      ],
+      "hold": 1.3
+    },
+    {
+      "who": "squire",
+      "text": "But my script said 257 is 257 was True!",
+      "say": "[indignant] But my script said two fifty-seven is two fifty-seven was True!"
+    },
+    {
+      "who": "tom",
+      "text": "In a script, it can. Never count on it.",
+      "say": "[smugly] In a script, it can. [beat] Never count on it.",
+      "hold": 0.4
+    },
+    {
+      "who": "tom",
+      "text": "Dunder Quest. Learn Python on a very silly grail quest. Free, in your browser.",
+      "do": [
+        { "at": 0, "end": true }
+      ],
+      "hold": 0.9
+    }
+  ]
+}
