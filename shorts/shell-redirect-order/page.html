@@ -112,7 +112,7 @@
   #take { position: absolute; left: 50%; top: 210px; transform: translate(-50%, -50%) rotate(-4deg); font-family: "Bebas"; font-size: 96px;
           color: var(--ink); background: var(--lamp); border: 6px solid #000; padding: 4px 34px 0; white-space: nowrap; opacity: 0; }
 
-  #stamp { position: absolute; left: 489px; top: 1250px; font-family: "Bebas"; font-size: 84px; line-height: 84px; padding: 10px 30px 2px;
+  #stamp { position: absolute; left: 489px; top: 1226px; font-family: "Bebas"; font-size: 84px; line-height: 84px; padding: 10px 30px 2px;
            border: 10px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(247, 242, 224, .96); }
   #stamp .mk { font-family: "Pixelify"; font-weight: 700; font-size: 64px; margin-right: 14px; }
   #stamp.ok { color: var(--green); border-color: var(--green); }
@@ -339,7 +339,7 @@ function render(t) {
     st.innerHTML = `<span class="mk">${stamp.ok ? "✓" : "✗"}</span>${esc(stamp.text)}`;
     st.className = stamp.ok ? "ok" : "bad";
     st.style.opacity = fade;
-    st.style.left = (stamp.x ?? 489) + "px"; st.style.top = (stamp.y ?? 1250) + "px";
+    st.style.left = (stamp.x ?? 489) + "px"; st.style.top = (stamp.y ?? 1226) + "px";
     st.style.transform = `translate(-50%, -50%) rotate(-7deg) scale(${k})`;
     if (p > 0.12) {
       const r = st.getBoundingClientRect();
