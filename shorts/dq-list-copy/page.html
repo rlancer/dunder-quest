@@ -76,11 +76,11 @@
   #out .cursor { display: inline-block; width: 0.5em; height: 0.8em; background: var(--cream); vertical-align: -0.1em; }
 
   /* Names on the left, the lists they point at on the right, the stamp's corner beyond. */
-  #names { left: 36px; width: 884px; height: 330px; background: rgba(29, 24, 56, .96); border-color: #000; }
+  #names { left: 36px; width: 884px; height: 300px; background: rgba(29, 24, 56, .96); border-color: #000; }
   #names .head { background: #0b0918; color: var(--gold); }
   #readout { font-family: "VT323"; font-size: 40px; color: var(--gold-light); white-space: pre; }
-  #board { position: absolute; left: 0; top: 54px; width: 876px; height: 272px; }
-  #arrows { position: absolute; left: 0; top: 0; width: 876px; height: 272px; overflow: visible; }
+  #board { position: absolute; left: 0; top: 54px; width: 876px; height: 242px; }
+  #arrows { position: absolute; left: 0; top: 0; width: 876px; height: 242px; overflow: visible; }
   .tag { position: absolute; left: 18px; height: 64px; line-height: 64px; padding: 0 16px; font-family: "VT323"; font-size: 50px;
          background: var(--gold); color: var(--ink); border: 4px solid #000; }
   .sack { position: absolute; height: 84px; padding: 0 10px; border: 4px solid var(--sack-dark); border-radius: 14px 14px 26px 26px;
@@ -129,7 +129,7 @@
   <div id="shade" class="layer"></div>
 
   <div id="title">
-    <div class="small"><span class="t">PYTHON: I ONLY EDITED THE SPARE...</span></div>
+    <div class="small"><span class="t">PYTHON: I EDITED THE SPARE...</span></div>
     <div class="big"><span class="t">MY FIRST LIST</span></div>
     <div class="small"><span class="t">WAS EDITED TOO?!</span></div>
     <div class="site"><span class="t" id="site"></span></div>
@@ -162,7 +162,7 @@
 const $ = (id) => document.getElementById(id);
 const LOOP = 0.4;            // the last moments fade back to the first frame, so the Short loops
 const SAFE_RIGHT = 940;      // YouTube's buttons are to the right of this
-const ROWS = [62, 206];      // the centre of each name's row on the board
+const ROWS = [54, 188];      // the centre of each name's row on the board
 const SACK_LEFT = 212;       // where the lists start
 const FREE_LEFT = 626;       // the stamp's corner starts here (the lists must end before it)
 const clamp = (x) => Math.max(0, Math.min(1, x));
@@ -199,7 +199,7 @@ function setup(tl) {
       const codeLines = Math.max(...Object.values(S.code).map((c) => c.length));
       const outLines = 1 + Math.max(...Object.values(S.runs).map((r) => r.length));
       const titleBottom = $("title").getBoundingClientRect().bottom;
-      const scrollTop = Math.ceil(titleBottom) + 26, panelH = 330 + 8, nameTop = 1372 - 44;
+      const scrollTop = Math.ceil(titleBottom) + 26, panelH = 300 + 8, nameTop = 1372 - 44;
       const room = nameTop - 12 - panelH - 26 - 26 - scrollTop - 2 * (50 + 24 + 8);
       const lh = Math.floor(room / (codeLines + outLines));
       CODE_FS = Math.min(84, lh, fitFont(Object.values(S.code).flat(), inner));
@@ -269,7 +269,7 @@ function drawBoard(model, pop, grailNew) {
     html.push(`<div class="sack" data-k="${k}" style="left:${SACK_LEFT}px;top:${ys[k] - 46}px;transform:translateY(${(1 - pop) * -24}px);opacity:${pop}">${chips}</div>`);
   });
   names.forEach((nm, i) => html.push(`<div class="tag" data-name="${nm}" style="top:${ROWS[i] - 36}px">${esc(nm)}</div>`));
-  html.push(`<svg id="arrows" viewBox="0 0 876 272"></svg>`);
+  html.push(`<svg id="arrows" viewBox="0 0 876 242"></svg>`);
   $("board").innerHTML = html.join("");
   // Arrows from each tag's right edge to its sack's left edge, drawn once the boxes are laid out.
   const b = $("board").getBoundingClientRect();
