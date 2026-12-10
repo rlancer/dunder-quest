@@ -261,7 +261,7 @@ function drawBoard(probe, pop, hot) {
   const step = 242 / n, rowH = 56;
   $("board").innerHTML = probe.rows.map(([set, ans], i) => {
     const top = step * i + (step - rowH) / 2;
-    return `<div class="row${hot && set === "gold = 0" ? " hot" : ""}" style="top:${top}px;opacity:${pop};transform:translateX(${(1 - pop) * -30}px)">` +
+    return `<div class="row${hot && set === "gold = 0" ? " hot" : ""}" style="top:${top}px;opacity:${pop};transform:translateX(${(1 - pop) * 30}px)">` +
       `<span class="val">${esc(set)}</span><span class="arrow"></span><span class="ans ${ans}">${esc(ans)}</span></div>`;
   }).join("");
   const b = $("board").getBoundingClientRect();
