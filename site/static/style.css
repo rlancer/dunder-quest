@@ -1057,3 +1057,33 @@ a.post-kind:hover { color: var(--night); filter: brightness(1.12); }
   .posts, .post-nav { grid-template-columns: 1fr; }
   .post-newer { text-align: left; }
 }
+
+/* /shorts/: each Short beside its lesson. The player is the trailer's (trailer.ts), stood on end. */
+.shorts-list { list-style: none; padding: 0; margin: 36px 0 0; display: grid; gap: 56px; }
+.short { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 36px; align-items: start; scroll-margin-top: 24px; }
+.trailer.short-player { margin: 0; aspect-ratio: 9 / 16; border-color: var(--accent, var(--gold)); overflow: hidden; }
+a.short-player { text-decoration: none; }
+.short-player img { object-fit: cover; }
+a.short-player::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 12, 22, 0.72), rgba(8, 12, 22, 0.35) 45%, rgba(8, 12, 22, 0.8)); }
+.short-hook {
+  position: absolute; left: 0; right: 0; top: 9%; padding: 0 16px; text-align: center;
+  font: 600 1.6rem/1.05 var(--display); color: var(--parchment); text-shadow: 0 3px 0 rgba(0, 0, 0, 0.6);
+}
+.short-player .trailer-play { background: var(--accent, var(--gold)); }
+.short-copy h2 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); margin-bottom: 0.4em; }
+.short-copy h2 a { color: var(--parchment); text-decoration: none; }
+.short-copy h2 a:hover { color: var(--accent, var(--gold)); }
+.short-copy h3 { margin: 1.4em 0 0.5em; color: var(--accent, var(--gold)); }
+.short-game { background: var(--accent, var(--moss)); }
+.short-lesson { max-width: var(--measure); font-size: 1.1rem; color: var(--parchment); margin-bottom: 18px; }
+.short-copy .code { max-width: 34em; }
+.short-copy .code pre { border-left-color: var(--accent, var(--gold)); }
+.short-copy pre code { white-space: pre; overflow-wrap: normal; } /* not `li code`'s: a Short is a list item */
+.short-script { list-style: none; padding: 0; margin: 0; max-width: var(--measure); }
+.short-script li { margin-bottom: 0.45em; line-height: 1.5; color: var(--parchment); }
+.short-script b { color: var(--accent, var(--gold)); font-weight: 700; }
+.short-script b::after { content: ":"; }
+@media (max-width: 760px) {
+  .short { grid-template-columns: 1fr; }
+  .trailer.short-player { width: min(100%, 320px); }
+}
