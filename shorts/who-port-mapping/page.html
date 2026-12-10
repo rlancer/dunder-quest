@@ -346,7 +346,9 @@ function fits() {
     if (b.left < 16 || b.right > 1080 - 140) bad.push(`title too wide: ${el.textContent}`);
   }
   if ($("title").getBoundingClientRect().bottom > $("dock").getBoundingClientRect().top) bad.push("title runs into the dock");
-  if ($("stamp").style.opacity > 0 && $("stamp").getBoundingClientRect().right > 940) bad.push("stamp past x = 940");
+  // The stamp, at rest (its first tenth of a second lands from bigger), stays left of YouTube's buttons.
+  const stp = $("stamp");
+  if (stp.style.opacity > 0 && parseFloat(stp.style.left) + stp.offsetWidth / 2 + 0.11 * stp.offsetHeight > 940) bad.push("stamp past x = 940");
   if (bad.length) throw new Error("text off its panel: " + bad.join("; "));
 }
 
