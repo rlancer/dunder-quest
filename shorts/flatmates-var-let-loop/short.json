@@ -1,0 +1,308 @@
+{
+  "title": "var vs let in a loop: why it prints 3, 3, 3",
+  "game": "flatmates",
+  "url": "dunderquest.com/flatmates",
+  "youtube": {
+    "title": "JavaScript var vs let in a loop: why it prints 3 3 3 #javascript",
+    "description": "for (var i = 0; i ‹ 3; i++) { setTimeout(function () { console.log(i) }, 100) } prints 3, 3, 3, not 0, 1, 2. var makes one i for the whole loop, and every callback reads that same i. The callbacks only run after the loop has finished, and by then i is 3. It isn't the timer: with a delay of 0 it still prints 3, 3, 3. Write let instead: for (let i = 0; i ‹ 3; i++) gives each time round the loop a fresh i, each callback keeps its own, and it prints 0, 1, 2. (‹ stands for the less-than sign, which YouTube won't take in a description.) #webdev\n\nWrite real JavaScript for two flatmates in a very small Croydon flat at https://dunderquest.com/flatmates/ (free, in your browser, no sign-up).",
+    "tags": [
+      "javascript var vs let",
+      "var vs let in for loop",
+      "settimeout in loop prints same value",
+      "javascript closure loop",
+      "why does my loop print 3 3 3",
+      "let block scope",
+      "javascript closures",
+      "javascript interview question",
+      "learn javascript",
+      "javascript tips",
+      "Flatmates.js",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Flatmates.js"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "The trap: one var i, shared by every callback",
+      "code": [
+        "for (var i = 0; i < 3; i++) {",
+        "  setTimeout(() => {",
+        "    console.log(i)",
+        "  }, 100)",
+        "}",
+        "// 3, 3, 3"
+      ]
+    },
+    {
+      "label": "Not the timer: a delay of 0 does the same",
+      "code": [
+        "for (var i = 0; i < 3; i++) {",
+        "  setTimeout(() => {",
+        "    console.log(i)",
+        "  }, 0)",
+        "}",
+        "// 3, 3, 3"
+      ]
+    },
+    {
+      "label": "The fix: let gives each time round its own i",
+      "code": [
+        "for (let i = 0; i < 3; i++) {",
+        "  setTimeout(() => {",
+        "    console.log(i)",
+        "  }, 100)",
+        "}",
+        "// 0, 1, 2"
+      ]
+    }
+  ],
+  "programs": {
+    "trap": {
+      "file": "mugs.js",
+      "code": [
+        "for (var i = 0; i < 3; i++) {",
+        "  setTimeout(() => {",
+        "    console.log(i)",
+        "  }, 100)",
+        "}"
+      ],
+      "out": [
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    "zero": {
+      "file": "mugs.js",
+      "code": [
+        "for (var i = 0; i < 3; i++) {",
+        "  setTimeout(() => {",
+        "    console.log(i)",
+        "  }, 0)",
+        "}"
+      ],
+      "out": [
+        "3",
+        "3",
+        "3"
+      ]
+    },
+    "fix": {
+      "file": "mugs.js",
+      "code": [
+        "for (let i = 0; i < 3; i++) {",
+        "  setTimeout(() => {",
+        "    console.log(i)",
+        "  }, 100)",
+        "}"
+      ],
+      "out": [
+        "0",
+        "1",
+        "2"
+      ]
+    }
+  },
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn JavaScript in a\nvery small Croydon flat.\nFree, in your browser.",
+  "background": "games/flatmates/assets/backgrounds/flat_far.png",
+  "endBackground": "games/flatmates/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/flatmates/assets/audio/music_flat.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/flatmates/assets/audio",
+  "sfxFiles": {
+    "run": "games/flatmates/assets/audio/pickup.wav",
+    "stamp": "games/flatmates/assets/audio/stomp.wav",
+    "buzz": "games/flatmates/assets/audio/bump.wav",
+    "win": "games/flatmates/assets/audio/goal.wav",
+    "jump": "games/flatmates/assets/audio/jump.wav",
+    "sting": "games/flatmates/assets/audio/strum.wav"
+  },
+  "sfxGain": {
+    "run": -12,
+    "stamp": -10,
+    "jump": -10
+  },
+  "cast": {
+    "clive": {
+      "name": "Clive",
+      "sprite": "games/flatmates/assets/sprites/clive.png",
+      "voice": "daniel",
+      "tint": "#75a8fa",
+      "x": 60
+    },
+    "jazz": {
+      "name": "Jazz",
+      "sprite": "games/flatmates/assets/sprites/jazz.png",
+      "voice": "callum",
+      "tint": "#fa6b61",
+      "x": 250
+    }
+  },
+  "beats": [
+    {
+      "who": "clive",
+      "text": "Jazz. Number the three mugs, please. Nought, one, two.",
+      "say": "[stiffly] Jazz. Number the three mugs, please. Nought, one, two."
+    },
+    {
+      "who": "jazz",
+      "text": "Easy. A loop, with a little delay for drama.",
+      "say": "[smugly] Easy. A loop, with a little delay for drama.",
+      "do": [
+        {
+          "at": "end+0.1",
+          "kind": "run",
+          "who": "jazz",
+          "program": "trap",
+          "sfx": "run"
+        },
+        {
+          "at": "end+0.9",
+          "stamp": "3 3 3?!",
+          "ok": true,
+          "check": "trapThree",
+          "tone": "weird",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 1.9
+    },
+    {
+      "who": "jazz",
+      "text": "Three mugs. All number three. Consistent.",
+      "say": "[proudly] Three mugs. All number three. [beat] Consistent."
+    },
+    {
+      "who": "clive",
+      "text": "`var` makes one `i` for the whole loop. Every callback shares it.",
+      "say": "[sighs] Var makes one I for the whole loop. Every callback shares it."
+    },
+    {
+      "who": "clive",
+      "text": "And they only run once the loop's finished. By then, `i` is `3`.",
+      "say": "And they only run once the loop's finished. By then, I is three."
+    },
+    {
+      "who": "jazz",
+      "text": "So the timer's too slow. Make it zero!",
+      "say": "[excitedly] So the timer's too slow. Make it zero!",
+      "do": [
+        {
+          "at": "end-0.4",
+          "kind": "type",
+          "who": "jazz",
+          "program": "zero",
+          "dur": 0.4,
+          "edit": [
+            "100",
+            "0",
+            "}, "
+          ]
+        },
+        {
+          "at": "end+0.2",
+          "kind": "run",
+          "who": "jazz",
+          "program": "zero",
+          "sfx": "run"
+        },
+        {
+          "at": "end+1.0",
+          "stamp": "STILL 3 3 3!",
+          "ok": true,
+          "check": "zeroThree",
+          "tone": "weird",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 1.9
+    },
+    {
+      "who": "clive",
+      "text": "It's not the timer. It's the one shared `i`. Use `let`.",
+      "say": "[firmly] It's not the timer. It's the one shared I. Use let.",
+      "do": [
+        {
+          "at": 0.15,
+          "kind": "type",
+          "who": "clive",
+          "program": "trap",
+          "edit": [
+            "0",
+            "100",
+            "}, "
+          ],
+          "dur": 0.5
+        },
+        {
+          "at": "end-0.5",
+          "kind": "type",
+          "who": "clive",
+          "program": "fix",
+          "edit": [
+            "var",
+            "let"
+          ],
+          "dur": 0.8
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "With `let`, each time round the loop gets a fresh `i`.",
+      "say": "With let, each time round the loop gets a fresh I.",
+      "do": [
+        {
+          "at": "end+0.1",
+          "kind": "run",
+          "who": "clive",
+          "program": "fix",
+          "sfx": "run"
+        },
+        {
+          "at": "end+0.9",
+          "stamp": "0 1 2!",
+          "ok": true,
+          "check": "counts",
+          "tone": "good",
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.9
+    },
+    {
+      "who": "jazz",
+      "text": "A fresh one every time. Like my excuses.",
+      "say": "[delighted] A fresh one every time. Like my excuses.",
+      "do": [
+        {
+          "at": 0.2,
+          "kind": "jump",
+          "who": "jazz",
+          "dur": 0.7,
+          "sfx": "jump"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Flatmates.js. Learn JavaScript in a very small flat. Free, in your browser.",
+      "say": "[wearily] Flatmates dot J S. [beat] Learn JavaScript in a very small flat. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.7
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "title": "Bash 2>&1 not working? The order of redirects matters",
+  "game": "shell",
+  "url": "dunderquest.com/shell",
+  "youtube": {
+    "title": "Bash stderr still on screen? Redirect order matters #bash #linux",
+    "description": "Wanted a command's errors in the log file too, so you put 2 greater-than ampersand 1 first and the file redirect after it? The error still lands on your screen, and the log holds only the output. Bash reads redirects left to right: 2 greater-than ampersand 1 sends errors to wherever output points at that moment (the terminal), then the file redirect moves the output alone into the file. It copies where output points; it doesn't follow it.\n\nThe fix: the file redirect first, then 2 greater-than ampersand 1. In words: cat orders fish, greater-than log, then 2 greater-than ampersand 1. Now the screen stays empty and the log holds both: the orders, then cat: fish: No such file or directory. In bash, ampersand greater-than log does both at once.\n\nLearn the Unix shell in a restaurant kitchen, where every station is a command and the pass is a pipe: https://dunderquest.com/shell/ (free, in your browser, no sign-up).",
+    "tags": [
+      "bash redirect stderr to file",
+      "redirect stderr and stdout to file",
+      "bash redirect order",
+      "stderr still on screen",
+      "stderr to file not working",
+      "stdout and stderr to same file",
+      "stdout stderr linux",
+      "linux command line",
+      "bash",
+      "learn bash",
+      "terminal for beginners",
+      "Yes, Shell!",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Yes, Shell!"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "Not this: 2>&1 copies where output points now (the screen), then > moves output alone",
+      "code": [
+        "cat orders fish 2>&1 > log"
+      ]
+    },
+    {
+      "label": "The file first, then 2>&1: the screen stays empty, the log has both",
+      "code": [
+        "cat orders fish > log 2>&1"
+      ]
+    },
+    {
+      "label": "Or, in bash, both at once",
+      "code": [
+        "cat orders fish &> log"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn the Unix shell in a restaurant kitchen. Free, in your browser.",
+  "background": "games/shell/assets/backgrounds/pass.png",
+  "endBackground": "games/shell/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/shell/assets/audio/music_service.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/shell/assets/audio",
+  "sfxFiles": {
+    "chip": "games/shell/assets/audio/chip.wav",
+    "printer": "games/shell/assets/audio/printer.wav",
+    "page": "games/shell/assets/audio/page.wav",
+    "miss": "games/shell/assets/audio/miss.wav",
+    "stamp": "games/shell/assets/audio/plate.wav",
+    "buzz": "games/shell/assets/audio/buzz.wav",
+    "win": "games/shell/assets/audio/win.wav",
+    "sting": "games/shell/assets/audio/sting.wav"
+  },
+  "sfxGain": {
+    "printer": -14,
+    "chip": -10
+  },
+  "cast": {
+    "awk": {
+      "name": "Uncle Awk",
+      "sprite": "games/shell/assets/sprites/awk.png",
+      "voice": "bill"
+    },
+    "chef": {
+      "name": "Chef Bourne",
+      "sprite": "games/shell/assets/sprites/chef.png",
+      "voice": "will"
+    },
+    "shell": {
+      "name": "Shell",
+      "sprite": "games/shell/assets/sprites/shell.png",
+      "voice": "matilda"
+    },
+    "dev": {
+      "name": "Dev Null",
+      "sprite": "games/shell/assets/sprites/dev.png",
+      "voice": "roger"
+    },
+    "narrator": {
+      "name": "",
+      "sprite": "games/shell/assets/sprites/chef.png",
+      "voice": "brian"
+    }
+  },
+  "codeWords": [
+    "2>&1",
+    ">",
+    "&>",
+    "cat",
+    "log",
+    "1"
+  ],
+  "files": {
+    "orders": [
+      "tuna melt",
+      "beef dip"
+    ]
+  },
+  "runs": {
+    "cat orders fish 2>&1 > log": {
+      "base": "cat orders fish",
+      "redirects": [
+        "2>&1",
+        "> log"
+      ],
+      "wiring": [
+        {
+          "1": "terminal",
+          "2": "terminal"
+        },
+        {
+          "1": "terminal",
+          "2": "terminal"
+        },
+        {
+          "1": "log",
+          "2": "terminal"
+        }
+      ],
+      "screen": [
+        "cat: fish: No such file or directory"
+      ],
+      "status": 1,
+      "files": {
+        "orders": [
+          "tuna melt",
+          "beef dip"
+        ],
+        "log": [
+          "tuna melt",
+          "beef dip"
+        ]
+      }
+    },
+    "cat orders fish > log 2>&1": {
+      "base": "cat orders fish",
+      "redirects": [
+        "> log",
+        "2>&1"
+      ],
+      "wiring": [
+        {
+          "1": "terminal",
+          "2": "terminal"
+        },
+        {
+          "1": "log",
+          "2": "terminal"
+        },
+        {
+          "1": "log",
+          "2": "log"
+        }
+      ],
+      "screen": [],
+      "status": 1,
+      "files": {
+        "orders": [
+          "tuna melt",
+          "beef dip"
+        ],
+        "log": [
+          "tuna melt",
+          "beef dip",
+          "cat: fish: No such file or directory"
+        ]
+      }
+    }
+  },
+  "sameAs": {
+    "cat orders fish &> log": "cat orders fish > log 2>&1"
+  },
+  "beats": [
+    {
+      "who": "awk",
+      "text": "Chef! The orders and the fish order, into the log. Errors too!",
+      "say": "[shouting] Chef! The orders and the fish order, into the log. Errors too!"
+    },
+    {
+      "who": "chef",
+      "text": "Easy. 2>&1 for the errors, then > log.",
+      "say": "[confident] Easy. Two arrow ampersand one for the errors, then arrow, log.",
+      "do": [
+        {
+          "at": 0.2,
+          "kind": "type",
+          "text": "cat orders fish 2>&1 > log",
+          "dur": 1.4,
+          "sfx": "chip"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "run",
+          "cmd": "cat orders fish 2>&1 > log",
+          "sfx": "printer"
+        },
+        {
+          "at": "end+0.35",
+          "kind": "sfx",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 1.2
+    },
+    {
+      "who": "awk",
+      "text": "The error's on MY screen! The log hasn't got it!",
+      "say": "[confused, then panicking] The error's on my screen?! [beat] The log hasn't got it!",
+      "do": [
+        {
+          "at": 0.2,
+          "stamp": "ERROR NOT LOGGED",
+          "ok": false,
+          "check": "allLogged"
+        }
+      ]
+    },
+    {
+      "who": "shell",
+      "text": "Redirects run left to right. 2>&1 sends errors where output goes now: the screen. Then > moves only the output, to the log.",
+      "say": "[dry] Redirects run left to right. [beat] Two arrow ampersand one sends errors where output goes now: the screen. [beat] Then the arrow moves only the output, to the log.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "wire",
+          "cmd": "cat orders fish 2>&1 > log",
+          "step": 0,
+          "sfx": "page"
+        },
+        {
+          "at": "end-6.4",
+          "kind": "wire",
+          "cmd": "cat orders fish 2>&1 > log",
+          "step": 1,
+          "sfx": "miss"
+        },
+        {
+          "at": "end-2.6",
+          "kind": "wire",
+          "cmd": "cat orders fish 2>&1 > log",
+          "step": 2,
+          "sfx": "miss"
+        }
+      ],
+      "hold": 0.8
+    },
+    {
+      "who": "dev",
+      "text": "It copies where 1 points. It doesn't follow it.",
+      "say": "[flat, deadpan] It copies where one points. [beat] It doesn't follow it."
+    },
+    {
+      "who": "shell",
+      "text": "Take two. The file first, then 2>&1.",
+      "say": "Take two. [beat] The file first, then two arrow ampersand one.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "restore",
+          "sfx": "page"
+        },
+        {
+          "at": 0.5,
+          "kind": "type",
+          "text": "cat orders fish > log 2>&1",
+          "dur": 1.3,
+          "sfx": "chip"
+        },
+        {
+          "at": "end-0.9",
+          "kind": "wire",
+          "cmd": "cat orders fish > log 2>&1",
+          "step": 1,
+          "sfx": "chip"
+        },
+        {
+          "at": "end-0.1",
+          "kind": "wire",
+          "cmd": "cat orders fish > log 2>&1",
+          "step": 2,
+          "sfx": "chip"
+        },
+        {
+          "at": "end+0.5",
+          "kind": "run",
+          "cmd": "cat orders fish > log 2>&1",
+          "sfx": "printer"
+        },
+        {
+          "at": "end+1.0",
+          "stamp": "ALL IN THE LOG",
+          "ok": true,
+          "holds": true,
+          "check": "allLogged",
+          "sfx": "win"
+        }
+      ],
+      "hold": 2.2
+    },
+    {
+      "who": "chef",
+      "text": "Yes, Shell."
+    },
+    {
+      "who": "dev",
+      "text": "In bash, &> log does both at once. Still not me, though.",
+      "say": "[flat, deadpan] In bash, ampersand arrow log does both at once. [beat] Still not me, though."
+    },
+    {
+      "who": "narrator",
+      "text": "Yes, Shell! Learn the shell in a sandwich shop kitchen. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ],
+  "endLines": [
+    "cat orders fish > log 2>&1",
+    "cat orders fish &> log"
+  ]
+}

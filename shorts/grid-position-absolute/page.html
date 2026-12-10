@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: position: absolute needs a positioned parent</title>
+<!--
+  One frame of the Short, drawn by `render(t)` from the timeline that
+  shorts/render.ts works out (window.TL). "The page" is a real page: an iframe
+  with its own document, so its initial containing block is its own viewport,
+  as a browser window's is. The lounge and the lamp are real elements in it,
+  and the declarations on the stylesheet card are the only CSS that decides
+  their positioning: what the frame shows is where Chrome put them. The page's
+  own scaffolding (the lounge's size and the lamp's, the body's padding that
+  sets the lounge in from the corner, the paint, and the scale, a transform on
+  the iframe's parent) is the same on every frame and never positions anything.
+
+  The stamps' and the tag's claims come from Chrome's boxes, in the iframe:
+    inRoomCorner  the lamp's top right corner on the lounge's padding box's
+    inPageCorner  the lamp's top right corner on the page's (the viewport's)
+    roomStill     the lounge where the body's flow puts it, unmoved
+    fits          inRoomCorner, roomStill and the lamp its own size
+-->
+<style>
+  @font-face { font-family: "Josefin"; src: url("../../games/grid/assets/fonts/JosefinSans.ttf"); font-weight: 100 900; }
+  @font-face { font-family: "VT323"; src: url("../../games/grid/assets/fonts/VT323.ttf"); }
+  :root {
+    --ink: #141a26; --paper: #f5f2e8; --cream: #fdf8e6; --blue: #1c3d6e; --blue-dark: #0f1f3a;
+    --blue-light: #85b3e6; --blue-pale: #d1e3f5; --slate: #383f4d; --concrete: #9e9e99;
+    --orange: #f58020; --orange-light: #ffbd66; --green: #338c52; --green-light: #8ce099;
+    --red: #b83830; --red-light: #fa806b; --dim: #787f8c; --wood: #7a4a26;
+  }
+  * { box-sizing: content-box; margin: 0; padding: 0;
+      font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { position: relative; font-family: "Josefin", sans-serif; font-weight: 700; color: var(--cream); }
+  .layer { position: absolute; inset: 0; }
+  .pixel { image-rendering: pixelated; }
+  #bg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-50%); }
+  #shade { background: linear-gradient(180deg, rgba(8, 12, 22, .74) 0%, rgba(8, 12, 22, .5) 40%, rgba(8, 12, 22, .8) 100%); }
+
+  /* The hook: on screen from the first frame to the last. */
+  #title { position: absolute; left: 0; right: 0; top: 52px; text-align: center; text-shadow: 0 6px 0 rgba(0, 0, 0, .55); line-height: .98; }
+  #title .small { font-family: "VT323"; font-weight: 400; font-size: 104px; line-height: 92px; color: var(--cream); }
+  #title .big { font-family: "Josefin"; font-weight: 700; font-size: 112px; color: var(--orange); letter-spacing: 1px; }
+  #title .site { font-family: "Josefin"; font-weight: 700; font-size: 30px; color: var(--orange-light); margin-top: 10px; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
+
+  .panel { position: absolute; border: 4px solid var(--blue-dark); box-shadow: 0 10px 0 rgba(0, 0, 0, .45); }
+  .panel .head { height: 50px; line-height: 52px; padding: 0 18px; font-size: 30px; display: flex; justify-content: space-between; }
+  #plan { left: 36px; top: 318px; width: 884px; height: 430px; background: var(--blue); }
+  #plan .head { background: var(--blue-dark); color: var(--cream); }
+  #plan .head .note { color: var(--blue-light); font-size: 24px; }
+  #plan .head .note .n { font-family: "VT323"; font-weight: 400; font-size: 34px; color: var(--cream); }
+  #body { position: absolute; left: 0; top: 50px; width: 884px; height: 380px; overflow: hidden; }
+  /* Scaled by a transform, so Chrome lays the page out at its own size. */
+  #stage { position: absolute; left: 0; top: 0; width: 300px; height: 131px; transform-origin: 0 0; }
+  #page { position: absolute; border: 0; display: block; outline: 1.6px solid var(--ink); background: var(--paper); }
+  #edge { position: absolute; width: 0; outline: 1px dashed var(--red-light); }
+  #label { position: absolute; font-family: "VT323"; font-weight: 400; font-size: 11px; line-height: 11px; color: var(--blue); white-space: nowrap; }
+  #tag { position: absolute; font-family: "Josefin"; font-weight: 700; font-size: 9px; line-height: 12px; padding: 1px 4px 0; white-space: nowrap;
+         background: var(--red); color: var(--cream); border-radius: 2px; }
+
+  #stamp { position: absolute; font-family: "Josefin"; font-weight: 700; font-size: 60px; line-height: 62px; padding: 12px 28px 6px;
+           border: 9px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(253, 248, 230, .96); }
+  #stamp.ok { color: var(--green); border-color: var(--green); }
+  #stamp.bad { color: var(--red); border-color: var(--red); }
+
+  #sheet { left: 36px; top: 902px; height: 386px; background: var(--paper); border-color: #6b2620; }
+  #sheet .head { background: var(--red); color: var(--cream); }
+  #code { padding: 14px 24px; font-family: "VT323"; font-weight: 400; font-size: 62px; line-height: 50px; color: var(--ink); white-space: pre; }
+  #code .dim { color: var(--dim); }
+  #code .new { color: var(--green); }
+  #code .gone { color: var(--red); text-decoration: line-through; text-decoration-thickness: 4px; }
+
+  #talk { left: 36px; top: 1380px; width: 884px; height: 196px; background: rgba(15, 31, 58, .94); border-color: #000; }
+  #face { position: absolute; left: 12px; top: 12px; width: 172px; height: 172px; background: var(--slate); }
+  #face img { width: 172px; height: 172px; }
+  #name { position: absolute; left: 0; top: -44px; height: 40px; line-height: 46px; padding: 0 14px; background: var(--orange); color: var(--ink); font-family: "Josefin"; font-weight: 700;
+          font-size: 28px; border: 4px solid #000; border-bottom: none; }
+  #words { position: absolute; left: 206px; top: 14px; right: 18px; bottom: 14px; display: flex; align-items: center;
+           font-family: "Josefin"; font-weight: 700; font-size: 46px; line-height: 56px; color: #fff; }
+  #words .w.now { color: var(--orange-light); }
+  #words .w.later { visibility: hidden; }
+  #words .c { font-family: "VT323"; font-weight: 400; font-size: 58px; background: rgba(133, 179, 230, .22); border-radius: 6px; padding: 0 6px; }
+
+  #end { opacity: 0; }
+  #endbg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-62%); }
+  #endshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 12, 22, .2) 0%, rgba(8, 12, 22, .55) 45%, rgba(8, 12, 22, .9) 100%); }
+  #endtext { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-family: "Josefin"; font-weight: 700;
+             text-shadow: 0 8px 0 rgba(0, 0, 0, .55); line-height: .9; }
+  #endtext .grid { font-size: 210px; color: var(--orange); }
+  #endtext .designs { font-size: 150px; color: var(--cream); }
+  #endtext .tag { font-family: "Josefin"; font-weight: 600; font-size: 42px; line-height: 60px; margin: 48px auto 0; width: 760px;
+                  background: rgba(20, 26, 38, .86); padding: 18px 20px; text-shadow: none; }
+  #endtext .url { display: inline-block; font-family: "Josefin"; font-weight: 700; font-size: 60px; color: var(--ink); background: var(--orange);
+                  padding: 14px 34px; margin-top: 40px; text-shadow: none; border: 5px solid #000; }
+</style>
+</head>
+<body>
+  <img id="bg" class="pixel" alt="">
+  <div id="shade" class="layer"></div>
+
+  <div id="title"><div class="small">position: absolute</div><div class="big">NOT WORKING?</div><div class="site"></div></div>
+
+  <div id="plan" class="panel">
+    <div class="head"><span>THE PAGE</span><span class="note"></span></div>
+    <div id="body">
+      <div id="stage">
+        <iframe id="page" title="the page" scrolling="no"></iframe>
+        <div id="edge"></div>
+        <div id="label"></div>
+        <div id="tag"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sheet" class="panel"><div class="head"><span>STYLESHEET</span></div><div id="code"></div></div>
+
+  <div id="talk" class="panel"><div id="name"></div><div id="face"><img class="pixel" alt=""></div><div id="words"></div></div>
+
+  <div id="stamp"></div>
+
+  <div id="end" class="layer">
+    <img id="endbg" class="pixel" alt="">
+    <div id="endshade"></div>
+    <div id="endtext">
+      <div class="grid">GRID</div><div class="designs">DESIGNS</div>
+      <div class="tag"></div>
+      <div class="url"></div>
+    </div>
+  </div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const SCALE = 2.85;             // css px of the page -> px of the frame
+const PAGE_X = 8, PAGE_Y = 5;   // where the page sits on the plan, in its own px
+const LOOP = 0.4;               // the last moments fade back to the first frame, so the Short loops
+const EPS = 1 / 32;             // Chrome lays boxes out in 64ths of a pixel
+const STAMP_Y = 825;            // the stamps' own strip, between the page and the stylesheet
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const easeIO = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+
+let TL = null, RULES = [], DOC = null;
+const font = (f) => new URL(`../../games/grid/assets/fonts/${f}`, location.href).href;
+
+function setup(tl) {
+  TL = tl;
+  const room = tl.room, item = tl.item, pg = tl.short.page;
+  RULES = [{ sel: "." + room.name, css: room.css }, { sel: "." + item.name, css: item.css }];
+  $("stage").style.transform = `scale(${SCALE})`;
+  $("bg").src = tl.background;
+  $("endbg").src = tl.endBackground;
+  $("title").querySelector(".site").textContent = tl.url;
+  $("end").querySelector(".tag").textContent = tl.tagline;
+  $("end").querySelector(".url").textContent = tl.url;
+  // The page: its own document. Only paint here, and the body's padding, which
+  // sets the lounge in from the page's corner the way any page's content sits.
+  DOC = $("page").contentDocument;
+  DOC.open();
+  DOC.write(`<!DOCTYPE html><html><head><style>
+    @font-face { font-family: "Josefin"; src: url("${font("JosefinSans.ttf")}"); font-weight: 100 900; }
+    * { font-variant-ligatures: none; }
+    html { overflow: hidden; background: #f5f2e8; }
+    body { margin: 0; padding: ${pg.padding.map((p) => p + "px").join(" ")}; }
+    .${room.name} { background-color: #d1e3f5; outline: 2.4px solid #9e9e99;
+      background-image: linear-gradient(#85b3e6 .4px, transparent .4px), linear-gradient(90deg, #85b3e6 .4px, transparent .4px); background-size: 10px 10px; }
+    .${item.name} { background: radial-gradient(ellipse at 50% 100%, #fff3b0 0, #f2c14e 7px, transparent 7.5px) 0 0 / 100% 100% no-repeat,
+      linear-gradient(180deg, #e98a2b 0, #c4651c 100%); box-shadow: inset 0 0 0 1.2px #5a3418;
+      font-family: "Josefin"; font-weight: 700; font-size: 7px; line-height: 9px; text-align: center; color: #141a26; white-space: nowrap; overflow: visible; }
+    .${item.name} span { position: relative; top: 2px; background: rgba(253, 248, 230, .92); padding: 0 1px; }
+  </style></head><body><div class="${room.name}"><div class="${item.name}"><span>LAMP</span></div></div></body></html>`);
+  DOC.close();
+  const loads = (d) => [d.fonts.load('700 7px "Josefin"')];
+  return Promise.all([document.fonts.load('700 11px "Josefin"'), document.fonts.load('700 60px "Josefin"'), document.fonts.load('62px "VT323"'),
+                      document.fonts.load('58px "VT323"'), document.fonts.load('104px "VT323"'), document.fonts.load('700 46px "Josefin"'),
+                      document.fonts.load('600 42px "Josefin"'), document.fonts.load('700 112px "Josefin"'), ...loads(DOC)])
+    .then(() => Promise.all([document.fonts.ready, DOC.fonts.ready]))
+    .then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))))
+    .then(() => {
+      if (DOC.fonts.check('700 7px "Josefin"') !== true) throw new Error("the page's font didn't load");
+      // The card sized to its widest line (measured in the loaded font).
+      const probe = document.createElement("span");
+      probe.style.cssText = 'font-family: "VT323"; font-size: 62px; white-space: pre; position: absolute; visibility: hidden';
+      probe.textContent = ".lounge { position: relative; }";
+      document.body.appendChild(probe);
+      $("sheet").style.width = Math.ceil(probe.getBoundingClientRect().width + 48 + 24) + "px";
+      probe.remove();
+    });
+}
+
+// The stylesheet as it stands at time `at`: selector -> declarations, with when
+// each went on (and came off, for the strike-through).
+function sheetAt(at) {
+  const rules = Object.fromEntries(RULES.map((r) => [r.sel, r.css.map((c) => ({ css: c, born: -1 }))]));
+  for (const a of TL.actions) {
+    if (a.t > at) break;
+    const list = rules[a.rule];
+    if (a.kind === "add") list.push({ css: a.css, born: a.t });
+    if (a.kind === "drop") { const d = list.find((x) => x.css === a.css && x.died === undefined); if (d) d.died = a.t; }
+    if (a.kind === "swap") { const d = list.find((x) => x.css === a.css && x.died === undefined); if (d) { d.css = a.to; d.born = a.t; } }
+  }
+  return rules;
+}
+const live = (list) => list.filter((d) => d.died === undefined).map((d) => d.css + ";").join(" ");
+
+// The page's size: whole pixels, so its viewport is exactly what the frame draws.
+function sizeAt(at) {
+  let w = TL.short.page.w, h = TL.short.page.h;
+  for (const a of TL.actions) {
+    if (a.kind !== "resize" || a.t > at) continue;
+    const p = easeIO((at - a.t) / a.dur);
+    w = w + (a.w - w) * p; h = h + (a.h - h) * p;
+  }
+  return { w: Math.round(w), h: Math.round(h) };
+}
+
+// Code words in captions go in the code font: anything with a colon, a number, and CSS's own keywords.
+const CODE = new Set(["absolute", "relative", "static"]);
+const isCode = (w) => { const core = w.replace(/[.,!?;]+$/, ""); return /:/.test(core) || /^\d/.test(core) || CODE.has(core.toLowerCase()); };
+const overlap = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+  const rules = sheetAt(at);
+  const size = looping ? { w: TL.short.page.w, h: TL.short.page.h } : sizeAt(at);
+  const room = TL.room, item = TL.item;
+
+  // The page at this size, and the card's rules on the lounge and the lamp.
+  const frame = $("page");
+  frame.style.left = PAGE_X + "px"; frame.style.top = PAGE_Y + "px";
+  frame.style.width = size.w + "px"; frame.style.height = size.h + "px";
+  const lounge = DOC.querySelector("." + room.name), lamp = DOC.querySelector("." + item.name);
+  lounge.style.cssText = `width:${room.w}px;height:${room.h}px;` + live(rules["." + room.name]);
+  lamp.style.cssText = `width:${item.w}px;height:${item.h}px;` + live(rules["." + item.name]);
+  frame.getBoundingClientRect();   // the parent's layout first, so the page's viewport has its new size
+
+  // What Chrome did, in the page's own coordinates.
+  const vw = DOC.documentElement.clientWidth, vh = DOC.documentElement.clientHeight;
+  if (vw !== size.w || vh !== size.h) throw new Error(`the page's viewport is ${vw}x${vh}, not ${size.w}x${size.h}, at ${t}`);
+  const r = lounge.getBoundingClientRect(), l = lamp.getBoundingClientRect();
+  const pad = { l: r.left + lounge.clientLeft, t: r.top + lounge.clientTop, r: r.left + lounge.clientLeft + lounge.clientWidth };
+  const [pt, , , pl] = TL.short.page.padding;
+  const inRoomCorner = Math.abs(l.right - pad.r) <= EPS && Math.abs(l.top - pad.t) <= EPS;
+  const inPageCorner = Math.abs(l.right - vw) <= EPS && Math.abs(l.top) <= EPS;
+  const roomStill = Math.abs(r.left - pl) <= EPS && Math.abs(r.top - pt) <= EPS && Math.abs(r.width - room.w) <= EPS;
+  const lampWhole = Math.abs(l.width - item.w) <= EPS && Math.abs(l.height - item.h) <= EPS;
+  const fits = inRoomCorner && roomStill && lampWhole;
+  const sp = lamp.firstChild.getBoundingClientRect();
+  if (sp.left < l.left - .5 || sp.right > l.right + .5 || sp.bottom > l.bottom + .5) throw new Error(`the lamp's label leaves the lamp at ${t}`);
+  if (l.right > vw + EPS || l.bottom > vh + EPS || l.left < -EPS || l.top < -EPS) throw new Error(`the lamp leaves the page at ${t}`);
+
+  // The page's right edge, the lounge's label, and the plan's note.
+  const edge = $("edge").style;
+  edge.left = PAGE_X + size.w + "px"; edge.top = PAGE_Y - 4 + "px"; edge.height = size.h + 8 + "px";
+  const lb = $("label").style;
+  lb.left = PAGE_X + r.left + "px"; lb.top = PAGE_Y + r.top - 12 + "px";
+  $("label").textContent = `.${room.name}`;
+  $("plan").querySelector(".note").innerHTML = `<span class="n">${size.w}px</span> wide, laid out live by a real browser`;
+  if ($("page").getBoundingClientRect().right > $("body").getBoundingClientRect().right - 8) throw new Error(`the page leaves the plan at ${t}`);
+  if ($("page").getBoundingClientRect().bottom > $("body").getBoundingClientRect().bottom - 4) throw new Error(`the page leaves the plan at ${t}`);
+
+  // The tag, which says where the lamp is: drawn only while Chrome has it there.
+  const tg = $("tag");
+  let tag = null;
+  for (const a of TL.actions) if (a.kind === "tag" && a.t <= at && at - a.t < a.dur) tag = a;
+  if (tag) {
+    const truth = { inPageCorner, inRoomCorner }[tag.check];
+    if (truth !== true) throw new Error(`the tag "${tag.text}" would be shown at ${t}, but ${tag.check} is ${truth}`);
+    tg.textContent = tag.text + " →";
+    const fade = clamp((at - tag.t) / 0.15) * clamp((tag.t + tag.dur - at) / 0.2);
+    tg.style.opacity = fade;
+    tg.style.left = PAGE_X + l.left - 4 - tg.offsetWidth + "px";
+    tg.style.top = PAGE_Y + l.top + (l.height - tg.offsetHeight) / 2 + "px";
+  } else tg.style.opacity = 0;
+
+  // The stylesheet card: a rule with no declarations yet isn't shown, unless it's the lamp's; one with one fits on a line.
+  const lines = [];
+  const decl = (d) => {
+    const cls = d.died !== undefined ? "gone" : (d.born >= 0 && at - d.born < 2.2 ? "new" : (d.born < 0 ? "dim" : ""));
+    return `<span class="${cls}">${d.css};</span>`;
+  };
+  for (const rl of RULES) {
+    const shown = rules[rl.sel].filter((d) => d.died === undefined || at - d.died < 0.45);
+    if (!shown.length && rl.sel !== "." + item.name) continue;
+    if (shown.length <= 1) lines.push(`${rl.sel} { ${shown.map(decl).join("")} }`);
+    else { lines.push(`${rl.sel} {`); for (const d of shown) lines.push("  " + decl(d)); lines.push("}"); }
+  }
+  $("code").innerHTML = lines.join("\n");
+  const sheet = $("sheet").getBoundingClientRect();
+  const cr = document.createRange(); cr.selectNodeContents($("code")); const ink = cr.getBoundingClientRect();
+  if (ink.right > sheet.right - 12 || ink.bottom > sheet.bottom - 8 || sheet.right > 940) throw new Error(`code leaves its card at ${t}: ${JSON.stringify(ink)}`);
+
+  // Who's talking, and the words so far.
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= at) beat = b;
+  $("face").querySelector("img").src = TL.cast[beat.who].sprite;
+  $("name").textContent = TL.cast[beat.who].name;
+  let sentence = beat.sentences[0];
+  for (const s of beat.sentences) if (s.start <= at) sentence = s;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  $("words").innerHTML = "<div>" + sentence.words.map((w, i) =>
+    `<span class="w${isCode(w.text) ? " c" : ""} ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${w.text}</span>`).join(" ") + "</div>";
+  const words = $("words").getBoundingClientRect(), wd = $("words").firstChild.getBoundingClientRect();
+  if (wd.top < words.top - 1 || wd.bottom > words.bottom + 1 || wd.right > words.right + 1) throw new Error(`caption leaves its panel at ${t}: "${sentence.words.map((w) => w.text).join(" ")}"`);
+  for (const id of ["plan", "talk", "sheet"]) if ($(id).getBoundingClientRect().right > 940) throw new Error(`${id} passes the buttons at ${t}`);
+  if ($("talk").getBoundingClientRect().bottom > 1590) throw new Error("the talk panel reaches YouTube's caption strip");
+  if ($("sheet").getBoundingClientRect().bottom > $("name").getBoundingClientRect().top) throw new Error("the stylesheet runs into the name tab");
+  for (const el of $("title").children) if (el.getBoundingClientRect().width > 1080 || [...el.getClientRects()].length > 1) throw new Error(`the title wraps at ${t}`);
+  if ($("title").getBoundingClientRect().bottom > $("plan").getBoundingClientRect().top) throw new Error("the title runs into the plan");
+
+  // The inspector's stamp, in its own strip between the page and the stylesheet.
+  const st = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 1.7) stamp = a;
+  if (stamp) {
+    const p = (at - stamp.t);
+    const s = p < 0.12 ? 2.2 - 1.2 * (p / 0.12) : 1;
+    const fade = p > 1.45 ? 1 - (p - 1.45) / 0.25 : 1;
+    st.textContent = (stamp.ok ? "✓ " : "✗ ") + stamp.text;
+    st.className = stamp.ok ? "ok" : "bad";
+    st.style.opacity = fade;
+    st.style.left = "478px"; st.style.top = STAMP_Y + "px";
+    st.style.transform = `translate(-50%, -50%) rotate(-3deg) scale(${s})`;
+    if (s === 1) {
+      const sb = st.getBoundingClientRect();
+      const keep = [$("page"), $("label"), $("tag"), $("code"), $("words"), $("sheet").querySelector(".head"), $("plan").querySelector(".head")].map((e) => e.getBoundingClientRect());
+      if (keep.some((k) => overlap(sb, k)) || sb.right > 940) throw new Error(`stamp "${stamp.text}" covers the page, the code or the buttons at ${t}: ${JSON.stringify(sb)}`);
+    }
+  } else st.style.opacity = 0;
+
+  // The end card, and its fade back to the first frame.
+  const endA = TL.actions.find((a) => a.kind === "end");
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.35) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  $("end").style.transform = `translateY(${(1 - e) * 60}px)`;
+  if (looping) $("end").style.transform = "none";
+
+  // For the renderer's check that every claim the Short makes is true.
+  return { size, viewport: [vw, vh], lounge: [r.left, r.top, r.width, r.height], lamp: [l.left, l.top, l.width, l.height],
+           inRoomCorner, inPageCorner, roomStill, lampWhole, fits };
+}
+</script>
+</body>
+</html>

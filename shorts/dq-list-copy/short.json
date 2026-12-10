@@ -1,0 +1,226 @@
+{
+  "title": "Python: I changed the copy and the original changed",
+  "game": "dunder-quest",
+  "url": "dunderquest.com/dunder-quest",
+  "youtube": {
+    "title": "Python list changes when I change the copy? #python",
+    "description": "b = a doesn't copy a list. It gives the same list a second name, so a change made through either name shows up in both, and b is a is True. Ask for a new list with .copy() (or a[:], or list(a)). Those copy one level deep: a list inside the list is still shared, so for nested lists use copy.deepcopy. #learnpython\n\npack = [\"rope\", \"torch\"]\nspare = pack\nspare.append(\"grail\")\nprint(pack)            # ['rope', 'torch', 'grail']\nprint(spare is pack)   # True\n\npack = [\"rope\", \"torch\"]\nspare = pack.copy()\nspare.append(\"grail\")\nprint(pack)            # ['rope', 'torch']\nprint(spare is pack)   # False\n\nLearn Python on a very silly grail quest at https://dunderquest.com/dunder-quest/ (free, in your browser, no sign-up).",
+    "tags": [
+      "python list copy",
+      "python copy list",
+      "python list changes when copy changes",
+      "python b = a list",
+      "python list assignment",
+      "python list reference",
+      "python copy vs assignment",
+      "python shallow copy",
+      "python deepcopy",
+      "python gotcha",
+      "learn python",
+      "python tips",
+      "python for beginners",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Dunder Quest"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "The trap: = gives the same list a second name",
+      "code": [
+        "pack = [\"rope\", \"torch\"]",
+        "spare = pack",
+        "spare.append(\"grail\")",
+        "print(pack)  # ['rope', 'torch', 'grail']",
+        "print(spare is pack)  # True"
+      ]
+    },
+    {
+      "label": "The fix: ask for a copy",
+      "code": [
+        "pack = [\"rope\", \"torch\"]",
+        "spare = pack.copy()",
+        "spare.append(\"grail\")",
+        "print(pack)  # ['rope', 'torch']",
+        "print(spare is pack)  # False"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.1,
+  "tagline": "Learn Python on a very silly grail quest. Free, in your browser.",
+  "background": "games/dunder-quest/assets/backgrounds/shoppe_far.png",
+  "layers": [
+    "games/dunder-quest/assets/backgrounds/shoppe_mid.png",
+    "games/dunder-quest/assets/backgrounds/shoppe_near.png"
+  ],
+  "endBackground": "games/dunder-quest/assets/backgrounds/title_art.png",
+  "music": {
+    "file": "games/dunder-quest/assets/audio/music_shoppe.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/dunder-quest/assets/audio",
+  "sfxFiles": {
+    "card": "games/dunder-quest/assets/audio/pickup.wav",
+    "print": "games/dunder-quest/assets/audio/bump.wav",
+    "show": "games/dunder-quest/assets/audio/jump.wav",
+    "stamp": "games/dunder-quest/assets/audio/stomp.wav",
+    "buzz": "games/dunder-quest/assets/audio/break.wav",
+    "win": "games/dunder-quest/assets/audio/goal.wav",
+    "sting": "games/dunder-quest/assets/audio/coconut.wav"
+  },
+  "grail": {
+    "sprite": "games/dunder-quest/assets/sprites/grail.png",
+    "frame": [12, 14]
+  },
+  "file": "pack.py",
+  "code": {
+    "trap": [
+      "pack = [\"rope\", \"torch\"]",
+      "spare = pack",
+      "spare.append(\"grail\")",
+      "print(pack)",
+      "print(spare is pack)"
+    ],
+    "fixed": [
+      "pack = [\"rope\", \"torch\"]",
+      "spare = pack.copy()",
+      "spare.append(\"grail\")",
+      "print(pack)",
+      "print(spare is pack)"
+    ]
+  },
+  "runs": {
+    "trap": [
+      "['rope', 'torch', 'grail']",
+      "True"
+    ],
+    "fixed": [
+      "['rope', 'torch']",
+      "False"
+    ]
+  },
+  "models": {
+    "trap": {
+      "names": { "pack": 0, "spare": 0 },
+      "lists": [["rope", "torch", "grail"]]
+    },
+    "fixed": {
+      "names": { "pack": 0, "spare": 1 },
+      "lists": [["rope", "torch"], ["rope", "torch", "grail"]]
+    }
+  },
+  "aside": {
+    "copies": ["pack.copy()", "pack[:]", "list(pack)"],
+    "deep": "copy.deepcopy"
+  },
+  "cast": {
+    "squire": {
+      "name": "The Squire",
+      "sprite": "games/dunder-quest/assets/sprites/squire.png",
+      "frame": [16, 24],
+      "voice": "will"
+    },
+    "tom": {
+      "name": "Tom the Enchanter",
+      "sprite": "games/dunder-quest/assets/sprites/foe_3.png",
+      "frame": [18, 28],
+      "voice": "callum"
+    }
+  },
+  "beats": [
+    {
+      "who": "squire",
+      "text": "A spare pack for the quest. spare = pack.",
+      "say": "[cheerfully] A spare pack, for the quest! [beat] Spare equals pack.",
+      "do": [
+        { "at": "end-0.9", "kind": "mark", "text": "spare = pack", "dur": 1.6 }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "The grail goes in spare. Now print my pack.",
+      "say": "The grail goes in the spare. [beat] Now print my pack.",
+      "do": [
+        { "at": 0.1, "kind": "mark", "text": "spare.append(\"grail\")", "dur": 1.6 },
+        { "at": "end", "kind": "print", "run": "trap", "n": 1, "sfx": "print" }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "squire",
+      "text": "The grail's in my pack too? I only put it in spare!",
+      "say": "[baffled] The grail's in MY pack too?! I only put it in the spare!"
+    },
+    {
+      "who": "tom",
+      "text": "spare = pack copies nothing. It's a second name for the same list.",
+      "say": "[smugly] Spare equals pack copies nothing. [beat] It's a second name, for the same list.",
+      "do": [
+        { "at": 0.1, "kind": "mark", "text": "spare = pack", "dur": 3.0 },
+        { "at": "end-1.6", "kind": "show", "sfx": "show" }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "spare is pack? True. One list, two names.",
+      "say": "Spare is pack? [beat] True. [beat] One list, two names.",
+      "do": [
+        { "at": 0.9, "kind": "print", "run": "trap", "n": 2, "sfx": "print" },
+        { "at": "end+0.2", "stamp": "ONE LIST", "lines": ["✗ ONE", "LIST"], "ok": false, "check": "twoLists" }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "squire",
+      "text": "So how do I get a real spare?",
+      "say": "[groans] So how do I get a REAL spare?"
+    },
+    {
+      "who": "tom",
+      "text": "Ask for one. pack.copy() makes a new list.",
+      "say": "Ask for one. [beat] Pack dot copy makes a new list.",
+      "do": [
+        { "at": 0.4, "kind": "version", "v": "fixed", "sfx": "card" },
+        { "at": "end-1.4", "kind": "mark", "text": ".copy()", "dur": 2.2 }
+      ],
+      "hold": 0.2
+    },
+    {
+      "who": "squire",
+      "text": "Print my pack again!",
+      "say": "[hopefully] Print my pack again!",
+      "do": [
+        { "at": "end", "kind": "print", "run": "fixed", "n": 1, "sfx": "print" },
+        { "at": "end+0.6", "kind": "show", "sfx": "show" }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "tom",
+      "text": "No grail. And spare is pack? False. Two lists.",
+      "say": "No grail. [beat] And spare is pack? [beat] False. Two lists.",
+      "do": [
+        { "at": 1.5, "kind": "print", "run": "fixed", "n": 2, "sfx": "print" },
+        { "at": "end+0.1", "stamp": "TWO LISTS", "lines": ["✓ TWO", "LISTS"], "ok": true, "check": "twoLists", "holds": true, "sfx": "win" }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "tom",
+      "text": "pack[:] and list(pack) copy too. One level deep: for lists in lists, copy.deepcopy.",
+      "say": "Pack, colon, in square brackets, and list of pack, copy too. [beat] But only one level deep. For lists in lists, copy dot deep copy."
+    },
+    {
+      "who": "tom",
+      "text": "Dunder Quest. Learn Python on a very silly grail quest. Free, in your browser.",
+      "do": [
+        { "at": 0, "end": true }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

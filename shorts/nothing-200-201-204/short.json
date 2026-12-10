@@ -1,0 +1,371 @@
+{
+  "title": "200 vs 201 vs 204: which status code?",
+  "game": "nothing",
+  "url": "dunderquest.com/nothing",
+  "youtube": {
+    "title": "200 vs 201 vs 204: which HTTP status code? #http #restapi",
+    "description": "All three mean it worked, but they don't say the same thing, so a server that answers 200 OK to everything throws the news away. 200 OK: here's what you asked for, in the body. 201 Created: something new exists, and the Location header says where. 204 No Content: it worked, and there's no body at all, not one byte. (A PUT or PATCH that changes something answers 200 OK here too, with the changed thing in the body.) All three are 2xx, so check res.ok (true for any 2xx) rather than status === 200.\n\nPOST /tables {\"name\":\"Wexler\",\"size\":2} → HTTP/1.1 201 Created, Location: /tables/2\nGET /tables/2 → HTTP/1.1 200 OK, {\"id\":2,\"name\":\"Wexler\",\"size\":2}\nDELETE /tables/2 → HTTP/1.1 204 No Content, no body\n\nEvery answer in the game comes from a real HTTP server: learn HTTP and REST one counter at a time at https://dunderquest.com/nothing/ (free, in your browser, no sign-up).",
+    "tags": [
+      "200 vs 201 vs 204",
+      "http status codes",
+      "201 created",
+      "204 no content",
+      "200 ok",
+      "location header",
+      "which status code to return",
+      "rest api status codes",
+      "res.ok fetch",
+      "rest api",
+      "learn http",
+      "web development",
+      "A Game About Nothing",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "A Game About Nothing"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "201: made it, here's where",
+      "code": [
+        "POST /tables HTTP/1.1",
+        "Content-Type: application/json",
+        "",
+        "{\"name\":\"Wexler\",\"size\":2}",
+        "",
+        "HTTP/1.1 201 Created",
+        "Location: /tables/2"
+      ]
+    },
+    {
+      "label": "200: here it is",
+      "code": [
+        "GET /tables/2 HTTP/1.1",
+        "",
+        "HTTP/1.1 200 OK",
+        "Content-Type: application/json",
+        "",
+        "{\"id\":2,\"name\":\"Wexler\",\"size\":2}"
+      ]
+    },
+    {
+      "label": "204: done, and no body at all",
+      "code": [
+        "DELETE /tables/2 HTTP/1.1",
+        "",
+        "HTTP/1.1 204 No Content"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn HTTP one counter at a time. Free, in your browser.",
+  "background": "games/nothing/assets/backgrounds/restaurant.png",
+  "stageBackground": "games/nothing/assets/backgrounds/club.png",
+  "endBackground": "games/nothing/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/nothing/assets/audio/music_restaurant.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/nothing/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/nothing/assets/audio/card.wav",
+    "sting": "games/nothing/assets/audio/sting_2.ogg"
+  },
+  "cast": {
+    "stu": {
+      "name": "Stu Lerner",
+      "sprite": "games/nothing/assets/sprites/stu.png",
+      "voice": "chris"
+    },
+    "lenny": {
+      "name": "Lenny Kaplan",
+      "sprite": "games/nothing/assets/sprites/lenny.png",
+      "voice": "liam"
+    },
+    "dana": {
+      "name": "Dana Wexler",
+      "sprite": "games/nothing/assets/sprites/dana.png",
+      "voice": "jessica"
+    }
+  },
+  "counter": "jade",
+  "host": "jade.example",
+  "place": "the Jade Lantern",
+  "collection": "/tables",
+  "data": {
+    "tables": [
+      {
+        "id": 1,
+        "name": "Kaplan",
+        "size": 4
+      }
+    ]
+  },
+  "versions": {},
+  "book": [
+    "{\"id\":1,\"name\":\"Kaplan\",\"size\":4}"
+  ],
+  "slip": [
+    "POST",
+    "/tables",
+    "Content-Type: application/json"
+  ],
+  "claims": [
+    {
+      "why": "the description: PUT answers 200 OK with the changed table",
+      "slip": [
+        "PUT",
+        "/tables/1",
+        "Content-Type: application/json",
+        "{\"name\":\"Kaplan\",\"size\":6}"
+      ],
+      "response": [
+        "HTTP/1.1 200 OK",
+        "Content-Type: application/json",
+        "",
+        "{\"id\":1,\"name\":\"Kaplan\",\"size\":6}"
+      ]
+    },
+    {
+      "why": "the description: PATCH answers 200 OK with the changed table",
+      "slip": [
+        "PATCH",
+        "/tables/1",
+        "Content-Type: application/json",
+        "{\"size\":6}"
+      ],
+      "response": [
+        "HTTP/1.1 200 OK",
+        "Content-Type: application/json",
+        "",
+        "{\"id\":1,\"name\":\"Kaplan\",\"size\":6}"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "who": "stu",
+      "stage": true,
+      "text": "200, 201, 204. All three mean it worked. So why three?",
+      "say": "[dry, wry] Two hundred. Two oh one. Two oh four. [beat] All three mean it worked. [deadpan] So why three?"
+    },
+    {
+      "who": "dana",
+      "text": "Lenny. Book us a table. Two of us.",
+      "say": "[quick, sardonic] Lenny. Book us a table. [beat] Two of us."
+    },
+    {
+      "who": "lenny",
+      "text": "POST it! Wexler, two. It'll say 200 OK. It always says 200 OK!",
+      "say": "[eager, fast] Post it! Wexler, two. It'll say two hundred, OK. [confident] It always says two hundred, OK!",
+      "do": [
+        {
+          "at": 0.6,
+          "kind": "card",
+          "op": "add",
+          "index": 3,
+          "card": "{\"name\":\"Wexler\",\"size\":2}",
+          "sfx": "card"
+        },
+        {
+          "at": "end",
+          "kind": "send",
+          "sfx": "roll",
+          "slip": [
+            "POST",
+            "/tables",
+            "Content-Type: application/json",
+            "{\"name\":\"Wexler\",\"size\":2}"
+          ],
+          "response": [
+            "HTTP/1.1 201 Created",
+            "Content-Type: application/json",
+            "Location: /tables/2",
+            "",
+            "{\"id\":2,\"name\":\"Wexler\",\"size\":2}"
+          ],
+          "bytes": 33,
+          "book": [
+            "{\"id\":1,\"name\":\"Kaplan\",\"size\":4}",
+            "{\"id\":2,\"name\":\"Wexler\",\"size\":2}"
+          ]
+        },
+        {
+          "at": "end+1.0",
+          "stamp": "NOT 200: 201",
+          "ok": true,
+          "tone": "bad",
+          "check": "created",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 1.2
+    },
+    {
+      "who": "lenny",
+      "text": "201? I didn't order a 201!",
+      "say": "[confused, offended] Two oh one? I didn't order a two oh one!"
+    },
+    {
+      "who": "stu",
+      "stage": true,
+      "text": "201 Created: it's new, and Location says where it lives.",
+      "say": "[patient] Two oh one, Created: it's new, [beat] and Location says where it lives.",
+      "do": [
+        {
+          "at": "end-1.5",
+          "kind": "hl",
+          "line": "Location:"
+        }
+      ]
+    },
+    {
+      "who": "lenny",
+      "text": "So GET it back. /tables/2.",
+      "say": "[suspicious] So get it back. Slash tables, slash two.",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "card",
+          "op": "replace",
+          "from": "POST",
+          "card": "GET",
+          "sfx": "card"
+        },
+        {
+          "at": 0.6,
+          "kind": "card",
+          "op": "remove",
+          "card": "{\"name\":\"Wexler\",\"size\":2}",
+          "sfx": "erase"
+        },
+        {
+          "at": 0.8,
+          "kind": "card",
+          "op": "remove",
+          "card": "Content-Type: application/json"
+        },
+        {
+          "at": "end-0.6",
+          "kind": "card",
+          "op": "replace",
+          "from": "/tables",
+          "card": "/tables/2",
+          "sfx": "card"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "send",
+          "sfx": "roll",
+          "slip": [
+            "GET",
+            "/tables/2"
+          ],
+          "response": [
+            "HTTP/1.1 200 OK",
+            "Content-Type: application/json",
+            "",
+            "{\"id\":2,\"name\":\"Wexler\",\"size\":2}"
+          ],
+          "bytes": 33,
+          "book": [
+            "{\"id\":1,\"name\":\"Kaplan\",\"size\":4}",
+            "{\"id\":2,\"name\":\"Wexler\",\"size\":2}"
+          ]
+        },
+        {
+          "at": "end+1.0",
+          "stamp": "200 OK: HERE IT IS",
+          "ok": true,
+          "tone": "good",
+          "check": "gotIt",
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.1
+    },
+    {
+      "who": "stu",
+      "text": "200 OK: here it is, right there in the body.",
+      "say": "[dry] Two hundred, OK: here it is, right there in the body."
+    },
+    {
+      "who": "dana",
+      "text": "Zelnick can't make it. Cancel.",
+      "say": "[deadpan] Zelnick can't make it. [beat] Cancel."
+    },
+    {
+      "who": "lenny",
+      "text": "DELETE it!",
+      "say": "[fast, decisive] Delete it!",
+      "do": [
+        {
+          "at": 0.2,
+          "kind": "card",
+          "op": "replace",
+          "from": "GET",
+          "card": "DELETE",
+          "sfx": "card"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "send",
+          "sfx": "roll",
+          "slip": [
+            "DELETE",
+            "/tables/2"
+          ],
+          "response": [
+            "HTTP/1.1 204 No Content"
+          ],
+          "bytes": 0,
+          "book": [
+            "{\"id\":1,\"name\":\"Kaplan\",\"size\":4}"
+          ]
+        },
+        {
+          "at": "end+1.0",
+          "stamp": "204: NO BODY",
+          "ok": true,
+          "tone": "good",
+          "check": "noBody",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.1
+    },
+    {
+      "who": "lenny",
+      "text": "Nothing came back! Not one byte! Is it broken?",
+      "say": "[panicked] Nothing came back! Not one byte! [beat] Is it broken?"
+    },
+    {
+      "who": "stu",
+      "stage": true,
+      "text": "204 No Content: it worked, nothing to say. The table's gone.",
+      "say": "[calm, wry] Two oh four, No Content: it worked, nothing to say. [beat] The table's gone."
+    },
+    {
+      "who": "stu",
+      "stage": true,
+      "text": "Don't check for exactly 200. Any 2xx worked. Use res.ok.",
+      "say": "[dry] Don't check for exactly two hundred. Any two-X-X worked. [beat] Use res dot ok."
+    },
+    {
+      "who": "stu",
+      "text": "A Game About Nothing. HTTP, one counter at a time. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}
