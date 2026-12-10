@@ -243,14 +243,14 @@
           "sfx": "page"
         },
         {
-          "at": "end-6.4",
+          "at": "end-7.4",
           "kind": "wire",
           "cmd": "cat orders fish 2>&1 > log",
           "step": 1,
           "sfx": "miss"
         },
         {
-          "at": "end-2.6",
+          "at": "end-2.8",
           "kind": "wire",
           "cmd": "cat orders fish 2>&1 > log",
           "step": 2,
@@ -282,27 +282,27 @@
           "sfx": "chip"
         },
         {
-          "at": "end-0.9",
+          "at": "end-2.75",
           "kind": "wire",
           "cmd": "cat orders fish > log 2>&1",
           "step": 1,
           "sfx": "chip"
         },
         {
-          "at": "end-0.1",
+          "at": "end-0.35",
           "kind": "wire",
           "cmd": "cat orders fish > log 2>&1",
           "step": 2,
           "sfx": "chip"
         },
         {
-          "at": "end+0.5",
+          "at": "end+0.4",
           "kind": "run",
           "cmd": "cat orders fish > log 2>&1",
           "sfx": "printer"
         },
         {
-          "at": "end+1.0",
+          "at": "end+0.9",
           "stamp": "ALL IN THE LOG",
           "ok": true,
           "holds": true,

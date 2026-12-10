@@ -54,7 +54,7 @@
   #title { position: absolute; left: 20px; width: 900px; top: 40px; text-align: center; font-family: "Bebas";
            text-shadow: 0 6px 0 rgba(0, 0, 0, .6); line-height: .9; }
   #title .small { font-size: 96px; color: var(--cream); letter-spacing: 2px; white-space: nowrap; }
-  #title .code { display: inline-block; font-size: 74px; line-height: 80px; color: #fff; white-space: pre;
+  #title .code { display: inline-block; font-size: 70px; line-height: 78px; color: #fff; white-space: pre;
                  background: rgba(10, 15, 18, .92); border: 5px solid #000; padding: 4px 26px 8px; margin-top: 10px; text-shadow: none; }
   #title .code .prompt { color: var(--lamp); }
   #title .site { font-family: "Pixelify"; font-size: 30px; color: var(--lamp-light); margin-top: 10px; line-height: 1.2; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
@@ -291,9 +291,11 @@ function render(t) {
     const to = row[fd];
     el.className = "to " + (to === "terminal" ? "term" : "file") + (split && to === "terminal" ? " bad" : !split && to !== "terminal" ? " good" : "");
     el.innerHTML = to === "terminal" ? "THE SCREEN" : esc(to);
-    const prev = run && w.step > 0 ? run.wiring[w.step - 1][fd] : to;
+    // The stream the redirect just read sets ("2>&1" sets 2, "> log" sets 1) pops, changed or not.
+    const just = w && !w.ran && w.step > 0 ? run.redirects[w.step - 1] : null;
+    const hit = just !== null && (just.startsWith("2") ? "2" : "1") === fd;
     const p = at - s.wireAt;
-    el.style.transform = prev !== to && p >= 0 && p < 0.35 ? `scale(${1 + 0.15 * Math.sin(Math.PI * ease(p / 0.35))})` : "none";
+    el.style.transform = hit && p >= 0 && p < 0.4 ? `scale(${1 + 0.18 * Math.sin(Math.PI * ease(p / 0.4))})` : "none";
   }
   const wb = $("wire").getBoundingClientRect();
   for (const el of [$("wcmd"), ...document.querySelectorAll(".fd > div")]) {
