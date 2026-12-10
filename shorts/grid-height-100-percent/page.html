@@ -74,7 +74,7 @@
 
   #sheet { left: 36px; top: 896px; background: var(--paper); border-color: #6b2620; }
   #sheet .head { background: var(--red); color: var(--cream); }
-  #code { padding: 14px 24px; font-family: "VT323"; font-weight: 400; font-size: 58px; line-height: 56px; color: var(--ink); white-space: pre; }
+  #code { padding: 14px 24px; font-family: "VT323"; font-weight: 400; font-size: 64px; line-height: 62px; color: var(--ink); white-space: pre; }
   #code .dim { color: var(--dim); }
   #code .new { color: var(--green); }
   #code .gone { color: var(--red); text-decoration: line-through; text-decoration-thickness: 4px; }
@@ -179,7 +179,7 @@ function setup(tl) {
       background-clip: content-box; padding-top: 1.6px; box-sizing: border-box; }
   </style></head><body><div class="${room.name}"><div class="${item.name}"><div class="books" style="height:${item.books}px"></div></div></div></body></html>`);
   DOC.close();
-  return Promise.all([document.fonts.load('10px "VT323"'), document.fonts.load('700 60px "Josefin"'), document.fonts.load('58px "VT323"'),
+  return Promise.all([document.fonts.load('10px "VT323"'), document.fonts.load('700 60px "Josefin"'), document.fonts.load('64px "VT323"'),
                       document.fonts.load('52px "VT323"'), document.fonts.load('112px "VT323"'), document.fonts.load('700 42px "Josefin"'),
                       document.fonts.load('700 8px "Josefin"'), document.fonts.load('700 6px "Josefin"'), document.fonts.load('600 42px "Josefin"'), document.fonts.load('700 108px "Josefin"')])
     .then(() => document.fonts.ready)
@@ -190,7 +190,7 @@ function setup(tl) {
       const all = { ...Object.fromEntries(RULES.map((r) => [r.sel, [...r.css]])) };
       for (const a of tl.actions) if (a.kind === "add") all[a.rule].push(a.css); else if (a.kind === "swap") all[a.rule].push(a.to);
       const probe = document.createElement("span");
-      probe.style.cssText = 'font-family: "VT323"; font-size: 58px; white-space: pre; position: absolute; visibility: hidden';
+      probe.style.cssText = 'font-family: "VT323"; font-size: 64px; white-space: pre; position: absolute; visibility: hidden';
       let widest = 0;
       for (const sel in all) for (const c of all[sel]) {
         probe.textContent = `${sel} { ${c}; }`;
