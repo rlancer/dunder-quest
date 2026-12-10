@@ -29,9 +29,10 @@ $DQ_YOUTUBE_DIR):
 Neither is ever printed.
 
 The script checks that the signed-in channel is @dunderquest, shows the
-form and asks before uploading. YouTube locks videos uploaded through an
-unaudited API project to private; if that happens the script says so, and
-the video has to be made public in YouTube Studio.
+form and asks before uploading. YouTube can lock videos uploaded through an
+unaudited API project to private (it didn't for ours, December 2026); if
+that happens the script says so, and the video has to be made public in
+YouTube Studio.
 
 Needs: pip install google-api-python-client google-auth-oauthlib
 """
