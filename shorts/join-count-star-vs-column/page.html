@@ -200,7 +200,7 @@ function drawQuery(at) {
   $("code").className = set === "rule" ? "rule" : "";
   $("code").innerHTML = lines.map((l) => `<div class="line">${l.blame ? '<div class="blame"></div>' : ""}<span class="${l.cls}" style="position:relative">${paint(l.text)}</span>${l.cursor ? '<span class="cursor"></span>' : ""}</div>`).join("");
   $("qnote").innerHTML = set === "rule" ? "the rule" : edit ? "count the calls, not the rows" : blame ? "counts rows, even empty ones" : "";
-  $("query").querySelector(".head span").textContent = set === "rule" ? "what COUNT counts" : "the question, in SQL";
+  $("query").querySelector(".head span").innerHTML = set === "rule" ? codeWords("what COUNT(...) counts") : "the question, in SQL";
 }
 
 // What's on the green-bar paper at `at`: which printout, how much of it has
