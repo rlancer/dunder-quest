@@ -5,24 +5,8 @@
   "youtube": {
     "title": "401 vs 403: what's the difference? #http #webdev",
     "description": "401 Unauthorized means \"who are you?\": no token, or one the server doesn't know, and it comes with a WWW-Authenticate header that says how to log in. 403 Forbidden means \"I know who you are, and no\": logging in again with the same token won't help; send credentials that are allowed.\n\nPOST /pilots (no token) -> HTTP/1.1 401 Unauthorized, WWW-Authenticate: Bearer realm=\"network.example\"\nAuthorization: Bearer lenny-1990 (read only) -> HTTP/1.1 403 Forbidden\nAuthorization: Bearer stu-1990 (read and write) -> HTTP/1.1 201 Created\n\nEvery answer in the game comes from a real HTTP server: learn HTTP and REST one counter at a time at https://dunderquest.com/nothing/ (free, in your browser, no sign-up).",
-    "tags": [
-      "401 vs 403",
-      "401 unauthorized",
-      "403 forbidden",
-      "http status codes",
-      "www-authenticate",
-      "bearer token",
-      "authentication vs authorization",
-      "rest api",
-      "learn http",
-      "web development",
-      "A Game About Nothing",
-      "Dunder Quest"
-    ],
-    "playlists": [
-      "Shorts",
-      "A Game About Nothing"
-    ],
+    "tags": ["401 vs 403", "401 unauthorized", "403 forbidden", "http status codes", "www-authenticate", "bearer token", "authentication vs authorization", "rest api", "learn http", "web development", "A Game About Nothing", "Dunder Quest"],
+    "playlists": ["Shorts", "A Game About Nothing"],
     "video": ""
   },
   "fps": 30,
@@ -31,299 +15,63 @@
   "background": "games/nothing/assets/backgrounds/network.png",
   "stageBackground": "games/nothing/assets/backgrounds/club.png",
   "endBackground": "games/nothing/assets/backgrounds/title.png",
-  "music": {
-    "file": "games/nothing/assets/audio/music_network.ogg",
-    "gain_db": -21
-  },
+  "music": {"file": "games/nothing/assets/audio/music_network.ogg", "gain_db": -21},
   "sfx": "games/nothing/assets/audio",
   "sfxFiles": {
     "stamp": "games/nothing/assets/audio/card.wav",
     "sting": "games/nothing/assets/audio/sting_3.ogg"
   },
   "cast": {
-    "stu": {
-      "name": "Stu Lerner",
-      "sprite": "games/nothing/assets/sprites/stu.png",
-      "voice": "chris"
-    },
-    "lenny": {
-      "name": "Lenny Kaplan",
-      "sprite": "games/nothing/assets/sprites/lenny.png",
-      "voice": "liam"
-    },
-    "pratt": {
-      "name": "Mr. Pratt",
-      "sprite": "games/nothing/assets/sprites/pratt.png",
-      "voice": "bill"
-    }
+    "stu": {"name": "Stu Lerner", "sprite": "games/nothing/assets/sprites/stu.png", "voice": "chris"},
+    "lenny": {"name": "Lenny Kaplan", "sprite": "games/nothing/assets/sprites/lenny.png", "voice": "liam"},
+    "pratt": {"name": "Mr. Pratt", "sprite": "games/nothing/assets/sprites/pratt.png", "voice": "bill"}
   },
   "counter": "network",
   "host": "network.example",
-  "data": {
-    "pilots": [
-      {
-        "id": 1,
-        "title": "Untitled Lerner Project",
-        "status": "draft"
-      }
-    ]
-  },
-  "versions": {
-    "pilots": 1,
-    "pilots/1": 1
-  },
-  "slip": [
-    "POST",
-    "/pilots",
-    "Content-Type: application/json",
-    "{\"title\":\"Kaplan!\",\"status\":\"draft\"}"
-  ],
+  "data": {"pilots": [{"id": 1, "title": "Untitled Lerner Project", "status": "draft"}]},
+  "versions": {"pilots": 1, "pilots/1": 1},
+  "slip": ["POST", "/pilots", "Content-Type: application/json", "{\"title\":\"Kaplan!\",\"status\":\"draft\"}"],
   "claims": [
-    {
-      "why": "Stu: your pass can read",
-      "slip": [
-        "GET",
-        "/pilots",
-        "Authorization: Bearer lenny-1990"
-      ],
-      "status": 200
-    },
-    {
-      "why": "Stu: it can't write",
-      "slip": [
-        "POST",
-        "/pilots",
-        "Authorization: Bearer lenny-1990",
-        "Content-Type: application/json",
-        "{\"title\":\"Kaplan!\",\"status\":\"draft\"}"
-      ],
-      "status": 403
-    }
+    {"why": "Stu: your pass can read", "slip": ["GET", "/pilots", "Authorization: Bearer lenny-1990"], "status": 200},
+    {"why": "Stu: it can't write", "slip": ["POST", "/pilots", "Authorization: Bearer lenny-1990", "Content-Type: application/json", "{\"title\":\"Kaplan!\",\"status\":\"draft\"}"], "status": 403}
   ],
   "beats": [
-    {
-      "who": "stu",
-      "stage": true,
-      "text": "401 and 403. Completely different conversations.",
-      "say": "[dry, wry] Four oh one and four oh three. [beat] Completely different conversations."
-    },
-    {
-      "who": "lenny",
-      "text": "My pilot's going to the network. Who needs a pass?",
-      "say": "[eager, fast] My pilot's going to the network! [scoffs] Who needs a pass?",
-      "do": [
-        {
-          "at": "end-0.1",
-          "kind": "send",
-          "sfx": "roll",
-          "slip": [
-            "POST",
-            "/pilots",
-            "Content-Type: application/json",
-            "{\"title\":\"Kaplan!\",\"status\":\"draft\"}"
-          ],
-          "response": [
-            "HTTP/1.1 401 Unauthorized",
-            "Content-Type: application/json",
-            "WWW-Authenticate: Bearer realm=\"network.example\"",
-            "",
-            "{\"error\":\"Who are you?\"}"
-          ]
-        },
-        {
-          "at": "end+1.0",
-          "stamp": "401 · WHO ARE YOU?",
-          "ok": true,
-          "tone": "bad",
-          "check": "unauthorized",
-          "sfx": "buzz"
-        }
-      ],
-      "hold": 1.5
-    },
-    {
-      "who": "pratt",
-      "text": "Who are you?",
-      "say": "[flat, stern, unimpressed] Who are you?"
-    },
-    {
-      "who": "stu",
-      "stage": true,
-      "text": "401. It doesn't know you. And WWW-Authenticate says how to log in.",
-      "say": "Four oh one. It doesn't know you. [beat] And W W W Authenticate says how to log in.",
-      "do": [
-        {
-          "at": 1.6,
-          "kind": "hl",
-          "line": "WWW-Authenticate:"
-        }
-      ]
-    },
-    {
-      "who": "lenny",
-      "text": "My pass! It's got my picture on it!",
-      "say": "[triumphant] My pass! It's got my picture on it!",
-      "do": [
-        {
-          "at": 0.3,
-          "kind": "card",
-          "op": "add",
-          "index": 2,
-          "card": "Authorization: Bearer lenny-1990",
-          "sfx": "card"
-        },
-        {
-          "at": "end",
-          "kind": "send",
-          "sfx": "roll",
-          "slip": [
-            "POST",
-            "/pilots",
-            "Authorization: Bearer lenny-1990",
-            "Content-Type: application/json",
-            "{\"title\":\"Kaplan!\",\"status\":\"draft\"}"
-          ],
-          "response": [
-            "HTTP/1.1 403 Forbidden",
-            "Content-Type: application/json",
-            "",
-            "{\"error\":\"Not you.\"}"
-          ]
-        },
-        {
-          "at": "end+1.0",
-          "stamp": "403 · NO.",
-          "ok": true,
-          "tone": "bad",
-          "check": "forbidden",
-          "sfx": "buzz"
-        }
-      ],
-      "hold": 1.5
-    },
-    {
-      "who": "pratt",
-      "text": "Not you.",
-      "say": "[flat, stern] Not you."
-    },
-    {
-      "who": "lenny",
-      "text": "It's broken! I'll log in again.",
-      "say": "[panicking] It's broken! I'll log in again!",
-      "do": [
-        {
-          "at": 0.7,
-          "kind": "card",
-          "op": "redo",
-          "card": "Authorization: Bearer lenny-1990",
-          "sfx": "card"
-        },
-        {
-          "at": "end",
-          "kind": "send",
-          "sfx": "roll",
-          "slip": [
-            "POST",
-            "/pilots",
-            "Authorization: Bearer lenny-1990",
-            "Content-Type: application/json",
-            "{\"title\":\"Kaplan!\",\"status\":\"draft\"}"
-          ],
-          "response": [
-            "HTTP/1.1 403 Forbidden",
-            "Content-Type: application/json",
-            "",
-            "{\"error\":\"Not you.\"}"
-          ]
-        },
-        {
-          "at": "end+1.0",
-          "stamp": "STILL 403",
-          "ok": true,
-          "tone": "bad",
-          "check": "forbidden",
-          "sfx": "buzz"
-        }
-      ],
-      "hold": 1.4
-    },
-    {
-      "who": "stu",
-      "stage": true,
-      "text": "403 means it knows exactly who you are. And the answer's no.",
-      "say": "[patient] Four oh three means it knows exactly who you are. [beat] And the answer's no."
-    },
-    {
-      "who": "stu",
-      "stage": true,
-      "text": "Logging in again won't help. Your pass can read. It can't write.",
-      "say": "Logging in again won't help. [beat] Your pass can read. It can't write."
-    },
-    {
-      "who": "stu",
-      "text": "So send someone who can.",
-      "say": "[dry] So send someone who can.",
-      "do": [
-        {
-          "at": 0.2,
-          "kind": "card",
-          "op": "replace",
-          "from": "Authorization: Bearer lenny-1990",
-          "card": "Authorization: Bearer stu-1990",
-          "sfx": "card"
-        },
-        {
-          "at": "end",
-          "kind": "send",
-          "sfx": "roll",
-          "slip": [
-            "POST",
-            "/pilots",
-            "Authorization: Bearer stu-1990",
-            "Content-Type: application/json",
-            "{\"title\":\"Kaplan!\",\"status\":\"draft\"}"
-          ],
-          "response": [
-            "HTTP/1.1 201 Created",
-            "Content-Type: application/json",
-            "Location: /pilots/2",
-            "",
-            "{\"id\":2,\"title\":\"Kaplan!\",\"status\":\"draft\"}"
-          ]
-        },
-        {
-          "at": "end+1.0",
-          "stamp": "201 · CREATED",
-          "ok": true,
-          "tone": "good",
-          "check": "created",
-          "holds": true,
-          "sfx": "win"
-        }
-      ],
-      "hold": 1.4
-    },
-    {
-      "who": "lenny",
-      "text": "In under your name?!",
-      "say": "[outraged] In under YOUR name?!"
-    },
-    {
-      "who": "stu",
-      "stage": true,
-      "text": "401: who are you? 403: I know who you are. No.",
-      "say": "Four oh one: who are you? [beat] Four oh three: I know who you are. [deadpan] No."
-    },
-    {
-      "who": "stu",
-      "text": "A Game About Nothing. HTTP, one counter at a time. Free, in your browser.",
-      "do": [
-        {
-          "at": 0,
-          "end": true
-        }
-      ],
-      "hold": 0.9
-    }
+    {"who": "stu", "stage": true, "text": "401 and 403. Completely different conversations.", "say": "[dry, wry] Four oh one and four oh three. [beat] Completely different conversations."},
+    {"who": "lenny", "text": "My pilot's going to the network. Who needs a pass?", "say": "[eager, fast] My pilot's going to the network! [scoffs] Who needs a pass?",
+     "do": [
+       {"at": "end-0.1", "kind": "send", "sfx": "roll", "slip": ["POST", "/pilots", "Content-Type: application/json", "{\"title\":\"Kaplan!\",\"status\":\"draft\"}"], "response": ["HTTP/1.1 401 Unauthorized", "Content-Type: application/json", "WWW-Authenticate: Bearer realm=\"network.example\"", "", "{\"error\":\"Who are you?\"}"]},
+       {"at": "end+1.0", "stamp": "401 · WHO ARE YOU?", "ok": true, "tone": "bad", "check": "unauthorized", "sfx": "buzz"}],
+     "hold": 1.5},
+    {"who": "pratt", "text": "Who are you?", "say": "[flat, stern, unimpressed] Who are you?"},
+    {"who": "stu", "stage": true, "text": "401. It doesn't know you. And WWW-Authenticate says how to log in.", "say": "Four oh one. It doesn't know you. [beat] And W W W Authenticate says how to log in.",
+     "do": [
+       {"at": 1.6, "kind": "hl", "line": "WWW-Authenticate:"}]},
+    {"who": "lenny", "text": "My pass! It's got my picture on it!", "say": "[triumphant] My pass! It's got my picture on it!",
+     "do": [
+       {"at": 0.3, "kind": "card", "op": "add", "index": 2, "card": "Authorization: Bearer lenny-1990", "sfx": "card"},
+       {"at": "end", "kind": "send", "sfx": "roll", "slip": ["POST", "/pilots", "Authorization: Bearer lenny-1990", "Content-Type: application/json", "{\"title\":\"Kaplan!\",\"status\":\"draft\"}"], "response": ["HTTP/1.1 403 Forbidden", "Content-Type: application/json", "", "{\"error\":\"Not you.\"}"]},
+       {"at": "end+1.0", "stamp": "403 · NO.", "ok": true, "tone": "bad", "check": "forbidden", "sfx": "buzz"}],
+     "hold": 1.5},
+    {"who": "pratt", "text": "Not you.", "say": "[flat, stern] Not you."},
+    {"who": "lenny", "text": "It's broken! I'll log in again.", "say": "[panicking] It's broken! I'll log in again!",
+     "do": [
+       {"at": 0.7, "kind": "card", "op": "redo", "card": "Authorization: Bearer lenny-1990", "sfx": "card"},
+       {"at": "end", "kind": "send", "sfx": "roll", "slip": ["POST", "/pilots", "Authorization: Bearer lenny-1990", "Content-Type: application/json", "{\"title\":\"Kaplan!\",\"status\":\"draft\"}"], "response": ["HTTP/1.1 403 Forbidden", "Content-Type: application/json", "", "{\"error\":\"Not you.\"}"]},
+       {"at": "end+1.0", "stamp": "STILL 403", "ok": true, "tone": "bad", "check": "forbidden", "sfx": "buzz"}],
+     "hold": 1.4},
+    {"who": "stu", "stage": true, "text": "403 means it knows exactly who you are. And the answer's no.", "say": "[patient] Four oh three means it knows exactly who you are. [beat] And the answer's no."},
+    {"who": "stu", "stage": true, "text": "Logging in again won't help. Your pass can read. It can't write.", "say": "Logging in again won't help. [beat] Your pass can read. It can't write."},
+    {"who": "stu", "text": "So send someone who can.", "say": "[dry] So send someone who can.",
+     "do": [
+       {"at": 0.2, "kind": "card", "op": "replace", "from": "Authorization: Bearer lenny-1990", "card": "Authorization: Bearer stu-1990", "sfx": "card"},
+       {"at": "end", "kind": "send", "sfx": "roll", "slip": ["POST", "/pilots", "Authorization: Bearer stu-1990", "Content-Type: application/json", "{\"title\":\"Kaplan!\",\"status\":\"draft\"}"], "response": ["HTTP/1.1 201 Created", "Content-Type: application/json", "Location: /pilots/2", "", "{\"id\":2,\"title\":\"Kaplan!\",\"status\":\"draft\"}"]},
+       {"at": "end+1.0", "stamp": "201 · CREATED", "ok": true, "tone": "good", "check": "created", "holds": true, "sfx": "win"}],
+     "hold": 1.4},
+    {"who": "lenny", "text": "In under your name?!", "say": "[outraged] In under YOUR name?!"},
+    {"who": "stu", "stage": true, "text": "401: who are you? 403: I know who you are. No.", "say": "Four oh one: who are you? [beat] Four oh three: I know who you are. [deadpan] No."},
+    {"who": "stu", "text": "A Game About Nothing. HTTP, one counter at a time. Free, in your browser.",
+     "do": [
+       {"at": 0, "end": true}],
+     "hold": 0.9}
   ]
 }
