@@ -90,6 +90,9 @@ for (const b of short.beats.filter((b: any) => b.who === "doris")) {
   check(b.say === `Records. ${words[n][0].toUpperCase()}${words[n].slice(1)} rows, Lieutenant.`, `Doris reads "${b.say}" over ${n} rows`);
 }
 
+// The YouTube description gives the same two queries, in plain text.
+check(short.youtube.description.includes(D.trap.join("\n")) && short.youtube.description.includes(D.fix.join("\n")), "the description's SQL isn't the SQL on screen");
+
 // "Every query is real SQL": the game's own claim, held by its tests/verify_sql.ts against SQLite.
 check(readFileSync("games/lieutenant/tests/check.sh", "utf8").includes("verify_sql.ts"), "the game's check no longer runs its SQL against SQLite");
 
