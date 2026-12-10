@@ -353,7 +353,7 @@ function render(t) {
     return `<span class="${cls} code">${term(word)}</span>${tail ? `<span class="${cls}">${esc(tail)}</span>` : ""}`;
   }).join(" ") + "</div>";
 
-  // The stamp, in the console's empty top band.
+  // The stamp, where it covers nothing.
   const st = $("stamp");
   let stamp = null;
   for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 2.2) stamp = a;
@@ -363,6 +363,8 @@ function render(t) {
     const fade = p > 1.95 ? 1 - (p - 1.95) / 0.25 : 1;
     st.textContent = (stamp.ok ? "✓ " : "✗ ") + stamp.text;
     st.className = stamp.ok ? "ok" : "bad";
+    // A place of its own: before the fix, the card's empty bottom band; after it, the console's empty top band.
+    st.style.top = fileAt(at).to === "trap" ? "654px" : "872px";
     st.style.opacity = fade;
     st.dataset.rest = p >= 0.12 ? "1" : "0";
     st.style.transform = `translate(-50%, -50%) rotate(-3deg) scale(${s})`;
