@@ -10,7 +10,7 @@
 //   - its notes, games/<game>/AGENTS.md and a CLAUDE.md that loads them, and
 //     its rows in the root AGENTS.md and README.md
 //   - its checks, games/<game>/tests/check.sh (CI's `check (<game>)`)
-//   - its quiz, content/quiz/<game>.json
+//   - a quiz on its topic, content/quiz/<topic>.json
 //   - its page's code, site/pages/<game>/page.ts, and (for all but Dunder
 //     Quest, whose page is the site's own) its place in GAME_PAGES in
 //     site/build.ts, its stylesheet and playthings beside the page
@@ -76,7 +76,6 @@ export function check(): string[] {
   const agents = read("AGENTS.md");
   const readme = read("README.md");
   const build = read("site/build.ts");
-  const topics = new Map<string, string>();
 
   for (const game of folders) {
     const dir = `games/${game}`;
@@ -94,11 +93,7 @@ export function check(): string[] {
     if (!agents.includes(`games/${game}/AGENTS.md`)) say(game, "no row in the root AGENTS.md's table of games");
     if (!readme.includes(`games/${game}/`)) say(game, "no row in README.md's table of folders");
 
-    if (!has(`content/quiz/${game}.json`)) say(game, `no quiz, content/quiz/${game}.json`);
-    // Until the quizzes are kept by topic, a topic's quiz is its one game's.
-    const topic = json.topic;
-    if (topics.has(topic)) say(game, `its topic "${topic}" is ${topics.get(topic)}'s too, and each topic has one quiz`);
-    topics.set(topic, game);
+    if (!has(`content/quiz/${json.topic}.json`)) say(game, `no quiz on its topic, content/quiz/${json.topic}.json`);
 
     const page = `site/pages/${game}`;
     if (!has(`${page}/page.ts`)) say(game, `no page, ${page}/page.ts`);

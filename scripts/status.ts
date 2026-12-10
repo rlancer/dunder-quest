@@ -47,7 +47,7 @@ export function dueNumbers(shorts: ShortStatus[], today: string): ShortStatus[] 
 export function status(today: string): string {
   const shorts = loadShortStatus();
   const quizSize = (game: GameKey) => {
-    const file = join(ROOT, "content", "quiz", `${game}.json`);
+    const file = join(ROOT, "content", "quiz", `${GAMES[game].topic}.json`);
     return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")).questions.length : 0;
   };
   const out: string[] = [`# Where everything stands, ${today}`, "", "From `bun scripts/status.ts`.", "", "## Games", ""];
