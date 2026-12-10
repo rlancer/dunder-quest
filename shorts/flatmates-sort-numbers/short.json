@@ -88,7 +88,10 @@
     }
   },
   "preamble": [
-    { "code": "const owed = [1, 10, 2, 25, 100]", "out": "undefined" }
+    {
+      "code": "const owed = [1, 10, 2, 25, 100]",
+      "out": "undefined"
+    }
   ],
   "beats": [
     {
@@ -101,7 +104,16 @@
       "text": "Easy. JavaScript's got `sort`.",
       "say": "[breezily] Easy. JavaScript's got sort.",
       "do": [
-        { "at": "end-0.3", "kind": "type", "who": "jazz", "code": "owed.sort()", "out": "[ 1, 10, 100, 2, 25 ]", "dur": 0.5, "sfx": "run", "sfxAt": 0.65 }
+        {
+          "at": "end-0.3",
+          "kind": "type",
+          "who": "jazz",
+          "code": "owed.sort()",
+          "out": "[ 1, 10, 100, 2, 25 ]",
+          "dur": 0.5,
+          "sfx": "run",
+          "sfxAt": 0.65
+        }
       ],
       "hold": 0.6
     },
@@ -110,31 +122,60 @@
       "text": "One, ten, a hundred, two. Sorted.",
       "say": "[proudly] One, ten, a hundred, two. Sorted.",
       "do": [
-        { "at": "end+0.2", "stamp": "WRONG?!", "ok": true, "check": "lastStringOrder", "tone": "weird", "sfx": "buzz" }
+        {
+          "at": "end+0.2",
+          "stamp": "WRONG?!",
+          "ok": true,
+          "check": "lastStringOrder",
+          "tone": "weird",
+          "sfx": "buzz"
+        }
       ],
-      "hold": 1.1
+      "hold": 0.9
     },
     {
       "who": "clive",
-      "text": "With no compare function, `sort` turns every number into a string, and compares them like words.",
-      "say": "[sighs] With no compare function, sort turns every number into a string, and compares them like words."
+      "text": "With no compare function, `sort` turns every number into a string. Then it compares them like words.",
+      "say": "[sighs] With no compare function, sort turns every number into a string. Then it compares them like words."
     },
     {
       "who": "clive",
       "text": "And the string `'100'` comes before `'2'`.",
       "say": "And the string one hundred comes before two.",
       "do": [
-        { "at": "end-0.2", "kind": "type", "who": "clive", "code": "'100' < '2'", "out": "true", "dur": 0.5, "sfx": "run", "sfxAt": 0.65 },
-        { "at": "end+0.75", "stamp": "STRINGS.", "ok": true, "check": "lastTrue", "tone": "weird", "sfx": "buzz" }
+        {
+          "at": "end-0.2",
+          "kind": "type",
+          "who": "clive",
+          "code": "'100' < '2'",
+          "out": "true",
+          "dur": 0.5,
+          "sfx": "run",
+          "sfxAt": 0.65
+        },
+        {
+          "at": "end+0.75",
+          "stamp": "STRINGS.",
+          "ok": true,
+          "check": "lastTrue",
+          "tone": "weird",
+          "sfx": "buzz"
+        }
       ],
-      "hold": 1.2
+      "hold": 1.0
     },
     {
       "who": "jazz",
       "text": "So `sort` is broken! I'm not paying till it's fixed!",
       "say": "[gleefully] So sort is broken! I'm not paying till it's fixed!",
       "do": [
-        { "at": 0.3, "kind": "jump", "who": "jazz", "dur": 0.7, "sfx": "jump" }
+        {
+          "at": 0.3,
+          "kind": "jump",
+          "who": "jazz",
+          "dur": 0.7,
+          "sfx": "jump"
+        }
       ]
     },
     {
@@ -142,19 +183,44 @@
       "text": "Give it a compare function. `a` minus `b`: smallest first.",
       "say": "[firmly] Give it a compare function. A minus B: smallest first.",
       "do": [
-        { "at": "end-0.3", "kind": "type", "who": "clive", "code": "owed.sort((a, b) => a - b)", "out": "[ 1, 2, 10, 25, 100 ]", "dur": 0.9, "sfx": "run", "sfxAt": 1.05 },
-        { "at": "end+0.9", "stamp": "SORTED.", "ok": true, "check": "lastAscending", "tone": "good", "sfx": "win" }
+        {
+          "at": "end-0.3",
+          "kind": "type",
+          "who": "clive",
+          "code": "owed.sort((a, b) => a - b)",
+          "out": "[ 1, 2, 10, 25, 100 ]",
+          "dur": 0.9,
+          "sfx": "run",
+          "sfxAt": 1.05
+        },
+        {
+          "at": "end+0.9",
+          "stamp": "SORTED.",
+          "ok": true,
+          "check": "lastAscending",
+          "tone": "good",
+          "sfx": "win"
+        }
       ],
-      "hold": 1.4
+      "hold": 1.2
     },
     {
       "who": "clive",
       "text": "Biggest first? `b` minus `a`.",
       "say": "Biggest first? B minus A.",
       "do": [
-        { "at": "end-0.2", "kind": "type", "who": "clive", "code": "owed.sort((a, b) => b - a)", "out": "[ 100, 25, 10, 2, 1 ]", "dur": 0.9, "sfx": "run", "sfxAt": 1.05 }
+        {
+          "at": "end-0.2",
+          "kind": "type",
+          "who": "clive",
+          "code": "owed.sort((a, b) => b - a)",
+          "out": "[ 100, 25, 10, 2, 1 ]",
+          "dur": 0.9,
+          "sfx": "run",
+          "sfxAt": 1.05
+        }
       ],
-      "hold": 1.0
+      "hold": 0.8
     },
     {
       "who": "jazz",
@@ -166,20 +232,48 @@
       "text": "It did. `sort` changes the array. `toSorted` gives you a new one.",
       "say": "It did. Sort changes the array. To sorted gives you a new one.",
       "do": [
-        { "at": "end-0.3", "kind": "type", "who": "clive", "code": "owed.toSorted((a, b) => a - b)", "out": "[ 1, 2, 10, 25, 100 ]", "dur": 0.9, "sfx": "run", "sfxAt": 1.05 },
-        { "at": "end+1.0", "kind": "type", "who": "clive", "code": "owed", "out": "[ 100, 25, 10, 2, 1 ]", "dur": 0.3, "sfx": "run", "sfxAt": 0.45 },
-        { "at": "end+1.75", "stamp": "LEFT ALONE.", "ok": true, "check": "lastUnchanged", "tone": "good", "sfx": "win" }
+        {
+          "at": "end-0.3",
+          "kind": "type",
+          "who": "clive",
+          "code": "owed.toSorted((a, b) => a - b)",
+          "out": "[ 1, 2, 10, 25, 100 ]",
+          "dur": 0.9,
+          "sfx": "run",
+          "sfxAt": 1.05
+        },
+        {
+          "at": "end+1.0",
+          "kind": "type",
+          "who": "clive",
+          "code": "owed",
+          "out": "[ 100, 25, 10, 2, 1 ]",
+          "dur": 0.3,
+          "sfx": "run",
+          "sfxAt": 0.45
+        },
+        {
+          "at": "end+1.75",
+          "stamp": "LEFT ALONE.",
+          "ok": true,
+          "check": "lastUnchanged",
+          "tone": "good",
+          "sfx": "win"
+        }
       ],
-      "hold": 2.9
+      "hold": 2.6
     },
     {
       "who": "jazz",
       "text": "Flatmates.js. Learn JavaScript in a very small flat. Free, in your browser.",
       "say": "Flatmates dot J S. [beat] Learn JavaScript in a very small flat. Free, in your browser.",
       "do": [
-        { "at": 0, "end": true }
+        {
+          "at": 0,
+          "end": true
+        }
       ],
-      "hold": 0.9
+      "hold": 0.6
     }
   ]
 }

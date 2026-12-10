@@ -2,19 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Short: email regex too strict</title>
+<title>Short: escape the dot</title>
 <!--
   One frame of the Short, drawn by `render(t)` from the timeline that
   shorts/render.ts works out. The poster is a regex, written chip by chip, and
-  the mailing list lights up what it catches the way the game does: a gold band
-  over the address it takes, and beside each address what it should be (CATCH
-  a real one, FREE a typo, ??? for the one no regex can tell).
+  the line-up of IP addresses lights up what it catches the way the game does:
+  a gold band over the text it takes, and beside each line what it should be
+  (CATCH a real address, FREE a fake). During the probe, a block sits behind
+  each character a bare dot took: green where it was a real dot, red where it
+  wasn't.
 
-  The bands come from short.json's "shows" table, which verify.ts writes and
-  checks with JavaScript's real RegExp (bun's). This page runs Chromium's
-  RegExp over the same addresses too, and throws if the two ever disagree.
-  render(t) returns `right` (every CATCH caught and every FREE freed) and
-  `fooled` (the ??? row caught), which is what the stamps claim.
+  The bands come from short.json's "shows" table and the blocks from its
+  "dots" table, which verify.ts writes and checks with JavaScript's real
+  RegExp (bun's). This page runs Chromium's RegExp over the same lines too,
+  and throws if the two ever disagree. render(t) returns `right` (every CATCH
+  caught and every FREE freed), which is what the stamps claim.
 -->
 <style>
   /* No ligatures: Pixelify and VT323 draw "fi" and "fl" as one glyph that reads as "A". */
@@ -41,8 +43,8 @@
   /* The hook: on screen from the first frame to the last, centred clear of YouTube's right-hand buttons. */
   #title { position: absolute; left: 0; width: 940px; top: 46px; text-align: center; font-family: "Rye"; line-height: 1.04;
            text-shadow: 0 6px 0 rgba(0, 0, 0, .6); }
-  #title .small { font-size: 82px; color: var(--cream); }
-  #title .big { font-size: 118px; color: var(--gold-light); }
+  #title .small { font-size: 60px; color: var(--cream); }
+  #title .big { font-size: 96px; color: var(--gold-light); }
   #title .site { font-family: "Pixelify"; font-size: 30px; color: var(--gold); margin-top: 4px; }
 
   .panel { position: absolute; border: 5px solid var(--wood-dark); box-shadow: 0 10px 0 rgba(0, 0, 0, .5); }
@@ -61,8 +63,8 @@
   .chip.red { color: var(--red); }
   .chip.green { color: var(--green); }
 
-  /* The mailing list, lit the way the game lights a line-up. */
-  #lineup { left: 36px; top: 636px; width: 900px; height: 692px; background: var(--paper); }
+  /* The line-up, lit the way the game lights a line-up. */
+  #lineup { left: 36px; top: 636px; width: 900px; height: 680px; background: var(--paper); }
   #lineup .head { background: var(--red); font-size: 32px; color: var(--cream); }
   #lineup .head .note { font-size: 24px; color: var(--gold-light); }
   .row { position: absolute; left: 0; width: 890px; height: 72px; border-bottom: 3px solid var(--paper-line); }
@@ -73,25 +75,24 @@
   .row .mark.maybe { color: var(--gold); }
   .row .text { position: absolute; left: 68px; top: 3px; height: 64px; font-family: "VT323"; font-size: 62px; line-height: 64px; color: var(--ink); white-space: pre; }
   .row .band { position: absolute; top: 5px; height: 60px; background: var(--match); }
+  .row .dot { position: absolute; top: 2px; height: 66px; }
+  .row .dot.real { background: var(--green-light); }
+  .row .dot.fake { background: var(--red-light); }
   .row .want { position: absolute; right: 14px; top: 13px; width: 124px; height: 46px; font-family: "Rye"; font-size: 28px; line-height: 44px; text-align: center; border: 4px solid; }
   .row .want.catch { color: var(--green); border-color: var(--green); }
   .row .want.free { color: var(--red); border-color: var(--red); }
   .row .want.unknown { color: var(--wood-light); border-color: var(--wood-light); }
   #legend { position: absolute; left: 20px; right: 20px; bottom: 10px; height: 40px; font-size: 26px; color: var(--ink); display: flex; gap: 30px; align-items: center; }
   #legend .sw { display: inline-block; width: 44px; height: 28px; background: var(--match); vertical-align: -5px; margin-right: 10px; }
+  #legend .sw.fake { background: var(--red-light); }
+  #legend .code { font-family: "VT323"; font-size: 36px; }
 
-  #stamp { position: absolute; left: 470px; top: 470px; font-family: "Rye"; font-size: 48px; padding: 16px 28px 6px; border: 10px solid; border-radius: 14px;
+  /* The stamp's own place: the line-up's empty strip, under its rows and over its legend. */
+  #stamp { position: absolute; left: 470px; top: 1200px; font-family: "Rye"; font-size: 46px; padding: 16px 28px 6px; border: 10px solid; border-radius: 14px;
            white-space: nowrap; transform-origin: 50% 50%; background: rgba(255, 237, 194, .95); }
   #stamp.ok { color: var(--green); border-color: var(--green); }
   #stamp.bad { color: var(--red); border-color: var(--red); }
 
-  /* The confirmation email: the only real proof. */
-  #mail { position: absolute; left: 130px; top: 336px; width: 680px; height: 250px; background: var(--cream); border: 6px solid var(--wood-dark);
-          box-shadow: 0 12px 0 rgba(0, 0, 0, .5); color: var(--ink); opacity: 0; }
-  #mail .top { height: 56px; background: var(--wood-dark); color: var(--gold-light); font-family: "Rye"; font-size: 32px; line-height: 58px; padding: 0 20px; }
-  #mail .to { font-family: "VT323"; font-size: 46px; line-height: 50px; padding: 12px 20px 0; white-space: pre; }
-  #mail .body { font-family: "Pixelify"; font-size: 32px; line-height: 40px; padding: 4px 20px 0; }
-  #mail .btn { position: absolute; right: 20px; bottom: 16px; font-family: "Pixelify"; font-weight: 700; font-size: 32px; padding: 6px 20px; background: var(--green); color: var(--cream); border: 4px solid var(--ink); }
 
   #talk { left: 36px; top: 1384px; width: 900px; height: 196px; background: rgba(56, 33, 20, .95); border-color: #000; }
   #face { position: absolute; left: 10px; top: 10px; width: 166px; height: 166px; background: var(--wood); }
@@ -101,6 +102,7 @@
   #words { position: absolute; left: 196px; top: 10px; right: 18px; bottom: 10px; display: flex; align-items: center;
            font-family: "Pixelify"; font-weight: 600; font-size: 42px; line-height: 50px; color: #fff; }
   #words .w.now { color: var(--gold-light); }
+  #words .w.code { font-family: "VT323"; font-weight: 400; font-size: 56px; }
   #words .w.later { visibility: hidden; }
 
   #end { opacity: 0; }
@@ -119,21 +121,18 @@
   <img id="bg" class="pixel" alt="">
   <div id="shade" class="layer"></div>
 
-  <div id="title"><div class="small">EMAIL REGEX:</div><div class="big">TOO STRICT?</div><div class="site"></div></div>
+  <div id="title"><div class="small">IP ADDRESS REGEX?</div><div class="big">ESCAPE THE DOT</div><div class="site"></div></div>
 
   <div id="poster" class="panel">
-    <div class="head"><span class="wanted">WANTED: A REAL ADDRESS</span><span id="badge"></span></div>
+    <div class="head"><span class="wanted">WANTED: AN IP ADDRESS</span><span id="badge"></span></div>
     <div id="chips"></div>
   </div>
 
   <div id="lineup" class="panel">
     <div class="head"><span class="label"></span><span class="note">lit by a real RegExp</span></div>
     <div id="rows"></div>
-    <div id="legend"><span><i class="sw"></i>the poster catches it</span></div>
+    <div id="legend"><span><i class="sw"></i>the poster catches it</span><span id="legdot"><i class="sw fake"></i>a bare <b class="code">.</b> took this</span></div>
   </div>
-
-  <div id="mail"><div class="top">CONFIRM YOUR ADDRESS</div><div class="to">To: reg+posters@example.com</div>
-    <div class="body">Signed up for the Backslash Ridge list?</div><div class="btn">YES, IT'S ME</div></div>
 
   <div id="talk" class="panel"><div id="name"></div><div id="face"><img class="pixel" alt=""></div><div id="words"></div></div>
 
@@ -154,7 +153,7 @@
 const $ = (id) => document.getElementById(id);
 const LOOP = 0.4;            // the last moments fade back to the first frame, so the Short loops
 const ROW0 = 60, ROWH = 72;  // where the list's rows sit in their panel
-const WANT = { catch: "CATCH", free: "FREE", unknown: "???" };
+const WANT = { catch: "CATCH", free: "FREE" };
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
 const easeIO = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
@@ -171,7 +170,13 @@ function setup(tl) {
   // Every match the page will ever show, held to Chromium's own RegExp as well.
   for (const [key, pats] of Object.entries(S.shows))
     for (const [p, found] of Object.entries(pats)) S.lineups[key].lines.forEach((l, i) => check(p, l.text, found[i]));
-  const fonts = ["62px VT323", "66px VT323", "40px Rye", "42px Pixelify", "600 42px Pixelify", "700 48px Pixelify"].map((f) => document.fonts.load(f));
+  // And where each bare dot landed, the same pattern with the dots grouped, run with the d flag.
+  for (const [p, rows] of Object.entries(S.dots)) S.lineups[S.start.lineup].lines.forEach((l, i) => {
+    const m = new RegExp(p.replace(/(?<!\\)\.(?![^\[]*\])/g, "(.)"), "d").exec(l.text);
+    const got = m ? m.indices.slice(1).map((r) => r[0]) : null;
+    if (JSON.stringify(got) !== JSON.stringify(rows[i])) throw new Error(`dots of /${p}/ on ${l.text}: Chromium says ${JSON.stringify(got)}, short.json says ${JSON.stringify(rows[i])}`);
+  });
+  const fonts = ["62px VT323", "66px VT323", "56px VT323", "36px VT323", "40px Rye", "60px Rye", "96px Rye", "46px Rye", "42px Pixelify", "600 42px Pixelify", "700 48px Pixelify", "26px Pixelify"].map((f) => document.fonts.load(f));
   return Promise.all(fonts).then(() => document.fonts.ready).then(() => {
     const probe = document.createElement("span");
     probe.style.cssText = "position:absolute;visibility:hidden;font-family:VT323;font-size:62px;white-space:pre";
@@ -228,15 +233,18 @@ function render(t) {
     if (at - a.t < 0.35) { from = found(stateAt(a.t - 1e-6)); k = 1 - easeIO((at - a.t) / 0.35); }
   }
 
+  // The hook stays clear of YouTube's buttons and above the poster.
+  for (const el of $("title").children) { const g = document.createRange(); g.selectNodeContents(el); const r = g.getBoundingClientRect(); if (r.width && (r.left < 0 || r.right > 940 || r.bottom > 312)) throw new Error(`title "${el.textContent}" runs ${r.left.toFixed(0)}..${r.right.toFixed(0)} x ..${r.bottom.toFixed(0)}`); }
+
   // The poster.
   $("chips").innerHTML = s.chips.map((c, i) => {
     const pop = s.born[i] >= 0 && at - s.born[i] < 0.22 ? 1.4 - 0.4 * ease((at - s.born[i]) / 0.22) : 1;
-    const cls = /\^|\$|\\\./.test(c) || c === "@" ? "" : c.startsWith("[^") ? " green" : " red";
+    const cls = c === "." ? " red" : c === "\\." ? " green" : "";
     return `<div class="chip${cls}" style="transform:scale(${pop})">${esc(c)}</div>`;
   }).join("");
   const badge = $("badge");
-  if (done && s.pattern.includes("[^")) { badge.textContent = "LOOSE"; badge.className = "loose"; badge.style.opacity = 1; }
-  else if (done) { badge.textContent = "STRICT"; badge.className = "strict"; badge.style.opacity = 1; }
+  if (done && s.pattern.includes("\\.")) { badge.textContent = "ESCAPED"; badge.className = "loose"; badge.style.opacity = 1; }
+  else if (done) { badge.textContent = "BARE DOTS"; badge.className = "strict"; badge.style.opacity = 1; }
   else badge.style.opacity = 0;
   const pin = innerOf($("poster"));
   for (const el of $("chips").children) if (!/scale\(1\)/.test(el.style.transform)) continue; else inside(el, pin, "chip", at);
@@ -248,14 +256,22 @@ function render(t) {
     for (const r of a.rows) glow[r] = Math.max(glow[r] ?? 0, env * (0.35 + 0.25 * Math.sin(p * 7)));
   }
 
+  // The probe: a block behind each character a bare dot took.
+  let probe = 0;
+  for (const a of TL.actions) if (a.kind === "probe" && a.t <= at && at - a.t < a.dur) {
+    const p = at - a.t; probe = Math.min(clamp(p / 0.15), clamp((a.dur - p) / 0.3));
+  }
+  const dotsNow = probe > 0 ? S.dots[s.pattern] : null;
+  if (probe > 0 && !dotsNow) throw new Error(`the probe is on /${s.pattern}/, which has no dots in short.json`);
+  $("legdot").style.opacity = probe;
+
   // The list.
   $("lineup").querySelector(".label").textContent = S.lineups[s.lineup].label;
-  let right = done, fooled = done;
+  let right = done;
   $("rows").innerHTML = lines.map((l, i) => {
     const f = now[i];
     const got = f !== null;
-    if (l.want === "unknown") fooled = fooled && got;
-    else right = right && got === (l.want === "catch");
+    right = right && got === (l.want === "catch");
     let a = f ? f[0] : null, b = f ? f[0] + f[1].length : null;
     if (from && k > 0) {
       const p = from[i];
@@ -264,30 +280,24 @@ function render(t) {
       a = a + (pa - a) * k; b = b + (pb - b) * k;
     }
     const band = a !== null && b > a ? `<div class="band" style="left:${68 + a * CW}px;width:${(b - a) * CW}px"></div>` : "";
+    const blocks = dotsNow && dotsNow[i] ? dotsNow[i].map((c) =>
+      `<div class="dot ${l.text[c] === "." ? "real" : "fake"}" style="left:${68 + c * CW}px;width:${CW}px;opacity:${probe.toFixed(3)}"></div>`).join("") : "";
     const settled = done && !(from && k > 0);
-    const mark = !settled ? "" : l.want === "unknown" ? `<div class="mark maybe">?</div>`
-      : got === (l.want === "catch") ? `<div class="mark yes">✓</div>` : `<div class="mark no">✗</div>`;
+    const mark = !settled ? "" : got === (l.want === "catch") ? `<div class="mark yes">✓</div>` : `<div class="mark no">✗</div>`;
     const g = glow[i] ? ` point" style="top:${ROW0 + i * ROWH}px;--glow:${glow[i].toFixed(3)}` : `" style="top:${ROW0 + i * ROWH}px`;
-    return `<div class="row${g}">${band}<div class="text">${esc(l.text)}</div>${mark}<div class="want ${l.want}">${WANT[l.want]}</div></div>`;
+    return `<div class="row${g}">${band}${blocks}<div class="text">${esc(l.text)}</div>${mark}<div class="want ${l.want}">${WANT[l.want]}</div></div>`;
   }).join("");
   // Nothing in the list may leave its panel, run under its CATCH/FREE label,
   // or reach YouTube's right-hand 140 px.
   const lin = innerOf($("lineup"));
   for (const row of $("rows").children) {
     const label = row.querySelector(".want").getBoundingClientRect();
-    for (const el of row.querySelectorAll(".text, .band")) {
+    for (const el of row.querySelectorAll(".text, .band, .dot")) {
       inside(el, lin, el.className, at);
       if (el.getBoundingClientRect().right > label.left - 8) throw new Error(`"${row.querySelector(".text").textContent}" runs into its label at ${at.toFixed(2)} s`);
     }
     inside(row.querySelector(".want"), lin, "label", at);
   }
-
-  // The confirmation email.
-  const mailA = TL.actions.find((a) => a.kind === "mail");
-  const m = mailA && at >= mailA.t ? ease((at - mailA.t) / 0.45) : 0;
-  $("mail").style.opacity = m;
-  $("mail").style.transform = `translateX(${(1 - m) * 500}px) rotate(${-3 * m}deg)`;
-  if (m === 1) for (const el of $("mail").children) inside(el, innerOf($("mail"), 0), "mail", at);
 
   // Who's talking, and the words so far.
   let beat = TL.beats[0];
@@ -298,7 +308,7 @@ function render(t) {
   for (const x of beat.sentences) if (x.start <= at) sentence = x;
   const said = sentence.words.filter((w) => w.start <= at).length;
   $("words").innerHTML = "<div>" + sentence.words.map((w, i) =>
-    `<span class="w ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${esc(w.text)}</span>`).join(" ") + "</div>";
+    `<span class="w${/^\\\.$/.test(w.text) ? " code" : ""} ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${esc(w.text)}</span>`).join(" ") + "</div>";
   inside($("words").firstChild, innerOf($("talk"), 0), "caption", at);
 
   // The judge's stamp.
@@ -312,8 +322,16 @@ function render(t) {
     st.textContent = (stamp.ok ? "✓ " : "✗ ") + stamp.text;
     st.className = stamp.ok ? "ok" : "bad";
     st.style.opacity = fade;
-    st.style.transform = `translate(-50%, -50%) rotate(-7deg) scale(${sc})`;
-    if (p >= 0.12) { const r = st.getBoundingClientRect(); if (r.left < 0 || r.right > 940) throw new Error(`stamp "${stamp.text}" runs ${r.left.toFixed(0)}..${r.right.toFixed(0)}`); }
+    st.style.transform = `translate(-50%, -50%) rotate(-3deg) scale(${sc})`;
+    if (p >= 0.12) {
+      const r = st.getBoundingClientRect();
+      if (r.left < 0 || r.right > 940) throw new Error(`stamp "${stamp.text}" runs ${r.left.toFixed(0)}..${r.right.toFixed(0)}`);
+      // Never over the poster's chips, the line-up's text or labels, the legend or the caption.
+      for (const el of [...$("chips").children, ...$("rows").querySelectorAll(".text, .want"), ...$("legend").children, $("words")]) {
+        const q = el.getBoundingClientRect();
+        if (r.top < q.bottom && r.bottom > q.top && r.left < q.right && r.right > q.left) throw new Error(`stamp "${stamp.text}" covers "${el.textContent}" at ${at.toFixed(2)} s`);
+      }
+    }
   } else st.style.opacity = 0;
 
   // The end card, and its fade back to the first frame.
@@ -323,7 +341,7 @@ function render(t) {
   $("end").style.opacity = e;
   $("end").style.transform = looping ? "none" : `translateY(${(1 - e) * 60}px)`;
 
-  return { right, fooled, pattern: s.pattern };
+  return { right, pattern: s.pattern };
 }
 </script>
 </body>

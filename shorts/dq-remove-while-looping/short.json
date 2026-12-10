@@ -46,7 +46,7 @@
     }
   ],
   "fps": 30,
-  "tempo": 1.08,
+  "tempo": 1.12,
   "tagline": "Learn Python on a very silly grail quest. Free, in your browser.",
   "background": "games/dunder-quest/assets/backgrounds/gorge_far.png",
   "layers": [
@@ -248,7 +248,7 @@
           "check": "clear"
         }
       ],
-      "hold": 1.5
+      "hold": 1.3
     },
     {
       "who": "squire",
@@ -378,7 +378,7 @@
           "sfx": "win"
         }
       ],
-      "hold": 1.4
+      "hold": 1.2
     },
     {
       "who": "tom",

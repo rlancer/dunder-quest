@@ -58,7 +58,7 @@
           border: 4px solid #000; transform: rotate(2deg); padding: 8px 16px 10px; font-family: "VT323"; font-size: 44px; line-height: 44px;
           box-shadow: 0 6px 0 rgba(0, 0, 0, .35); }
   #bill .h { color: #b23a35; font-size: 46px; }
-  #bill .r { display: flex; justify-content: space-between; color: var(--ink); }
+  #bill .r { display: flex; gap: 34px; color: var(--ink); }
   #bill .tot { border-top: 3px solid var(--ink); margin-top: 4px; padding-top: 2px; }
   #bill .pin { position: absolute; left: 50%; top: -10px; width: 18px; height: 18px; margin-left: -9px; background: var(--red); border: 3px solid #000; border-radius: 50%; }
 
@@ -68,22 +68,22 @@
   #laptop .head { font-family: "VT323"; font-size: 40px; }
   #laptop .head .tab { color: var(--js); }
   #laptop .head .note { color: #a9b2cf; font-size: 34px; }
-  #repl { position: absolute; left: 0; top: 50px; right: 0; bottom: 0; padding: 6px 30px; overflow: hidden;
-          font-family: "VT323"; font-size: 60px; line-height: 62px; color: var(--code); white-space: pre; }
-  #repl .line { height: 62px; }
+  #repl { position: absolute; left: 0; top: 50px; right: 0; bottom: 0; padding: 8px 20px; overflow: hidden;
+          font-family: "VT323"; font-size: 52px; line-height: 60px; color: var(--code); white-space: pre; }
+  #repl .line { height: 60px; }
   #repl .p { color: var(--cmt); }
   /* VT323's < and > read as ( and ): those two are drawn in Pixelify, which draws them as arrows. */
-  #repl .ang { font-family: "Pixelify"; font-weight: 700; font-size: 54px; }
+  #repl .ang { font-family: "Pixelify"; font-weight: 700; font-size: 46px; }
   #repl .s { color: var(--str); }
   #repl .n { color: var(--num); }
   #repl .k { color: var(--kw); }
   #repl .o { color: var(--js); }
   #repl .out, #repl .out .n, #repl .out .k { color: var(--js); }
   #repl .old { opacity: .55; }
-  #repl .cursor { display: inline-block; width: 26px; height: 48px; background: var(--js); vertical-align: -7px; }
+  #repl .cursor { display: inline-block; width: 24px; height: 42px; background: var(--js); vertical-align: -6px; }
 
   /* VT323, not Pixelify: Pixelify's bold C reads as O ("EXAOT"). */
-  #stamp { position: absolute; left: 700px; top: 620px; font-family: "VT323"; font-size: 84px; line-height: 78px; letter-spacing: 3px; padding: 2px 26px;
+  #stamp { position: absolute; left: 700px; top: 620px; font-family: "VT323"; font-size: 76px; line-height: 70px; letter-spacing: 3px; padding: 2px 26px;
            border: 10px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(245, 235, 214, .95); }
   #stamp.weird { color: var(--red); border-color: var(--red); }
   #stamp.good { color: #2f8a3e; border-color: #2f8a3e; }
@@ -219,7 +219,7 @@ function wrap(line) {
     const room = from ? COLS - 2 : COLS;
     if (line.length - from <= room) { rows.push([from, line.length]); return rows; }
     // Before a comparison if the row before it fits, else at the last space that fits.
-    const op = line.lastIndexOf(" < ", from + room);
+    const op = Math.max(line.lastIndexOf(" < ", from + room), line.lastIndexOf(" [", from + room));
     const cut = op > from ? op : line.lastIndexOf(" ", from + room);
     if (cut <= from) throw new Error(`can't wrap: ${line}`);
     rows.push([from, cut]);
@@ -315,7 +315,7 @@ function render(t) {
     // A place of its own: the empty wall under the IOU note, right of Jazz,
     // never on the console (render throws below if it ever touches code).
     st.textContent = stamp.text;
-    st.style.top = "636px";
+    st.style.top = "654px";
     st.style.left = 912 - st.offsetWidth / 2 + "px";   // its right edge clear of YouTube's buttons
     st.className = stamp.tone;
     st.style.opacity = fade;

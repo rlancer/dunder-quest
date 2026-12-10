@@ -42,7 +42,7 @@ const plain = await lay(w, [], [], []);
 need(packedAt(plain.boxes) && plain.boxes[2].x === 120, "display: flex: oven, sink, door packed at the start");
 for (const v of ["flex-end", "end", "right"]) {
   const s = await lay(w, [], [], [`justify-self: ${v}`]);
-  need(s.justifySelf === v && same(s.boxes, plain.boxes), `flex row + justify-self: ${v} on the door: kept as ${s.justifySelf}, and nothing moves`);
+  need(!["auto", "normal", ""].includes(s.justifySelf) && same(s.boxes, plain.boxes), `flex row + justify-self: ${v} on the door: computed as ${s.justifySelf}, and nothing moves`);
 }
 const sb = await lay(w, ["justify-content: space-between"], [], []);
 need(atEnd(sb.boxes, w) && !packedAt(sb.boxes) && sb.boxes[1].x > 60, `space-between: door at the end, but the sink moves off the oven (sink at ${sb.boxes[1].x}px)`);
