@@ -288,8 +288,15 @@ function drawTalk(at) {
   let sentence = beat.sentences[0];
   for (const s of beat.sentences) if (s.start <= at) sentence = s;
   const said = sentence.words.filter((w) => w.start <= at).length;
-  $("words").innerHTML = "<div>" + sentence.words.map((w, i) =>
-    `<span class="w${CODE_WORD.test(w.text) ? " code" : ""} ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${esc(w.text)}</span>`).join(" ") + "</div>";
+  // "GROUP BY" never breaks across two lines.
+  const spans = sentence.words.map((w, i) =>
+    `<span class="w${CODE_WORD.test(w.text) ? " code" : ""} ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${esc(w.text)}</span>`);
+  const out = [];
+  for (let i = 0; i < spans.length; i++) {
+    if (sentence.words[i].text === "GROUP" && sentence.words[i + 1] && /^BY/.test(sentence.words[i + 1].text)) { out.push(`<span style="white-space:nowrap">${spans[i]} ${spans[i + 1]}</span>`); i++; }
+    else out.push(spans[i]);
+  }
+  $("words").innerHTML = "<div>" + out.join(" ") + "</div>";
 }
 
 // Null, the basset hound, trots in from the right under the printout and sits.

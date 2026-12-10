@@ -228,7 +228,7 @@
     },
     {
       "who": "lt",
-      "text": "A test on a count goes in HAVING, after the GROUP BY.",
+      "text": "A test on a count goes in HAVING, after the GROUP BY.",
       "say": "A test on a count goes in having, after the group by.",
       "do": [
         {
@@ -337,7 +337,7 @@
     },
     {
       "who": "lt",
-      "text": "WHERE filters rows, before GROUP BY. HAVING filters groups, after.",
+      "text": "WHERE filters rows, before GROUP BY. HAVING filters groups, after.",
       "say": "Where filters rows, before group by. Having filters groups, after.",
       "do": [
         {

@@ -134,7 +134,7 @@
   <div id="lineup" class="panel">
     <div class="head"><span class="label"></span><span class="note">lit by a real RegExp</span></div>
     <div id="rows"></div>
-    <div id="legend"><span><i class="sw"></i>the poster catches it</span><span id="legdot">a bare dot took: <i class="sw real"></i>a dot <i class="sw fake"></i>not a dot</span></div>
+    <div id="legend"><span id="leggold"><i class="sw"></i>the poster catches it</span><span id="legdot">a bare dot took: <i class="sw real"></i>a dot <i class="sw fake"></i>not a dot</span></div>
   </div>
 
   <div id="talk" class="panel"><div id="name"></div><div id="face"><img class="pixel" alt=""></div><div id="words"></div></div>
@@ -266,6 +266,9 @@ function render(t) {
   }
   const dotsNow = probe > 0 ? S.dots[s.pattern] : null;
   if (probe > 0 && !dotsNow) throw new Error(`the probe is on /${s.pattern}/, which has no dots in short.json`);
+  // The legend says what the blocks mean while they're up, and what the gold means otherwise.
+  $("legdot").style.display = probe > 0 ? "" : "none";
+  $("leggold").style.display = probe > 0 ? "none" : "";
   $("legdot").style.opacity = probe;
   if ($("legend").scrollWidth > $("legend").clientWidth + 1) throw new Error("the legend doesn't fit");
 
