@@ -2,12 +2,16 @@ class_name Fit
 extends RefCounted
 
 ## Every piece of text in the game is drawn through here, inside the panel
-## it belongs to: `Fit.begin(rect, "the lineup")`, the text, `Fit.end()`.
+## it belongs to: `Fit.begin(rect, "the panel's name")`, the text, `Fit.end()`.
 ## In play that's all it is. With `audit` on (tests/layout.tscn and the
 ## bot), any text that reaches past its panel's edge is written down in
 ## `breaks`, so a line that's grown too long for its box fails a test
 ## instead of being found by a player. Long text is wrapped (`para`), never
-## cut. (The same idea as Just One More JOIN's ui/fit.gd.)
+## cut.
+##
+## Every game that has a ui/fit.gd has this same file: edit
+## shared/godot/ui/fit.gd, at the repo's root, and run `bun scripts/shared.ts`
+## to copy it into each game (CI fails while a copy differs).
 
 const SCREEN := Rect2(0, 0, 480, 270)
 ## How far a glyph reaches above and below its baseline, as a share of the
@@ -60,19 +64,25 @@ static func width(font: Font, words: String, size: int) -> float:
 static func text(canvas: CanvasItem, font: Font, at: Vector2, words: String, size: int, color: Color) -> float:
 	canvas.draw_string(font, at, words, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
 	var wide := width(font, words, size)
-	if audit and words.strip_edges() != "":
-		var box := Rect2(at.x, at.y - size * RISE, wide, size * (RISE + DROP))
-		check(box, words)
-		# Text over other text. Words of one line are drawn one after another
-		# and may touch, so the test is on boxes a pixel smaller all round.
-		var mine := box.grow(-1.0)
-		var seen: Array = _drawn.get(_canvas, [])
-		for other: Array in seen:
-			if mine.intersects(other[0]) and str(other[1]) != words:
-				breaks["\"%s\" is drawn over \"%s\"" % [words, other[1]]] = "overlap"
-		seen.append([mine, words])
-		_drawn[_canvas] = seen
+	measure(canvas, Rect2(at.x, at.y - size * RISE, wide, size * (RISE + DROP)), words)
 	return wide
+
+
+## Audits text drawn some other way (a word at a time, say) as one piece:
+## `box` is where it reaches.
+static func measure(_canvas_item: CanvasItem, box: Rect2, words: String) -> void:
+	if not audit or words.strip_edges() == "":
+		return
+	check(box, words)
+	# Text over other text. Words of one line are drawn one after another
+	# and may touch, so the test is on boxes a pixel smaller all round.
+	var mine := box.grow(-1.0)
+	var seen: Array = _drawn.get(_canvas, [])
+	for other: Array in seen:
+		if mine.intersects(other[0]) and str(other[1]) != words:
+			breaks["\"%s\" is drawn over \"%s\"" % [words, other[1]]] = "overlap"
+	seen.append([mine, words])
+	_drawn[_canvas] = seen
 
 
 ## Records `box` (some text's, or anything else's) if it isn't inside the

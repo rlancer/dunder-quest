@@ -7,6 +7,7 @@ Every place a new game has to be wired in, so nothing is left out. Work through 
 - [ ] **Its Godot project** in `games/<game>/` (Godot 4.7), with `core/social.gd` first among its autoloads (copy the newest game's), so the social layer can save its progress.
 - [ ] **Its notes**: `games/<game>/AGENTS.md` (what it is, its homage limits, what keeps it distinct, how it's held to the real thing; copy the newest game's for the shape) and `games/<game>/CLAUDE.md` containing `@AGENTS.md`. Add its row to the table in the root `AGENTS.md`, and to the folder table in `README.md`.
 - [ ] **Its checks**: `games/<game>/tests/check.sh`. That's all CI needs to give it a `check (<game>)` job (`scripts/ci_checks.ts` finds it). Bots count frames, never the clock ([build and CI](../decisions/build-and-ci.md)).
+- [ ] **Shared files**: copy `shared/godot/ui/fit.gd` into the game's `ui/` and `shared/tools/common.py` into its `tools/` (they're the same in every game; edit them in `shared/` and run `bun scripts/shared.ts`).
 - [ ] **Scene ids**: after writing a scene by hand, run `bun scripts/scene_ids.ts` and commit what it changes; CI fails on a node without one.
 
 ## The site
