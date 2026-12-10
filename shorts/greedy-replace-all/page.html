@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: replace and the g flag</title>
+<!--
+  One frame of the Short, drawn by `render(t)` from the timeline that
+  shorts/render.ts works out. The poster is a string, `const poster =
+  "wanted-dead-or-alive";`, with its three dashes on gold blocks, and the
+  console under it shows each call the cast makes on it
+  (`poster.replace("-", " ")` and the rest) with what it returned, a dash still
+  left in the answer on a red block, or the exception it threw.
+
+  Every value comes from running the calls on the real string: verify.ts does
+  it in bun and node and writes short.json's "printed"; setup() here does it
+  again with Chromium's V8 and throws if they disagree, and checks that V8's
+  message for the TypeError is the one the YouTube description quotes.
+  render(t) returns `allClean` (every call on the console now gave back a
+  string with no dash left), which is what the stamps claim.
+
+  Captions and headings in Rye, labels in Libre Franklin, code in VT323
+  (all lowercase, or capitals with no O in them, since VT323's O reads as 0).
+-->
+<style>
+  @font-face { font-family: "Rye"; src: url("../../games/greedy/assets/fonts/Rye.ttf"); }
+  @font-face { font-family: "VT323"; src: url("../../games/greedy/assets/fonts/VT323.ttf"); }
+  @font-face { font-family: "Franklin"; src: url("../../games/curb/assets/fonts/LibreFranklin.ttf"); font-weight: 100 900; }
+  :root {
+    /* core/palette.gd */
+    --ink: rgb(41, 23, 15); --paper: rgb(237, 217, 166); --paper-dark: rgb(201, 179, 125); --paper-line: rgb(179, 153, 102);
+    --wood: rgb(92, 56, 33); --wood-dark: rgb(56, 33, 20); --wood-light: rgb(140, 92, 51);
+    --gold: rgb(232, 161, 59); --gold-light: rgb(255, 214, 115); --red: rgb(163, 38, 28); --red-light: rgb(230, 87, 61);
+    --green: rgb(64, 115, 51); --green-light: rgb(140, 199, 102); --cream: rgb(255, 237, 194); --dim: rgb(128, 102, 77);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { position: relative; font-family: "Franklin", sans-serif; color: var(--cream); }
+  .layer { position: absolute; inset: 0; }
+  .pixel { image-rendering: pixelated; }
+  #bg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-50%); }
+  #shade { background: linear-gradient(180deg, rgba(20, 8, 4, .84) 0%, rgba(20, 8, 4, .62) 35%, rgba(20, 8, 4, .7) 70%, rgba(20, 8, 4, .9) 100%); }
+
+  /* The hook, from the first frame to the last, clear of YouTube's right-hand buttons. */
+  #title { position: absolute; left: 0; width: 940px; top: 26px; text-align: center; font-family: "Rye"; line-height: 1.04;
+           text-shadow: 0 6px 0 rgba(0, 0, 0, .6); }
+  #title > div { white-space: nowrap; }
+  #title .small { font-size: 58px; color: var(--cream); }
+  #title .big { font-size: 82px; color: var(--gold-light); margin-top: 8px; }
+  #title .chip { display: inline-block; font-family: "VT323"; text-shadow: none; color: var(--ink); background: var(--gold-light);
+                 border: 4px solid #000; padding: 0 12px; line-height: 1; vertical-align: 4px; }
+  #title .small .chip { font-size: 70px; }
+  #title .big .chip { font-size: 100px; background: var(--green-light); padding: 0 22px; vertical-align: 6px; }
+  #title .site { font-family: "Franklin"; font-weight: 700; font-size: 26px; line-height: 32px; color: var(--gold); margin-top: 6px; }
+
+  .panel { position: absolute; border: 5px solid var(--wood-dark); box-shadow: 0 10px 0 rgba(0, 0, 0, .5); }
+  .panel .head { height: 52px; line-height: 52px; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+
+  /* The poster: the string. */
+  #poster { left: 36px; top: 350px; width: 900px; height: 206px; background: var(--paper); }
+  #poster .head { background: var(--wood-dark); }
+  #poster .head .wanted { font-family: "Rye"; font-size: 34px; color: var(--gold-light); }
+  #badge { font-family: "Rye"; font-size: 27px; line-height: 34px; padding: 2px 14px 0; border: 4px solid; white-space: nowrap; }
+  #badge .code { font-family: "VT323"; font-size: 40px; line-height: 30px; }
+  #badge.trap { color: var(--red-light); border-color: var(--red-light); }
+  #badge.fix { color: var(--green-light); border-color: var(--green-light); }
+  #src { position: absolute; left: 26px; top: 60px; font-family: "VT323"; font-size: 68px; line-height: 68px; color: var(--ink); white-space: pre; }
+  #src .kw { color: var(--red); }
+  #src .dash { background: var(--gold); }
+
+  /* The console: each call, and what it gave back. */
+  #console { left: 36px; top: 578px; width: 900px; height: 510px; background: rgba(41, 23, 15, .96); }
+  #console .head { background: var(--red); font-family: "Rye"; font-size: 32px; color: var(--cream); }
+  #console .head .note { font-family: "Franklin"; font-weight: 700; font-size: 24px; color: var(--gold-light); }
+  .row { position: absolute; left: 0; width: 890px; height: 148px; border-bottom: 3px solid rgba(140, 92, 51, .6); }
+  .row .call { position: absolute; left: 22px; top: 4px; height: 66px; font-family: "VT323"; font-size: 66px; line-height: 66px; color: var(--cream); white-space: pre; }
+  .row .call .s { color: var(--gold-light); }
+  .row .call .m { color: #fff; }
+  .row .ans { position: absolute; left: 22px; top: 72px; height: 66px; display: flex; align-items: center; gap: 14px; white-space: pre; }
+  .row .arrow { font-family: "Franklin"; font-weight: 800; font-size: 40px; color: var(--gold-light); }
+  .row .out { font-family: "VT323"; font-size: 66px; line-height: 58px; padding: 0 10px; color: var(--ink); border: 4px solid #000; background: var(--cream); }
+  .row .out .left { background: var(--red-light); }
+  .row .out.clean { background: var(--green-light); }
+  .row .out.threw { background: var(--red-light); }
+  .row .threw-l { font-family: "Franklin"; font-weight: 800; font-size: 34px; color: var(--red-light); }
+  .row .tick { font-family: "Franklin"; font-weight: 800; font-size: 30px; }
+  .row .tick.bad { color: var(--red-light); }
+  .row .tick.ok { color: var(--green-light); }
+
+  /* The stamp's own place: the strip between the console and the caption. */
+  #stamp { position: absolute; left: 470px; top: 1236px; font-family: "Rye"; font-size: 52px; padding: 18px 30px 8px; border: 10px solid; border-radius: 14px;
+           white-space: nowrap; transform-origin: 50% 50%; background: rgba(255, 237, 194, .97); }
+  #stamp.ok { color: var(--green); border-color: var(--green); }
+  #stamp.bad { color: var(--red); border-color: var(--red); }
+
+  #talk { left: 36px; top: 1384px; width: 900px; height: 196px; background: rgba(56, 33, 20, .95); border-color: #000; }
+  #face { position: absolute; left: 10px; top: 10px; width: 166px; height: 166px; background: var(--wood); }
+  #face img { width: 166px; height: 166px; }
+  #name { position: absolute; left: 0; top: -48px; height: 44px; line-height: 50px; padding: 0 16px; background: var(--gold); color: var(--ink);
+          font-family: "Rye"; font-size: 28px; border: 5px solid #000; border-bottom: none; white-space: nowrap; }
+  #words { position: absolute; left: 196px; top: 10px; right: 18px; bottom: 10px; display: flex; align-items: center;
+           font-family: "Rye"; font-size: 40px; line-height: 56px; color: #fff; letter-spacing: 0.5px; }
+  #words .w.now { color: var(--gold-light); }
+  #words .cw { font-family: "VT323"; font-weight: 400; font-size: 54px; color: var(--ink); background: var(--cream); padding: 0 7px; border-radius: 4px; }
+  #words .w.now .cw { background: var(--gold-light); }
+  #words .w.later { visibility: hidden; }
+
+  #end { opacity: 0; }
+  #endbg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-50%); }
+  #endshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 8, 4, .35) 0%, rgba(20, 8, 4, .6) 45%, rgba(20, 8, 4, .9) 100%); }
+  #endtext { position: absolute; left: 0; width: 940px; top: 250px; text-align: center; font-family: "Rye"; text-shadow: 0 8px 0 rgba(0, 0, 0, .6); line-height: 1.05; }
+  #endtext .the { font-size: 76px; color: var(--cream); }
+  #endtext .greedy { font-size: 176px; color: var(--gold-light); margin-top: 6px; }
+  #endtext .tag { font-family: "Franklin"; font-weight: 600; font-size: 44px; line-height: 58px; margin: 44px auto 0; width: 780px; color: var(--cream);
+                  background: rgba(41, 23, 15, .88); padding: 18px 20px; text-shadow: none; border: 4px solid var(--wood); }
+  #endtext .url { display: inline-block; font-family: "Franklin"; font-weight: 800; font-size: 56px; color: var(--ink); background: var(--gold);
+                  padding: 14px 34px; margin-top: 40px; text-shadow: none; border: 5px solid #000; }
+</style>
+</head>
+<body>
+  <img id="bg" class="pixel" alt="">
+  <div id="shade" class="layer"></div>
+
+  <div id="title">
+    <div class="small">JS <span class="chip">replace()</span> SWAPS</div>
+    <div class="small">JUST THE FIRST ONE?</div>
+    <div class="big">ADD THE <span class="chip">g</span> FLAG</div>
+    <div class="site"></div>
+  </div>
+
+  <div id="poster" class="panel">
+    <div class="head"><span class="wanted">THE PRINTER'S LINE</span><span id="badge"></span></div>
+    <div id="src"></div>
+  </div>
+
+  <div id="console" class="panel">
+    <div class="head"><span>CONSOLE</span><span class="note">real JavaScript, every call</span></div>
+    <div id="rows"></div>
+  </div>
+
+  <div id="talk" class="panel"><div id="name"></div><div id="face"><img class="pixel" alt=""></div><div id="words"></div></div>
+
+  <div id="stamp"></div>
+
+  <div id="end" class="layer">
+    <img id="endbg" class="pixel" alt="">
+    <div id="endshade"></div>
+    <div id="endtext">
+      <div class="the">THE GOOD,<br>THE BAD AND THE</div><div class="greedy">GREEDY</div>
+      <div class="tag"></div>
+      <div class="url"></div>
+    </div>
+  </div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LOOP = 0.4;             // the last moments fade back to the first frame, so the Short loops
+const ROW0 = 58, ROWH = 148;  // where the console's rows sit in their panel
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+let TL = null, S = null;
+let CALLS = [], CLEARS = [];
+function run(poster, expr) {
+  try { return { out: JSON.stringify(new Function("poster", "return poster." + expr)(poster)) }; }
+  catch (e) { return { out: e.constructor.name, message: e.message }; }
+}
+function setup(tl) {
+  TL = tl; S = tl.short;
+  $("bg").src = tl.background;
+  $("endbg").src = tl.endBackground;
+  $("title").querySelector(".site").textContent = tl.url;
+  $("end").querySelector(".tag").textContent = tl.tagline;
+  $("end").querySelector(".url").textContent = tl.url;
+
+  // The calls, played once on Chromium's V8.
+  let session = 0, i = 0;
+  for (const a of TL.actions) {
+    if (a.kind === "clear") { session++; i = 0; CLEARS.push(a.t); }
+    if (a.kind === "call") { const r = run(S.poster, a.expr); CALLS.push({ t: a.t, session, i: i++, expr: a.expr, out: r.out, message: r.message }); }
+  }
+  const got = CALLS.map((c) => c.out);
+  if (JSON.stringify(got) !== JSON.stringify(S.printed)) throw new Error(`Chromium prints ${JSON.stringify(got)}, short.json says ${JSON.stringify(S.printed)}`);
+  for (const c of CALLS) if (c.message && !S.youtube.description.includes(`(V8) say "${c.message}"`)) throw new Error(`Chrome's message "${c.message}" isn't the one the description quotes`);
+
+  const fonts = ["66px VT323", "68px VT323", "70px VT323", "100px VT323", "54px VT323", "40px VT323", "34px Rye", "58px Rye", "82px Rye",
+                 "52px Rye", "40px Rye", "28px Rye", "800 40px Franklin", "700 24px Franklin", "800 34px Franklin", "600 44px Franklin"].map((f) => document.fonts.load(f));
+  return Promise.all(fonts).then(() => document.fonts.ready).then(() =>
+    Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
+}
+
+const box = (el) => el.getBoundingClientRect();
+const overlaps = (r, q) => r.top < q.bottom && r.bottom > q.top && r.left < q.right && r.right > q.left;
+const inside = (el, b, what, at) => {
+  const r = box(el);
+  if (r.right > b.right + 0.5 || r.left < b.left - 0.5 || r.bottom > b.bottom + 0.5 || r.top < b.top - 0.5)
+    throw new Error(`${what} "${el.textContent}" (${r.left.toFixed(0)}..${r.right.toFixed(0)} x ${r.top.toFixed(0)}..${r.bottom.toFixed(0)}) leaves its panel at ${at.toFixed(2)} s`);
+};
+const innerOf = (el, pad = 5) => { const r = box(el); return { left: r.left + pad, right: Math.min(r.right - pad, 1080 - 140), top: r.top + pad, bottom: Math.min(r.bottom - pad, 1920 - 330) }; };
+
+// A string as the console prints it, with every dash still in it on a red block.
+const answer = (out) => esc(out).replace(/-/g, '<span class="left">-</span>');
+const callHtml = (expr) => {
+  const m = /^(\w+)\((.*)\)$/.exec(expr);
+  const args = esc(m[2]).replace(/(&quot;|")[^"]*\1/g, (s) => `<span class="s">${s}</span>`);
+  return `poster.<span class="m">${m[1]}</span>(${args})`;
+};
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+
+  for (const el of $("title").children) { const g = document.createRange(); g.selectNodeContents(el); const r = g.getBoundingClientRect();
+    if (r.width && (r.left < 0 || r.right > 940 || r.bottom > 340)) throw new Error(`title "${el.textContent}" runs ${r.left.toFixed(0)}..${r.right.toFixed(0)} x ..${r.bottom.toFixed(0)}`); }
+
+  // The poster's line, its dashes on gold: what replace is after.
+  $("src").innerHTML = `<span class="kw">const</span> poster =\n` + esc(JSON.stringify(S.poster)).replace(/-/g, '<span class="dash">-</span>') + ";";
+  inside($("src"), innerOf($("poster")), "poster code", at);
+
+  const session = CLEARS.filter((c) => c <= at).length;
+  const badge = $("badge");
+  if (session === 0) { badge.innerHTML = `NO <span class="code">g</span>: FIRST ONLY`; badge.className = "trap"; }
+  else { badge.innerHTML = `<span class="code">g</span>: EVERY MATCH`; badge.className = "fix"; }
+
+  // The console: this session's calls, and the last session's fading out as it's cleared.
+  const clearT = CLEARS.filter((c) => c <= at).pop();
+  const fadingOld = clearT !== undefined && at - clearT < 0.3;
+  const shown = CALLS.filter((c) => c.t <= at && (c.session === session || (fadingOld && c.session === session - 1)));
+  $("rows").innerHTML = shown.map((c) => {
+    const k = c.session === session ? ease((at - c.t) / 0.2) : 1 - clamp((at - clearT) / 0.3);
+    const str = c.out.startsWith('"');
+    const clean = str && !c.out.includes("-");
+    const ans = str
+      ? `<span class="arrow">→</span><span class="out${clean ? " clean" : ""}">${answer(c.out)}</span><span class="tick ${clean ? "ok" : "bad"}">${clean ? "✓ none left" : `✗ ${(c.out.match(/-/g) || []).length} left`}</span>`
+      : `<span class="threw-l">throws</span><span class="out threw">${esc(c.out)}</span>`;
+    return `<div class="row" style="top:${ROW0 + c.i * ROWH}px;opacity:${k.toFixed(3)}"><div class="call">${callHtml(c.expr)}</div><div class="ans">${ans}</div></div>`;
+  }).join("");
+  const cin = innerOf($("console"));
+  for (const row of $("rows").children) { inside(row.querySelector(".call"), cin, "console call", at); inside(row.querySelector(".ans"), cin, "console answer", at); }
+  const now = CALLS.filter((c) => c.session === session && c.t <= at);
+  const allClean = now.length > 0 && now.every((c) => c.out.startsWith('"') && !c.out.includes("-"));
+
+  // Who's talking, and the words so far; code words in the code font, on a chip.
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= at) beat = b;
+  $("face").querySelector("img").src = TL.cast[beat.who].sprite;
+  $("name").textContent = TL.cast[beat.who].name;
+  let sentence = beat.sentences[0];
+  for (const x of beat.sentences) if (x.start <= at) sentence = x;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  const word = (w) => {
+    const m = /^(.*?)([.,?!:]*)$/.exec(w.text);
+    return S.codeWords.includes(m[1]) ? `<span class="cw">${esc(m[1])}</span>${esc(m[2])}` : esc(w.text);
+  };
+  $("words").innerHTML = "<div>" + sentence.words.map((w, i) =>
+    `<span class="w ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${word(w)}</span>`).join(" ") + "</div>";
+  inside($("words").firstChild, innerOf($("talk"), 0), "caption", at);
+
+  // The stamp, in its own place: never over the poster, the console or the caption.
+  const st = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 1.7) stamp = a;
+  if (stamp) {
+    const p = at - stamp.t;
+    const sc = p < 0.12 ? 2.2 - 1.2 * (p / 0.12) : 1;
+    const fade = p > 1.45 ? 1 - (p - 1.45) / 0.25 : 1;
+    st.textContent = (stamp.ok ? "✓ " : "✗ ") + stamp.text;
+    st.className = stamp.ok ? "ok" : "bad";
+    st.style.opacity = fade;
+    st.style.transform = `translate(-50%, -50%) rotate(-2deg) scale(${sc})`;
+    if (p >= 0.12) {
+      const r = box(st);
+      if (r.left < 0 || r.right > 940) throw new Error(`stamp "${stamp.text}" runs ${r.left.toFixed(0)}..${r.right.toFixed(0)}`);
+      const under = [$("src"), ...$("rows").querySelectorAll(".call, .ans"), $("words"), $("name"), $("console"), $("talk")];
+      for (const el of under) if (overlaps(r, box(el))) throw new Error(`stamp "${stamp.text}" covers "${el.textContent.slice(0, 40)}" at ${at.toFixed(2)} s`);
+    }
+  } else st.style.opacity = 0;
+
+  // The end card, and its fade back to the first frame.
+  const endA = TL.actions.find((a) => a.kind === "end");
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.35) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  $("end").style.transform = looping ? "none" : `translateY(${(1 - e) * 60}px)`;
+  if (e > 0.99) for (const el of $("endtext").children) { const r = box(el); if (r.left < 0 || r.right > 940) throw new Error(`end card "${el.textContent}" runs ${r.left.toFixed(0)}..${r.right.toFixed(0)}`); }
+
+  return { allClean };
+}
+</script>
+</body>
+</html>

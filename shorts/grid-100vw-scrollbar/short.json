@@ -1,0 +1,159 @@
+{
+  "title": "width: 100vw makes a horizontal scrollbar? Use 100%",
+  "game": "grid",
+  "url": "dunderquest.com/grid",
+  "youtube": {
+    "title": "100vw causes a horizontal scrollbar? Use 100% #css",
+    "description": "width: 100vw on a full-width banner, and now the whole page scrolls sideways? 100vw is the width of the whole window, scrollbar included. When the page is long enough to have a vertical scrollbar (a classic one, like desktop Chrome on Windows or Linux), the page itself is the window minus the scrollbar, so a 100vw box is wider than the page by the scrollbar's width (15px here) and a horizontal scrollbar appears. Use width: 100% instead: 100% of the body, which stops at the scrollbar. On a page short enough to have no scrollbar, 100vw and 100% are the same width, which is why it only shows up on long pages.\n\nbody { margin: 0; }\n.banner { width: 100%; }\n\nEvery room in the game is laid out by a real browser: learn CSS layout by building houses at https://dunderquest.com/grid/ (free, in your browser, no sign-up).",
+    "tags": [
+      "100vw horizontal scrollbar",
+      "100vw causes horizontal scroll",
+      "width 100vw vs 100%",
+      "css horizontal scrollbar",
+      "page scrolls sideways css",
+      "100vw includes scrollbar",
+      "css vw unit",
+      "full width div css",
+      "overflow-x css",
+      "css scrollbar width",
+      "learn css",
+      "web development",
+      "Grid Designs",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Grid Designs"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "100% stops at the scrollbar; 100vw doesn't",
+      "code": [
+        "body {",
+        "  margin: 0;",
+        "}",
+        ".banner {",
+        "  width: 100%;",
+        "}"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn CSS layout by building houses. Free, in your browser.",
+  "background": "games/grid/assets/backgrounds/office.png",
+  "endBackground": "games/grid/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/grid/assets/audio/music_leeds.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/grid/assets/audio",
+  "cast": {
+    "hugh": {
+      "name": "Hugh Lintel",
+      "sprite": "games/grid/assets/sprites/hugh.png",
+      "voice": "george"
+    },
+    "al": {
+      "name": "Big Al",
+      "sprite": "games/grid/assets/sprites/al.png",
+      "voice": "callum"
+    },
+    "priya": {
+      "name": "Priya Mistry",
+      "sprite": "games/grid/assets/sprites/priya.png",
+      "voice": "alice"
+    }
+  },
+  "site": {
+    "w": 340,
+    "h": 150,
+    "banner": "PRIYA'S BUILD DIARY",
+    "entries": [
+      "Week 1: the footings are in.",
+      "Week 2: the slab is down. On budget.",
+      "Week 3: the frame is up. Still on budget.",
+      "Week 4: the windows are late.",
+      "Week 5: the windows are still late.",
+      "Week 6: the roof is on."
+    ]
+  },
+  "rules": [
+    { "sel": "body", "css": ["margin: 0"] },
+    { "sel": ".banner", "css": ["width: 240px"] }
+  ],
+  "beats": [
+    {
+      "who": "priya",
+      "text": "My build diary. The banner goes right across the page, edge to edge.",
+      "say": "My build diary. [beat] The banner goes right across the page, edge to edge.",
+      "hold": 0.1
+    },
+    {
+      "who": "al",
+      "text": "Easy. width: 100vw. The full width of the window.",
+      "say": "[confidently] Easy. Width, a hundred V W. [beat] The full width of the window.",
+      "do": [
+        { "at": "end-0.9", "swap": ".banner", "css": "width: 240px", "to": "width: 100vw" },
+        { "at": "end+0.2", "stamp": "SCROLLS SIDEWAYS", "ok": false, "check": "fits" }
+      ],
+      "hold": 1.1
+    },
+    {
+      "who": "priya",
+      "text": "Now the whole page slides sideways! There's a scrollbar along the bottom.",
+      "say": "[alarmed] Now the whole page slides sideways! [beat] There's a scrollbar along the bottom.",
+      "do": [
+        { "at": 0.3, "kind": "ring", "what": "hbar", "check": "hbar", "dur": 4.2 }
+      ]
+    },
+    {
+      "who": "hugh",
+      "text": "100vw is the whole window, scrollbar and all. But the page stops at the scrollbar.",
+      "say": "A hundred V W is the whole window, [beat] scrollbar and all. [beat] But the page stops at the scrollbar.",
+      "do": [
+        { "at": 0.2, "kind": "mark", "rule": ".banner", "css": "width: 100vw", "dur": 5.2 },
+        { "at": 2.4, "kind": "ring", "what": "vbar", "check": "vbar", "dur": 3.0 }
+      ]
+    },
+    {
+      "who": "hugh",
+      "text": "So the banner is 15px wider than the page.",
+      "say": "So the banner is fifteen pixels wider than the page.",
+      "do": [
+        { "at": 0.2, "kind": "flash", "what": "banner", "check": "over15", "dur": 2.6 }
+      ]
+    },
+    {
+      "who": "hugh",
+      "text": "Make it width: 100%. That's the page's width, not the window's.",
+      "say": "Make it width, a hundred percent. [beat] That's the page's width, not the window's.",
+      "do": [
+        { "at": "end-1.5", "swap": ".banner", "css": "width: 100vw", "to": "width: 100%" },
+        { "at": "end+0.2", "stamp": "SIGNED OFF", "ok": true, "check": "fits", "holds": true, "sfx": "win" }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "al",
+      "text": "So 100vw is a fib?",
+      "say": "[puzzled] So a hundred V W is a fib?"
+    },
+    {
+      "who": "hugh",
+      "text": "Only on a page long enough to scroll. With no scrollbar, the two are the same.",
+      "say": "Only on a page long enough to scroll. [beat] With no scrollbar, the two are the same.",
+      "hold": 0.4
+    },
+    {
+      "who": "hugh",
+      "text": "Grid Designs. Twenty rooms, all real CSS. Free, in your browser.",
+      "do": [
+        { "at": 0, "end": true }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

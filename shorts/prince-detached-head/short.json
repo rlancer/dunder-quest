@@ -1,0 +1,439 @@
+{
+  "title": "Git detached HEAD: what it means and how to keep your work",
+  "game": "prince",
+  "url": "dunderquest.com/prince",
+  "youtube": {
+    "title": "Git detached HEAD: how to keep your commits #git",
+    "description": "Checked out an old commit, made a commit there, and then it vanished? git checkout ‹commit id› puts you in 'detached HEAD' state: HEAD points at a commit, not at a branch. A commit you make there belongs to no branch, so when you git switch main, git warns: \"Warning: you are leaving 1 commit behind, not connected to any of your branches\", and git log --all no longer shows it.\n\nKeep it: put a branch on the id git printed in that warning:\n\ngit branch right-torch b058214\n\nBetter still, before you leave the detached HEAD, make the branch right there:\n\ngit switch -c right-torch\n\n(git switch --detach ‹commit› detaches HEAD too, just without the advice.) Lost the id? git reflog still lists the commit, for a while.\n\nLearn Git with a dagger that only rewinds to a commit, in a palace where every torch and door is a file in a real Git repo: https://dunderquest.com/prince/ (free, in your browser, no sign-up).",
+    "tags": [
+      "git detached head",
+      "detached head state",
+      "git detached head fix",
+      "git checkout commit",
+      "you are in detached head state",
+      "git switch -c",
+      "git lost commit after checkout",
+      "leaving 1 commit behind not connected to any of your branches",
+      "git branch from commit",
+      "git switch --detach",
+      "learn git",
+      "git tutorial",
+      "Prince of Versions",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Prince of Versions"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "The trap: a commit on a detached HEAD belongs to no branch",
+      "code": [
+        "git checkout 0f7c8c0          # You are in 'detached HEAD' state.",
+        "git commit -am \"Light right torch\"",
+        "git switch main                # Warning: you are leaving 1 commit behind"
+      ]
+    },
+    {
+      "label": "The fix: put a branch on the id git printed",
+      "code": [
+        "git branch right-torch b058214"
+      ]
+    },
+    {
+      "label": "Better: make the branch before you leave",
+      "code": [
+        "git switch -c right-torch"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn Git with a dagger that only rewinds to a commit. Free, in your browser.",
+  "background": "games/prince/assets/backgrounds/hall.png",
+  "endBackground": "games/prince/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/prince/assets/audio/music_room.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/prince/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/prince/assets/audio/lever.wav",
+    "buzz": "games/prince/assets/audio/error.wav",
+    "win": "games/prince/assets/audio/clear.wav",
+    "sting": "games/prince/assets/audio/commit.wav",
+    "applause": "games/prince/assets/audio/gate.wav"
+  },
+  "cast": {
+    "prince": {
+      "name": "The Prince",
+      "sprite": "games/prince/assets/sprites/prince.png",
+      "voice": "harry",
+      "face": [
+        21,
+        2,
+        21,
+        21
+      ]
+    },
+    "princess": {
+      "name": "Princess Shirin",
+      "sprite": "games/prince/assets/sprites/princess.png",
+      "voice": "lily",
+      "face": [
+        12,
+        4,
+        24,
+        24
+      ]
+    },
+    "vizier": {
+      "name": "Grand Vizier Rebasir",
+      "sprite": "games/prince/assets/sprites/vizier.png",
+      "voice": "callum",
+      "face": [
+        10,
+        0,
+        28,
+        28
+      ]
+    },
+    "narrator": {
+      "name": "Prince of Versions",
+      "sprite": "games/prince/assets/sprites/prince.png",
+      "voice": "george",
+      "face": [
+        1109,
+        2,
+        21,
+        21
+      ]
+    }
+  },
+  "git": {
+    "date": "1796900400 +0000",
+    "authors": {
+      "prince": [
+        "The Prince",
+        "prince@palace.example"
+      ],
+      "princess": [
+        "Princess Shirin",
+        "shirin@palace.example"
+      ]
+    },
+    "setup": [
+      {
+        "author": "princess",
+        "files": {
+          "left": "dark",
+          "right": "dark"
+        },
+        "commit": "Dark hall",
+        "date": "1796893200 +0000"
+      },
+      {
+        "author": "prince",
+        "files": {
+          "left": "lit"
+        },
+        "commit": "Light left torch",
+        "date": "1796896500 +0000"
+      }
+    ],
+    "steps": [
+      {
+        "start": true,
+        "exit": 0,
+        "out": [],
+        "log": [
+          "af59b41 (HEAD -> main) Light left torch",
+          "0f7c8c0 Dark hall"
+        ],
+        "status": "On branch main",
+        "left": "lit",
+        "right": "dark"
+      },
+      {
+        "cmd": "git checkout 0f7c8c0",
+        "exit": 0,
+        "out": [
+          "Note: switching to '0f7c8c0'.",
+          "",
+          "You are in 'detached HEAD' state. You can look around, make experimental",
+          "changes and commit them, and you can discard any commits you make in this",
+          "state without impacting any branches by switching back to a branch.",
+          "",
+          "If you want to create a new branch to retain commits you create, you may",
+          "do so (now or later) by using -c with the switch command. Example:",
+          "",
+          "  git switch -c <new-branch-name>",
+          "",
+          "Or undo this operation with:",
+          "",
+          "  git switch -",
+          "",
+          "Turn off this advice by setting config variable advice.detachedHead to false",
+          "",
+          "HEAD is now at 0f7c8c0 Dark hall"
+        ],
+        "log": [
+          "af59b41 (main) Light left torch",
+          "0f7c8c0 (HEAD) Dark hall"
+        ],
+        "status": "HEAD detached at 0f7c8c0",
+        "left": "dark",
+        "right": "dark",
+        "show": [
+          0,
+          1,
+          {
+            "line": 2,
+            "cut": 33
+          },
+          {
+            "skip": [
+              3,
+              8
+            ]
+          },
+          9,
+          {
+            "skip": [
+              10,
+              16
+            ]
+          },
+          17
+        ]
+      },
+      {
+        "cmd": "git commit -am \"Light right torch\"",
+        "files": {
+          "right": "lit"
+        },
+        "date": "1796898600 +0000",
+        "exit": 0,
+        "out": [
+          "[detached HEAD b058214] Light right torch",
+          " 1 file changed, 1 insertion(+), 1 deletion(-)"
+        ],
+        "log": [
+          "b058214 (HEAD) Light right torch",
+          "af59b41 (main) Light left torch",
+          "0f7c8c0 Dark hall"
+        ],
+        "status": "HEAD detached from 0f7c8c0",
+        "left": "dark",
+        "right": "lit"
+      },
+      {
+        "cmd": "git switch main",
+        "exit": 0,
+        "out": [
+          "Warning: you are leaving 1 commit behind, not connected to",
+          "any of your branches:",
+          "",
+          "  b058214 Light right torch",
+          "",
+          "If you want to keep it by creating a new branch, this may be a good time",
+          "to do so with:",
+          "",
+          " git branch <new-branch-name> b058214",
+          "",
+          "Switched to branch 'main'"
+        ],
+        "log": [
+          "af59b41 (HEAD -> main) Light left torch",
+          "0f7c8c0 Dark hall"
+        ],
+        "status": "On branch main",
+        "left": "lit",
+        "right": "dark",
+        "show": [
+          0,
+          1,
+          2,
+          3,
+          {
+            "skip": [
+              4,
+              7
+            ]
+          },
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "cmd": "git branch right-torch b058214",
+        "exit": 0,
+        "out": [],
+        "log": [
+          "b058214 (right-torch) Light right torch",
+          "af59b41 (HEAD -> main) Light left torch",
+          "0f7c8c0 Dark hall"
+        ],
+        "status": "On branch main",
+        "left": "lit",
+        "right": "dark"
+      }
+    ]
+  },
+  "beats": [
+    {
+      "who": "prince",
+      "text": "How did this hall look before I lit a torch? I'll go back and see.",
+      "say": "[curious] How did this hall look before I lit a torch? I'll go back and see."
+    },
+    {
+      "who": "prince",
+      "text": "git checkout 0f7c8c0",
+      "say": "Git checkout, zero F seven C eight C zero.",
+      "do": [
+        {
+          "at": 0.05,
+          "kind": "run",
+          "step": 1,
+          "type": 2.2,
+          "sfx": "rewind",
+          "sfxAt": 2.25
+        }
+      ],
+      "hold": 0.7
+    },
+    {
+      "who": "princess",
+      "text": "Detached HEAD: you're on a commit now, not on a branch.",
+      "say": "[warning] Detached HEAD. You're on a commit now, not on a branch.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "mark",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "who": "prince",
+      "text": "While I'm here, I'll light the right torch.",
+      "say": "[cheerfully] While I'm here, I'll light the right torch."
+    },
+    {
+      "who": "prince",
+      "text": "git commit -am \"Light right torch\"",
+      "say": "Git commit, dash A M, light right torch.",
+      "do": [
+        {
+          "at": 0.05,
+          "kind": "run",
+          "step": 2,
+          "type": 2.2,
+          "sfx": "torch",
+          "sfxAt": 0.2
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "prince",
+      "text": "Done. Back to main.",
+      "say": "Done. Back to main.",
+      "do": [
+        {
+          "at": "end",
+          "kind": "run",
+          "step": 3,
+          "type": 1.0,
+          "sfx": "draw",
+          "sfxAt": 1.05
+        }
+      ],
+      "hold": 1.2
+    },
+    {
+      "who": "prince",
+      "text": "Leaving one commit behind? That's my torch!",
+      "say": "[alarmed] Leaving one commit behind? That's my torch!",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "mark",
+          "lines": [
+            0,
+            1
+          ]
+        },
+        {
+          "at": "end",
+          "stamp": "COMMIT LEFT BEHIND",
+          "ok": false,
+          "check": "kept",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 0.9
+    },
+    {
+      "who": "princess",
+      "text": "No branch holds it now. But git printed its id: put a branch on it.",
+      "say": "[calmly] No branch holds it now. But git printed its id. Put a branch on it.",
+      "do": [
+        {
+          "at": "end-1.2",
+          "kind": "mark",
+          "line": 8,
+          "good": true
+        }
+      ]
+    },
+    {
+      "who": "prince",
+      "text": "git branch right-torch b058214",
+      "say": "Git branch right torch, B zero five eight two one four.",
+      "do": [
+        {
+          "at": 0.05,
+          "kind": "run",
+          "step": 4,
+          "type": 2.6,
+          "sfx": "commit",
+          "sfxAt": 2.65
+        },
+        {
+          "at": "end+0.5",
+          "stamp": "ON A BRANCH",
+          "ok": true,
+          "holds": true,
+          "check": "kept",
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.3
+    },
+    {
+      "who": "princess",
+      "text": "Better still: before you leave, git switch -c right-torch.",
+      "say": "Better still: before you leave, git switch, dash C, right torch."
+    },
+    {
+      "who": "vizier",
+      "text": "Curses! The torch has found a home.",
+      "say": "[bitterly] Curses! The torch has found a home."
+    },
+    {
+      "who": "narrator",
+      "text": "Prince of Versions. Learn Git with a dagger that only rewinds to a commit. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

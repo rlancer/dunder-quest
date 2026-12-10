@@ -1,0 +1,445 @@
+{
+  "title": "Rust E0384: cannot assign twice to immutable variable",
+  "game": "curb",
+  "url": "dunderquest.com/curb",
+  "youtube": {
+    "title": "Rust E0384: cannot assign twice to immutable variable #rust",
+    "description": "Rust's E0384, cannot assign twice to immutable variable, in under a minute. In Rust a let binding is immutable unless you say otherwise, so assigning to it a second time won't compile. rustc's own help tells you the fix: make the binding mutable with let mut. Or, if you want a new value under the same name, write let again: that's shadowing, a brand-new binding.\n\nThe error:\nfn main() {\n    let tip = 15;\n    println!(\"Tip: {tip}%\");\n    tip = 20;\n    println!(\"Tip: {tip}%\");\n}\nerror[E0384]: cannot assign twice to immutable variable `tip`\nhelp: consider making this binding mutable\n\nThe fix, say up front that it changes:\nfn main() {\n    let mut tip = 15;\n    println!(\"Tip: {tip}%\");\n    tip = 20;\n    println!(\"Tip: {tip}%\");\n}\n\nIt prints:\nTip: 15%\nTip: 20%\n\nOr shadow it with a new let:\nfn main() {\n    let tip = 15;\n    println!(\"Tip: {tip}%\");\n    let tip = 20;\n    println!(\"Tip: {tip}%\");\n}\n\nEvery plan in the game is real Rust, checked by the real rustc: learn Rust one petty dispute at a time at https://dunderquest.com/curb/ (free, in your browser, no sign-up). #rustlang",
+    "tags": [
+      "rust E0384",
+      "cannot assign twice to immutable variable",
+      "rust immutable variable",
+      "rust let mut",
+      "rust mut keyword",
+      "rust mutable variable",
+      "rust shadowing",
+      "rust variables",
+      "rust compiler error",
+      "learn rust",
+      "rust tutorial",
+      "rustlang",
+      "Curb Your Oxidation",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Curb Your Oxidation"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "error[E0384]: cannot assign twice to immutable variable `tip`",
+      "code": [
+        "fn main() {",
+        "    let tip = 15;",
+        "    println!(\"Tip: {tip}%\");",
+        "    tip = 20;",
+        "    println!(\"Tip: {tip}%\");",
+        "}"
+      ]
+    },
+    {
+      "label": "The fix rustc suggests: make the binding mutable",
+      "code": [
+        "fn main() {",
+        "    let mut tip = 15;",
+        "    println!(\"Tip: {tip}%\");",
+        "    tip = 20;",
+        "    println!(\"Tip: {tip}%\");",
+        "}"
+      ]
+    },
+    {
+      "label": "Or shadow it: a second let is a brand-new binding",
+      "code": [
+        "fn main() {",
+        "    let tip = 15;",
+        "    println!(\"Tip: {tip}%\");",
+        "    let tip = 20;",
+        "    println!(\"Tip: {tip}%\");",
+        "}"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.15,
+  "tagline": "Learn Rust, one petty dispute at a time. Free, in your browser.",
+  "background": "games/curb/assets/backgrounds/bistro.png",
+  "endBackground": "games/curb/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/curb/assets/audio/music_scene.ogg",
+    "gain_db": -22
+  },
+  "sfx": "games/curb/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/curb/assets/audio/bump.wav",
+    "type": "games/curb/assets/audio/bump.wav",
+    "move": "games/curb/assets/audio/bump.wav",
+    "applause": "games/curb/assets/audio/goal.wav",
+    "buzz": "games/curb/assets/audio/scratch.wav",
+    "sting": "games/curb/assets/audio/sting.wav",
+    "card": "games/curb/assets/audio/bump.wav"
+  },
+  "sfxGain": {
+    "type": -16,
+    "move": -12,
+    "stamp": -12,
+    "buzz": -6,
+    "applause": -9,
+    "sting": -7,
+    "card": -14
+  },
+  "hook": {
+    "small": "RUST ERROR E0384",
+    "big": [
+      "CANNOT ASSIGN",
+      "TWICE"
+    ],
+    "rest": "to immutable variable"
+  },
+  "endCard": {
+    "name": [
+      "CURB YOUR",
+      "OXIDATION"
+    ],
+    "scenes": 10
+  },
+  "rust": {
+    "file": "tip.rs",
+    "preset": [
+      0,
+      5
+    ],
+    "programs": {
+      "broken": {
+        "lines": [
+          "fn main() {",
+          "    let tip = 15;",
+          "    println!(\"Tip: {tip}%\");",
+          "    tip = 20;",
+          "    println!(\"Tip: {tip}%\");",
+          "}"
+        ],
+        "code": "E0384",
+        "message": "cannot assign twice to immutable variable `tip`",
+        "arrow": 4,
+        "first": 2,
+        "labels": [
+          "first assignment to `tip`",
+          "cannot assign twice to immutable variable"
+        ],
+        "helps": [
+          {
+            "text": "help: consider making this binding mutable",
+            "fix": "fixed"
+          }
+        ],
+        "shown": [
+          {
+            "text": "error[E0384]: cannot assign twice to immutable variable `tip`",
+            "kind": "hdr"
+          },
+          {
+            "text": " --> tip.rs:4:5",
+            "kind": "at"
+          },
+          {
+            "text": "2 |     let tip = 15;",
+            "kind": "src"
+          },
+          {
+            "text": "  |         ---",
+            "kind": "carets"
+          },
+          {
+            "text": "first assignment to `tip`",
+            "kind": "label"
+          },
+          {
+            "text": "4 |     tip = 20;",
+            "kind": "src"
+          },
+          {
+            "text": "  |     ^^^^^^^^",
+            "kind": "carets"
+          },
+          {
+            "text": "cannot assign twice to immutable variable",
+            "kind": "label"
+          },
+          {
+            "text": "help: consider making this binding mutable",
+            "kind": "sugg"
+          },
+          {
+            "text": "2 |     let mut tip = 15;",
+            "kind": "src"
+          },
+          {
+            "text": "  |         +++",
+            "kind": "plus"
+          }
+        ]
+      },
+      "fixed": {
+        "lines": [
+          "fn main() {",
+          "    let mut tip = 15;",
+          "    println!(\"Tip: {tip}%\");",
+          "    tip = 20;",
+          "    println!(\"Tip: {tip}%\");",
+          "}"
+        ],
+        "stdout": [
+          "Tip: 15%",
+          "Tip: 20%"
+        ]
+      }
+    },
+    "shadow": {
+      "lines": [
+        "fn main() {",
+        "    let tip = 15;",
+        "    println!(\"Tip: {tip}%\");",
+        "    let tip = 20;",
+        "    println!(\"Tip: {tip}%\");",
+        "}"
+      ],
+      "stdout": [
+        "Tip: 15%",
+        "Tip: 20%"
+      ]
+    }
+  },
+  "cast": {
+    "barry": {
+      "name": "Barry Danvers",
+      "sprite": "games/curb/assets/sprites/barry.png",
+      "face": "games/curb/assets/sprites/barry_face.png",
+      "voice": "eric"
+    },
+    "sharon": {
+      "name": "Sharon Greene",
+      "sprite": "games/curb/assets/sprites/sharon.png",
+      "face": "games/curb/assets/sprites/sharon_face.png",
+      "voice": "jessica"
+    },
+    "gil": {
+      "name": "Gil Greene",
+      "sprite": "games/curb/assets/sprites/gil.png",
+      "face": "games/curb/assets/sprites/gil_face.png"
+    }
+  },
+  "beats": [
+    {
+      "who": "barry",
+      "text": "Dinner with Gil. I tip `15` percent. Fair.",
+      "say": "[smugly] Dinner with Gil. I tip fifteen percent. Fair.",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "type",
+          "line": 1,
+          "sfx": "type"
+        },
+        {
+          "at": "end-0.5",
+          "kind": "type",
+          "line": 2,
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "Then Gil tips `20`. Now I look cheap. So, `20`.",
+      "say": "Then Gil tips twenty. Now I look cheap. [sighs] So... twenty.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "walk",
+          "who": "gil",
+          "dur": 1.2
+        },
+        {
+          "at": "end-0.9",
+          "kind": "type",
+          "line": 3,
+          "sfx": "type"
+        },
+        {
+          "at": "end-0.3",
+          "kind": "type",
+          "line": 4,
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "Fifteen. Then twenty. Done.",
+      "say": "[briskly] Fifteen. Then twenty. Done.",
+      "do": [
+        {
+          "at": "end+0.15",
+          "kind": "rehearse",
+          "line": 2
+        },
+        {
+          "at": "end+0.5",
+          "kind": "rehearse",
+          "line": 3
+        },
+        {
+          "at": "end+0.85",
+          "kind": "rehearse",
+          "line": 4
+        },
+        {
+          "at": "end+1.15",
+          "kind": "interrupt"
+        },
+        {
+          "at": "end+1.15",
+          "stamp": "WON'T COMPILE",
+          "ok": false,
+          "check": "compiles"
+        }
+      ],
+      "hold": 1.6
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "`E0384`! Cannot assign twice to immutable variable!",
+      "say": "[shouting] E, oh three eight four! Cannot assign twice to an immutable variable!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "point",
+          "row": 0
+        }
+      ]
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "You said `15`. With a plain `let`, that's final!",
+      "say": "You SAID fifteen. With a plain let, that's FINAL!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "point",
+          "row": 2
+        }
+      ]
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "And here you change it. Behind the waiter's back!",
+      "say": "[exasperated] And HERE you change it. Behind the waiter's back!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "point",
+          "row": 5
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "So a tip is forever.",
+      "say": "[slowly, suspicious] So a tip is... forever.",
+      "hold": 0.4
+    },
+    {
+      "who": "sharon",
+      "text": "Unless you say so up front. Rust even tells you: `mut`!",
+      "say": "[firmly] Unless you say so up front. Rust even tells you. Mutt!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "point",
+          "row": 8
+        },
+        {
+          "at": "end+0.1",
+          "kind": "close"
+        },
+        {
+          "at": "end+0.2",
+          "kind": "program",
+          "name": "fixed",
+          "sfx": "move"
+        }
+      ]
+    },
+    {
+      "who": "sharon",
+      "text": "`let mut tip`. Now everyone knows it can change.",
+      "say": "[patiently] Let mutt tip. Now everyone knows it can change.",
+      "do": [
+        {
+          "at": 0.4,
+          "kind": "mark",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "Fifteen. Twenty. Generous!",
+      "say": "[pleased] Fifteen. [beat] Twenty. Generous!",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "print",
+          "line": 0
+        },
+        {
+          "at": 0.9,
+          "kind": "print",
+          "line": 1
+        },
+        {
+          "at": "end+0.1",
+          "stamp": "IT COMPILES",
+          "ok": true,
+          "check": "runs",
+          "holds": true
+        }
+      ],
+      "hold": 0.8
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "Gil's at twenty-five now. His tip is mutable.",
+      "say": "[squinting, deadpan] Gil's at twenty-five now. His tip is mutable.",
+      "do": [
+        {
+          "at": "end+0.1",
+          "kind": "freeze",
+          "sfx": "sting",
+          "sfxAt": 0.35
+        }
+      ],
+      "hold": 1.6
+    },
+    {
+      "who": "sharon",
+      "text": "Curb Your Oxidation. Ten scenes of real Rust. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true,
+          "sfx": "card"
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "title": "JavaScript replace only replaces the first one? Use the g flag",
+  "game": "greedy",
+  "url": "dunderquest.com/greedy",
+  "youtube": {
+    "title": "JavaScript replace only replaces the first one? Use the g flag #regex",
+    "description": "In JavaScript, replace() changes only the first match when you give it a string, or a regex without the g flag. Add g (for global) to change every match, or use replaceAll() with a plain string. And replaceAll() with a regex that has no g doesn't quietly change one: it throws a TypeError.\n\nconst poster = \"wanted-dead-or-alive\";\nposter.replace(\"-\", \" \")      // \"wanted dead-or-alive\"\nposter.replace(/-/, \" \")      // \"wanted dead-or-alive\"\nposter.replaceAll(/-/, \" \")   // TypeError\nposter.replace(/-/g, \" \")     // \"wanted dead or alive\"\nposter.replaceAll(\"-\", \" \")   // \"wanted dead or alive\"\n\nThe TypeError's message depends on the engine: Node and Chrome (V8) say \"String.prototype.replaceAll called with a non-global RegExp argument\"; Bun (JavaScriptCore) says \"String.prototype.replaceAll argument must not be a non-global regular expression\".\n\nLearn regular expressions in a comic western, where every wanted poster is a real regex: https://dunderquest.com/greedy/ (free, in your browser, no sign-up).",
+    "tags": [
+      "javascript replace all",
+      "javascript replace only first",
+      "replace all occurrences javascript",
+      "javascript replace g flag",
+      "replaceAll javascript",
+      "replaceAll non-global regexp",
+      "string replace regex javascript",
+      "regex global flag",
+      "javascript string replace",
+      "regular expressions",
+      "javascript regex",
+      "learn regex",
+      "regex tutorial",
+      "The Good, the Bad and the Greedy",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "The Good, the Bad and the Greedy"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "replace changes only the first match: a string, or a regex with no g",
+      "code": [
+        "const poster = \"wanted-dead-or-alive\";",
+        "poster.replace(\"-\", \" \")      // \"wanted dead-or-alive\"",
+        "poster.replace(/-/, \" \")      // \"wanted dead-or-alive\""
+      ]
+    },
+    {
+      "label": "replaceAll with a regex needs the g, or it throws",
+      "code": [
+        "const poster = \"wanted-dead-or-alive\";",
+        "poster.replaceAll(/-/, \" \")   // TypeError"
+      ]
+    },
+    {
+      "label": "Every match: add the g, or replaceAll with a string",
+      "code": [
+        "const poster = \"wanted-dead-or-alive\";",
+        "poster.replace(/-/g, \" \")     // \"wanted dead or alive\"",
+        "poster.replaceAll(\"-\", \" \")   // \"wanted dead or alive\""
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn regular expressions in a comic western. Free, in your browser.",
+  "background": "games/greedy/assets/backgrounds/saloon.png",
+  "endBackground": "games/greedy/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/greedy/assets/audio/music_town.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/greedy/assets/audio",
+  "sfxFiles": {
+    "card": "games/greedy/assets/audio/chip.wav",
+    "erase": "games/greedy/assets/audio/erase.wav",
+    "stamp": "games/greedy/assets/audio/draw.wav",
+    "buzz": "games/greedy/assets/audio/buzz.wav",
+    "win": "games/greedy/assets/audio/win.wav",
+    "sting": "games/greedy/assets/audio/sting.wav",
+    "page": "games/greedy/assets/audio/page.wav",
+    "shot": "games/greedy/assets/audio/shot.wav",
+    "tip": "games/greedy/assets/audio/tip.wav",
+    "crash": "games/greedy/assets/audio/crash.wav",
+    "scratch": "games/greedy/assets/audio/scratch.wav"
+  },
+  "cast": {
+    "sheriff": {
+      "name": "Sheriff Exley",
+      "sprite": "games/greedy/assets/sprites/sheriff.png",
+      "voice": "brian"
+    },
+    "kid": {
+      "name": "The Lazy Kid",
+      "sprite": "games/greedy/assets/sprites/kid.png",
+      "voice": "roger"
+    },
+    "dot": {
+      "name": "Dot Starr",
+      "sprite": "games/greedy/assets/sprites/dot.png",
+      "voice": "laura"
+    }
+  },
+  "codeWords": [
+    "replace",
+    "replaceAll",
+    "g",
+    "TypeError"
+  ],
+  "poster": "wanted-dead-or-alive",
+  "printed": [
+    "\"wanted dead-or-alive\"",
+    "\"wanted dead-or-alive\"",
+    "TypeError",
+    "\"wanted dead or alive\"",
+    "\"wanted dead or alive\""
+  ],
+  "beats": [
+    {
+      "who": "sheriff",
+      "text": "Print the posters, Kid. Every dash a space.",
+      "say": "[firm, unhurried] Print the posters, Kid. [beat] Every dash, a space."
+    },
+    {
+      "who": "kid",
+      "text": "Easy. replace the dash with a space.",
+      "say": "[lazily] Easy. [beat] Replace the dash with a space.",
+      "do": [
+        {
+          "at": "end-0.2",
+          "kind": "call",
+          "expr": "replace(\"-\", \" \")",
+          "sfx": "card"
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "kid",
+      "text": "Wanted dead... dash or alive? Only the first one went!",
+      "say": "[reading slowly] Wanted dead... [puzzled] dash or alive? [beat] Only the first one went!",
+      "do": [
+        {
+          "at": "end+0.3",
+          "stamp": "A DASH GOT AWAY",
+          "ok": false,
+          "check": "allClean",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 1.1
+    },
+    {
+      "who": "kid",
+      "text": "Fine. A regex, then.",
+      "say": "[grumbling] Fine. A regex, then.",
+      "do": [
+        {
+          "at": "end+0.1",
+          "kind": "call",
+          "expr": "replace(/-/, \" \")",
+          "sfx": "card"
+        }
+      ],
+      "hold": 0.8
+    },
+    {
+      "who": "dot",
+      "text": "Same again. replace stops after the first match, for a string or a regex with no g.",
+      "say": "[amused, knowing] Same again. [beat] Replace stops after the first match, [beat] for a string, or a regex with no G."
+    },
+    {
+      "who": "kid",
+      "text": "Then replaceAll, with that regex!",
+      "say": "[pleased with himself] Then replace all, with that regex!",
+      "do": [
+        {
+          "at": "end+0.1",
+          "kind": "call",
+          "expr": "replaceAll(/-/, \" \")",
+          "sfx": "crash"
+        }
+      ],
+      "hold": 0.9
+    },
+    {
+      "who": "dot",
+      "text": "A TypeError. replaceAll won't even take a regex without the g.",
+      "say": "[dry] A type error. [beat] Replace all won't even take a regex without the G."
+    },
+    {
+      "who": "sheriff",
+      "text": "So add the g. g for global: every match.",
+      "say": "[firm] So add the G. [beat] G for global. [beat] Every match.",
+      "do": [
+        {
+          "at": "end-0.9",
+          "kind": "clear",
+          "sfx": "erase"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "call",
+          "expr": "replace(/-/g, \" \")",
+          "sfx": "card"
+        }
+      ],
+      "hold": 0.6
+    },
+    {
+      "who": "kid",
+      "text": "Wanted dead or alive. Or replaceAll with a plain string.",
+      "say": "[reading, pleased] Wanted dead or alive. [beat] Or replace all, with a plain string.",
+      "do": [
+        {
+          "at": "end+0.1",
+          "kind": "call",
+          "expr": "replaceAll(\"-\", \" \")",
+          "sfx": "card"
+        },
+        {
+          "at": "end+0.5",
+          "stamp": "EVERY DASH REPLACED",
+          "ok": true,
+          "check": "allClean",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.4
+    },
+    {
+      "who": "sheriff",
+      "text": "The Good, the Bad and the Greedy. Regular expressions, the western way. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true,
+          "sfx": "shot"
+        }
+      ],
+      "hold": 0.6
+    }
+  ]
+}

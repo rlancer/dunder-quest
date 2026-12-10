@@ -1,0 +1,312 @@
+{
+  "title": "Why can I change a const object in JavaScript?",
+  "game": "flatmates",
+  "url": "dunderquest.com/flatmates",
+  "youtube": {
+    "title": "Why can I change a const object in JavaScript? #javascript",
+    "description": "const in JavaScript locks the variable, not the object it points to. const flat = { rent: 900 }; flat.rent = 1200; console.log(flat.rent) prints 1200 with no error, and const chores = []; chores.push('bins') works too. What const stops is pointing the name somewhere else: flat = {} throws TypeError: Assignment to constant variable. To lock the object itself, freeze it: Object.freeze(flat). Then flat.rent = 1200 is quietly ignored in a plain script (flat.rent is still 900), and in strict mode or an ES module (a .mjs file) it throws TypeError: Cannot assign to read only property 'rent' of object '#‹Object›' (‹ › stand for angle brackets, which YouTube won't take). Object.freeze is shallow: an object or array inside a frozen object can still change. #webdev\n\nWrite real JavaScript for two flatmates in a very small Croydon flat at https://dunderquest.com/flatmates/ (free, in your browser, no sign-up).",
+    "tags": [
+      "javascript const object",
+      "why can i change a const",
+      "const vs object.freeze",
+      "object.freeze javascript",
+      "assignment to constant variable",
+      "cannot assign to read only property",
+      "javascript const array push",
+      "javascript immutable object",
+      "const vs let javascript",
+      "javascript interview question",
+      "learn javascript",
+      "javascript tips",
+      "Flatmates.js",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Flatmates.js"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "The trap: const doesn't lock the object",
+      "code": [
+        "const flat = { rent: 900 }",
+        "flat.rent = 1200",
+        "console.log(flat.rent)",
+        "// 1200"
+      ]
+    },
+    {
+      "label": "const only stops a new value for the name",
+      "code": [
+        "const flat = { rent: 900 }",
+        "flat = {}",
+        "// TypeError: Assignment to constant variable."
+      ]
+    },
+    {
+      "label": "The fix: freeze the object",
+      "code": [
+        "const flat = { rent: 900 }",
+        "Object.freeze(flat)",
+        "flat.rent = 1200",
+        "console.log(flat.rent)",
+        "// 900 (a plain script ignores the write)"
+      ]
+    },
+    {
+      "label": "In strict mode or a module (.mjs), the write throws",
+      "code": [
+        "'use strict'",
+        "const flat = { rent: 900 }",
+        "Object.freeze(flat)",
+        "flat.rent = 1200",
+        "// TypeError: Cannot assign to read only property 'rent' of object '#<Object>'"
+      ]
+    }
+  ],
+  "programs": {
+    "trap": {
+      "file": "rent.js",
+      "code": [
+        "const flat = { rent: 900 }",
+        "flat.rent = 1200",
+        "console.log(flat.rent)"
+      ],
+      "out": [
+        "1200"
+      ]
+    },
+    "swap": {
+      "file": "rent.js",
+      "code": [
+        "const flat = { rent: 900 }",
+        "flat = {}",
+        "console.log(flat.rent)"
+      ],
+      "out": [],
+      "err": "TypeError: Assignment to constant variable."
+    },
+    "fix": {
+      "file": "rent.js",
+      "code": [
+        "const flat = { rent: 900 }",
+        "Object.freeze(flat)",
+        "flat.rent = 1200",
+        "console.log(flat.rent)"
+      ],
+      "out": [
+        "900"
+      ]
+    },
+    "module": {
+      "file": "rent.mjs",
+      "code": [
+        "const flat = { rent: 900 }",
+        "Object.freeze(flat)",
+        "flat.rent = 1200",
+        "console.log(flat.rent)"
+      ],
+      "out": [],
+      "err": "TypeError: Cannot assign to read only property 'rent' of object '#<Object>'",
+      "strict": true
+    }
+  },
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn JavaScript in a\nvery small Croydon flat.\nFree, in your browser.",
+  "background": "games/flatmates/assets/backgrounds/flat_far.png",
+  "endBackground": "games/flatmates/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/flatmates/assets/audio/music_flat.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/flatmates/assets/audio",
+  "sfxFiles": {
+    "run": "games/flatmates/assets/audio/pickup.wav",
+    "stamp": "games/flatmates/assets/audio/stomp.wav",
+    "buzz": "games/flatmates/assets/audio/bump.wav",
+    "win": "games/flatmates/assets/audio/goal.wav",
+    "jump": "games/flatmates/assets/audio/jump.wav",
+    "sting": "games/flatmates/assets/audio/strum.wav"
+  },
+  "sfxGain": {
+    "run": -12,
+    "stamp": -10,
+    "jump": -10
+  },
+  "cast": {
+    "clive": {
+      "name": "Clive",
+      "sprite": "games/flatmates/assets/sprites/clive.png",
+      "voice": "daniel",
+      "tint": "#75a8fa",
+      "x": 200
+    },
+    "jazz": {
+      "name": "Jazz",
+      "sprite": "games/flatmates/assets/sprites/jazz.png",
+      "voice": "callum",
+      "tint": "#fa6b61",
+      "x": 330
+    }
+  },
+  "beats": [
+    {
+      "who": "jazz",
+      "text": "Clive's put the rent in a `const`. Watch this.",
+      "say": "[mischievously] Clive's put the rent in a const. [beat] Watch this.",
+      "do": [
+        {
+          "at": "end+0.1",
+          "kind": "run",
+          "who": "jazz",
+          "program": "trap",
+          "sfx": "run"
+        },
+        {
+          "at": "end+0.9",
+          "stamp": "CHANGED!",
+          "ok": true,
+          "check": "trapChanged",
+          "tone": "weird",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 1.7
+    },
+    {
+      "who": "clive",
+      "text": "That's a `const`! How is the rent `1200`?",
+      "say": "[outraged] That's a const! How is the rent twelve hundred?"
+    },
+    {
+      "who": "jazz",
+      "text": "`const` only locks the name. Point it at a new object...",
+      "say": "[smugly] Const only locks the name. Point it at a new object...",
+      "do": [
+        {
+          "at": "end-0.9",
+          "kind": "type",
+          "who": "jazz",
+          "program": "swap",
+          "edits": [
+            [
+              "flat.rent = 1200",
+              "flat = {}"
+            ]
+          ],
+          "dur": 0.7
+        },
+        {
+          "at": "end+0.1",
+          "kind": "run",
+          "who": "jazz",
+          "program": "swap",
+          "sfx": "run"
+        },
+        {
+          "at": "end+0.8",
+          "stamp": "NOPE.",
+          "ok": true,
+          "check": "nameLocked",
+          "tone": "weird",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 1.5
+    },
+    {
+      "who": "clive",
+      "text": "So the name is stuck, but the object can still change.",
+      "say": "[slowly] So the name is stuck, but the object can still change."
+    },
+    {
+      "who": "jazz",
+      "text": "Same with `push` on a `const` array. Goes right in.",
+      "say": "Same with push on a const array. Goes right in."
+    },
+    {
+      "who": "clive",
+      "text": "Then I'll freeze it. `Object.freeze(flat)`.",
+      "say": "[firmly] Then I'll freeze it. Object dot freeze, flat.",
+      "do": [
+        {
+          "at": "end-0.9",
+          "kind": "type",
+          "who": "clive",
+          "program": "fix",
+          "edits": [
+            [
+              "flat = {}",
+              "Object.freeze(flat)\nflat.rent = 1200"
+            ]
+          ],
+          "dur": 1.0
+        },
+        {
+          "at": "end+0.3",
+          "kind": "run",
+          "who": "clive",
+          "program": "fix",
+          "sfx": "run"
+        },
+        {
+          "at": "end+1.1",
+          "stamp": "STILL 900.",
+          "ok": true,
+          "check": "frozen",
+          "tone": "good",
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.8
+    },
+    {
+      "who": "jazz",
+      "text": "No error, though. It just quietly ignored me.",
+      "say": "[sulking] No error, though. It just quietly ignored me."
+    },
+    {
+      "who": "clive",
+      "text": "In a module it's strict mode. There, it throws.",
+      "say": "[pleased] In a module it's strict mode. There, it throws.",
+      "do": [
+        {
+          "at": "end+0.1",
+          "kind": "run",
+          "who": "clive",
+          "program": "module",
+          "sfx": "run"
+        },
+        {
+          "at": "end+0.9",
+          "stamp": "READ ONLY.",
+          "ok": true,
+          "check": "strictThrows",
+          "tone": "good",
+          "sfx": "win"
+        }
+      ],
+      "hold": 2.0
+    },
+    {
+      "who": "clive",
+      "text": "One catch: `freeze` is shallow. An object inside it can still change.",
+      "say": "[drily] One catch: freeze is shallow. An object inside it can still change."
+    },
+    {
+      "who": "clive",
+      "text": "Flatmates.js. Learn JavaScript in a very small flat. Free, in your browser.",
+      "say": "[wearily] Flatmates dot J S. [beat] Learn JavaScript in a very small flat. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.7
+    }
+  ]
+}

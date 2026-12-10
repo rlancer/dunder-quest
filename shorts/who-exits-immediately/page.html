@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: container exits immediately</title>
+<!--
+  One frame of the Short, drawn by `render(t)` from the timeline that
+  shorts/render.ts works out (window.TL). Everything the console prints and
+  everything the box panel shows comes from short.json's `steps`, which
+  verify.ts runs through a real Docker daemon (the command as typed here, its
+  stdout, stderr and exit code, and half a second later the container
+  `docker ps -a` lists, with its status and the main process `docker inspect`
+  names), so the page draws only what real Docker did. `docker ps` is shown
+  with three of its seven columns and without the clock, as Docker Who's own
+  console shows it, and the console's header says so. The ids `docker run -d`
+  prints are new every run: verify.ts writes the ones it got to out/real.js,
+  loaded below, and the page shows those. render(t) returns `running`:
+  whether the last output on the console is a `docker ps` that lists crate
+  Up, the claim the stamps make.
+-->
+<style>
+  * { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
+  @font-face { font-family: "Audiowide"; src: url("../../games/who/assets/fonts/Audiowide.ttf"); }
+  @font-face { font-family: "VT323"; src: url("../../games/who/assets/fonts/VT323.ttf"); }
+  @font-face { font-family: "Franklin"; src: url("../../games/curb/assets/fonts/LibreFranklin.ttf"); font-weight: 100 900; }
+  :root {
+    --ink: #12172a; --paper: #f2f0e0; --navy: #1a3870; --navy-dark: #0a1733; --navy-light: #5c8cd1;
+    --amber: #f5b021; --amber-light: #ffdb73; --steel: #336e85; --steel-light: #8cd9e6; --rust: #b84d24; --rust-light: #ff8f66;
+    --green: #298052; --green-light: #7aeb99; --cream: #faf7e6; --dim: #73808f; --glass: #080f14; --glass-text: #d6ede6; --glass-dim: #6b8c8f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { position: relative; font-family: "Franklin", sans-serif; color: var(--cream); }
+  .layer { position: absolute; inset: 0; }
+  .pixel { image-rendering: pixelated; }
+  #bg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-50%); }
+  #shade { background: linear-gradient(180deg, rgba(4, 9, 20, .74) 0%, rgba(4, 9, 20, .5) 40%, rgba(4, 9, 20, .8) 100%); }
+
+  /* The hook: on screen from the first frame to the last. */
+  #title { position: absolute; left: 0; right: 140px; top: 34px; text-align: center; text-shadow: 0 6px 0 rgba(0, 0, 0, .6); }
+  #title .q { font-family: "Franklin"; font-weight: 900; font-size: 62px; line-height: 70px; color: var(--cream); letter-spacing: 1px; }
+  #title .big { font-family: "Franklin"; font-weight: 900; font-size: 104px; line-height: 112px; color: var(--amber); letter-spacing: 1px; }
+  #title .sub { font-family: "Franklin"; font-weight: 800; font-size: 40px; line-height: 52px; color: var(--steel-light); margin-top: 4px; }
+  #title .site { font-family: "Franklin"; font-weight: 700; font-size: 28px; line-height: 40px; color: var(--amber-light); text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
+
+  .panel { position: absolute; border: 4px solid #000; box-shadow: 0 10px 0 rgba(0, 0, 0, .45); }
+  .panel .head { height: 50px; line-height: 54px; padding: 0 18px; font-family: "Audiowide"; font-size: 28px; display: flex; justify-content: space-between; }
+  .panel .head .note { font-family: "VT323"; font-size: 34px; line-height: 50px; }
+
+  /* The box: crate as docker ps -a and docker inspect have it. */
+  #dock { left: 36px; top: 352px; width: 904px; height: 366px; background: rgba(10, 23, 51, .93); overflow: hidden; }
+  #dock .head { background: var(--navy-dark); color: var(--cream); }
+  #dock .head .note { color: var(--navy-light); }
+  #yard { position: absolute; left: 0; top: 50px; width: 896px; height: 308px; }
+  .empty { position: absolute; left: 16px; top: 20px; width: 864px; height: 268px; border: 4px dashed rgba(92, 140, 209, .55);
+           color: var(--navy-light); font-size: 36px; font-weight: 600; display: grid; place-items: center; }
+  .icon { position: absolute; left: 22px; top: 18px; width: 150px; height: 104px; border: 6px solid #05112a; background:
+      repeating-linear-gradient(90deg, #2453a3 0 14px, #1a3c7a 14px 19px, #2d5fb3 19px 24px); }
+  .icon.off { filter: grayscale(.85) brightness(.7); }
+  .icon .lamp { position: absolute; right: 8px; top: 8px; width: 20px; height: 20px; border: 3px solid #05112a; }
+  .bname { position: absolute; left: 196px; top: 14px; font-family: "VT323"; font-size: 72px; line-height: 60px; color: var(--cream); white-space: nowrap; }
+  .bstat { position: absolute; left: 196px; top: 78px; }
+  .chip { font-family: "VT323"; font-size: 44px; line-height: 40px; padding: 0 12px; border: 3px solid #000; white-space: nowrap; display: inline-block; }
+  .chip.up { background: var(--green); color: var(--cream); }
+  .chip.exited { background: #4a5563; color: var(--cream); }
+  .pidrow { position: absolute; left: 12px; top: 150px; width: 872px; height: 146px; border: 4px solid rgba(92, 140, 209, .35); border-radius: 6px; }
+  .pidrow.mark { border-color: var(--amber); background: rgba(245, 176, 33, .16); }
+  .pidrow img { position: absolute; left: 10px; top: 4px; width: 128px; height: 128px; }
+  .pidrow .lab { position: absolute; left: 156px; top: 12px; font-family: "Franklin"; font-weight: 800; font-size: 34px; line-height: 44px; color: var(--navy-light); white-space: nowrap; }
+  .pidrow .lab .c { font-family: "VT323"; font-weight: 400; font-size: 46px; color: var(--cream); }
+  .pidrow .proc { position: absolute; left: 156px; top: 66px; display: flex; gap: 16px; align-items: center; white-space: nowrap; }
+  .proc .chip.cmd { background: var(--amber); color: var(--ink); font-size: 50px; line-height: 46px; }
+  .proc .chip.cmd.off { background: #8a8f99; color: var(--ink); }
+  .proc .state { font-family: "Franklin"; font-weight: 800; font-size: 36px; line-height: 46px; }
+  .proc .state.alive { color: var(--green-light); }
+  .proc .state.dead { color: var(--rust-light); }
+
+  /* The console: what real Docker printed. */
+  #console { left: 36px; top: 832px; width: 904px; height: 512px; background: var(--glass); }
+  #console .head { background: var(--steel); color: var(--cream); }
+  #console .head .note { font-family: "Franklin"; font-weight: 600; font-size: 22px; color: var(--steel-light); }
+  #console .head .note .c { font-family: "VT323"; font-size: 30px; color: var(--cream); }
+  #screen { position: absolute; left: 0; right: 0; top: 54px; bottom: 0; overflow: hidden; }
+  #lines { position: absolute; left: 20px; right: 16px; bottom: 12px; font-family: "VT323"; font-size: 45px; line-height: 42px;
+           color: var(--glass-text); white-space: pre-wrap; }
+  #lines .p { color: var(--amber); }
+  #lines .err { color: var(--rust-light); }
+  #lines .out { color: var(--green-light); }
+  #lines .id { color: var(--glass-dim); font-size: 27px; }
+  #lines .cur { display: inline-block; width: 20px; height: 38px; background: var(--glass-text); vertical-align: -6px; }
+
+  #stamp { position: absolute; left: 488px; top: 775px; font-family: "Franklin"; font-weight: 900; font-size: 56px; line-height: 60px; padding: 2px 26px;
+           border: 9px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(250, 247, 230, .96); }
+  #stamp.ok { color: var(--green); border-color: var(--green); }
+  #stamp.bad { color: var(--rust); border-color: var(--rust); }
+
+  #talk { left: 36px; top: 1402px; width: 904px; height: 184px; background: rgba(10, 23, 51, .95); border-color: #000; }
+  #face { position: absolute; left: 12px; top: 12px; width: 152px; height: 152px; background: var(--navy); }
+  #face img { width: 152px; height: 152px; }
+  #name { position: absolute; left: -4px; top: -48px; height: 44px; line-height: 44px; padding: 0 14px; background: var(--amber); color: var(--ink);
+          font-family: "Franklin"; font-weight: 800; font-size: 28px; border: 4px solid #000; border-bottom: none; }
+  #words { position: absolute; left: 184px; top: 10px; right: 16px; bottom: 10px; display: flex; align-items: center;
+           font-family: "Franklin"; font-weight: 700; font-size: 44px; line-height: 56px; color: #fff; }
+  #words .w.now { color: var(--amber-light); }
+  #words .w.later { visibility: hidden; }
+  #words .w.code { font-family: "VT323"; font-weight: 400; font-size: 58px; color: var(--steel-light);
+                   background: rgba(51, 110, 133, .45); padding: 0 6px; border-radius: 4px; }
+  #words .w.code.now { color: var(--amber-light); }
+
+  #end { opacity: 0; }
+  #endbg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-38%); }
+  #endshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 9, 20, .25) 0%, rgba(4, 9, 20, .55) 45%, rgba(4, 9, 20, .9) 100%); }
+  #endtext { position: absolute; left: 0; right: 140px; top: 300px; text-align: center; font-family: "Audiowide";
+             text-shadow: 0 8px 0 rgba(0, 0, 0, .6); line-height: 1; }
+  #endtext .a { font-size: 160px; color: var(--amber); }
+  #endtext .b { font-size: 200px; color: var(--cream); }
+  #endtext .tag { font-family: "Franklin"; font-weight: 700; font-size: 44px; line-height: 60px; margin: 52px auto 0; width: 800px;
+                  background: rgba(10, 23, 51, .88); padding: 18px 20px; text-shadow: none; border: 4px solid #000; }
+  #endtext .url { display: inline-block; font-family: "Franklin"; font-weight: 800; font-size: 56px; line-height: 70px; color: var(--ink); background: var(--amber);
+                  padding: 8px 30px; margin-top: 40px; text-shadow: none; border: 5px solid #000; }
+</style>
+<script src="out/real.js"></script>
+</head>
+<body>
+  <img id="bg" class="pixel" alt="">
+  <div id="shade" class="layer"></div>
+
+  <div id="title">
+    <div class="q">DOCKER CONTAINER</div>
+    <div class="big">EXITS AT ONCE?</div>
+    <div class="sub">Here's why, and the fix</div>
+    <div class="site"></div>
+  </div>
+
+  <div id="dock" class="panel">
+    <div class="head"><span>THE BOX</span><span class="note">docker ps -a · docker inspect</span></div>
+    <div id="yard"></div>
+  </div>
+
+  <div id="console" class="panel">
+    <div class="head"><span>CONSOLE</span><span class="note">real Docker · <span class="c">docker ps</span>: 3 of 7 columns, no clock</span></div>
+    <div id="screen"><div id="lines"></div></div>
+  </div>
+
+  <div id="talk" class="panel"><div id="name"></div><div id="face"><img class="pixel" alt=""></div><div id="words"></div></div>
+
+  <div id="stamp"></div>
+
+  <div id="end" class="layer">
+    <img id="endbg" class="pixel" alt="">
+    <div id="endshade"></div>
+    <div id="endtext">
+      <div class="a">DOCKER</div><div class="b">WHO</div>
+      <div class="tag"></div>
+      <div class="url"></div>
+    </div>
+  </div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LOOP = 0.4;          // the last moments fade back to the first frame, so the Short loops
+const OUT = 0.15;          // Enter, then the output this long after
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+let TL = null, STEPS = {}, CMDS = [], WOOFS = [], CLEARS = [];
+function setup(tl) {
+  TL = tl;
+  if (!window.REAL) throw new Error("out/real.js is missing: verify.ts writes it");
+  for (const s of tl.short.steps) {
+    // "@id" is an id real Docker prints new every run: show the one verify.ts got.
+    const out = s.out.map((l) => {
+      if (l !== "@id") return l;
+      if (!window.REAL.ids[s.id]) throw new Error(`no real id for ${s.id}`);
+      return window.REAL.ids[s.id];
+    });
+    STEPS[s.id] = { ...s, out, ids: s.out.map((l) => l === "@id") };
+  }
+  CMDS = tl.actions.filter((a) => a.kind === "cmd").map((a) => ({ ...a, s: STEPS[a.step], enter: a.t + a.type, printed: a.t + a.type + OUT }));
+  CLEARS = tl.actions.filter((a) => a.kind === "clear").map((a) => a.t);
+  // Pid's row lights up with each woof, for his line.
+  WOOFS = tl.actions.filter((a) => a.kind === "woof").map((a) => {
+    const b = tl.beats.find((b) => b.start <= a.t + 0.01 && b.end >= a.t);
+    return { t: a.t, end: b ? b.end + 0.3 : a.t + 3 };
+  });
+  $("bg").src = tl.background;
+  $("endbg").src = tl.endBackground;
+  $("title").querySelector(".site").textContent = tl.url;
+  $("end").querySelector(".tag").textContent = tl.tagline;
+  $("end").querySelector(".url").textContent = tl.url;
+  return Promise.all([
+    document.fonts.load('46px "VT323"'), document.fonts.load('700 44px "Franklin"'), document.fonts.load('900 58px "Franklin"'),
+    document.fonts.load('600 24px "Franklin"'), document.fonts.load('800 28px "Franklin"'), document.fonts.load('46px "Audiowide"'),
+  ]).then(() => document.fonts.ready).then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
+}
+
+// The console as it stands at `at`: every command typed since the last clear, and what it printed.
+function consoleAt(at) {
+  const out = [];
+  const cleared = Math.max(-1, ...CLEARS.filter((c) => c <= at));
+  let typing = false;
+  for (const c of CMDS) {
+    if (c.t > at) break;
+    if (c.t < cleared) continue;
+    const full = c.s.cmd.join("\n");
+    const n = Math.floor(full.length * clamp((at - c.t) / c.type));
+    const shown = full.slice(0, n).split("\n");
+    shown.forEach((l, i) => out.push(i === 0 ? `<span class="p">$ </span>${esc(l)}` : esc(l)));
+    if (at < c.enter) { out[out.length - 1] += `<span class="cur"></span>`; typing = true; break; }
+    if (at >= c.printed) {
+      c.s.out.forEach((l, i) => out.push(`<span class="${c.s.ids[i] ? "id" : "out"}">${esc(l)}</span>`));
+      for (const l of c.s.err) out.push(`<span class="err">${esc(l)}</span>`);
+    }
+  }
+  if (!typing) {
+    const last = CMDS.filter((c) => c.t <= at).pop();
+    if (!last || at >= last.printed) out.push(`<span class="p">$ </span>` + (Math.floor(at * 2) % 2 === 0 ? `<span class="cur"></span>` : ""));
+  }
+  return out.join("\n");
+}
+
+// The last command whose output is on the console by `at` (none since a clear).
+const lastPrinted = (at) => {
+  const cleared = Math.max(-1, ...CLEARS.filter((c) => c <= at));
+  return CMDS.filter((c) => c.printed <= at && c.t >= cleared).pop() ?? null;
+};
+// The last command whose output has printed at all: the box is as it left it.
+const lastRun = (at) => CMDS.filter((c) => c.printed <= at).pop() ?? null;
+
+function drawBox(at) {
+  const now = lastRun(at);
+  const box = now ? now.s.box : null;
+  const since = now ? at - now.printed : 99;
+  const prev = now ? (CMDS[CMDS.indexOf(now) - 1]?.s.box ?? null) : null;
+  const changed = JSON.stringify(prev) !== JSON.stringify(box);
+  const woof = WOOFS.find((w) => at >= w.t && at < w.end) ?? null;
+  let html = "";
+  if (!box) html = `<div class="empty">${now ? "crate removed: no containers" : "no containers yet"}</div>`;
+  else {
+    const up = box.status === "Up";
+    const inP = changed ? ease(since / 0.3) : 1;
+    html = `<div style="position:absolute; inset:0; opacity:${inP}">` +
+      `<div class="icon${up ? "" : " off"}"><div class="lamp" style="background:${up ? "#7aeb99" : "#b84d24"}"></div></div>` +
+      `<div class="bname">${esc(box.name)}</div>` +
+      `<div class="bstat"><span class="chip ${up ? "up" : "exited"}">${esc(box.status)}</span></div>` +
+      `<div class="pidrow${woof ? " mark" : ""}"><img class="pixel" alt="" src="../../games/who/assets/sprites/pid.png">` +
+      `<div class="lab">main process, <span class="c">PID 1</span></div>` +
+      `<div class="proc"><span class="chip cmd${up ? "" : " off"}">${esc(box.cmd)}</span>` +
+      `<span class="state ${up ? "alive" : "dead"}">${up ? "running" : "finished"}</span></div></div>` +
+      `</div>`;
+  }
+  $("yard").innerHTML = html;
+}
+
+const overlap = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+const textBox = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
+
+// Nothing may pass its panel's inner edge, and the stamp may cover no box, console or caption text.
+function fits() {
+  const bad = [];
+  const inside = (el, box, what) => {
+    const r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+    if (r.width && (r.left < b.left - 0.5 || r.right > b.right + 0.5 || r.top < b.top - 0.5 || r.bottom > b.bottom + 0.5)) bad.push(`${what}: ${el.textContent.slice(0, 40)}`);
+  };
+  const boxText = () => document.querySelectorAll("#yard .bname, #yard .chip, #yard .lab, #yard .state, #yard .empty");
+  for (const el of boxText()) inside(el, $("yard"), "box");
+  for (const el of document.querySelectorAll("#yard .lab, #yard .proc")) inside(el, document.querySelector("#yard .pidrow"), "Pid's row");
+  if ($("lines").scrollWidth > $("lines").clientWidth + 1) bad.push("console line too wide");
+  if ($("lines").getBoundingClientRect().top < $("screen").getBoundingClientRect().top - 0.5) bad.push("console too full");
+  for (const el of document.querySelectorAll("#console .head span")) inside(el, document.querySelector("#console .head"), "console header");
+  const w = $("words").firstElementChild;
+  if (w && (w.scrollWidth > $("words").clientWidth + 1 || w.offsetHeight > $("words").clientHeight + 1)) bad.push("caption too big");
+  for (const el of document.querySelectorAll("#title > div")) {
+    const b = textBox(el);
+    if (b.left < 16 || b.right > 1080 - 140) bad.push(`title too wide: ${el.textContent}`);
+  }
+  if ($("title").getBoundingClientRect().bottom > $("dock").getBoundingClientRect().top) bad.push("title runs into the box");
+  for (const p of document.querySelectorAll(".panel")) if (p.getBoundingClientRect().right > 940) bad.push("panel past x = 940");
+  for (const el of document.querySelectorAll("#endtext > div")) { const b = textBox(el); if (b.width && (b.left < 16 || b.right > 940)) bad.push(`end card: ${el.textContent}`); }
+  const stp = $("stamp");
+  if (+stp.style.opacity > 0 && stp.dataset.rest === "1") {
+    const s = stp.getBoundingClientRect();
+    if (s.right > 940 || s.left < 16) bad.push("stamp off the safe area");
+    for (const el of boxText()) if (overlap(s, textBox(el))) bad.push(`stamp over the box: ${el.textContent}`);
+    // Every console line's text, measured line by line.
+    const r = document.createRange(); r.selectNodeContents($("lines"));
+    for (const rect of r.getClientRects()) if (rect.width > 1 && overlap(s, rect)) { bad.push("stamp over the console"); break; }
+    if (overlap(s, $("talk").getBoundingClientRect())) bad.push("stamp over the captions");
+  }
+  if (bad.length) throw new Error("layout: " + bad.join("; "));
+}
+
+const CODE = new Set(["docker", "ps", "-a", "sh", "sleep", "3600", "0", "1", "crate"]);
+const isCode = (w) => CODE.has(w.replace(/[.,!?;:]+$/, ""));
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+
+  $("lines").innerHTML = consoleAt(at);
+  drawBox(at);
+
+  // Who's talking, and the words so far.
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= at) beat = b;
+  $("face").querySelector("img").src = TL.cast[beat.who].sprite;
+  $("name").textContent = TL.cast[beat.who].name;
+  let sentence = beat.sentences[0];
+  for (const s of beat.sentences) if (s.start <= at) sentence = s;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  $("words").innerHTML = "<div>" + sentence.words.map((w, i) => {
+    const cls = `w ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}`;
+    if (!isCode(w.text)) return `<span class="${cls}">${esc(w.text)}</span>`;
+    // The code word gets the chip; its trailing punctuation stays in the caption's own face.
+    const m = /^(.*?)([.,!?;:]*)$/.exec(w.text);
+    return `<span class="${cls} code">${esc(m[1])}</span><span class="${cls}">${esc(m[2])}</span>`;
+  }).join(" ") + "</div>";
+
+  // The stamp, in its own band between the box and the console.
+  const st = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && (a.holds || at - a.t < 2.2)) stamp = a;
+  const endA = TL.actions.find((a) => a.kind === "end");
+  if (stamp) {
+    const p = (at - stamp.t);
+    const s = p < 0.12 ? 2.0 - 1.0 * (p / 0.12) : 1;
+    const fade = !stamp.holds && p > 1.95 ? 1 - (p - 1.95) / 0.25 : 1;
+    st.textContent = (stamp.ok ? "✓ " : "✗ ") + stamp.text;
+    st.className = stamp.ok ? "ok" : "bad";
+    st.style.opacity = fade;
+    st.dataset.rest = p >= 0.12 ? "1" : "0";
+    st.style.transform = `translate(-50%, -50%) rotate(-4deg) scale(${s})`;
+  } else { st.style.opacity = 0; st.dataset.rest = "0"; }
+
+  // The end card, and its fade back to the first frame.
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.35) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  $("end").style.transform = looping ? "none" : `translateY(${(1 - e) * 60}px)`;
+
+  fits();
+
+  // For the renderer's check: is the last thing on the console a docker ps that lists crate, Up?
+  const last = lastPrinted(at);
+  const running = !!last && last.s.cmd.join(" ") === "docker ps" && last.s.code === 0 &&
+    last.s.out.slice(1).some((l) => /\sUp\s+crate$/.test(l));
+  return { running, last: last ? last.s.id : null };
+}
+</script>
+</body>
+</html>

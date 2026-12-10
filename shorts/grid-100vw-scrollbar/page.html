@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: width: 100vw and the horizontal scrollbar</title>
+<!--
+  One frame of the Short, drawn by `render(t)` from the timeline that
+  shorts/render.ts works out (window.TL).
+
+  Priya's build diary is real Chrome with real scrollbars. The renderer's own
+  Chromium hides scrollbars (Playwright launches it with --hide-scrollbars,
+  so every scrollbar there is 0px and 100vw can't overflow), so verify.ts,
+  which render.ts runs first, lays the diary out in a Chromium launched
+  without that flag, with classic 15px scrollbars, once for each .banner
+  width on the card, checks it, and writes a screenshot of each (out/site_N.png)
+  and Chrome's numbers (out/real.js: innerWidth, clientWidth, scrollWidth,
+  clientHeight, the banner's box, how far the page scrolls sideways). This
+  page shows the screenshot for the declaration on the card at that moment,
+  and everything it draws over or under it comes from those numbers:
+    the readout    window = innerWidth (what 100vw is), page = clientWidth,
+                   banner = the banner's laid-out width
+    fits           no horizontal scrollbar: scrollWidth is clientWidth, the
+                   page doesn't scroll sideways and clientHeight is the
+                   window's (the stamps' check)
+    hbar           a horizontal scrollbar: clientHeight is 15px short and
+                   scrollWidth passes clientWidth (the ring along the bottom)
+    vbar           a vertical scrollbar of 15px: innerWidth - clientWidth
+                   (the ring down the side)
+    over15         the banner is the window's width, 15px wider than the
+                   page, and scrollWidth is 15px past clientWidth (the
+                   banner's outline, which runs on under the scrollbar)
+-->
+<style>
+  @font-face { font-family: "Josefin"; src: url("../../games/grid/assets/fonts/JosefinSans.ttf"); font-weight: 100 900; }
+  @font-face { font-family: "VT323"; src: url("../../games/grid/assets/fonts/VT323.ttf"); }
+  :root {
+    --ink: #141a26; --paper: #f5f2e8; --cream: #fdf8e6; --blue: #1c3d6e; --blue-dark: #0f1f3a;
+    --blue-light: #85b3e6; --blue-pale: #d1e3f5; --slate: #383f4d; --concrete: #9e9e99;
+    --orange: #f58020; --orange-light: #ffbd66; --green: #338c52; --green-light: #8ce099;
+    --red: #b83830; --red-light: #fa806b; --dim: #787f8c; --wood: #7a4a26; --yellow: #ffe066;
+  }
+  * { box-sizing: content-box; margin: 0; padding: 0;
+      font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { position: relative; font-family: "Josefin", sans-serif; font-weight: 700; color: var(--cream); }
+  .layer { position: absolute; inset: 0; }
+  .pixel { image-rendering: pixelated; }
+  #bg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-50%); }
+  #shade { background: linear-gradient(180deg, rgba(8, 12, 22, .74) 0%, rgba(8, 12, 22, .5) 40%, rgba(8, 12, 22, .8) 100%); }
+
+  /* The hook: on screen from the first frame to the last. */
+  #title { position: absolute; left: 0; right: 0; top: 40px; text-align: center; text-shadow: 0 6px 0 rgba(0, 0, 0, .55); line-height: .98; }
+  #title .small { font-family: "VT323"; font-weight: 400; font-size: 112px; line-height: 96px; color: var(--cream); }
+  #title .big { display: inline-block; font-family: "Josefin"; font-weight: 700; font-size: 96px; margin-top: 10px; color: var(--orange); letter-spacing: 1px; }
+  #title .site { font-family: "Josefin"; font-weight: 700; font-size: 30px; color: var(--orange-light); margin-top: 10px; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
+
+  .panel { position: absolute; border: 4px solid var(--blue-dark); box-shadow: 0 10px 0 rgba(0, 0, 0, .45); }
+  .panel .head { height: 50px; line-height: 52px; padding: 0 18px; font-size: 30px; display: flex; justify-content: space-between; }
+  #plan { left: 36px; top: 318px; width: 884px; height: 520px; background: var(--blue); }
+  #plan .head { background: var(--blue-dark); color: var(--cream); }
+  #plan .head .note { color: var(--blue-light); font-size: 24px; }
+  #win { position: absolute; left: 30px; top: 68px; outline: 4px solid var(--ink); background: var(--paper); }
+  #win img { display: block; }
+  .ring { position: absolute; border: 7px solid var(--yellow); border-radius: 8px; box-shadow: 0 0 0 3px var(--ink), inset 0 0 0 2px var(--ink); }
+  #over { position: absolute; border: 5px dashed var(--red); background: rgba(184, 56, 48, .38); }
+  #over-out { position: absolute; background: var(--red); }
+
+  /* The readout: Chrome's own numbers, under the window. */
+  #readout { position: absolute; left: 30px; top: 448px; width: 824px; height: 56px; display: flex; gap: 14px; }
+  #readout .r { flex: 1 1 0; height: 56px; line-height: 58px; text-align: center; background: var(--blue-dark); color: var(--cream);
+                font-family: "Josefin"; font-weight: 700; font-size: 26px; white-space: nowrap; border-radius: 6px; }
+  #readout .r .n { font-family: "VT323"; font-weight: 400; font-size: 46px; color: var(--yellow); margin-left: 8px; }
+  #readout .r.bad { background: var(--red); }
+  #readout .r.bad .n { color: var(--cream); }
+
+  #stamp { position: absolute; font-family: "Josefin"; font-weight: 700; font-size: 60px; line-height: 62px; padding: 12px 28px 6px;
+           border: 9px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(253, 248, 230, .96); }
+  #stamp.ok { color: var(--green); border-color: var(--green); }
+  #stamp.bad { color: var(--red); border-color: var(--red); }
+
+  #sheet { left: 36px; top: 950px; background: var(--paper); border-color: #6b2620; }
+  #sheet .head { background: var(--red); color: var(--cream); }
+  #code { padding: 14px 24px; font-family: "VT323"; font-weight: 400; font-size: 64px; line-height: 62px; color: var(--ink); white-space: pre; }
+  #code .new { color: var(--green); }
+  #code .gone { color: var(--red); text-decoration: line-through; text-decoration-thickness: 4px; }
+  #code .mark { background: var(--yellow); color: var(--ink); box-shadow: 0 0 0 3px var(--yellow); border-radius: 3px; }
+
+  #talk { left: 36px; top: 1270px; width: 884px; height: 196px; background: rgba(15, 31, 58, .94); border-color: #000; }
+  #face { position: absolute; left: 12px; top: 12px; width: 172px; height: 172px; background: var(--slate); }
+  #face img { width: 172px; height: 172px; }
+  #name { position: absolute; left: 0; top: -44px; height: 40px; line-height: 46px; padding: 0 14px; background: var(--orange); color: var(--ink); font-family: "Josefin"; font-weight: 700;
+          font-size: 28px; border: 4px solid #000; border-bottom: none; }
+  #words { position: absolute; left: 206px; top: 14px; right: 18px; bottom: 14px; display: flex; align-items: center;
+           font-family: "Josefin"; font-weight: 700; font-size: 42px; line-height: 52px; color: #fff; }
+  #words .w.now { color: var(--orange-light); }
+  #words .w.later { visibility: hidden; }
+  #words .c { white-space: nowrap; font-family: "VT323"; font-weight: 400; font-size: 52px; background: rgba(133, 179, 230, .22); border-radius: 6px; padding: 0 6px; }
+
+  #end { opacity: 0; }
+  #endbg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-62%); }
+  #endshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 12, 22, .2) 0%, rgba(8, 12, 22, .55) 45%, rgba(8, 12, 22, .9) 100%); }
+  #endtext { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-family: "Josefin"; font-weight: 700;
+             text-shadow: 0 8px 0 rgba(0, 0, 0, .55); line-height: .9; }
+  #endtext .grid { font-size: 210px; color: var(--orange); }
+  #endtext .designs { font-size: 150px; color: var(--cream); }
+  #endtext .tag { font-family: "Josefin"; font-weight: 600; font-size: 42px; line-height: 60px; margin: 48px auto 0; width: 760px;
+                  background: rgba(20, 26, 38, .86); padding: 18px 20px; text-shadow: none; }
+  #endtext .url { display: inline-block; font-family: "Josefin"; font-weight: 700; font-size: 60px; color: var(--ink); background: var(--orange);
+                  padding: 14px 34px; margin-top: 40px; text-shadow: none; border: 5px solid #000; }
+</style>
+</head>
+<body>
+  <img id="bg" class="pixel" alt="">
+  <div id="shade" class="layer"></div>
+
+  <div id="title"><div class="small">width: 100vw</div><div class="big">SCROLLS SIDEWAYS?</div><div class="site"></div></div>
+
+  <div id="plan" class="panel">
+    <div class="head"><span>PRIYA'S BUILD DIARY</span><span class="note">real Chrome, real scrollbars</span></div>
+    <div id="win">
+      <img id="shot" alt="">
+      <div id="over"></div>
+      <div id="ring-hbar" class="ring"></div>
+      <div id="ring-vbar" class="ring"></div>
+    </div>
+    <div id="readout">
+      <div class="r" id="r-win">window<span class="n"></span></div>
+      <div class="r" id="r-page">page<span class="n"></span></div>
+      <div class="r" id="r-banner">banner<span class="n"></span></div>
+    </div>
+  </div>
+
+  <div id="sheet" class="panel"><div class="head"><span>STYLESHEET</span></div><div id="code"></div></div>
+
+  <div id="talk" class="panel"><div id="name"></div><div id="face"><img class="pixel" alt=""></div><div id="words"></div></div>
+
+  <div id="stamp"></div>
+
+  <div id="end" class="layer">
+    <img id="endbg" class="pixel" alt="">
+    <div id="endshade"></div>
+    <div id="endtext">
+      <div class="grid">GRID</div><div class="designs">DESIGNS</div>
+      <div class="tag"></div>
+      <div class="url"></div>
+    </div>
+  </div>
+
+<script src="out/real.js"></script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LOOP = 0.4;               // the last moments fade back to the first frame, so the Short loops
+const STAMP_Y = 894;            // the stamps' own strip, between the plan and the stylesheet
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+
+let TL = null, RULES = [], R = null;
+
+function setup(tl) {
+  TL = tl;
+  if (!window.REAL) throw new Error("out/real.js is missing: verify.ts writes it");
+  R = window.REAL;
+  RULES = tl.short.rules.map((r) => ({ sel: r.sel, css: [...r.css] }));
+  $("bg").src = tl.background;
+  $("endbg").src = tl.endBackground;
+  $("title").querySelector(".site").textContent = tl.url;
+  $("end").querySelector(".tag").textContent = tl.tagline;
+  $("end").querySelector(".url").textContent = tl.url;
+  // Every state's screenshot, preloaded; the window shown at the scale verify.ts took it at.
+  const shots = Object.values(R.states).map((s) => { const i = new Image(); i.src = s.shot; return i.decode(); });
+  $("shot").style.width = R.w * R.scale + "px"; $("shot").style.height = R.h * R.scale + "px";
+  return Promise.all([document.fonts.load('700 60px "Josefin"'), document.fonts.load('64px "VT323"'), document.fonts.load('46px "VT323"'),
+                      document.fonts.load('52px "VT323"'), document.fonts.load('112px "VT323"'), document.fonts.load('700 42px "Josefin"'),
+                      document.fonts.load('700 26px "Josefin"'), document.fonts.load('600 42px "Josefin"'), document.fonts.load('700 96px "Josefin"')])
+    .then(() => document.fonts.ready)
+    .then(() => Promise.all([...shots, ...[...document.images].filter((i) => i.src).map((i) => i.decode().catch(() => null))]))
+    .then(() => {
+      // The card sized to its widest line (measured in the loaded font), with every declaration the beats put on.
+      const all = Object.fromEntries(RULES.map((r) => [r.sel, [...r.css]]));
+      for (const a of tl.actions) if (a.kind === "swap") all[a.rule].push(a.to);
+      const probe = document.createElement("span");
+      probe.style.cssText = 'font-family: "VT323"; font-size: 64px; white-space: pre; position: absolute; visibility: hidden';
+      let widest = 0;
+      for (const sel in all) for (const c of all[sel]) {
+        probe.textContent = `${sel} { ${c}; }`;
+        document.body.appendChild(probe);
+        widest = Math.max(widest, probe.getBoundingClientRect().width);
+        probe.remove();
+      }
+      $("sheet").style.width = Math.ceil(widest + 48 + 16) + "px";
+    });
+}
+
+// The stylesheet as it stands at time `at`.
+function sheetAt(at) {
+  const rules = Object.fromEntries(RULES.map((r) => [r.sel, r.css.map((c) => ({ css: c, born: -1 }))]));
+  for (const a of TL.actions) {
+    if (a.t > at) break;
+    if (a.kind === "swap") { const d = rules[a.rule].find((x) => x.css === a.css && x.died === undefined); if (d) { d.css = a.to; d.born = a.t; } }
+  }
+  return rules;
+}
+
+// Code words in captions go in the code font: anything with a colon, or a number.
+const isCode = (w) => { const core = w.replace(/[.,!?;]+$/, ""); return /:/.test(core) || /^\d/.test(core); };
+const overlap = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+const box = (el, x, y, w, h, pad) => { const s = el.style; s.left = x - pad + "px"; s.top = y - pad + "px"; s.width = w + 2 * pad + "px"; s.height = h + 2 * pad + "px"; };
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+  const rules = sheetAt(at);
+  const live = rules[".banner"].filter((d) => d.died === undefined);
+  if (live.length !== 1) throw new Error(`the banner has ${live.length} widths at ${t}`);
+  const st = R.states[live[0].css];
+  if (!st) throw new Error(`no real layout for "${live[0].css}"`);
+  const S = R.scale;
+  $("shot").src = st.shot;
+
+  // What real Chrome did.
+  const fits = st.sw === st.cw && st.sideways === 0 && st.ch === R.h;
+  const hbar = st.ch === R.h - R.scrollbar && st.sw > st.cw && st.sideways > 0;
+  const vbar = st.iw - st.cw === R.scrollbar && R.scrollbar > 0;
+  const over15 = st.banner.w === st.iw && st.banner.w - st.cw === 15 && st.sw - st.cw === 15;
+  const truth = { fits, hbar, vbar, over15 };
+
+  // The readout.
+  const rd = (id, n, bad) => { $(id).querySelector(".n").textContent = n + "px"; $(id).classList.toggle("bad", bad); };
+  rd("r-win", st.iw, false);
+  rd("r-page", st.cw, false);
+  rd("r-banner", st.banner.w, st.banner.w > st.cw);
+  for (const r of $("readout").children) if (r.scrollWidth > r.clientWidth + 1) throw new Error(`the readout "${r.textContent}" doesn't fit at ${t}`);
+
+  // Rings and the banner's outline, each only while real Chrome has it so.
+  const showing = (kind, what) => TL.actions.find((a) => a.kind === kind && a.what === what && a.t <= at && at - a.t < a.dur);
+  const fade = (a) => a ? clamp((at - a.t) / 0.12) * clamp((a.t + a.dur - at) / 0.2) : 0;
+  for (const [kind, what, el, place] of [
+    ["ring", "hbar", $("ring-hbar"), () => box($("ring-hbar"), 0, st.ch * S, st.cw * S, (R.h - st.ch) * S, 6)],
+    ["ring", "vbar", $("ring-vbar"), () => box($("ring-vbar"), st.cw * S, 0, (st.iw - st.cw) * S, st.ch * S, 6)],
+    ["flash", "banner", $("over"), () => box($("over"), st.cw * S, st.banner.y * S, (st.banner.x + st.banner.w - st.cw) * S, st.banner.h * S, 0)],
+  ]) {
+    const a = showing(kind, what);
+    if (a && truth[a.check] !== true) throw new Error(`the ${what} ${kind} would be shown at ${t}, but ${a.check} is ${truth[a.check]}`);
+    el.style.opacity = fade(a);
+    if (a) place();
+  }
+
+  // The stylesheet card.
+  const marks = TL.actions.filter((a) => a.kind === "mark" && a.t <= at && at - a.t < a.dur);
+  const lines = [];
+  for (const rl of RULES) {
+    const shown = rules[rl.sel];
+    lines.push(`${rl.sel} { ${shown.map((d) => {
+      let cls = d.born >= 0 && at - d.born < 2.2 ? "new" : "";
+      if (marks.some((m) => m.rule === rl.sel && m.css === d.css)) cls = "mark";
+      return `<span class="${cls}">${d.css};</span>`;
+    }).join(" ")} }`);
+  }
+  for (const m of marks) if (!rules[m.rule].some((d) => d.css === m.css)) throw new Error(`a mark on "${m.rule} { ${m.css} }", which isn't on the card at ${t}`);
+  $("code").innerHTML = lines.join("\n");
+  const sheet = $("sheet").getBoundingClientRect();
+  const cr = document.createRange(); cr.selectNodeContents($("code")); const ink = cr.getBoundingClientRect();
+  if (ink.right > sheet.right - 12 || ink.bottom > sheet.bottom - 8 || sheet.right > 940) throw new Error(`code leaves its card at ${t}: ${JSON.stringify(ink)}`);
+
+  // Who's talking, and the words so far.
+  let beat = TL.beats[0];
+  for (const bt of TL.beats) if (bt.start <= at) beat = bt;
+  $("face").querySelector("img").src = TL.cast[beat.who].sprite;
+  $("name").textContent = TL.cast[beat.who].name;
+  let sentence = beat.sentences[0];
+  for (const se of beat.sentences) if (se.start <= at) sentence = se;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  $("words").innerHTML = "<div>" + sentence.words.map((w, i) =>
+    `<span class="w${isCode(w.text) ? " c" : ""} ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${w.text}</span>`).join(" ") + "</div>";
+  const words = $("words").getBoundingClientRect(), wd = $("words").firstChild.getBoundingClientRect();
+  if (wd.top < words.top - 1 || wd.bottom > words.bottom + 1 || wd.right > words.right + 1) throw new Error(`caption leaves its panel at ${t}: "${sentence.words.map((w) => w.text).join(" ")}"`);
+  for (const id of ["plan", "talk", "sheet"]) if ($(id).getBoundingClientRect().right > 940) throw new Error(`${id} passes the buttons at ${t}`);
+  if ($("talk").getBoundingClientRect().bottom > 1590) throw new Error("the talk panel reaches YouTube's caption strip");
+  if ($("sheet").getBoundingClientRect().bottom > $("name").getBoundingClientRect().top - 8) throw new Error("the stylesheet runs into the name tab");
+  for (const el of $("title").children) if (el.getBoundingClientRect().width > 1080 || [...el.getClientRects()].length > 1 || el.getBoundingClientRect().height > 130) throw new Error(`the title wraps at ${t}`);
+  if ($("title").getBoundingClientRect().bottom > $("plan").getBoundingClientRect().top) throw new Error("the title runs into the plan");
+  const plan = $("plan").getBoundingClientRect(), win = $("win").getBoundingClientRect(), ro = $("readout").getBoundingClientRect();
+  if (win.right > plan.right - 8 || win.bottom > ro.top - 6 || ro.bottom > plan.bottom - 6) throw new Error(`the window or the readout leaves the plan at ${t}`);
+
+  // The inspector's stamp, in its own strip between the plan and the stylesheet.
+  const sp = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 1.7) stamp = a;
+  if (stamp) {
+    const p = at - stamp.t;
+    const sc = p < 0.12 ? 2.2 - 1.2 * (p / 0.12) : 1;
+    sp.textContent = (stamp.ok ? "✓ " : "✗ ") + stamp.text;
+    sp.className = stamp.ok ? "ok" : "bad";
+    sp.style.opacity = p > 1.45 ? 1 - (p - 1.45) / 0.25 : 1;
+    sp.style.left = "478px"; sp.style.top = STAMP_Y + "px";
+    sp.style.transform = `translate(-50%, -50%) rotate(-2deg) scale(${sc})`;
+    if (sc === 1) {
+      const sb = sp.getBoundingClientRect();
+      const keep = [$("win"), $("readout"), $("code"), $("words"), $("sheet").querySelector(".head"), $("plan").querySelector(".head")].map((e) => e.getBoundingClientRect());
+      if (keep.some((k) => overlap(sb, k)) || sb.right > 940) throw new Error(`stamp "${stamp.text}" covers the window, the readout, the code or the buttons at ${t}: ${JSON.stringify(sb)}`);
+    }
+  } else sp.style.opacity = 0;
+
+  // The end card, and its fade back to the first frame.
+  const endA = TL.actions.find((a) => a.kind === "end");
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.35) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  $("end").style.transform = looping ? "none" : `translateY(${(1 - e) * 60}px)`;
+
+  return { widths: [st.iw, st.cw, st.sw, st.banner.w], fits, hbar, vbar, over15 };
+}
+</script>
+</body>
+</html>
