@@ -6,6 +6,7 @@
   "page": "/nothing/",
   "play": "/nothing/play/",
   "og": "nothing.png",
+  "ogAlt": "A Game About Nothing: a corner coffee shop on a New York street at dusk, its window lit, beside brick apartment buildings with fire escapes.",
   "unit": ["episode", "episodes"],
   "accent": "#e8b03a",
   "ink": "#1c1421",
@@ -35,6 +36,7 @@
   "trailer": {
     "youtube": "Vv5iIuROf7Q",
     "thumb": "nothing/trailer.png",
+    "thumbAlt": "A Game About Nothing trailer thumbnail: Stu Lerner and Mr. Pratt either side of 'Learn HTTP', over a response that reads HTTP/1.1 204 No Content",
     "download": "nothing_thumbnail.png",
     "playlist": "A Game About Nothing",
     "master": "games/nothing/trailer/out/nothing_trailer_4k.mp4"

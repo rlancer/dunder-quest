@@ -12,7 +12,7 @@ bash trailer/capture.sh                  # the bot's runs at 1920x1080 -> traile
 python tools/make_trailer.py             # -> trailer/out/, and the thumbnail to site/static/img/lieutenant/trailer.png
 ```
 
-`make_trailer.py` prints the YouTube chapter times (`CHAPTER m:ss ...`) for the description (`JJ_CHAPTERS` in `site/build.ts`). Quicker checks: `--stills` (contact sheet, one frame per shot, plus the shot list), `--at 12.5 30` (frames at those times), `--thumb`, `--audio-only`, `--no-4k`.
+`make_trailer.py` prints the YouTube chapter times (`CHAPTER m:ss ...`) for the description (`JJ_CHAPTERS` in `site/pages/lieutenant/page.ts`). Quicker checks: `--stills` (contact sheet, one frame per shot, plus the shot list), `--at 12.5 30` (frames at those times), `--thumb`, `--audio-only`, `--no-4k`.
 
 The capture is six runs side by side: `intro` (the title screen, the case files and the prologue turning its own pages) and `c1` to `c5` (one case each). Shots look up their frames by name in each run's log (`MARK <frame> say 4 lt point| Doctor? Forgive me...`, `printout 3b error no such column: phones.owner`, `freeze 2`, ...), so a fresh capture usually needs no renumbering. `tests/trailer_run.gd` is the bot (`tests/bot.gd`) at a pace that can be read: lines held by their length, a chip picked every quarter second, the printout left down four seconds. It calls Records with the right answer only, plus three wrong pages chosen to get the database's own errors on camera.
 

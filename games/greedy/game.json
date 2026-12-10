@@ -6,6 +6,7 @@
   "page": "/greedy/",
   "play": "/greedy/play/",
   "og": "greedy.png",
+  "ogAlt": "The Good, the Bad and the Greedy: a dusty frontier main street at sundown, under a tall red butte that leans like a backslash.",
   "unit": ["job", "jobs"],
   "accent": "#e8a13a",
   "ink": "#2a1710",
@@ -35,6 +36,7 @@
   "trailer": {
     "youtube": "zsXZ5G07tcc",
     "thumb": "greedy/trailer.png",
+    "thumbAlt": "The Good, the Bad and the Greedy trailer thumbnail: Sheriff Reg Exley and Dot Starr either side of 'Learn regex', over a wanted poster that reads ^D.* Starr$",
     "download": "greedy_thumbnail.png",
     "playlist": "The Good, the Bad and the Greedy",
     "master": "games/greedy/trailer/out/greedy_trailer_4k.mp4"

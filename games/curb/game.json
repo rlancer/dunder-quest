@@ -8,6 +8,7 @@
   "page": "/curb/",
   "play": "/curb/play/",
   "og": "curb.png",
+  "ogAlt": "Curb Your Oxidation: a black title card, the name in yellow serif, over a palm-lined Westside street at sunset.",
   "unit": ["scene", "scenes"],
   "accent": "#fad41c",
   "ink": "#000000",
@@ -41,6 +42,7 @@
   "trailer": {
     "youtube": "QZsFLN5z7R4",
     "thumb": "curb/trailer.png",
+    "thumbAlt": "Curb Your Oxidation trailer thumbnail: the title in yellow serif on black, over Sharon interrupting with error[E0382]",
     "download": "curb_thumbnail.png",
     "playlist": "Curb Your Oxidation",
     "master": "games/curb/trailer/out/curb_trailer_4k.mp4"

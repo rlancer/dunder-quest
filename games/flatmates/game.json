@@ -5,6 +5,7 @@
   "page": "/flatmates/",
   "play": "/flatmates/play/",
   "og": "flatmates.png",
+  "ogAlt": "Flatmates.js title art: two flatmates by their front door on a Croydon tower block landing at dusk.",
   "unit": ["stage", "stages"],
   "accent": "#f7de1f",
   "ink": "#17161f",
@@ -35,6 +36,7 @@
   "trailer": {
     "youtube": "EJ2w4MgKSpU",
     "thumb": "flatmates/trailer.png",
+    "thumbAlt": "Flatmates.js trailer thumbnail: Clive and Jazz on their sofas, under 'Learn JavaScript. Blame your flatmate.' and jazz.walk(7);",
     "download": "flatmates_thumbnail.png",
     "playlist": "Flatmates.js",
     "master": "games/flatmates/trailer/out/flatmates_trailer_4k.mp4"

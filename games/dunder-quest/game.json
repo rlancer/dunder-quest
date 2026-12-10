@@ -5,6 +5,7 @@
   "page": "/dunder-quest/",
   "play": "/play/",
   "og": "home.png",
+  "ogAlt": "Dunder Quest title art: a squire clapping coconut halves looks out over a misty valley toward a shining castle.",
   "unit": ["stage", "stages"],
   "accent": "#f2b544",
   "ink": "#15122a",
@@ -35,6 +36,7 @@
   "trailer": {
     "youtube": "7a-I7FzQdD8",
     "thumb": "trailer.png",
+    "thumbAlt": "Trailer thumbnail: Tom the Enchanter's duel on print(list(range(4))), under the Dunder Quest wordmark",
     "download": "dunder_quest_thumbnail.png",
     "playlist": "Dunder Quest",
     "master": "games/dunder-quest/trailer/out/dunder_quest_trailer_4k.mp4"

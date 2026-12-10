@@ -14,7 +14,7 @@ bash trailer/capture.sh                  # the bot's six runs at 1920x1080 -> tr
 python tools/make_trailer.py             # -> trailer/out/, and the thumbnail to site/static/img/shell/trailer.png
 ```
 
-`make_trailer.py` prints the YouTube chapter times (`CHAPTER m:ss ...`) for the description (`YS_CHAPTERS` in `site/build.ts`). Quicker checks: `--stills` (contact sheet, one frame per shot, plus the shot list and where each voice line sits), `--at 12.5 30` (frames at those times), `--thumb`, `--audio-only`, `--no-4k`.
+`make_trailer.py` prints the YouTube chapter times (`CHAPTER m:ss ...`) for the description (`YS_CHAPTERS` in `site/pages/shell/page.ts`). Quicker checks: `--stills` (contact sheet, one frame per shot, plus the shot list and where each voice line sits), `--at 12.5 30` (frames at those times), `--thumb`, `--audio-only`, `--no-4k`.
 
 **The captures run one at a time**, as `docs/playbooks/trailer.md` asks: several copies of a game recording at 1920×1080 at once brought Rob's machine down. Godot needs a window, so on a machine with no display (a cloud session) `capture.sh` runs it under `xvfb-run`; set `GODOT` to the editor binary if it isn't `godot` on the PATH. `tests/trailer_run.gd`, the bot (`tests/bot.gd`) paced for the camera, only takes its time over what the trailer cuts to: its `PAGES` (the prologue's pages) and `WANT` (each shift's lines of talk, tickets and lesson cards, and the wrong lines to write first, `miss`). Everything else it hurries through. To cut to something new, add it there and capture that run again (`bash trailer/capture.sh s3 shift=3`).
 

@@ -13,7 +13,7 @@ bash trailer/capture.sh intro            # the prologue, read aloud -> trailer/c
 python tools/make_trailer.py             # -> trailer/out/, and the thumbnail to site/static/img/prince/trailer.png
 ```
 
-`make_trailer.py` prints the YouTube chapter times (`CHAPTER m:ss ...`) for the description (`PV_CHAPTERS` in `site/build.ts`). Quicker checks: `--stills` (contact sheet, one frame per shot, plus the shot list), `--at 12.5 30` (frames at those times), `--thumb`, `--audio-only`, `--no-4k`.
+`make_trailer.py` prints the YouTube chapter times (`CHAPTER m:ss ...`) for the description (`PV_CHAPTERS` in `site/pages/prince/page.ts`). Quicker checks: `--stills` (contact sheet, one frame per shot, plus the shot list), `--at 12.5 30` (frames at those times), `--thumb`, `--audio-only`, `--no-4k`.
 
 Shots look up their capture frames by name in `run.log` (`MARK <frame> git 1 0 commit -am "Light the first torch"`, `state 1 dead`, `conflict 5 gate`, ...), so a fresh capture usually needs no renumbering. `tests/trailer_run.gd` is the bot (`tests/bot.gd`) with real timings and the console held open long enough to read (`press_frames`, `hold_frames`). `tests/trailer_intro.gd` plays the prologue on its own, voiced, and logs each beat's start and its line's length (`MARK <frame> beat 5 5.410 ...`); `PROLOGUE` in `make_trailer.py` picks the beats, and each shot runs to the end of its line, so a re-recorded line needs no retiming.
 

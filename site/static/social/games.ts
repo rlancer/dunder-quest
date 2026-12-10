@@ -33,6 +33,8 @@ export interface GameDef {
 
 /** Everything else a game's `game.json` holds, for the site and its tools. */
 export interface GameFile extends GameDef {
+  /** What its preview image (`og`) shows, for the image's alt text. */
+  ogAlt: string;
   /** How the other games' pages name it, after its name: "the CSS game". */
   kind: string;
   /** Its quiz: the address under /quiz/ (what it's about, as people search for it) and the subject in a word. */
@@ -41,8 +43,8 @@ export interface GameFile extends GameDef {
   shorts: string;
   /** Its card on the home page: what it sends to the cameos, the "Meet ..." link, and its one-line hook. */
   home: { cameo: { peek?: string[]; trundle?: string; act?: string }; more: string; hook: string };
-  /** Its trailer: the YouTube ID (empty until it's up) and its upload form's files and playlist. */
-  trailer: { youtube: string; thumb: string; download: string; playlist: string; master: string };
+  /** Its trailer: the YouTube ID (empty until it's up), its thumbnail and what it shows, and its upload form's files and playlist. */
+  trailer: { youtube: string; thumb: string; thumbAlt: string; download: string; playlist: string; master: string };
   /** Its certificate's colours, from its own page's palette (deploy/src/cards.ts). */
   certificate: { bg: string; panel: string; ink: string; title: string; muted: string; accent: string; seal: string; sealInk: string };
 }

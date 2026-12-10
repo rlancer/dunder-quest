@@ -215,7 +215,7 @@ def favicon() -> None:
 
 def site_art() -> None:
     """The world map cropped for the home page's trail (its pins come from
-    `x`/`y` in site/build.ts), and each guardian's first frame at 2x for the
+    `x`/`y` in site/pages/dunder-quest/page.ts), and each guardian's first frame at 2x for the
     lesson pages."""
     art = SITE / "static" / "img"
     world = Image.open(ROOT / "assets" / "backgrounds" / "world_map.png").convert("RGB")

@@ -66,7 +66,7 @@ CLIENT = CONFIG / "youtube_client.json"
 TOKEN = CONFIG / "youtube_token.json"
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube"]
 CHANNEL = "@dunderquest"
-# UPLOAD_SETTINGS in site/build.ts: Gaming, English, not made for kids,
+# UPLOAD_SETTINGS in site/pages/brand/kit.ts: Gaming, English, not made for kids,
 # no altered or synthetic content.
 CATEGORY_GAMING = "20"
 # A Short is a lesson first: Education, so it's offered beside other
@@ -161,7 +161,7 @@ def load_form(game: str, site: str | None) -> dict:
         sys.exit(f"No upload form for {game!r}. Games: {', '.join(forms)}. Shorts: {', '.join(shorts)}")
     form = dict(forms[game])
     form.update(kind="trailer", playlists=[TRAILERS_PLAYLIST, form["playlist"]], category=CATEGORY_GAMING,
-                next="put {vid} in the game's ..._TRAILER_ID in site/build.ts.")
+                next="put {vid} in the game's game.json, as trailer.youtube.")
     return form
 
 

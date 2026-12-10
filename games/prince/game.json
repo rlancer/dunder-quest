@@ -5,6 +5,7 @@
   "page": "/prince/",
   "play": "/prince/play/",
   "og": "prince.png",
+  "ogAlt": "Prince of Versions: the name in sand-gold pixel type beside a moonlit palace on a cliff, a ribbon of sand blowing across the sky.",
   "unit": ["room", "rooms"],
   "accent": "#e9b949",
   "ink": "#171c33",
@@ -33,6 +34,7 @@
   "trailer": {
     "youtube": "BGxekAJEUNA",
     "thumb": "prince/trailer.png",
+    "thumbAlt": "Prince of Versions trailer thumbnail: the Prince raising the dagger of sand, the Vizier opposite, under 'Learn Git' and git reset --hard HEAD~1",
     "download": "prince_thumbnail.png",
     "playlist": "Prince of Versions",
     "master": "games/prince/trailer/out/prince_trailer_4k.mp4"

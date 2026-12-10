@@ -65,7 +65,7 @@ That serves `build/site` and the Worker on http://localhost:8788, with D1 played
 
 It's on (November 2026). The client lives in Rob's Google Cloud project **Dunder Quest** (ID `dunder-quest`), under Google Auth Platform:
 
-- **Branding:** app name Dunder Quest, home page https://dunderquest.com, privacy policy https://dunderquest.com/privacy/ (`buildPrivacy` in `site/build.ts`; Google won't publish an app without one), authorised domain `dunderquest.com`. No logo, so Google needs no verification.
+- **Branding:** app name Dunder Quest, home page https://dunderquest.com, privacy policy https://dunderquest.com/privacy/ (`buildPrivacy` in `site/pages/legal.ts`; Google won't publish an app without one), authorised domain `dunderquest.com`. No logo, so Google needs no verification.
 - **Audience:** External, **In production**, so any Google account can sign in. Only the basic sign-in scopes are used.
 - **Client:** "Dunder Quest web", type Web application, JavaScript origins `https://dunderquest.com`, `https://dev.dunderquest.com` and `http://localhost:8788`, no redirect URIs. Its ID (public) is `GOOGLE_CLIENT_ID` at the top of `cloudflare.config.ts`. Its secret isn't used anywhere and was never saved.
 
