@@ -14,14 +14,14 @@ Every Short goes through these steps, in this order. Rob asked for a process in 
    - `tags`: 5 to 15 phrases people search for the lesson, then the game's name and Dunder Quest.
    - `playlists`: `["Shorts", "<the game's playlist>"]`.
    - `category` is left out: a Short is Education (`27`), a trailer is Gaming.
-   - `video`: `""`, which the upload fills in, and `published`, the date it went public, which `--publish` fills in.
+   - `video`: `""`, which the upload fills in, and `published`, the date it went public, which a public upload (or `--publish`) fills in.
    - Beside the `youtube` block, a `lesson`: the code the Short teaches, as it should appear on [/shorts/](https://dunderquest.com/shorts/), in one or more labelled blocks (`{"label": "With flexbox", "code": [lines]}`). For a CSS Short, the site's build fails if a declaration in it never goes on in the Short's beats.
 4. **Voices**, then **stills**, then **render** (the commands are under "Making one"). The renderer fails if a stamp on screen isn't what the browser did: fix the Short, never the check.
-5. **Rob listens to the render** before it goes anywhere. Agents can't hear, so send him `out/<short>.mp4` and wait for his word on the mix and the readings.
+5. **Send Rob the render** (`out/<short>.mp4`) as a file, since agents can't hear: he listens when he can, and a fix goes up as a new upload. It's no longer a gate: Rob decided on 10 December 2026 that Shorts go straight up public.
 6. **Dry run**: `scripts/youtube_upload.py <short> --dry-run` checks the render is vertical and three minutes or less and holds the `youtube` block to step 3 (link, hashtag, playlists, title length, tags). Fix whatever it lists.
-7. **Upload**: `scripts/youtube_upload.py <short>`. A Short goes up **private**, into its playlists, and its video ID is written into `short.json`.
-8. **Watch it on a phone**, in the YouTube app: the captions and code clear of YouTube's buttons, the sound, the loop back to the start.
-9. **Publish**: `scripts/youtube_upload.py <short> --publish`, only once Rob says so. It checks from outside that it's public, and writes the day into `short.json`'s `published`.
+7. **Upload**: `scripts/youtube_upload.py <short>`. A Short goes up **public** by default, into its playlists; the script checks from outside that it's public, and writes its video ID and the day into `short.json` (`video` and `published`). `--private` uploads it private instead, and `--publish` makes it public later (that's how the first ten went up).
+8. **Watch it on a phone**, in the YouTube app: the captions and code clear of YouTube's buttons, the sound, the loop back to the start. If something's wrong, fix it and upload again, and delete the old one in Studio.
+9. (Was: publish with `--publish` once Rob had listened. Since 10 December 2026 the upload is public, so there's nothing to do here.)
 10. **In YouTube Studio, by hand** (the API can't do these): set the Short's **related video** to the game's trailer, so a viewer is one tap from the game; and **pin a comment** that asks the question the Short sets up ("Flex or grid?"), which is where the argument goes.
 11. **Record it**: a row in "Shorts so far" below, in a PR with `short.json`. The site's page of Shorts, /shorts/, updates by itself from `short.json` (`buildShorts` in `site/build.ts`): every Short with a `video` and a `published` date is on it, newest first, with its lesson, the code, every line that's said and a link to its game, and the game's own page links to it (Grid Designs' does through `gameShortLinks`; add that call to another game's page builder with its first Short).
 12. **Two days later, note the numbers** in its row: views, how many viewed rather than swiped away, and the average view duration (YouTube Studio, Analytics). What works goes into "The strategy".
@@ -72,12 +72,13 @@ A Short for another game can copy `page.html` and change what it draws: `render.
 
 A Short's upload form is the `youtube` block of its `short.json` (step 3 above). YouTube makes a vertical video of three minutes or less a Short by itself; there's no flag for it, and a Short has no custom thumbnail.
 
-`scripts/youtube_upload.py` (Python from mise, run from the repo root; the credentials are on Rob's machine, so a cloud session can't run it) does steps 6, 7 and 9, and sets the rest of `UPLOAD_SETTINGS` (English, not made for kids, no altered or synthetic content), with Education as the category:
+`scripts/youtube_upload.py` (Python from mise, run from the repo root; the credentials are on Rob's machine, or a cloud session's `DQ_YT_TOKEN_JSON` as AGENTS.md describes) does steps 6, 7 and 9, and sets the rest of `UPLOAD_SETTINGS` (English, not made for kids, no altered or synthetic content), with Education as the category:
 
 ```sh
 mise exec -- python scripts/youtube_upload.py grid-center-a-div --dry-run   # check, sign in to nothing
-mise exec -- python scripts/youtube_upload.py grid-center-a-div             # upload, private
-mise exec -- python scripts/youtube_upload.py grid-center-a-div --publish   # make it public
+mise exec -- python scripts/youtube_upload.py grid-center-a-div             # upload, public
+mise exec -- python scripts/youtube_upload.py grid-center-a-div --private   # upload, private
+mise exec -- python scripts/youtube_upload.py grid-center-a-div --publish   # make a private one public
 mise exec -- python scripts/youtube_upload.py grid-center-a-div --update    # send an edited form
 ```
 
