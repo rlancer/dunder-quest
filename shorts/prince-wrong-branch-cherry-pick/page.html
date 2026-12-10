@@ -96,6 +96,7 @@
            font-family: "Pixelify"; font-weight: 600; font-size: 48px; line-height: 56px; color: #fff; }
   #words.code { font-family: "VT323"; font-weight: 400; font-size: 64px; }
   #words .w.now { color: var(--sand); }
+  #words .w.mono-w { font-family: "VT323"; font-weight: 400; font-size: 1.3em; }
   #out .wrong { color: var(--crimson-light); }
   #words .w.later { visibility: hidden; }
 
@@ -271,7 +272,7 @@ function render(t) {
   // A line that is a command is captioned in the console's font, so -- and ~ read as they're typed.
   $("words").className = sentence.words[0].text === "git" ? "code" : "";
   $("words").innerHTML = "<div>" + sentence.words.map((w, i) =>
-    `<span class="w ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${esc(w.text)}</span>`).join(" ") + "</div>";
+    `<span class="w ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}${/[0-9a-f]{7}|~|--/.test(w.text) ? " mono-w" : ""}">${esc(w.text)}</span>`).join(" ") + "</div>";
 
   // The stamp.
   const st = $("stamp");

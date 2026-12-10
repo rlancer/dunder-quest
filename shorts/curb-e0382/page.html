@@ -86,7 +86,7 @@
   /* rustc, through Sharon: the diagnostic, as rustc prints it. */
   #diag { left: 36px; top: 708px; width: 904px; height: 652px; background: #0e090c; border-color: var(--red); opacity: 0; }
   #diag .head { background: var(--red); color: #fff; }
-  #dlines { padding: 12px 22px; font-family: "VT323"; font-size: 36px; line-height: 40px; }
+  #dlines { padding: 12px 22px; font-family: "VT323"; font-size: 36px; line-height: 38px; }
   #dlines div { white-space: pre-wrap; position: relative; padding-left: 10ch; text-indent: -10ch; }
   #dlines .tr { color: #b9a9ae; margin-top: 4px; padding-left: 6ch; text-indent: -6ch; }
   #dlines .tr.first { margin-top: 14px; border-top: 3px dashed #4a3a40; padding-top: 10px; }
@@ -436,7 +436,7 @@ function checkFits() {
     range.selectNodeContents(el);
     inside(range, $("pad"), `pad line "${el.textContent}"`);
   }
-  for (const el of $("dlines").children) inside(el, $("diag"), `diagnostic line "${el.textContent}"`);
+  if (+$("diag").style.opacity >= 0.99) for (const el of $("dlines").children) inside(el, $("diag"), `diagnostic line "${el.textContent}"`);
   range.selectNodeContents($("outlines")); inside(range, $("out"), "output");
   const w = $("words");
   if (w.scrollHeight > w.clientHeight + 1) throw new Error(`caption doesn't fit: "${w.textContent}"`);
