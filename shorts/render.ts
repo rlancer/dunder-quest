@@ -3,7 +3,7 @@
 // drawn by its render(t)) and the clips shorts/voice.py made.
 //
 //   NODE_PATH=$(npm root -g) bun shorts/render.ts grid-center-a-div
-//   ... --stills          a contact sheet, one frame per beat, and no video
+//   ... --stills          a contact sheet, one frame per beat and one per stamp, and no video
 //   ... --at 3.2 10       just those frames, as PNGs
 //   ... --audio-only      mix the sound again onto the last render's picture
 //
@@ -185,7 +185,7 @@ if (problems.length) { await browser.close(); throw new Error("The Short would s
 console.log("every stamp is true");
 
 const ats = args.includes("--at") ? args.filter((a) => /^[\d.]+$/.test(a)).map(Number) : [];
-if (args.includes("--stills")) ats.push(...beats.map((b) => b.end - 0.05), endAt + 1);
+if (args.includes("--stills")) { ats.push(...beats.map((b) => b.end - 0.05), ...actions.filter((a) => a.kind === "stamp").map((a) => a.t + 0.3), endAt + 1); ats.sort((x, y) => x - y); }
 if (ats.length) {
   const files: string[] = [];
   for (const at of ats) {
