@@ -114,12 +114,12 @@
   #end { opacity: 0; }
   #endbg { position: absolute; height: 1920px; left: 0; top: 0; }
   #endshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9, 10, 22, .35) 0%, rgba(9, 10, 22, .5) 50%, rgba(9, 10, 22, .15) 100%); }
-  #endtext { position: absolute; left: 0; right: 0; top: 230px; text-align: center; }
-  #endtext .just { font-family: "Caprasimo"; font-size: 128px; line-height: 1; color: var(--cream); text-shadow: 0 8px 0 rgba(0, 0, 0, .55); }
+  #endtext { position: absolute; left: 0; right: 100px; top: 230px; text-align: center; }
+  #endtext .just { font-family: "Caprasimo"; font-size: 112px; line-height: 1; color: var(--cream); text-shadow: 0 8px 0 rgba(0, 0, 0, .55); }
   #endtext .join { font-family: "Caprasimo"; font-size: 290px; line-height: .95; color: var(--ember); text-shadow: 0 10px 0 rgba(0, 0, 0, .55); }
-  #endtext .tag { font-family: "Franklin"; font-weight: 600; font-size: 42px; line-height: 58px; margin: 34px auto 0; width: 840px; color: var(--cream);
+  #endtext .tag { font-family: "Franklin"; font-weight: 600; font-size: 42px; line-height: 58px; margin: 34px auto 0; width: 800px; color: var(--cream);
                   background: rgba(23, 18, 26, .86); padding: 18px 24px; border: 4px solid #000; }
-  #endtext .url { display: inline-block; font-family: "Franklin"; font-weight: 800; font-size: 56px; color: var(--ink); background: var(--ember);
+  #endtext .url { display: inline-block; font-family: "Franklin"; font-weight: 800; font-size: 50px; color: var(--ink); background: var(--ember);
                   padding: 12px 34px; margin-top: 36px; border: 5px solid #000; }
   #endlt { position: absolute; left: 600px; top: 1188px; width: 192px; height: 384px; background-size: 1920px 384px; image-rendering: pixelated; }
   #enddog { position: absolute; left: 410px; top: 1440px; width: 240px; height: 144px; background-size: 1200px 144px; background-position: 0 0; image-rendering: pixelated; }
@@ -402,6 +402,10 @@ function render(t) {
   let e = endA && t >= endA.t ? ease((t - endA.t) / 0.35) : 0;
   if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
   $("end").style.opacity = e;
+  if (e > 0) for (const el of [...$("endtext").children]) {
+    const rg = document.createRange(); rg.selectNodeContents(el); const r = rg.getBoundingClientRect();
+    if (r.left < 40 || r.right > 940) throw new Error(`end card text reaches YouTube's buttons: "${el.textContent}"`);
+  }
   $("end").style.transform = looping ? "none" : `translateY(${(1 - e) * 60}px)`;
   $("endbg").style.transform = "translateX(-1820px)";
 
