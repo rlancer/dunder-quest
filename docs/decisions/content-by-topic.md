@@ -1,0 +1,18 @@
+# Content by topic
+
+Decisions made with Rob, with when they were made and what asked for them. Keep them true, and add new ones here in a PR like any other change.
+
+## What's published is grouped by the topic it teaches, not by game
+
+(10 December 2026; Rob asked to look at reorganising the content around topic, and chose from three options.) A **topic** is the subject a piece teaches: `python`, `javascript`, `rust`, `git`, `sql`, `regex`, `shell`, `http`, `docker`, `css`. The topics are listed in `content/topics.json`, each with its name as a sentence says it (the names in the root `AGENTS.md`'s table: "regular expressions", "the Unix shell", "HTTP and REST", "CSS layout") and the one word /quiz/'s card uses. The key is what people search for, and it's each quiz's address (`/quiz/sql/`), so no public address changes.
+
+- **A game names its topic**: `topic` in its `game.json`. That replaced `quiz.slug` and `quiz.name`.
+- **A blog post names the topics it discusses** beyond its game's: `topics: rust, git` in its front matter (`deploy/src/post.ts`). A post about a game gets that game's topic without listing it. A general post lists every topic it actually discusses, and one that discusses none ("the blog is the newsletter") lists none. The blog itself stays one folder in date order, because it's also the newsletter.
+- **Why not one folder per topic** (`content/sql/{quiz.json,shorts/}`): each kind has its own tools (`verify.ts` for quizzes, `render.ts` and `voice.py` for Shorts) and its own CI job, and a blog post can span topics. So it's by kind first, then by topic.
+- **What this is for**: a second game on a topic, a topic with no game yet, and a Short that teaches something beside a game's curriculum all have a place, without being filed under a game they don't belong to.
+
+The steps, one PR each, each proved safe by building the site before and after and comparing the output byte for byte (and, for the Shorts, rendering every Short's stills before and after):
+
+1. The topic key and the blog's tags (this file).
+2. The quizzes and the Shorts move into folders by topic: `content/quiz/<topic>.json`, `content/shorts/<topic>/<short>/`. Shorts keep their names, since those are the anchors on /shorts/ and YouTube links to them.
+3. A page per topic at `/learn/<topic>/`, gathering its games, its quiz, its Shorts and the posts that discuss it.

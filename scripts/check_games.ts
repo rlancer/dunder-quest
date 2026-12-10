@@ -5,7 +5,8 @@
 //
 // A game is a folder in games/ with a project.godot. Each one needs:
 //   - games/<game>/game.json, in the shape of GameFile (site/static/social/games.ts),
-//     imported there, with its key in ORDER and RELEASED
+//     imported there, with its key in ORDER and RELEASED, and a "topic" that's
+//     in content/topics.json
 //   - its notes, games/<game>/AGENTS.md and a CLAUDE.md that loads them, and
 //     its rows in the root AGENTS.md and README.md
 //   - its checks, games/<game>/tests/check.sh (CI's `check (<game>)`)
@@ -23,6 +24,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { GAMES, ORDER, RELEASED } from "../site/static/social/games.ts";
+import { isTopic } from "../content/topics.ts";
 
 const ROOT = join(dirname(Bun.fileURLToPath(import.meta.url)), "..");
 const problems: string[] = [];
@@ -49,7 +51,7 @@ export function shapeProblems(json: any): string[] {
     need(str(level.name) && str(level.lesson), `levels[${i}]`);
     if (level.max !== undefined) need(Number.isInteger(level.max) && level.max > 0, `levels[${i}].max`);
   });
-  need(str(json.quiz?.slug) && /^[a-z]+$/.test(json.quiz.slug) && str(json.quiz?.name), "quiz");
+  need(str(json.topic) && isTopic(json.topic), "topic");
   need(json.home && str(json.home.more) && str(json.home.hook) && typeof json.home.cameo === "object", "home");
   const trailer = json.trailer ?? {};
   need(typeof trailer.youtube === "string" && ["thumb", "thumbAlt", "download", "playlist", "master"].every((k) => str(trailer[k])), "trailer");
@@ -74,7 +76,7 @@ export function check(): string[] {
   const agents = read("AGENTS.md");
   const readme = read("README.md");
   const build = read("site/build.ts");
-  const slugs = new Map<string, string>();
+  const topics = new Map<string, string>();
 
   for (const game of folders) {
     const dir = `games/${game}`;
@@ -93,9 +95,10 @@ export function check(): string[] {
     if (!readme.includes(`games/${game}/`)) say(game, "no row in README.md's table of folders");
 
     if (!has(`content/quiz/${game}.json`)) say(game, `no quiz, content/quiz/${game}.json`);
-    const slug = json.quiz?.slug;
-    if (slugs.has(slug)) say(game, `its quiz slug "${slug}" is ${slugs.get(slug)}'s too`);
-    slugs.set(slug, game);
+    // Until the quizzes are kept by topic, a topic's quiz is its one game's.
+    const topic = json.topic;
+    if (topics.has(topic)) say(game, `its topic "${topic}" is ${topics.get(topic)}'s too, and each topic has one quiz`);
+    topics.set(topic, game);
 
     const page = `site/pages/${game}`;
     if (!has(`${page}/page.ts`)) say(game, `no page, ${page}/page.ts`);

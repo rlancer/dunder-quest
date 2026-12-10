@@ -21,10 +21,7 @@
     { "id": 5, "name": "The Fleet of the Root", "lesson": "Networks: boxes that find boxes", "max": 4 }
   ],
   "kind": "the Docker game",
-  "quiz": {
-    "slug": "docker",
-    "name": "Docker"
-  },
+  "topic": "docker",
   "shorts": "who",
   "home": {
     "cameo": {

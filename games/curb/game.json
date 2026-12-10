@@ -27,10 +27,7 @@
     { "id": 10, "name": "The Houseguest", "lesson": "Lifetimes" }
   ],
   "kind": "the Rust game",
-  "quiz": {
-    "slug": "rust",
-    "name": "Rust"
-  },
+  "topic": "rust",
   "shorts": "curb",
   "home": {
     "cameo": {

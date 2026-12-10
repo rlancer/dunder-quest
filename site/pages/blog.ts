@@ -8,6 +8,7 @@ import { clubJoinHtml } from "../static/social/club_button.ts";
 import { GAMES, type GameDef, type GameKey } from "../static/social/games.ts";
 import { KINDS, type Post, type PostKind, longDate, postLinks, readPost, renderHtml, sortPosts } from "../../deploy/src/post.ts";
 import { ROOT, SITE_PAGE, SITE_URL, esc, page, read } from "../lib.ts";
+import { type TopicKey, isTopic } from "../../content/topics.ts";
 
 // ---- The blog ----
 //
@@ -21,13 +22,17 @@ export const BLOG_DESC = "The Dunder Quest blog: each new game when it's ready, 
 /** The blog's feed, for a page's <head>. */
 export const feedLink = (prefix: string) => `<link rel="alternate" type="application/rss+xml" title="The Dunder Quest blog" href="${prefix}blog/feed.xml">`;
 
-/** Every post, newest first. A post that names a game must name a real one. */
+/** Every post, newest first. A post that names a game must name a real one, and its topics real ones (content/topics.json). */
 export function loadPosts(): Post[] {
   const files = readdirSync(BLOG).filter((f) => f.endsWith(".md")).sort();
   const posts = files.map((f) => readPost(f, read(join(BLOG, f))));
   const seen = new Set<string>();
   for (const post of posts) {
     if (post.game && !(post.game in GAMES)) throw new Error(`content/blog: "${post.slug}" names a game that isn't in games.ts: ${post.game}`);
+    for (const topic of post.topics) {
+      if (!isTopic(topic)) throw new Error(`content/blog: "${post.slug}" names a topic that isn't in content/topics.json: ${topic}`);
+      if (post.game && GAMES[post.game as GameKey].topic === topic) throw new Error(`content/blog: "${post.slug}" lists ${topic} in "topics", but its game teaches that already`);
+    }
     if (seen.has(post.slug)) throw new Error(`content/blog: two posts are called "${post.slug}"`);
     seen.add(post.slug);
   }
@@ -35,6 +40,9 @@ export function loadPosts(): Post[] {
 }
 
 export const postGame = (post: Post): GameDef | null => (post.game ? GAMES[post.game as GameKey] : null);
+/** What a post is about: its game's topic, then the others it names. */
+export const postTopics = (post: Post): TopicKey[] =>
+  [...(post.game ? [GAMES[post.game as GameKey].topic] : []), ...post.topics] as TopicKey[];
 export const postUrl = (post: Post, prefix: string) => `${prefix}blog/${post.slug}/`;
 export const postDate = (post: Post) => `<time datetime="${post.date}">${longDate(post.date)}</time>`;
 

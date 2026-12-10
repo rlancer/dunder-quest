@@ -11,6 +11,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { GAMES, ORDER, type GameKey } from "../site/static/social/games.ts";
+import { TOPICS, type TopicKey } from "../content/topics.ts";
 
 const ROOT = join(dirname(Bun.fileURLToPath(import.meta.url)), "..");
 const SHORTS = join(ROOT, "content", "shorts");
@@ -55,7 +56,7 @@ export function status(today: string): string {
     const g = GAMES[key];
     const mine = shorts.filter((s) => s.game === key);
     const trailer = g.trailer.youtube ? `[${g.trailer.youtube}](https://www.youtube.com/watch?v=${g.trailer.youtube})` : "none yet";
-    out.push(`| [${g.name}](https://dunderquest.com${g.page}) | ${g.lang} | ${g.levels.length} | ${quizSize(key)} questions | ${trailer} | ${mine.filter((s) => s.video && s.published).length} / ${mine.length} |`);
+    out.push(`| [${g.name}](https://dunderquest.com${g.page}) | ${TOPICS[g.topic as TopicKey].name} | ${g.levels.length} | ${quizSize(key)} questions | ${trailer} | ${mine.filter((s) => s.video && s.published).length} / ${mine.length} |`);
   }
 
   const due = dueNumbers(shorts, today);

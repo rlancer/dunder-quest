@@ -1,0 +1,21 @@
+// The subjects the games teach, keyed the way people search for them: the
+// key is each quiz's address (/quiz/<topic>/). Each game's game.json names its
+// topic; a blog post names the topics it discusses (`topics:` in its front
+// matter). A topic can have more than one game, or none yet.
+// docs/decisions/content-by-topic.md says why content is grouped this way.
+
+import TOPIC_FILE from "./topics.json";
+
+export type Topic = {
+  /** The subject as a sentence names it: "regular expressions", "the Unix shell". */
+  name: string;
+  /** The subject in a word, for /quiz/'s card and the home page's quiz links: "Regex". */
+  word: string;
+};
+
+export type TopicKey = keyof typeof TOPIC_FILE;
+
+/** Every topic, in the order its first game came out. */
+export const TOPICS = TOPIC_FILE as Record<TopicKey, Topic>;
+
+export const isTopic = (key: string): key is TopicKey => Object.hasOwn(TOPICS, key);

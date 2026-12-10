@@ -21,10 +21,7 @@
     { "id": 5, "name": "The Critic", "lesson": "cut, tr, > and a five-command line", "max": 4 }
   ],
   "kind": "the shell game",
-  "quiz": {
-    "slug": "shell",
-    "name": "Shell"
-  },
+  "topic": "shell",
   "shorts": "shell",
   "home": {
     "cameo": {

@@ -5,7 +5,7 @@ Read the root [AGENTS.md](../../AGENTS.md) first: how to finish a change (PR, au
 | | |
 | --- | --- |
 | Folder | `games/shell/` (its own Godot project) |
-| Settings | `games/shell/game.json` (name, levels, quiz, trailer, home-page card, certificate) |
+| Settings | `games/shell/game.json` (name, topic, levels, trailer, home-page card, certificate) |
 | Teaches | the Unix shell |
 | Page | `/shell/` |
 | Game | `/shell/play/` |

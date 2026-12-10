@@ -101,12 +101,13 @@ jobs:
       contents: read
     steps:
       # The quizzes, the site (whose games.ts they're keyed by) and each
-      # game's game.json, which names its quiz.
+      # game's game.json, which names its topic (content/topics.json), the quiz's address.
       - uses: actions/checkout@v7
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /content/quiz/
+            /content/topics.*
             /site/
             /games/*/game.json
 

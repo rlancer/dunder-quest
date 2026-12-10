@@ -5,7 +5,7 @@ Read the root [AGENTS.md](../../AGENTS.md) first: how to finish a change (PR, au
 | | |
 | --- | --- |
 | Folder | `games/curb/` (its own Godot project) |
-| Settings | `games/curb/game.json` (name, levels, quiz, trailer, home-page card, certificate) |
+| Settings | `games/curb/game.json` (name, topic, levels, trailer, home-page card, certificate) |
 | Teaches | Rust |
 | Page | `/curb/` |
 | Game | `/curb/play/` |

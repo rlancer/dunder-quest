@@ -37,8 +37,8 @@ export interface GameFile extends GameDef {
   ogAlt: string;
   /** How the other games' pages name it, after its name: "the CSS game". */
   kind: string;
-  /** Its quiz: the address under /quiz/ (what it's about, as people search for it) and the subject in a word. */
-  quiz: { slug: string; name: string };
+  /** What it teaches, a key of content/topics.json: its quiz's address under /quiz/. */
+  topic: string;
   /** What its Shorts' names start with (they're in content/shorts/<game>/). */
   shorts: string;
   /** Its card on the home page: what it sends to the cameos, the "Meet ..." link, and its one-line hook. */
@@ -50,7 +50,7 @@ export interface GameFile extends GameDef {
 }
 
 // Each game's settings are in its own games/<game>/game.json: its name, the
-// language it teaches, where it lives on the site, the levels in the order
+// language it teaches and its topic, where it lives on the site, the levels in the order
 // they're played and what it calls them, and the rest of what the site needs
 // (its quiz, its trailer, its home-page card, its certificate's colours). A new
 // game needs its file imported here, and its key in ORDER and RELEASED below;

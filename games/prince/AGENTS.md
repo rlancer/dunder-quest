@@ -5,7 +5,7 @@ Read the root [AGENTS.md](../../AGENTS.md) first: how to finish a change (PR, au
 | | |
 | --- | --- |
 | Folder | `games/prince/` (its own Godot project) |
-| Settings | `games/prince/game.json` (name, levels, quiz, trailer, home-page card, certificate) |
+| Settings | `games/prince/game.json` (name, topic, levels, trailer, home-page card, certificate) |
 | Teaches | Git |
 | Page | `/prince/` |
 | Game | `/prince/play/` |

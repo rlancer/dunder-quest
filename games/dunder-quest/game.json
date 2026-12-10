@@ -21,10 +21,7 @@
     { "id": 6, "name": "Castle Aargh", "lesson": "Comprehensions", "max": 7 }
   ],
   "kind": "the Python game",
-  "quiz": {
-    "slug": "python",
-    "name": "Python"
-  },
+  "topic": "python",
   "shorts": "dq",
   "home": {
     "cameo": {

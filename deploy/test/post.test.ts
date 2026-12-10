@@ -38,7 +38,7 @@ describe("a post", () => {
     const post = readPost("2026-11-13-prince-of-versions.md", FILE);
     expect(post).toMatchObject({
       slug: "prince-of-versions", title: "Prince of Versions: Git, with a dagger", date: "2026-11-13", kind: "news",
-      summary: "A palace platformer that teaches Git.", game: "prince",
+      summary: "A palace platformer that teaches Git.", game: "prince", topics: [],
     });
     expect(post.body.startsWith("The dagger")).toBe(true);
     expect(longDate(post.date)).toBe("13 November 2026");
@@ -50,6 +50,12 @@ describe("a post", () => {
     expect(() => readPost("2026-11-13-prince.md", FILE.replace("kind: news", "kind: gossip"))).toThrow("kind must be one of");
     expect(() => readPost("2026-11-13-prince.md", FILE.replace("summary: A palace platformer that teaches Git.\n", ""))).toThrow("summary");
     expect(() => readPost("2026-11-13-prince.md", FILE.replace("game: prince", "colour: blue"))).toThrow('unknown front matter "colour"');
+    expect(() => readPost("2026-11-13-prince.md", FILE.replace("game: prince", "topics: git sql"))).toThrow("split by commas");
+    expect(() => readPost("2026-11-13-prince.md", FILE.replace("game: prince", "topics: git, git"))).toThrow("twice");
+  });
+
+  test("names the topics it discusses, as a list", () => {
+    expect(readPost("2026-11-13-prince.md", FILE.replace("game: prince", "topics: git, sql ,shell")).topics).toEqual(["git", "sql", "shell"]);
   });
 
   test("the newest comes first, and two of one day keep the later file first", () => {

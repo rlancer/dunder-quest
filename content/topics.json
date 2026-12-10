@@ -1,0 +1,12 @@
+{
+  "python": { "name": "Python", "word": "Python" },
+  "javascript": { "name": "JavaScript", "word": "JavaScript" },
+  "rust": { "name": "Rust", "word": "Rust" },
+  "git": { "name": "Git", "word": "Git" },
+  "sql": { "name": "SQL", "word": "SQL" },
+  "regex": { "name": "regular expressions", "word": "Regex" },
+  "shell": { "name": "the Unix shell", "word": "Shell" },
+  "http": { "name": "HTTP and REST", "word": "HTTP" },
+  "docker": { "name": "Docker", "word": "Docker" },
+  "css": { "name": "CSS layout", "word": "CSS" }
+}

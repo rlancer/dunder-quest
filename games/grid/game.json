@@ -21,10 +21,7 @@
     { "id": 5, "name": "Cornwall: The Glass Box", "lesson": "CSS grid", "max": 4 }
   ],
   "kind": "the CSS game",
-  "quiz": {
-    "slug": "css",
-    "name": "CSS"
-  },
+  "topic": "css",
   "shorts": "grid",
   "home": {
     "cameo": {
