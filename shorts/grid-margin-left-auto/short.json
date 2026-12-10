@@ -7,7 +7,8 @@
     "description": "In a flex row, justify-self does nothing: flexbox ignores it. justify-content: space-between moves every item, not just the last. To push one item to the far end and keep the rest packed at the start, give that one item margin-left: auto: the auto margin takes all the spare room, whatever the width of the row.\n\n.kitchen { display: flex; }\n.door { margin-left: auto; }\n\nEvery room in the game is laid out by a real browser: learn CSS layout by building houses at https://dunderquest.com/grid/ (free, in your browser, no sign-up).",
     "tags": ["flexbox align last item right", "flex push item to end", "margin-left: auto", "justify-self flexbox not working", "flexbox push one item right", "justify-self flex", "space-between", "css flexbox", "auto margins flexbox", "learn css", "web development", "Grid Designs", "Dunder Quest"],
     "playlists": ["Shorts", "Grid Designs"],
-    "video": ""
+    "video": "WVwSxQqdzyg",
+    "published": "2026-12-10"
   },
   "lesson": [
     {"label": "Push one item to the end", "code": [".kitchen {", "  display: flex;", "}", ".door {", "  margin-left: auto;", "}"]}
