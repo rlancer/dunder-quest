@@ -10,7 +10,7 @@ Read the root [AGENTS.md](../../AGENTS.md) first: how to finish a change (PR, au
 | Page | `/who/` |
 | Game | `/who/play/` |
 | Checks | `bash games/who/tests/check.sh` (CI's `check (who)`) |
-| Shorts | `shorts/who-*` |
+| Shorts | `content/shorts/who/` (named `who-*`) |
 
 ## What it is, and its rules
 

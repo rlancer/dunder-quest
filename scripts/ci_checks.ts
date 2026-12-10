@@ -8,7 +8,7 @@
 //                                        desktop=true  whether Dunder Quest's
 //                                          desktop builds are exported
 //                                        quiz=true  whether the quizzes'
-//                                          check (site/quiz/verify.ts) runs
+//                                          check (content/quiz/verify.ts) runs
 //   bun scripts/ci_checks.ts --wait    waits for this run's "check (<game>)"
 //                                      jobs (and "check (quiz)"), and fails
 //                                      if one of them did
@@ -35,7 +35,7 @@ const SHARED = [".github/", "scripts/"];
 /** What the desktop builds are exported from. */
 const DESKTOP = "games/dunder-quest/";
 /** The quizzes at /quiz/, and what their check leans on (each game's game.json names its quiz). */
-const QUIZ = ["site/quiz/", "site/static/social/games.ts"];
+const QUIZ = ["content/quiz/", "site/static/social/games.ts"];
 const GAME_SETTINGS = /^games\/[^/]+\/game\.json$/;
 /** Files in a game's folder that its check never reads: its settings for the site, and its notes for agents. */
 const NOT_CHECKED = /^games\/[^/]+\/(game\.json|AGENTS\.md|CLAUDE\.md)$/;

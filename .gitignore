@@ -34,5 +34,5 @@ deploy/.cloudflare/
 !.claude/launch.json
 .grok/
 
-# YouTube Shorts renders (shorts/README.md)
-shorts/*/out/
+# YouTube Shorts renders (content/shorts/README.md)
+content/shorts/*/*/out/

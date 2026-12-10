@@ -16,11 +16,11 @@ test("a push runs everything", () => {
 });
 
 test("a change to the site runs no game's check", () => {
-  expect(pick(["site/build.ts", "site/blog/2026-12-06-post.md", "AGENTS.md"], GAMES)).toEqual({ games: [], desktop: false, quiz: false });
+  expect(pick(["site/build.ts", "content/blog/2026-12-06-post.md", "AGENTS.md"], GAMES)).toEqual({ games: [], desktop: false, quiz: false });
 });
 
 test("a change to the quizzes runs their check", () => {
-  expect(pick(["site/quiz/curb.json"], GAMES)).toEqual({ games: [], desktop: false, quiz: true });
+  expect(pick(["content/quiz/curb.json"], GAMES)).toEqual({ games: [], desktop: false, quiz: true });
   expect(pick(["site/static/social/games.ts"], GAMES).quiz).toBe(true);
 });
 
@@ -52,7 +52,7 @@ test("a change to CI or the shared scripts runs everything", () => {
 });
 
 test("a pull request too big for GitHub to list runs everything", () => {
-  const files = Array.from({ length: 3000 }, (_, i) => `site/blog/${i}.md`);
+  const files = Array.from({ length: 3000 }, (_, i) => `content/blog/${i}.md`);
   expect(pick(files, GAMES).games).toEqual(GAMES);
 });
 

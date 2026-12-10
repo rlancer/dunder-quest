@@ -1,0 +1,247 @@
+{
+  "title": "SQL WHERE = NULL returns nothing?",
+  "game": "lieutenant",
+  "url": "dunderquest.com/lieutenant",
+  "youtube": {
+    "title": "SQL WHERE = NULL returns nothing? Use IS NULL #sql #learntocode",
+    "description": "WHERE alibi = NULL returns no rows, even when some alibis are NULL. NULL means unknown, so NULL = NULL is NULL (unknown), not true, and WHERE keeps a row only when its test is true. != NULL returns nothing for the same reason. Ask IS NULL (or IS NOT NULL) instead.\n\nReturns nothing:\nSELECT name\nFROM suspects\nWHERE alibi = NULL;\n\nFinds the suspects with no alibi:\nSELECT name\nFROM suspects\nWHERE alibi IS NULL;\n\nEvery query in the game runs as real SQL: learn SQL by solving murders in Just One More JOIN at https://dunderquest.com/lieutenant/ (free, in your browser, no sign-up).",
+    "tags": [
+      "sql null",
+      "sql where null",
+      "sql is null",
+      "is null vs = null",
+      "sql null comparison",
+      "sql is not null",
+      "null in sql",
+      "sql three valued logic",
+      "sqlite",
+      "learn sql",
+      "sql tutorial",
+      "Just One More JOIN",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Just One More JOIN"
+    ],
+    "video": "-IvG2op9xLA",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "Returns nothing",
+      "code": [
+        "SELECT name",
+        "FROM suspects",
+        "WHERE alibi = NULL;"
+      ]
+    },
+    {
+      "label": "Finds every NULL",
+      "code": [
+        "SELECT name",
+        "FROM suspects",
+        "WHERE alibi IS NULL;"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "He knows who did it. He needs a query that proves it. Learn SQL, free, in your browser.",
+  "background": "games/lieutenant/assets/backgrounds/gala.png",
+  "endBackground": "games/lieutenant/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/lieutenant/assets/audio/music_case.ogg",
+    "gain_db": -20
+  },
+  "sfx": "games/lieutenant/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/lieutenant/assets/audio/bump.wav",
+    "win": "games/lieutenant/assets/audio/ding.wav",
+    "applause": "games/lieutenant/assets/audio/ding.wav"
+  },
+  "cast": {
+    "lt": {
+      "name": "Lt. Colonna",
+      "sprite": "games/lieutenant/assets/sprites/lt.png",
+      "voice": "chris",
+      "face": [15, 12, 38]
+    },
+    "voss": {
+      "name": "Mr. Voss",
+      "sprite": "games/lieutenant/assets/sprites/voss.png",
+      "voice": "roger",
+      "face": [13, 11, 38]
+    },
+    "doris": {
+      "name": "Doris, Records",
+      "sprite": "content/shorts/lieutenant/join-equals-null/phone.svg",
+      "voice": "sarah",
+      "phone": true
+    },
+    "null": {
+      "name": "Null",
+      "sprite": "games/lieutenant/assets/sprites/null.png"
+    }
+  },
+  "db": {
+    "setup": [
+      "CREATE TABLE suspects (name TEXT, alibi TEXT)",
+      "INSERT INTO suspects VALUES ('Voss', 'golf club'), ('Bannister', NULL), ('Brandt', 'a seance'), ('Sloane', NULL), ('Harrow', 'hotel bar')"
+    ],
+    "queries": {
+      "trap": ["SELECT name", "FROM suspects", "WHERE alibi = NULL;"],
+      "all": ["SELECT name, alibi", "FROM suspects;"],
+      "nulleq": ["SELECT NULL = NULL;"],
+      "fix": ["SELECT name", "FROM suspects", "WHERE alibi IS NULL;"]
+    },
+    "also": {
+      "notEquals": ["SELECT name", "FROM suspects", "WHERE alibi != NULL;"],
+      "isNotNull": ["SELECT name", "FROM suspects", "WHERE alibi IS NOT NULL;"],
+      "test": "SELECT name, alibi = NULL FROM suspects"
+    },
+    "printouts": {
+      "trap": {
+        "label": "Records reads back",
+        "columns": ["name"],
+        "rows": []
+      },
+      "all": {
+        "label": "Records reads back",
+        "columns": ["name", "alibi"],
+        "rows": [
+          ["Voss", "golf club"],
+          ["Bannister", null],
+          ["Brandt", "a seance"],
+          ["Sloane", null],
+          ["Harrow", "hotel bar"]
+        ]
+      },
+      "nulleq": {
+        "label": "Records reads back",
+        "columns": ["NULL = NULL"],
+        "rows": [[null]]
+      },
+      "fix": {
+        "label": "Records reads back",
+        "columns": ["name"],
+        "rows": [["Bannister"], ["Sloane"]]
+      }
+    },
+    "test": {
+      "label": "alibi = NULL, row by row",
+      "rows": [
+        ["Voss", null],
+        ["Bannister", null],
+        ["Brandt", null],
+        ["Sloane", null],
+        ["Harrow", null]
+      ]
+    }
+  },
+  "beats": [
+    {
+      "who": "lt",
+      "text": "Records? Every suspect with no alibi. Where alibi equals NULL.",
+      "say": "Records? Every suspect with no alibi. Where alibi equals null.",
+      "do": [
+        { "at": "end+0.05", "kind": "dial", "sfx": "dial" }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "doris",
+      "text": "Records. 0 rows, Lieutenant.",
+      "say": "Records. Zero rows, Lieutenant.",
+      "clip": "content/shorts/lieutenant/join-equals-null/phone/doris_trap.ogg",
+      "do": [
+        { "at": 0, "kind": "print", "set": "trap", "sfx": "teletype" },
+        { "at": "end+0.15", "stamp": "0 ROWS", "ok": false, "check": "foundThem" }
+      ],
+      "hold": 0.8
+    },
+    {
+      "who": "voss",
+      "text": "Zero. So we all have alibis, Lieutenant. Good night.",
+      "say": "[smugly] Zero. So we all have alibis, Lieutenant. Good night."
+    },
+    {
+      "who": "lt",
+      "text": "Oh, sorry, sir. One more question. Here's the whole table.",
+      "say": "[apologetically] Oh, sorry, sir. One more question. [beat] Here's the whole table.",
+      "do": [
+        { "at": 0.9, "kind": "query", "set": "all", "sfx": "page" },
+        { "at": "end-0.5", "kind": "print", "set": "all", "sfx": "teletype" }
+      ],
+      "hold": 0.2
+    },
+    {
+      "who": "lt",
+      "text": "Bannister and Sloane: NULL. And NULL isn't a value. It means unknown.",
+      "say": "[thinking aloud] Bannister and Sloane... null. And null isn't a value. It means unknown.",
+      "do": [
+        { "at": 0.1, "kind": "spot", "names": ["Bannister", "Sloane"], "cell": 1 }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Is unknown equal to unknown? Who knows! So NULL = NULL is NULL. Not true.",
+      "say": "Is unknown equal to unknown? Who knows! So null equals null... is null. Not true.",
+      "do": [
+        { "at": "end-2.6", "kind": "query", "set": "nulleq", "sfx": "page" },
+        { "at": "end-1.7", "kind": "print", "set": "nulleq", "sfx": "teletype" }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "lt",
+      "text": "WHERE keeps a row only if its test is true. So every row goes. != NULL? Same.",
+      "say": "Where keeps a row only if its test is true. So every row goes. Not-equals null? Same.",
+      "do": [
+        { "at": 0, "kind": "query", "set": "trap" },
+        { "at": 0, "kind": "print", "set": "all" },
+        { "at": 0.3, "kind": "blame", "line": 2 },
+        { "at": 0.6, "kind": "strike", "dur": 1.8, "sfx": "buzz" }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "lt",
+      "text": "So you don't ask if it equals NULL. You ask if it IS NULL.",
+      "say": "So you don't ask if it equals null. [beat] You ask if it is null.",
+      "do": [
+        { "at": 0.6, "kind": "query", "set": "fix", "edit": true, "sfx": "page" },
+        { "at": "end+0.05", "kind": "dial", "sfx": "dial" }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "doris",
+      "text": "Records. 2 rows, Lieutenant.",
+      "say": "Records. Two rows, Lieutenant.",
+      "clip": "content/shorts/lieutenant/join-equals-null/phone/doris_fix.ogg",
+      "do": [
+        { "at": 0, "kind": "print", "set": "fix", "sfx": "teletype" },
+        { "at": "end+0.15", "stamp": "NO ALIBI", "ok": true, "holds": true, "check": "foundThem", "sfx": "win" }
+      ],
+      "hold": 0.8
+    },
+    {
+      "who": "lt",
+      "text": "My dog's called Null. He isn't equal to anybody. Not even himself.",
+      "say": "[chuckles] My dog's called Null. He isn't equal to anybody. [beat] Not even himself.",
+      "do": [
+        { "at": 0.2, "kind": "dog", "dur": 3.4 }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "lt",
+      "text": "Just One More JOIN. Every query is real SQL. Free, in your browser.",
+      "do": [
+        { "at": 0, "end": true }
+      ],
+      "hold": 0.7
+    }
+  ]
+}

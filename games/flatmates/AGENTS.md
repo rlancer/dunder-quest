@@ -10,7 +10,7 @@ Read the root [AGENTS.md](../../AGENTS.md) first: how to finish a change (PR, au
 | Page | `/flatmates/` |
 | Game | `/flatmates/play/` |
 | Checks | `bash games/flatmates/tests/check.sh` (CI's `check (flatmates)`) |
-| Shorts | `shorts/flatmates-*` |
+| Shorts | `content/shorts/flatmates/` (named `flatmates-*`) |
 
 ## What it is, and its rules
 

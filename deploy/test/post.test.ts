@@ -45,7 +45,7 @@ describe("a post", () => {
   });
 
   test("a file that isn't a post says which file and why", () => {
-    expect(() => readPost("prince.md", FILE)).toThrow("site/blog/prince.md");
+    expect(() => readPost("prince.md", FILE)).toThrow("content/blog/prince.md");
     expect(() => readPost("2026-11-13-prince.md", "No front matter")).toThrow("front matter");
     expect(() => readPost("2026-11-13-prince.md", FILE.replace("kind: news", "kind: gossip"))).toThrow("kind must be one of");
     expect(() => readPost("2026-11-13-prince.md", FILE.replace("summary: A palace platformer that teaches Git.\n", ""))).toThrow("summary");
@@ -108,8 +108,8 @@ describe("a post", () => {
   });
 });
 
-describe("the blog's own posts (site/blog)", () => {
-  const dir = join(import.meta.dir, "..", "..", "site", "blog");
+describe("the blog's own posts (content/blog)", () => {
+  const dir = join(import.meta.dir, "..", "..", "content", "blog");
   const posts = readdirSync(dir).filter((f) => f.endsWith(".md")).sort().map((f) => readPost(f, readFileSync(join(dir, f), "utf8")));
 
   test("every one reads, and has a summary short enough for a card", () => {

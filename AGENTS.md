@@ -20,7 +20,7 @@ For anything done in a browser (LinkedIn, YouTube Studio, checking the site), us
 
 ## Where things are
 
-See [README.md](README.md) for the folders. The site is built by `site/build.ts`, from a module per page in `site/pages/` (each game's page, stylesheet and playthings together in `site/pages/<game>/`) and what they share in `site/lib.ts`. Each game is its own Godot project in `games/<game>/`, with its own art and trailer tools under `tools/`, run from that game's folder, and its settings for the site in `games/<game>/game.json` (its levels, quiz, trailer ID, home-page card and certificate; `site/static/social/games.ts` imports them all). `bun scripts/check_games.ts` says if any game is missing a piece.
+See [README.md](README.md) for the folders. The site is built by `site/build.ts`, from a module per page in `site/pages/` (each game's page, stylesheet and playthings together in `site/pages/<game>/`) and what they share in `site/lib.ts`. Each game is its own Godot project in `games/<game>/`, with its own art and trailer tools under `tools/`, run from that game's folder, and its settings for the site in `games/<game>/game.json` (its levels, quiz, trailer ID, home-page card and certificate; `site/static/social/games.ts` imports them all). What's published besides the games is in `content/`: the blog's posts, the quizzes and the Shorts (a folder per game). `bun scripts/check_games.ts` says if any game or Short is missing a piece, and `bun scripts/status.ts` says where every game and Short stands.
 
 **Before working on a game** (its folder, its page, its quiz, its Shorts or its trailer), read its own `AGENTS.md`. Claude Code loads it by itself when you work inside the game's folder (through the `CLAUDE.md` beside it), but not when you edit the game's page in `site/`, so open it then.
 
@@ -57,7 +57,7 @@ Each file is a list of decisions made with Rob, with when and why. Read the one 
 - [The social layer](docs/decisions/social-layer.md): no sign-up, ever; the three places with fixed names; feedback to a private inbox.
 - [The Dunder Club and the blog](docs/decisions/club-and-blog.md): the email list, its newsletter is the blog, everything on the blog is true, no blooper reels.
 - [Quizzes](docs/decisions/quizzes.md): one per game at /quiz/, every answer run in the real tool.
-- [YouTube Shorts](docs/decisions/shorts.md): quick lessons that market the games, public by default; the steps are in [shorts/README.md](shorts/README.md).
+- [YouTube Shorts](docs/decisions/shorts.md): quick lessons that market the games, public by default; the steps are in [content/shorts/README.md](content/shorts/README.md).
 - [Trailers and the YouTube channel](docs/decisions/youtube.md): YouTube-first, one channel.
 - [Licence](docs/decisions/licence.md): the code is MIT, the games' content isn't.
 - [Games that were dropped](docs/decisions/dropped-games.md): Mission Silicon.
@@ -68,7 +68,7 @@ Each file is a list of decisions made with Rob, with when and why. Read the one 
 - [Making a trailer, and keeping it](docs/playbooks/trailer.md): the masters and the cue are git-ignored and can't be made again, so copy them out.
 - [Uploading a trailer to YouTube](docs/playbooks/youtube-upload.md): through the YouTube Data API, or in Rob's Chrome.
 - [Drafting a LinkedIn post with a video](docs/playbooks/linkedin.md): never press Post without Rob.
-- [Making a Short](shorts/README.md).
+- [Making a Short](content/shorts/README.md).
 
 ## Why it's a learning game
 

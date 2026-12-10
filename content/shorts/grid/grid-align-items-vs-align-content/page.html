@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: align-items vs align-content</title>
+<!--
+  One frame of the Short, drawn by `render(t)` from the timeline that
+  content/shorts/render.ts works out (window.TL). The larder and its six crates are
+  real elements, and the declarations on the stylesheet card are the CSS that
+  decides their layout: what the frame shows is where Chrome put them. The
+  page's own scaffolding (where the larder sits on the plan, the scale, the
+  crates' label font and the paint) never changes a declaration on the card;
+  the larder is positioned absolutely and the scale is a transform.
+
+  The stamps' claims come from Chrome's boxes:
+    packed        two or more rows, the first against the back wall, each row
+                  straight after the last, every crate its own height (30px)
+    contentWorks  the card's align-content changes something: a hidden copy of
+                  the larder without it is laid out too, and the boxes compared
+    atTop         every crate against the back wall at its own height, inside
+-->
+<style>
+  @font-face { font-family: "Josefin"; src: url("../../../../games/grid/assets/fonts/JosefinSans.ttf"); font-weight: 100 900; }
+  @font-face { font-family: "Pixelify"; src: url("../../../../games/grid/assets/fonts/PixelifySans.ttf"); font-weight: 400 700; }
+  @font-face { font-family: "VT323"; src: url("../../../../games/grid/assets/fonts/VT323.ttf"); }
+  :root {
+    --ink: #141a26; --paper: #f5f2e8; --cream: #fdf8e6; --blue: #1c3d6e; --blue-dark: #0f1f3a;
+    --blue-light: #85b3e6; --blue-pale: #d1e3f5; --slate: #383f4d; --concrete: #9e9e99;
+    --orange: #f58020; --orange-light: #ffbd66; --green: #338c52; --green-light: #8ce099;
+    --red: #b83830; --red-light: #fa806b; --dim: #787f8c; --crate: #c08a4a; --crate-dark: #6e4a1c;
+  }
+  * { box-sizing: content-box; margin: 0; padding: 0;
+      font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { position: relative; font-family: "Pixelify", sans-serif; color: var(--cream); }
+  .layer { position: absolute; inset: 0; }
+  .pixel { image-rendering: pixelated; }
+  #bg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-50%); }
+  #shade { background: linear-gradient(180deg, rgba(8, 12, 22, .74) 0%, rgba(8, 12, 22, .5) 40%, rgba(8, 12, 22, .78) 100%); }
+
+  /* The hook: on screen from the first frame to the last. Code words in the code font. */
+  #title { position: absolute; left: 0; right: 0; top: 62px; text-align: center; text-shadow: 0 6px 0 rgba(0, 0, 0, .55); }
+  #title .code { font-family: "VT323"; font-size: 128px; line-height: 104px; }
+  #title .a { color: var(--cream); }
+  #title .vs { font-family: "Josefin"; font-weight: 700; font-size: 64px; color: var(--cream); margin-right: 18px; }
+  #title .b { color: var(--orange); }
+  #title .site { font-family: "Pixelify"; font-size: 30px; color: var(--orange-light); margin-top: 10px; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
+
+  .panel { position: absolute; border: 4px solid var(--blue-dark); box-shadow: 0 10px 0 rgba(0, 0, 0, .45); }
+  .panel .head { height: 50px; line-height: 52px; padding: 0 18px; font-size: 30px; display: flex; justify-content: space-between; }
+  #plan { left: 36px; top: 350px; width: 896px; height: 524px; background: var(--blue); }
+  #plan .head { background: var(--blue-dark); color: var(--cream); }
+  #plan .head .note { color: var(--blue-light); font-size: 24px; }
+  #body { position: absolute; left: 0; top: 50px; width: 896px; height: 474px; overflow: hidden; }
+  /* Scaled by a transform, so Chrome lays the larder out at its own size. */
+  #stage { position: absolute; left: 0; top: 0; width: 346px; height: 182px; transform-origin: 0 0; }
+  .room { position: absolute; background-color: var(--blue-pale);
+          background-image: linear-gradient(var(--blue-light) .4px, transparent .4px), linear-gradient(90deg, var(--blue-light) .4px, transparent .4px);
+          background-size: 10px 10px; outline: 2.4px solid var(--concrete); }
+  #larder { box-shadow: 0 -3px 0 var(--slate); }
+  #probe { visibility: hidden; }
+  /* The crates: paint and a line of text, no border, padding or margin. */
+  .crate { line-height: 30px; font-family: "Pixelify"; font-size: 13px; text-align: center; color: var(--cream); white-space: nowrap;
+           background: linear-gradient(180deg, transparent 48%, rgba(0, 0, 0, .14) 48%, rgba(0, 0, 0, .14) 52%, transparent 52%), var(--crate);
+           box-shadow: inset 0 0 0 1.4px var(--crate-dark), inset 0 0 0 3px rgba(255, 222, 160, .25);
+           text-shadow: .7px .7px 0 #1a0e04, -.5px -.5px 0 #1a0e04; }
+  #label { position: absolute; font-family: "VT323"; font-size: 12px; color: var(--blue-light); white-space: nowrap; display: flex; justify-content: space-between; }
+
+  #stamp { position: absolute; width: 300px; font-family: "Josefin"; font-weight: 700; font-size: 58px; line-height: 60px; padding: 12px 10px; text-align: center;
+           border: 9px solid; border-radius: 14px; transform-origin: 50% 50%; background: rgba(253, 248, 230, .94); }
+  #stamp.ok { color: var(--green); border-color: var(--green); }
+  #stamp.bad { color: var(--red); border-color: var(--red); }
+
+  #sheet { left: 36px; top: 892px; height: 430px; background: var(--paper); border-color: #6b2620; }
+  #sheet .head { background: var(--red); color: var(--cream); }
+  #code { padding: 14px 24px; font-family: "VT323"; font-size: 62px; line-height: 51px; color: var(--ink); white-space: pre; }
+  #code .dim { color: var(--dim); }
+  #code .new { color: var(--green); }
+  #code .gone { color: var(--red); text-decoration: line-through; text-decoration-thickness: 4px; }
+
+  #talk { left: 36px; top: 1380px; width: 884px; height: 196px; background: rgba(15, 31, 58, .94); border-color: #000; }
+  #face { position: absolute; left: 12px; top: 12px; width: 172px; height: 172px; background: var(--slate); }
+  #face img { width: 172px; height: 172px; }
+  #name { position: absolute; left: 0; top: -44px; height: 40px; line-height: 42px; padding: 0 14px; background: var(--orange); color: var(--ink);
+          font-size: 28px; border: 4px solid #000; border-bottom: none; }
+  #words { position: absolute; left: 206px; top: 14px; right: 18px; bottom: 14px; display: flex; align-items: center;
+           font-family: "Josefin"; font-weight: 700; font-size: 48px; line-height: 54px; color: #fff; }
+  #words .c { font-family: "VT323"; font-weight: 400; font-size: 58px; }
+  #words .w.now { color: var(--orange-light); }
+  #words .w.later { visibility: hidden; }
+
+  #end { opacity: 0; }
+  #endbg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-62%); }
+  #endshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 12, 22, .2) 0%, rgba(8, 12, 22, .55) 45%, rgba(8, 12, 22, .9) 100%); }
+  #endtext { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-family: "Josefin"; font-weight: 700;
+             text-shadow: 0 8px 0 rgba(0, 0, 0, .55); line-height: .9; }
+  #endtext .grid { font-size: 210px; color: var(--orange); }
+  #endtext .designs { font-size: 150px; color: var(--cream); }
+  #endtext .tag { font-family: "Pixelify"; font-weight: 400; font-size: 46px; line-height: 64px; margin: 48px auto 0; width: 820px;
+                  background: rgba(20, 26, 38, .86); padding: 18px 20px; text-shadow: none; }
+  #endtext .url { display: inline-block; font-family: "Pixelify"; font-size: 60px; color: var(--ink); background: var(--orange);
+                  padding: 14px 34px; margin-top: 40px; text-shadow: none; border: 5px solid #000; }
+</style>
+</head>
+<body>
+  <img id="bg" class="pixel" alt="">
+  <div id="shade" class="layer"></div>
+
+  <div id="title"><div class="code a">align-items</div><div class="code"><span class="vs">vs</span><span class="b">align-content</span></div><div class="site"></div></div>
+
+  <div id="plan" class="panel">
+    <div class="head"><span>THE PLAN</span><span class="note">laid out live by a real browser</span></div>
+    <div id="body">
+      <div id="stage">
+        <div id="larder" class="room"></div>
+        <div id="probe" class="room"></div>
+        <div id="label"><span></span><span>back wall</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sheet" class="panel"><div class="head"><span>STYLESHEET</span></div><div id="code"></div></div>
+
+  <div id="talk" class="panel"><div id="name"></div><div id="face"><img class="pixel" alt=""></div><div id="words"></div></div>
+
+  <div id="stamp"></div>
+
+  <div id="end" class="layer">
+    <img id="endbg" class="pixel" alt="">
+    <div id="endshade"></div>
+    <div id="endtext">
+      <div class="grid">GRID</div><div class="designs">DESIGNS</div>
+      <div class="tag"></div>
+      <div class="url"></div>
+    </div>
+  </div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const SCALE = 2.6;             // css px of the larder -> px of the frame
+const ROOM_X = 8, ROOM_Y = 14; // where the larder sits on the plan, in its own px
+const LOOP = 0.4;              // the last moments fade back to the first frame, so the Short loops
+const EPS = 1 / 32;            // Chrome lays boxes out in 64ths of a pixel
+const CRATE_H = 30;            // a crate's own height: its line of text
+const STAMP_X = 745;           // the stamps sit right of the larder, over nothing
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+
+let TL = null, RULES = [];
+function setup(tl) {
+  TL = tl;
+  RULES = [{ sel: "." + tl.room.name, css: tl.room.css }, { sel: "." + tl.item.name, css: tl.item.css }];
+  $("stage").style.transform = `scale(${SCALE})`;
+  $("bg").src = tl.background;
+  $("endbg").src = tl.endBackground;
+  $("title").querySelector(".site").textContent = tl.url;
+  $("end").querySelector(".tag").textContent = tl.tagline;
+  $("end").querySelector(".url").textContent = tl.url;
+  const crates = tl.item.labels.map((l) => `<div class="crate">${l}</div>`).join("");
+  $("larder").innerHTML = crates;
+  $("probe").innerHTML = crates;
+  $("label").firstChild.textContent = "." + tl.room.name;
+  return Promise.all([document.fonts.load('13px "Pixelify"'), document.fonts.load('700 58px "Josefin"'), document.fonts.load('62px "VT323"'),
+                      document.fonts.load('700 48px "Josefin"')])
+    .then(() => document.fonts.ready)
+    .then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))))
+    .then(() => {
+      // The card sized to its widest line (measured in the loaded font).
+      const probe = document.createElement("span");
+      probe.style.cssText = 'font-family: "VT323"; font-size: 62px; white-space: pre; position: absolute; visibility: hidden';
+      probe.textContent = "  align-content: flex-start;";
+      document.body.appendChild(probe);
+      $("sheet").style.width = Math.ceil(probe.getBoundingClientRect().width + 48 + 20) + "px";
+      probe.remove();
+    });
+}
+
+// The stylesheet as it stands at time `at`.
+function sheetAt(at) {
+  const rules = Object.fromEntries(RULES.map((r) => [r.sel, r.css.map((c) => ({ css: c, born: -1 }))]));
+  for (const a of TL.actions) {
+    if (a.t > at) break;
+    const list = rules[a.rule];
+    if (a.kind === "add") list.push({ css: a.css, born: a.t });
+    if (a.kind === "drop") { const d = list.find((x) => x.css === a.css && x.died === undefined); if (d) d.died = a.t; }
+    if (a.kind === "swap") { const d = list.find((x) => x.css === a.css && x.died === undefined); if (d) { d.css = a.to; d.born = a.t; } }
+  }
+  return rules;
+}
+const live = (list) => list.filter((d) => d.died === undefined).map((d) => d.css + ";").join(" ");
+
+// Code words in captions go in the code font: anything with a hyphen or a colon, and CSS's own keywords.
+const CODE = new Set(["normal", "stretch", "nowrap", "wrap"]);
+const isCode = (w) => { const core = w.replace(/[.,!?;]+$/, ""); return /[-:]/.test(core) || CODE.has(core.replace(/:$/, "")); };
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+  const rules = sheetAt(at);
+  const W = TL.room.w, H = TL.room.h;
+
+  // Lay the larder out with the card's rules; the probe is the same larder without its align-content.
+  const roomCss = live(rules["." + TL.room.name]);
+  const place = `left:${ROOM_X}px;top:${ROOM_Y}px;width:${W}px;height:${H}px;`;
+  $("larder").style.cssText = place + roomCss;
+  $("probe").style.cssText = place + roomCss.split(";").filter((d) => !/^\s*align-content\s*:/.test(d)).join(";");
+  const crateCss = live(rules["." + TL.item.name]);
+  for (const c of document.querySelectorAll(".crate")) c.style.cssText = crateCss;
+  const ls = $("label").style;
+  ls.left = ROOM_X + "px"; ls.top = ROOM_Y - 13 + "px"; ls.width = W + "px";
+
+  // What Chrome did.
+  const boxes = (id) => [...$(id).children].map((el) => {
+    const r = el.getBoundingClientRect();
+    return { l: r.left / SCALE, t: r.top / SCALE, r: r.right / SCALE, b: r.bottom / SCALE, w: r.width / SCALE, h: r.height / SCALE };
+  });
+  const rr = $("larder").getBoundingClientRect();
+  const room = { l: rr.left / SCALE, t: rr.top / SCALE, r: rr.right / SCALE, b: rr.bottom / SCALE };
+  const crates = boxes("larder");
+  const rel = (bs, origin) => bs.map((b) => ({ x: b.l - origin.l, y: b.t - origin.t, w: b.w, h: b.h }));
+  const pr = $("probe").getBoundingClientRect();
+  const mine = rel(crates, room), without = rel(boxes("probe"), { l: pr.left / SCALE, t: pr.top / SCALE });
+  const contentWorks = mine.some((b, i) => ["x", "y", "w", "h"].some((k) => Math.abs(b[k] - without[i][k]) > EPS));
+  const inside = crates.every((c) => c.l >= room.l - EPS && c.r <= room.r + EPS && c.t >= room.t - EPS && c.b <= room.b + EPS);
+  const ownHeight = crates.every((c) => Math.abs(c.h - CRATE_H) <= EPS);
+  const rows = [];
+  for (const c of crates) { const row = rows.find((r) => Math.abs(r.t - c.t) <= EPS); if (row) row.items.push(c); else rows.push({ t: c.t, items: [c] }); }
+  rows.sort((a, b) => a.t - b.t);
+  rows.forEach((r) => { r.b = Math.max(...r.items.map((c) => c.b)); });
+  const packed = rows.length >= 2 && ownHeight && inside && Math.abs(rows[0].t - room.t) <= EPS &&
+    rows.every((r, i) => i === 0 || Math.abs(r.t - rows[i - 1].b) <= EPS);
+  const atTop = ownHeight && inside && crates.every((c) => Math.abs(c.t - room.t) <= EPS);
+  // A crate's label must stay on the crate.
+  for (const el of $("larder").children) {
+    const range = document.createRange(); range.selectNodeContents(el);
+    const ink = range.getBoundingClientRect(), box = el.getBoundingClientRect();
+    if (ink.left < box.left - 0.5 || ink.right > box.right + 0.5) throw new Error(`a crate's label leaves the crate at ${t}`);
+  }
+
+  // The stylesheet card.
+  const lines = [];
+  const decl = (d) => {
+    const cls = d.died !== undefined ? "gone" : (d.born >= 0 && at - d.born < 2.2 ? "new" : (d.born < 0 ? "dim" : ""));
+    return `<span class="${cls}">${d.css};</span>`;
+  };
+  for (const r of RULES) {
+    const shown = rules[r.sel].filter((d) => d.died === undefined || at - d.died < 0.45);
+    if (shown.length <= 1) lines.push(`${r.sel} { ${shown.map(decl).join("")} }`);
+    else { lines.push(`${r.sel} {`); for (const d of shown) lines.push("  " + decl(d)); lines.push("}"); }
+  }
+  $("code").innerHTML = lines.join("\n");
+  const sheet = $("sheet").getBoundingClientRect();
+  const cr = document.createRange(); cr.selectNodeContents($("code")); const ink = cr.getBoundingClientRect();
+  if (ink.right > sheet.right - 12 || ink.bottom > sheet.bottom - 8 || sheet.right > 940) throw new Error(`code leaves its card at ${t}: ${JSON.stringify(ink)}`);
+
+  // Who's talking, and the words so far.
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= at) beat = b;
+  $("face").querySelector("img").src = TL.cast[beat.who].sprite;
+  $("name").textContent = TL.cast[beat.who].name;
+  let sentence = beat.sentences[0];
+  for (const s of beat.sentences) if (s.start <= at) sentence = s;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  $("words").innerHTML = "<div>" + sentence.words.map((w, i) =>
+    `<span class="w${isCode(w.text) ? " c" : ""} ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${w.text}</span>`).join(" ") + "</div>";
+  const words = $("words").getBoundingClientRect(), wd = $("words").firstChild.getBoundingClientRect();
+  if (wd.top < words.top - 1 || wd.bottom > words.bottom + 1 || wd.right > words.right + 1) throw new Error(`caption leaves its panel at ${t}: "${sentence.words.map((w) => w.text).join(" ")}"`);
+  for (const id of ["title", "plan", "talk"]) {
+    const el = id === "title" ? $("title").firstChild : $(id);
+    if (el.getBoundingClientRect().right > (id === "title" ? 1080 : 940)) throw new Error(`${id} passes the buttons at ${t}`);
+  }
+
+  // The inspector's stamp, right of the larder.
+  const st = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 1.7) stamp = a;
+  if (stamp) {
+    const p = (at - stamp.t);
+    const s = p < 0.12 ? 2.2 - 1.2 * (p / 0.12) : 1;
+    const fade = p > 1.45 ? 1 - (p - 1.45) / 0.25 : 1;
+    st.textContent = (stamp.ok ? "✓\u00a0" : "✗\u00a0") + stamp.text;
+    st.className = stamp.ok ? "ok" : "bad";
+    st.style.opacity = fade;
+    st.style.left = STAMP_X + "px"; st.style.top = (stamp.y ?? 640) + "px";
+    st.style.transform = `translate(-50%, -50%) rotate(-6deg) scale(${s})`;
+    if (s === 1) {
+      const sb = st.getBoundingClientRect(), lb = $("larder").getBoundingClientRect();
+      if (sb.right > 940 || sb.left < lb.right + 4) throw new Error(`stamp "${stamp.text}" covers the larder or the buttons at ${t}`);
+    }
+  } else st.style.opacity = 0;
+
+  // The end card, and its fade back to the first frame.
+  const endA = TL.actions.find((a) => a.kind === "end");
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.35) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  $("end").style.transform = `translateY(${(1 - e) * 60}px)`;
+  if (looping) $("end").style.transform = "none";
+
+  return { rows: rows.map((r) => [r.t - room.t, r.b - room.t, r.items.length]), crates: mine, packed, contentWorks, atTop, inside, ownHeight };
+}
+</script>
+</body>
+</html>

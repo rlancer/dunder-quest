@@ -10,7 +10,7 @@ Read the root [AGENTS.md](../../AGENTS.md) first: how to finish a change (PR, au
 | Page | `/dunder-quest/` |
 | Game | `/play/` |
 | Checks | `bash games/dunder-quest/tests/check.sh` (CI's `check (dunder-quest)`) |
-| Shorts | `shorts/dq-*` |
+| Shorts | `content/shorts/dunder-quest/` (named `dq-*`) |
 
 ## What it is, and its rules
 

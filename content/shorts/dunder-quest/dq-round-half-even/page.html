@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: Python round(2.5) gives 2</title>
+<!--
+  One frame of the Short, drawn by `render(t)` from the timeline that
+  content/shorts/render.ts works out (window.TL). The code and the console are read
+  from short.json (code, runs), which verify.ts runs through the real python3
+  before a frame is drawn, so the console only ever shows what Python
+  printed. The panel under the console is short.json's `probes`: for each
+  half x, what round(x) gives (the trap) or what quantize with ROUND_HALF_UP
+  gives for Decimal(x) (the fix), each row run through python3 by verify.ts
+  too. It stays a "?" until Tom shows it (a `show` action), and goes back to
+  one when the code changes.
+
+  render(t) returns `halfUp`: whether the console, for the code on screen, has
+  printed "3" for the rounded share, and the panel on screen, fully shown, is
+  ROUND_HALF_UP's with 2.5 giving 3; the stamps are checked against it. It throws if any text leaves its panel or passes x = 940 (YouTube's
+  buttons), or if a stamp covers any code, console or panel text.
+
+  The art, the music and the effects are Dunder Quest's own: the wood's three
+  parallax layers, the squire and Tom the Enchanter's duel sprite. The code is
+  in the game's VT323; captions, name tabs, stamps and the hook's words are in
+  Libre Franklin (OFL, from Curb's fonts), which doesn't misread B, C, G, 5 or 2.
+-->
+<style>
+  * { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; }
+  @font-face { font-family: "Pixelify"; src: url("../../../../games/dunder-quest/assets/fonts/PixelifySans.ttf"); font-weight: 400 700; }
+  @font-face { font-family: "VT323"; src: url("../../../../games/dunder-quest/assets/fonts/VT323.ttf"); }
+  @font-face { font-family: "Franklin"; src: url("../../../../games/curb/assets/fonts/LibreFranklin.ttf"); font-weight: 100 900; }
+  :root {
+    --ink: #15122a; --gold: #f2b544; --gold-light: #ffd98a; --cream: #f6ecd2; --parch: #f1e3bf; --parch-dark: #6b4a22;
+    --night: #1d1838; --dim: #8a7f9e; --green: #2f8a4c; --green-light: #8fe09f; --red: #b8352c; --red-light: #ff8a74;
+    --kw: #9a3b8c; --str: #2f7a3c; --fn: #1d4f8a; --num: #b0561c;
+    --sack: #8a5a2b; --sack-dark: #4a2e12;
+  }
+  * { box-sizing: content-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { position: relative; font-family: "Pixelify", sans-serif; color: var(--cream); }
+  .layer { position: absolute; inset: 0; }
+  .pixel { image-rendering: pixelated; }
+  .bg { position: absolute; height: 1920px; left: 50%; top: 0; }
+  #shade { background: linear-gradient(180deg, rgba(12, 8, 28, .66) 0%, rgba(12, 8, 28, .5) 40%, rgba(12, 8, 28, .82) 100%); }
+  .dg { font-family: "VT323"; font-weight: 400; }
+
+  /* The hook: on screen from the first frame to the last, centred over the panels. */
+  #title { position: absolute; left: 36px; width: 884px; top: 40px; text-align: center; font-weight: 700; line-height: 1;
+           text-shadow: 0 6px 0 rgba(0, 0, 0, .6); }
+  #title .small { font-family: "Franklin"; font-weight: 800; font-size: 54px; color: var(--cream); letter-spacing: 1px; }
+  #title .big { margin: 10px 0 8px; }
+  #title .big .dg { font-size: 128px; line-height: 104px; color: var(--gold); }
+  #title .small .dg { font-family: "VT323"; font-weight: 400; font-size: 78px; line-height: 54px; color: var(--ink); background: var(--gold); padding: 0 12px; border-radius: 6px; text-shadow: none; display: inline-block; vertical-align: -4px; }
+  #title .site { font-family: "Franklin"; font-size: 30px; font-weight: 600; color: var(--gold-light); margin-top: 10px; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
+  #title span.t { display: inline-block; }
+
+  .panel { position: absolute; border: 4px solid #000; box-shadow: 0 10px 0 rgba(0, 0, 0, .45); }
+  .panel .head { height: 50px; line-height: 52px; padding: 0 18px; font-family: "Franklin"; font-weight: 700; font-size: 28px; display: flex; justify-content: space-between; }
+
+  #scroll { left: 36px; width: 884px; background: var(--parch); border-color: #3a2610; }
+  #scroll .head { background: var(--parch-dark); color: var(--cream); }
+  #scroll .head .note { color: var(--gold-light); font-size: 24px; }
+  #code { padding: 12px 22px; font-family: "VT323"; color: var(--ink); white-space: pre; }
+  #code .ln { display: block; border-radius: 6px; margin: 0 -12px; padding: 0 12px; }
+  #code .ln.new { background: rgba(47, 138, 76, .22); box-shadow: inset 6px 0 0 var(--green); }
+  #code .kw { color: var(--kw); }
+  #code .fn { color: var(--fn); }
+  #code .str { color: var(--str); }
+  #code .mark { background: rgba(242, 181, 68, .8); border-radius: 4px; box-shadow: 0 0 0 4px rgba(242, 181, 68, .8); }
+
+  #console { left: 36px; width: 884px; background: var(--night); border-color: #000; }
+  #console .head { background: #0b0918; color: var(--gold); }
+  #console .head .note { color: var(--dim); font-size: 24px; }
+  #out { padding: 12px 22px; font-family: "VT323"; color: var(--cream); white-space: pre; }
+  #out .ln { display: block; }
+  #out .cmd { color: var(--gold); }
+  #out .fresh { color: var(--gold-light); }
+  #out .cursor { display: inline-block; width: 0.5em; height: 0.8em; background: var(--cream); vertical-align: -0.1em; }
+
+  /* The panel: a half per row, and what the heading's rounding gives for it. The stamp's corner beyond. */
+  #names { left: 36px; width: 884px; height: 300px; background: rgba(29, 24, 56, .96); border-color: #000; }
+  #names .head { background: #0b0918; color: var(--gold); }
+  #nameshead { font-family: "Franklin"; font-weight: 700; font-size: 28px; }
+  #nameshead .dg { font-family: "VT323"; font-weight: 400; font-size: 40px; color: var(--gold-light); }
+  #board { position: absolute; left: 0; top: 54px; width: 876px; height: 242px; }
+  .row { position: absolute; left: 18px; display: flex; align-items: center; gap: 18px; }
+  .val { font-family: "VT323"; font-size: 46px; line-height: 50px; height: 50px; padding: 0 12px; background: var(--cream); color: var(--ink);
+         border: 3px solid #000; white-space: pre; width: 110px; text-align: center; }
+  .ans { font-family: "VT323"; font-size: 46px; line-height: 50px; height: 50px; padding: 0 12px; border: 3px solid #000; white-space: pre; width: 100px; text-align: center; }
+  .ans { background: var(--gold-light); color: var(--ink); }
+  .row.hot .ans.bad { background: var(--red-light); }
+  .row.hot .ans.good { background: var(--green-light); }
+  .arrow { width: 40px; height: 6px; background: var(--gold); position: relative; }
+  .arrow::after { content: ""; position: absolute; right: -6px; top: -9px; border-left: 16px solid var(--gold); border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+  .row.hot .val, .row.hot .ans { box-shadow: 0 0 0 5px var(--gold); }
+  #unknown { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center;
+             font-family: "VT323"; font-size: 150px; color: rgba(246, 236, 210, .3); }
+
+  #stamp { position: absolute; font-family: "Franklin"; font-weight: 900; font-size: 50px; line-height: 60px; padding: 8px 16px; text-align: center;
+           border: 10px solid; border-radius: 16px; white-space: pre; transform-origin: 50% 50%; background: rgba(246, 236, 210, .97); }
+  #stamp .dg { font-family: "VT323"; font-weight: 400; font-size: 76px; line-height: 54px; padding: 0 10px; border-radius: 6px; color: var(--cream);
+               display: inline-block; vertical-align: -2px; }
+  #stamp.bad .dg { background: var(--red); }
+  #stamp.ok .dg { background: var(--green); }
+  #stamp.ok { color: var(--green); border-color: var(--green); }
+  #stamp.bad { color: var(--red); border-color: var(--red); }
+
+  #talk { left: 36px; top: 1372px; width: 884px; height: 196px; background: rgba(21, 18, 42, .95); border-color: #000; }
+  #face { position: absolute; left: 12px; top: 12px; width: 172px; height: 172px; background: #3a3358; overflow: hidden; }
+  #sprite { position: absolute; image-rendering: pixelated; background-repeat: no-repeat; }
+  #name { position: absolute; left: 0; top: -44px; height: 40px; line-height: 42px; padding: 0 14px; background: var(--gold); color: var(--ink);
+          font-family: "Franklin"; font-weight: 800; font-size: 26px; border: 4px solid #000; border-bottom: none; }
+  #words { position: absolute; left: 206px; top: 10px; right: 18px; bottom: 10px; display: flex; align-items: center; overflow: hidden;
+           font-family: "Franklin"; font-weight: 700; font-size: 46px; line-height: 60px; color: #fff; }
+  #words .dg { font-family: "VT323"; font-weight: 400; font-size: 60px; background: rgba(242, 181, 68, .22); border-radius: 6px; padding: 0 6px; box-shadow: inset 0 0 0 2px rgba(242, 181, 68, .5); }
+  #words .w.now, #words .w.now .dg { color: var(--gold-light); }
+  #words .w.later { visibility: hidden; }
+
+  #end { opacity: 0; }
+  #endbg { position: absolute; height: 1920px; left: 0; top: 0; transform: translateX(-300px); }
+  #endshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 8, 28, .25) 0%, rgba(12, 8, 28, .55) 45%, rgba(12, 8, 28, .9) 100%); }
+  #endtext { position: absolute; left: 36px; width: 884px; top: 260px; text-align: center; font-weight: 700; text-shadow: 0 8px 0 rgba(0, 0, 0, .6); line-height: .95; }
+  #endtext .dunder { font-size: 200px; color: var(--gold); }
+  #endtext .quest { font-size: 200px; color: var(--cream); }
+  #endtext .tag2 { font-family: "Franklin"; font-weight: 600; font-size: 46px; line-height: 62px; margin: 48px auto 0; width: 800px;
+                  background: rgba(21, 18, 42, .86); padding: 18px 20px; text-shadow: none; }
+  #endtext .url { display: inline-block; font-family: "Franklin"; font-weight: 800; font-size: 44px; color: var(--ink); background: var(--gold);
+                  padding: 14px 30px; margin-top: 40px; text-shadow: none; border: 5px solid #000; }
+</style>
+</head>
+<body>
+  <img id="bg0" class="bg pixel" alt="">
+  <img id="bg1" class="bg pixel" alt="">
+  <img id="bg2" class="bg pixel" alt="">
+  <div id="shade" class="layer"></div>
+
+  <div id="title">
+    <div class="small"><span class="t">PYTHON: WHY IS</span></div>
+    <div class="big"><span class="t dg">round(2.5)</span></div>
+    <div class="small"><span class="t"><span class="dg">2</span> AND NOT <span class="dg">3</span>?!</span></div>
+    <div class="site"><span class="t" id="site"></span></div>
+  </div>
+
+  <div id="scroll" class="panel"><div class="head"><span id="fname"></span><span class="note">splitting the coins</span></div><div id="code"></div></div>
+
+  <div id="console" class="panel"><div class="head"><span>CONSOLE</span><span class="note">real python3</span></div><div id="out"></div></div>
+
+  <div id="names" class="panel"><div class="head"><span id="nameshead"></span></div>
+    <div id="board"></div>
+  </div>
+
+  <div id="talk" class="panel"><div id="name"></div><div id="face"><div id="sprite"></div></div><div id="words"></div></div>
+
+  <div id="stamp"></div>
+
+  <div id="end" class="layer">
+    <img id="endbg" class="pixel" alt="">
+    <div id="endshade"></div>
+    <div id="endtext">
+      <div class="dunder">DUNDER</div><div class="quest">QUEST</div>
+      <div class="tag2"></div>
+      <div class="url"></div>
+    </div>
+  </div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LOOP = 0.4;            // the last moments fade back to the first frame, so the Short loops
+const SAFE_RIGHT = 940;      // YouTube's buttons are to the right of this
+const FREE_LEFT = 440;       // the stamp's corner of the panel starts here (the rows must end before it)
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+let TL = null, S = null, CODE_FS = {}, CODE_LH = 62, OUT_FS = 60, OUT_LH = 62;
+const faces = {};
+
+function fitFont(lines, width) {
+  const c = document.createElement("canvas").getContext("2d");
+  c.font = '100px "VT323"';
+  const widest = Math.max(...lines.map((l) => c.measureText(l).width));
+  return Math.floor((width / widest) * 100);
+}
+
+function setup(tl) {
+  TL = tl; S = tl.short;
+  $("bg0").src = tl.background;
+  S.layers.forEach((p, i) => { $("bg" + (i + 1)).src = "../../../../" + p; });
+  $("endbg").src = tl.endBackground;
+  $("site").textContent = tl.url;
+  $("end").querySelector(".tag2").textContent = tl.tagline;
+  $("end").querySelector(".url").textContent = tl.url;
+  $("fname").textContent = S.file;
+  for (const [who, c] of Object.entries(tl.cast)) { const i = new Image(); i.src = c.sprite; faces[who] = i; }
+  return Promise.all([document.fonts.load('100px "VT323"'), document.fonts.load('700 50px "Pixelify"'),
+                      document.fonts.load('700 46px "Franklin"'), document.fonts.load('900 50px "Franklin"'), document.fonts.load('800 54px "Franklin"')])
+    .then(() => document.fonts.ready)
+    .then(() => Promise.all([...document.images, ...Object.values(faces)].map((i) => i.decode().catch(() => null))))
+    .then(() => {
+      const inner = 884 - 44 - 8;
+      const codeLines = Math.max(...Object.values(S.code).map((c) => c.length));
+      const outLines = 1 + Math.max(...Object.values(S.runs).map((r) => r.length));
+      const titleBottom = $("title").getBoundingClientRect().bottom;
+      const scrollTop = Math.ceil(titleBottom) + 26, panelH = 300 + 8, nameTop = 1372 - 44;
+      const room = nameTop - 12 - panelH - 26 - 26 - scrollTop - 2 * (50 + 24 + 8);
+      const lh = Math.floor(room / (codeLines + outLines));
+      // Each version's code as big as its card allows: the card is sized for the longest version,
+      // so a shorter one gets taller lines, never wider than the card.
+      for (const [v, c] of Object.entries(S.code)) CODE_FS[v] = Math.min(96, Math.floor(lh * codeLines / c.length), fitFont(c, inner));
+      OUT_FS = Math.min(84, lh, fitFont([...Object.values(S.runs).flat(), `$ python3 ${S.file}`], inner));
+      CODE_LH = lh; OUT_LH = OUT_FS;
+      $("out").style.fontSize = OUT_FS + "px"; $("out").style.lineHeight = OUT_LH + "px";
+      const scrollH = 50 + 24 + codeLines * lh;
+      $("scroll").style.top = scrollTop + "px"; $("scroll").style.height = scrollH + "px";
+      const conTop = scrollTop + scrollH + 8 + 26, conH = 50 + 24 + outLines * OUT_LH;
+      $("console").style.top = conTop + "px"; $("console").style.height = conH + "px";
+      $("names").style.top = conTop + conH + 8 + 26 + "px";
+    });
+}
+
+// What's on screen at `at`: the code's version, what the console has printed,
+// whether the panel has been shown for this version, and any mark on the code.
+function stateAt(at) {
+  let version = "trap", since = -1, prev = null, run = null, n = 0, printedAt = -1, mark = null, shownAt = -1;
+  for (const a of TL.actions) {
+    if (a.t > at) break;
+    if (a.kind === "version") { prev = version; version = a.v; since = a.t; run = null; n = 0; shownAt = -1; }
+    if (a.kind === "print") { run = a.run; n = a.n; printedAt = a.t; }
+    if (a.kind === "show") shownAt = a.t;
+    if (a.kind === "mark" && at - a.t < a.dur) mark = a;
+  }
+  return { version, since, prev, run, n, printedAt, mark, shownAt };
+}
+
+function highlight(src) {
+  return esc(src)
+    .replace(/"([^"]*)"/g, '<span class="str">"$1"</span>')
+    .replace(/\b(from|import)\b/g, '<span class="kw">$1</span>')
+    .replace(/\b(print|round|quantize|Decimal)\b(?=\()/g, '<span class="fn">$1</span>');
+}
+function codeLine(src, mark) {
+  if (!mark || !src.includes(mark)) return highlight(src);
+  const i = src.indexOf(mark);
+  return highlight(src.slice(0, i)) + `<span class="mark">${highlight(mark)}</span>` + highlight(src.slice(i + mark.length));
+}
+
+function inside(r, box, what, text) {
+  const b = box.getBoundingClientRect();
+  if (r.width === 0) return;
+  if (r.left < b.left + 4 - 0.5 || r.right > b.right - 4 + 0.5 || r.top < b.top - 0.5 || r.bottom > b.bottom - 4 + 0.5 || r.right > SAFE_RIGHT)
+    throw new Error(`${what} leaves its panel: ${JSON.stringify(text)} ${JSON.stringify([r.left, r.top, r.right, r.bottom])} in ${JSON.stringify([b.left, b.top, b.right, b.bottom])}`);
+}
+function textBox(el) {
+  const range = document.createRange(); range.selectNodeContents(el);
+  return range.getBoundingClientRect();
+}
+
+// The panel: each half x, an arrow, and what the rounding gives for it.
+function drawBoard(probe, pop, good) {
+  const n = probe.rows.length;
+  const step = 242 / n, rowH = 56;
+  $("board").innerHTML = probe.rows.map(([set, ans], i) => {
+    const top = step * i + (step - rowH) / 2;
+    return `<div class="row${set === "2.5" ? " hot" : ""}" style="top:${top}px;opacity:${pop};transform:translateX(${(1 - pop) * 30}px)">` +
+      `<span class="val">${esc(set)}</span><span class="arrow"></span><span class="ans ${good ? "good" : "bad"}">${esc(ans)}</span></div>`;
+  }).join("");
+  const b = $("board").getBoundingClientRect();
+  for (const r of $("board").querySelectorAll(".row")) {
+    const rr = r.getBoundingClientRect();
+    if (pop === 1 && rr.right > b.left + FREE_LEFT - 12) throw new Error(`a row runs into the stamp's corner: ${r.textContent} ${rr.right - b.left}`);
+  }
+}
+
+// Caption words that are code, in the code font on a chip: the phrases short.json lists, matched whole.
+function codeMask(words) {
+  const mask = words.map(() => null);
+  const phrases = S.captionCode.map((p) => p.split(" ")).sort((a, b) => b.length - a.length);
+  for (let i = 0; i < words.length; i++) {
+    if (mask[i]) continue;
+    for (const ph of phrases) {
+      if (i + ph.length > words.length) continue;
+      let ok = true, tail = "";
+      for (let k = 0; k < ph.length && ok; k++) {
+        const w = words[i + k];
+        if (w === ph[k]) continue;
+        if (k === ph.length - 1 && w.length > ph[k].length && w.startsWith(ph[k]) && /^[.,!?:]+$/.test(w.slice(ph[k].length))) { tail = w.slice(ph[k].length); continue; }
+        ok = false;
+      }
+      if (!ok) continue;
+      for (let k = 0; k < ph.length; k++) mask[i + k] = { core: ph[k], tail: k === ph.length - 1 ? tail : "", ph: i };
+      break;
+    }
+  }
+  return mask;
+}
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+  const st = stateAt(at);
+
+  // The wood, drifting by.
+  [4, 9, 16].forEach((speed, i) => {
+    $("bg" + i).style.transform = `translateX(calc(-50% + ${-at * speed + 260}px))`;
+  });
+
+  // The scroll.
+  const code = S.code[st.version];
+  const before = st.prev ? S.code[st.prev] : code;
+  const fs = CODE_FS[st.version], lineH = fs;
+  $("code").style.fontSize = fs + "px"; $("code").style.lineHeight = lineH + "px";
+  $("code").innerHTML = code.map((l) => {
+    const isNew = st.since >= 0 && at - st.since < 2.6 && !before.includes(l);
+    return `<span class="ln ${isNew ? "new" : ""}" style="height:${lineH}px">${codeLine(l, st.mark && st.mark.text)}</span>`;
+  }).join("");
+
+  // The console.
+  const printed = st.run ? S.runs[st.run].slice(0, st.n) : [];
+  const out = [];
+  if (st.run) {
+    out.push(`<span class="ln cmd">$ python3 ${esc(S.file)}</span>`);
+    printed.forEach((l, i) => out.push(`<span class="ln ${i === printed.length - 1 && at - st.printedAt < 1.3 ? "fresh" : ""}">${esc(l)}</span>`));
+  } else out.push(`<span class="ln"><span class="cmd">$ </span>${Math.floor(at * 2) % 2 === 0 ? `<span class="cursor"></span>` : ""}</span>`);
+  $("out").innerHTML = out.join("");
+
+  // The panel, once Tom has shown it for this code.
+  const probe = st.shownAt >= 0 ? S.probes[st.version] : null;
+  $("nameshead").innerHTML = `WHAT <span class="dg">${esc((probe || S.probes[st.version]).label)}</span> GIVES`;
+  if (probe) drawBoard(probe, ease((at - st.shownAt) / 0.3), st.version === "fixed");
+  else $("board").innerHTML = `<div id="unknown">?</div>`;
+  const halfRow = probe && probe.label === "ROUND_HALF_UP" ? probe.rows.find(([s]) => s === "2.5") : null;
+  const halfUp = st.run === st.version && printed[1] === "3" && !!halfRow && halfRow[1] === "3" && ease((at - st.shownAt) / 0.3) === 1;
+
+  // Who's talking, and the words so far.
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= at) beat = b;
+  const [fw, fh] = S.cast[beat.who].frame;
+  const px = Math.floor(165 / fw);
+  const talking = at >= beat.start && at <= beat.end;
+  const sp = $("sprite").style;
+  const img = faces[beat.who];
+  const frames = img.naturalWidth ? Math.max(1, Math.round(img.naturalWidth / fw)) : 1;
+  const frameNo = talking ? Math.floor(at * 5) % frames : 0;
+  sp.backgroundImage = `url("${TL.cast[beat.who].sprite}")`;
+  sp.width = fw * px + "px"; sp.height = fh * px + "px";
+  sp.left = (172 - fw * px) / 2 + "px"; sp.top = "10px";
+  sp.backgroundSize = `auto ${fh * px}px`;
+  sp.backgroundPosition = `${-frameNo * fw * px}px 0`;
+  $("name").textContent = TL.cast[beat.who].name;
+  let sentence = beat.sentences[0];
+  for (const s of beat.sentences) if (s.start <= at) sentence = s;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  const mask = codeMask(sentence.words.map((w) => w.text));
+  // A code phrase of several words (math.floor(x + 0.5)) is kept on one line.
+  $("words").innerHTML = "<div>" + sentence.words.map((w, i) => {
+    const cls = i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "");
+    const m = mask[i];
+    const sep = i === 0 ? "" : (m && mask[i - 1] && mask[i - 1].ph === m.ph ? "&nbsp;" : " ");
+    return sep + `<span class="w ${cls}">${m ? `<span class="dg">${esc(m.core)}</span>${esc(m.tail)}` : esc(w.text)}</span>`;
+  }).join("") + "</div>";
+  const words = $("words");
+  if (words.firstChild.offsetHeight > words.clientHeight) throw new Error(`a caption doesn't fit: ${sentence.words.map((w) => w.text).join(" ")}`);
+
+  // The stamp, in the panel's free corner, right of the rows.
+  const stp = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 1.8) stamp = a;
+  if (stamp) {
+    const p = at - stamp.t;
+    const s = p < 0.12 ? 2.2 - 1.2 * (p / 0.12) : 1;
+    const fade = p > 1.55 ? 1 - (p - 1.55) / 0.25 : 1;
+    stp.innerHTML = stamp.lines.map((l) => esc(l).replace(/\d+(\.\d+)?/g, (d) => `<span class="dg">${d}</span>`)).join("\n");
+    stp.className = stamp.ok ? "ok" : "bad";
+    stp.style.opacity = fade;
+    const m = $("names").getBoundingClientRect();
+    const freeLeft = m.left + 4 + FREE_LEFT;
+    stp.style.left = (freeLeft + m.right - 4) / 2 + "px";
+    stp.style.top = (m.top + 54 + m.bottom - 4) / 2 + "px";
+    stp.style.transform = `translate(-50%, -50%) rotate(-4deg) scale(${s})`;
+    if (s === 1) {
+      const r = stp.getBoundingClientRect();
+      if (r.left < 16 || r.right > SAFE_RIGHT || r.bottom > 1920 - 330) throw new Error(`the stamp leaves the safe area: ${stamp.text}`);
+      if (r.left < freeLeft || r.right > m.right - 4 || r.top < m.top + 54 || r.bottom > m.bottom - 4) throw new Error(`the stamp leaves the panel's free corner: ${stamp.text} ${JSON.stringify([r.left, r.top, r.right, r.bottom])}`);
+      const overlaps = (b) => r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top;
+      for (const el of [$("scroll"), $("console"), $("talk"), $("name"), ...$("names").querySelectorAll(".head span, .val, .ans, .arrow")])
+        if (overlaps(el.getBoundingClientRect())) throw new Error(`the stamp covers ${el.id || el.className}: ${stamp.text}`);
+    }
+  } else stp.style.opacity = 0;
+
+  // Nothing leaves its panel.
+  for (const el of $("code").children) inside(textBox(el), $("scroll"), "a code line", el.textContent);
+  for (const el of $("out").children) inside(textBox(el), $("console"), "a console line", el.textContent);
+  for (const el of $("names").querySelectorAll(".val, .ans")) inside(el.getBoundingClientRect(), $("names"), "a row", el.textContent);
+  inside(textBox($("nameshead")), $("names"), "the panel's heading", $("nameshead").textContent);
+  if ($("names").getBoundingClientRect().bottom + 8 > $("name").getBoundingClientRect().top) throw new Error("the panel runs into the talk panel");
+  if ($("talk").getBoundingClientRect().bottom > 1920 - 330) throw new Error("the talk panel is in YouTube's bottom strip");
+  for (const el of document.querySelectorAll("#title .t, #endtext > div")) {
+    const r = el.getBoundingClientRect();
+    if (r.width && (r.left < 16 || r.right > SAFE_RIGHT)) throw new Error(`the heading passes the safe area: ${el.textContent} ${r.left}-${r.right}`);
+  }
+
+  // The end card, and its fade back to the first frame.
+  const endA = TL.actions.find((a) => a.kind === "end");
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.35) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  $("end").style.transform = looping ? "none" : `translateY(${(1 - e) * 60}px)`;
+
+  return { halfUp, version: st.version, run: st.run, shown: !!probe };
+}
+</script>
+</body>
+</html>

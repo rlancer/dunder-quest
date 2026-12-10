@@ -9,12 +9,15 @@
 //   - its notes, games/<game>/AGENTS.md and a CLAUDE.md that loads them, and
 //     its rows in the root AGENTS.md and README.md
 //   - its checks, games/<game>/tests/check.sh (CI's `check (<game>)`)
-//   - its quiz, site/quiz/<game>.json
+//   - its quiz, content/quiz/<game>.json
 //   - its page's code, site/pages/<game>/page.ts, and (for all but Dunder
 //     Quest, whose page is the site's own) its place in GAME_PAGES in
 //     site/build.ts, its stylesheet and playthings beside the page
 //     (style.css, fun.ts), and its pictures in site/static/img/<game>/, with
 //     the portraits its home-page cameo names and its trailer's thumbnail
+// And every Short is in content/shorts/<game>/<short>/, under the game its
+// short.json names, with a name that starts with that game's "shorts" prefix,
+// and its "numbers" (content/shorts/README.md) in shape if it has them.
 // Exits 1 and says what's missing.
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -55,6 +58,17 @@ export function shapeProblems(json: any): string[] {
   return out;
 }
 
+/** What's wrong with a Short's "numbers", its first look at YouTube Studio's figures (content/shorts/README.md). */
+export function numbersProblems(numbers: any): string[] {
+  if (numbers === undefined) return [];
+  const out: string[] = [];
+  if (!/^\d{4}-\d\d-\d\d$/.test(numbers?.on ?? "")) out.push(`needs "on", the day they were read, YYYY-MM-DD`);
+  if (!Number.isInteger(numbers?.views) || numbers.views < 0) out.push(`needs "views", a whole number`);
+  if (numbers?.viewedPct !== undefined && !(typeof numbers.viewedPct === "number" && numbers.viewedPct >= 0 && numbers.viewedPct <= 100)) out.push(`"viewedPct" is a percentage`);
+  if (numbers?.avgSeconds !== undefined && !(typeof numbers.avgSeconds === "number" && numbers.avgSeconds >= 0)) out.push(`"avgSeconds" is a number of seconds`);
+  return out;
+}
+
 export function check(): string[] {
   const folders = readdirSync(join(ROOT, "games")).filter((name) => has(`games/${name}/project.godot`)).sort();
   const agents = read("AGENTS.md");
@@ -78,7 +92,7 @@ export function check(): string[] {
     if (!agents.includes(`games/${game}/AGENTS.md`)) say(game, "no row in the root AGENTS.md's table of games");
     if (!readme.includes(`games/${game}/`)) say(game, "no row in README.md's table of folders");
 
-    if (!has(`site/quiz/${game}.json`)) say(game, `no quiz, site/quiz/${game}.json`);
+    if (!has(`content/quiz/${game}.json`)) say(game, `no quiz, content/quiz/${game}.json`);
     const slug = json.quiz?.slug;
     if (slugs.has(slug)) say(game, `its quiz slug "${slug}" is ${slugs.get(slug)}'s too`);
     slugs.set(slug, game);
@@ -101,6 +115,21 @@ export function check(): string[] {
 
   for (const key of Object.keys(GAMES)) {
     if (!folders.includes(key)) say(key, `site/static/social/games.ts imports it, but games/${key}/ has no project.godot`);
+  }
+
+  const shorts = "content/shorts";
+  for (const game of readdirSync(join(ROOT, shorts), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)) {
+    if (!(game in GAMES)) { say(game, `${shorts}/${game}/ isn't a game's key`); continue; }
+    const prefix = (GAMES as any)[game].shorts;
+    for (const name of readdirSync(join(ROOT, shorts, game))) {
+      const where = `${shorts}/${game}/${name}`;
+      if (!has(`${where}/short.json`)) { say(game, `${where}/ has no short.json`); continue; }
+      let json: any;
+      try { json = JSON.parse(read(`${where}/short.json`)); } catch (error) { say(game, `${where}/short.json doesn't parse: ${error}`); continue; }
+      if (json.game !== game) say(game, `${where}/short.json says its game is ${json.game}`);
+      if (!name.startsWith(`${prefix}-`)) say(game, `${where}: a ${game} Short's name starts with "${prefix}-"`);
+      for (const problem of numbersProblems(json.numbers)) say(game, `${where}/short.json: "numbers" ${problem}`);
+    }
   }
   return problems;
 }

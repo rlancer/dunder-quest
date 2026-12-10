@@ -86,9 +86,9 @@ jobs:
       - name: Check ${{ matrix.game }}
         run: bash "games/${{ matrix.game }}/tests/check.sh"
 
-  # The quizzes at /quiz/ (site/quiz/*.json): every answer run through the
+  # The quizzes at /quiz/ (content/quiz/*.json): every answer run through the
   # real tool it's about, python3, node, rustc, git, SQLite, bash, Bun's
-  # HTTP server and fetch, a pinned Docker and Chrome (site/quiz/verify.ts),
+  # HTTP server and fetch, a pinned Docker and Chrome (content/quiz/verify.ts),
   # when a pull request touched them and on every push. Named like a game's
   # check, so a push waits for it before deploying.
   quiz:
@@ -100,11 +100,13 @@ jobs:
     permissions:
       contents: read
     steps:
-      # The quizzes, and each game's game.json, which names its quiz.
+      # The quizzes, the site (whose games.ts they're keyed by) and each
+      # game's game.json, which names its quiz.
       - uses: actions/checkout@v7
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /content/quiz/
             /site/
             /games/*/game.json
 
@@ -113,7 +115,7 @@ jobs:
           bun-version: 1.4.3
 
       - name: Check every quiz answer against the real tools
-        run: bun site/quiz/verify.ts --require
+        run: bun content/quiz/verify.ts --require
 
   # Builds the site and every game, and deploys them: a pull request to
   # dev.dunderquest.com straight away, without waiting for the checks, and
@@ -159,7 +161,8 @@ jobs:
         run: bun scripts/scene_ids.ts --check
 
       # Every game has its game.json, its notes, its check, its quiz and its
-      # page's files, so a new game can't be half wired in.
+      # page's files, so a new game can't be half wired in; and every Short
+      # is in its game's folder, content/shorts/<game>/.
       - name: Check every game has what it needs
         run: bun scripts/check_games.ts
 

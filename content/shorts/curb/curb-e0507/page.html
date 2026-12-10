@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: Rust E0507, cannot move out of index of Vec</title>
+<!--
+  One frame of the Short, drawn by `render(t)` from the timeline that
+  content/shorts/render.ts works out (window.TL). Everything the legal pad, rustc's
+  panel and the output show comes from short.json's `rust` block, which
+  verify.ts compiles and runs with the real rustc first: the pad draws a
+  program's lines as they are, the red panel draws the lines of rustc's
+  diagnostic the Short keeps (it says TRIMMED: blank gutter lines and the
+  closing notes are left out, and the label rustc prints after the carets
+  goes on the next row, under the carets, since the whole line is too wide
+  for a phone), and the output draws what the program printed.
+  render(t) reads back what's on screen and says whether the pad holds a
+  program rustc compiles (`compiles`) and whether the output panel shows
+  exactly what it printed (`runs`); the stamps are held to those. It throws
+  if any text reaches past its panel or x = 940, or if a stamp covers code.
+
+  VT323 draws `>` and `<` so they read as `)` and `(`, so every one in code is drawn in
+  Libre Franklin, in a box exactly one VT323 cell wide, so columns (and
+  rustc's carets) still line up.
+
+  Here the rehearsal stops at the line rustc's arrow points at (line 6, the
+  move out of the Vec), and the panel keeps both of rustc's help suggestions
+  (borrow it, or clone it) with their source lines and green + marks. rustc's
+  label is too long for one row, so it wraps under its carets.
+
+  The look is the game's: Westside pixel art, Barry's yellow legal pad, the
+  rehearsal in sepia, Sharon bursting in at the rejected line, black title
+  cards in heavy Franklin (Libre Franklin) with the yellow #fad41c, a squint,
+  and the freeze frame with the tuba sting at the end.
+-->
+<style>
+  @font-face { font-family: "Franklin"; src: url("../../../../games/curb/assets/fonts/LibreFranklin.ttf"); font-weight: 100 900; }
+  @font-face { font-family: "Pixelify"; src: url("../../../../games/curb/assets/fonts/PixelifySans.ttf"); font-weight: 400 700; }
+  @font-face { font-family: "VT323"; src: url("../../../../games/curb/assets/fonts/VT323.ttf"); }
+  :root {
+    --yellow: #fad41c; --ink: #121014; --paper: #f7f0db; --pad: #fcf29e; --pad-rule: #8cb3db; --pad-margin: #e05c57; --pad-ink: #1f2450;
+    --red: #db3d33; --red-light: #f0776c; --pool: #5cb8db; --green: #6bc76b; --amber: #ffb852; --sepia: #c79e6b;
+    --kw: #8f298f; --str: #1f752e; --num: #b8520f; --call: #1a52a8; --mac: #b8331f; --life: #b8520f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0a0d; }
+  body { position: relative; font-family: "Franklin", sans-serif; color: var(--paper); }
+  * { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
+  .layer { position: absolute; inset: 0; }
+  .pixel { image-rendering: pixelated; }
+  /* A `>` in code: Franklin's, in exactly one VT323 cell (0.4em of the line's size; this box is 0.78 of it). */
+  .gt { display: inline-block; width: 0.5128em; text-align: center; font-family: "Franklin"; font-weight: 600; font-size: 0.78em; line-height: 1; vertical-align: 0.05em; }
+
+  #hook { position: absolute; left: 0; right: 0; top: 0; height: 392px; background: #000; text-align: center; }
+  #hook .small { position: absolute; left: 0; right: 140px; top: 58px; font-weight: 800; font-size: 40px; letter-spacing: 8px; color: #fff; }
+  #hook .big { position: absolute; left: 0; right: 140px; top: 112px; font-weight: 900; font-size: 92px; line-height: 100px; color: var(--yellow); letter-spacing: -1px; }
+  #hook .rest { position: absolute; left: 0; right: 140px; top: 322px; font-weight: 600; font-size: 38px; color: #fff; }
+
+  /* The club brunch. */
+  #strip { position: absolute; left: 36px; top: 404px; width: 1008px; height: 300px; overflow: hidden; border: 4px solid #000; background: #2a2018; }
+  #world { position: absolute; left: 0; top: 0; width: 1008px; height: 300px; transform-origin: 170px 220px; }
+  #bg { position: absolute; width: 2400px; height: 1350px; }
+  .actor { position: absolute; width: 120px; height: 240px; background-repeat: no-repeat; background-size: 720px 240px; image-rendering: pixelated; }
+  #sepia { position: absolute; inset: 0; background: rgba(199, 158, 107, .38); mix-blend-mode: multiply; opacity: 0; }
+  #place { position: absolute; left: 12px; top: 10px; padding: 2px 12px; background: rgba(0,0,0,.6); font-weight: 700; font-size: 26px; letter-spacing: 1px; color: var(--paper); text-shadow: 0 3px 0 #000; }
+  #closeup { position: absolute; left: 30px; top: 20px; width: 260px; height: 260px; border: 6px solid var(--paper); box-shadow: 0 10px 0 rgba(0,0,0,.5);
+             background-size: 1040px 260px; image-rendering: pixelated; opacity: 0; }
+
+  .panel { position: absolute; border: 4px solid #000; box-shadow: 0 10px 0 rgba(0, 0, 0, .5); overflow: hidden; }
+  .head { height: 44px; line-height: 46px; padding: 0 18px; font-weight: 800; font-size: 26px; letter-spacing: 3px; display: flex; justify-content: space-between; }
+
+  /* Barry's yellow legal pad. */
+  #pad { left: 36px; top: 718px; width: 904px; height: 494px; background: var(--pad); }
+  #pad .head { background: #000; color: var(--yellow); }
+  #pad .head .file { font-family: "VT323"; font-weight: 400; font-size: 34px; letter-spacing: 1px; color: var(--paper); }
+  #lines { position: absolute; left: 0; top: 44px; right: 0; bottom: 0;
+           background-image: repeating-linear-gradient(180deg, transparent 0 53px, var(--pad-rule) 53px 55px); background-position: 0 10px; }
+  #margin { position: absolute; left: 58px; top: 0; bottom: 0; width: 3px; background: var(--pad-margin); }
+  .gut { position: absolute; left: 0; width: 44px; text-align: right; font-family: "VT323"; font-size: 38px; line-height: 54px; color: #6b84a8; }
+  .ln { position: absolute; left: 74px; right: 8px; height: 54px; font-family: "VT323"; font-size: 48px; line-height: 54px; color: var(--pad-ink); white-space: pre; }
+  .bar { position: absolute; left: 62px; right: 0; height: 54px; }
+  .tok-kw { color: var(--kw); } .tok-str { color: var(--str); } .tok-num { color: var(--num); } .tok-call { color: var(--call); } .tok-mac { color: var(--mac); } .tok-ty { color: #0f6e7a; }
+  .tok-life { color: #fff; background: #b8331f; }
+  .cursor { display: inline-block; width: 19px; height: 40px; background: var(--pad-ink); vertical-align: -4px; }
+  .mark { background: rgba(250, 212, 28, .5) !important; }
+
+  /* What the program prints. */
+  #out { left: 36px; top: 1224px; width: 904px; height: 120px; background: #0e0c10; border-color: #000; }
+  #out .head { height: 34px; line-height: 36px; font-size: 22px; background: #1d1a22; color: #a9a3b8; }
+  #outlines { padding: 6px 22px; font-family: "VT323"; font-size: 52px; line-height: 56px; color: var(--paper); white-space: pre; }
+
+  /* rustc, through Sharon: the lines of its diagnostic the Short keeps. */
+  #diag { left: 36px; top: 714px; width: 904px; height: 644px; background: #0e090c; border-color: var(--red); opacity: 0; }
+  #diag .head { background: var(--red); color: #fff; }
+  #dlines { padding: 10px 18px; font-family: "VT323"; font-size: 36px; line-height: 39px; }
+  #dlines div { white-space: pre; padding: 0 4px; }
+  #dlines .hdr { color: var(--red-light); white-space: pre-wrap; margin-bottom: 4px; }
+  #dlines .at { color: var(--pool); }
+  #dlines .src { color: var(--paper); }
+  #dlines .carets, #dlines .plus { color: var(--pool); }
+  #dlines .carets b { color: var(--red-light); font-weight: 400; }
+  #dlines .plus { color: var(--green); }
+  #dlines .label { color: var(--red-light); white-space: pre-wrap; }
+  #dlines .label.blue { color: var(--pool); }
+  #dlines .help { white-space: pre-wrap; color: var(--paper); padding-left: calc(4 * 0.4em + 4px); text-indent: calc(-4 * 0.4em); margin: 6px 0; }
+  #dlines .sugg { color: var(--green); margin-top: 6px; }
+  #dlines .hot { background: rgba(250, 212, 28, .17); }
+
+  #flash { background: #fff; opacity: 0; }
+
+  #talk { left: 36px; top: 1420px; width: 904px; height: 170px; background: rgba(0, 0, 0, .94); border-color: #000; overflow: visible; }
+  #face { position: absolute; left: 10px; top: 10px; width: 142px; height: 142px; background-size: 568px 142px; image-rendering: pixelated; outline: 3px solid var(--paper); }
+  #name { position: absolute; left: -4px; top: -48px; height: 44px; line-height: 46px; padding: 0 16px; background: var(--yellow); color: #000;
+          font-weight: 900; font-size: 28px; letter-spacing: 1px; border: 4px solid #000; border-bottom: none; }
+  #words { position: absolute; left: 172px; top: 8px; right: 16px; bottom: 8px; display: flex; align-items: center;
+           font-weight: 800; font-size: 47px; line-height: 54px; color: #fff; }
+  #words .w.now { color: var(--yellow); }
+  #words .w.later { visibility: hidden; }
+  #words .code { font-family: "VT323"; font-weight: 400; font-size: 60px; background: rgba(250, 212, 28, .2); padding: 0 8px; border-radius: 4px; }
+
+  #stamp { position: absolute; left: 500px; top: 554px; font-weight: 900; font-size: 66px; padding: 6px 30px 10px; background: #000;
+           border: 8px solid; white-space: nowrap; transform-origin: 50% 50%; opacity: 0; letter-spacing: 1px; }
+  #stamp.ok { color: var(--yellow); border-color: var(--yellow); }
+  #stamp.bad { color: #fff; border-color: var(--red); background: var(--red); }
+
+  #freeze { opacity: 0; background: rgba(242, 230, 204, .13); box-shadow: inset 0 0 0 26px rgba(0,0,0,.28), inset 0 0 160px rgba(60, 30, 0, .45); }
+
+  #end { opacity: 0; background: #000; text-align: center; }
+  #end .name { position: absolute; left: 0; right: 140px; top: 330px; font-weight: 900; font-size: 140px; line-height: 140px; color: var(--yellow); letter-spacing: -2px; }
+  #end .rule { position: absolute; left: 170px; right: 310px; top: 660px; height: 6px; background: var(--yellow); }
+  #end .tag { position: absolute; left: 60px; right: 200px; top: 710px; font-weight: 600; font-size: 50px; line-height: 64px; color: #fff; }
+  #end .url { position: absolute; left: 0; right: 140px; top: 920px; }
+  #end .url span { display: inline-block; font-weight: 900; font-size: 64px; color: #000; background: var(--yellow); padding: 12px 36px 16px; }
+  #end .barry { position: absolute; left: 322px; top: 1080px; width: 296px; height: 296px; background-size: 1184px 296px; image-rendering: pixelated; background-position: -592px 0; }
+</style>
+</head>
+<body>
+  <div id="hook"><div class="small"></div><div class="big"></div><div class="rest"></div></div>
+
+  <div id="strip">
+    <div id="world">
+      <img id="bg" class="pixel" alt="">
+      <div id="a-gil" class="actor"></div>
+      <div id="a-barry" class="actor"></div>
+      <div id="a-sharon" class="actor"></div>
+      <div id="sepia"></div>
+    </div>
+    <div id="closeup"></div>
+    <div id="place">Club Brunch</div>
+  </div>
+
+  <div id="pad" class="panel"><div class="head"><span>BARRY'S PLAN</span><span class="file"></span></div><div id="lines"><div id="margin"></div></div></div>
+  <div id="out" class="panel"><div class="head"><span>WHAT IT PRINTS</span></div><div id="outlines"></div></div>
+  <div id="diag" class="panel"><div class="head"><span>SHARON, FOR RUSTC</span><span>TRIMMED</span></div><div id="dlines"></div></div>
+
+  <div id="talk" class="panel"><div id="name"></div><div id="face"></div><div id="words"></div></div>
+
+  <div id="stamp"></div>
+  <div id="flash" class="layer"></div>
+  <div id="freeze" class="layer"></div>
+
+  <div id="end" class="layer">
+    <div class="name"></div><div class="rule"></div><div class="tag"></div><div class="url"><span></span></div><div class="barry"></div>
+  </div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LOOP = 0.4;
+const LH = 54;
+const PAD_TOP = 10;
+const BG = { x: 170, y: 120, scale: 5 };  // the buffet table and the shrimp bowl
+const FLOOR = 292;
+const SPOTS = { barry: 200, gil: 700, sharon: 880 };
+const OFF = { gil: 1160, sharon: 1160 };
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const easeIO = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+// Every `>` and `<` drawn in Franklin, in one VT323 cell (VT323's read as `)` and `(`).
+const gt = (html) => html.replace(/&gt;|&lt;/g, (c) => `<span class="gt">${c}</span>`);
+const ticks = (s) => esc(s).replace(/`([^`]+)`/g, (_, c) => `<span class="code">${gt(c)}</span>`);
+const up = (p) => "../../../../" + p;
+
+let TL = null, RUST = null, SHORT = null;
+function setup(tl) {
+  TL = tl; SHORT = tl.short; RUST = SHORT.rust;
+  $("hook").querySelector(".small").textContent = SHORT.hook.small;
+  $("hook").querySelector(".big").innerHTML = SHORT.hook.big.map(ticks).join("<br>");
+  $("hook").querySelector(".rest").textContent = SHORT.hook.rest;
+  $("bg").src = tl.background;
+  const bg = $("bg").style;
+  bg.left = -BG.x * BG.scale + "px"; bg.top = -BG.y * BG.scale + "px";
+  for (const who of ["barry", "gil", "sharon"]) $("a-" + who).style.backgroundImage = `url("${up(SHORT.cast[who].sprite)}")`;
+  $("closeup").style.backgroundImage = `url("${up(SHORT.cast.barry.face)}")`;
+  $("end").querySelector(".barry").style.backgroundImage = `url("${up(SHORT.cast.barry.face)}")`;
+  $("pad").querySelector(".file").textContent = RUST.file;
+  $("end").querySelector(".name").innerHTML = SHORT.endCard.name.map(esc).join("<br>");
+  $("end").querySelector(".tag").textContent = tl.tagline;
+  $("end").querySelector(".url span").textContent = tl.url;
+  const lines = $("lines");
+  const n = RUST.programs.broken.lines.length;
+  for (let i = 0; i < n; i++) {
+    const g = document.createElement("div");
+    g.className = "gut"; g.style.top = PAD_TOP + i * LH + "px"; g.textContent = i + 1;
+    lines.appendChild(g);
+  }
+  for (let i = 0; i < n; i++) {
+    const bar = document.createElement("div"); bar.className = "bar"; bar.id = "bar" + i; bar.style.top = PAD_TOP + i * LH + "px";
+    lines.appendChild(bar);
+  }
+  for (let i = 0; i < n + 3; i++) {
+    const ln = document.createElement("div"); ln.className = "ln"; ln.id = "ln" + i;
+    lines.appendChild(ln);
+  }
+  // rustc's lines, built once; render(t) only marks the one Sharon points at.
+  const shown = RUST.programs.broken.shown;
+  $("dlines").innerHTML = shown.map((s, i) => {
+    let html = esc(s.text);
+    let cls = s.kind;
+    if (s.kind === "carets") html = html.replace(/\^+/, (m) => `<b>${m}</b>`);  // rustc's primary label in red
+    if (s.kind === "label") {
+      // Under its carets, where rustc would have put it after them; blue for a `-` label, red for the `^` one, as rustc colours them.
+      // Too long for one row, it wraps, and every row of it starts at the carets' column.
+      const carets = shown[i - 1].text;
+      const col = carets.search(/[-^]/);
+      if (!carets.includes("^")) cls += " blue";
+      return `<div id="d${i}" class="${cls}" style="padding-left: calc(${col} * 0.4em + 4px)">${gt(html)}</div>`;
+    }
+    if (s.kind === "sugg") return `<div id="d${i}" class="help sugg">${gt(html)}</div>`;
+    return `<div id="d${i}" class="${cls}">${gt(html)}</div>`;
+  }).join("");
+  return document.fonts.load('36px "VT323"').then(() => document.fonts.load('900 40px "Franklin"')).then(() => document.fonts.load('600 40px "Franklin"'))
+    .then(() => document.fonts.load('26px "Pixelify"'))
+    .then(() => document.fonts.ready).then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
+}
+
+function stateAt(at) {
+  const s = { program: "broken", prev: null, changed: -1, typed: {}, rehearse: 0, rehearseAt: -1, sepiaAt: null,
+              diagAt: null, closedAt: null, row: -1, mark: -1, markAt: -1, printed: [], freezeAt: null, interruptAt: null, walks: {} };
+  for (const a of TL.actions) {
+    if (a.t > at) break;
+    if (a.kind === "type") { s.typed[a.line] = a.t; s.mark = -1; }
+    if (a.kind === "rehearse") { s.mark = -1; s.rehearse = a.line; s.rehearseAt = a.t; if (s.sepiaAt === null) s.sepiaAt = a.t; }
+    if (a.kind === "interrupt") { s.diagAt = a.t; s.interruptAt = a.t; }
+    if (a.kind === "point") s.row = a.row;
+    if (a.kind === "mark") { s.mark = a.line; s.markAt = a.t; }
+    if (a.kind === "close") { s.closedAt = a.t; s.mark = -1; }
+    if (a.kind === "program") { s.prev = s.program; s.program = a.name; s.changed = a.t; s.printed = []; s.mark = -1; }
+    if (a.kind === "print") { s.printed.push({ line: a.line, t: a.t }); s.mark = -1; }
+    if (a.kind === "freeze") s.freezeAt = a.t;
+    if (a.kind === "walk") s.walks[a.who] = a;
+  }
+  return s;
+}
+
+function highlight(code) {
+  const re = /("(?:[^"\\]|\\.)*")|(\b(?:let|mut|fn|if|else)\b)|(\b\w+!)|(\b\d+\b)|(\.\w+(?=\())|(\b(?:String|str)\b)|('a\b)/g;
+  let out = "", last = 0, m;
+  while ((m = re.exec(code))) {
+    out += esc(code.slice(last, m.index));
+    const cls = m[1] ? "str" : m[2] ? "kw" : m[3] ? "mac" : m[4] ? "num" : m[6] ? "ty" : m[7] ? "life" : "call";
+    if (m[5]) out += "." + `<span class="tok-call">${esc(m[5].slice(1))}</span>`;
+    else out += `<span class="tok-${cls}">${esc(m[0])}</span>`;
+    last = m.index + m[0].length;
+  }
+  return gt(out + esc(code.slice(last)));
+}
+
+function drawPad(s, at) {
+  const prog = RUST.programs[s.program].lines;
+  const n = prog.length;
+  const preset = new Set(RUST.preset);
+  const rows = [];
+  const moving = s.prev && at - s.changed < 0.55;
+  const p = moving ? easeIO((at - s.changed) / 0.55) : 1;
+  const prevLines = s.prev ? RUST.programs[s.prev].lines : null;
+  const used = new Set();
+  prog.forEach((text, i) => {
+    let from = i, fresh = false;
+    if (prevLines) {
+      if (prevLines[i] === text && !used.has(i)) { used.add(i); }
+      else {
+        const j = prevLines.findIndex((x, k) => x === text && !used.has(k));
+        if (j >= 0) { used.add(j); from = j; } else fresh = true;
+      }
+    }
+    let chars = text.length, typing = false;
+    if (s.program === "broken" && !s.prev && !preset.has(i)) {
+      if (s.typed[i] === undefined) return;
+      const k = clamp((at - s.typed[i]) / 0.5);
+      chars = Math.round(text.length * k); typing = k < 1;
+    }
+    if (fresh) {
+      const k = clamp((at - s.changed - 0.3) / 0.6);
+      chars = Math.round(text.length * k); typing = k < 1;
+    }
+    rows.push({ text, y: moving && !fresh ? from + (i - from) * p : i, chars, typing, fresh: fresh && at - s.changed < 2.4 });
+  });
+  if (prevLines) prevLines.forEach((text, j) => {
+    if (used.has(j)) return;
+    const k = clamp((at - s.changed) / 0.3);
+    if (k < 1) rows.push({ text, y: j, gone: 1 - k });
+  });
+
+  rows.forEach((r, i) => {
+    const el = $("ln" + i);
+    el.style.top = PAD_TOP + r.y * LH + "px";
+    el.className = "ln";
+    el.style.opacity = r.gone !== undefined ? r.gone : 1;
+    el.style.textDecoration = r.gone !== undefined ? "line-through" : "none";
+    const shown = r.chars === undefined ? r.text : r.text.slice(0, r.chars);
+    el.innerHTML = highlight(shown) + (r.typing && Math.floor(at * 4) % 2 === 0 ? '<span class="cursor"></span>' : "");
+    el.style.color = r.fresh ? "#1f752e" : "";
+    el.dataset.text = r.gone !== undefined || (r.fresh && r.typing) ? "" : shown;
+    el.dataset.full = r.gone === undefined && shown === r.text ? "1" : "";
+    el.dataset.slot = r.y;
+  });
+  for (let i = rows.length; i < n + 3; i++) { const el = $("ln" + i); el.innerHTML = ""; el.dataset.text = ""; el.dataset.full = ""; }
+
+  for (let i = 0; i < n; i++) $("bar" + i).style.background = "transparent";
+  const inHead = s.sepiaAt !== null && s.closedAt === null;
+  if (inHead && s.rehearse) {
+    $("bar" + (s.rehearse - 1)).style.background = s.interruptAt !== null ? "rgba(219, 61, 51, .32)" : "rgba(199, 158, 107, .45)";
+  }
+  if (s.prev && at - s.changed < 2.4) {
+    rows.filter((r) => r.fresh).forEach((r) => { $("bar" + Math.round(r.y)).style.background = "rgba(107, 199, 107, .3)"; });
+  }
+  for (let i = 0; i < n; i++) $("bar" + i).classList.toggle("mark", i === s.mark && at - s.markAt > 0);
+}
+
+function padProgram() {
+  const lines = [...document.querySelectorAll(".ln")].filter((el) => el.dataset.full === "1")
+    .sort((a, b) => a.dataset.slot - b.dataset.slot).map((el) => el.dataset.text);
+  for (const [name, p] of Object.entries(RUST.programs)) {
+    if (p.lines.length === lines.length && p.lines.every((x, i) => x === lines[i])) return name;
+  }
+  return null;
+}
+
+function drawDiag(s, at) {
+  const open = s.diagAt !== null && (s.closedAt === null || at < s.closedAt + 0.25);
+  let a = 0;
+  if (open) a = s.closedAt !== null ? 1 - clamp((at - s.closedAt) / 0.25) : ease((at - s.diagAt) / 0.2);
+  const el = $("diag");
+  el.style.opacity = a;
+  el.style.transform = `translateY(${(1 - a) * 30}px)`;
+  $("pad").style.opacity = $("out").style.opacity = 1 - a;
+  // The row Sharon points at: a block behind it (the carets take their label with them, and the suggestion its ++ line).
+  const shown = RUST.programs.broken.shown;
+  const hot = new Set();
+  if (s.row >= 0) {
+    hot.add(s.row);
+    const k = shown[s.row].kind;
+    if (k === "src") { hot.add(s.row + 1); if (shown[s.row + 2]?.kind === "label") hot.add(s.row + 2); }
+    if (k === "sugg") { hot.add(s.row + 1); hot.add(s.row + 2); }
+    if (k === "label") hot.add(s.row - 1);
+  }
+  shown.forEach((_, i) => $("d" + i).classList.toggle("hot", hot.has(i)));
+}
+
+function drawOut(s, at) {
+  const prog = RUST.programs[s.program];
+  const lines = s.printed.filter((p) => p.t <= at).map((p) => prog.stdout ? prog.stdout[p.line] : "");
+  $("outlines").textContent = lines.join("\n");
+  return lines;
+}
+
+function frameOf(sheetFrame, el, facing) {
+  el.style.backgroundPosition = `${-sheetFrame * 120}px 0`;
+  el.style.transform = facing < 0 ? "scaleX(-1)" : "none";
+}
+
+function drawStrip(s, at, beat, talking) {
+  const frozen = s.freezeAt !== null && at >= s.freezeAt;
+  const t = frozen ? s.freezeAt : at;
+  const speaker = beat ? beat.who : null;
+  const mood = beat ? (SHORT.beats[TL.beats.indexOf(beat)].mood || "talk") : "talk";
+  const flap = Math.floor(t * 6) % 2 === 0;
+
+  let bfr = 0;
+  if (frozen || (speaker === "barry" && mood === "squint")) bfr = 4;
+  else if (speaker === "barry" && talking) bfr = flap ? 3 : 0;
+  else if (s.interruptAt !== null && t - s.interruptAt < 0.6) bfr = 5;
+  place("barry", SPOTS.barry, bfr, 1);
+  // Gil: walks up to the tray, eyeing the shrimp.
+  const w = s.walks.gil;
+  let gx = OFF.gil, gfr = 0, gface = -1;
+  if (w) {
+    const k = clamp((t - w.t) / w.dur);
+    const [a, b] = w.out ? [SPOTS.gil, OFF.gil] : [OFF.gil, SPOTS.gil];
+    gx = a + (b - a) * k; gfr = k < 1 ? 1 + (Math.floor(t * 8) % 2) : 0;
+    if (w.out) gface = 1;
+    // That was in Barry's head: back out of it, and Gil's still standing there.
+    if (w.out && s.closedAt !== null && t >= s.closedAt) { gx = SPOTS.gil; gfr = 0; gface = -1; }
+  }
+  place("gil", gx, gfr, gface);
+
+  let sx = OFF.sharon, sfr = 0;
+  if (s.interruptAt !== null) {
+    const k = ease((t - s.interruptAt) / 0.3);
+    sx = OFF.sharon + (SPOTS.sharon - OFF.sharon) * k;
+    sfr = speaker === "sharon" && talking ? (mood === "yell" ? (flap ? 5 : 3) : (flap ? 3 : 0)) : (t - s.interruptAt < 0.8 ? 5 : 0);
+  }
+  place("sharon", sx, sfr, -1);
+
+  const sep = s.sepiaAt !== null ? (s.closedAt === null ? clamp((t - s.sepiaAt) / 0.2) : 1 - clamp((t - s.closedAt) / 0.3)) : 0;
+  $("sepia").style.opacity = sep;
+  $("bg").style.filter = sep > 0 ? `sepia(${0.7 * sep})` : "none";
+
+  const z = s.freezeAt !== null && at >= s.freezeAt ? ease((at - s.freezeAt) / 0.18) : 0;
+  $("world").style.transform = `scale(${1 + 0.16 * z})`;
+  $("world").style.transformOrigin = `${SPOTS.barry}px 220px`;
+  const cu = $("closeup");
+  cu.style.opacity = z;
+  cu.style.left = "auto"; cu.style.right = "180px";
+  cu.style.backgroundPosition = `${-2 * 260}px 0`;
+  cu.style.transform = `translateX(${(1 - z) * 60}px)`;
+}
+
+function place(who, x, frame, facing) {
+  const el = $("a-" + who);
+  el.style.left = x - 60 + "px";
+  el.style.top = FLOOR - 240 + "px";
+  frameOf(frame, el, facing);
+}
+
+// Nothing may reach past its panel or x = 940, and the stamp may not cover code: throw, so the render stops.
+function checkFits() {
+  const inside = (c, box, what) => {
+    const b = box.getBoundingClientRect();
+    if (c.width === 0 && c.height === 0) return;
+    if (c.right > Math.min(940, b.right - 4) + 0.5 || c.bottom > b.bottom - 4 + 0.5 || c.left < b.left + 4 - 0.5)
+      throw new Error(`${what} reaches past its panel: ${JSON.stringify([c.left, c.right, c.bottom])} in ${JSON.stringify([b.left, b.right, b.bottom])}`);
+  };
+  const range = document.createRange();
+  const textBoxes = [];
+  const rectOf = (el) => { range.selectNodeContents(el); return range.getBoundingClientRect(); };
+  for (const el of document.querySelectorAll(".ln")) {
+    if (!el.textContent || +el.style.opacity === 0 || +$("pad").style.opacity < 0.01) continue;
+    const r = rectOf(el); inside(r, $("pad"), `pad line "${el.textContent}"`); textBoxes.push(r);
+  }
+  if (+$("diag").style.opacity > 0.01) for (const el of $("dlines").children) {
+    for (const r of (range.selectNodeContents(el), range.getClientRects())) inside(r, $("diag"), `diagnostic line "${el.textContent}"`);
+    textBoxes.push(rectOf(el));
+  }
+  for (const el of $("hook").children) {
+    const r = rectOf(el);
+    if (r.right > 940 || r.left < 16) throw new Error(`hook "${el.textContent}" reaches ${r.left}-${r.right}, past x = 940`);
+  }
+  if ($("outlines").textContent) { const r = rectOf($("outlines")); inside(r, $("out"), "output"); textBoxes.push(r); }
+  const w = $("words");
+  if (w.scrollHeight > w.clientHeight + 1) throw new Error(`caption doesn't fit: "${w.textContent}"`);
+  inside(rectOf(w.firstChild), $("talk"), "caption");
+  const st = $("stamp");
+  if (+st.style.opacity > 0 && st.dataset.landed) {
+    const r = st.getBoundingClientRect();
+    if (r.right > 940) throw new Error(`stamp reaches ${r.right}, past x = 940`);
+    for (const c of textBoxes) if (r.left < c.right && c.left < r.right && r.top < c.bottom && c.top < r.bottom)
+      throw new Error(`stamp "${st.textContent}" covers code at ${JSON.stringify([c.left, c.top, c.right, c.bottom])}`);
+  }
+}
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+  const s = stateAt(at);
+
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= at) beat = b;
+  let sentence = beat.sentences[0];
+  for (const x of beat.sentences) if (x.start <= at) sentence = x;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  const talking = at >= beat.start && at < beat.end;
+  const frozen = s.freezeAt !== null && at >= s.freezeAt;
+
+  drawStrip(s, at, beat, talking && !frozen);
+  drawPad(s, at);
+  drawDiag(s, at);
+  const outShown = drawOut(s, at);
+
+  const cast = SHORT.cast[beat.who];
+  const mood = SHORT.beats[TL.beats.indexOf(beat)].mood || "talk";
+  const flap = Math.floor(at * 6) % 2 === 0;
+  let ff = 0;
+  if (frozen || mood === "squint") ff = 2;
+  else if (talking) ff = mood === "yell" ? (flap ? 3 : 1) : (flap ? 1 : 0);
+  const face = $("face");
+  face.style.backgroundImage = `url("${up(cast.face)}")`;
+  face.style.backgroundPosition = `${-ff * 142}px 0`;
+  $("name").textContent = cast.name;
+  $("words").innerHTML = "<div>" + sentence.words.map((w, i) =>
+    `<span class="w ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${ticks(w.text)}</span>`).join(" ") + "</div>";
+
+  $("flash").style.opacity = s.interruptAt !== null ? 0.55 * (1 - clamp((at - s.interruptAt) / 0.3)) : 0;
+
+  const st = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 1.5) stamp = a;
+  if (stamp) {
+    const p = at - stamp.t;
+    const sc = p < 0.1 ? 1.9 - 0.9 * (p / 0.1) : 1;
+    st.textContent = (stamp.ok ? "✓ " : "✗ ") + stamp.text;
+    st.className = stamp.ok ? "ok" : "bad";
+    st.style.opacity = p > 1.25 ? 1 - (p - 1.25) / 0.25 : 1;
+    st.style.transform = `translate(-50%, -50%) rotate(${stamp.ok ? -4 : 4}deg) scale(${sc})`;
+    st.dataset.landed = sc === 1 ? "1" : "";  // checked once it has landed, not mid-slam
+  } else { st.style.opacity = 0; st.dataset.landed = ""; }
+
+  $("freeze").style.opacity = frozen ? 1 : 0;
+
+  const endA = TL.actions.find((a) => a.kind === "end");
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.3) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+
+  if (e < 0.99) checkFits();
+
+  const name = padProgram();
+  const prog = name ? RUST.programs[name] : null;
+  const compiles = prog ? !!prog.stdout : null;
+  const runs = compiles === true && outShown.length === prog.stdout.length && outShown.every((x, i) => x === prog.stdout[i]);
+  return { program: name, compiles, runs, rejected: !!(prog && prog.code), diagShown: +$("diag").style.opacity > 0.5 };
+}
+</script>
+</body>
+</html>

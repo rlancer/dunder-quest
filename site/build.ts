@@ -25,7 +25,7 @@
 import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { SKY_ART } from "./sky.ts";
-import { QUESTIONS } from "./quiz/quiz.ts";
+import { QUESTIONS } from "../content/quiz/quiz.ts";
 import { type GameKey } from "./static/social/games.ts";
 import { CURB, FLATMATES, GREEDY, GRID, LIEUTENANT, NOTHING, PRINCE, QUEST, QUEST_PAGE, ROOT, SHELL, SITE, WHO, read, write } from "./lib.ts";
 import { FONTS, IMAGES, SHOTS, STAGES, buildGuide, buildHome, buildLesson, buildLessonsIndex, tagPlayPage } from "./pages/dunder-quest/page.ts";

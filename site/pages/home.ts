@@ -4,7 +4,7 @@
 import { gameIcon, gamePage } from "../static/social/bar.ts";
 import { clubJoinHtml } from "../static/social/club_button.ts";
 import { GAMES, RELEASED, isNew, type GameKey } from "../static/social/games.ts";
-import { QUIZ_NAMES } from "../quiz/quiz.ts";
+import { QUIZ_NAMES } from "../../content/quiz/quiz.ts";
 import { type Post } from "../../deploy/src/post.ts";
 import { CHANNEL, CURB, FLATMATES, LIEUTENANT, PRINCE, QUEST, QUEST_PAGE, SITE_PAGE, WORDMARK, esc, page, resumePanel, topic, trailerPlayer } from "../lib.ts";
 import { postCard } from "./blog.ts";

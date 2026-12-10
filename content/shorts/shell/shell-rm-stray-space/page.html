@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: the stray space in rm</title>
+<!--
+  One frame of the Short, drawn by `render(t)` from the timeline that
+  content/shorts/render.ts works out. Everything shown comes from short.json
+  (timeline.short): the kitchen's files, the lines typed in the terminal,
+  what each command printed and which files `ls` lists after it, all of which
+  verify.ts holds to the real bash and GNU rm byte for byte. render(t) returns
+  what the stamps claim: `onlyBackupsGone` (the files on screen are exactly
+  the kitchen's files that don't end in .bak, worked out here from the file
+  names themselves, not from anything the Short prints).
+-->
+<style>
+  @font-face { font-family: "Bebas"; src: url("../../../../games/shell/assets/fonts/BebasNeue.ttf"); }
+  @font-face { font-family: "Pixelify"; src: url("../../../../games/shell/assets/fonts/PixelifySans.ttf"); font-weight: 400 700; }
+  @font-face { font-family: "VT323"; src: url("../../../../games/shell/assets/fonts/VT323.ttf"); }
+  :root {
+    --ink: #1a1c21; --paper: #f2f0e6; --paper-dark: #d4d1c4; --paper-line: #9ea19c;
+    --steel: #404a57; --steel-dark: #1c2129; --steel-light: #808f9e;
+    --lamp: #f59e2e; --lamp-light: #ffd16b; --red: #c22b21; --red-light: #f76b54;
+    --green: #21784d; --green-light: #78de91; --cream: #f7f2e0; --dim: #787d85;
+    --term: #0a0f12; --term-text: #d1edd6; --term-dim: #6b8578;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { position: relative; font-family: "Pixelify", sans-serif; color: var(--cream); }
+  .layer { position: absolute; inset: 0; }
+  .pixel { image-rendering: pixelated; }
+  #bg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-50%); }
+  #shade { background: linear-gradient(180deg, rgba(10, 12, 16, .76) 0%, rgba(10, 12, 16, .58) 40%, rgba(10, 12, 16, .82) 100%); }
+
+  /* The hook: on screen from the first frame. */
+  #title { position: absolute; left: 0; width: 940px; top: 46px; text-align: center; font-family: "Bebas";
+           text-shadow: 0 6px 0 rgba(0, 0, 0, .6); line-height: .9; }
+  #title .small { font-size: 100px; color: var(--cream); letter-spacing: 3px; }
+  #title .code { display: inline-block; font-family: "VT323"; font-size: 150px; line-height: 136px; color: var(--lamp-light); white-space: pre;
+                 background: rgba(10, 15, 18, .88); border: 5px solid #000; padding: 4px 34px 10px; margin-top: 8px; text-shadow: none; }
+  #title .code .prompt { color: var(--lamp); }
+  .gap { position: relative; }
+  .gap { background: linear-gradient(transparent 20%, var(--red) 20%, var(--red) 84%, transparent 84%); }  /* the space filled, as the terminal marks it: a block, never an underscore */
+  #title .site { font-family: "Pixelify"; font-size: 30px; color: var(--lamp-light); margin-top: 12px; line-height: 1.2; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
+
+  .panel { position: absolute; border: 4px solid #000; box-shadow: 0 10px 0 rgba(0, 0, 0, .45); overflow: hidden; }
+  .panel .head { height: 46px; line-height: 48px; padding: 0 16px; font-size: 28px; display: flex; justify-content: space-between; }
+
+  /* The kitchen's files: what ls lists. */
+  #files { left: 36px; top: 404px; width: 906px; height: 300px; background: rgba(28, 33, 41, .92); }
+  #files .head { background: var(--steel-dark); color: var(--lamp-light); }
+  #files .head .note { color: var(--steel-light); font-size: 22px; }
+  #grid { position: absolute; left: 16px; top: 62px; right: 16px; bottom: 16px; }
+  .slot { position: absolute; width: 274px; height: 96px; border: 3px dashed rgba(247, 242, 224, .22); }
+  .file { position: absolute; inset: -3px; border: 4px solid #000; display: flex; align-items: center; justify-content: center;
+          font-family: "VT323"; font-size: 54px; white-space: pre; color: var(--ink); background: var(--paper); transform-origin: 50% 50%; }
+  .file.bak { background: var(--paper-dark); color: #4a4f57; }
+  .file.bad { background: var(--red); color: #fff; }
+  #shift { position: absolute; left: 50%; top: 150px; transform: translate(-50%, -50%) rotate(-4deg); font-family: "Bebas"; font-size: 96px;
+           color: var(--ink); background: var(--lamp); border: 6px solid #000; padding: 4px 34px 0; white-space: nowrap; }
+
+  /* The terminal: what bash printed. */
+  #term { left: 36px; top: 730px; width: 906px; height: 620px; background: var(--term); border-color: #000; }
+  #term .head { background: var(--steel); color: var(--cream); }
+  #term .head .note { color: var(--green-light); font-size: 22px; }
+  #screen { position: absolute; left: 0; right: 0; top: 46px; bottom: 0; padding: 12px 18px; font-family: "VT323"; font-size: 50px; line-height: 50px; color: var(--term-text); }
+  #screen > div { white-space: pre-wrap; margin-bottom: 10px; }
+  #screen .prompt { color: var(--lamp); }
+  #screen .cmd { color: #fff; }
+  #screen .cursor { display: inline-block; width: 22px; height: 44px; background: var(--term-text); vertical-align: -6px; }
+  #screen .err { color: var(--red-light); }
+  #screen .old { opacity: .3; }
+  #screen .sp { background: var(--red); }
+  .tok.bad { background: rgba(194, 43, 33, .9); color: #fff; }
+  .tok.good { background: rgba(33, 120, 77, .95); color: #fff; }
+
+  #stamp { position: absolute; left: 489px; top: 560px; font-family: "Pixelify"; font-weight: 700; font-size: 66px; padding: 8px 30px;
+           border: 10px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(247, 242, 224, .94); }
+  #stamp.ok { color: var(--green); border-color: var(--green); }
+  #stamp.bad { color: var(--red); border-color: var(--red); }
+
+  #talk { left: 36px; top: 1384px; width: 906px; height: 204px; background: rgba(28, 33, 41, .95); border-color: #000; overflow: visible; }
+  #face { position: absolute; left: 12px; top: 12px; width: 172px; height: 172px; background: var(--steel); overflow: hidden; }
+  #face img { width: 172px; height: 172px; }
+  #name { position: absolute; left: -4px; top: -46px; height: 42px; line-height: 44px; padding: 0 14px; background: var(--lamp); color: var(--ink);
+          font-size: 28px; border: 4px solid #000; border-bottom: none; }
+  #words { position: absolute; left: 204px; top: 10px; right: 16px; bottom: 10px; display: flex; align-items: center;
+           font-family: "Pixelify"; font-weight: 600; font-size: 46px; line-height: 54px; color: #fff; }
+  #words .w.now { color: var(--lamp-light); }
+  #words .w.later { visibility: hidden; }
+
+  #end { opacity: 0; }
+  #endbg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-26%); }
+  #endshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 12, 16, .25) 0%, rgba(10, 12, 16, .55) 45%, rgba(10, 12, 16, .9) 100%); }
+  #endtext { position: absolute; left: 0; width: 1000px; top: 300px; text-align: center; font-family: "Bebas";
+             text-shadow: 0 8px 0 rgba(0, 0, 0, .6); line-height: .9; }
+  #endtext .yes { font-size: 260px; color: var(--lamp); }
+  #endtext .line { font-family: "VT323"; font-size: 60px; color: var(--term-text); background: rgba(10, 15, 18, .9); display: inline-block;
+                   padding: 10px 26px; margin-top: 26px; text-shadow: none; border: 4px solid #000; white-space: pre; line-height: 1.1; text-align: left; }
+  #endtext .line .prompt { color: var(--lamp); }
+  #endtext .tag { font-family: "Pixelify"; font-size: 44px; line-height: 60px; margin: 40px auto 0; width: 880px;
+                  background: rgba(28, 33, 41, .88); padding: 18px 20px; text-shadow: none; color: var(--cream); }
+  #endtext .url { display: inline-block; font-family: "Pixelify"; font-size: 60px; color: var(--ink); background: var(--lamp);
+                  padding: 14px 34px; margin-top: 40px; text-shadow: none; border: 5px solid #000; line-height: 1.2; }
+</style>
+</head>
+<body>
+  <img id="bg" class="pixel" alt="">
+  <div id="shade" class="layer"></div>
+
+  <div id="title"><div class="small">ONE STRAY SPACE IN</div><div class="code"></div><div class="site"></div></div>
+
+  <div id="files" class="panel"><div class="head"><span>THE KITCHEN'S FILES</span><span class="note">ls</span></div><div id="grid"></div><div id="shift">NEXT SHIFT</div></div>
+
+  <div id="term" class="panel"><div class="head"><span>TERMINAL</span><span class="note">real bash output</span></div><div id="screen"></div></div>
+
+  <div id="talk" class="panel"><div id="name"></div><div id="face"><img class="pixel" alt=""></div><div id="words"></div></div>
+
+  <div id="stamp"></div>
+
+  <div id="end" class="layer">
+    <img id="endbg" class="pixel" alt="">
+    <div id="endshade"></div>
+    <div id="endtext">
+      <div class="yes">YES, SHELL!</div>
+      <div class="line"></div>
+      <div class="tag"></div>
+      <div class="url"></div>
+    </div>
+  </div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LOOP = 0.4;          // the last moments fade back to the first frame, so the Short loops
+const PRINT = 0.06;        // seconds between one printed line and the next
+const GONE = 0.35;         // a deleted file shrinks away over this
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+// A command, with the stray space (a lone space between * and .) marked.
+const showCmd = (s, mark) => esc(s).replace(/\* \./g, mark ? `*<span class="${mark}"> </span>.` : "* .");
+
+let TL = null, S = null, ALL = [], WANT = [];
+function setup(tl) {
+  TL = tl; S = tl.short;
+  ALL = Object.keys(S.files).sort();
+  // The truth, from the file names themselves: what should be left is every file not ending in .bak.
+  WANT = ALL.filter((f) => !f.endsWith(".bak"));
+  $("bg").src = tl.background;
+  $("endbg").src = tl.endBackground;
+  $("title").querySelector(".site").textContent = tl.url;
+  const first = tl.actions.find((a) => a.kind === "run");
+  $("title").querySelector(".code").innerHTML = `<span class="prompt">$ </span>${showCmd(first.cmd, "gap")}`;
+  $("end").querySelector(".tag").textContent = tl.tagline;
+  $("end").querySelector(".url").textContent = tl.url;
+  const runs = tl.actions.filter((a) => a.kind === "run");
+  $("end").querySelector(".line").innerHTML = runs.slice(-2).map((a) => `<span class="prompt">$ </span>${esc(a.cmd)}`).join("\n");
+  // The files, a column per dish: the .txt above its .bak.
+  const bases = [...new Set(Object.keys(S.files).map((f) => f.replace(/\.[^.]+$/, "")))];
+  $("grid").innerHTML = Object.keys(S.files).map((f) => {
+    const col = bases.indexOf(f.replace(/\.[^.]+$/, "")), row = f.endsWith(".bak") ? 1 : 0;
+    return `<div class="slot" style="left:${col * 292}px;top:${row * 114}px"><div class="file ${row ? "bak" : ""}" data-f="${esc(f)}">${esc(f)}</div></div>`;
+  }).join("");
+  return Promise.all([document.fonts.load('50px "VT323"'), document.fonts.load('46px "Pixelify"'), document.fonts.load('100px "Bebas"'), document.fonts.ready])
+    .then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
+}
+
+// The state of the kitchen at time `at`.
+function stateAt(at) {
+  const s = { typed: "", typeStart: -1, typeFrom: "", typeDur: 0, run: null, runAt: -1, delay: PRINT, mark: null, space: false, hist: [],
+              files: ALL.slice(), before: ALL.slice(), restoreAt: -99 };
+  for (const a of TL.actions) {
+    if (a.t > at) break;
+    if (a.kind === "type") { s.typeFrom = a.append ? s.typed : ""; s.typed = s.typeFrom + a.text; s.typeStart = a.t; s.typeDur = a.dur ?? 0.8; s.typeText = a.text; s.space = false; }
+    if (a.kind === "run") { s.before = s.files; s.files = S.runs[a.cmd].ls; s.run = a.cmd; s.runAt = a.t; s.delay = a.lineDelay ?? PRINT; s.mark = null; s.hist.push({ cmd: a.cmd, mark: null }); }
+    if (a.kind === "restore") { s.before = s.files; s.files = ALL.slice(); s.restoreAt = a.t; s.run = null; s.typed = ""; s.typeStart = -1; s.hist = []; }
+    if (a.kind === "mark") { s.mark = { re: new RegExp(a.re), tone: a.tone }; if (s.hist.length) s.hist[s.hist.length - 1].mark = s.mark; }
+    if (a.kind === "space") s.space = true;
+  }
+  return s;
+}
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+  const s = stateAt(at);
+
+  // The terminal: the line being typed (or the last one run), then what it printed.
+  const typing = s.typeStart >= 0 && at - s.typeStart < s.typeDur;
+  let line = s.typed;
+  if (typing) line = s.typeFrom + s.typeText.slice(0, Math.ceil(s.typeText.length * clamp((at - s.typeStart) / s.typeDur)));
+  const ranThis = s.run !== null && s.run === s.typed && s.runAt >= s.typeStart;
+  const run = s.run ? S.runs[s.run] : null;
+  const out = run ? run.screen : [];
+  const printed = ranThis ? Math.min(out.length, Math.floor((at - s.runAt) / s.delay) + 1) : out.length;
+  const blink = Math.floor(at * 2.5) % 2 === 0;
+  // The last command before this one stays above it, dimmed, as a terminal keeps it.
+  const rows = [];
+  const shown = ranThis ? s.hist.slice(-2) : s.hist.slice(-1);
+  shown.forEach((h, i) => {
+    const live = ranThis && i === shown.length - 1;
+    const dim = live ? "" : "old";
+    const lines = S.runs[h.cmd].screen;
+    rows.push(`<span class="${dim}"><span class="prompt">$ </span><span class="cmd">${showCmd(h.cmd, live && s.space ? "sp" : "")}</span></span>`);
+    for (const l of lines.slice(0, live ? printed : lines.length)) {
+      const err = /^rm: cannot/.test(l) ? "err" : "";
+      const body = h.mark ? l.split(" ").map((w) => `<span class="tok ${h.mark.re.test(w) ? h.mark.tone : ""}">${esc(w)}</span>`).join(" ") : esc(l);
+      rows.push(`<span class="${dim} ${err}">${body}</span>`);
+    }
+  });
+  if (!ranThis) {
+    if (s.typeStart > s.runAt || !s.hist.length) rows.push(`<span class="prompt">$ </span>${s.typeStart >= 0 && s.typeStart > s.runAt ? `<span class="cmd">${showCmd(line, "")}</span>` : ""}${typing || blink ? '<span class="cursor"></span>' : ""}`);
+  }
+  $("screen").innerHTML = rows.map((r) => `<div>${r}</div>`).join("");
+
+  // The files. A run's deletions happen as its lines print (rm -i: one per answer).
+  const removed = s.before.filter((f) => !s.files.includes(f));
+  const doneAt = (i) => {
+    if (!ranThis || !run) return -99;
+    if (run.answers) return s.runAt + i * s.delay + 0.15;
+    return s.runAt + i * 0.07;
+  };
+  const present = [];
+  for (const el of document.querySelectorAll(".file")) {
+    const f = el.dataset.f;
+    const i = removed.indexOf(f);
+    let k = 1;
+    if (!s.files.includes(f)) k = i >= 0 ? 1 - ease((at - doneAt(i)) / GONE) : 0;
+    if (s.files.includes(f) && at - s.restoreAt < 0.6) k = ease((at - s.restoreAt - 0.05 * ALL.indexOf(f)) / 0.3);
+    el.style.opacity = k;
+    el.style.transform = `scale(${0.6 + 0.4 * k})`;
+    el.classList.toggle("bad", !s.files.includes(f) && k > 0 && !(run && run.answers));
+    if (k > 0.999) present.push(f);
+    // Does the name fit its tile?
+    if (el.scrollWidth > el.clientWidth + 1) throw new Error(`file name ${f} overflows its tile`);
+  }
+  const sh = at - s.restoreAt;
+  $("shift").style.opacity = sh >= 0 && sh < 1.4 ? (sh > 1.1 ? 1 - (sh - 1.1) / 0.3 : 1) : 0;
+
+  // Who's talking, and the words so far.
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= at) beat = b;
+  $("face").querySelector("img").src = TL.cast[beat.who].sprite;
+  $("name").textContent = TL.cast[beat.who].name;
+  $("name").style.display = TL.cast[beat.who].name ? "" : "none";
+  let sentence = beat.sentences[0];
+  for (const x of beat.sentences) if (x.start <= at) sentence = x;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  $("words").innerHTML = "<div>" + sentence.words.map((w, i) =>
+    `<span class="w ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${esc(w.text)}</span>`).join(" ") + "</div>";
+
+  // Everything inside its panel.
+  const scr = $("screen"), last = scr.lastElementChild;
+  if (last && last.offsetTop + last.offsetHeight > scr.clientHeight - 6) throw new Error(`terminal overflows at ${at.toFixed(2)} s`);
+  if (scr.scrollWidth > scr.clientWidth + 1) throw new Error(`terminal too wide at ${at.toFixed(2)} s`);
+  // rm's questions each on one line, as a terminal shows them, never wrapped.
+  if (run && run.answers) for (const row of [...scr.children].slice(1)) if (row.offsetHeight > 52) throw new Error(`"${row.textContent}" wraps at ${at.toFixed(2)} s`);
+  const wd = $("words");
+  if (wd.firstElementChild.offsetHeight > wd.clientHeight || wd.scrollWidth > wd.clientWidth + 1) throw new Error(`caption overflows at ${at.toFixed(2)} s`);
+
+  // The stamp.
+  const st = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 1.7) stamp = a;
+  if (stamp) {
+    const p = at - stamp.t;
+    const k = p < 0.12 ? 2.2 - 1.2 * (p / 0.12) : 1;
+    const fade = p > 1.45 ? 1 - (p - 1.45) / 0.25 : 1;
+    st.textContent = (stamp.ok ? "✓ " : "✗ ") + stamp.text;
+    st.className = stamp.ok ? "ok" : "bad";
+    st.style.opacity = fade;
+    st.style.left = (stamp.x ?? 489) + "px"; st.style.top = (stamp.y ?? 560) + "px";
+    st.style.transform = `translate(-50%, -50%) rotate(-7deg) scale(${k})`;
+  } else st.style.opacity = 0;
+
+  // The end card, and its fade back to the first frame.
+  const endA = TL.actions.find((a) => a.kind === "end");
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.35) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  $("end").style.transform = looping ? "none" : `translateY(${(1 - e) * 60}px)`;
+
+  // For the renderer's check that every claim the Short makes is true.
+  const onlyBackupsGone = JSON.stringify(present.slice().sort()) === JSON.stringify(WANT);
+  return { present, want: WANT, onlyBackupsGone };
+}
+</script>
+</body>
+</html>
