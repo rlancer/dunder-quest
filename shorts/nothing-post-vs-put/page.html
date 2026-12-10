@@ -121,7 +121,7 @@
   <div id="title"><div class="big">POST<span class="vs">vs</span>PUT</div><div class="small">what's the difference?</div><div class="site"></div></div>
 
   <div id="slip" class="panel"><div class="head"><span>REQUEST SLIP</span><span id="takes"></span></div><div class="lines" id="sliplines"></div></div>
-  <div id="resp" class="panel"><div class="head"><span>RESPONSE</span><span id="host"></span></div><div class="lines" id="resplines"></div></div>
+  <div id="resp" class="panel"><div class="head"><span id="resphead">RESPONSE</span><span id="host"></span></div><div class="lines" id="resplines"></div></div>
   <div id="book" class="panel"><div class="head"><span>ON THE BOOK</span><span id="bookpath"></span></div><div class="lines" id="booklines"></div></div>
 
   <div id="talk" class="panel"><div id="name"></div><div id="face"><img class="pixel" alt=""></div><div id="words"></div></div>
@@ -175,17 +175,17 @@ const doneAt = (a) => a.t + OVER + TYPE * a.response.length;
 // the last send or take-two, and which take this is.
 function slipAt(at) {
   const cards = SH.slip.map((c) => ({ card: c, born: -9 }));
-  let sent = null, reset = null, take = 1;
+  let sent = null, reset = null, take = 1, n = 0;
   for (const a of TL.actions) {
     if (a.t > at) break;
     if (a.kind === "card") {
       if (a.op === "add") cards.splice(a.index, 0, { card: a.card, born: a.t });
       if (a.op === "replace") { const c = cards.find((x) => x.card === a.from); if (c) { c.card = a.card; c.born = a.t; } }
     }
-    if (a.kind === "send") { sent = a; reset = null; }
-    if (a.kind === "reset") { reset = a; sent = null; take++; }
+    if (a.kind === "send") { sent = a; reset = null; n++; }
+    if (a.kind === "reset") { reset = a; sent = null; take++; n = 0; }
   }
-  return { cards, sent, reset, take };
+  return { cards, sent, reset, take, n };
 }
 
 // The book at time `at`: the rows, when it last changed, and the sends before.
@@ -257,7 +257,7 @@ function render(t) {
   $("stagebg").style.opacity = stage;
 
   // The request slip.
-  const { cards, sent, reset, take } = slipAt(at);
+  const { cards, sent, reset, take, n } = slipAt(at);
   const sl = slipLines(cards);
   $("sliplines").innerHTML = sl.map((l) => {
     const age = at - l.born;
@@ -267,6 +267,8 @@ function render(t) {
   }).join("");
   fit($("sliplines"), 56, 830);
   $("takes").innerHTML = `TAKE <span class="code">${take}</span>`;
+  // Which send of this take the answer is to: the second one is the point.
+  $("resphead").innerHTML = n ? `RESPONSE TO SEND <span class="code">${n}</span>` : "RESPONSE";
   // The slip jolts as it goes over the counter.
   const since = sent ? at - sent.t : 9;
   $("slip").style.transform = since < OVER ? `translateX(${(24 * Math.sin(clamp(since / OVER) * Math.PI)).toFixed(1)}px)` : "none";

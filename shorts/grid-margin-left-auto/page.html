@@ -21,7 +21,6 @@
 -->
 <style>
   @font-face { font-family: "Josefin"; src: url("../../games/grid/assets/fonts/JosefinSans.ttf"); font-weight: 100 900; }
-  @font-face { font-family: "Pixelify"; src: url("../../games/grid/assets/fonts/PixelifySans.ttf"); font-weight: 400 700; }
   @font-face { font-family: "VT323"; src: url("../../games/grid/assets/fonts/VT323.ttf"); }
   :root {
     --ink: #141a26; --paper: #f5f2e8; --cream: #fdf8e6; --blue: #1c3d6e; --blue-dark: #0f1f3a;
@@ -32,7 +31,7 @@
   * { box-sizing: content-box; margin: 0; padding: 0;
       font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
-  body { position: relative; font-family: "Pixelify", sans-serif; color: var(--cream); }
+  body { position: relative; font-family: "Josefin", sans-serif; font-weight: 700; color: var(--cream); }
   .layer { position: absolute; inset: 0; }
   .pixel { image-rendering: pixelated; }
   #bg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-50%); }
@@ -43,7 +42,7 @@
            text-shadow: 0 6px 0 rgba(0, 0, 0, .55); line-height: .98; }
   #title .small { font-size: 70px; color: var(--cream); letter-spacing: 1px; }
   #title .big { font-size: 118px; color: var(--orange); letter-spacing: 1px; }
-  #title .site { font-family: "Pixelify"; font-size: 30px; color: var(--orange-light); margin-top: 12px; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
+  #title .site { font-family: "Josefin"; font-weight: 700; font-size: 30px; color: var(--orange-light); margin-top: 12px; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
 
   .panel { position: absolute; border: 4px solid var(--blue-dark); box-shadow: 0 10px 0 rgba(0, 0, 0, .45); }
   .panel .head { height: 50px; line-height: 52px; padding: 0 18px; font-size: 30px; display: flex; justify-content: space-between; }
@@ -103,9 +102,9 @@
              text-shadow: 0 8px 0 rgba(0, 0, 0, .55); line-height: .9; }
   #endtext .grid { font-size: 210px; color: var(--orange); }
   #endtext .designs { font-size: 150px; color: var(--cream); }
-  #endtext .tag { font-family: "Pixelify"; font-weight: 400; font-size: 46px; line-height: 64px; margin: 48px auto 0; width: 820px;
+  #endtext .tag { font-family: "Josefin"; font-weight: 600; font-size: 46px; line-height: 64px; margin: 48px auto 0; width: 820px;
                   background: rgba(20, 26, 38, .86); padding: 18px 20px; text-shadow: none; }
-  #endtext .url { display: inline-block; font-family: "Pixelify"; font-size: 60px; color: var(--ink); background: var(--orange);
+  #endtext .url { display: inline-block; font-family: "Josefin"; font-weight: 700; font-size: 60px; color: var(--ink); background: var(--orange);
                   padding: 14px 34px; margin-top: 40px; text-shadow: none; border: 5px solid #000; }
 </style>
 </head>
@@ -173,7 +172,7 @@ function setup(tl) {
   $("kitchen").innerHTML = html;
   $("probe").innerHTML = html;
   return Promise.all([document.fonts.load('700 11px "Josefin"'), document.fonts.load('700 64px "Josefin"'), document.fonts.load('62px "VT323"'),
-                      document.fonts.load('58px "VT323"'), document.fonts.load('700 48px "Josefin"'), document.fonts.load('30px "Pixelify"')])
+                      document.fonts.load('58px "VT323"'), document.fonts.load('700 48px "Josefin"'), document.fonts.load('600 46px "Josefin"')])
     .then(() => document.fonts.ready)
     .then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))))
     .then(() => {

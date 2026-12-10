@@ -83,8 +83,9 @@
   .row .want.catch { color: var(--green); border-color: var(--green); }
   .row .want.free { color: var(--red); border-color: var(--red); }
   .row .want.unknown { color: var(--wood-light); border-color: var(--wood-light); }
-  #legend { position: absolute; left: 20px; right: 20px; bottom: 10px; height: 40px; font-size: 26px; color: var(--ink); display: flex; gap: 30px; align-items: center; }
+  #legend { position: absolute; left: 20px; right: 20px; bottom: 10px; height: 40px; font-size: 26px; color: var(--ink); display: flex; gap: 26px; align-items: center; }
   #legend .sw { display: inline-block; width: 44px; height: 28px; background: var(--match); vertical-align: -5px; margin-right: 10px; }
+  #legend > span { white-space: nowrap; }
   #legend .sw.fake { background: var(--red-light); }
   #legend .sw.real { background: var(--green-light); }
   #legend .code { font-family: "VT323"; font-size: 36px; }
@@ -266,6 +267,7 @@ function render(t) {
   const dotsNow = probe > 0 ? S.dots[s.pattern] : null;
   if (probe > 0 && !dotsNow) throw new Error(`the probe is on /${s.pattern}/, which has no dots in short.json`);
   $("legdot").style.opacity = probe;
+  if ($("legend").scrollWidth > $("legend").clientWidth + 1) throw new Error("the legend doesn't fit");
 
   // The list.
   $("lineup").querySelector(".label").textContent = S.lineups[s.lineup].label;
