@@ -468,7 +468,7 @@ function buildHome(bank: Json, prefix = ""): string {
   </a>
   <p class="fine">More on the channel: <a href="${CHANNEL}">youtube.com/@dunderquest</a>.</p>
 </section>
-
+${shortsSection("dunder-quest", prefix, "section", "The squire and Tom the Enchanter teach")}
 <section class="section" aria-labelledby="trail-h">
   <p class="kicker">The trail</p>
   <h2 id="trail-h">Six stages, six lessons</h2>
@@ -1141,6 +1141,23 @@ const allShorts = (): Short[] => (shortsRead ??= loadShorts());
 function gameShortLinks(key: GameKey, prefix: string): string {
   return allShorts().filter((s) => s.game === key)
     .map((s) => `<a href="${prefix}shorts/#${s.name}">${esc(s.title)}</a>`).join(", ");
+}
+
+/** A game page's "One-minute lessons" section, linking its Shorts on /shorts/ ("" until it has one). `cls` is the
+ * page's section class, and `who` says who teaches ("Hugh and Big Al teach"): "section" draws the shared kicker-and-heading style, any other ("pv-section"...) a bare h2. */
+function shortsSection(key: GameKey, prefix: string, cls: string, who: string): string {
+  const links = gameShortLinks(key, prefix);
+  if (!links) return "";
+  const text = `<p>${esc(who)} in YouTube Shorts too: one thing people search for, the trap first and then the fix, in under a minute. ${links}. Each is on <a href="${prefix}shorts/">our page of Shorts</a> with the code it teaches and every word that's said.</p>`;
+  const head = cls === "section"
+    ? `<p class="kicker">Shorts</p>\n  <h2 id="shorts-h">One-minute lessons</h2>`
+    : `<h2>One-minute lessons</h2>`;
+  return `
+<section class="${cls}" id="shorts"${cls === "section" ? ' aria-labelledby="shorts-h"' : ""}>
+  ${head}
+  ${text}
+</section>
+`;
 }
 
 /** /shorts/: every public Short as a mini lesson, so the lessons can be found from search and the site, not only on YouTube. */
@@ -3098,7 +3115,7 @@ function buildFlatmates(prefix: string): string {
   ${trailerPlayer(FM_TRAILER_ID, `${img}trailer.png`, FM_THUMB_ALT, "Flatmates.js")}
   <p class="fine">More on the channel: <a href="${CHANNEL}">youtube.com/@dunderquest</a>.</p>
 </section>
-
+${shortsSection("flatmates", prefix, "section", "Clive and Jazz teach")}
 <section class="section" id="heads" aria-labelledby="heads-h">
   <p class="kicker">Two heads, one flat</p>
   <h2 id="heads-h">You're whichever one you aren't scripting</h2>
@@ -3422,7 +3439,7 @@ function buildCurb(prefix: string): string {
   </div>
   <img class="cy-strip" src="${img}title.png" alt="Pixel art of a palm-lined Westside street at sunset, a silver hybrid parked at the curb" width="480" height="270">
 </section>
-${trailer}
+${trailer}${shortsSection("curb", prefix, "section", "Barry and Sharon teach")}
 <section class="section" id="how" aria-labelledby="how-h">
   <p class="kicker">How an episode goes</p>
   <h2 id="how-h">Plan it. Rehearse it. Get interrupted.</h2>
@@ -3601,7 +3618,7 @@ function buildPrince(prefix: string): string {
   <img class="pv-shot" src="${img}title.png" alt="${esc(PV_ALT)}" width="960" height="540">
 </section>
 
-${trailer}
+${trailer}${shortsSection("prince", prefix, "pv-section", "The Prince teaches")}
 <section class="pv-section" id="how">
   <h2>How it plays</h2>
   <ol class="pv-steps">${stepHtml}</ol>
@@ -3770,7 +3787,7 @@ function buildLieutenant(prefix: string): string {
   </div>
   <img class="jj-shot" src="${img}title.png" alt="${esc(JJ_ALT)}" width="960" height="540">
 </section>
-${trailer}
+${trailer}${shortsSection("lieutenant", prefix, "jj-section", "Lieutenant Colonna and Doris teach")}
 <section class="jj-section" id="how">
   <h2>How it plays</h2>
   <ol class="jj-steps">${stepHtml}</ol>
@@ -4015,7 +4032,7 @@ function buildGreedy(prefix: string): string {
   </div>
   <img class="gr-shot" src="${img}title.png" alt="${esc(GR_ALT)}" width="960" height="540">
 </section>
-${trailer}
+${trailer}${shortsSection("greedy", prefix, "gr-section", "Sheriff Exley and the Lazy Kid teach")}
 <section class="gr-section" id="how">
   <h2>How it plays</h2>
   <p>You're the new sheriff, Reg Exley. Each job is a handful of wanted posters, and each poster is a pattern: a <b>regular expression</b>, the little language programmers use to find, check and pull apart text.</p>
@@ -4218,7 +4235,7 @@ function buildShell(prefix: string): string {
   </div>
   <img class="ys-shot" src="${img}title.png" alt="${esc(YS_ALT)}" width="960" height="540">
 </section>
-${trailer}
+${trailer}${shortsSection("shell", prefix, "ys-section", "Chef Bourne and Shell teach")}
 <section class="ys-section" id="how">
   <h2>How it plays</h2>
   <p>You're the new chef, Ash Bourne. Each shift is a handful of tickets, and each ticket is answered with one line of <b>shell</b>: the commands people type into a terminal to list, search, sort, count and slice text. Every station in the kitchen is a command. The pass, where one cook's plate becomes the next cook's job, is the pipe.</p>
@@ -4427,7 +4444,7 @@ function buildNothing(prefix: string): string {
   </div>
   <img class="an-shot" src="${img}title.png" alt="${esc(AN_ALT)}" width="960" height="540">
 </section>
-${trailer}
+${trailer}${shortsSection("nothing", prefix, "an-section", "Stu Lerner and Lenny Kaplan teach")}
 <section class="an-section" id="how">
   <h2>How it plays</h2>
   <p>Every app on your phone and every website talks to its servers in <b>HTTP</b>: a request with a method (GET, POST, PUT, PATCH, DELETE) and a path, a few headers, maybe a body, and a response that starts with a status code. A <b>REST</b> API is a server laid out as things at paths: <code>/orders</code> is all the orders, <code>/orders/7</code> is one of them. In the game each counter is one, and you work it by hand.</p>
@@ -4632,7 +4649,7 @@ function buildWho(prefix: string): string {
   </div>
   <img class="dw-shot" src="${img}title.png" alt="${esc(DW_ALT)}" width="960" height="540">
 </section>
-${trailer}
+${trailer}${shortsSection("who", prefix, "dw-section", "The Docker and Kit Marlow teach")}
 <section class="dw-section" id="how">
   <h2>How it plays</h2>
   <p>A <b>container</b> is a box with its own little world inside: its own files, its own programs, its own network. An <b>image</b> is the sealed blueprint a box is made from. <b>Docker</b> is the tool that makes them, runs them, wires them together and throws them away, and most software now ships in one. In the game the dock is yours: every command you run changes it, and it stays changed.</p>
@@ -4878,13 +4895,7 @@ function buildGrid(prefix: string): string {
   <p class="gd-fine">More on the channel: <a href="${CHANNEL}">youtube.com/@dunderquest</a>.</p>
 </section>
 `;
-  const shortLinks = gameShortLinks("grid", prefix);
-  const shorts = !shortLinks ? "" : `
-<section class="gd-section" id="shorts">
-  <h2>One-minute lessons</h2>
-  <p>Hugh and Big Al teach in YouTube Shorts too: one thing people search for, the trap first and then the fix, in under a minute. ${shortLinks}. Each is on <a href="${prefix}shorts/">our page of Shorts</a> with the code it teaches and every word that's said.</p>
-</section>
-`;
+  const shorts = shortsSection("grid", prefix, "gd-section", "Hugh and Big Al teach");
   const body = `
 <section class="gd-hero">
   <div class="gd-hero-copy">
