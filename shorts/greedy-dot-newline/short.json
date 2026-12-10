@@ -116,7 +116,7 @@
       "say": "[amused, purring] Dot, as in any character. [beat] Except a line break. [smugly] I stop dead at the end of every line.",
       "do": [
         { "at": 0, "kind": "cue", "sfx": "sting" },
-        { "at": "end-2.6", "kind": "probe", "dur": 2.6, "sfx": "scratch", "sfxAt": 1.1 }
+        { "at": "end-2.6", "kind": "probe", "dur": 2.85, "sfx": "scratch", "sfxAt": 1.1 }
       ],
       "hold": 0.3
     },
@@ -135,7 +135,7 @@
       "text": "The m flag only moves the caret and the dollar to every line. It doesn't move me.",
       "say": "[sweetly] The M flag only moves the caret and the dollar to every line. [beat, teasing] It doesn't move me.",
       "do": [
-        { "at": "end-2.4", "kind": "probe", "dur": 2.4, "sfx": "scratch", "sfxAt": 1.0 }
+        { "at": "end-2.4", "kind": "probe", "dur": 2.55, "sfx": "scratch", "sfxAt": 1.0 }
       ],
       "hold": 0.2
     },

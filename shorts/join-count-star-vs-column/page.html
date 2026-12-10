@@ -83,7 +83,7 @@
   #paper.dim { opacity: .35; }
   #print .head .dots { color: var(--mustard); }
 
-  #stamp { position: absolute; left: 650px; top: 1050px; font-family: "Caprasimo"; font-weight: 400; font-size: 44px; padding: 2px 18px;
+  #stamp { position: absolute; left: 650px; top: 1050px; font-family: "Caprasimo"; font-weight: 400; font-size: 40px; padding: 2px 16px;
            border: 9px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(253, 246, 226, .94); }
   #stamp.ok { color: var(--green); border-color: var(--green); }
   #stamp.bad { color: var(--red); border-color: var(--red); }
@@ -336,7 +336,7 @@ function render(t) {
     st.textContent = (stamp.ok ? "✓ " : "✗ ") + stamp.text;
     st.className = stamp.ok ? "ok" : "bad";
     st.style.opacity = fade;
-    st.style.left = "716px";
+    st.style.left = "718px";
     st.style.top = "618px";
     st.style.transform = `translate(-50%, -50%) rotate(4deg) scale(${s})`;
     if (p > 0.12) {
