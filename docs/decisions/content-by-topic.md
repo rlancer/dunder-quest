@@ -15,4 +15,4 @@ The steps, one PR each, each proved safe by building the site before and after a
 
 1. The topic key and the blog's tags (this file).
 2. The quizzes and the Shorts move into folders by topic: `content/quiz/<topic>.json`, `content/shorts/<topic>/<short>/`. Shorts keep their names, since those are the anchors on /shorts/ and YouTube links to them.
-3. A page per topic at `/learn/<topic>/`, gathering its games, its quiz, its Shorts and the posts that discuss it.
+3. A page per topic at `/learn/<topic>/` (`site/pages/learn.ts`), gathering its games, its quiz, its public Shorts and the posts that discuss it, and `/learn/` listing every topic that has a game; every page's footer links "Learn by topic". Nothing on them is written by hand, so a new game, Short or post appears on its topic's page by itself.
