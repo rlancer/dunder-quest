@@ -83,17 +83,25 @@ export function verdict(jobs: Job[], games: string[]): { done: boolean; failed: 
   return { done: failed.length > 0 || waiting.length === 0, failed, waiting };
 }
 
+/** Seconds to wait before asking GitHub again after it answers 5xx: listing a PR of a thousand files can time out (504). */
+const RETRY_SECONDS = [5, 15, 45];
+
 async function github(path: string): Promise<any> {
   const api = process.env.GITHUB_API_URL ?? "https://api.github.com";
-  const response = await fetch(`${api}/repos/${process.env.GITHUB_REPOSITORY}/${path}`, {
-    headers: {
-      authorization: `Bearer ${process.env.GH_TOKEN}`,
-      accept: "application/vnd.github+json",
-      "x-github-api-version": "2022-11-28",
-    },
-  });
-  if (!response.ok) throw new Error(`GitHub answered ${response.status} for ${path}: ${await response.text()}`);
-  return response.json();
+  for (let attempt = 0; ; attempt++) {
+    const response = await fetch(`${api}/repos/${process.env.GITHUB_REPOSITORY}/${path}`, {
+      headers: {
+        authorization: `Bearer ${process.env.GH_TOKEN}`,
+        accept: "application/vnd.github+json",
+        "x-github-api-version": "2022-11-28",
+      },
+    });
+    if (response.ok) return response.json();
+    const why = `GitHub answered ${response.status} for ${path}: ${await response.text()}`;
+    if (response.status < 500 || attempt >= RETRY_SECONDS.length) throw new Error(why);
+    console.error(`${why}; asking again in ${RETRY_SECONDS[attempt]} s`);
+    await Bun.sleep(RETRY_SECONDS[attempt] * 1000);
+  }
 }
 
 async function changedFiles(pr: string): Promise<string[]> {
