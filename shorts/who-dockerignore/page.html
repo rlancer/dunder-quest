@@ -230,16 +230,20 @@ function drawCard(at) {
 }
 
 // Splits a console line at spaces into rows that fit the screen, measured in the console's own font.
-let MEASURE = null;
 function wrap(line) {
-  if (!MEASURE) { MEASURE = document.createElement("canvas").getContext("2d"); MEASURE.font = '44px "VT323"'; }
-  const max = $("screen").clientWidth - 4, out = [];
+  const probe = document.createElement("span");
+  probe.className = "row";
+  probe.style.cssText = "position: absolute; visibility: hidden; display: inline-block;";
+  document.body.appendChild(probe);
+  const width = (text) => { probe.innerHTML = term(text); return probe.getBoundingClientRect().width; };
+  const max = $("screen").getBoundingClientRect().width - 4, out = [];
   let cur = "";
   for (const word of line.split(" ")) {
     const next = cur ? cur + " " + word : word;
-    if (cur && MEASURE.measureText(next).width > max) { out.push(cur); cur = word; } else cur = next;
+    if (cur && width(next) > max) { out.push(cur); cur = word; } else cur = next;
   }
   out.push(cur);
+  probe.remove();
   return out;
 }
 
