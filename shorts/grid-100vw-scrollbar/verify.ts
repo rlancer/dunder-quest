@@ -69,9 +69,10 @@ async function layOut(hidden: boolean, banner: string, entries: string[], shot?:
   await page.goto(pathToFileURL(file).href);
   await page.evaluate(() => document.fonts.ready);
   const m = await page.evaluate(() => {
-    const d = document.documentElement, b = document.querySelector(".banner")!.getBoundingClientRect();
+    const d = document.documentElement, bn = document.querySelector(".banner")!, b = bn.getBoundingClientRect();
+    const rg = document.createRange(); rg.selectNodeContents(bn); const textRight = rg.getBoundingClientRect().right;
     const before = { iw: innerWidth, ih: innerHeight, cw: d.clientWidth, ch: d.clientHeight, sw: d.scrollWidth, sh: d.scrollHeight,
-      banner: { x: b.left, y: b.top, w: b.width, h: b.height }, mode: document.compatMode, font: document.fonts.check('700 15px "Josefin"') };
+      banner: { x: b.left, y: b.top, w: b.width, h: b.height, textRight }, mode: document.compatMode, font: document.fonts.check('700 15px "Josefin"') };
     scrollTo(1000, 0);
     const sideways = scrollX;
     scrollTo(0, 0);

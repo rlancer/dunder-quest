@@ -62,8 +62,9 @@
   #win { position: absolute; left: 30px; top: 68px; outline: 4px solid var(--ink); background: var(--paper); }
   #win img { display: block; }
   .ring { position: absolute; border: 7px solid var(--yellow); border-radius: 8px; box-shadow: 0 0 0 3px var(--ink), inset 0 0 0 2px var(--ink); }
-  #over { position: absolute; border: 5px dashed var(--red); background: rgba(184, 56, 48, .38); }
-  #over-out { position: absolute; background: var(--red); }
+  #over { position: absolute; border: 5px solid var(--red); background: rgba(184, 56, 48, .82); box-sizing: border-box; }
+  #overtag { position: absolute; font-family: "VT323"; font-weight: 400; font-size: 44px; line-height: 50px; padding: 2px 12px 0; white-space: nowrap;
+             background: var(--red); color: var(--cream); border: 3px solid var(--ink); border-radius: 6px; }
 
   /* The readout: Chrome's own numbers, under the window. */
   #readout { position: absolute; left: 30px; top: 448px; width: 824px; height: 56px; display: flex; gap: 14px; }
@@ -120,6 +121,7 @@
     <div id="win">
       <img id="shot" alt="">
       <div id="over"></div>
+      <div id="overtag">15px over →</div>
       <div id="ring-hbar" class="ring"></div>
       <div id="ring-vbar" class="ring"></div>
     </div>
@@ -244,6 +246,17 @@ function render(t) {
     if (a && truth[a.check] !== true) throw new Error(`the ${what} ${kind} would be shown at ${t}, but ${a.check} is ${truth[a.check]}`);
     el.style.opacity = fade(a);
     if (a) place();
+  }
+  // The overhang's chip, beside it on the banner's empty end, clear of the banner's words.
+  const fl = showing("flash", "banner"), ot = $("overtag");
+  ot.style.opacity = fade(fl);
+  if (fl) {
+    ot.style.left = "0px"; ot.style.top = "0px";
+    const ow = ot.getBoundingClientRect().width, oh = ot.getBoundingClientRect().height;
+    const x = st.cw * S - 10 - ow, y = (st.banner.y + st.banner.h / 2) * S - oh / 2;
+    ot.style.left = x + "px"; ot.style.top = y + "px";
+    if (x < st.banner.textRight * S + 16) throw new Error(`the "15px over" chip covers the banner's words at ${t}`);
+    if (ot.textContent !== `${st.banner.w - st.cw}px over →`) throw new Error(`the chip says "${ot.textContent}", Chrome says ${st.banner.w - st.cw}px`);
   }
 
   // The stylesheet card.
