@@ -677,7 +677,7 @@ function buildSplash(posts: Post[], prefix = ""): string {
       <li><a href="${prefix}shorts/"><span class="door-kick">${shorts.length} lessons</span><b>Learn in a minute</b><span>The trap first, then the fix, shown working.</span></a></li>
       <li><a href="#games"><span class="door-kick">${RELEASED.length} games</span><b>Play to learn</b><span>One skill each, start to finish, with a story.</span></a></li>
     </ul>
-    ${resumePanel("any")}
+    ${resumePanel("any", "btn btn-small")}
     <p class="chips-label" id="chips-h">Take a quiz on</p>
     <ul class="chips" aria-labelledby="chips-h">${chips}</ul>
   </div>

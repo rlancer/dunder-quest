@@ -699,6 +699,8 @@ input, textarea, [contenteditable] { cursor: text; }
 }
 .home-hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.3rem); color: #ffe08a; text-shadow: 0 4px 0 #8a3b12; margin-bottom: 0.25em; }
 .home-hero .tag { max-width: 24ch; margin-bottom: 1.1em; }
+/* A returning player's "Welcome back", between the doors and the subjects. */
+.home-hero .dq-resume { margin: 0 0 24px; }
 .chips-label { margin: 0 0 10px; font: 1.4rem/1 var(--label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ember); }
 .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .chips a {

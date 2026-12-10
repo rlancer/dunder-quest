@@ -15,16 +15,18 @@ import { api, me, token, type Board, type MeData } from "./client.ts";
 import { h, type Child } from "./ui.ts";
 
 const STYLE = `
-.dq-resume { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 18px 0 0; padding: 12px 14px;
+.dq-resume { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px 14px; align-items: start;
+  margin: 18px 0 0; padding: 14px 16px; max-width: 640px; box-sizing: border-box;
   background: rgba(10, 8, 22, 0.62); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 12px;
-  color: #f4e4c4; font: 16px/1.4 "Atkinson Hyperlegible", system-ui, sans-serif; max-width: 640px; }
+  color: #f4e4c4; font: 16px/1.4 "Atkinson Hyperlegible", system-ui, sans-serif; }
 .dq-resume[hidden] { display: none; }
-.dq-resume .dq-avatar { width: 40px; height: 40px; flex: none; image-rendering: pixelated; }
-.dq-resume-text { flex: 1 1 280px; margin: 0; }
+.dq-resume .dq-avatar { display: block; width: 40px; height: 40px; image-rendering: pixelated; }
+.dq-resume-text { margin: 0; }
 .dq-resume-text b { color: inherit; }
 .dq-resume-text small { display: block; margin-top: 2px; opacity: 0.8; font-size: 0.88rem; }
 .dq-resume-text a { color: inherit; }
-.dq-resume-go { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+/* The button goes under the words, lined up with them, with room for its drop shadow. */
+.dq-resume-go { grid-column: 2; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding-bottom: 4px; }
 `;
 
 function styles(): void {
