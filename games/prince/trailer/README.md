@@ -17,7 +17,7 @@ python tools/make_trailer.py             # -> trailer/out/, and the thumbnail to
 
 Shots look up their capture frames by name in `run.log` (`MARK <frame> git 1 0 commit -am "Light the first torch"`, `state 1 dead`, `conflict 5 gate`, ...), so a fresh capture usually needs no renumbering. `tests/trailer_run.gd` is the bot (`tests/bot.gd`) with real timings and the console held open long enough to read (`press_frames`, `hold_frames`). `tests/trailer_intro.gd` plays the prologue on its own, voiced, and logs each beat's start and its line's length (`MARK <frame> beat 5 5.410 ...`); `PROLOGUE` in `make_trailer.py` picks the beats, and each shot runs to the end of its line, so a re-recorded line needs no retiming.
 
-The cue is generated, so running `trailer_audio.py` again gives different music. Keep `audio/` (and `out/`) safe outside the worktree, as AGENTS.md says, and copy it back rather than regenerating. A new cue has to be measured again: its tempo, first beat (`CUE_BAR0`), the hit and quiet at bar 16 and the last hit at bar 30.
+The cue is generated, so running `trailer_audio.py` again gives different music. Keep `audio/` (and `out/`) safe outside the worktree, as `docs/playbooks/trailer.md` says, and copy it back rather than regenerating. A new cue has to be measured again: its tempo, first beat (`CUE_BAR0`), the hit and quiet at bar 16 and the last hit at bar 30.
 
 ## How it's cut
 

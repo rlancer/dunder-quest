@@ -7,7 +7,7 @@ Short, vertical lessons that bring people to the games. Each one teaches one thi
 Every Short goes through these steps, in this order. Rob asked for a process in December 2026, after the first one went up: the aim is Shorts that get picked up as mini lessons, so each is a fun way to learn one thing, and each leads to the game that teaches the rest. The upload script enforces the half of this list it can check.
 
 1. **Pick the lesson by what people search for.** One idea, the question people actually type ("how to center a div", "undo a git commit", "sql left join not working"), from or next to a game's curriculum. The ideas below are a queue.
-2. **Write `short.json`**: the trap first, then the fix, shown working; the hook on screen from the first frame; the game's own characters, art and music, within that game's homage limits (AGENTS.md); an end card that names the game. A Short for another game copies `page.html` and draws its own room (see "Making one").
+2. **Write `short.json`**: the trap first, then the fix, shown working; the hook on screen from the first frame; the game's own characters, art and music, within that game's homage limits (its own `games/<game>/AGENTS.md`); an end card that names the game. A Short for another game copies `page.html` and draws its own room (see "Making one").
 3. **Write the `youtube` block at the same time**, because the title is part of the lesson:
    - `title`: the searched question, plus one or two hashtags, 70 characters at most (a phone cuts the rest).
    - `description`: the lesson in a sentence or two, with the code in plain text (YouTube's search reads it); a blank line; then the game, linked as `https://dunderquest.com/<game>/`.
@@ -122,13 +122,13 @@ The Shorts made on 10 December 2026 (two batches, one agent a game, all at once)
   - **A container is Up for a few milliseconds.** Straight after `docker run -d`, `docker ps` can still show a container whose command has already ended: read the state half a second later.
   - **A `short.json` touched after the render.** One agent reworded its description seconds after the full render; the lead's freshness check (render newer than `page.html` and `short.json`) caught it and rendered it again before the upload.
   - **The brief's title was too long.** A suggested title with two hashtags came to 74 characters; the agent dropped one. Count the title, hashtags included, before suggesting it.
-- **Uploading from a cloud session** works with Rob's sign-in in the environment variable `DQ_YT_TOKEN_JSON` (AGENTS.md, the Shorts decision, says how it was made); if a network secret on `youtube.googleapis.com` ever overwrites the token (a 401 just after a token refresh that worked), reach the API at `www.googleapis.com` instead.
+- **Uploading from a cloud session** works with Rob's sign-in in the environment variable `DQ_YT_TOKEN_JSON` (`docs/decisions/shorts.md` says how it was made); if a network secret on `youtube.googleapis.com` ever overwrites the token (a 401 just after a token refresh that worked), reach the API at `www.googleapis.com` instead.
 
 ## Uploading
 
 A Short's upload form is the `youtube` block of its `short.json` (step 3 above). YouTube makes a vertical video of three minutes or less a Short by itself; there's no flag for it, and a Short has no custom thumbnail.
 
-`scripts/youtube_upload.py` (Python from mise, run from the repo root; the credentials are on Rob's machine, or a cloud session's `DQ_YT_TOKEN_JSON` as AGENTS.md describes) does steps 6, 7 and 9, and sets the rest of `UPLOAD_SETTINGS` (English, not made for kids, no altered or synthetic content), with Education as the category:
+`scripts/youtube_upload.py` (Python from mise, run from the repo root; the credentials are on Rob's machine, or a cloud session's `DQ_YT_TOKEN_JSON` as `docs/decisions/shorts.md` describes) does steps 6, 7 and 9, and sets the rest of `UPLOAD_SETTINGS` (English, not made for kids, no altered or synthetic content), with Education as the category:
 
 ```sh
 mise exec -- python scripts/youtube_upload.py grid-center-a-div --dry-run   # check, sign in to nothing
@@ -138,7 +138,7 @@ mise exec -- python scripts/youtube_upload.py grid-center-a-div --publish   # ma
 mise exec -- python scripts/youtube_upload.py grid-center-a-div --update    # send an edited form
 ```
 
-Each one that changes something asks first (`--yes` doesn't). The first Short went up this way and was made public through the API on 9 December 2026, with no audit needed (see AGENTS.md). If the script can't be run, upload in Rob's Chrome the way AGENTS.md describes for trailers (a Short is under 10 MB, so it goes up in one piece), typing the same form.
+Each one that changes something asks first (`--yes` doesn't). The first Short went up this way and was made public through the API on 9 December 2026, with no audit needed (see `docs/playbooks/youtube-upload.md`). If the script can't be run, upload in Rob's Chrome the way `docs/playbooks/youtube-upload.md` describes for trailers (a Short is under 10 MB, so it goes up in one piece), typing the same form.
 
 Not done yet: the brand kit's YouTube page (/brand/youtube/) lists a "Vertical Short" as coming, but doesn't have a form for Shorts (the form lives in `short.json` instead). A caption track uploaded with each Short would give YouTube's search the words as well as the burned-in captions, but it needs the `youtube.force-ssl` scope, so a new sign-in. The site lists the public Shorts at /shorts/ (step 11).
 

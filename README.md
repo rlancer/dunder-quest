@@ -19,6 +19,7 @@ Pixel-art games that teach programming, playable at [dunderquest.com](https://du
 | `shorts/` | YouTube Shorts: a quick lesson each, voiced by a game's cast and rendered frame by frame in a real browser (`render.ts`, `voice.py`). See its [README](shorts/README.md). |
 | `scripts/` | `export_web.sh` builds the site and the web games into `build/site`; `export_desktop.sh` builds Dunder Quest's desktop downloads; `ci_checks.ts` picks the checks a CI run needs; `scene_ids.ts` gives a hand-written scene's nodes their ids (run it after writing one). |
 | `deploy/` | Cloudflare deploy of `build/site`, and the Worker behind the social layer (leaderboards, cloud saves, certificates, screenshot links). See its [README](deploy/README.md). |
+| `docs/` | Decisions made about the whole site (`docs/decisions/`) and how-tos (`docs/playbooks/`: a new game, trailers, YouTube, LinkedIn). Each game's own rules are in its `AGENTS.md`; the root [AGENTS.md](AGENTS.md) links them all. |
 | `stats/` | The play-stats dashboard and its D1 database. See its [README](stats/README.md). |
 
 Each game is its own Godot project: open `games/<game>/project.godot`. Their art, music and trailer tools live in each game's `tools/` and run from that game's folder (`python tools/...`). Flatmates.js and Curb Your Oxidation reuse Dunder Quest's generators. The OpenRouter key for those tools goes in `.env` at the repo root (copy `.env.example`). To generate images through the Grok CLI instead, run `grok login` and set `IMAGE_PROVIDER=grok`.

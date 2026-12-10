@@ -11,14 +11,14 @@ both addresses, under the JOIN cue's last hit and tag.
   JOIN   bars 0-19.5   the title, the cold open, a record, a query, Records, the false exit
   JOIN   bar 27 -> end the shared end card on the cue's last hit, with the sting and tag
 
-The masters are git-ignored and live in the main checkout (see AGENTS.md), so
+The masters are git-ignored and live in the main checkout (see docs/playbooks/trailer.md), so
 point --masters at it from a worktree. Run from the repo root:
 
     python site/combo_trailer.py --masters D:/src/dunder-quest --stills   # a frame from each shot
     python site/combo_trailer.py --masters D:/src/dunder-quest            # -> build/combo_trailer/
 
 It writes combo_trailer_1080p.mp4 (H.264 + AAC, 60 fps, -14 LUFS) and the end
-card as a PNG. Keep the output with the masters, as AGENTS.md says.
+card as a PNG. Keep the output with the masters, as docs/playbooks/trailer.md says.
 """
 
 from __future__ import annotations
