@@ -7,16 +7,13 @@
 import { gamePage } from "../static/social/bar.ts";
 import { GAMES, RELEASED, type GameKey } from "../static/social/games.ts";
 import { type Post } from "../../deploy/src/post.ts";
-import { TOPICS, type TopicKey } from "../../content/topics.ts";
+import { TOPICS, type TopicKey, topicTitle } from "../../content/topics.ts";
 import { SITE_PAGE, esc, page } from "../lib.ts";
 import { postCard, postTopics } from "./blog.ts";
 import { allQuizzes, quizCards } from "./quiz.ts";
-import { allShorts } from "./shorts.ts";
+import { allShorts, shortUrl } from "./shorts.ts";
 
 export const LEARN_DESC = "Learn Python, JavaScript, Rust, Git, SQL, regular expressions, the Unix shell, HTTP and REST, Docker or CSS layout: each topic's games, quiz, one-minute lessons and blog posts in one place.";
-
-/** "Regular expressions": a topic's name at the start of a heading. */
-export const topicTitle = (key: TopicKey) => TOPICS[key].name.replace(/^the /, "The ").replace(/^./, (c) => c.toUpperCase());
 
 /** The topics with a game, in the order their first game came out. */
 export function learnTopics(): TopicKey[] {
@@ -79,7 +76,7 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
     </li>`;
   };
   const shorts = all.shorts.map((s) => `
-    <li style="--accent:${GAMES[s.game].accent}"><a href="${prefix}shorts/#${s.name}">
+    <li style="--accent:${GAMES[s.game].accent}"><a href="${shortUrl(s, prefix)}">
       <img src="${prefix}static/img/shorts/${s.name}.png" alt="" width="480" height="270" loading="lazy">
       <span class="kicker">${esc(GAMES[s.game].name)}</span><b>${esc(s.title)}</b></a></li>`).join("");
   const section = (id: string, kicker: string, heading: string, inner: string) => `

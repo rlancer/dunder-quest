@@ -33,7 +33,7 @@ import { CAMEO_SCENES, CAMEO_SHEETS, buildSplash } from "./pages/home.ts";
 import { buildClub, buildClubConfirm, buildClubLeave, buildFeedback, buildLeaderboards, buildMe } from "./pages/social.ts";
 import { buildBlogFeed, buildBlogIndex, buildBlogPost, checkPostLinks, loadPosts } from "./pages/blog.ts";
 import { buildPrivacy, buildTerms } from "./pages/legal.ts";
-import { allShorts, buildShorts } from "./pages/shorts.ts";
+import { allShorts, buildShorts, buildShortsTopic, shortTopics } from "./pages/shorts.ts";
 import { buildLearnIndex, buildLearnTopic, learnTopics } from "./pages/learn.ts";
 import { allQuizzes, buildQuiz, buildQuizIndex, buildQuizScore, quizIndexPng, quizPng, quizSlug } from "./pages/quiz.ts";
 import { buildBrand, buildBrandArt, buildBrandIdentity, buildBrandLaunch } from "./pages/brand/kit.ts";
@@ -167,10 +167,11 @@ async function main(): Promise<void> {
   write(join(out, "me", "index.html"), buildMe("../"));
   write(join(out, "privacy", "index.html"), buildPrivacy("../"));
   write(join(out, "terms", "index.html"), buildTerms("../"));
-  // Each Short's poster on /shorts/ is the game art its first frame is drawn on.
+  // Each Short's poster on /shorts/ and its topic's page is the game art its first frame is drawn on.
   mkdirSync(join(statics, "img", "shorts"), { recursive: true });
   for (const short of allShorts()) copyFileSync(join(ROOT, short.background), join(statics, "img", "shorts", `${short.name}.png`));
   write(join(out, "shorts", "index.html"), buildShorts(allShorts(), "../"));
+  for (const key of shortTopics(allShorts())) write(join(out, "shorts", key, "index.html"), buildShortsTopic(key, allShorts(), "../../"));
   write(join(out, "learn", "index.html"), buildLearnIndex(posts, "../"));
   for (const key of learnTopics()) write(join(out, "learn", key, "index.html"), buildLearnTopic(key, posts, "../../"));
   const quizzes = allQuizzes();

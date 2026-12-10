@@ -16,3 +16,7 @@ The steps, one PR each, each proved safe by building the site before and after a
 1. The topic key and the blog's tags (this file).
 2. The quizzes and the Shorts move into folders by topic: `content/quiz/<topic>.json`, `content/shorts/<topic>/<short>/`. Shorts keep their names, since those are the anchors on /shorts/ and YouTube links to them.
 3. A page per topic at `/learn/<topic>/` (`site/pages/learn.ts`), gathering its games, its quiz, its public Shorts and the posts that discuss it, and `/learn/` listing every topic that has a game; every page's footer links "Learn by topic". Nothing on them is written by hand, so a new game, Short or post appears on its topic's page by itself.
+
+## The Shorts page is split by topic
+
+(10 December 2026; Rob found the one page of every Short far too long, 80 lessons with their code and words, and asked for it to be reorganised around topics.) `/shorts/` is now an index: a row of each topic's four newest Shorts as cards, with a link to all of them. Each topic's full lessons, with the player, the code and every word said, and the search engines' video data, are on `/shorts/<topic>/`, at the same anchors as before (`/shorts/sql/#join-not-in-null`). Links shared before the split (`/shorts/#join-not-in-null`) still work: `/shorts/` sends a known anchor on to the Short's topic page, and without a script the anchor lands on the Short's card or link. The site links to a Short at its topic's page (`shortUrl` in `site/pages/shorts.ts`). The YouTube descriptions never linked a Short's anchor, so nothing there changes.
