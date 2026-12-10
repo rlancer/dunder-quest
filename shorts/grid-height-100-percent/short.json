@@ -25,14 +25,19 @@
       "Shorts",
       "Grid Designs"
     ],
-    "video": ""
+    "video": "PkyCYWarc2g",
+    "published": "2026-12-10"
   },
   "lesson": [
     {
       "label": "Give the parent a real height",
       "code": [
-        ".study { height: 120px; }",
-        ".bookcase { height: 100%; }"
+        ".study {",
+        "  height: 120px;",
+        "}",
+        ".bookcase {",
+        "  height: 100%;",
+        "}"
       ]
     }
   ],
