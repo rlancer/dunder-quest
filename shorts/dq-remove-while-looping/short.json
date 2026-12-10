@@ -1,0 +1,400 @@
+{
+  "title": "Python: removing from a list while looping skips one",
+  "game": "dunder-quest",
+  "url": "dunderquest.com/dunder-quest",
+  "youtube": {
+    "title": "Python remove from list while iterating: why it skips items #python",
+    "description": "A for loop walks a list by index. Remove an item and everything after it slides left one place, so the loop's next index jumps straight over the item that slid into the gap. Build a new list instead (or loop over a copy). #learnpython\n\nbridge = [\"shrub\", \"knight\", \"knight\", \"grail\"]\nfor x in bridge:\n    if x == \"knight\":\n        bridge.remove(x)\nprint(bridge)   # ['shrub', 'knight', 'grail']\n\nbridge = [\"shrub\", \"knight\", \"knight\", \"grail\"]\nbridge = [x for x in bridge if x != \"knight\"]\nprint(bridge)   # ['shrub', 'grail']\n\nLearn Python on a very silly grail quest at https://dunderquest.com/dunder-quest/ (free, in your browser, no sign-up).",
+    "tags": [
+      "python remove from list while iterating",
+      "python list remove in for loop",
+      "python remove skips elements",
+      "python modify list while iterating",
+      "python list comprehension",
+      "python remove items from list",
+      "python for loop",
+      "python gotcha",
+      "learn python",
+      "python tips",
+      "python for beginners",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Dunder Quest"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "The trap: remove while you loop, and one slips past",
+      "code": [
+        "bridge = [\"shrub\", \"knight\", \"knight\", \"grail\"]",
+        "for x in bridge:",
+        "    if x == \"knight\":",
+        "        bridge.remove(x)",
+        "print(bridge)  # ['shrub', 'knight', 'grail']"
+      ]
+    },
+    {
+      "label": "The fix: build a new list",
+      "code": [
+        "bridge = [\"shrub\", \"knight\", \"knight\", \"grail\"]",
+        "bridge = [x for x in bridge if x != \"knight\"]",
+        "print(bridge)  # ['shrub', 'grail']"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn Python on a very silly grail quest. Free, in your browser.",
+  "background": "games/dunder-quest/assets/backgrounds/gorge_far.png",
+  "layers": [
+    "games/dunder-quest/assets/backgrounds/gorge_mid.png",
+    "games/dunder-quest/assets/backgrounds/gorge_near.png"
+  ],
+  "endBackground": "games/dunder-quest/assets/backgrounds/title_art.png",
+  "music": {
+    "file": "games/dunder-quest/assets/audio/music_march.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/dunder-quest/assets/audio",
+  "sfxFiles": {
+    "card": "games/dunder-quest/assets/audio/pickup.wav",
+    "print": "games/dunder-quest/assets/audio/bump.wav",
+    "step": "games/dunder-quest/assets/audio/jump.wav",
+    "remove": "games/dunder-quest/assets/audio/break.wav",
+    "stamp": "games/dunder-quest/assets/audio/stomp.wav",
+    "buzz": "games/dunder-quest/assets/audio/break.wav",
+    "win": "games/dunder-quest/assets/audio/goal.wav",
+    "sting": "games/dunder-quest/assets/audio/coconut.wav"
+  },
+  "items": {
+    "shrub": {
+      "sprite": "games/dunder-quest/assets/sprites/shrub.png",
+      "frame": [
+        16,
+        14
+      ],
+      "px": 5
+    },
+    "grail": {
+      "sprite": "games/dunder-quest/assets/sprites/grail.png",
+      "frame": [
+        12,
+        14
+      ],
+      "px": 5
+    },
+    "knight": {
+      "sprite": "games/dunder-quest/assets/sprites/foe_1.png",
+      "frame": [
+        18,
+        28
+      ],
+      "px": 3
+    }
+  },
+  "knightName": "the Knight Who Says Mi",
+  "file": "bridge.py",
+  "code": {
+    "trap": [
+      "bridge = [\"shrub\", \"knight\",",
+      "          \"knight\", \"grail\"]",
+      "for x in bridge:",
+      "    if x == \"knight\":",
+      "        bridge.remove(x)",
+      "print(bridge)"
+    ],
+    "fixed": [
+      "bridge = [\"shrub\", \"knight\",",
+      "          \"knight\", \"grail\"]",
+      "bridge = [x for x in bridge",
+      "          if x != \"knight\"]",
+      "print(bridge)"
+    ]
+  },
+  "runs": {
+    "trap": [
+      "['shrub', 'knight', 'grail']"
+    ],
+    "fixed": [
+      "['shrub', 'grail']"
+    ]
+  },
+  "trace": [
+    {
+      "i": 0,
+      "x": "shrub",
+      "before": [
+        "shrub",
+        "knight",
+        "knight",
+        "grail"
+      ],
+      "after": [
+        "shrub",
+        "knight",
+        "knight",
+        "grail"
+      ]
+    },
+    {
+      "i": 1,
+      "x": "knight",
+      "before": [
+        "shrub",
+        "knight",
+        "knight",
+        "grail"
+      ],
+      "after": [
+        "shrub",
+        "knight",
+        "grail"
+      ]
+    },
+    {
+      "i": 2,
+      "x": "grail",
+      "before": [
+        "shrub",
+        "knight",
+        "grail"
+      ],
+      "after": [
+        "shrub",
+        "knight",
+        "grail"
+      ]
+    },
+    {
+      "i": 3,
+      "stop": true,
+      "before": [
+        "shrub",
+        "knight",
+        "grail"
+      ],
+      "after": [
+        "shrub",
+        "knight",
+        "grail"
+      ]
+    }
+  ],
+  "skipped": 1,
+  "copy": [
+    "bridge = [\"shrub\", \"knight\",",
+    "          \"knight\", \"grail\"]",
+    "for x in bridge[:]:",
+    "    if x == \"knight\":",
+    "        bridge.remove(x)",
+    "print(bridge)"
+  ],
+  "dict": {
+    "code": [
+      "knights = {\"mi\": 1, \"mo\": 2}",
+      "for k in knights:",
+      "    del knights[k]"
+    ],
+    "error": "RuntimeError: dictionary changed size during iteration"
+  },
+  "cast": {
+    "squire": {
+      "name": "The Squire",
+      "sprite": "games/dunder-quest/assets/sprites/squire.png",
+      "frame": [
+        16,
+        24
+      ],
+      "voice": "will"
+    },
+    "tom": {
+      "name": "Tom the Enchanter",
+      "sprite": "games/dunder-quest/assets/sprites/foe_3.png",
+      "frame": [
+        18,
+        28
+      ],
+      "voice": "callum"
+    }
+  },
+  "beats": [
+    {
+      "who": "squire",
+      "text": "Clear the knights off the bridge. A loop and a remove. Easy.",
+      "say": "[cheerfully] Clear the knights off the bridge! A loop and a remove. [confidently] Easy."
+    },
+    {
+      "who": "squire",
+      "text": "Run it.",
+      "do": [
+        {
+          "at": "end",
+          "kind": "print",
+          "run": "trap",
+          "n": 1,
+          "sfx": "print"
+        },
+        {
+          "at": "end+0.6",
+          "stamp": "ONE SLIPPED PAST",
+          "lines": [
+            "ONE SLIPPED",
+            "PAST"
+          ],
+          "ok": false,
+          "check": "clear"
+        }
+      ],
+      "hold": 1.5
+    },
+    {
+      "who": "squire",
+      "text": "Why is one knight still standing there?",
+      "say": "[baffled] Why is one knight still standing there?!"
+    },
+    {
+      "who": "tom",
+      "text": "Watch the loop. It walks the list by index. Index 0: a shrub. Keep it.",
+      "say": "[smugly] Watch the loop. It walks the list by index. [beat] Index zero: a shrub. Keep it.",
+      "do": [
+        {
+          "at": 0.2,
+          "kind": "step",
+          "n": 0,
+          "sfx": "step"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Index 1: a knight. Remove it, and everything after it slides left.",
+      "say": "Index one: a knight. Remove it, [beat] and everything after it slides left.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "step",
+          "n": 1,
+          "sfx": "step"
+        },
+        {
+          "at": 1.6,
+          "kind": "mark",
+          "text": "bridge.remove(x)",
+          "dur": 3.0
+        },
+        {
+          "at": 1.7,
+          "kind": "remove",
+          "sfx": "remove"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Next is index 2. The other knight slid back to 1. Skipped.",
+      "say": "Next is index two. [beat] The other knight slid back to one. [beat] Skipped.",
+      "do": [
+        {
+          "at": 0.4,
+          "kind": "step",
+          "n": 2,
+          "sfx": "step"
+        },
+        {
+          "at": "end-0.6",
+          "kind": "skip",
+          "sfx": "buzz"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Index 3 is past the end, so the loop stops.",
+      "say": "Index three is past the end, so the loop stops.",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "step",
+          "n": 3,
+          "sfx": "step"
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "squire",
+      "text": "So the list moved under my feet?",
+      "say": "[groans] So the list moved under my feet?"
+    },
+    {
+      "who": "tom",
+      "text": "Don't change a list you're looping over. Build a new one.",
+      "say": "Don't change a list you're looping over. [beat] Build a new one.",
+      "do": [
+        {
+          "at": "end-0.8",
+          "kind": "version",
+          "v": "fixed",
+          "sfx": "card"
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "tom",
+      "text": "Keep every x that isn't a knight.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "mark",
+          "text": "if x != \"knight\"",
+          "dur": 2.6
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Run it.",
+      "do": [
+        {
+          "at": "end",
+          "kind": "print",
+          "run": "fixed",
+          "n": 1,
+          "sfx": "print"
+        },
+        {
+          "at": "end+0.6",
+          "stamp": "NONE LEFT",
+          "lines": [
+            "NONE LEFT"
+          ],
+          "ok": true,
+          "check": "clear",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.4
+    },
+    {
+      "who": "tom",
+      "text": "Or loop over a copy: bridge[:]. A dict won't even let you. RuntimeError.",
+      "say": "Or loop over a copy: bridge, [beat] colon, in square brackets. [beat] A dict won't even let you. [smugly] Runtime error."
+    },
+    {
+      "who": "tom",
+      "text": "Dunder Quest. Learn Python on a very silly grail quest. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "title": "Fix your last Git commit: git commit --amend",
+  "game": "prince",
+  "url": "dunderquest.com/prince",
+  "youtube": {
+    "title": "Git: change your last commit message (git commit --amend) #git",
+    "description": "Typo in your last commit message, or a file you forgot to add? Don't stack a \"fix typo\" commit on top. Add the forgotten file, then amend: git replaces the last commit with a new one.\n\ngit add right\ngit commit --amend -m \"Light torches\"\n\n(Message was fine? git commit --amend --no-edit keeps it.)\n\nAmend makes a new commit with a new id, so it rewrites history: only amend a commit you haven't pushed. Once it's pushed, changing it would take a force push, so commit a fix instead.\n\nLearn Git with a dagger that only rewinds to a commit, in a palace where every torch and door is a file in a real Git repo: https://dunderquest.com/prince/ (free, in your browser, no sign-up).",
+    "tags": [
+      "git commit --amend",
+      "git change last commit message",
+      "git add file to last commit",
+      "git amend commit",
+      "edit last commit git",
+      "fix commit message typo",
+      "git forgot to add file",
+      "git amend --no-edit",
+      "git rewrite history",
+      "learn git",
+      "git tutorial",
+      "version control",
+      "Prince of Versions",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Prince of Versions"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "Not this: a second commit to fix the first",
+      "code": [
+        "git add right",
+        "git commit -m \"Fix typo\""
+      ]
+    },
+    {
+      "label": "This: add what you forgot, then amend the last commit",
+      "code": [
+        "git add right",
+        "git commit --amend -m \"Light torches\""
+      ]
+    },
+    {
+      "label": "Message was fine? Keep it",
+      "code": [
+        "git commit --amend --no-edit"
+      ]
+    },
+    {
+      "label": "Amend makes a new commit with a new id: only amend what you haven't pushed",
+      "code": [
+        "git log --oneline"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn Git with a dagger that only rewinds to a commit. Free, in your browser.",
+  "background": "games/prince/assets/backgrounds/hall.png",
+  "endBackground": "games/prince/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/prince/assets/audio/music_room.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/prince/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/prince/assets/audio/lever.wav",
+    "buzz": "games/prince/assets/audio/error.wav",
+    "win": "games/prince/assets/audio/clear.wav",
+    "sting": "games/prince/assets/audio/commit.wav",
+    "applause": "games/prince/assets/audio/gate.wav"
+  },
+  "cast": {
+    "prince": {
+      "name": "The Prince",
+      "sprite": "games/prince/assets/sprites/prince.png",
+      "voice": "harry",
+      "face": [
+        21,
+        2,
+        21,
+        21
+      ]
+    },
+    "princess": {
+      "name": "Princess Shirin",
+      "sprite": "games/prince/assets/sprites/princess.png",
+      "voice": "lily",
+      "face": [
+        12,
+        4,
+        24,
+        24
+      ]
+    },
+    "vizier": {
+      "name": "Grand Vizier Rebasir",
+      "sprite": "games/prince/assets/sprites/vizier.png",
+      "voice": "callum",
+      "face": [
+        10,
+        0,
+        28,
+        28
+      ]
+    },
+    "narrator": {
+      "name": "Prince of Versions",
+      "sprite": "games/prince/assets/sprites/prince.png",
+      "voice": "george",
+      "face": [
+        1109,
+        2,
+        21,
+        21
+      ]
+    }
+  },
+  "git": {
+    "date": "1796896800 +0000",
+    "authors": {
+      "prince": [
+        "The Prince",
+        "prince@palace.example"
+      ],
+      "princess": [
+        "Princess Shirin",
+        "shirin@palace.example"
+      ]
+    },
+    "setup": [
+      {
+        "author": "princess",
+        "files": {
+          "left": "dark"
+        },
+        "commit": "Dark hall",
+        "date": "1796893200 +0000"
+      }
+    ],
+    "steps": [
+      {
+        "start": true,
+        "files": {
+          "left": "lit",
+          "right": "lit"
+        }
+      },
+      {
+        "cmd": "git commit -am \"Lihgt torches\""
+      },
+      {
+        "cmd": "git add right && git commit -m \"Fix typo\"",
+        "date": "1796897100 +0000"
+      },
+      {
+        "rewind": 1
+      },
+      {
+        "cmd": "git add right"
+      },
+      {
+        "cmd": "git commit --amend -m \"Light torches\"",
+        "date": "1796897400 +0000"
+      }
+    ]
+  },
+  "beats": []
+}

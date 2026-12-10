@@ -1,0 +1,176 @@
+{
+  "title": "Bash variable with spaces: why you must quote \"$var\"",
+  "game": "shell",
+  "url": "dunderquest.com/shell",
+  "youtube": {
+    "title": "Bash variable with spaces? Quote it: \"$f\" not $f #bash #linux",
+    "description": "A file name with a space in a bash variable: f=\"table one.txt\", then cat $f. Bash splits the unquoted $f at the space, so cat gets two names, table and one.txt, and says:\ncat: table: No such file or directory\ncat: one.txt: No such file or directory\n\nThe fix: put the variable in double quotes. cat \"$f\" passes one name, table one.txt, and prints the file. Quote every variable: unquoted, rm $f can delete a different file called one.txt.\n\nLearn the Unix shell in a restaurant kitchen, where every station is a command and the pass is a pipe: https://dunderquest.com/shell/ (free, in your browser, no sign-up).",
+    "tags": [
+      "bash variable with spaces",
+      "bash quote variables",
+      "file name with spaces bash",
+      "bash word splitting",
+      "cat no such file or directory",
+      "bash double quotes",
+      "quote your variables",
+      "shell script spaces in filename",
+      "linux command line",
+      "bash",
+      "learn bash",
+      "terminal for beginners",
+      "Yes, Shell!",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Yes, Shell!"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "Not this: bash splits $f at the space, so cat gets two names",
+      "code": [
+        "f=\"table one.txt\"",
+        "cat $f"
+      ]
+    },
+    {
+      "label": "Quote it: \"$f\" stays one word",
+      "code": [
+        "cat \"$f\""
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn the Unix shell in a restaurant kitchen. Free, in your browser.",
+  "background": "games/shell/assets/backgrounds/dining.png",
+  "endBackground": "games/shell/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/shell/assets/audio/music_service.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/shell/assets/audio",
+  "sfxFiles": {
+    "chip": "games/shell/assets/audio/chip.wav",
+    "printer": "games/shell/assets/audio/printer.wav",
+    "page": "games/shell/assets/audio/page.wav",
+    "miss": "games/shell/assets/audio/miss.wav",
+    "stamp": "games/shell/assets/audio/plate.wav",
+    "buzz": "games/shell/assets/audio/buzz.wav",
+    "win": "games/shell/assets/audio/win.wav",
+    "sting": "games/shell/assets/audio/sting.wav"
+  },
+  "sfxGain": {
+    "printer": -14,
+    "chip": -10
+  },
+  "cast": {
+    "awk": { "name": "Uncle Awk", "sprite": "games/shell/assets/sprites/awk.png", "voice": "bill" },
+    "chef": { "name": "Chef Bourne", "sprite": "games/shell/assets/sprites/chef.png", "voice": "will" },
+    "shell": { "name": "Shell", "sprite": "games/shell/assets/sprites/shell.png", "voice": "matilda" },
+    "dev": { "name": "Dev Null", "sprite": "games/shell/assets/sprites/dev.png", "voice": "roger" },
+    "narrator": { "name": "", "sprite": "games/shell/assets/sprites/chef.png", "voice": "brian" }
+  },
+  "codeWords": ["$f", "\"$f\"", "f", "cat", "rm", "one.txt", "table"],
+  "files": {
+    "table one.txt": ["2 beef dip, 1 fries"]
+  },
+  "runs": {
+    "f=\"table one.txt\"": {
+      "screen": [],
+      "status": 0
+    },
+    "cat $f": {
+      "screen": [
+        "cat: table: No such file or directory",
+        "cat: one.txt: No such file or directory"
+      ],
+      "status": 1,
+      "args": ["table", "one.txt"]
+    },
+    "cat \"$f\"": {
+      "screen": [
+        "2 beef dip, 1 fries"
+      ],
+      "status": 0,
+      "args": ["table one.txt"]
+    }
+  },
+  "rmTrap": {
+    "files": ["one.txt", "table one.txt"],
+    "cmd": "rm $f",
+    "left": ["table one.txt"]
+  },
+  "beats": [
+    {
+      "who": "awk",
+      "text": "Chef! What's table one having? Read me the ticket!",
+      "say": "[shouting] Chef! What's table one having? Read me the ticket!"
+    },
+    {
+      "who": "chef",
+      "text": "The file name's in f. So: cat $f.",
+      "say": "[confident] The file name's in F. So: cat, dollar F.",
+      "do": [
+        { "at": 0.1, "kind": "type", "text": "f=\"table one.txt\"", "dur": 0.9, "sfx": "chip" },
+        { "at": 1.1, "kind": "run", "cmd": "f=\"table one.txt\"" },
+        { "at": "end-0.7", "kind": "type", "text": "cat $f", "dur": 0.5, "sfx": "chip" },
+        { "at": "end+0.1", "kind": "run", "cmd": "cat $f", "sfx": "printer" },
+        { "at": "end+0.3", "kind": "sfx", "sfx": "buzz" }
+      ],
+      "hold": 1.2
+    },
+    {
+      "who": "awk",
+      "text": "No such file?! The ticket's RIGHT THERE!",
+      "say": "[confused, then panicking] No such file?! [beat] The ticket's RIGHT THERE!",
+      "do": [
+        { "at": 0.2, "stamp": "TICKET NOT READ", "ok": false, "check": "ticketRead", "x": 600, "y": 1268 }
+      ]
+    },
+    {
+      "who": "shell",
+      "text": "No quotes, Chef. Bash split $f at the space. So cat got two names: table, and one.txt. Neither exists.",
+      "say": "[dry] No quotes, Chef. Bash split dollar F at the space. [beat] So cat got two names: table, and one dot T X T. [beat] Neither exists.",
+      "do": [
+        { "at": 1.0, "kind": "split", "cmd": "cat $f", "sfx": "miss" }
+      ],
+      "hold": 0.6
+    },
+    {
+      "who": "shell",
+      "text": "Put it in double quotes. Quoted, \"$f\" stays one word.",
+      "say": "Put it in double quotes. [beat] Quoted, dollar F stays one word.",
+      "do": [
+        { "at": 0.3, "kind": "type", "text": "cat \"$f\"", "dur": 0.7, "sfx": "chip" },
+        { "at": "end+0.1", "kind": "run", "cmd": "cat \"$f\"", "sfx": "printer" },
+        { "at": "end+0.2", "kind": "split", "cmd": "cat \"$f\"", "sfx": "chip" },
+        { "at": "end+0.8", "stamp": "TICKET READ", "ok": true, "holds": true, "check": "ticketRead", "x": 600, "y": 1268, "sfx": "win" }
+      ],
+      "hold": 2.0
+    },
+    {
+      "who": "chef",
+      "text": "Yes, Shell."
+    },
+    {
+      "who": "dev",
+      "text": "Quote every variable. Unquoted, rm $f can delete one.txt. A different file. And it comes to me.",
+      "say": "[flat, deadpan] Quote every variable. [beat] Unquoted, R M dollar F can delete one dot T X T. A different file. [beat] And it comes to me."
+    },
+    {
+      "who": "narrator",
+      "text": "Yes, Shell! Learn the shell in a sandwich shop kitchen. Free, in your browser.",
+      "do": [
+        { "at": 0, "end": true }
+      ],
+      "hold": 0.9
+    }
+  ],
+  "endLines": [
+    "f=\"table one.txt\"",
+    "cat \"$f\""
+  ]
+}
