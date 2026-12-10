@@ -315,7 +315,7 @@ function render(t) {
   for (const x of beat.sentences) if (x.start <= at) sentence = x;
   const said = sentence.words.filter((w) => w.start <= at).length;
   $("words").innerHTML = "<div>" + sentence.words.map((w, i) =>
-    `<span class="w${/^\\\.$/.test(w.text) ? " code" : ""} ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${esc(w.text)}</span>`).join(" ") + "</div>";
+    `<span class="w${/^\\\.,?$/.test(w.text) ? " code" : ""} ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${esc(w.text)}</span>`).join(" ") + "</div>";
   inside($("words").firstChild, innerOf($("talk"), 0), "caption", at);
 
   // The judge's stamp.

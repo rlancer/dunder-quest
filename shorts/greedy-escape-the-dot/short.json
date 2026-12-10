@@ -146,7 +146,7 @@
     },
     {
       "who": "kid",
-      "text": "Then a backslash in front. \\. means a real dot, and only a dot.",
+      "text": "Then a backslash in front. Backslash dot, \\., means a real dot, and only a dot.",
       "say": "[unbothered] Then a backslash in front. [beat] Backslash dot means a real dot, and only a dot.",
       "do": [
         { "at": 0.9, "kind": "set", "index": 2, "chip": "\\.", "sfx": "card" },
