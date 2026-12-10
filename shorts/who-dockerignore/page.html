@@ -229,6 +229,20 @@ function drawCard(at) {
   $("files").innerHTML = fhtml;
 }
 
+// Splits a console line at spaces into rows that fit the screen, measured in the console's own font.
+let MEASURE = null;
+function wrap(line) {
+  if (!MEASURE) { MEASURE = document.createElement("canvas").getContext("2d"); MEASURE.font = '44px "VT323"'; }
+  const max = $("screen").clientWidth - 4, out = [];
+  let cur = "";
+  for (const word of line.split(" ")) {
+    const next = cur ? cur + " " + word : word;
+    if (cur && MEASURE.measureText(next).width > max) { out.push(cur); cur = word; } else cur = next;
+  }
+  out.push(cur);
+  return out;
+}
+
 // The console as it stands at `at`: every command typed for the card as it is, and what it printed.
 function drawConsole(at) {
   const f = fileAt(at).to;
@@ -250,7 +264,8 @@ function drawConsole(at) {
     // The key itself, when cat prints it, gets a red block behind it.
     const isKey = (l) => l === TL.short.context[".env"];
     for (const l of c.s.out) rows.push(`<div class="row out${isKey(l) ? " key" : ""}"><span class="tx">${term(l)}</span></div>`);
-    for (const l of c.s.err ?? []) rows.push(`<div class="row err"><span class="tx">${term(l)}</span></div>`);
+    // A line too long for the console wraps at a space, as the text, onto the next row.
+    for (const l of c.s.err ?? []) for (const part of wrap(l)) rows.push(`<div class="row err"><span class="tx">${term(part)}</span></div>`);
   }
   if (!typing) {
     const last = CMDS.filter((c) => c.t <= at && c.s.file === f).pop();
