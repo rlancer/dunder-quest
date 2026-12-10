@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: COPY . . copied my secrets</title>
+<!--
+  One frame of the Short, drawn by `render(t)` from the timeline that
+  content/shorts/render.ts works out (window.TL). The Dockerfile and the .dockerignore
+  on the card are short.json's `dockerfile` and `dockerignore`, the files
+  beside them its `context` and `bigDir`, and everything the console prints is
+  short.json's `steps`, which verify.ts runs through a real Docker daemon in
+  one build context (each docker run's stdout, stderr and exit code, and the
+  first docker build's context size), so the page draws only what real Docker
+  did. The first build's plain output is trimmed to the build context's
+  "transferring context" line, without the clock or the #id; the second
+  build's isn't shown (BuildKit sends only what changed, so its size would
+  mislead: see verify.ts). No ids or random
+  names are shown (every run is --rm). render(t) returns `keyOut`: whether the
+  last `cat .env` on the console failed and printed nothing, the claim the
+  stamps make.
+-->
+<style>
+  * { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
+  @font-face { font-family: "Audiowide"; src: url("../../../../games/who/assets/fonts/Audiowide.ttf"); }
+  @font-face { font-family: "VT323"; src: url("../../../../games/who/assets/fonts/VT323.ttf"); }
+  @font-face { font-family: "Franklin"; src: url("../../../../games/curb/assets/fonts/LibreFranklin.ttf"); font-weight: 100 900; }
+  :root {
+    --ink: #12172a; --paper: #f2f0e0; --navy: #1a3870; --navy-dark: #0a1733; --navy-light: #5c8cd1;
+    --amber: #f5b021; --amber-light: #ffdb73; --steel: #336e85; --steel-light: #8cd9e6; --rust: #b84d24; --rust-light: #ff8f66;
+    --green: #298052; --green-light: #7aeb99; --cream: #faf7e6; --dim: #73808f; --glass: #080f14; --glass-text: #d6ede6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { position: relative; font-family: "Franklin", sans-serif; color: var(--cream); }
+  .layer { position: absolute; inset: 0; }
+  .pixel { image-rendering: pixelated; }
+  #bg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-50%); }
+  #shade { background: linear-gradient(180deg, rgba(4, 9, 20, .78) 0%, rgba(4, 9, 20, .55) 40%, rgba(4, 9, 20, .82) 100%); }
+
+  /* The hook: on screen from the first frame to the last. */
+  #title { position: absolute; left: 0; right: 140px; top: 34px; text-align: center; text-shadow: 0 6px 0 rgba(0, 0, 0, .6); }
+  #title .cmd { font-family: "Franklin"; font-weight: 900; font-size: 104px; line-height: 124px; color: var(--amber); margin-bottom: 6px; }
+  #title .cmd .chip { display: inline-block; background: rgba(8, 15, 20, .85); border: 5px solid #000; padding: 0 30px; letter-spacing: 6px; word-spacing: 28px; text-shadow: none; }
+  #title .q { font-family: "Audiowide"; font-size: 66px; line-height: 80px; color: var(--cream); }
+  #title .site { font-family: "Franklin"; font-weight: 700; font-size: 28px; line-height: 40px; color: var(--amber-light); text-shadow: 0 3px 0 rgba(0, 0, 0, .6); margin-top: 4px; }
+
+  .panel { position: absolute; border: 4px solid #000; box-shadow: 0 10px 0 rgba(0, 0, 0, .45); }
+  .panel .head { height: 50px; line-height: 54px; padding: 0 18px; font-family: "Audiowide"; font-size: 28px; display: flex; justify-content: space-between; }
+  .panel .head .note { font-family: "Franklin"; font-weight: 600; font-size: 22px; line-height: 50px; }
+
+  /* The Dockerfile, the .dockerignore under it, and the files beside them in the build context. */
+  #card { left: 36px; top: 318px; width: 904px; height: 412px; background: var(--paper); color: var(--ink); overflow: hidden; }
+  #card .head { background: var(--navy-dark); color: var(--cream); }
+  #card .head .note { color: var(--navy-light); }
+  #code { position: absolute; left: 14px; top: 60px; width: 440px; height: 342px; z-index: 0; }
+  .cl { position: absolute; left: 0; height: 54px; line-height: 54px; font-family: "VT323"; font-size: 62px; white-space: pre; padding: 0 8px; }
+  .cl .mk { position: absolute; inset: 0; z-index: -1; }
+  .sub { position: absolute; left: 0; width: 430px; height: 48px; line-height: 44px; padding: 0 10px; font-family: "Franklin"; font-weight: 800; font-size: 28px;
+         background: var(--navy); color: var(--cream); border: 3px solid #000; }
+  .sub .f { font-family: "VT323"; font-weight: 400; font-size: 40px; }
+  #files { position: absolute; left: 468px; top: 60px; width: 420px; height: 342px; border-left: 4px dashed #b9b6a3; padding-left: 14px; }
+  #files .lab { font-family: "Franklin"; font-weight: 700; font-size: 22px; color: var(--dim); height: 32px; line-height: 28px; }
+  .fc { position: relative; height: 50px; line-height: 44px; margin-bottom: 12px; font-family: "VT323"; font-size: 40px; padding: 0 10px;
+        background: #e3dfc8; border: 3px solid #000; white-space: nowrap; display: flex; justify-content: space-between; }
+  .fc.hot { background: var(--amber); }
+  .fc.new { background: var(--green-light); }
+  .fc.out { background: #cfcbb6; color: #8a8775; border-style: dashed; }
+  .fc .tag { font-family: "Franklin"; font-size: 20px; font-weight: 800; line-height: 44px; color: var(--ink); }
+  .fc.out .tag { color: var(--rust); }
+
+  /* The console: what real Docker printed. */
+  #console { left: 36px; top: 744px; width: 904px; height: 620px; background: var(--glass); }
+  #console .head { background: var(--steel); color: var(--cream); }
+  #console .head .note { color: #d6f4fa; }
+  #screen { position: absolute; left: 20px; right: 20px; top: 62px; bottom: 14px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+  .row { height: 44px; line-height: 44px; font-family: "VT323"; font-size: 44px; color: var(--glass-text); white-space: pre; flex: none; }
+  .row .p { color: var(--amber); }
+  .row.out { color: var(--green-light); }
+  .row.err { color: var(--rust-light); }
+  .row.ctx { color: #9fb5b8; padding-left: 26px; }
+  .row .sz { color: var(--glass-text); }
+  .row .sz.mk { background: var(--amber); color: var(--ink); box-shadow: 0 0 0 6px var(--amber); }
+  .row.key { color: var(--ink); }
+  .row.key .tx { background: var(--rust-light); padding: 0 8px; }
+  /* VT323's O reads as zero: a capital O gets Libre Franklin's round one. */
+  .oh { font-family: "Franklin"; font-weight: 700; font-size: 0.8em; }
+  .cur { display: inline-block; width: 20px; height: 38px; background: var(--glass-text); vertical-align: -6px; }
+
+  #stamp { position: absolute; left: 488px; top: 866px; font-family: "Franklin"; font-weight: 900; font-size: 56px; line-height: 60px; padding: 2px 26px;
+           border: 9px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(250, 247, 230, .96); }
+  #stamp.ok { color: var(--green); border-color: var(--green); }
+  #stamp.bad { color: var(--rust); border-color: var(--rust); }
+
+  #talk { left: 36px; top: 1402px; width: 904px; height: 184px; background: rgba(10, 23, 51, .95); border-color: #000; }
+  #face { position: absolute; left: 12px; top: 12px; width: 152px; height: 152px; background: var(--navy); }
+  #face img { width: 152px; height: 152px; }
+  #name { position: absolute; left: -4px; top: -48px; height: 44px; line-height: 44px; padding: 0 14px; background: var(--amber); color: var(--ink);
+          font-family: "Franklin"; font-weight: 800; font-size: 28px; border: 4px solid #000; border-bottom: none; }
+  #words { position: absolute; left: 184px; top: 10px; right: 16px; bottom: 10px; display: flex; align-items: center;
+           font-family: "Franklin"; font-weight: 700; font-size: 44px; line-height: 56px; color: #fff; }
+  #words .w.now { color: var(--amber-light); }
+  #words .w.later { visibility: hidden; }
+  #words .w.code { font-family: "VT323"; font-weight: 400; font-size: 58px; color: var(--steel-light);
+                   background: rgba(51, 110, 133, .45); padding: 0 6px; border-radius: 4px; }
+  #words .w.code.now { color: var(--amber-light); }
+
+  #end { opacity: 0; }
+  #endbg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-38%); }
+  #endshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 9, 20, .25) 0%, rgba(4, 9, 20, .55) 45%, rgba(4, 9, 20, .9) 100%); }
+  #endtext { position: absolute; left: 0; right: 140px; top: 300px; text-align: center; font-family: "Audiowide";
+             text-shadow: 0 8px 0 rgba(0, 0, 0, .6); line-height: 1; }
+  #endtext .a { font-size: 160px; color: var(--amber); }
+  #endtext .b { font-size: 200px; color: var(--cream); }
+  #endtext .tag { font-family: "Franklin"; font-weight: 700; font-size: 44px; line-height: 60px; margin: 52px auto 0; width: 800px;
+                  background: rgba(10, 23, 51, .88); padding: 18px 20px; text-shadow: none; border: 4px solid #000; }
+  #endtext .url { display: inline-block; font-family: "Franklin"; font-weight: 800; font-size: 56px; line-height: 70px; color: var(--ink); background: var(--amber);
+                  padding: 8px 30px; margin-top: 40px; text-shadow: none; border: 5px solid #000; }
+</style>
+</head>
+<body>
+  <img id="bg" class="pixel" alt="">
+  <div id="shade" class="layer"></div>
+
+  <div id="title">
+    <div class="cmd"><span class="chip">COPY . .</span></div>
+    <div class="q">COPIED MY SECRETS</div>
+    <div class="site"></div>
+  </div>
+
+  <div id="card" class="panel">
+    <div class="head"><span>Dockerfile</span><span class="note"></span></div>
+    <div id="code"></div>
+    <div id="files"></div>
+  </div>
+
+  <div id="console" class="panel">
+    <div class="head"><span>CONSOLE</span><span class="note">real Docker; docker build's log trimmed</span></div>
+    <div id="screen"></div>
+  </div>
+
+  <div id="talk" class="panel"><div id="name"></div><div id="face"><img class="pixel" alt=""></div><div id="words"></div></div>
+
+  <div id="stamp"></div>
+
+  <div id="end" class="layer">
+    <img id="endbg" class="pixel" alt="">
+    <div id="endshade"></div>
+    <div id="endtext">
+      <div class="a">DOCKER</div><div class="b">WHO</div>
+      <div class="tag"></div>
+      <div class="url"></div>
+    </div>
+  </div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LOOP = 0.4;          // the last moments fade back to the first frame, so the Short loops
+const OUT = 0.15;          // Enter, then the output this long after
+const SWAP = 0.45;         // the .dockerignore slides onto the card in this long
+const LH = 54;             // a line on the card
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const term = (s) => esc(s).replace(/O/g, '<span class="oh">O</span>');
+
+let TL = null, CMDS = [], FILES = [], MARKS = [], HOTS = [], CTXS = [];
+function setup(tl) {
+  TL = tl;
+  const steps = Object.fromEntries(tl.short.steps.map((s) => [s.id, s]));
+  // A step marked "before" is on the console from the first frame: the build that came before the Short.
+  CMDS = tl.short.steps.filter((s) => s.before).map((s) => ({ s, t: -9, type: 0, enter: -9, printed: -9 }));
+  CMDS.push(...tl.actions.filter((a) => a.kind === "cmd").map((a) => ({ ...a, s: steps[a.step], enter: a.t + a.type, printed: a.t + a.type + OUT })));
+  FILES = tl.actions.filter((a) => a.kind === "file");
+  MARKS = tl.actions.filter((a) => a.kind === "mark");
+  HOTS = tl.actions.filter((a) => a.kind === "hot");
+  CTXS = tl.actions.filter((a) => a.kind === "ctx");
+  $("bg").src = tl.background;
+  $("endbg").src = tl.endBackground;
+  $("title").querySelector(".site").textContent = tl.url;
+  $("end").querySelector(".tag").textContent = tl.tagline;
+  $("end").querySelector(".url").textContent = tl.url;
+  return Promise.all([
+    document.fonts.load('44px "VT323"'), document.fonts.load('900 104px "Franklin"'), document.fonts.load('700 44px "Franklin"'),
+    document.fonts.load('900 56px "Franklin"'), document.fonts.load('600 22px "Franklin"'), document.fonts.load('800 28px "Franklin"'),
+    document.fonts.load('66px "Audiowide"'),
+  ]).then(() => document.fonts.ready).then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
+}
+
+// Whether the .dockerignore is on the card at `at`, and how far it has slid in.
+function fileAt(at) {
+  let f = { to: "trap", t: -9 };
+  for (const a of FILES) if (a.t <= at) f = a;
+  return f;
+}
+
+function drawCard(at) {
+  const f = fileAt(at);
+  const fix = f.to === "fix";
+  const p = fix ? ease((at - f.t) / SWAP) : 0;
+  let html = "";
+  TL.short.dockerfile.forEach((l, i) => {
+    let mk = "";
+    for (const m of MARKS) if (m.line === i && at >= m.t && at < m.t + m.dur) mk = `<div class="mk" style="background: var(--amber)"></div>`;
+    html += `<div class="cl" style="top:${i * LH}px">${mk}${term(l)}</div>`;
+  });
+  if (fix) {
+    const top = TL.short.dockerfile.length * LH + 16;
+    const fresh = at - f.t < 3.2;
+    html += `<div class="sub" style="top:${top}px; opacity:${p}; transform: translateY(${(1 - p) * 30}px)"><span class="f">.dockerignore</span> &nbsp;beside it</div>`;
+    TL.short.dockerignore.forEach((l, i) => {
+      const mk = fresh ? `<div class="mk" style="background: var(--green-light)"></div>` : "";
+      html += `<div class="cl" style="top:${top + 54 + i * LH}px; opacity:${p}; transform: translateY(${(1 - p) * 30}px)">${mk}${term(l)}</div>`;
+    });
+  }
+  $("code").innerHTML = html;
+  $("card").querySelector(".head .note").textContent = fix ? "plus a .dockerignore" : "the whole build";
+
+  // The build context: what sits beside the Dockerfile and goes to the build.
+  const hot = HOTS.find((h) => at >= h.t && at < h.t + h.dur);
+  const ign = new Set(fix ? TL.short.dockerignore : []);
+  const names = [...Object.keys(TL.short.context), TL.short.bigDir.name];
+  let fhtml = `<div class="lab">beside it, in the build context</div>`;
+  for (const n of names) {
+    const out = ign.has(n) && p > 0.5;
+    const cls = out ? "out" : (hot && hot.files.includes(n) ? "hot" : "");
+    const tag = out ? "left out" : (n === TL.short.bigDir.name ? TL.short.bigDir.label : "");
+    fhtml += `<div class="fc ${cls}"><span>${term(n + (n === TL.short.bigDir.name ? "/" : ""))}</span><span class="tag">${esc(tag)}</span></div>`;
+  }
+  if (fix) fhtml += `<div class="fc${at - f.t < 3.2 ? " new" : ""}" style="opacity:${p}"><span>.dockerignore</span><span class="tag"></span></div>`;
+  $("files").innerHTML = fhtml;
+}
+
+// Splits a console line at spaces into rows that fit the screen, measured in the console's own font.
+function wrap(line) {
+  const probe = document.createElement("span");
+  probe.className = "row";
+  probe.style.cssText = "position: absolute; visibility: hidden; display: inline-block;";
+  document.body.appendChild(probe);
+  const width = (text) => { probe.innerHTML = term(text); return probe.getBoundingClientRect().width; };
+  const max = $("screen").getBoundingClientRect().width - 4, out = [];
+  let cur = "";
+  for (const word of line.split(" ")) {
+    const next = cur ? cur + " " + word : word;
+    if (cur && width(next) > max) { out.push(cur); cur = word; } else cur = next;
+  }
+  out.push(cur);
+  probe.remove();
+  return out;
+}
+
+// The console as it stands at `at`: every command typed for the card as it is, and what it printed.
+function drawConsole(at) {
+  const f = fileAt(at).to;
+  const rows = [];
+  let typing = false;
+  const ctxMark = CTXS.find((c) => at >= c.t && at < c.t + c.dur);
+  for (const c of CMDS) {
+    if (c.t > at) break;
+    if (c.s.file !== f) continue;
+    const n = Math.floor(c.s.cmd.length * clamp((at - c.t) / c.type));
+    const r = `<div class="row"><span class="tx"><span class="p">$ </span>${term(c.s.cmd.slice(0, c.type ? n : c.s.cmd.length))}`;
+    if (at < c.enter) { rows.push(r + `<span class="cur"></span></span></div>`); typing = true; break; }
+    rows.push(r + `</span></div>`);
+    if (at < c.printed) continue;
+    if (c.s.context) {
+      const mk = ctxMark && ctxMark.step === c.s.id;
+      rows.push(`<div class="row ctx"><span class="tx">transferring context: <span class="sz${mk ? " mk" : ""}">${esc(c.s.context)}</span></span></div>`);
+    }
+    // The key itself, when cat prints it, gets a red block behind it.
+    const isKey = (l) => l === TL.short.context[".env"];
+    for (const l of c.s.out) rows.push(`<div class="row out${isKey(l) ? " key" : ""}"><span class="tx">${term(l)}</span></div>`);
+    // A line too long for the console wraps at a space, as the text, onto the next row.
+    for (const l of c.s.err ?? []) for (const part of wrap(l)) rows.push(`<div class="row err"><span class="tx">${term(part)}</span></div>`);
+  }
+  if (!typing) {
+    const last = CMDS.filter((c) => c.t <= at && c.s.file === f).pop();
+    if (!last || at >= last.printed) rows.push(`<div class="row"><span class="tx"><span class="p">$ </span>${Math.floor(at * 2) % 2 === 0 ? '<span class="cur"></span>' : ""}</span></div>`);
+  }
+  $("screen").innerHTML = rows.join("");
+}
+
+const overlap = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+const textBox = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
+
+// Nothing may pass its panel's inner edge, and the stamp may cover no code, file, console or caption text.
+function fits() {
+  const bad = [];
+  const inside = (r, box, what, el) => {
+    const b = box.getBoundingClientRect();
+    if (r.width && (r.left < b.left - 0.5 || r.right > b.right + 0.5 || r.top < b.top - 0.5 || r.bottom > b.bottom + 0.5)) bad.push(`${what}: ${el.textContent.slice(0, 40)}`);
+  };
+  for (const el of document.querySelectorAll("#code .cl, #code .sub")) if (+(el.style.opacity || 1) > 0.99) inside(el.getBoundingClientRect(), $("code"), "card", el);
+  for (const el of document.querySelectorAll("#files .fc, #files .lab")) inside(el.getBoundingClientRect(), $("files"), "files", el);
+  for (const el of document.querySelectorAll("#files .fc")) {
+    const a = el.firstElementChild.getBoundingClientRect(), b = el.lastElementChild.getBoundingClientRect();
+    if (b.width && a.right > b.left - 8) bad.push(`file name meets its tag: ${el.textContent}`);
+  }
+  const screen = $("screen").getBoundingClientRect();
+  const rows = [...document.querySelectorAll("#screen .row")];
+  for (const el of rows) {
+    const tb = textBox(el.querySelector(".tx"));
+    if (tb.right > screen.right + 0.5) bad.push(`console line too wide: ${el.textContent}`);
+    if (el.getBoundingClientRect().top < screen.top - 0.5) bad.push(`console too full: ${el.textContent}`);
+  }
+  const w = $("words").firstElementChild;
+  if (w && (w.scrollWidth > $("words").clientWidth + 1 || w.offsetHeight > $("words").clientHeight + 1)) bad.push("caption too big");
+  for (const el of document.querySelectorAll("#title > div")) {
+    const b = textBox(el);
+    if (b.left < 16 || b.right > 1080 - 140) bad.push(`title too wide: ${el.textContent}`);
+  }
+  if ($("title").getBoundingClientRect().bottom > $("card").getBoundingClientRect().top + 2) bad.push("title runs into the card");
+  for (const p of document.querySelectorAll(".panel")) if (p.getBoundingClientRect().right > 940) bad.push("panel past x = 940");
+  if ($("talk").getBoundingClientRect().bottom > 1920 - 330) bad.push("captions in YouTube's bottom band");
+  for (const el of document.querySelectorAll("#endtext > div")) { const b = textBox(el); if (b.width && (b.left < 16 || b.right > 940)) bad.push(`end card: ${el.textContent}`); }
+  const stp = $("stamp");
+  if (+stp.style.opacity > 0 && stp.dataset.rest === "1") {
+    const s = stp.getBoundingClientRect();
+    if (s.right > 940 || s.left < 16) bad.push("stamp off the safe area");
+    for (const el of [...document.querySelectorAll("#code .cl, #code .sub, #files .fc"), ...rows.map((r) => r.querySelector(".tx"))]) {
+      if (overlap(s, textBox(el))) bad.push(`stamp over text: ${el.textContent}`);
+    }
+    if (overlap(s, $("talk").getBoundingClientRect())) bad.push("stamp over the captions");
+  }
+  if (bad.length) throw new Error("layout: " + bad.join("; "));
+}
+
+const CODE = new Set(["COPY", ".", ".env", "node_modules", ".dockerignore", "Dockerfile", "112B", "24", "API"]);
+const codeWord = (w) => {
+  let word = w.replace(/[,!?;:]+$/, "");
+  if (!/^\.+$/.test(word) && word.endsWith(".") && CODE.has(word.slice(0, -1))) word = word.slice(0, -1);
+  return CODE.has(word) ? word : null;
+};
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+
+  drawCard(at);
+  drawConsole(at);
+
+  // Who's talking, and the words so far.
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= at) beat = b;
+  $("face").querySelector("img").src = TL.cast[beat.who].sprite;
+  $("name").textContent = TL.cast[beat.who].name;
+  let sentence = beat.sentences[0];
+  for (const s of beat.sentences) if (s.start <= at) sentence = s;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  $("words").innerHTML = "<div>" + sentence.words.map((w, i) => {
+    const cls = `w ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}`;
+    if (!codeWord(w.text)) return `<span class="${cls}">${esc(w.text)}</span>`;
+    // The code word gets the chip; its trailing punctuation stays in the caption's own face (a lone "." is code).
+    const word = codeWord(w.text), tail = w.text.slice(word.length);
+    return `<span class="${cls} code">${term(word)}</span>${tail ? `<span class="${cls}">${esc(tail)}</span>` : ""}`;
+  }).join(" ") + "</div>";
+
+  // The stamp, where it covers nothing.
+  const st = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 2.2) stamp = a;
+  if (stamp) {
+    const p = (at - stamp.t);
+    const s = p < 0.12 ? 2.0 - 1.0 * (p / 0.12) : 1;
+    const fade = p > 1.95 ? 1 - (p - 1.95) / 0.25 : 1;
+    st.textContent = (stamp.ok ? "✓ " : "✗ ") + stamp.text;
+    st.className = stamp.ok ? "ok" : "bad";
+    // A place of its own: before the fix, the card's empty bottom band; after it, the console's empty top band.
+    st.style.top = fileAt(at).to === "trap" ? "668px" : "872px";
+    st.style.opacity = fade;
+    st.dataset.rest = p >= 0.12 ? "1" : "0";
+    st.style.transform = `translate(-50%, -50%) rotate(-3deg) scale(${s})`;
+  } else { st.style.opacity = 0; st.dataset.rest = "0"; }
+
+  // The end card, and its fade back to the first frame.
+  const endA = TL.actions.find((a) => a.kind === "end");
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.35) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  $("end").style.transform = looping ? "none" : `translateY(${(1 - e) * 60}px)`;
+
+  if (e < 0.01) fits();
+
+  // For the renderer's check: did the last `cat .env` on the console fail, printing no key?
+  const cat = CMDS.filter((c) => c.printed <= at && / cat \.env$/.test(c.s.cmd) && c.s.file === fileAt(at).to).pop() ?? null;
+  const keyOut = !!cat && cat.s.code !== 0 && cat.s.out.length === 0;
+  return { keyOut, last: cat ? cat.s.id : null };
+}
+</script>
+</body>
+</html>

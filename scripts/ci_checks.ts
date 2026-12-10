@@ -8,7 +8,7 @@
 //                                        desktop=true  whether Dunder Quest's
 //                                          desktop builds are exported
 //                                        quiz=true  whether the quizzes'
-//                                          check (site/quiz/verify.ts) runs
+//                                          check (content/quiz/verify.ts) runs
 //   bun scripts/ci_checks.ts --wait    waits for this run's "check (<game>)"
 //                                      jobs (and "check (quiz)"), and fails
 //                                      if one of them did
@@ -35,7 +35,7 @@ const SHARED = [".github/", "scripts/"];
 /** What the desktop builds are exported from. */
 const DESKTOP = "games/dunder-quest/";
 /** The quizzes at /quiz/, and what their check leans on (each game's game.json names its quiz). */
-const QUIZ = ["site/quiz/", "site/static/social/games.ts"];
+const QUIZ = ["content/quiz/", "site/static/social/games.ts"];
 const GAME_SETTINGS = /^games\/[^/]+\/game\.json$/;
 /** Files in a game's folder that its check never reads: its settings for the site, and its notes for agents. */
 const NOT_CHECKED = /^games\/[^/]+\/(game\.json|AGENTS\.md|CLAUDE\.md)$/;
@@ -83,17 +83,25 @@ export function verdict(jobs: Job[], games: string[]): { done: boolean; failed: 
   return { done: failed.length > 0 || waiting.length === 0, failed, waiting };
 }
 
+/** Seconds to wait before asking GitHub again after it answers 5xx: listing a PR of a thousand files can time out (504). */
+const RETRY_SECONDS = [5, 15, 45];
+
 async function github(path: string): Promise<any> {
   const api = process.env.GITHUB_API_URL ?? "https://api.github.com";
-  const response = await fetch(`${api}/repos/${process.env.GITHUB_REPOSITORY}/${path}`, {
-    headers: {
-      authorization: `Bearer ${process.env.GH_TOKEN}`,
-      accept: "application/vnd.github+json",
-      "x-github-api-version": "2022-11-28",
-    },
-  });
-  if (!response.ok) throw new Error(`GitHub answered ${response.status} for ${path}: ${await response.text()}`);
-  return response.json();
+  for (let attempt = 0; ; attempt++) {
+    const response = await fetch(`${api}/repos/${process.env.GITHUB_REPOSITORY}/${path}`, {
+      headers: {
+        authorization: `Bearer ${process.env.GH_TOKEN}`,
+        accept: "application/vnd.github+json",
+        "x-github-api-version": "2022-11-28",
+      },
+    });
+    if (response.ok) return response.json();
+    const why = `GitHub answered ${response.status} for ${path}: ${await response.text()}`;
+    if (response.status < 500 || attempt >= RETRY_SECONDS.length) throw new Error(why);
+    console.error(`${why}; asking again in ${RETRY_SECONDS[attempt]} s`);
+    await Bun.sleep(RETRY_SECONDS[attempt] * 1000);
+  }
 }
 
 async function changedFiles(pr: string): Promise<string[]> {

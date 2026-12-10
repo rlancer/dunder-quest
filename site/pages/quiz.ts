@@ -1,15 +1,15 @@
 // The quizzes at /quiz/: the index, each quiz, a page for every score, and
-// their preview cards (site/quiz/ has the questions).
+// their preview cards (content/quiz/ has the questions).
 
 import { gamePage } from "../static/social/bar.ts";
 import { GAMES, type GameKey } from "../static/social/games.ts";
 import { Pixels } from "../../deploy/src/png.ts";
 import { THEMES } from "../../deploy/src/cards.ts";
-import { QUESTIONS, QUIZ_NAMES, QUIZ_SLUGS, type Quiz, loadQuizzes, rankFor } from "../quiz/quiz.ts";
+import { QUESTIONS, QUIZ_NAMES, QUIZ_SLUGS, type Quiz, loadQuizzes, rankFor } from "../../content/quiz/quiz.ts";
 import { SITE_PAGE, esc, page, topic } from "../lib.ts";
 
-// The quizzes (site/quiz/<game>.json; site/quiz/quiz.ts says what's in one
-// and site/quiz/verify.ts holds every answer to the real tool). /quiz/ lists
+// The quizzes (content/quiz/<game>.json; content/quiz/quiz.ts says what's in one
+// and content/quiz/verify.ts holds every answer to the real tool). /quiz/ lists
 // them, /quiz/<slug>/ is one quiz, played by static/quiz.ts, and
 // /quiz/<slug>/<score>/ is the page a shared score links to, with a card of
 // its own for the link preview, drawn here like the Worker's certificates.

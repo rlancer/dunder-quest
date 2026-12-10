@@ -39,7 +39,7 @@ export interface GameFile extends GameDef {
   kind: string;
   /** Its quiz: the address under /quiz/ (what it's about, as people search for it) and the subject in a word. */
   quiz: { slug: string; name: string };
-  /** What its Shorts' folders under shorts/ start with. */
+  /** What its Shorts' names start with (they're in content/shorts/<game>/). */
   shorts: string;
   /** Its card on the home page: what it sends to the cameos, the "Meet ..." link, and its one-line hook. */
   home: { cameo: { peek?: string[]; trundle?: string; act?: string }; more: string; hook: string };

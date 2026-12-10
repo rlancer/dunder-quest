@@ -10,7 +10,7 @@ Read the root [AGENTS.md](../../AGENTS.md) first: how to finish a change (PR, au
 | Page | `/greedy/` |
 | Game | `/greedy/play/` |
 | Checks | `bash games/greedy/tests/check.sh` (CI's `check (greedy)`) |
-| Shorts | `shorts/greedy-*` |
+| Shorts | `content/shorts/greedy/` (named `greedy-*`) |
 
 ## What it is, and its rules
 

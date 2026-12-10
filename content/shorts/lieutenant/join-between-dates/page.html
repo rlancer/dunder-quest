@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: SQL BETWEEN dates missing the last day</title>
+<!--
+  One frame of the Short, drawn by `render(t)` from the timeline that
+  content/shorts/render.ts works out (window.TL). Everything the paper shows comes
+  from short.json's `db`: the query card's lines are the SQL text verify.ts
+  runs through bun:sqlite, and the printouts (the call log and both
+  answers) are the rows SQLite read back, in the order its ORDER BY gives
+  (verify.ts fails the render if they differ by a byte, and works the
+  answers out by hand too). The Lieutenant's
+  notebook and Records' green-bar paper are drawn the way the game draws them
+  (games/lieutenant/core/palette.gd). Every line is sized to fit its panel
+  by hand, and render(t) throws if any text passes a panel's inner edge.
+-->
+<style>
+  /* No ligatures: Pixelify draws "fi" and "fl" as one glyph that reads as "A". */
+  * { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
+  @font-face { font-family: "Caprasimo"; src: url("../../../../games/lieutenant/assets/fonts/Caprasimo.ttf"); }
+  @font-face { font-family: "Pixelify"; src: url("../../../../games/lieutenant/assets/fonts/PixelifySans.ttf"); font-weight: 400 700; }
+  @font-face { font-family: "VT323"; src: url("../../../../games/lieutenant/assets/fonts/VT323.ttf"); }
+  /* Captions, the hook's small words and the end card's words: Libre Franklin (OFL), which reads cleanly where Pixelify's B, C, G, 5 and 2 don't. */
+  @font-face { font-family: "Franklin"; src: url("../../../../games/curb/assets/fonts/LibreFranklin.ttf"); font-weight: 100 900; }
+  :root {
+    /* games/lieutenant/core/palette.gd */
+    --ink: #17121a; --cream: #fde6ad; --ember: #f08033; --mustard: #e6b33d; --raincoat: #c7b38c;
+    --night: #171f3d; --red: #db4738; --green: #5cad66; --steel: #a8a8b3;
+    --note: #faf2d9; --note-rule: #99badb; --note-ink: #242440; --cover: #4d3324;
+    --bar-light: #f5f7ed; --bar-green: #d1ebd1; --bar-ink: #1a2b21;
+    --kw: #38339e; --str: #1f7033; --fn: #9e2466;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { position: relative; font-family: "Pixelify", sans-serif; color: var(--cream); }
+  .layer { position: absolute; inset: 0; }
+  .pixel { image-rendering: pixelated; }
+  #bg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-50%); }
+  #shade { background: linear-gradient(180deg, rgba(9, 10, 22, .80) 0%, rgba(9, 10, 22, .55) 45%, rgba(9, 10, 22, .82) 100%); }
+
+  /* The hook: on screen from the first frame to the last. */
+  #title { position: absolute; left: 0; right: 100px; top: 64px; text-align: center; line-height: 1; }
+  #title .small { font-family: "Franklin"; font-weight: 800; font-size: 48px; color: var(--mustard); letter-spacing: 2px; text-shadow: 0 4px 0 rgba(0, 0, 0, .6); }
+  #title .big { font-family: "Caprasimo"; font-size: 140px; color: var(--ember); line-height: 1.02; text-shadow: 0 7px 0 rgba(0, 0, 0, .55); }
+  #title .q .c { color: var(--mustard); }
+  #title .q { font-family: "Caprasimo"; font-size: 66px; color: var(--cream); text-shadow: 0 5px 0 rgba(0, 0, 0, .55); }
+  #title .site { font-family: "Franklin"; font-weight: 700; font-size: 30px; color: var(--mustard); margin-top: 12px; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
+
+  .panel { position: absolute; left: 36px; width: 904px; border: 4px solid #000; box-shadow: 0 10px 0 rgba(0, 0, 0, .45); overflow: hidden; }
+  .panel .head { height: 50px; line-height: 50px; padding: 0 18px; font-size: 30px; display: flex; justify-content: space-between; white-space: nowrap; }
+
+  /* The Lieutenant's notebook: the question, in SQL. */
+  #query { top: 392px; height: 356px; background: var(--note);
+           background-image: repeating-linear-gradient(180deg, transparent 0 66px, var(--note-rule) 66px 68px); background-position: 0 64px; }
+  #query .head { background: var(--cover); color: var(--cream); }
+  #query .head .note { color: var(--raincoat); font-size: 26px; }
+  #code { position: relative; padding: 14px 26px; font-family: "VT323"; font-size: 74px; line-height: 68px; color: var(--note-ink); white-space: pre; }
+  #code .line { position: relative; height: 68px; }
+  #code.rule { font-size: 74px; }
+  #code.rule .cm { color: var(--note-ink); }
+  #code .cm { color: #6d6a80; }
+  /* VT323's > reads as ) and its < as (, so the comparison signs are drawn in Franklin, in the same two (or one) cells of the code's grid. */
+  #code .op { display: inline-block; font-family: "Franklin"; font-weight: 800; font-size: .66em; text-align: center; vertical-align: baseline; color: var(--note-ink); }
+  #code .op.w1 { width: calc(.4em / .66); }
+  #code .op.w2 { width: calc(.8em / .66); }
+  #code .kw { color: var(--kw); }
+  #code .str { color: var(--str); }
+  #code .blame { position: absolute; left: -26px; right: -26px; top: 2px; bottom: 0; background: rgba(219, 71, 56, .2); border-left: 10px solid var(--red); }
+  #code .new { color: #23803a; }
+  #code .new .kw, #code .new .str { color: #23803a; }
+  #code .gone { color: var(--red); text-decoration: line-through; text-decoration-thickness: 5px; }
+  #code .gone .kw, #code .gone .str { color: var(--red); }
+  #code .cursor { display: inline-block; width: 30px; height: 56px; background: var(--note-ink); vertical-align: -8px; }
+
+  /* Records' green-bar printout. */
+  #print { top: 766px; background: var(--bar-light); }
+  #print .head { background: #26302a; color: var(--cream); }
+  #print .head .note { color: #a6d9ae; font-size: 26px; }
+  .head .c { font-family: "VT323"; font-size: 42px; background: rgba(255, 255, 255, .14); padding: 0 6px; border-radius: 4px; }
+  #paper { padding: 8px 0 12px; font-family: "VT323"; font-size: 66px; line-height: 58px; color: var(--bar-ink); white-space: pre; }
+  #paper .row { position: relative; height: 58px; padding: 0 26px; display: flex; }
+  #paper .row:nth-child(odd) { background: var(--bar-green); }
+  #paper .row.cols { color: var(--kw); background: transparent; border-bottom: 3px solid #7fa38a; height: 60px; margin-bottom: 2px; }
+  #paper .cell { flex: none; }
+  #paper .row.tname { color: var(--bar-ink); background: #c4d9c8; }
+  #paper .null { color: var(--fn); }
+  #paper .row.struck { color: rgba(26, 43, 33, .38); }
+  #paper .row.struck::after { content: ""; position: absolute; left: 18px; right: 18px; top: 28px; height: 5px; background: var(--red); }
+  #paper .row.spot { box-shadow: inset 0 0 0 5px var(--ember); }
+  #paper .cell.spot { outline: 5px solid var(--ember); outline-offset: 0; background: rgba(240, 128, 51, .25); }
+  #paper.dim { opacity: .35; }
+  #paper .row.err { color: #a3241a; }
+  #paper .row.err:nth-child(odd) { background: #f6d6cf; }
+  #print .head .dots { color: var(--mustard); }
+
+  #stamp { position: absolute; left: 650px; top: 1050px; font-family: "Caprasimo"; font-weight: 400; font-size: 46px; padding: 4px 30px; text-align: center;
+           border: 9px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(253, 246, 226, .94); }
+  #stamp.ok { color: var(--green); border-color: var(--green); }
+  #stamp.bad { color: var(--red); border-color: var(--red); }
+
+  #dog { position: absolute; width: 160px; height: 96px; background-size: 800px 96px; background-repeat: no-repeat; image-rendering: pixelated; opacity: 0; }
+
+  #talk { top: 1384px; height: 206px; background: rgba(23, 31, 61, .95); overflow: visible; }
+  #face { position: absolute; left: 13px; top: 13px; width: 172px; height: 172px; background-color: #2c2a3a; background-repeat: no-repeat; image-rendering: pixelated; }
+  #face img { width: 172px; height: 172px; display: block; }
+  #name { position: absolute; left: -4px; top: -48px; height: 44px; line-height: 46px; padding: 0 16px; background: var(--ember); color: var(--ink);
+          font-family: "Caprasimo"; font-size: 28px; font-weight: 400; border: 4px solid #000; border-bottom: none; white-space: nowrap; }
+  #words { position: absolute; left: 206px; top: 10px; right: 16px; bottom: 10px; display: flex; align-items: center;
+           font-family: "Franklin"; font-weight: 700; font-size: 46px; line-height: 56px; color: #fff; }
+  #words .w.now { color: var(--mustard); }
+  #words .w.code { font-family: "VT323"; font-weight: 400; font-size: 66px; line-height: 52px; display: inline-block; background: rgba(255, 255, 255, .14); padding: 0 8px; border-radius: 6px; }
+  #words .w.later { visibility: hidden; }
+
+  #end { opacity: 0; }
+  #endbg { position: absolute; height: 1920px; left: 0; top: 0; }
+  #endshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9, 10, 22, .35) 0%, rgba(9, 10, 22, .5) 50%, rgba(9, 10, 22, .15) 100%); }
+  #endtext { position: absolute; left: 0; right: 100px; top: 230px; text-align: center; }
+  #endtext .just { font-family: "Caprasimo"; font-size: 112px; line-height: 1; color: var(--cream); text-shadow: 0 8px 0 rgba(0, 0, 0, .55); }
+  #endtext .join { font-family: "Caprasimo"; font-size: 290px; line-height: .95; color: var(--ember); text-shadow: 0 10px 0 rgba(0, 0, 0, .55); }
+  #endtext .tag { font-family: "Franklin"; font-weight: 600; font-size: 42px; line-height: 58px; margin: 34px auto 0; width: 800px; color: var(--cream);
+                  background: rgba(23, 18, 26, .86); padding: 18px 24px; border: 4px solid #000; }
+  #endtext .url { display: inline-block; font-family: "Franklin"; font-weight: 800; font-size: 50px; color: var(--ink); background: var(--ember);
+                  padding: 12px 34px; margin-top: 36px; border: 5px solid #000; }
+  #endlt { position: absolute; left: 600px; top: 1188px; width: 192px; height: 384px; background-size: 1920px 384px; image-rendering: pixelated; }
+  #enddog { position: absolute; left: 410px; top: 1440px; width: 240px; height: 144px; background-size: 1200px 144px; background-position: 0 0; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+  <img id="bg" class="pixel" alt="">
+  <div id="shade" class="layer"></div>
+
+  <div id="title"><div class="small">SQL: A DAY GONE MISSING</div><div class="big">BETWEEN</div><div class="q">missing the <span class="c">last day</span>?</div><div class="site"></div></div>
+
+  <div id="query" class="panel"><div class="head"><span>the question, in SQL</span><span class="note" id="qnote"></span></div><div id="code"></div></div>
+
+  <div id="print" class="panel"><div class="head"><span id="plabel"></span><span class="note" id="pnote"></span></div><div id="paper"></div></div>
+
+  <div id="dog"></div>
+
+  <div id="talk" class="panel"><div id="name"></div><div id="face"></div><div id="words"></div></div>
+
+  <div id="stamp"></div>
+
+  <div id="end" class="layer">
+    <img id="endbg" class="pixel" alt="">
+    <div id="endshade"></div>
+    <div id="endtext">
+      <div class="just">Just One More</div><div class="join">JOIN</div>
+      <div class="tag"></div>
+      <div class="url"></div>
+    </div>
+    <div id="enddog"></div>
+    <div id="endlt"></div>
+  </div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LOOP = 0.4;            // the last moments fade back to the first frame, so the Short loops
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+let TL = null, DB = null, CAST = null;
+function setup(tl) {
+  TL = tl; DB = tl.short.db; CAST = tl.short.cast;
+  $("bg").src = tl.background;
+  $("endbg").src = tl.endBackground;
+  $("title").querySelector(".site").textContent = tl.url;
+  $("end").querySelector(".tag").textContent = tl.tagline;
+  $("end").querySelector(".url").textContent = tl.url;
+  $("endlt").style.backgroundImage = `url("${tl.cast.lt.sprite}")`;
+  $("dog").style.backgroundImage = $("enddog").style.backgroundImage = `url("${tl.cast.null.sprite}")`;
+  const fonts = ['400 72px "VT323"', '400 60px "VT323"', '700 46px "Franklin"', '800 50px "Franklin"', '600 42px "Franklin"', '400 30px "Pixelify"', '400 66px "Caprasimo"'];
+  return Promise.all(fonts.map((f) => document.fonts.load(f))).then(() => document.fonts.ready)
+    .then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
+}
+
+const last = (kind, at, f = () => true) => { let x = null; for (const a of TL.actions) if (a.kind === kind && a.t <= at && f(a)) x = a; return x; };
+
+// SQL, coloured the way the game's notebook colours it.
+const KEYWORDS = /\b(SELECT|FROM|WHERE|BETWEEN|AND|ORDER|BY)\b/g;
+function paint(text) {
+  const [code, comment] = text.split(/(?=--)/);
+  const sql = code.split(/('[^']*'?)/).map((part) => part.startsWith("'") ? `<span class="str">${esc(part)}</span>`
+    : esc(part).replace(/>=/g, "\u0001").replace(/&lt;/g, "\u0002").replace(KEYWORDS, '<span class="kw">$1</span>')
+        .replace(/\u0001/g, '<span class="op w2">&gt;=</span>').replace(/\u0002/g, '<span class="op w1">&lt;</span>')).join("");
+  return sql + (comment ? `<span class="cm">${esc(comment)}</span>` : "");
+}
+// A word of code (or a number) in a label: in the code font.
+const codeWords = (text) => esc(text).replace(/(\bBETWEEN\b|\d+)/g, '<span class="c">$1</span>');
+
+// The notebook: the last query written in it. An edit from one query to the
+// next strikes the lines that go, then types in the lines that come.
+function drawQuery(at) {
+  const q = last("query", at);
+  const set = q ? q.set : "trap";
+  const blame = last("blame", at, (a) => !q || a.t >= q.t);
+  const src = set === "rule" ? DB.rule : DB.queries[set];
+  let lines = src.map((text) => ({ text, cls: "" }));
+  if (blame && !q) lines[blame.line].blame = true;
+  if (q && q.from) {
+    const p = at - q.t, from = DB.queries[q.from];
+    if (p < 0.55) {
+      lines = from.map((text) => ({ text, cls: src.includes(text) ? "" : "gone" }));
+    } else {
+      const added = src.filter((l) => !from.includes(l));
+      const total = added.reduce((n, l) => n + l.length, 0);
+      let typed = Math.round(clamp((p - 0.55) / 0.7) * total);
+      lines = src.map((text) => {
+        if (from.includes(text)) return { text, cls: "" };
+        const n = Math.min(typed, text.length); typed -= n;
+        return { text: text.slice(0, n), cls: p < 3.2 ? "new" : "", cursor: n < text.length && n > 0 || (n === 0 && typed === 0 && p < 1.25) };
+      });
+    }
+  }
+  $("code").className = set === "rule" ? "rule" : "";
+  $("code").innerHTML = lines.map((l) => `<div class="line">${l.blame ? '<div class="blame"></div>' : ""}<span class="${l.cls}" style="position:relative">${paint(l.text)}</span>${l.cursor ? '<span class="cursor"></span>' : ""}</div>`).join("");
+  const notes = { trap: blame ? "the end has no time" : "", fix: "a half-open range" };
+  $("qnote").innerHTML = set === "rule" ? "the rule" : codeWords(notes[set] || "");
+  $("query").querySelector(".head span").innerHTML = set === "rule" ? "dates with times in them" : "the question, in SQL";
+}
+
+// What's on the green-bar paper at `at`: which printout, how much of it has
+// come off the teletype, what's spotlit. Before anything is printed, the
+// call log is on the paper, whole.
+function printoutAt(at) {
+  const pr = last("print", at);
+  const set = pr ? pr.set : "log";
+  const p = DB.printouts[set];
+  const n = p.rows.length;
+  const shown = pr && set !== "log" ? Math.min(n, Math.floor((at - pr.t) / 0.09) + 1) : n;
+  const spot = last("spot", at, (a) => !pr || a.t >= pr.t);
+  const dial = last("dial", at, (a) => !pr || a.t > pr.t);
+  return { set, p, shown, spot, dial };
+}
+
+function drawPrint(at) {
+  const { set, p, shown, spot, dial } = printoutAt(at);
+  const total = p.rows.length;
+  const widths = p.columns.map((c, j) => Math.max(c.length, ...p.rows.map((r) => String(r[j]).length)));
+  const cell = (v, j, extra = "") => `<span class="cell${extra}" style="width:${widths[j] * 29 + 30}px">${esc(v)}</span>`;
+  let html = `<div class="row cols">${p.columns.map((c, j) => cell(c, j)).join("")}</div>`;
+  p.rows.slice(0, shown).forEach((r) => {
+    const isSpot = spot && spot.names.includes(r[0]);
+    html += `<div class="row${isSpot && spot.cell === undefined ? " spot" : ""}">` +
+      r.map((v, j) => cell(v, j, isSpot && spot.cell === j ? " spot" : "")).join("") + "</div>";
+  });
+  $("paper").innerHTML = html;
+  $("paper").className = dial ? "dim" : "";
+  $("print").style.height = (50 + 8 + 62 + p.rows.length * 58 + 12 + 8) + "px";
+  if (dial) {
+    $("plabel").innerHTML = `Calling Records<span class="dots">${".".repeat(1 + Math.floor((at - dial.t) / 0.25) % 3)}</span>`;
+    $("pnote").textContent = "";
+  } else {
+    $("plabel").innerHTML = codeWords(p.label);
+    $("pnote").innerHTML = codeWords(`${p.rows.length} ${set === "log" ? "call" : "row"}${p.rows.length === 1 ? "" : "s"}`);
+  }
+  return { set, p, shown, total, dial };
+}
+
+// Numbers and code in the captions go in the code font (Pixelify's 5 reads as S).
+const CODE_WORD = /\d|^(BETWEEN)\b/;
+function drawTalk(at) {
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= at) beat = b;
+  const c = CAST[beat.who];
+  const face = $("face");
+  if (c.phone) {
+    // Doris is on the telephone, so her face is one (phone.svg).
+    if (face.dataset.who !== beat.who) { face.style.backgroundImage = "none"; face.innerHTML = `<img src="${TL.cast[beat.who].sprite}" alt="">`; }
+  } else {
+    const [x, y, size] = c.face, s = 172 / size;
+    face.innerHTML = "";
+    face.style.backgroundImage = `url("${TL.cast[beat.who].sprite}")`;
+    face.style.backgroundSize = `${(beat.who === "lt" ? 640 : 256) * s}px ${128 * s}px`;
+    face.style.backgroundPosition = `${-x * s}px ${-y * s}px`;
+  }
+  face.dataset.who = beat.who;
+  $("name").textContent = c.name;
+  let sentence = beat.sentences[0];
+  for (const s of beat.sentences) if (s.start <= at) sentence = s;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  const spans = sentence.words.map((w, i) =>
+    `<span class="w${CODE_WORD.test(w.text) ? " code" : ""} ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${esc(w.text)}</span>`);
+  const out = [];
+  for (let i = 0; i < spans.length; i++) {
+    out.push(spans[i]);
+  }
+  $("words").innerHTML = "<div>" + out.join(" ") + "</div>";
+}
+
+// Null, the basset hound, trots in from the right under the printout and sits.
+function drawDog(at) {
+  const d = last("dog", at);
+  const el = $("dog");
+  if (!d) { el.style.opacity = 0; return; }
+  const p = (at - d.t) / d.dur;
+  const walk = clamp(p / 0.8);
+  const x = 1090 - walk * (1090 - 640);
+  const top = $("talk").getBoundingClientRect().top - 100;
+  const frame = walk < 1 ? 1 + Math.floor((at - d.t) / 0.12) % 4 : 0;
+  el.style.opacity = 1;
+  el.style.left = x + "px";
+  el.style.top = top + "px";
+  el.style.transform = "scaleX(-1)";
+  el.style.backgroundPosition = `${-frame * 160}px 0`;
+}
+
+// Text must stay inside its panel: the render fails if any of it spills.
+function fits() {
+  const bad = [];
+  const inside = (el, box, what) => {
+    const r = el.getBoundingClientRect();
+    if (r.width && (r.left < box.left - 0.5 || r.right > box.right + 0.5 || r.top < box.top - 0.5 || r.bottom > box.bottom + 0.5)) bad.push(`${what}: "${el.textContent}"`);
+  };
+  const inner = (el, pad) => { const r = el.getBoundingClientRect(); return { left: r.left + pad, right: r.right - pad, top: r.top, bottom: r.bottom }; };
+  const qbox = inner($("query"), 4);
+  for (const s of $("code").querySelectorAll(".line > span")) inside(s, qbox, "notebook");
+  const pbox = inner($("print"), 4);
+  for (const s of $("paper").querySelectorAll(".cell")) inside(s, pbox, "printout");
+  for (const s of $("paper").querySelectorAll(".cell")) { const r = s.getBoundingClientRect(); if (r.width && s.scrollWidth > s.clientWidth + 0.5) bad.push(`printout cell too narrow: "${s.textContent}"`); }
+  for (const s of $("code").querySelectorAll(".line > span")) { const r = s.getBoundingClientRect(); if (r.right > 940) bad.push(`notebook line reaches YouTube's buttons: "${s.textContent}"`); }
+  for (const id of ["qnote", "plabel", "pnote"]) inside($(id), $(id).parentElement.getBoundingClientRect(), id);
+  const wbox = $("words").getBoundingClientRect();
+  for (const s of $("words").querySelectorAll(".w")) inside(s, wbox, "caption");
+  for (const s of $("title").children) { const rg = document.createRange(); rg.selectNodeContents(s); const r = rg.getBoundingClientRect(); if (r.left < 40 || r.right > 940) bad.push(`title: "${s.textContent}"`); }
+  const pr = $("print").getBoundingClientRect(), talk = $("talk").getBoundingClientRect(), qr = $("query").getBoundingClientRect();
+  if (pr.bottom > talk.top - 60) bad.push("the printout runs into the talk panel");
+  if (qr.bottom > pr.top - 10) bad.push("the notebook runs into the printout");
+  if (talk.bottom > 1920 - 330) bad.push("the talk panel is in YouTube's bottom 330 px");
+  for (const el of [$("query"), $("print"), $("talk")]) if (el.getBoundingClientRect().right > 1080 - 140) bad.push(`${el.id} is in YouTube's right-hand 140 px`);
+  if (bad.length) throw new Error("text off its panel: " + bad.join("; "));
+}
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+
+  drawQuery(at);
+  const printed = drawPrint(at);
+  drawTalk(at);
+  drawDog(at);
+  fits();
+
+  // The stamp: in the empty strip between the printout and the talk panel, clear of every line of SQL and every row.
+  const st = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 1.7) stamp = a;
+  if (stamp) {
+    const p = at - stamp.t;
+    const s = p < 0.12 ? 2.2 - 1.2 * (p / 0.12) : 1;
+    const fade = p > 1.45 ? 1 - (p - 1.45) / 0.25 : 1;
+    st.textContent = (stamp.ok ? "✓ " : "✗ ") + stamp.text;
+    st.className = stamp.ok ? "ok" : "bad";
+    st.style.opacity = fade;
+    const pr = $("print").getBoundingClientRect();
+    const tk = $("talk").getBoundingClientRect();
+    st.style.left = "560px";
+    st.style.top = ((pr.bottom + tk.top - 48) / 2) + "px";
+    st.style.transform = `translate(-50%, -50%) rotate(-4deg) scale(${s})`;
+    if (p > 0.12) {
+      const sr = st.getBoundingClientRect();
+      if (sr.right > 940) throw new Error("the stamp reaches YouTube's buttons");
+      if (sr.top < pr.bottom + 8 || sr.bottom > tk.top - 56) throw new Error("the stamp isn't in the strip between the printout and the talk panel");
+      for (const span of [...$("code").querySelectorAll(".line > span"), ...$("paper").querySelectorAll(".cell"), $("plabel"), $("pnote"), ...$("words").querySelectorAll(".w"), $("name")]) {
+        const r = span.getBoundingClientRect();
+        if (r.width && r.right > sr.left && r.left < sr.right && r.bottom > sr.top && r.top < sr.bottom) throw new Error(`the stamp covers "${span.textContent}" ${JSON.stringify(r)} ${JSON.stringify(sr)}`);
+      }
+    }
+  } else st.style.opacity = 0;
+
+  // The end card, and its fade back to the first frame.
+  const endA = TL.actions.find((a) => a.kind === "end");
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.35) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  if (e > 0) for (const el of [...$("endtext").children]) {
+    const rg = document.createRange(); rg.selectNodeContents(el); const r = rg.getBoundingClientRect();
+    if (r.left < 40 || r.right > 940) throw new Error(`end card text reaches YouTube's buttons: "${el.textContent}"`);
+  }
+  $("end").style.transform = looping ? "none" : `translateY(${(1 - e) * 60}px)`;
+  $("endbg").style.transform = "translateX(-1820px)";
+
+  // For the renderer's check that every stamp is true: is the printout on the
+  // paper the answer to the query in the notebook, all of it off the teletype,
+  // and does it hold every call in the call log that's in March, and nothing
+  // else? (The rows are SQLite's, held by verify.ts.)
+  const p = printed.p;
+  const q = last("query", at, (a) => a.set !== "rule");
+  const asked = q ? q.set : "trap";
+  const answered = !printed.dial && printed.shown === printed.total && printed.set === asked && p.rows.length > 0;
+  const march = DB.printouts.log.rows.filter((r) => r[1].startsWith(DB.month + "-"));
+  const complete = answered && JSON.stringify(p.rows) === JSON.stringify(march);
+  return { printout: printed.set, asked, answered, complete };
+}
+</script>
+</body>
+</html>

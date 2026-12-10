@@ -1,4 +1,4 @@
-// A post: what the blog (site/build.ts, from site/blog/*.md) and the Dunder
+// A post: what the blog (site/build.ts, from content/blog/*.md) and the Dunder
 // Club's newsletter (mail.ts, sent from the admin area in stats/) are both
 // written in, so one piece of writing is both. A post is a Markdown file with
 // a few lines of front matter; the body is a small subset of Markdown, read
@@ -40,7 +40,7 @@ export interface Post {
 /** Reads a post from its file: `name` is like "2026-11-13-prince-of-versions.md". Throws, naming the file, if it isn't one. */
 export function readPost(name: string, source: string): Post {
   const bad = (why: string): never => {
-    throw new Error(`site/blog/${name}: ${why}`);
+    throw new Error(`content/blog/${name}: ${why}`);
   };
   const file = /^(\d{4}-\d{2}-\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/.exec(name);
   if (!file) return bad("name it YYYY-MM-DD-some-slug.md");

@@ -10,7 +10,7 @@ Read the root [AGENTS.md](../../AGENTS.md) first: how to finish a change (PR, au
 | Page | `/curb/` |
 | Game | `/curb/play/` |
 | Checks | `bash games/curb/tests/check.sh` (CI's `check (curb)`) |
-| Shorts | `shorts/curb-*` |
+| Shorts | `content/shorts/curb/` (named `curb-*`) |
 
 ## What it is, and its rules
 

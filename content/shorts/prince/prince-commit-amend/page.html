@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: fix your last commit with git commit --amend</title>
+<!--
+  One frame of the Short, drawn by `render(t)` from the timeline that
+  content/shorts/render.ts works out (window.TL). Everything git says on screen (the
+  console, the history's `git log --oneline`, the two torch files the room
+  is drawn from and what the last commit holds of each) comes from short.json's
+  "git" block, which verify.ts holds to the real git: this page only decides
+  when each step appears and how it looks. A "run" action types its command,
+  then shows git's answer and the state it left; a step with "rewind" is the
+  Short's take two (the palace played again from scratch, no command); a
+  "mark" action puts a block behind one line of git's answer.
+-->
+<style>
+  /* No ligatures: Pixelify draws "fi" and "fl" as one glyph that reads as "A". */
+  * { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
+  @font-face { font-family: "Pixelify"; src: url("../../../../games/prince/assets/fonts/PixelifySans.ttf"); font-weight: 400 700; }
+  @font-face { font-family: "VT323"; src: url("../../../../games/prince/assets/fonts/VT323.ttf"); }
+  :root {
+    --ink: #120d1a; --night: #171c33; --stone: #242b4a; --line: #3a4470;
+    --sand: #e9b949; --sand-pale: #f6e3a1; --paper: #f5ebcc; --dim: #b6b3c4;
+    --teal: #6ec8cc; --violet: #b48be0; --crimson: #c8323c; --crimson-light: #ff7b7b; --green: #7fd08a;
+  }
+  * { box-sizing: content-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { position: relative; font-family: "Pixelify", sans-serif; color: var(--paper); }
+  .layer { position: absolute; inset: 0; }
+  .pixel { image-rendering: pixelated; }
+  #bg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-50%); }
+  #shade { background: linear-gradient(180deg, rgba(10, 8, 20, .74) 0%, rgba(10, 8, 20, .55) 40%, rgba(10, 8, 20, .82) 100%); }
+
+  /* The hook: on screen from the first frame to the last. */
+  #title { position: absolute; left: 36px; width: 904px; top: 80px; text-align: center; font-family: "Pixelify"; font-weight: 700;
+           text-shadow: 0 6px 0 rgba(0, 0, 0, .6); line-height: 1; }
+  #title .small { font-size: 62px; color: var(--paper); letter-spacing: 1px; }
+  #title .big { font-family: "VT323"; font-size: 104px; color: var(--sand); margin-top: 4px; white-space: nowrap; }
+  #title .site { font-size: 30px; color: var(--sand-pale); margin-top: 16px; font-weight: 400; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
+
+  .panel { position: absolute; left: 36px; width: 896px; border: 4px solid #000; box-shadow: 0 10px 0 rgba(0, 0, 0, .45); }
+  .panel .head { height: 50px; line-height: 52px; padding: 0 20px; font-size: 28px; display: flex; justify-content: space-between; white-space: nowrap; }
+  .mono { font-family: "VT323"; white-space: pre; }
+
+  #ledger { top: 356px; height: 222px; background: rgba(18, 13, 26, .95); border-color: #000; }
+  #ledger .head { background: var(--stone); color: var(--sand-pale); }
+  #ledger .head .cmd { font-family: "VT323"; font-size: 36px; color: var(--paper); }
+  #log { padding: 14px 18px; font-size: 38px; line-height: 46px; }
+  #log .line { transition: none; }
+  #log .id { color: var(--sand); }
+  #log .head-ref { color: var(--teal); }
+  #log .remote { color: var(--violet); }
+  #log .fresh { background: rgba(233, 185, 73, .22); }
+
+  #console { top: 606px; height: 334px; background: rgba(8, 9, 18, .96); }
+  #console .head { background: #3b2a12; color: var(--sand); }
+  #console .head .note { color: var(--sand-pale); font-size: 22px; opacity: .8; }
+  #cmd { padding: 12px 20px 2px; font-size: 54px; line-height: 56px; color: var(--sand-pale); }
+  #cmd .caret { display: inline-block; width: 22px; height: 44px; background: var(--sand); vertical-align: -4px; margin-left: 2px; }
+  #out { padding: 4px 20px; font-size: 39px; line-height: 44px; color: var(--paper); }
+  #out .id { color: var(--sand); }
+  .tl { font-family: "DejaVu Sans Mono", monospace; font-weight: 700; font-size: .667em; }
+  #out .marked { background: rgba(233, 185, 73, .35); box-shadow: 0 0 0 3px var(--sand); }
+  #out .err { color: var(--crimson-light); }
+
+  #room { top: 968px; height: 316px; overflow: hidden; background: #0a0a18; border-color: #000; }
+  #roombg { position: absolute; left: -260px; top: -552px; width: 1920px; height: 1080px; }
+  #floor { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: #2a2238;
+           box-shadow: inset 0 6px 0 #5c4f73, inset 0 10px 0 #3a3150; }
+  .torch { position: absolute; bottom: 92px; width: 128px; height: 128px;
+            background-image: url(../../../../games/prince/assets/sprites/tiles.png); background-size: 2176px 136px; background-repeat: no-repeat; }
+  #torch1 { left: 470px; } #torch2 { left: 700px; }
+  #glow { position: absolute; inset: 0; background: radial-gradient(ellipse 360px 220px at 650px 190px, rgba(255, 170, 60, .5), rgba(255, 140, 40, 0) 100%);
+          mix-blend-mode: screen; }
+  #dark { position: absolute; inset: 0; background: rgba(4, 4, 14, .5); }
+  #prince { position: absolute; left: 150px; bottom: 36px; width: 256px; height: 256px; background-size: 4608px 256px; background-repeat: no-repeat; }
+  #file { position: absolute; right: 16px; top: 14px; font-size: 34px; color: var(--paper); background: rgba(8, 9, 18, .85);
+          padding: 2px 14px; border: 2px solid var(--line); }
+  #file .v { color: var(--sand); }
+  #file .v.dark { color: var(--dim); }
+  #sands { position: absolute; inset: 0; pointer-events: none; }
+  #sands i { position: absolute; width: 8px; height: 8px; background: var(--sand); }
+  #tint { position: absolute; inset: 0; background: radial-gradient(circle at 40% 55%, rgba(233, 185, 73, .55), rgba(120, 80, 20, .35) 70%); mix-blend-mode: screen; }
+  #roomlabel { position: absolute; left: 16px; top: 14px; font-size: 34px; color: var(--paper); background: rgba(8, 9, 18, .85); padding: 2px 14px;
+               border: 2px solid var(--line); }
+  #roomlabel .v.lit, #file .v.lit { color: #ffb347; }
+  .in { padding: 0 8px; margin-left: 6px; color: var(--ink); }
+  .in.yes { background: var(--green); }
+  .in.no { background: var(--crimson-light); }
+  #take { position: absolute; left: 50%; top: 130px; transform: translateX(-50%); font-family: "Pixelify"; font-weight: 700; font-size: 64px;
+          color: var(--ink); background: var(--sand); border: 6px solid #000; padding: 4px 28px; white-space: nowrap; opacity: 0; }
+  #roomlabel .v.dark { color: var(--dim); }
+
+  #stamp { position: absolute; left: 488px; top: 1090px; font-family: "Pixelify"; font-weight: 700; font-size: 72px; padding: 8px 30px;
+           border: 10px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(245, 235, 204, .94); }
+  #stamp.ok { color: #2f7d3b; border-color: #2f7d3b; }
+  #stamp.bad { color: var(--crimson); border-color: var(--crimson); }
+
+  #talk { top: 1340px; height: 196px; background: rgba(23, 28, 51, .96); }
+  #face { position: absolute; left: 12px; top: 12px; width: 172px; height: 172px; background-color: var(--stone); background-repeat: no-repeat; }
+  #name { position: absolute; left: 0; top: -44px; height: 40px; line-height: 42px; padding: 0 14px; background: var(--sand); color: var(--ink);
+          font-size: 28px; border: 4px solid #000; border-bottom: none; white-space: nowrap; }
+  #words { position: absolute; left: 206px; top: 14px; right: 18px; bottom: 14px; display: flex; align-items: center;
+           font-family: "Pixelify"; font-weight: 600; font-size: 48px; line-height: 56px; color: #fff; }
+  #words.code { font-family: "VT323"; font-weight: 400; font-size: 64px; }
+  #words .w.now { color: var(--sand); }
+  #words:not(.code) .w.mono-w { font-family: "VT323"; font-weight: 400; font-size: 1.3em; }
+  #out .wrong { color: var(--crimson-light); }
+  #words .w.later { visibility: hidden; }
+
+  #end { opacity: 0; }
+  #endbg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-38%); }
+  #endshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 8, 20, .25) 0%, rgba(10, 8, 20, .55) 45%, rgba(10, 8, 20, .9) 100%); }
+  #endtext { position: absolute; left: 36px; width: 904px; top: 300px; text-align: center; font-family: "Pixelify"; font-weight: 700;
+             text-shadow: 0 8px 0 rgba(0, 0, 0, .6); line-height: .95; }
+  #endtext .prince { font-size: 190px; color: var(--sand); }
+  #endtext .of { font-size: 90px; color: var(--paper); margin: 10px 0; }
+  #endtext .versions { font-size: 168px; color: var(--sand); }
+  #endtext .tag { font-weight: 400; font-size: 46px; line-height: 62px; margin: 52px auto 0; width: 800px;
+                  background: rgba(18, 13, 26, .88); padding: 18px 20px; text-shadow: none; color: var(--paper); }
+  #endtext .url { display: inline-block; font-size: 58px; color: var(--ink); background: var(--sand);
+                  padding: 14px 34px; margin-top: 40px; text-shadow: none; border: 5px solid #000; }
+</style>
+</head>
+<body>
+  <img id="bg" class="pixel" alt="">
+  <div id="shade" class="layer"></div>
+
+  <div id="title"><div class="small">Typo in your last commit?</div><div class="big">git commit --amend</div><div class="site"></div></div>
+
+  <div id="ledger" class="panel"><div class="head"><span>HISTORY · TAKE <span id="takehead" class="mono" style="font-size:36px">1</span></span><span class="cmd">$ git log --oneline</span></div><div id="log" class="mono"></div></div>
+
+  <div id="console" class="panel"><div class="head"><span>THE DAGGER'S CONSOLE</span><span class="note">real git, real output</span></div>
+    <div id="cmd" class="mono"></div><div id="out" class="mono"></div></div>
+
+  <div id="room" class="panel">
+    <img id="roombg" class="pixel" alt="">
+    <div id="floor"></div>
+    <div id="dark"></div>
+    <div id="glow"></div>
+    <div id="torch1" class="torch pixel"></div>
+    <div id="torch2" class="torch pixel"></div>
+    <div id="prince" class="pixel"></div>
+    <div id="tint"></div>
+    <div id="sands"></div>
+    <div id="roomlabel" class="mono"></div>
+    <div id="file" class="mono"></div>
+    <div id="take">TAKE TWO</div>
+  </div>
+
+  <div id="talk" class="panel"><div id="name"></div><div id="face" class="pixel"></div><div id="words"></div></div>
+
+  <div id="stamp"></div>
+
+  <div id="end" class="layer">
+    <img id="endbg" class="pixel" alt="">
+    <div id="endshade"></div>
+    <div id="endtext">
+      <div class="prince">PRINCE</div><div class="of">of</div><div class="versions">VERSIONS</div>
+      <div class="tag"></div>
+      <div class="url"></div>
+    </div>
+  </div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LOOP = 0.4;            // the last moments fade back to the first frame, so the Short loops
+const TYPE = 0.45;           // how long a command takes to type, unless the action says
+const REWIND = 1.3;          // how long the sands swirl after a reset
+const PF = 64, PSCALE = 4;   // the Prince's frames on his sheet, and how big he's drawn
+const DAGGER = 17;           // his frame with the dagger raised
+const TILE = { torch_dark: 10, torch_a: 11, torch_b: 12 }; // on tiles.png, 34-texel cells, a tile at +1
+const torchAt = (name) => `${-(TILE[name] * 34 + 1) * 4}px -4px`;
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+// VT323 draws ~ up high and small, where it reads as a superscript n, and the > of -> like a ): draw them in a plain monospace, as wide as VT323 is.
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/-&gt;/g, '-<span class="tl">&gt;</span>').replace(/~/g, '<span class="tl">~</span>');
+
+let TL = null, G = null, RUNS = [];
+function setup(tl) {
+  TL = tl;
+  G = tl.short.git;
+  $("bg").src = tl.background;
+  $("endbg").src = tl.endBackground;
+  $("roombg").src = tl.background;
+  $("title").querySelector(".site").textContent = tl.url;
+  $("end").querySelector(".tag").textContent = tl.tagline;
+  $("end").querySelector(".url").textContent = tl.url;
+  $("prince").style.backgroundImage = `url(${tl.cast.prince.sprite})`;
+  // Step 0 is the palace as the Short finds it: both torches lit, neither committed.
+  RUNS = [{ t: -10, step: 0, type: 0 }, ...tl.actions.filter((a) => a.kind === "run").map((a) => ({ t: a.t, step: a.step, type: a.type ?? TYPE }))];
+  return Promise.all([document.fonts.load('700 40px "Pixelify"'), document.fonts.load('400 40px "Pixelify"'), document.fonts.load('600 40px "Pixelify"'), document.fonts.load('40px "VT323"')]).then(() => document.fonts.ready).then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
+}
+
+// The run on screen at `at`, how much of its command is typed, and whether
+// git has answered yet. The state (ledger, door) is the last answered step's.
+function runAt(at) {
+  let run = RUNS[0], done = RUNS[0];
+  for (const r of RUNS) {
+    if (r.t > at) break;
+    run = r;
+    if (at >= r.t + r.type) done = r;
+  }
+  return { run, done, typed: clamp((at - run.t) / Math.max(run.type, 1e-6)), answered: at >= run.t + run.type };
+}
+
+function logLine(line) {
+  const m = /^([0-9a-f]{7}) (\(([^)]*)\) )?(.*)$/.exec(line);
+  if (!m) return esc(line);
+  let deco = "";
+  if (m[3]) deco = "(" + m[3].split(", ").map((d) => `<span class="${d.startsWith("HEAD") ? "head-ref" : "remote"}">${esc(d)}</span>`).join(", ") + ") ";
+  return `<span class="id">${m[1]}</span> ${deco}${esc(m[4])}`;
+}
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+  const { run, done, typed, answered } = runAt(at);
+  const shown = G.steps[done.step];
+
+  // The ledger: git log --oneline --all after the last answered step.
+  const before = RUNS.indexOf(done) > 0 ? G.steps[RUNS[RUNS.indexOf(done) - 1].step].log : shown.log;
+  const fresh = at - (done.t + done.type) < 1.6;
+  $("log").innerHTML = shown.log.map((l) => `<div class="line${fresh && !before.includes(l) ? " fresh" : ""}">${logLine(l)}</div>`).join("");
+
+  // The console: the command being typed, then git's answer. A step with no
+  // command (the start, take two) leaves an empty prompt.
+  const step = G.steps[run.step];
+  const cmd = step.cmd ?? "";
+  const n = Math.round(cmd.length * typed);
+  const caret = !answered || !cmd;
+  const csize = Math.min(54, Math.floor(860 / ((cmd.length + 2) * 0.5)));
+  $("cmd").style.fontSize = csize + "px";
+  $("cmd").innerHTML = "$ " + esc(cmd.slice(0, n)) + (caret && (!answered || Math.floor(at * 2.5) % 2 === 0) ? '<span class="caret"></span>' : "");
+  // git's answer, at the console's size unless its longest line needs smaller, and
+  // a block behind the line a "mark" points at, while that answer is up.
+  const mark = TL.actions.filter((a) => a.kind === "mark" && a.t <= at && a.t >= run.t).pop();
+  const longest = Math.max(1, ...step.out.map((l) => l.length));
+  const size = Math.min(39, Math.floor(860 / (longest * 0.4)));
+  $("out").style.fontSize = size + "px";
+  $("out").style.lineHeight = Math.round(size * 1.14) + "px";
+  $("out").innerHTML = answered ? step.out.map((l, i) => `<div class="${/^(error|fatal):/.test(l) ? "err" : ""}${mark && mark.line === i ? " marked" : ""}">${esc(l).replace(/^([0-9a-f]{7}) /, '<span class="id">$1</span> ').replace(/^\[main ([0-9a-f]{7})\]/, '[main <span class="id">$1</span>]') || " "}</div>`).join("") : "";
+
+  // The room, drawn from the two torch files. The dagger comes out for a reset.
+  const litL = shown.left === "lit", litR = shown.right === "lit", lit = litL || litR;
+  const flame = litL ? (Math.floor(at * 6) % 2 ? "torch_a" : "torch_b") : "torch_dark";
+  const flame2 = litR ? (Math.floor(at * 6 + 1) % 2 ? "torch_a" : "torch_b") : "torch_dark";
+  $("torch1").style.backgroundPosition = torchAt(flame);
+  $("torch2").style.backgroundPosition = torchAt(flame2);
+  $("glow").style.opacity = lit ? ((litL && litR ? 0.85 : 0.5) + 0.15 * Math.sin(at * 9)).toFixed(3) : 0;
+  $("dark").style.opacity = lit ? 0 : 1;
+  // Each torch file, and whether the last commit holds it as it is (git show HEAD:<file>).
+  const tv = (f) => { const v = shown[f]; const yes = shown.head[f] === v;
+    return `${f}: <span class="v ${v === "lit" ? "lit" : "dark"}">${esc(v)}</span><span class="in ${yes ? "yes" : "no"}">${yes ? "committed" : "not committed"}</span>`; };
+  $("roomlabel").innerHTML = tv("left");
+  $("file").innerHTML = tv("right");
+  const takeRun = RUNS.find((r) => r.t <= at && at < r.t + REWIND + 0.4 && G.steps[r.step].rewind !== undefined);
+  const taken = RUNS.some((r) => r.t <= at && G.steps[r.step].rewind !== undefined);
+  $("takehead").textContent = taken ? "2" : "1";
+  $("take").style.opacity = takeRun ? clamp(Math.min((at - takeRun.t) / 0.15, (takeRun.t + REWIND + 0.4 - at) / 0.25)).toFixed(3) : 0;
+  const daggerRun = takeRun;
+  const frame = daggerRun ? DAGGER : Math.floor(at / 0.7) % 2;
+  $("prince").style.backgroundPosition = `${-frame * PF * PSCALE}px 0`;
+  const rewind = takeRun;
+  let sands = "";
+  let tint = 0;
+  if (rewind) {
+    const p = (at - rewind.t) / (REWIND + 0.4);
+    tint = Math.sin(Math.PI * clamp(p)) * 0.9;
+    for (let i = 0; i < 46; i++) {
+      const a = (i * 137.5) * Math.PI / 180, r0 = 60 + (i * 53) % 380;
+      const spin = -p * 7 + a;                     // the sands run backwards
+      const r = r0 * (1 - 0.35 * p);
+      const x = 380 + Math.cos(spin) * r, y = 170 + Math.sin(spin) * r * 0.42;
+      sands += `<i style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;opacity:${(tint * (0.5 + (i % 3) * 0.25)).toFixed(2)}"></i>`;
+    }
+  }
+  $("sands").innerHTML = sands;
+  $("tint").style.opacity = tint.toFixed(3);
+
+  // Who's talking, and the words so far.
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= at) beat = b;
+  const who = TL.short.cast[beat.who];
+  const [fx, fy, fw, fh] = who.face;
+  const s = 172 / fw;
+  const face = $("face").style;
+  face.backgroundImage = `url(${TL.cast[beat.who].sprite})`;
+  const img = SIZES[beat.who];
+  face.backgroundSize = `${img[0] * s}px ${img[1] * s}px`;
+  face.backgroundPosition = `${-fx * s}px ${-fy * s}px`;
+  $("name").textContent = TL.cast[beat.who].name;
+  let sentence = beat.sentences[0];
+  for (const x of beat.sentences) if (x.start <= at) sentence = x;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  // A line that is a command is captioned in the console's font, so -- and ~ read as they're typed.
+  $("words").className = sentence.words[0].text === "git" ? "code" : "";
+  $("words").innerHTML = "<div>" + sentence.words.map((w, i) =>
+    `<span class="w ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}${/[0-9a-f]{7}|\d|~|--|@\{/.test(w.text) ? " mono-w" : ""}">${esc(w.text)}</span>`).join(" ") + "</div>";
+
+  // The stamp.
+  const st = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 1.7) stamp = a;
+  if (stamp) {
+    const p = at - stamp.t;
+    const sc = p < 0.12 ? 2.2 - 1.2 * (p / 0.12) : 1;
+    const fade = p > 1.45 ? 1 - (p - 1.45) / 0.25 : 1;
+    st.textContent = (stamp.ok ? "✓ " : "✗ ") + stamp.text;
+    st.className = stamp.ok ? "ok" : "bad";
+    st.style.opacity = fade;
+    st.style.left = (stamp.x ?? 488) + "px";
+    st.style.top = (stamp.y ?? 1090) + "px";
+    st.style.fontSize = (stamp.size ?? 72) + "px";
+    st.style.transform = `translate(-50%, -50%) rotate(${stamp.tilt ?? -6}deg) scale(${sc})`;
+  } else st.style.opacity = 0;
+
+  // The end card, and its fade back to the first frame.
+  const endA = TL.actions.find((a) => a.kind === "end");
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.35) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  $("end").style.transform = looping ? "none" : `translateY(${(1 - e) * 60}px)`;
+
+  // For the renderer's check that every stamp tells the truth, from what git
+  // said (short.json, held to the real git by verify.ts):
+  //   tidy: git log is two commits, the princess's and one "Light torches" on
+  //         top of it, and that commit holds both torches as they are.
+  const tidy = shown.log.length === 2 && /^[0-9a-f]{7} \(HEAD -> main\) Light torches$/.test(shown.log[0])
+    && shown.head.left === shown.left && shown.head.right === shown.right && litL && litR;
+
+  // Every line of text inside its panel, or the frame isn't drawn.
+  const over = [];
+  for (const el of [$("cmd"), $("out"), $("log"), $("title").querySelector(".big"), $("title").querySelector(".small")]) {
+    if (el.scrollWidth > el.clientWidth + 1) over.push(el.id || el.className);
+  }
+  for (const el of [$("ledger"), $("console")]) if (el.scrollHeight > el.clientHeight + 1) over.push(el.id);
+  const w = $("words");
+  if (w.scrollHeight > w.clientHeight + 1 || w.scrollWidth > w.clientWidth + 1) over.push("words");
+  const rl = $("roomlabel").getBoundingClientRect(), fl = $("file").getBoundingClientRect();
+  if (rl.right + 12 > fl.left) over.push("roomlabel");
+  for (const el of [$("console"), $("ledger"), $("room"), $("talk")]) if (el.getBoundingClientRect().right > 940) over.push(el.id);
+  if (over.length) throw new Error(`text past its panel at ${t.toFixed(2)} s: ${over.join(", ")}`);
+
+  // A stamp never covers code, console or label text, and stays left of YouTube's buttons.
+  if (stamp && at - stamp.t >= 0.12) {   // once it has landed (it pops in from twice its size)
+    const sb = st.getBoundingClientRect();
+    if (sb.right > 940) throw new Error(`stamp past x = 940 at ${t.toFixed(2)} s`);
+    const texts = [...$("log").children, $("cmd"), ...$("out").children, $("roomlabel"), $("file"), ...$("ledger").querySelectorAll(".head span")];
+    for (const el of texts) {
+      const rg = document.createRange(); rg.selectNodeContents(el);
+      const b = rg.getBoundingClientRect();
+      if (b.width && b.left < sb.right && sb.left < b.right && b.top < sb.bottom && sb.top < b.bottom)
+        throw new Error(`stamp "${st.textContent}" covers "${el.textContent}" at ${t.toFixed(2)} s`);
+    }
+  }
+  return { step: done.step, left: shown.left, right: shown.right, tidy };
+}
+
+// The sheets' sizes, for cropping a face out of them.
+const SIZES = { prince: [1152, 64], narrator: [1152, 64], princess: [48, 72], vizier: [96, 80] };
+</script>
+</body>
+</html>

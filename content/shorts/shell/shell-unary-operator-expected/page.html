@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: unary operator expected</title>
+<!--
+  One frame of the Short, drawn by `render(t)` from the timeline that
+  content/shorts/render.ts works out. Everything shown comes from short.json
+  (timeline.short): pass.sh in the version on screen, the lines typed in the
+  terminal, what each printed, the words `[` was handed and what it exited
+  (the "WHAT [ GETS" panel), all of which verify.ts holds to the real bash
+  byte for byte. render(t) returns what the stamps claim: `testOk` (the last
+  run on screen has printed in full, and none of it is bash's "unary operator
+  expected"), worked out from the printed lines themselves.
+
+  Captions are Libre Franklin (Pixelify misreads B, C and G), with code
+  words on a VT323 chip. The echoes say "Plate up!" and "Not yet.", with no
+  capital O for VT323 to turn into a zero.
+
+  Every stamp gets the empty bottom right of the terminal to itself, and
+  render(t) throws if it ever overlaps any text, or if any text leaves its
+  panel or passes x = 940.
+-->
+<style>
+  @font-face { font-family: "Bebas"; src: url("../../../../games/shell/assets/fonts/BebasNeue.ttf"); }
+  @font-face { font-family: "Franklin"; src: url("../../../../games/curb/assets/fonts/LibreFranklin.ttf"); font-weight: 100 900; }
+  @font-face { font-family: "VT323"; src: url("../../../../games/shell/assets/fonts/VT323.ttf"); }
+  :root {
+    --ink: #1a1c21; --paper: #f2f0e6; --paper-dark: #d4d1c4; --paper-line: #9ea19c;
+    --steel: #404a57; --steel-dark: #1c2129; --steel-light: #808f9e;
+    --lamp: #f59e2e; --lamp-light: #ffd16b; --red: #c22b21; --red-light: #f76b54;
+    --green: #21784d; --green-light: #78de91; --cream: #f7f2e0; --dim: #787d85;
+    --term: #0a0f12; --term-text: #d1edd6; --term-dim: #6b8578;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { position: relative; font-family: "Franklin", sans-serif; color: var(--cream); }
+  .layer { position: absolute; inset: 0; }
+  .pixel { image-rendering: pixelated; }
+  #bg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-50%); }
+  #shade { background: linear-gradient(180deg, rgba(10, 12, 16, .8) 0%, rgba(10, 12, 16, .62) 40%, rgba(10, 12, 16, .86) 100%); }
+  .code, .c { font-family: "VT323"; }
+  /* $order marked with a block behind it: red bare, green in quotes. */
+  .vbad { background: var(--red); color: #fff; }
+  .vgood { background: var(--green); color: #fff; }
+
+  /* The hook: on screen from the first frame. */
+  #title { position: absolute; left: 20px; width: 900px; top: 30px; text-align: center; font-family: "Bebas";
+           text-shadow: 0 6px 0 rgba(0, 0, 0, .6); line-height: .9; }
+  #title .small { font-size: 88px; color: var(--cream); letter-spacing: 1px; white-space: nowrap; display: inline-block; }
+  #title .code { display: inline-block; font-size: 76px; line-height: 78px; color: #fff; white-space: pre;
+                 background: rgba(10, 15, 18, .92); border: 5px solid #000; padding: 4px 26px 6px; margin-top: 10px; text-shadow: none; }
+  #title .site { font-family: "Franklin"; font-weight: 700; font-size: 28px; color: var(--lamp-light); margin-top: 8px; line-height: 1.2; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
+
+  .panel { position: absolute; border: 4px solid #000; box-shadow: 0 10px 0 rgba(0, 0, 0, .45); overflow: hidden; }
+  .panel .head { height: 46px; line-height: 48px; padding: 0 16px; display: flex; justify-content: space-between; }
+  .panel .head .bb { font-family: "Bebas"; font-size: 38px; letter-spacing: 1px; }
+  .panel .head .bb .c { font-size: 40px; }
+  .panel .head .note { font-family: "Franklin"; font-weight: 600; font-size: 22px; }
+
+  /* The script, every line of it. */
+  #file { left: 36px; top: 272px; width: 906px; height: 318px; background: var(--paper); color: var(--ink); }
+  #file .head { background: var(--paper-dark); border-bottom: 3px solid #000; }
+  #file .head .bb .c { font-size: 44px; }
+  #file .head .note { color: var(--steel); }
+  #lines { position: absolute; left: 0; right: 0; top: 49px; bottom: 0; padding: 8px 16px; font-family: "VT323"; font-size: 46px; line-height: 42px; }
+  #lines > div { white-space: pre; }
+  #lines .ln { display: inline-block; width: 46px; color: var(--steel-light); }
+  #lines .row.else { background: var(--lamp-light); }
+  #lines .row.key { background: transparent; }
+  #lines .flash { outline: 6px solid var(--lamp); }
+
+  /* What [ gets, with order empty, and what it exits. */
+  #sees { left: 36px; top: 608px; width: 906px; height: 162px; background: rgba(10, 15, 18, .94); }
+  #sees .head { background: var(--steel-dark); color: var(--lamp-light); }
+  #sees .head .note { color: var(--steel-light); }
+  #sees .body { position: absolute; left: 16px; right: 16px; top: 56px; height: 94px; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+  #sees .test { font-family: "VT323"; font-size: 50px; color: #fff; }
+  #sees .arrow { font-family: "Franklin"; font-weight: 800; font-size: 44px; color: var(--steel-light); }
+  #chips { display: flex; gap: 8px; }
+  .chip { font-family: "VT323"; font-size: 54px; line-height: 60px; height: 72px; min-width: 52px; padding: 2px 10px; border: 4px solid #000; white-space: pre; transform-origin: 50% 50%; }
+  .chip.bad { background: var(--red); color: #fff; }
+  .chip.good { background: var(--green); color: #fff; }
+  .chip.empty { border-style: dashed; border-color: #fff; }
+  #sees .exit { margin-left: auto; font-family: "Bebas"; font-size: 44px; line-height: 64px; height: 72px; padding: 2px 10px 0; border: 4px solid #000; letter-spacing: 1px; }
+  #sees .exit .c { font-size: 56px; }
+  #sees .exit.bad { background: var(--red); color: #fff; }
+  #sees .exit.good { background: var(--green); color: #fff; }
+
+  /* The terminal: what bash printed. */
+  #term { left: 36px; top: 788px; width: 906px; height: 536px; background: var(--term); }
+  #term .head { background: var(--steel); color: var(--cream); }
+  #term .head .bb { font-size: 34px; }
+  #term .head .note { color: var(--green-light); }
+  #screen { position: absolute; left: 0; right: 0; top: 46px; bottom: 0; padding: 10px 18px; font-family: "VT323"; font-size: 44px; line-height: 46px; color: var(--term-text); }
+  #screen > div { white-space: pre; margin-bottom: 6px; }
+  #screen .prompt { color: var(--lamp); }
+  #screen .cmd { color: #fff; }
+  #screen .cursor { display: inline-block; width: 20px; height: 40px; background: var(--term-text); vertical-align: -6px; }
+  #screen .err { background: var(--red); color: #fff; }
+  #screen .out { color: #fff; }
+
+  #stamp { position: absolute; font-family: "Bebas"; font-size: 84px; line-height: 84px; padding: 10px 30px 2px;
+           border: 10px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(247, 242, 224, .96); }
+  #stamp .mk { font-family: "Franklin"; font-weight: 900; font-size: 64px; margin-right: 14px; }
+  #stamp.ok { color: var(--green); border-color: var(--green); }
+  #stamp.bad { color: var(--red); border-color: var(--red); }
+
+  #talk { left: 36px; top: 1384px; width: 906px; height: 204px; background: rgba(28, 33, 41, .95); overflow: visible; }
+  #face { position: absolute; left: 12px; top: 12px; width: 172px; height: 172px; background: var(--steel); overflow: hidden; }
+  #face img { width: 172px; height: 172px; }
+  #name { position: absolute; left: -4px; top: -46px; height: 42px; line-height: 44px; padding: 0 14px; background: var(--lamp); color: var(--ink);
+          font-family: "Bebas"; font-size: 36px; letter-spacing: 1px; border: 4px solid #000; border-bottom: none; }
+  #words { position: absolute; left: 204px; top: 10px; right: 16px; bottom: 10px; display: flex; align-items: center;
+           font-family: "Franklin"; font-weight: 700; font-size: 42px; line-height: 56px; color: #fff; }
+  #words .c { font-size: 56px; line-height: 50px; color: var(--green-light); background: rgba(5, 8, 10, .95); padding: 0 8px; border-radius: 4px; display: inline-block; font-weight: 400; }
+  #words .w.now, #words .w.now .c { color: var(--lamp-light); }
+  #words .w.later { visibility: hidden; }
+
+  #end { opacity: 0; }
+  #endbg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-26%); }
+  #endshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 12, 16, .25) 0%, rgba(10, 12, 16, .55) 45%, rgba(10, 12, 16, .9) 100%); }
+  #endtext { position: absolute; left: 20px; width: 900px; top: 300px; text-align: center; font-family: "Bebas";
+             text-shadow: 0 8px 0 rgba(0, 0, 0, .6); line-height: .9; }
+  #endtext .yes { font-size: 240px; color: var(--lamp); }
+  #endtext .line { font-family: "VT323"; font-size: 64px; color: #fff; background: rgba(10, 15, 18, .92); display: inline-block;
+                   padding: 10px 26px; margin-top: 26px; text-shadow: none; border: 4px solid #000; white-space: pre; line-height: 1.15; text-align: left; }
+  #endtext .tag { font-family: "Franklin"; font-weight: 700; font-size: 42px; line-height: 58px; margin: 36px auto 0; width: 860px;
+                  background: rgba(28, 33, 41, .88); padding: 18px 20px; text-shadow: none; color: var(--cream); }
+  #endtext .url { display: inline-block; font-family: "Franklin"; font-weight: 800; font-size: 56px; color: var(--ink); background: var(--lamp);
+                  padding: 14px 34px; margin-top: 36px; text-shadow: none; border: 5px solid #000; line-height: 1.2; }
+</style>
+</head>
+<body>
+  <img id="bg" class="pixel" alt="">
+  <div id="shade" class="layer"></div>
+
+  <div id="title"><div class="small">UNARY OPERATOR EXPECTED?</div><br><div class="code"></div><div class="site"></div></div>
+
+  <div id="file" class="panel"><div class="head"><span class="bb"></span><span class="note">the script</span></div><div id="lines"></div></div>
+
+  <div id="sees" class="panel"><div class="head"><span class="bb">WHAT <span class="c">[</span> GETS, WITH ORDER EMPTY</span><span class="note">real bash</span></div><div class="body"></div></div>
+
+  <div id="term" class="panel"><div class="head"><span class="bb">TERMINAL</span><span class="note">real bash output</span></div><div id="screen"></div></div>
+
+  <div id="talk" class="panel"><div id="name"></div><div id="face"><img class="pixel" alt=""></div><div id="words"></div></div>
+
+  <div id="stamp"></div>
+
+  <div id="end" class="layer">
+    <img id="endbg" class="pixel" alt="">
+    <div id="endshade"></div>
+    <div id="endtext">
+      <div class="yes">YES, SHELL!</div>
+      <div class="line"></div>
+      <div class="tag"></div>
+      <div class="url"></div>
+    </div>
+  </div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LOOP = 0.4;          // the last moments fade back to the first frame, so the Short loops
+const PRINT = 0.06;        // seconds between one printed line and the next
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+// A line of shell, with $order marked: red when it's bare, green inside quotes.
+const code = (s, mark) => {
+  const e = esc(s);
+  if (!mark) return e;
+  // Inside [[ ]] bash never splits $order, so it isn't marked as a trap there.
+  if (s.includes("[[")) return e.replace(/\$order/g, '<span class="vgood">$order</span>');
+  return e.replace(/"\$order"|\$order/g, (m) => `<span class="${m.startsWith('"') ? "vgood" : "vbad"}">${m}</span>`);
+};
+
+let TL = null, S = null, CODE = new Set();
+
+function setup(tl) {
+  TL = tl; S = tl.short;
+  CODE = new Set(S.codeWords);
+  $("bg").src = tl.background;
+  $("endbg").src = tl.endBackground;
+  $("title").querySelector(".site").textContent = tl.url;
+  $("title").querySelector(".code").innerHTML = code(S.sees.trap.test, true);
+  $("file").querySelector(".bb").innerHTML = `<span class="c">${esc(S.script)}</span>`;
+  $("end").querySelector(".tag").textContent = tl.tagline;
+  $("end").querySelector(".url").textContent = tl.url;
+  $("end").querySelector(".line").innerHTML = S.endLines.map((c) => code(c, true)).join("\n");
+  return Promise.all([document.fonts.load('50px "VT323"'), document.fonts.load('700 46px "Franklin"'), document.fonts.load('900 64px "Franklin"'),
+                      document.fonts.load('600 22px "Franklin"'), document.fonts.load('800 56px "Franklin"'), document.fonts.load('100px "Bebas"'), document.fonts.ready])
+    .then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
+}
+
+// The state of the kitchen at time `at`.
+function stateAt(at) {
+  const s = { version: "trap", editAt: -99, typed: -1, typeStart: -1, typeDur: 0, hist: [], sees: null, seesAt: -99, elseAt: -1 };
+  for (const a of TL.actions) {
+    if (a.t > at) break;
+    if (a.kind === "edit") { s.version = a.version; s.editAt = a.t; s.elseAt = -1; }
+    if (a.kind === "type") { s.typed = a.step; s.typeStart = a.t; s.typeDur = a.dur ?? 0.8; }
+    if (a.kind === "run") { s.hist.push({ step: a.step, at: a.t }); s.typed = -1; s.typeStart = -1; }
+    if (a.kind === "sees") { s.sees = a.version; s.seesAt = a.t; }
+    if (a.kind === "else") s.elseAt = a.t;
+  }
+  return s;
+}
+
+const overlap = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+const inside = (el, box, what, at) => {
+  const r = el.getBoundingClientRect();
+  if (r.right > box.right - 4 || r.left < box.left || r.bottom > box.bottom - 2 || r.right > 940) throw new Error(`${what} "${el.textContent}" leaves its panel at ${at.toFixed(2)} s`);
+};
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+  const s = stateAt(at);
+  const blink = Math.floor(at * 2.5) % 2 === 0;
+
+  // The script, in the version on screen; line 2 at full strength, the else marked once Dev says so.
+  const lines = S.versions[s.version];
+  const flash = at - s.editAt < 0.6;
+  $("lines").innerHTML = lines.map((l, i) => {
+    const cls = s.elseAt >= 0 && (i === 3 || i === 4) ? "row else" : "row";
+    const body = i === 1 ? `<span class="${flash ? "flash" : ""}">${code(l, true)}</span>` : esc(l);
+    return `<div><span class="${cls}"><span class="ln">${i + 1}</span>${body}</span></div>`;
+  }).join("");
+
+  // What [ gets: the test, its words as chips, and its exit status.
+  const sees = $("sees");
+  if (s.sees) {
+    const x = S.sees[s.sees];
+    const good = s.sees === "fixed";
+    const k = ease((at - s.seesAt) / 0.2);
+    sees.style.opacity = 1;
+    sees.querySelector(".body").innerHTML =
+      `<span class="test">${code(x.test, true)}</span><span class="arrow">→</span>` +
+      `<div id="chips">${x.words.map((w) => `<div class="chip ${good ? "good" : "bad"}${w === "" ? " empty" : ""}">${esc(w)}</div>`).join("")}</div>` +
+      `<span class="exit ${good ? "good" : "bad"}">EXIT <span class="c">${x.status}</span></span>`;
+    for (const el of sees.querySelectorAll(".chip, .exit")) { el.style.opacity = k; el.style.transform = `scale(${0.7 + 0.3 * k})`; }
+  } else sees.style.opacity = 0;
+
+  // The terminal: every line run so far, what it printed, and the line being typed.
+  const rows = [];
+  let lastOut = null;
+  for (const h of s.hist) {
+    const step = S.steps[h.step];
+    rows.push(`<span class="prompt">$ </span><span class="cmd">${esc(step.cmd)}</span>`);
+    const n = Math.min(step.screen.length, Math.floor((at - h.at) / PRINT) + 1);
+    for (const l of step.screen.slice(0, n))
+      rows.push(l.endsWith("unary operator expected") ? `<span class="err">${esc(l)}</span>` : `<span class="out">${esc(l)}</span>`);
+    lastOut = n === step.screen.length ? step.screen : null;
+  }
+  if (s.typeStart >= 0) {
+    const k = clamp((at - s.typeStart) / s.typeDur);
+    const cmd = S.steps[s.typed].cmd;
+    rows.push(`<span class="prompt">$ </span><span class="cmd">${esc(cmd.slice(0, Math.ceil(cmd.length * k)))}</span>${k < 1 || blink ? '<span class="cursor"></span>' : ""}`);
+  } else rows.push(`<span class="prompt">$ </span>${blink ? '<span class="cursor"></span>' : ""}`);
+  $("screen").innerHTML = rows.map((r) => `<div><span class="row">${r}</span></div>`).join("");
+
+  // Who's talking, and the words so far; code words in the code font.
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= at) beat = b;
+  $("face").querySelector("img").src = TL.cast[beat.who].sprite;
+  $("name").textContent = TL.cast[beat.who].name;
+  $("name").style.display = TL.cast[beat.who].name ? "" : "none";
+  let sentence = beat.sentences[0];
+  for (const x of beat.sentences) if (x.start <= at) sentence = x;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  const word = (w) => {
+    const m = /^(.*?)([,.!?:]*)$/.exec(w);
+    return CODE.has(m[1]) ? `<span class="c">${esc(m[1])}</span>${esc(m[2])}` : esc(w);
+  };
+  $("words").innerHTML = "<div>" + sentence.words.map((w, i) =>
+    `<span class="w ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${word(w.text)}</span>`).join(" ") + "</div>";
+
+  // Everything inside its panel, and clear of YouTube's buttons.
+  const scr = $("screen"), last = scr.lastElementChild;
+  if (last && last.offsetTop + last.offsetHeight > scr.clientHeight - 4) throw new Error(`terminal overflows at ${at.toFixed(2)} s`);
+  const termBox = $("term").getBoundingClientRect();
+  for (const row of scr.querySelectorAll(".row")) inside(row, termBox, "terminal line", at);
+  const fileBox = $("file").getBoundingClientRect();
+  for (const row of $("lines").querySelectorAll(".row")) inside(row, fileBox, "script line", at);
+  if (s.sees) { const box = sees.getBoundingClientRect(); for (const el of sees.querySelector(".body").children) inside(el, box, "what [ gets", at); }
+  const wd = $("words");
+  if (wd.firstElementChild.offsetHeight > wd.clientHeight || wd.scrollWidth > wd.clientWidth + 1) throw new Error(`caption overflows at ${at.toFixed(2)} s`);
+  for (const el of [$("title").querySelector(".code"), $("title").querySelector(".small")]) {
+    const r = el.getBoundingClientRect();
+    if (r.right > 940 || r.left < 0) throw new Error(`title passes x = 940: ${el.textContent}`);
+  }
+  if ($("title").getBoundingClientRect().bottom > $("file").getBoundingClientRect().top) throw new Error(`the title runs into the script`);
+
+  // The stamp, in a place of its own: never over any text that matters.
+  const st = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 1.7) stamp = a;
+  if (stamp) {
+    const p = at - stamp.t;
+    const k = p < 0.12 ? 2.2 - 1.2 * (p / 0.12) : 1;
+    const fade = p > 1.45 ? 1 - (p - 1.45) / 0.25 : 1;
+    st.innerHTML = `<span class="mk">${stamp.ok ? "✓" : "✗"}</span>${esc(stamp.text)}`;
+    st.className = stamp.ok ? "ok" : "bad";
+    st.style.opacity = fade;
+    st.style.left = stamp.x + "px"; st.style.top = stamp.y + "px";
+    st.style.transform = `translate(-50%, -50%) rotate(-7deg) scale(${k})`;
+    if (p > 0.12) {
+      const r = st.getBoundingClientRect();
+      if (r.right > 940 || r.left < 0) throw new Error(`stamp passes x = 940`);
+      const texts = [...scr.querySelectorAll(".row"), ...(s.sees ? [...sees.querySelector(".body").children] : []), $("name"), $("words").firstElementChild, $("file")];
+      for (const el of texts) if (overlap(r, el.getBoundingClientRect())) throw new Error(`stamp "${stamp.text}" covers "${el.textContent}" at ${at.toFixed(2)} s`);
+    }
+  } else st.style.opacity = 0;
+
+  // The end card, and its fade back to the first frame.
+  const endA = TL.actions.find((a) => a.kind === "end");
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.35) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  $("end").style.transform = looping ? "none" : `translateY(${(1 - e) * 60}px)`;
+  if (e > 0) for (const el of $("endtext").children) {
+    const r = el.getBoundingClientRect();
+    if (r.right > 940 + 1 || r.left < 0) throw new Error(`end card passes x = 940: ${el.textContent}`);
+  }
+
+  // For the renderer's check: has the last run printed in full, with no "unary operator expected" in it?
+  const testOk = !!lastOut && lastOut.length > 0 && !lastOut.some((l) => l.includes("unary operator expected"));
+  return { lastOut, testOk };
+}
+</script>
+</body>
+</html>

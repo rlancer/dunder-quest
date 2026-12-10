@@ -10,7 +10,7 @@ import {
 } from "../data";
 
 // The Dunder Club: who's joined on the site, and the newsletter they get.
-// The newsletter is the blog, mailed: start from a post (site/blog/*.md, built
+// The newsletter is the blog, mailed: start from a post (content/blog/*.md, built
 // into this app, so it lists what was in the repo when this was deployed),
 // send yourself a test, then send it to every member, a batch at a time. Members join at dunderquest.com/club/ (and the home page, Your
 // progress and a game's certificate) with Google or a confirmed email
@@ -28,7 +28,7 @@ const date = (s: number | null) =>
 // Every post on the blog, newest first. A newsletter is one of these, so the
 // editor starts from one rather than from an empty page.
 const POSTS = sortPosts(
-  Object.entries(import.meta.glob<string>("../../../site/blog/*.md", { query: "?raw", import: "default", eager: true }))
+  Object.entries(import.meta.glob<string>("../../../content/blog/*.md", { query: "?raw", import: "default", eager: true }))
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([path, source]) => readPost(path.split("/").pop()!, source)),
 );
@@ -236,7 +236,7 @@ function Composer({ mailing, site, members, testTo, postal, onDone }: {
           <textarea value={body} rows={16} disabled={sending} onChange={(e) => setBody(e.target.value)} />
         </label>
         <p className="hint">
-          The newsletter and the blog are the same writing: add the post to <code>site/blog/</code> first, then pick it here, and what members get is what the blog shows.
+          The newsletter and the blog are the same writing: add the post to <code>content/blog/</code> first, then pick it here, and what members get is what the blog shows.
           It's written the way a post is: a blank line between paragraphs, <code>## </code> for a heading, <code>- </code> for a list, <code>**bold**</code>, <code>*italic*</code>,
           <code>[a link](/grid/)</code>. Links to the site are made whole for the email. The unsubscribe link and the postal address are added at the foot.
         </p>

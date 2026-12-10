@@ -11,19 +11,19 @@ through the YouTube Data API v3, from a terminal: the video, its thumbnail
     mise exec -- python scripts/youtube_upload.py grid-center-a-div --update
 
 Run from the repo root. The name is a game's folder under games/ or a
-Short's under shorts/.
+Short's under content/shorts/<game>/.
 
 A trailer's title, description, tags and playlist are the ones on
 /brand/youtube/: the script builds the site to a scratch folder with bun and
 reads brand/youtube/uploads.json from it (or give --site with a built site).
 The video and thumbnail are the game's trailer/out/ files, named in that
-JSON. A Short's form is the "youtube" block of its shorts/<short>/short.json
+JSON. A Short's form is the "youtube" block of its content/shorts/<game>/<short>/short.json
 (title, description, tags, playlists), and its video is the render,
-shorts/<short>/out/<short>.mp4; the script checks it's vertical and three
+content/shorts/<game>/<short>/out/<short>.mp4; the script checks it's vertical and three
 minutes or less, so YouTube makes it a Short. A Short has no thumbnail of
 its own. --video and --thumbnail point elsewhere.
 
-A Short is held to the checklist in shorts/README.md before anything is
+A Short is held to the checklist in content/shorts/README.md before anything is
 sent (the link to its game in the description, a hashtag, the Shorts
 playlist...), goes up public (Rob, 10 December 2026: Shorts are public by
 default), and its video ID and the day it went public are written back into
@@ -79,9 +79,11 @@ TRAILERS_PLAYLIST = "Trailers"
 
 
 def load_short(name: str) -> dict | None:
-    path = ROOT / "shorts" / name / "short.json"
-    if not path.is_file():
+    # A Short's folder is content/shorts/<game>/<name>/, whichever game it's under.
+    found = sorted((ROOT / "content" / "shorts").glob(f"*/{name}/short.json"))
+    if not found:
         return None
+    path = found[0]
     data = json.loads(path.read_text(encoding="utf-8"))
     yt = data.get("youtube")
     if not yt:
@@ -92,14 +94,14 @@ def load_short(name: str) -> dict | None:
     return {
         "kind": "Short", "name": name, "title": yt["title"], "description": yt["description"],
         "tags": yt["tags"], "playlists": yt["playlists"], "video": yt.get("video", ""),
-        "master": f"shorts/{name}/out/{name}.mp4", "thumbnail": None, "path": path,
+        "master": f"{path.parent.relative_to(ROOT).as_posix()}/out/{name}.mp4", "thumbnail": None, "path": path,
         "category": str(yt.get("category", CATEGORY_EDUCATION)), "url": data.get("url", ""),
-        "next": "add {vid} to the table in shorts/README.md (its short.json has it already).",
+        "next": "add {vid} to the table in content/shorts/README.md (its short.json has it already).",
     }
 
 
 def check_short(form: dict) -> list[str]:
-    """The upload half of the checklist in shorts/README.md."""
+    """The upload half of the checklist in content/shorts/README.md."""
     problems = []
     url = form["url"].removeprefix("https://").rstrip("/")
     if not url:
@@ -157,7 +159,7 @@ def load_form(game: str, site: str | None) -> dict:
         path = out / "brand" / "youtube" / "uploads.json"
     forms = json.loads(path.read_text(encoding="utf-8"))
     if game not in forms:
-        shorts = sorted(p.parent.name for p in (ROOT / "shorts").glob("*/short.json"))
+        shorts = sorted(p.parent.name for p in (ROOT / "content" / "shorts").glob("*/*/short.json"))
         sys.exit(f"No upload form for {game!r}. Games: {', '.join(forms)}. Shorts: {', '.join(shorts)}")
     form = dict(forms[game])
     form.update(kind="trailer", playlists=[TRAILERS_PLAYLIST, form["playlist"]], category=CATEGORY_GAMING,
@@ -350,7 +352,7 @@ def change_existing(form: dict, args) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("name", help="a game's folder under games/ (its trailer), e.g. who, "
-                    "or a Short's under shorts/, e.g. grid-center-a-div")
+                    "or a Short's under content/shorts/<game>/, e.g. grid-center-a-div")
     ap.add_argument("--site", help="a site already built with bun site/build.ts")
     ap.add_argument("--video", help="the video file (default: a trailer's 4K master named on "
                     "/brand/youtube/, a Short's render in its out/)")
@@ -373,7 +375,7 @@ def main() -> None:
     if short:
         problems = check_short(form)
         if problems:
-            sys.exit("The Short isn't ready (shorts/README.md has the checklist):\n  - " + "\n  - ".join(problems))
+            sys.exit("The Short isn't ready (content/shorts/README.md has the checklist):\n  - " + "\n  - ".join(problems))
     if args.publish or args.update:
         if not form["video"]:
             sys.exit(f"{form['name']} has no video ID yet: upload it first.")
@@ -386,7 +388,7 @@ def main() -> None:
     thumb = Path(args.thumbnail) if args.thumbnail else (ROOT / form["thumbnail"] if form["thumbnail"] else None)
     for f in (video, thumb):
         if f and not f.is_file():
-            hint = f" (render it: bun shorts/render.ts {args.name})" if short and f == video else ""
+            hint = f" (render it: bun content/shorts/render.ts {args.name})" if short and f == video else ""
             sys.exit(f"Missing {f}{hint}")
     if thumb and thumb.stat().st_size > 2 * 1024 * 1024:
         sys.exit(f"{thumb} is over YouTube's 2 MB thumbnail limit")

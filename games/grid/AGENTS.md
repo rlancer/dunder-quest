@@ -10,7 +10,7 @@ Read the root [AGENTS.md](../../AGENTS.md) first: how to finish a change (PR, au
 | Page | `/grid/` |
 | Game | `/grid/play/` |
 | Checks | `bash games/grid/tests/check.sh` (CI's `check (grid)`) |
-| Shorts | `shorts/grid-*` |
+| Shorts | `content/shorts/grid/` (named `grid-*`) |
 
 ## What it is, and its rules
 

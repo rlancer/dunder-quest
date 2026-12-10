@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: 301 vs 308</title>
+<!--
+  One frame of the Short, drawn by `render(t)` from the timeline that
+  content/shorts/render.ts works out (window.TL), in A Game About Nothing's look:
+  Kasimir's sign (the Bun.serve route at the old window), Lenny's fetch call
+  on a notepad, the trip the request took (the old address's answer, what
+  reached the new one and the body it carried) on a paper slip, what fetch
+  gave back on a monitor's dark glass and, while Stu explains, the Rimshot's
+  stage.
+
+  The sign, the code, the trip and every response come from short.json,
+  which verify.ts holds to a real Bun.serve server (the sign's line as its
+  routes, in front of the game's broth counter): the code is run text for
+  text by fetch in a real Chromium (and by Node's and Bun's), and the server
+  writes down what it got. render(t) reads back what it actually put on
+  screen and returns `turned` and `kept` for the stamps: a stamp is only true
+  if the sign, the code, the trip and the response on screen are the ones
+  that were run and came back, and they say what the stamp says (a 301 on
+  the sign, a POST with a body in the code, a GET with no body reaching
+  /orders and fetch resolving 200, redirected, with Lenny's order nowhere in
+  the list; then, right after that, a 308 on the sign, the same code, a POST
+  with the same body reaching /orders and a 201, redirected, with the order
+  made). It throws if any text reaches past its panel's inner edge or
+  x = 940, or if the stamp covers any text of the sign, the code, the trip or
+  the response.
+-->
+<style>
+  /* No ligatures: Pixelify draws "fi" and "fl" as one glyph that reads as "A". */
+  * { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
+  @font-face { font-family: "Righteous"; src: url("../../../../games/nothing/assets/fonts/Righteous.ttf"); }
+  @font-face { font-family: "Pixelify"; src: url("../../../../games/nothing/assets/fonts/PixelifySans.ttf"); font-weight: 400 700; }
+  @font-face { font-family: "VT323"; src: url("../../../../games/nothing/assets/fonts/VT323.ttf"); }
+  :root {
+    --ink: #1c1421; --paper: #f7f0db; --paper-dark: #dbd1b8; --paper-line: #a89c8c;
+    --plum: #3d2b4d; --plum-dark: #21172b; --plum-light: #856999;
+    --mustard: #e8b03a; --mustard-light: #ffd980; --teal: #218080; --teal-light: #80dbd1;
+    --brick: #b5452e; --brick-light: #f28061; --green: #33854d; --green-light: #80e094;
+    --blue: #33529e; --cream: #fcf5e3; --dim: #7a7080; --glass: #120d1a; --glass-text: #e0dbf2; --glass-dim: #807594;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { position: relative; font-family: "Righteous", sans-serif; color: var(--cream); }
+  .layer { position: absolute; inset: 0; }
+  .pixel { image-rendering: pixelated; }
+  .bg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-50%); }
+  #shade { background: linear-gradient(180deg, rgba(13, 9, 17, .8) 0%, rgba(13, 9, 17, .5) 30%, rgba(13, 9, 17, .6) 60%, rgba(13, 9, 17, .85) 100%); }
+
+  /* The hook: on screen from the first frame to the last. */
+  #title { position: absolute; left: 36px; width: 884px; top: 26px; text-align: center; font-family: "Righteous"; text-shadow: 0 7px 0 rgba(0, 0, 0, .6); line-height: 1; }
+  #title .big { display: inline-block; white-space: nowrap; color: var(--mustard); }
+  #title .big .num { font-family: "VT323"; font-size: 160px; letter-spacing: 4px; }
+  #title .big .vs { font-family: "Righteous"; font-size: 72px; color: var(--cream); margin: 0 26px; position: relative; top: -14px; }
+  #title .big .num.good { color: var(--green-light); }
+  /* Every number and code word is drawn in the code font: Pixelify's 5 reads as S. */
+  .code { font-family: "VT323"; }
+  #title .small { font-size: 58px; color: var(--cream); margin-top: -4px; }
+  #title .small .code { font-size: 70px; color: var(--mustard-light); }
+  #title .site { font-family: "Righteous"; font-size: 28px; color: var(--mustard-light); margin-top: 12px; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
+
+  .panel { position: absolute; left: 36px; width: 884px; border: 4px solid var(--plum-dark); box-shadow: 0 10px 0 rgba(0, 0, 0, .45); }
+  .panel .head { height: 50px; line-height: 54px; padding: 0 18px; font-family: "Righteous"; font-size: 28px; letter-spacing: 1px; display: flex; justify-content: space-between; color: var(--cream); }
+  .panel .head .r { font-size: 24px; opacity: .85; letter-spacing: 0; }
+  .lines { padding: 8px 22px 10px; font-family: "VT323"; line-height: 48px; white-space: pre; }
+  .lines .l { height: 48px; position: relative; }
+  .lines .l > span { position: relative; }
+  /* A mark is a block behind the text, never a line under it. */
+  .lines .l .hi { position: absolute; left: -10px; top: 2px; bottom: 2px; background: var(--mustard-light); }
+  .lines .n { position: relative; }
+  .lines .n .nb { position: absolute; left: -6px; right: -6px; top: 4px; bottom: 4px; background: var(--mustard-light); z-index: -1; }
+
+  #sign { background: var(--paper); border-color: var(--paper-line); }
+  #sign .head { background: var(--mustard); color: var(--ink); }
+  #sign .lines { color: var(--ink); }
+  #sign .lines span.l1 { position: relative; z-index: 0; }
+  #sign .stat { color: var(--brick); }
+  #sign .stat.good { color: var(--green); }
+
+  #code { background: var(--paper); border-color: var(--paper-line); }
+  #code .head { background: var(--plum); }
+  #code .lines { color: var(--ink); }
+  .str { color: var(--brick); }
+  .kw { color: var(--blue); }
+
+  #trip { background: var(--paper-dark); border-color: var(--paper-line); }
+  #trip .head { background: var(--brick); }
+  #trip .lines { color: var(--ink); }
+  #trip .lines .l .hi { background: var(--mustard-light); }
+  #trip .bad { color: var(--brick); }
+  #trip .good { color: var(--green); }
+  #trip .wait { color: var(--dim); }
+
+  #resp { background: var(--glass); }
+  #resp .head { background: var(--teal); }
+  #resp .lines { color: var(--glass-text); }
+  #resp .lines .l .hi { background: rgba(255, 217, 128, .3); }
+  #resp .ok { color: var(--green-light); }
+  #resp .bad { color: var(--brick-light); }
+  #resp .hdr { color: var(--teal-light); }
+  #resp .wait { color: var(--glass-dim); }
+
+  #stamp { position: absolute; left: 0; top: 0; font-family: "Righteous"; font-size: 46px; line-height: 54px; padding: 0 18px 2px; border: 8px solid;
+           border-radius: 16px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(252, 245, 227, .97); }
+  /* The stamp has a place of its own: the strip between the response and the
+     talk box, which holds no text. render(t) throws if it ever covers a
+     letter of the sign, the code, the trip or the response. */
+  #stamp .code { font-size: 64px; line-height: 40px; position: relative; top: 4px; }
+  #stamp.good { color: var(--green); border-color: var(--green); }
+  #stamp.bad { color: var(--brick); border-color: var(--brick); }
+
+  #talk { left: 36px; top: 1366px; width: 884px; height: 212px; background: rgba(33, 23, 43, .95); border-color: #000; }
+  #face { position: absolute; left: 14px; top: 16px; width: 172px; height: 172px; background: var(--plum); }
+  #face img { width: 172px; height: 172px; }
+  #name { position: absolute; left: 0; top: -46px; height: 42px; line-height: 46px; padding: 0 14px; background: var(--mustard); color: var(--ink);
+          font-family: "Righteous"; font-size: 28px; border: 4px solid #000; border-bottom: none; white-space: nowrap; }
+  #words { position: absolute; left: 206px; top: 12px; right: 18px; bottom: 12px; display: flex; align-items: center;
+           font-family: "Righteous"; font-size: 48px; line-height: 58px; color: #fff; }
+  #words .w.now { color: var(--mustard-light); }
+  #words .w.later { visibility: hidden; }
+  /* Code words and numbers in captions: the code font, a size up, on a chip. */
+  #words .w.code { font-family: "VT323"; font-size: 62px; background: rgba(252, 245, 227, .16); padding: 0 8px; border-radius: 6px; }
+
+  #end { opacity: 0; }
+  #endbg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-38%); }
+  #endshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13, 9, 17, .25) 0%, rgba(13, 9, 17, .6) 45%, rgba(13, 9, 17, .9) 100%); }
+  #endtext { position: absolute; left: 0; right: 0; top: 290px; text-align: center; font-family: "Righteous"; text-shadow: 0 8px 0 rgba(0, 0, 0, .6); line-height: 1; }
+  #endtext .a { font-size: 104px; color: var(--cream); }
+  #endtext .game { font-size: 196px; color: var(--mustard); margin-top: 10px; }
+  #endtext .tag { font-family: "Righteous"; font-size: 44px; line-height: 62px; margin: 54px auto 0; width: 840px; color: var(--cream);
+                  background: rgba(33, 23, 43, .88); padding: 18px 20px; text-shadow: none; }
+  #endtext .url { display: inline-block; font-family: "Righteous"; font-size: 58px; color: var(--ink); background: var(--mustard);
+                  padding: 14px 34px; margin-top: 40px; text-shadow: none; border: 5px solid #000; }
+</style>
+</head>
+<body>
+  <img id="bg" class="bg pixel" alt="">
+  <img id="stagebg" class="bg pixel" alt="" style="opacity:0">
+  <div id="shade" class="layer"></div>
+
+  <div id="title"><div class="big"><span class="num">301</span><span class="vs">vs</span><span class="num good">308</span></div><div class="small">Why is my <span class="code">POST</span> a <span class="code">GET</span>?</div><div class="site"></div></div>
+
+  <div id="sign" class="panel"><div class="head"><span>KASIMIR'S OLD WINDOW</span><span class="r">a Bun.serve route</span></div><div class="lines" id="signlines"></div></div>
+  <div id="code" class="panel"><div class="head"><span>LENNY'S CODE</span><span class="r">fetch, in a browser</span></div><div class="lines" id="codelines"></div></div>
+  <div id="trip" class="panel"><div class="head"><span>THE TRIP</span><span class="r">what reached the counter</span></div><div class="lines" id="triplines"></div></div>
+  <div id="resp" class="panel"><div class="head"><span>WHAT FETCH GAVE BACK</span><span class="r" id="host"></span></div><div class="lines" id="resplines"></div></div>
+
+  <div id="talk" class="panel"><div id="name"></div><div id="face"><img class="pixel" alt=""></div><div id="words"></div></div>
+
+  <div id="stamp"></div>
+
+  <div id="end" class="layer">
+    <img id="endbg" class="pixel" alt="">
+    <div id="endshade"></div>
+    <div id="endtext">
+      <div class="a">A GAME ABOUT</div><div class="game">NOTHING</div>
+      <div class="tag"></div>
+      <div class="url"></div>
+    </div>
+  </div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LOOP = 0.4;             // the last moments fade back to the first frame, so the Short loops
+const GLOW = 1.4;             // how long a changed number stays lit
+const OVER = 0.35;            // the request going over the counter, before the answer comes back
+const TYPE = 0.08;            // a line of the answer
+const STAMP = 2.2;            // how long a stamp stays up
+const TOP = 300;              // the first panel
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+let TL = null, SH = null;
+function setup(tl) {
+  TL = tl; SH = tl.short;
+  $("bg").src = tl.background;
+  $("stagebg").src = new URL("../../../../" + SH.stageBackground, location.href).href;
+  $("endbg").src = tl.endBackground;
+  $("title").querySelector(".site").textContent = tl.url;
+  $("end").querySelector(".tag").textContent = tl.tagline;
+  $("end").querySelector(".url").textContent = tl.url;
+  $("host").textContent = SH.place;
+  return Promise.all(["48px VT323", "50px VT323", "62px VT323", "64px VT323", "70px VT323", "160px VT323", "46px Righteous", "48px Righteous", "58px Righteous", "72px Righteous", "44px Righteous", "28px Righteous"].map((f) => document.fonts.load(f))).then(() => document.fonts.ready).then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
+}
+
+// The sign at time `at` (its status swapped when Stu says so), when it last
+// changed, and the last send.
+function stateAt(at) {
+  let sign = SH.sign, changed = -9, sent = null;
+  for (const a of TL.actions) {
+    if (a.t > at) break;
+    if (a.kind === "sign") { sign = sign.replace(new RegExp(`, ${a.from}\\),$`), `, ${a.to}),`); changed = a.t; }
+    if (a.kind === "send") sent = a;
+  }
+  return { sign, changed, sent };
+}
+
+// A word of a caption or a stamp: numbers and code words in the code font.
+const CODE = /\d|^\/order|^(POST|GET)\b/;
+const coded = (s) => esc(s).replace(/\d+/g, (n) => `<span class="code">${n}</span>`);
+// A line of JavaScript, its strings and keywords coloured.
+const paint = (s) => s.split(/("[^"]*")/).map((p, i) => i % 2 ? `<span class="str">${esc(p)}</span>`
+  : esc(p).replace(/\b(await|JSON|Response)\b/g, '<span class="kw">$1</span>')).join("");
+
+// Shrinks a panel's lines until the longest fits.
+function fit(el, base, wide) {
+  el.style.fontSize = base + "px";
+  let w = 0;
+  for (const s of el.querySelectorAll(".l > span:last-child")) w = Math.max(w, s.getBoundingClientRect().width);
+  if (w > wide) el.style.fontSize = Math.floor(base * wide / w) + "px";
+}
+// Sizes each mark to its line, now the font is set.
+function sizeMarks(el) {
+  for (const row of el.querySelectorAll(".l")) {
+    const box = row.querySelector(".hi");
+    if (box) box.style.width = row.querySelector(".l > span").getBoundingClientRect().width + 20 + "px";
+  }
+}
+// Throws if anything in `el` reaches past the inner edge of `panel`.
+function inside(el, panel, pad) {
+  const box = panel.getBoundingClientRect();
+  for (const s of el.querySelectorAll("span, div.big, div.small, div.site")) {
+    const r = s.getBoundingClientRect();
+    if (r.width === 0) continue;
+    if (r.left < box.left + pad - 0.5 || r.right > box.right - pad + 0.5 || r.bottom > box.bottom - pad + 0.5)
+      throw new Error(`"${s.textContent}" reaches past its panel (${Math.round(r.left)}..${Math.round(r.right)}, bottom ${Math.round(r.bottom)}; panel ${Math.round(box.left)}..${Math.round(box.right)}, bottom ${Math.round(box.bottom)})`);
+  }
+}
+const row = (html, hi) => `<div class="l">${hi ? '<div class="hi"></div>' : ""}<span>${html || " "}</span></div>`;
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+
+  // Who's talking, and where.
+  let bi = 0;
+  TL.beats.forEach((b, i) => { if (b.start <= at) bi = i; });
+  const beat = TL.beats[bi];
+  const stageOn = (i) => !!SH.beats[i].stage;
+  let stage = stageOn(bi) ? 1 : 0;
+  if (bi > 0 && stageOn(bi) !== stageOn(bi - 1)) {
+    const p = ease((at - TL.beats[bi - 1].end) / 0.4);
+    stage = stageOn(bi) ? p : 1 - p;
+  }
+  $("stagebg").style.opacity = stage;
+
+  const { sign, changed, sent } = stateAt(at);
+  const since = sent ? at - sent.t : 9;
+
+  // The marks asked for in this beat (a block behind a line).
+  const marks = {};
+  for (const a of TL.actions) {
+    if (a.kind !== "hl" || a.t > at) continue;
+    const b = TL.beats.find((x) => x.start <= a.t && a.t <= x.end + 0.01);
+    if (b && at <= b.end + 0.3) marks[a.panel] = a.line;
+  }
+
+  // Kasimir's sign: its status lit when it's swapped.
+  const m = /^(.*, )(\d{3})(\),)$/.exec(sign);
+  const age = at - changed;
+  const lit = age >= 0 && age < GLOW ? `<span class="nb" style="opacity:${(1 - clamp((age - GLOW + 0.5) / 0.5)).toFixed(3)}"></span>` : "";
+  const pop = age >= 0 && age < 0.2 ? ` style="display:inline-block; transform:scale(${(1.6 - 0.6 * ease(age / 0.2)).toFixed(3)})"` : "";
+  $("signlines").innerHTML = `<div class="l"><span class="l1">${paint(m[1])}<span class="n stat${m[2] === "308" ? " good" : ""}"${pop}>${lit}${m[2]}</span>${esc(m[3])}</span></div>`;
+  fit($("signlines"), 50, 830);
+
+  // Lenny's code, which never changes; it jolts as the request goes.
+  $("codelines").innerHTML = SH.code.map((l) => row(paint(l))).join("");
+  fit($("codelines"), 50, 830);
+  $("code").style.transform = since < OVER ? `translateX(${(18 * Math.sin(clamp(since / OVER) * Math.PI)).toFixed(1)}px)` : "none";
+
+  // The trip: the old address's answer, what reached the counter, its body.
+  let tl;
+  if (!sent || since < 0.15) tl = [{ text: "Nothing sent yet.", cls: "wait" }];
+  else {
+    const n = Math.min(sent.trip.length, Math.floor((since - 0.15) / 0.12) + 1);
+    tl = sent.trip.slice(0, n).map((text, i) => {
+      const bad = i === 1 ? /^GET/.test(text) : i === 2 ? text === "body: (none)" : false;
+      return { text, cls: i === 0 ? "" : bad ? "bad" : "good" };
+    });
+  }
+  $("triplines").innerHTML = tl.map((l) => `<div class="l">${marks.trip && l.cls !== "wait" && l.text.startsWith(marks.trip) ? '<div class="hi"></div>' : ""}<span class="${l.cls}">${esc(l.text)}</span></div>`).join("");
+  fit($("triplines"), 50, 830);
+  sizeMarks($("triplines"));
+
+  // What fetch gave back, a line at a time.
+  let shown = [], done = false;
+  if (!sent) shown = [{ text: "Nothing sent yet.", cls: "wait" }];
+  else if (since < OVER) shown = [{ text: "Over the counter it goes...", cls: "wait" }];
+  else {
+    const n = Math.min(sent.response.length, Math.floor((since - OVER) / TYPE) + 1);
+    done = n === sent.response.length;
+    shown = sent.response.slice(0, n).map((text, i) => ({ text, cls: i < 2 ? "hdr" : "" }));
+  }
+  $("resplines").innerHTML = shown.map((l) => `<div class="l">${marks.resp && l.cls !== "wait" && l.text.startsWith(marks.resp) ? '<div class="hi"></div>' : ""}<span class="${l.cls}">${esc(l.text)}</span></div>`).join("");
+  fit($("resplines"), 50, 830);
+  sizeMarks($("resplines"));
+
+  // The panels stacked, each sized to its lines.
+  let y = TOP;
+  for (const id of ["sign", "code", "trip", "resp"]) {
+    const n = id === "trip" ? 3 : id === "resp" ? 3 : $(id + "lines").querySelectorAll(".l").length;
+    const h = 76 + 48 * n;
+    $(id).style.top = y + "px";
+    $(id).style.height = h + "px";
+    y += h + 12;
+  }
+
+  // What's on screen, read back off the page, for the stamps' claims.
+  const read = (id) => [...$(id).querySelectorAll(".l > span")].map((s) => s.textContent === " " ? "" : s.textContent);
+  const onSign = read("signlines")[0], onCode = read("codelines"), onTrip = read("triplines"), onResp = read("resplines");
+  const answered = !!sent && done && onTrip.length === 3 && onSign === sent.sign && same(onCode, sent.code) && same(onTrip, sent.trip) && same(onResp, sent.response);
+  const sends = TL.actions.filter((a) => a.kind === "send" && a.t <= at);
+  const before = sends.length >= 2 ? sends[sends.length - 2] : null;
+  const parse = (s) => { try { return JSON.parse(s); } catch (e) { return undefined; } };
+  const order = SH.order;
+  const posts = onCode.some((l) => l.trim() === 'method: "POST",') && onCode.some((l) => l.trim() === "body: JSON.stringify(order),");
+  const statusOf = (s) => (/, (\d{3})\),$/.exec(s || "") || [])[1];
+  // 301 on the sign, a POST with a body in the code; a GET with no body
+  // reached /orders, fetch resolved 200 after a redirect, and Lenny's order
+  // is nowhere in what came back.
+  const list = parse(onResp[2]);
+  const turned = answered && posts && statusOf(onSign) === "301" && onTrip[0].startsWith("POST /order ") && /301 Moved Permanently$/.test(onTrip[0]) &&
+    /^GET \/orders +200 OK$/.test(onTrip[1]) && onTrip[2] === "body: (none)" &&
+    onResp[0] === "res.status      200" && onResp[1] === "res.redirected  true" &&
+    Array.isArray(list) && !list.some((o) => o.broth === order.broth && o.size === order.size);
+  // Right after that, 308 on the sign and the same code; a POST with the
+  // same body reached /orders, 201, redirected, and the order is made.
+  let kept = false;
+  if (answered && before && statusOf(before.sign) === "301" && statusOf(onSign) === "308") {
+    const made = parse(onResp[2]);
+    kept = posts && same(onCode, before.code) && onSign === before.sign.replace(", 301),", ", 308),") &&
+      /308 Permanent Redirect$/.test(onTrip[0]) && /^POST \/orders +201 Created$/.test(onTrip[1]) &&
+      onTrip[2] === "body: " + JSON.stringify(order) && onResp[0] === "res.status      201" && onResp[1] === "res.redirected  true" &&
+      !!made && same(made, { id: made.id, ...order });
+  }
+
+  inside($("signlines"), $("sign"), 4);
+  inside($("codelines"), $("code"), 4);
+  inside($("triplines"), $("trip"), 4);
+  inside($("resplines"), $("resp"), 4);
+  inside($("title"), $("title"), 0);
+  inside($("words"), $("talk"), 4);
+  for (const el of document.querySelectorAll("#title span, #title div, .lines span, #words span, .head span, #name")) {
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && r.right > 940.5) throw new Error(`"${el.textContent}" passes x = 940 (${Math.round(r.right)})`);
+  }
+
+  // Who's talking, and the words so far.
+  $("face").querySelector("img").src = TL.cast[beat.who].sprite;
+  $("name").textContent = TL.cast[beat.who].name + (stageOn(bi) ? " · live at the Rimshot" : beat.who === "kasimir" ? " · the broth counter" : "");
+  let sentence = beat.sentences[0];
+  for (const s of beat.sentences) if (s.start <= at) sentence = s;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  $("words").innerHTML = "<div>" + sentence.words.map((w, i) =>
+    `<span class="w ${CODE.test(w.text) ? "code " : ""}${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${esc(w.text)}</span>`).join(" ") + "</div>";
+
+  // The stamp, in its own place: the strip between the response and the talk box.
+  const st = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < STAMP) stamp = a;
+  if (stamp) {
+    const p = at - stamp.t;
+    const s = p < 0.12 ? 2.2 - 1.2 * (p / 0.12) : 1;
+    const fade = p > STAMP - 0.25 ? 1 - (p - STAMP + 0.25) / 0.25 : 1;
+    st.innerHTML = coded(stamp.text);
+    st.className = stamp.tone;
+    st.style.opacity = fade;
+    const respBottom = $("resp").getBoundingClientRect().bottom + 10;   // its shadow
+    const talkTop = $("talk").getBoundingClientRect().top - 46;          // the name tab
+    st.style.left = "478px";
+    st.style.top = ((respBottom + talkTop) / 2) + "px";
+    st.style.transform = `translate(-50%, -50%) rotate(-2deg) scale(${s})`;
+  } else st.style.opacity = 0;
+
+  // The end card, and its fade back to the first frame.
+  const endA = TL.actions.find((a) => a.kind === "end");
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.35) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  $("end").style.transform = looping ? "none" : `translateY(${(1 - e) * 60}px)`;
+  if (e > 0.99) for (const el of document.querySelectorAll("#endtext div")) {
+    const r = el.getBoundingClientRect();
+    if (r.left < 0 || r.right > 1080) throw new Error(`"${el.textContent}" runs off the end card`);
+  }
+
+  // The stamp stays clear of YouTube's buttons and of every letter of sign, code, trip and response.
+  if (stamp && parseFloat(st.style.opacity) > 0 && at - stamp.t >= 0.12 && e < 0.01) {
+    const r = st.getBoundingClientRect();
+    if (r.right > 940.5) throw new Error(`the stamp passes x = 940 (${Math.round(r.right)})`);
+    for (const el of document.querySelectorAll(".lines .l > span, #words span, #name")) {
+      const q = el.getBoundingClientRect();
+      if (q.width === 0 || !el.textContent.trim()) continue;
+      if (q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top)
+        throw new Error(`the stamp covers "${el.textContent}"`);
+    }
+  }
+  return { turned, kept, onSign, onTrip, onResp };
+}
+</script>
+</body>
+</html>

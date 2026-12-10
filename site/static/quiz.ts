@@ -1,4 +1,4 @@
-// The quizzes (/quiz/<slug>/, drawn by site/build.ts from site/quiz/*.json).
+// The quizzes (/quiz/<slug>/, drawn by site/build.ts from content/quiz/*.json).
 // The page is the whole quiz as a plain list, each answer behind a
 // <details>, so it reads without a script; this turns it into a game: one
 // question at a time, a choice is a button, the answer and why show at once,

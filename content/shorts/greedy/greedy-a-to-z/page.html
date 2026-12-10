@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: regex [A-z] matches more than letters</title>
+<!--
+  One frame of the Short, drawn by `render(t)` from the timeline that
+  content/shorts/render.ts works out. The poster is a regex, written chip by chip
+  (with its flag after it), and the town register lights up what it catches
+  the way the game lights a line-up: a gold band over the text it takes, and
+  beside each name what it should be (CATCH a name in letters only, FREE the
+  rest). Under it, the strip of character codes from A to z: a bar over every
+  character the poster's class takes, gold over a letter and red over one that
+  isn't. During the probe, the six between Z and a light up red, and so does
+  each of them in the register.
+
+  The bands come from short.json's "shows" table, which verify.ts writes and
+  checks with JavaScript's real RegExp (bun's). This page runs Chromium's
+  RegExp over the same names too and throws if the two ever disagree, and the
+  strip's bars and codes are Chromium's own (the class tested on each
+  character, charCodeAt for the codes), held to short.json's "codes", which
+  verify.ts holds to bun's. render(t) returns `right` (every CATCH caught and
+  every FREE freed), which is what the stamps claim.
+
+  The names and the strip are drawn in Libre Franklin, not VT323: VT323's
+  backtick is a speck and its capital O reads as a zero.
+-->
+<style>
+  * { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
+  @font-face { font-family: "Rye"; src: url("../../../../games/greedy/assets/fonts/Rye.ttf"); }
+  @font-face { font-family: "VT323"; src: url("../../../../games/greedy/assets/fonts/VT323.ttf"); }
+  @font-face { font-family: "Franklin"; src: url("../../../../games/curb/assets/fonts/LibreFranklin.ttf"); font-weight: 100 900; }
+  :root {
+    /* core/palette.gd */
+    --ink: rgb(41, 23, 15); --paper: rgb(237, 217, 166); --paper-dark: rgb(201, 179, 125); --paper-line: rgb(179, 153, 102);
+    --wood: rgb(92, 56, 33); --wood-dark: rgb(56, 33, 20); --wood-light: rgb(140, 92, 51);
+    --gold: rgb(232, 161, 59); --gold-light: rgb(255, 214, 115); --red: rgb(163, 38, 28); --red-light: rgb(230, 87, 61);
+    --green: rgb(64, 115, 51); --green-light: rgb(140, 199, 102); --cream: rgb(255, 237, 194); --dim: rgb(128, 102, 77);
+    --match: rgba(255, 199, 51, .9);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { position: relative; font-family: "Franklin", sans-serif; color: var(--cream); }
+  .layer { position: absolute; inset: 0; }
+  .pixel { image-rendering: pixelated; }
+  #bg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-50%); }
+  #shade { background: linear-gradient(180deg, rgba(20, 8, 4, .82) 0%, rgba(20, 8, 4, .6) 35%, rgba(20, 8, 4, .68) 70%, rgba(20, 8, 4, .9) 100%); }
+
+  /* The hook, from the first frame to the last, clear of YouTube's right-hand buttons. */
+  #title { position: absolute; left: 0; width: 940px; top: 20px; text-align: center; font-family: "Rye"; line-height: 1.02;
+           text-shadow: 0 6px 0 rgba(0, 0, 0, .6); }
+  #title > div { white-space: nowrap; }
+  #title .small { font-size: 62px; color: var(--cream); }
+  #title .big { font-size: 80px; line-height: 96px; color: var(--gold-light); }
+  #title .chip { display: inline-block; font-family: "VT323"; font-size: 84px; text-shadow: none; color: var(--ink); background: var(--gold-light);
+                 border: 4px solid #000; padding: 0 14px; line-height: 0.95; vertical-align: 4px; }
+  #title .site { font-family: "Franklin"; font-weight: 700; font-size: 26px; line-height: 32px; color: var(--gold); margin-top: 2px; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
+
+  .panel { position: absolute; border: 5px solid var(--wood-dark); box-shadow: 0 10px 0 rgba(0, 0, 0, .5); }
+  .panel .head { height: 52px; line-height: 52px; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; white-space: nowrap; }
+
+  /* The wanted poster: the pattern, chip by chip, and its flag. */
+  #poster { left: 36px; top: 236px; width: 900px; height: 196px; background: var(--paper); }
+  #poster .head { background: var(--wood-dark); }
+  #poster .head .wanted { font-family: "Rye"; font-size: 36px; color: var(--gold-light); }
+  #badge { font-family: "Rye"; font-size: 28px; line-height: 34px; padding: 2px 14px 0; border: 4px solid; }
+  #badge.strict { color: var(--red-light); border-color: var(--red-light); }
+  #badge.loose { color: var(--green-light); border-color: var(--green-light); }
+  #chips { position: absolute; left: 18px; right: 18px; top: 70px; display: flex; gap: 10px; align-items: center; }
+  .chip { height: 100px; padding: 0 12px; background: var(--paper-dark); border: 5px solid var(--wood); box-shadow: 0 6px 0 var(--wood-dark);
+          font-family: "VT323"; font-size: 84px; line-height: 90px; text-align: center; color: var(--ink); white-space: pre; }
+  /* VT323's caret is a speck at the top of the cell: draw that one in Franklin. */
+  .chip.caret { font-family: "Franklin"; font-weight: 800; font-size: 76px; }
+  .chip.red { background: var(--red-light); }
+  .chip.green { background: var(--green-light); }
+  .chip.flag { margin-left: 24px; background: var(--gold-light); }
+  .chip.flag small { font-family: "Rye"; font-size: 30px; vertical-align: 14px; margin-left: 8px; }
+
+  /* The register, lit the way the game lights a line-up. */
+  #lineup { left: 36px; top: 458px; width: 900px; height: 640px; background: var(--paper); }
+  #lineup .head { background: var(--red); font-family: "Rye"; font-size: 32px; color: var(--cream); }
+  #lineup .head .note { font-family: "Franklin"; font-weight: 600; font-size: 24px; color: var(--gold-light); }
+  #lineup .head .note i { display: inline-block; width: 38px; height: 24px; background: var(--match); vertical-align: -4px; margin-right: 8px; }
+  .row { position: absolute; left: 0; width: 890px; height: 72px; border-bottom: 3px solid var(--paper-line); }
+  .row.point { background: rgba(255, 214, 115, var(--glow)); }
+  .row .mark { position: absolute; left: 12px; top: 6px; width: 46px; height: 58px; font-family: "Franklin"; font-weight: 800; font-size: 46px; line-height: 58px; text-align: center; }
+  .row .mark.yes { color: var(--green); }
+  .row .mark.no { color: var(--red); }
+  .row .text { position: absolute; left: 68px; top: 4px; height: 62px; font-family: "Franklin"; font-weight: 700; font-size: 52px; line-height: 62px; color: var(--ink); white-space: pre; }
+  .row .band { position: absolute; top: 6px; height: 58px; background: var(--match); }
+  .row .junk { position: absolute; top: 3px; height: 64px; background: var(--red-light); }
+  .row .want { position: absolute; right: 14px; top: 13px; width: 124px; height: 46px; font-family: "Rye"; font-size: 28px; line-height: 44px; text-align: center; border: 4px solid; }
+  .row .want.catch { color: var(--green); border-color: var(--green); }
+  .row .want.free { color: var(--red); border-color: var(--red); }
+
+  /* The stamp's own place: the register's empty strip, under its rows. */
+  #stamp { position: absolute; left: 470px; top: 1026px; font-family: "Rye"; font-size: 50px; padding: 14px 28px 4px; border: 10px solid; border-radius: 14px;
+           white-space: nowrap; transform-origin: 50% 50%; background: rgba(255, 237, 194, .96); }
+  #stamp.ok { color: var(--green); border-color: var(--green); }
+  #stamp.bad { color: var(--red); border-color: var(--red); }
+
+  /* The character codes from A to z, and what the poster's class takes. */
+  #codes { left: 36px; top: 1122px; width: 900px; height: 222px; background: var(--paper); }
+  #codes .head { background: var(--wood-dark); font-family: "Rye"; font-size: 30px; color: var(--gold-light); height: 48px; line-height: 48px; }
+  #codes .head .note { font-family: "Franklin"; font-weight: 700; font-size: 26px; color: var(--cream); }
+  #codes .head .note.gap { color: var(--ink); background: var(--red-light); padding: 0 10px; line-height: 36px; }
+  #cells { position: absolute; left: 13px; top: 58px; display: flex; }
+  .cell { position: relative; width: 54px; height: 150px; border-right: 2px solid var(--paper-line); }
+  .cell:last-child { border-right: none; }
+  .cell .bar { position: absolute; left: 0; right: 0; top: 0; height: 16px; }
+  .cell .bar.letter { background: var(--gold); }
+  .cell .bar.junk { background: var(--red); }
+  .cell .ch { position: absolute; left: 0; right: 0; top: 20px; height: 70px; font-family: "Franklin"; font-weight: 800; font-size: 54px; line-height: 70px; text-align: center; color: var(--ink); }
+  .cell .ch.lit { background: var(--red-light); }
+  .cell .n { position: absolute; left: 0; right: 0; top: 96px; height: 44px; font-family: "VT323"; font-size: 36px; line-height: 44px; text-align: center; color: var(--ink); }
+  .cell .n.key { background: var(--ink); color: var(--gold-light); }
+
+  #talk { left: 36px; top: 1404px; width: 900px; height: 182px; background: rgba(56, 33, 20, .95); border-color: #000; }
+  #face { position: absolute; left: 10px; top: 10px; width: 152px; height: 152px; background: var(--wood); }
+  #face img { width: 152px; height: 152px; }
+  #name { position: absolute; left: 0; top: -48px; height: 44px; line-height: 50px; padding: 0 16px; background: var(--gold); color: var(--ink);
+          font-family: "Rye"; font-size: 28px; border: 5px solid #000; border-bottom: none; white-space: nowrap; }
+  #words { position: absolute; left: 180px; top: 8px; right: 16px; bottom: 8px; display: flex; align-items: center;
+           font-family: "Rye"; font-size: 40px; line-height: 56px; color: #fff; letter-spacing: 0.5px; }
+  #words .w.now { color: var(--gold-light); }
+  #words .cw { font-family: "VT323"; font-weight: 400; font-size: 56px; color: var(--ink); background: var(--cream); padding: 0 7px; border-radius: 4px; }
+  #words .w.now .cw { background: var(--gold-light); }
+  #words .w.later { visibility: hidden; }
+
+  #end { opacity: 0; }
+  #endbg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-50%); }
+  #endshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 8, 4, .35) 0%, rgba(20, 8, 4, .6) 45%, rgba(20, 8, 4, .9) 100%); }
+  #endtext { position: absolute; left: 0; width: 940px; top: 250px; text-align: center; font-family: "Rye"; text-shadow: 0 8px 0 rgba(0, 0, 0, .6); line-height: 1.05; }
+  #endtext .the { font-size: 76px; color: var(--cream); }
+  #endtext .greedy { font-size: 176px; color: var(--gold-light); margin-top: 6px; }
+  #endtext .tag { font-family: "Franklin"; font-weight: 600; font-size: 44px; line-height: 58px; margin: 44px auto 0; width: 780px; color: var(--cream);
+                  background: rgba(41, 23, 15, .88); padding: 18px 20px; text-shadow: none; border: 4px solid var(--wood); }
+  #endtext .url { display: inline-block; font-family: "Franklin"; font-weight: 800; font-size: 56px; color: var(--ink); background: var(--gold);
+                  padding: 14px 34px; margin-top: 40px; text-shadow: none; border: 5px solid #000; }
+</style>
+</head>
+<body>
+  <img id="bg" class="pixel" alt="">
+  <div id="shade" class="layer"></div>
+
+  <div id="title">
+    <div class="small">REGEX: LETTERS ONLY?</div>
+    <div class="big"><span class="chip">[A-z]</span> IS A TRAP</div>
+    <div class="site"></div>
+  </div>
+
+  <div id="poster" class="panel">
+    <div class="head"><span class="wanted">WANTED: LETTERS ONLY</span><span id="badge"></span></div>
+    <div id="chips"></div>
+  </div>
+
+  <div id="lineup" class="panel">
+    <div class="head"><span class="label"></span><span class="note"><i></i>caught, by a real RegExp</span></div>
+    <div id="rows"></div>
+  </div>
+
+  <div id="codes" class="panel">
+    <div class="head"><span>CHARACTER CODES</span><span class="note" id="codenote"></span></div>
+    <div id="cells"></div>
+  </div>
+
+  <div id="talk" class="panel"><div id="name"></div><div id="face"><img class="pixel" alt=""></div><div id="words"></div></div>
+
+  <div id="stamp"></div>
+
+  <div id="end" class="layer">
+    <img id="endbg" class="pixel" alt="">
+    <div id="endshade"></div>
+    <div id="endtext">
+      <div class="the">THE GOOD,<br>THE BAD AND THE</div><div class="greedy">GREEDY</div>
+      <div class="tag"></div>
+      <div class="url"></div>
+    </div>
+  </div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LOOP = 0.4;            // the last moments fade back to the first frame, so the Short loops
+const ROW0 = 60, ROWH = 72;  // where the register's rows sit in their panel
+const WANT = { catch: "CATCH", free: "FREE" };
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const easeIO = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const box = (el) => el.getBoundingClientRect();
+const overlaps = (r, q) => q.width > 0 && r.top < q.bottom && r.bottom > q.top && r.left < q.right && r.right > q.left;
+const isLetter = (c) => /\p{L}/u.test(c);
+
+let TL = null, S = null, LINES = null, CELLS = null, COLS = null;
+function setup(tl) {
+  TL = tl; S = tl.short; LINES = S.register.lines;
+  $("bg").src = tl.background;
+  $("endbg").src = tl.endBackground;
+  $("title").querySelector(".site").textContent = tl.url;
+  $("end").querySelector(".tag").textContent = tl.tagline;
+  $("end").querySelector(".url").textContent = tl.url;
+  $("lineup").querySelector(".label").textContent = S.register.label;
+  // Every match the page will ever show, held to Chromium's own RegExp as well.
+  for (const [k, found] of Object.entries(S.shows)) {
+    const [p, f] = splitKey(k);
+    LINES.forEach((l, i) => {
+      const m = new RegExp(p, f).exec(l.text);
+      const got = m ? [m.index, m[0]] : null;
+      if (JSON.stringify(got) !== JSON.stringify(found[i])) throw new Error(`/${k} on ${l.text}: Chromium says ${JSON.stringify(got)}, short.json says ${JSON.stringify(found[i])}`);
+    });
+  }
+  // The strip: A B … Y Z, the six between, a b … y z. Every code is Chromium's charCodeAt,
+  // held to short.json's, and the six are whatever sits between Z and a.
+  const C = S.codes;
+  const gap = Array.from({ length: 97 - 91 }, (_, i) => String.fromCharCode(91 + i)).join("");
+  if (gap !== C.gap) throw new Error(`the gap is ${JSON.stringify(gap)}, short.json says ${JSON.stringify(C.gap)}`);
+  const cell = (c) => ({ ch: c, n: c.charCodeAt(0), every: [c] });
+  const dots = (from, to) => ({ ch: "…", n: null, every: Array.from({ length: to - from + 1 }, (_, i) => String.fromCharCode(from + i)) });
+  CELLS = [cell("A"), cell("B"), dots(67, 88), cell("Y"), cell("Z"), ...[...gap].map(cell), cell("a"), cell("b"), dots(99, 120), cell("y"), cell("z")];
+  const shown = CELLS.filter((c) => c.n !== null).map((c) => c.n);
+  if (JSON.stringify(shown) !== JSON.stringify([...C.first, ...[...C.gap].map((c) => c.charCodeAt(0)), ...C.last])) throw new Error(`codes: ${shown}`);
+  const fonts = ["84px VT323", "56px VT323", "40px VT323", "62px Rye", "80px Rye", "36px Rye", "32px Rye", "30px Rye", "28px Rye", "40px Rye", "50px Rye", "76px Rye", "176px Rye",
+                 "700 52px Franklin", "800 54px Franklin", "800 46px Franklin", "600 24px Franklin", "700 26px Franklin", "600 44px Franklin", "800 56px Franklin", "800 76px Franklin", "36px VT323"].map((f) => document.fonts.load(f));
+  return Promise.all(fonts).then(() => document.fonts.ready).then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
+}
+const splitKey = (k) => { const i = k.lastIndexOf("/"); return [k.slice(0, i), k.slice(i + 1)]; };
+
+// The poster at time `at`: its chips, its flags, when each changed.
+function stateAt(at) {
+  const s = { chips: [...S.start.chips], flags: S.start.flags, born: [], flagBorn: -1 };
+  for (const a of TL.actions) {
+    if (a.t > at) break;
+    if (a.kind === "chip") { const i = a.index ?? s.chips.length; s.chips.splice(i, 0, a.chip); s.born.splice(i, 0, a.t); }
+    if (a.kind === "set") { s.chips[a.index] = a.chip; s.born[a.index] = a.t; }
+    if (a.kind === "flag") { s.flags = a.flags; s.flagBorn = a.t; }
+  }
+  while (s.born.length < s.chips.length) s.born.unshift(-1);
+  s.pattern = s.chips.join("");
+  s.cls = s.chips.find((c) => c.startsWith("[")) ?? null;
+  return s;
+}
+function found(s) {
+  if (!s.pattern) return LINES.map(() => null);
+  const f = S.shows[`${s.pattern}/${s.flags}`];
+  if (!f) throw new Error(`/${s.pattern}/${s.flags} isn't in short.json's shows: run verify.ts --write`);
+  return f;
+}
+const inside = (el, b, what, at) => {
+  const r = box(el);
+  if (r.right > b.right + 0.5 || r.left < b.left - 0.5 || r.bottom > b.bottom + 0.5 || r.top < b.top - 0.5)
+    throw new Error(`${what} "${el.textContent}" (${r.left.toFixed(0)}..${r.right.toFixed(0)} x ${r.top.toFixed(0)}..${r.bottom.toFixed(0)}) leaves its panel at ${at.toFixed(2)} s`);
+};
+const innerOf = (el, pad = 5) => { const r = box(el); return { left: r.left + pad, right: Math.min(r.right - pad, 1080 - 140), top: r.top + pad, bottom: Math.min(r.bottom - pad, 1920 - 330) }; };
+// Where characters a..b of a row's text sit, measured from the font itself.
+function span(textEl, a, b) {
+  const node = textEl.firstChild, base = box(textEl.parentNode).left;
+  if (!node || a === b) { const x = a === 0 || !node ? box(textEl).left : (() => { const g = document.createRange(); g.setStart(node, a - 1); g.setEnd(node, a); return box(g).right; })(); return { left: x - base, width: 0 }; }
+  const g = document.createRange(); g.setStart(node, a); g.setEnd(node, b);
+  const r = box(g);
+  return { left: r.left - base, width: r.width };
+}
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+  const s = stateAt(at);
+  const now = found(s);
+  const done = s.pattern.endsWith("$");
+
+  // The bands slide from where the last change left them.
+  let from = null, k = 0;
+  for (const a of TL.actions) {
+    if (a.t > at || !["chip", "set", "flag"].includes(a.kind)) continue;
+    if (at - a.t < 0.35) { from = found(stateAt(a.t - 1e-6)); k = 1 - easeIO((at - a.t) / 0.35); }
+  }
+
+  // The hook stays clear of YouTube's buttons and above the poster.
+  for (const el of $("title").children) { const g = document.createRange(); g.selectNodeContents(el); const r = box(g); if (r.width && (r.left < 0 || r.right > 940 || r.bottom > box($("poster")).top - 4)) throw new Error(`title "${el.textContent}" runs ${r.left.toFixed(0)}..${r.right.toFixed(0)} x ..${r.bottom.toFixed(0)}`); }
+
+  // The poster.
+  const pop = (born) => born >= 0 && at - born < 0.22 ? 1.4 - 0.4 * ease((at - born) / 0.22) : 1;
+  $("chips").innerHTML = s.chips.map((c, i) => {
+    const cls = c === "[A-z]" ? " red" : c.startsWith("[") ? " green" : c === "^" ? " caret" : "";
+    return `<div class="chip${cls}" style="transform:scale(${pop(s.born[i])})">${esc(c)}</div>`;
+  }).join("") + (s.flags ? `<div class="chip flag" style="transform:scale(${pop(s.flagBorn)})">${esc(s.flags)}<small>flag</small></div>` : "");
+  const badge = $("badge");
+  if (done && s.cls === "[A-z]") { badge.textContent = "ONE RANGE"; badge.className = "strict"; badge.style.opacity = 1; }
+  else if (done && s.flags.includes("i")) { badge.textContent = "CASE IGNORED"; badge.className = "loose"; badge.style.opacity = 1; }
+  else if (done) { badge.textContent = "TWO RANGES"; badge.className = "loose"; badge.style.opacity = 1; }
+  else badge.style.opacity = 0;
+  const pin = innerOf($("poster"));
+  for (const el of $("chips").children) if (/scale\(1\)/.test(el.style.transform)) inside(el, pin, "chip", at);
+  if (box($("badge")).right > pin.right) throw new Error("the badge leaves the poster");
+
+  // Rows pointed at.
+  const glow = {};
+  for (const a of TL.actions) if (a.kind === "point" && a.t <= at && at - a.t < a.dur) {
+    const p = at - a.t, env = Math.min(clamp(p / 0.3), clamp((a.dur - p) / 0.4));
+    for (const r of a.rows) glow[r] = Math.max(glow[r] ?? 0, env * (0.35 + 0.25 * Math.sin(p * 7)));
+  }
+  // The probe: the six between Z and a, lit red in the strip and in the register.
+  let probe = 0;
+  for (const a of TL.actions) if (a.kind === "probe" && a.t <= at && at - a.t < a.dur) {
+    const p = at - a.t; probe = Math.min(clamp(p / 0.15), clamp((a.dur - p) / 0.3));
+  }
+
+  // The register: rows first, then the bands and blocks measured over them.
+  let right = done;
+  $("rows").innerHTML = LINES.map((l, i) => {
+    const got = now[i] !== null;
+    right = right && got === (l.want === "catch");
+    const settled = done && !(from && k > 0);
+    const mark = !settled ? "" : got === (l.want === "catch") ? `<div class="mark yes">✓</div>` : `<div class="mark no">✗</div>`;
+    const g = glow[i] ? ` point" style="top:${ROW0 + i * ROWH}px;--glow:${glow[i].toFixed(3)}` : `" style="top:${ROW0 + i * ROWH}px`;
+    return `<div class="row${g}"><div class="text">${esc(l.text)}</div>${mark}<div class="want ${l.want}">${WANT[l.want]}</div></div>`;
+  }).join("");
+  [...$("rows").children].forEach((row, i) => {
+    const text = row.querySelector(".text"), l = LINES[i], f = now[i];
+    let a = f ? f[0] : null, b = f ? f[0] + f[1].length : null;
+    if (from && k > 0) {
+      const p = from[i];
+      const pa = p ? p[0] : (f ? f[0] : 0), pb = p ? p[0] + p[1].length : pa;
+      if (a === null) { a = pa; b = pa; }
+      a = a + (pa - a) * k; b = b + (pb - b) * k;
+    }
+    let extra = "";
+    if (a !== null && b > a) {
+      // A fractional end (mid-slide) is placed between the two characters' edges.
+      const x0 = span(text, Math.floor(a), Math.floor(a)).left, x0b = span(text, Math.ceil(a), Math.ceil(a)).left;
+      const x1 = span(text, Math.floor(b), Math.floor(b)).left, x1b = span(text, Math.ceil(b), Math.ceil(b)).left;
+      const L = x0 + (x0b - x0) * (a - Math.floor(a)), R = x1 + (x1b - x1) * (b - Math.floor(b));
+      extra += `<div class="band" style="left:${L}px;width:${R - L}px"></div>`;
+    }
+    if (probe > 0) [...l.text].forEach((c, j) => {
+      if (isLetter(c)) return;
+      if (!new RegExp(`^${s.cls}$`, s.flags).test(c)) throw new Error(`the probe lights ${c}, which ${s.cls} doesn't take`);
+      const r = span(text, j, j + 1);
+      extra += `<div class="junk" style="left:${r.left - 3}px;width:${r.width + 6}px;opacity:${probe.toFixed(3)}"></div>`;
+    });
+    row.insertAdjacentHTML("afterbegin", extra);
+  });
+  // Nothing in the register may leave its panel, run under its CATCH/FREE label, or reach YouTube's buttons.
+  const lin = innerOf($("lineup"));
+  for (const row of $("rows").children) {
+    const label = box(row.querySelector(".want"));
+    for (const el of row.querySelectorAll(".text, .band, .junk")) {
+      inside(el, lin, el.className, at);
+      if (box(el).right > label.left - 8) throw new Error(`"${row.querySelector(".text").textContent}" runs into its label at ${at.toFixed(2)} s`);
+    }
+    inside(row.querySelector(".want"), lin, "label", at);
+  }
+
+  // The strip: a bar over every character the poster's class takes (Chromium's RegExp, with the poster's flags).
+  const takes = (c) => s.cls !== null && new RegExp(`^${s.cls}$`, s.flags).test(c);
+  $("cells").innerHTML = CELLS.map((c) => {
+    const all = c.every.map(takes);
+    if (all.some((x) => x !== all[0])) throw new Error(`${s.cls} takes some of ${c.every.join("")} and not the rest`);
+    const bar = all[0] ? `<div class="bar ${c.every.every(isLetter) ? "letter" : "junk"}"></div>` : "";
+    const gapCell = c.n !== null && c.n > 90 && c.n < 97;
+    const key = c.n === 90 || c.n === 97;
+    return `<div class="cell">${bar}<div class="ch${gapCell && probe > 0 ? " lit" : ""}" style="${gapCell && probe > 0 ? `background:rgba(230,87,61,${probe.toFixed(3)})` : ""}">${esc(c.ch)}</div>` +
+           `<div class="n${key && probe > 0 ? " key" : ""}">${c.n ?? ""}</div></div>`;
+  }).join("");
+  const note = $("codenote");
+  if (probe > 0) { note.textContent = "6 NOT LETTERS"; note.className = "note gap"; note.style.opacity = probe; }
+  else if (s.cls) { note.textContent = `what ${s.cls} takes${s.flags ? ", " + s.flags + " flag on" : ""}`; note.className = "note"; note.style.opacity = 1; }
+  else note.style.opacity = 0;
+  const cin = innerOf($("codes"));
+  for (const el of $("cells").querySelectorAll(".ch, .n")) inside(el, cin, "code", at);
+  if (box(note).right > cin.right) throw new Error(`the strip's note "${note.textContent}" doesn't fit`);
+
+  // Who's talking, and the words so far; code words in the code font, on a chip.
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= at) beat = b;
+  $("face").querySelector("img").src = TL.cast[beat.who].sprite;
+  $("name").textContent = TL.cast[beat.who].name;
+  let sentence = beat.sentences[0];
+  for (const x of beat.sentences) if (x.start <= at) sentence = x;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  const word = (w) => {
+    const m = /^(.*?)([.,?!:]*)$/.exec(w.text);
+    return S.codeWords.includes(m[1]) ? `<span class="cw">${esc(m[1])}</span>${esc(m[2])}` : esc(w.text);
+  };
+  $("words").innerHTML = "<div>" + sentence.words.map((w, i) =>
+    `<span class="w ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${word(w)}</span>`).join(" ") + "</div>";
+  inside($("words").firstChild, innerOf($("talk"), 0), "caption", at);
+
+  // The stamp, in its own place: never over the poster, the register's text, the strip or the caption.
+  const st = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 1.7) stamp = a;
+  if (stamp) {
+    const p = at - stamp.t;
+    const sc = p < 0.12 ? 2.2 - 1.2 * (p / 0.12) : 1;
+    const fade = p > 1.45 ? 1 - (p - 1.45) / 0.25 : 1;
+    st.textContent = (stamp.ok ? "✓ " : "✗ ") + stamp.text;
+    st.className = stamp.ok ? "ok" : "bad";
+    st.style.opacity = fade;
+    st.style.transform = `translate(-50%, -50%) rotate(-2deg) scale(${sc})`;
+    if (p >= 0.12) {
+      const r = box(st);
+      if (r.left < 0 || r.right > 940) throw new Error(`stamp "${stamp.text}" runs ${r.left.toFixed(0)}..${r.right.toFixed(0)}`);
+      const under = [$("poster"), ...$("rows").querySelectorAll(".text, .want, .mark"), $("codes"), $("words"), $("name")];
+      for (const el of under) if (overlaps(r, box(el))) throw new Error(`stamp "${stamp.text}" covers "${el.textContent}" at ${at.toFixed(2)} s`);
+    }
+  } else st.style.opacity = 0;
+
+  // The end card, and its fade back to the first frame.
+  const endA = TL.actions.find((a) => a.kind === "end");
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.35) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  $("end").style.transform = looping ? "none" : `translateY(${(1 - e) * 60}px)`;
+  if (e > 0.99) for (const el of $("endtext").children) { const r = box(el); if (r.left < 0 || r.right > 940) throw new Error(`end card "${el.textContent}" runs ${r.left.toFixed(0)}..${r.right.toFixed(0)}`); }
+
+  return { right, pattern: s.pattern, flags: s.flags };
+}
+</script>
+</body>
+</html>

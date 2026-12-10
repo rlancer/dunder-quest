@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: Python list of lists</title>
+<!--
+  One frame of the Short, drawn by `render(t)` from the timeline that
+  content/shorts/render.ts works out (window.TL). The code and the console are read
+  from short.json (code, runs), which verify.ts runs through the real
+  python3 before a frame is drawn, so the console only ever shows what
+  Python printed, and the map is drawn from what the console printed: a
+  shrub on every square that holds a 1. The row tags (A, A, A or A, B, C)
+  are short.json's `rows`, which verify.ts checks against id().
+
+  render(t) returns `oneShrub`: whether the map on screen has exactly as
+  many shrubs as the code on screen plants (one `= 1` line), read off the
+  printed grid; the stamps are checked against it. It throws if any text
+  leaves its panel or passes x = 940 (YouTube's buttons).
+
+  The art, the fonts, the music and the effects are Dunder Quest's own: the
+  castle stage's three parallax layers, the squire, Tom the Enchanter's and
+  the Knight Who Says Mi's duel sprites, the slab tile and the shrub.
+-->
+<style>
+  * { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; }
+  @font-face { font-family: "Pixelify"; src: url("../../../../games/dunder-quest/assets/fonts/PixelifySans.ttf"); font-weight: 400 700; }
+  @font-face { font-family: "VT323"; src: url("../../../../games/dunder-quest/assets/fonts/VT323.ttf"); }
+  :root {
+    --ink: #15122a; --gold: #f2b544; --gold-light: #ffd98a; --cream: #f6ecd2; --parch: #f1e3bf; --parch-dark: #6b4a22;
+    --night: #1d1838; --dim: #8a7f9e; --green: #2f8a4c; --green-light: #8fe09f; --red: #b8352c; --red-light: #ff8a74;
+    --kw: #9a3b8c; --str: #2f7a3c; --fn: #1d4f8a; --num: #b0561c;
+  }
+  * { box-sizing: content-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { position: relative; font-family: "Pixelify", sans-serif; color: var(--cream); }
+  .layer { position: absolute; inset: 0; }
+  .pixel { image-rendering: pixelated; }
+  .bg { position: absolute; height: 1920px; left: 50%; top: 0; }
+  #shade { background: linear-gradient(180deg, rgba(12, 8, 28, .66) 0%, rgba(12, 8, 28, .5) 40%, rgba(12, 8, 28, .82) 100%); }
+  .dg { font-family: "VT323"; font-weight: 400; }
+
+  /* The hook: on screen from the first frame to the last, centred over the panels. */
+  #title { position: absolute; left: 36px; width: 884px; top: 46px; text-align: center; font-weight: 700; line-height: 1;
+           text-shadow: 0 6px 0 rgba(0, 0, 0, .6); }
+  #title .small { font-size: 54px; color: var(--cream); letter-spacing: 2px; }
+  #title .big { font-size: 96px; color: var(--gold); margin: 4px 0 2px; }
+  #title .site { font-size: 30px; font-weight: 400; color: var(--gold-light); margin-top: 10px; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
+  #title span.t { display: inline-block; }
+
+  .panel { position: absolute; border: 4px solid #000; box-shadow: 0 10px 0 rgba(0, 0, 0, .45); }
+  .panel .head { height: 50px; line-height: 52px; padding: 0 18px; font-size: 30px; display: flex; justify-content: space-between; }
+
+  #scroll { left: 36px; top: 322px; width: 884px; background: var(--parch); border-color: #3a2610; }
+  #scroll .head { background: var(--parch-dark); color: var(--cream); }
+  #scroll .head .note { color: var(--gold-light); font-size: 24px; }
+  #code { padding: 12px 22px; font-family: "VT323"; color: var(--ink); white-space: pre; }
+  #code .ln { display: block; border-radius: 6px; margin: 0 -12px; padding: 0 12px; }
+  #code .ln.new { background: rgba(47, 138, 76, .22); box-shadow: inset 6px 0 0 var(--green); }
+  #code .ln.call { background: rgba(242, 181, 68, .45); box-shadow: inset 6px 0 0 #b07a10; }
+  #code .kw { color: var(--kw); }
+  #code .fn { color: var(--fn); }
+  #code .num { color: var(--num); }
+  #code .mark { background: rgba(242, 181, 68, .75); border-radius: 4px; box-shadow: 0 0 0 4px rgba(242, 181, 68, .75); }
+
+  #console { left: 36px; width: 884px; background: var(--night); border-color: #000; }
+  #console .head { background: #0b0918; color: var(--gold); }
+  #console .head .note { color: var(--dim); font-size: 24px; }
+  #out { padding: 12px 22px; font-family: "VT323"; color: var(--cream); white-space: pre; }
+  #out .ln { display: block; }
+  #out .cmd { color: var(--gold); }
+  #out .fresh { color: var(--gold-light); }
+  #out .T { color: var(--green-light); }
+  #out .F { color: var(--red-light); }
+  #out .cursor { display: inline-block; width: 0.5em; height: 0.8em; background: var(--cream); vertical-align: -0.1em; }
+
+  /* The knight's map: drawn from the console's grid. */
+  #map { left: 36px; width: 884px; height: 340px; background: rgba(29, 24, 56, .95); border-color: #000; }
+  #map .head { background: #0b0918; color: var(--gold); }
+  #map .head .note { color: var(--dim); font-size: 24px; }
+  #board { position: absolute; left: 18px; top: 66px; }
+  .row { position: absolute; left: 0; height: 86px; white-space: nowrap; display: flex; align-items: center; }
+  .row .lab { width: 158px; font-family: "VT323"; font-size: 50px; color: var(--cream); }
+  .row .sq { position: relative; width: 80px; height: 80px; margin-right: 8px; background-size: 80px 80px; image-rendering: pixelated; opacity: .95; }
+  .row .sq img { position: absolute; left: 0; top: -6px; width: 80px; height: 70px; image-rendering: pixelated; }
+  .row .sq.dim { opacity: .45; }
+  .row .tag { margin-left: 16px; font-family: "VT323"; font-size: 50px; padding: 0 12px; height: 56px; line-height: 58px; border-radius: 6px; color: var(--ink); }
+  #knight { position: absolute; left: 650px; top: 60px; width: 144px; height: 224px; image-rendering: pixelated; background-repeat: no-repeat; }
+  #kname { position: absolute; left: 572px; width: 300px; top: 292px; text-align: center; font-size: 22px; color: var(--dim); }
+
+  #stamp { position: absolute; left: 774px; top: 1160px; font-weight: 700; font-size: 38px; line-height: 44px; padding: 8px 14px; text-align: center;
+           border: 8px solid; border-radius: 12px; white-space: pre; transform-origin: 50% 50%; background: rgba(246, 236, 210, .95); }
+  #stamp.ok { color: var(--green); border-color: var(--green); }
+  #stamp.bad { color: var(--red); border-color: var(--red); }
+
+  #talk { left: 36px; top: 1366px; width: 884px; height: 196px; background: rgba(21, 18, 42, .95); border-color: #000; }
+  #face { position: absolute; left: 12px; top: 12px; width: 172px; height: 172px; background: #3a3358; overflow: hidden; }
+  #sprite { position: absolute; image-rendering: pixelated; background-repeat: no-repeat; }
+  #name { position: absolute; left: 0; top: -44px; height: 40px; line-height: 42px; padding: 0 14px; background: var(--gold); color: var(--ink);
+          font-size: 28px; border: 4px solid #000; border-bottom: none; }
+  #words { position: absolute; left: 206px; top: 10px; right: 18px; bottom: 10px; display: flex; align-items: center; overflow: hidden;
+           font-weight: 700; font-size: 48px; line-height: 56px; color: #fff; }
+  #words .dg { font-size: 60px; }
+  #words .w.now { color: var(--gold-light); }
+  #words .w.later { visibility: hidden; }
+
+  #end { opacity: 0; }
+  #endbg { position: absolute; height: 1920px; left: 0; top: 0; transform: translateX(-300px); }
+  #endshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 8, 28, .25) 0%, rgba(12, 8, 28, .55) 45%, rgba(12, 8, 28, .9) 100%); }
+  #endtext { position: absolute; left: 36px; width: 884px; top: 260px; text-align: center; font-weight: 700; text-shadow: 0 8px 0 rgba(0, 0, 0, .6); line-height: .95; }
+  #endtext .dunder { font-size: 200px; color: var(--gold); }
+  #endtext .quest { font-size: 200px; color: var(--cream); }
+  #endtext .tag { font-weight: 400; font-size: 46px; line-height: 62px; margin: 48px auto 0; width: 800px;
+                  background: rgba(21, 18, 42, .86); padding: 18px 20px; text-shadow: none; }
+  #endtext .url { display: inline-block; font-size: 44px; color: var(--ink); background: var(--gold);
+                  padding: 14px 30px; margin-top: 40px; text-shadow: none; border: 5px solid #000; }
+</style>
+</head>
+<body>
+  <img id="bg0" class="bg pixel" alt="">
+  <img id="bg1" class="bg pixel" alt="">
+  <img id="bg2" class="bg pixel" alt="">
+  <div id="shade" class="layer"></div>
+
+  <div id="title">
+    <div class="small"><span class="t">PYTHON LIST OF LISTS:</span></div>
+    <div class="big"><span class="t">CHANGE ONE ROW,</span></div>
+    <div class="small"><span class="t">CHANGE THEM ALL?</span></div>
+    <div class="site"><span class="t" id="site"></span></div>
+  </div>
+
+  <div id="scroll" class="panel"><div class="head"><span id="fname"></span><span class="note">the squire's map spell</span></div><div id="code"></div></div>
+
+  <div id="console" class="panel"><div class="head"><span>CONSOLE</span><span class="note">real python3</span></div><div id="out"></div></div>
+
+  <div id="map" class="panel"><div class="head"><span>THE KNIGHT'S MAP</span><span class="note">drawn from what it printed</span></div>
+    <div id="board"></div>
+    <div id="knight"></div><div id="kname"></div>
+  </div>
+
+  <div id="talk" class="panel"><div id="name"></div><div id="face"><div id="sprite"></div></div><div id="words"></div></div>
+
+  <div id="stamp"></div>
+
+  <div id="end" class="layer">
+    <img id="endbg" class="pixel" alt="">
+    <div id="endshade"></div>
+    <div id="endtext">
+      <div class="dunder">DUNDER</div><div class="quest">QUEST</div>
+      <div class="tag"></div>
+      <div class="url"></div>
+    </div>
+  </div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LOOP = 0.4;            // the last moments fade back to the first frame, so the Short loops
+const SAFE_RIGHT = 940;      // YouTube's buttons are to the right of this
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const STAMP_LEFT = 632;     // the row tags end left of this (checked below)
+const TAG_COLOURS = { A: "#f2b544", B: "#8fe09f", C: "#8ec8ff" };
+
+let TL = null, S = null, CODE_FS = 60, CODE_LH = 62, OUT_FS = 60, OUT_LH = 62;
+const imgs = {};
+
+// The widest line, measured in VT323 once it has loaded, sets the code's size:
+// the code as big as the card allows, the card as tall as the code.
+function fitFont(lines, width) {
+  const c = document.createElement("canvas").getContext("2d");
+  c.font = '100px "VT323"';
+  const widest = Math.max(...lines.map((l) => c.measureText(l).width));
+  return Math.floor((width / widest) * 100);
+}
+
+function setup(tl) {
+  TL = tl; S = tl.short;
+  $("bg0").src = tl.background;
+  S.layers.forEach((p, i) => { $("bg" + (i + 1)).src = "../../../../" + p; });
+  $("endbg").src = tl.endBackground;
+  $("site").textContent = tl.url;
+  $("end").querySelector(".tag").textContent = tl.tagline;
+  $("end").querySelector(".url").textContent = tl.url;
+  $("fname").textContent = S.file;
+  for (const [k, p] of [["tile", S.tile], ["shrub", S.shrub], ["knight", S.knight.sprite]]) { const i = new Image(); i.src = "../../../../" + p; imgs[k] = i; }
+  for (const [who, c] of Object.entries(tl.cast)) { const i = new Image(); i.src = c.sprite; imgs["_" + who] = i; }
+  const k = $("knight").style;
+  const [kw, kh] = S.knight.frame;
+  k.backgroundImage = `url("../../../../${S.knight.sprite}")`;
+  k.width = kw * 8 + "px"; k.height = kh * 8 + "px";
+  k.backgroundSize = `auto ${kh * 8}px`;
+  $("kname").textContent = S.knight.name;
+  return Promise.all([document.fonts.load('100px "VT323"'), document.fonts.load('700 50px "Pixelify"'), document.fonts.load('400 30px "Pixelify"')])
+    .then(() => document.fonts.ready)
+    .then(() => Promise.all([...document.images, ...Object.values(imgs)].map((i) => i.decode().catch(() => null))))
+    .then(() => {
+      const inner = 884 - 44 - 8;
+      CODE_FS = Math.min(84, fitFont(Object.values(S.code).flat(), inner));
+      CODE_LH = Math.round(CODE_FS * 1.0);
+      const outs = [...Object.values(S.runs).flat(), `$ python3 ${S.file}`];
+      OUT_FS = Math.min(84, fitFont(outs, inner));
+      OUT_LH = Math.round(OUT_FS * 1.0);
+      const codeLines = Math.max(...Object.values(S.code).map((c) => c.length));
+      const outLines = 1 + Math.max(...Object.values(S.runs).map((r) => r.length));
+      $("code").style.fontSize = CODE_FS + "px"; $("code").style.lineHeight = CODE_LH + "px";
+      $("out").style.fontSize = OUT_FS + "px"; $("out").style.lineHeight = OUT_LH + "px";
+      const scrollTop = 322, scrollH = 50 + 24 + codeLines * CODE_LH;
+      $("scroll").style.height = scrollH + "px";
+      const conTop = scrollTop + scrollH + 8 + 22, conH = 50 + 24 + outLines * OUT_LH;
+      $("console").style.top = conTop + "px"; $("console").style.height = conH + "px";
+      $("map").style.top = conTop + conH + 8 + 22 + "px";
+    });
+}
+
+// What's on screen at `at`: the code's version, when it changed, and what
+// the console has printed since.
+function stateAt(at) {
+  let version = "trap", since = -1, prev = null, run = null, n = 0, printedAt = -1, mark = null;
+  for (const a of TL.actions) {
+    if (a.t > at) break;
+    if (a.kind === "version") { prev = version; version = a.v; since = a.t; run = null; n = 0; }
+    if (a.kind === "print") { run = a.run; n = a.n; printedAt = a.t; }
+    if (a.kind === "mark" && at - a.t < a.dur) mark = a;
+  }
+  return { version, since, prev, run, n, printedAt, mark };
+}
+
+function highlight(src) {
+  return esc(src)
+    .replace(/\b(for|in|is)\b/g, '<span class="kw">$1</span>')
+    .replace(/\b(print|range)\b/g, '<span class="fn">$1</span>')
+    .replace(/\b(\d+)\b/g, '<span class="num">$1</span>');
+}
+function codeLine(src, mark) {
+  if (!mark) return highlight(src);
+  let i = -1;
+  for (let k = 0; k <= mark.nth; k++) { i = src.indexOf(mark.text, i + 1); if (i < 0) return highlight(src); }
+  return highlight(src.slice(0, i)) + `<span class="mark">${highlight(mark.text)}</span>` + highlight(src.slice(i + mark.text.length));
+}
+
+// Text must stay inside its box and left of YouTube's buttons.
+function inside(el, box, what) {
+  const r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+  if (r.width === 0) return;
+  if (r.left < b.left + 4 - 0.5 || r.right > b.right - 4 + 0.5 || r.top < b.top - 0.5 || r.bottom > b.bottom - 4 + 0.5 || r.right > SAFE_RIGHT)
+    throw new Error(`${what} leaves its panel: ${JSON.stringify(el.textContent)} ${JSON.stringify([r.left, r.top, r.right, r.bottom])} in ${JSON.stringify([b.left, b.top, b.right, b.bottom])}`);
+}
+function textWidth(el) {
+  const range = document.createRange(); range.selectNodeContents(el);
+  return range.getBoundingClientRect();
+}
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+  const st = stateAt(at);
+
+  // The castle, drifting by.
+  [4, 9, 16].forEach((speed, i) => {
+    $("bg" + i).style.transform = `translateX(calc(-50% + ${-at * speed + 260}px))`;
+  });
+
+  // The spell scroll.
+  const code = S.code[st.version];
+  const before = st.prev ? S.code[st.prev] : code;
+  const calls = code.map((l, i) => (/^print\(/.test(l) ? i : -1)).filter((i) => i >= 0);
+  const callLine = st.run === st.version && st.n > 0 && at - st.printedAt < 1.3 ? calls[st.n - 1] : -1;
+  const markLine = st.mark ? code.findIndex((l) => l.includes(st.mark.text)) : -1;
+  $("code").innerHTML = code.map((l, i) => {
+    const isNew = st.since >= 0 && at - st.since < 2.6 && !before.includes(l);
+    const cls = i === callLine ? "call" : (isNew ? "new" : "");
+    return `<span class="ln ${cls}" style="height:${CODE_LH}px">${codeLine(l, i === markLine ? st.mark : null)}</span>`;
+  }).join("");
+
+  // The console.
+  const printed = st.run ? S.runs[st.run].slice(0, st.n) : [];
+  const out = [];
+  if (st.run) {
+    out.push(`<span class="ln cmd">$ python3 ${esc(S.file)}</span>`);
+    printed.forEach((l, i) => {
+      const cls = l === "True" ? "T" : l === "False" ? "F" : (i === printed.length - 1 && at - st.printedAt < 1.3 ? "fresh" : "");
+      out.push(`<span class="ln ${cls}">${esc(l)}</span>`);
+    });
+  } else out.push(`<span class="ln"><span class="cmd">$ </span>${Math.floor(at * 2) % 2 === 0 ? `<span class="cursor"></span>` : ""}</span>`);
+  $("out").innerHTML = out.join("");
+
+  // The map, read back off the console: the first printed line is the grid.
+  let grid = null;
+  if (printed.length) {
+    const v = JSON.parse(printed[0]);
+    grid = Array.isArray(v[0]) ? v : [v];
+  }
+  const names = st.run && S.rows[st.run] && printed.length >= 2 ? S.rows[st.run] : null;
+  const shape = grid ?? (S.code[st.version][0].startsWith("row") ? [[0, 0, 0]] : [[0, 0, 0], [0, 0, 0], [0, 0, 0]]);
+  const pop = ease((at - st.printedAt) / 0.35);
+  const isGrid = shape.length > 1;
+  $("board").innerHTML = shape.map((row, y) => {
+    const label = isGrid ? `grid[${y}]` : "row";
+    const squares = row.map((c) => `<div class="sq${grid ? "" : " dim"}" style="background-image:url('${imgs.tile.src}')">${c === 1 ? `<img src="${imgs.shrub.src}" style="transform: translateY(${(1 - pop) * -40}px); opacity:${pop}">` : ""}</div>`).join("");
+    const tag = names ? `<div class="tag" style="background:${TAG_COLOURS[names[y]]}">row ${names[y]}</div>` : "";
+    return `<div class="row" style="top:${y * 88 + (isGrid ? 0 : 88)}px"><div class="lab">${label}</div>${squares}${tag}</div>`;
+  }).join("");
+  const shrubs = grid ? grid.flat().filter((c) => c === 1).length : 0;
+  const planted = code.filter((l) => /\]\s*=\s*1$/.test(l)).length;
+  const oneShrub = !!grid && st.run === st.version && planted === 1 && shrubs === planted;
+
+  // The knight, waiting for his shrub.
+  const kframes = imgs.knight.naturalWidth ? Math.max(1, Math.round(imgs.knight.naturalWidth / S.knight.frame[0])) : 1;
+  $("knight").style.backgroundPosition = `${-(Math.floor(at * 2) % kframes) * S.knight.frame[0] * 8}px 0`;
+
+  // Who's talking, and the words so far.
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= at) beat = b;
+  const who = S.cast[beat.who];
+  const [fw, fh] = who.frame;
+  const px = Math.floor(165 / fw);
+  const frames = imgs["_" + beat.who] ? Math.max(1, Math.round(imgs["_" + beat.who].naturalWidth / fw)) : 1;
+  const talking = at >= beat.start && at <= beat.end;
+  const frameNo = talking ? Math.floor(at * 5) % frames : 0;
+  const sp = $("sprite").style;
+  sp.backgroundImage = `url("${TL.cast[beat.who].sprite}")`;
+  sp.width = fw * px + "px"; sp.height = fh * px + "px";
+  sp.left = (172 - fw * px) / 2 + "px"; sp.top = "10px";
+  sp.backgroundSize = `auto ${fh * px}px`;
+  sp.backgroundPosition = `${-frameNo * fw * px}px 0`;
+  $("name").textContent = TL.cast[beat.who].name;
+  let sentence = beat.sentences[0];
+  for (const s of beat.sentences) if (s.start <= at) sentence = s;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  // Code, numbers and Python's answers in the code font: Pixelify's 5 reads as S.
+  const codeWord = (w) => /[\d\[\]*=()_]/.test(w) || /^(True|False)\W*$/.test(w);
+  $("words").innerHTML = "<div>" + sentence.words.map((w, i) => {
+    const cls = i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "");
+    return `<span class="w ${cls}">${codeWord(w.text) ? `<span class="dg">${esc(w.text)}</span>` : esc(w.text)}</span>`;
+  }).join(" ") + "</div>";
+  const words = $("words");
+  if (words.firstChild.offsetHeight > words.clientHeight) throw new Error(`a caption doesn't fit: ${sentence.words.map((w) => w.text).join(" ")}`);
+
+  // The stamp, in the map panel to the right of the squares and row tags (over the knight): never over code, console, squares or tags.
+  const stp = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 1.8) stamp = a;
+  if (stamp) {
+    const p = at - stamp.t;
+    const s = p < 0.12 ? 2.2 - 1.2 * (p / 0.12) : 1;
+    const fade = p > 1.55 ? 1 - (p - 1.55) / 0.25 : 1;
+    stp.textContent = stamp.lines.join("\n");
+    stp.className = stamp.ok ? "ok" : "bad";
+    stp.style.opacity = fade;
+    const mr = $("map").getBoundingClientRect();
+    stp.style.left = (STAMP_LEFT + mr.right - 4) / 2 + "px";
+    stp.style.top = (mr.top + 54 + mr.bottom - 4) / 2 + "px";
+    stp.style.transform = `translate(-50%, -50%) rotate(-4deg) scale(${s})`;
+    if (s === 1) {
+      const r = stp.getBoundingClientRect();
+      if (r.left < 16 || r.right > SAFE_RIGHT || r.bottom > 1920 - 330) throw new Error(`the stamp leaves the safe area: ${stamp.text}`);
+      const overlaps = (b) => r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top;
+      const m = $("map").getBoundingClientRect();
+      if (r.left < STAMP_LEFT || r.right > m.right - 4 || r.top < m.top + 54 || r.bottom > m.bottom - 4) throw new Error(`the stamp leaves the map's free corner: ${stamp.text} ${JSON.stringify([r.left, r.top, r.right, r.bottom])}`);
+      for (const el of [$("scroll"), $("console"), $("talk"), $("name"), ...$("board").querySelectorAll(".sq, .tag, .lab")])
+        if (overlaps(el.getBoundingClientRect())) throw new Error(`the stamp covers ${el.id || el.className}: ${stamp.text}`);
+    }
+  } else stp.style.opacity = 0;
+
+  for (const el of $("board").querySelectorAll(".sq, .tag")) if (el.getBoundingClientRect().right > STAMP_LEFT - 8) throw new Error("the map's squares or tags reach the stamp's corner");
+  // Nothing leaves its panel.
+  for (const el of $("code").children) inside(textWidth(el).width ? { getBoundingClientRect: () => textWidth(el), textContent: el.textContent } : el, $("scroll"), "a code line");
+  for (const el of $("out").children) inside({ getBoundingClientRect: () => textWidth(el), textContent: el.textContent }, $("console"), "a console line");
+  for (const el of $("board").querySelectorAll(".row")) inside({ getBoundingClientRect: () => { const r = el.getBoundingClientRect(); const last = el.lastElementChild.getBoundingClientRect(); return { left: r.left, top: r.top, right: last.right, bottom: r.bottom, width: 1 }; }, textContent: el.textContent }, $("map"), "a map row");
+  inside({ getBoundingClientRect: () => textWidth($("kname")), textContent: $("kname").textContent }, $("map"), "the knight's name");
+  if ($("map").getBoundingClientRect().bottom + 8 > $("name").getBoundingClientRect().top) throw new Error("the map runs into the talk panel");
+  if ($("talk").getBoundingClientRect().bottom > 1920 - 330) throw new Error("the talk panel is in YouTube's bottom strip");
+  for (const el of document.querySelectorAll("#title .t, #endtext > div")) {
+    const r = el.getBoundingClientRect();
+    if (r.width && (r.left < 16 || r.right > SAFE_RIGHT)) throw new Error(`the heading passes the safe area: ${el.textContent} ${r.left}-${r.right}`);
+  }
+
+  // The end card, and its fade back to the first frame.
+  const endA = TL.actions.find((a) => a.kind === "end");
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.35) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  $("end").style.transform = looping ? "none" : `translateY(${(1 - e) * 60}px)`;
+
+  return { oneShrub, shrubs, planted, version: st.version, run: st.run, printed: printed.length };
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: why is this undefined in a callback</title>
+<!--
+  One frame of the Short, drawn by `render(t)` from the timeline that
+  content/shorts/render.ts works out (window.TL). Clive and Jazz stand in Flat 5B by
+  the chore rota pinned to the wall; below them, Jazz's laptop: rota.js in
+  the editor, and the console that runs it. Every program, every line the
+  console prints and the one error line it shows (the TypeError line of
+  Node's report, without its source excerpt and stack) come from short.json,
+  where verify.ts runs them through the real `node`. setup() also runs each
+  program in this browser's own JavaScript (a class body is strict here too)
+  and refuses to draw a frame if it prints or throws anything else, and the
+  edit (function (j) to (j) =>) must turn the program on screen into exactly
+  the next one. The rota on the wall is filled in from what the console
+  printed, nothing else. render(t) reports, for the stamps, what the console
+  on screen shows, held to what this browser did, and throws if any text
+  leaves its panel or passes x = 940, or if a stamp covers any code, console,
+  rota or caption text.
+-->
+<style>
+  @font-face { font-family: "Pixelify"; src: url("../../../../games/flatmates/assets/fonts/PixelifySans.ttf"); font-weight: 400 700; }
+  /* Captions: Libre Franklin (OFL), because Pixelify's capitals misread (C as O, B as 8). */
+  @font-face { font-family: "Franklin"; src: url("../../../../games/curb/assets/fonts/LibreFranklin.ttf"); font-weight: 100 900; }
+  @font-face { font-family: "VT323"; src: url("../../../../games/flatmates/assets/fonts/VT323.ttf"); }
+  :root {
+    /* games/flatmates/core/palette.gd */
+    --ink: #141219; --paper: #f5ebd6; --magnolia: #e6d6b8; --carpet: #734d38; --wood-dark: #613d29;
+    --js: #f7de1f; --code: #dbe6ff; --code-bg: rgba(26, 28, 41, .96); --code-line: #42476a;
+    --kw: #c78fff; --str: #9ee685; --num: #ffa866; --cmt: #808aa8; --call: #80c7ff;
+    --clive: #75a8fa; --jazz: #fa6b61; --red: #e04d47; --green: #75d680; --amber: #ffb34d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { position: relative; font-family: "Pixelify", sans-serif; color: var(--paper); }
+  .layer { position: absolute; inset: 0; }
+  .pixel { image-rendering: pixelated; }
+  #bg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-50%); }
+  #shade { background: linear-gradient(180deg, rgba(14, 12, 20, .84) 0%, rgba(14, 12, 20, .7) 40%, rgba(14, 12, 20, .86) 100%); }
+
+  /* The hook: on screen from the first frame to the last. */
+  #title { position: absolute; left: 0; width: 940px; top: 40px; text-align: center; line-height: 1; text-shadow: 0 7px 0 rgba(0, 0, 0, .6); }
+  #title { top: 26px; }
+  #title .small { font-family: "VT323"; font-size: 104px; line-height: 96px; color: var(--paper); letter-spacing: 2px; white-space: nowrap; }
+  #title .small b { font-weight: 400; color: var(--js); background: #33384f; border-radius: 8px; padding: 0 14px; }
+  #title .big { font-family: "VT323"; font-size: 180px; line-height: 150px; color: var(--js); white-space: nowrap; }
+
+  .panel { position: absolute; border: 5px solid #000; box-shadow: 0 10px 0 rgba(0, 0, 0, .45); }
+  .panel .head { height: 46px; line-height: 46px; padding: 0 18px; display: flex; justify-content: space-between;
+                 background: var(--code-line); color: var(--paper); font-family: "VT323"; font-size: 38px; }
+  .panel .head .tab { color: var(--js); }
+  .panel .head .note { color: #a9b2cf; font-size: 32px; }
+
+  /* Flat 5B: the flatmates, and the chore rota pinned to the wall. */
+  #flat { left: 36px; top: 284px; width: 884px; height: 244px; overflow: hidden; background: var(--magnolia); }
+  #flatbg { position: absolute; left: -100px; top: -200px; width: 1088px; height: 459px; }
+  .mate { position: absolute; width: 128px; height: 192px; background-repeat: no-repeat; background-size: 768px 192px; }
+  .mate .tag { position: absolute; left: 50%; top: -48px; transform: translateX(-50%); font-family: "VT323"; font-size: 40px;
+               padding: 0 10px; line-height: 38px; color: var(--ink); border: 3px solid #000; white-space: nowrap; }
+  .shadow { position: absolute; width: 120px; height: 16px; border-radius: 50%; background: rgba(0, 0, 0, .35); }
+  #rota { position: absolute; left: 18px; top: 22px; width: 182px; background: var(--paper); color: var(--ink); border: 4px solid #000;
+          transform: rotate(-2deg); padding: 6px 12px 8px; font-family: "VT323"; font-size: 42px; line-height: 44px; box-shadow: 0 6px 0 rgba(0, 0, 0, .35); }
+  #rota .h { color: #b23a35; }
+  #rota .r { display: flex; justify-content: space-between; }
+  #rota .who { color: #a49a88; }
+  #rota .who.set { color: #2f7d2a; background: #e7f3d9; padding: 0 4px; }
+  #rota .pin { position: absolute; left: 50%; top: -10px; width: 18px; height: 18px; margin-left: -9px; background: var(--red); border: 3px solid #000; border-radius: 50%; }
+
+  /* Jazz's laptop: the editor... */
+  #editor { left: 36px; top: 540px; width: 884px; height: 556px; background: var(--code-bg); }
+  #code { position: absolute; left: 0; top: 46px; right: 0; bottom: 0; padding: 10px 24px; overflow: hidden;
+          font-family: "VT323"; font-size: 64px; line-height: 54px; color: var(--code); white-space: pre; }
+  #code .line { height: 54px; }
+  .k { color: var(--kw); } .c { color: var(--call); } .n { color: var(--num); } .o { color: var(--js); } .s { color: var(--str); }
+  /* VT323's < and > read as ( and ): those are drawn in Pixelify, which draws them as arrows. */
+  .ang { font-family: "Pixelify"; font-weight: 700; font-size: 56px; }
+  /* The edit just made: a block behind it, never a line under it. */
+  .ed { background: #6a5a12; outline: 3px solid var(--js); border-radius: 4px; }
+  .cursor { display: inline-block; width: 28px; height: 54px; background: var(--js); vertical-align: -8px; }
+  /* In the editor the cursor takes no room of its own: it sits over the next character, as an editor's does. */
+  #code .cursor { width: 8px; margin-right: -8px; }
+
+  /* ...and the console that runs it. */
+  #console { left: 36px; top: 1108px; width: 884px; height: 224px; background: rgba(10, 10, 16, .97); }
+  #out { position: absolute; left: 0; top: 46px; right: 0; bottom: 0; padding: 6px 24px; overflow: hidden;
+         font-family: "VT323"; font-size: 58px; line-height: 50px; color: var(--js); white-space: pre; }
+  #out .line { height: 50px; }
+  #out .cmd { color: var(--cmt); }
+  #out .err { color: #ff9a8f; }
+  /* The word the lesson is about: a block behind it. */
+  #out .undef { color: var(--paper); background: #8a2d2a; border-radius: 4px; padding: 0 4px; }
+
+  /* VT323, not Pixelify: Pixelify's bold C reads as O. */
+  #stamp { position: absolute; left: 700px; top: 620px; font-family: "VT323"; font-size: 68px; line-height: 66px; letter-spacing: 3px; padding: 2px 20px;
+           border: 10px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(245, 235, 214, .96); }
+  #stamp.weird { color: var(--red); border-color: var(--red); }
+  #stamp.good { color: #2f8a3e; border-color: #2f8a3e; }
+
+  #talk { left: 36px; top: 1404px; width: 884px; height: 182px; background: rgba(20, 18, 26, .95); }
+  #face { position: absolute; left: 12px; top: 12px; width: 148px; height: 148px; background-color: #2a2838; background-repeat: no-repeat; }
+  #name { position: absolute; left: -5px; top: -50px; height: 46px; line-height: 48px; padding: 0 16px; color: var(--ink);
+          font-family: "VT323"; font-size: 44px; border: 5px solid #000; border-bottom: none; }
+  #words { position: absolute; left: 180px; top: 10px; right: 18px; bottom: 10px; display: flex; align-items: center;
+           font-family: "Franklin"; font-weight: 800; font-size: 48px; line-height: 58px; color: #fff; }
+  #words .w.now { color: var(--js); }
+  /* A code word in a caption: the code font, a size up, on a chip. */
+  #words .w.code { font-family: "VT323"; font-weight: 400; font-size: 64px; color: var(--str); background: #33384f; border-radius: 6px; padding: 0 8px; }
+  #words .w.code.now { color: var(--js); }
+  #words .w.later { visibility: hidden; }
+
+  #end { opacity: 0; }
+  #endbg { position: absolute; height: 1920px; top: 0; }
+  #endshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 12, 20, .55) 0%, rgba(14, 12, 20, .35) 40%, rgba(14, 12, 20, .9) 100%); }
+  #endtext { position: absolute; left: 0; width: 940px; top: 190px; text-align: center; line-height: .9; text-shadow: 0 8px 0 rgba(0, 0, 0, .6); }
+  #endtext .name { font-family: "Pixelify"; font-weight: 700; font-size: 128px; color: var(--paper); }
+  #endtext .name b { color: var(--js); }
+  #endtext .tag { font-family: "VT323"; font-weight: 400; font-size: 58px; line-height: 60px; margin: 36px auto 0; white-space: pre-line; width: 800px;
+                  background: rgba(20, 18, 26, .88); padding: 18px 20px; text-shadow: none; border: 4px solid #000; }
+  #endtext .url { display: inline-block; font-family: "Pixelify"; font-weight: 700; font-size: 56px; color: var(--ink); background: var(--js);
+                  padding: 14px 30px; margin-top: 40px; text-shadow: none; border: 5px solid #000; }
+</style>
+</head>
+<body>
+  <img id="bg" class="pixel" alt="">
+  <div id="shade" class="layer"></div>
+
+  <div id="title"><div class="small">why is <b>this</b></div><div class="big">undefined?</div></div>
+
+  <div id="flat" class="panel">
+    <img id="flatbg" class="pixel" alt="">
+    <div id="rota"><div class="pin"></div><div class="h">rota</div><div id="rotarows"></div></div>
+    <div id="shadow-clive" class="shadow"></div><div id="shadow-jazz" class="shadow"></div>
+    <div id="mate-clive" class="mate pixel"><div class="tag">Clive</div></div>
+    <div id="mate-jazz" class="mate pixel"><div class="tag">Jazz</div></div>
+  </div>
+
+  <div id="editor" class="panel"><div class="head"><span class="tab" id="file"></span><span class="note">jazz's laptop</span></div><div id="code"></div></div>
+  <div id="console" class="panel"><div class="head"><span class="tab">console</span><span class="note">real Node, every run</span></div><div id="out"></div></div>
+
+  <div id="talk" class="panel"><div id="name"></div><div id="face" class="pixel"></div><div id="words"></div></div>
+
+  <div id="stamp"></div>
+
+  <div id="end" class="layer">
+    <img id="endbg" class="pixel" alt="">
+    <div id="endshade"></div>
+    <div id="endtext">
+      <div class="name">Flatmates<b>.js</b></div>
+      <div class="tag"></div>
+      <div class="url"></div>
+    </div>
+  </div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LOOP = 0.4;          // the last moments fade back to the first frame, so the Short loops
+const SPRITE = 8;          // px of the frame per px of a flatmate's 16x24 sprite
+const FLOOR = 236;         // where their feet are, in the flat panel
+const CMD = 0.3;           // after "$ node rota.js", before the answer comes
+const RIGHT = 940;         // nothing that matters past here: YouTube's buttons
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+let TL = null, TYPES = [], RUNS = [], REAL = {}, FIRST = null, COLS = 0;
+
+// A program, run by this browser's own JavaScript: console.log noted, and
+// what it throws, written as Node writes the error's first line.
+function realRun(name) {
+  const p = TL.short.programs[name];
+  const logs = [];
+  let err = null;
+  try { new Function("console", p.code.join("\n"))({ log: (...a) => logs.push(a.map(String).join(" ")) }); }
+  catch (e) { err = `${e.name}: ${e.message}`; }
+  return { logs, err };
+}
+
+// What an edit leaves in the editor: [before, old, new, after] of the program
+// shown before it, the old words swapped for the new. It must be exactly the
+// program the edit is for.
+function editOf(a, prevName) {
+  const prev = TL.short.programs[prevName].code.join("\n");
+  const [from, to] = a.edit;
+  const i = prev.indexOf(from);
+  if (i < 0 || prev.indexOf(from, i + 1) >= 0) throw new Error(`edit ${from} -> ${to}: not once in ${prevName}`);
+  const parts = [prev.slice(0, i), from, to, prev.slice(i + from.length)];
+  if (parts[0] + to + parts[3] !== TL.short.programs[a.program].code.join("\n")) throw new Error(`edit ${from} -> ${to} doesn't make ${a.program}`);
+  return parts;
+}
+
+// What the console prints for a program: its lines, or its error line cut at
+// spaces into rows as wide as the console.
+function outRows(p) {
+  if (!p.err) return p.out.map((l) => ({ text: l, err: false }));
+  const rows = [];
+  let row = "";
+  for (const w of p.err.split(" ")) {
+    const next = row ? row + " " + w : w;
+    if (next.length > COLS && row) { rows.push(row); row = w; } else row = next;
+  }
+  rows.push(row);
+  if (rows.join(" ") !== p.err) throw new Error("the error's rows don't make the error");
+  return rows.map((text) => ({ text, err: true }));
+}
+
+async function setup(tl) {
+  TL = tl;
+  $("bg").src = tl.background;
+  $("flatbg").src = tl.background;
+  $("endbg").src = tl.endBackground;
+  // title.png is 480x270: show its right-hand side, the front door and the two of them.
+  $("endbg").style.left = -(1920 / 270) * 330 + "px";
+  $("end").querySelector(".tag").textContent = tl.tagline;
+  $("end").querySelector(".url").textContent = tl.url;
+  for (const [who, c] of Object.entries(tl.short.cast)) {
+    const m = $("mate-" + who);
+    m.style.backgroundImage = `url("${tl.cast[who].sprite}")`;
+    m.querySelector(".tag").style.background = c.tint;
+  }
+  TYPES = tl.actions.filter((a) => a.kind === "type");
+  RUNS = tl.actions.filter((a) => a.kind === "run");
+  FIRST = RUNS[0].program;
+  let shown = FIRST;
+  for (const a of TYPES) { a.parts = editOf(a, shown); shown = a.program; }
+  // Each program the Short runs, in this browser too: the same lines and the same error as Node (verify.ts), or no frame.
+  for (const name of new Set(RUNS.map((r) => r.program))) {
+    const p = tl.short.programs[name];
+    const got = realRun(name);
+    if (JSON.stringify(got.logs) !== JSON.stringify(p.out) || got.err !== (p.err ?? null))
+      throw new Error(`${name}: this browser gives ${JSON.stringify(got)}, the Short shows ${JSON.stringify({ out: p.out, err: p.err })}`);
+    REAL[name] = got;
+  }
+  await document.fonts.load('64px "VT323"');
+  await document.fonts.load('58px "VT323"');
+  await document.fonts.load('700 48px "Pixelify"');
+  await document.fonts.load('700 56px "Pixelify"');
+  await document.fonts.load('800 48px "Franklin"');
+  await document.fonts.ready;
+  await Promise.all([...document.images].map((i) => i.decode().catch(() => null)));
+  // How many characters fit in a console row, by the console font's own width.
+  const out = $("out"), probe = document.createElement("span");
+  probe.textContent = "0".repeat(40);
+  out.appendChild(probe);
+  const cw = probe.getBoundingClientRect().width / 40;
+  out.removeChild(probe);
+  const cs = getComputedStyle(out);
+  COLS = Math.floor((out.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) / cw);
+  for (const name of Object.keys(tl.short.programs)) {
+    $("code").innerHTML = codeHtml(tl.short.programs[name].code.join("\n"), -1, -1, false); fits($("code"), "editor: " + name);
+    $("out").innerHTML = consoleHtml(tl.short.programs[name], true); fits($("out"), "console: " + name);
+  }
+}
+
+// Throws if any row in the box reaches past its inner edge, or past x = 940.
+function fits(box, what) {
+  const b = box.getBoundingClientRect();
+  const cs = getComputedStyle(box);
+  const right = Math.min(b.right - parseFloat(cs.paddingRight) + 1, RIGHT), bottom = b.bottom + 1;
+  for (const el of box.querySelectorAll(".line")) {
+    const range = document.createRange(); range.selectNodeContents(el);
+    const r = range.getBoundingClientRect();
+    if (r.width && (r.right > right || r.bottom > bottom)) throw new Error(`${what}: "${el.textContent}" passes the panel's edge (${Math.round(r.right)} > ${Math.round(right)} or ${Math.round(r.bottom)} > ${Math.round(bottom)})`);
+  }
+}
+
+// A piece of JavaScript, coloured as the game's editor colours it.
+function colour(code) {
+  return code.replace(/('[^']*'?)|(\b(?:class|new|function|this)\b)|(\b(?:console|log|forEach|bind)\b)|(\b\d+\b)|(=>|=)|([\s\S])/g, (m, s, k, c, n, o) =>
+    s ? `<span class="s">${esc(m)}</span>` : k ? `<span class="k">${m}</span>` : c ? `<span class="c">${m}</span>` : n ? `<span class="n">${m}</span>`
+      : o ? `<span class="o">${esc(m).replace(/&lt;|&gt;/g, (x) => `<span class="ang">${x}</span>`)}</span>` : esc(m));
+}
+
+// The editor's text, a line a row, with the span [hs, he) marked (the edit)
+// and a cursor at he if typing.
+function codeHtml(text, hs, he, cursor) {
+  const rows = [];
+  let at = 0;
+  for (const line of text.split("\n")) {
+    const a = at, b = at + line.length;
+    let html = "";
+    if (hs >= 0 && hs <= b && he >= a && (he > hs || cursor)) {
+      const s = Math.max(hs, a) - a, e = Math.min(he, b) - a;
+      html = colour(line.slice(0, s)) + (e > s ? `<span class="ed">${colour(line.slice(s, e))}</span>` : "") + (cursor ? '<span class="cursor"></span>' : "") + colour(line.slice(e));
+    } else html = colour(line);
+    rows.push(`<div class="line">${html}</div>`);
+    at = b + 1;
+  }
+  return rows.join("");
+}
+
+// The console after a run: the command, then (once it's answered) what it printed.
+function consoleHtml(prog, answered) {
+  const html = [`<div class="line cmd">$ node ${esc(prog.file)}</div>`];
+  if (!answered) { html.push(`<div class="line"><span class="cursor"></span></div>`); return html.join(""); }
+  for (const r of outRows(prog))
+    html.push(r.err ? `<div class="line err">${esc(r.text).replace(/\bundefined\b/, '<span class="undef">undefined</span>')}</div>` : `<div class="line">${esc(r.text)}</div>`);
+  return html.join("");
+}
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+
+  // The editor: the first program, or the last edit so far, typed over its dur.
+  let typed = null;
+  for (const a of TYPES) if (a.t <= at) typed = a;
+  let program = FIRST;
+  if (typed) {
+    program = typed.program;
+    const [before, from, to, after] = typed.parts;
+    // Rub the old words out, then type the new ones, over the edit's dur.
+    const p = clamp((at - typed.t) / typed.dur);
+    const steps = from.length + to.length;
+    const k = Math.floor(p * steps);
+    const mid = k < from.length ? from.slice(0, from.length - k) : to.slice(0, k - from.length);
+    $("code").innerHTML = codeHtml(before + mid + after, before.length, before.length + mid.length, p < 1);
+  } else $("code").innerHTML = codeHtml(TL.short.programs[FIRST].code.join("\n"), -1, -1, false);
+  $("file").textContent = TL.short.programs[program].file;
+
+  // The console: the last run, unless the program's been edited since.
+  let run = null;
+  for (const a of RUNS) if (a.t <= at) run = a;
+  if (run && typed && typed.t > run.t) run = null;
+  const answered = !!run && at >= run.t + CMD;
+  if (run) $("out").innerHTML = consoleHtml(TL.short.programs[run.program], answered);
+  else $("out").innerHTML = `<div class="line cmd">$ ${Math.floor(at * 2) % 2 ? "" : '<span class="cursor"></span>'}</div>`;
+  fits($("out"), "console");
+  fits($("code"), "editor");
+  const prog = run ? TL.short.programs[run.program] : null;
+  const shown = answered && !prog.err ? prog.out.slice() : [];
+  const shownErr = answered && prog.err ? [...$("out").querySelectorAll(".err")].map((e) => e.textContent).join(" ") : null;
+
+  // The rota on the wall: each chore's name, from what the console printed, and nothing else.
+  const jobs = ["bins", "hob"];
+  $("rotarows").innerHTML = jobs.map((j) => {
+    const line = shown.find((l) => l.endsWith(" " + j));
+    const who = line ? line.slice(0, -j.length - 1) : null;
+    return `<div class="r"><span>${j}</span><span class="who${who ? " set" : ""}">${who ? esc(who) : "?"}</span></div>`;
+  }).join("");
+
+  // Who's talking, and the words so far.
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= at) beat = b;
+  const talking = at >= beat.start && at < beat.end;
+  const cast = TL.short.cast[beat.who];
+  const face = $("face");
+  face.style.backgroundImage = `url("${TL.cast[beat.who].sprite}")`;
+  face.style.backgroundSize = `${96 * 9.25}px ${24 * 9.25}px`;
+  face.style.backgroundPosition = `0px -2px`;
+  $("name").textContent = cast.name;
+  $("name").style.background = cast.tint;
+  let sentence = beat.sentences[0];
+  for (const s of beat.sentences) if (s.start <= at) sentence = s;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  // A word in backticks is code (a name, a keyword): the code font, on a chip;
+  // anything after the closing backtick (a full stop) stays in the caption font.
+  $("words").innerHTML = "<div>" + sentence.words.map((w, i) => {
+    const state = i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "");
+    const m = /^`([^`]+)`(.*)$/.exec(w.text);
+    return m ? `<span class="w code ${state}">${esc(m[1])}</span><span class="w ${state}">${esc(m[2])}</span>`
+             : `<span class="w ${state}">${esc(w.text)}</span>`;
+  }).join(" ") + "</div>";
+
+  // The flatmates: whoever's talking bobs, whoever's typing or running points
+  // at the laptop, and Jazz jumps when he's pleased with himself.
+  for (const [who, c] of Object.entries(TL.short.cast)) {
+    let frame = 0, lift = 0;
+    const busy = TL.actions.find((a) => a.who === who && (a.kind === "type" || a.kind === "run") && a.t <= at && at < a.t + (a.dur ?? 0) + 0.6);
+    if (busy) frame = 5;
+    if (talking && beat.who === who && !busy) { frame = Math.floor(at * 6) % 3 === 0 ? 1 : 0; lift = Math.abs(Math.sin(at * 9)) * 6; }
+    for (const a of TL.actions) {
+      if (a.kind !== "jump" || a.who !== who || a.t > at || at - a.t >= a.dur) continue;
+      frame = 3; lift = Math.sin(((at - a.t) / a.dur) * Math.PI) * 40;
+    }
+    const m = $("mate-" + who), sh = $("shadow-" + who);
+    const faceLeft = who === "jazz";
+    m.style.backgroundPosition = `${-frame * 16 * SPRITE}px 0px`;
+    m.style.left = c.x + "px";
+    m.style.top = FLOOR - 24 * SPRITE - lift + "px";
+    m.style.transform = faceLeft ? "scaleX(-1)" : "none";
+    m.querySelector(".tag").style.transform = `translateX(-50%)${faceLeft ? " scaleX(-1)" : ""}`;
+    sh.style.left = c.x + 4 + "px"; sh.style.top = FLOOR - 10 + "px";
+    sh.style.opacity = 1 - lift / 200;
+  }
+
+  // The stamp: a place of its own, the wall right of Jazz.
+  const st = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 1.7) stamp = a;
+  if (stamp) {
+    const p = at - stamp.t;
+    const s = p < 0.12 ? 2.2 - 1.2 * (p / 0.12) : 1;
+    const fade = p > 1.45 ? 1 - (p - 1.45) / 0.25 : 1;
+    st.textContent = stamp.text;
+    st.className = stamp.tone;
+    st.style.top = "420px";
+    st.style.left = 914 - st.offsetWidth / 2 + "px";
+    st.style.opacity = fade;
+    st.style.transform = `translate(-50%, -50%) rotate(-4deg) scale(${s})`;
+  } else st.style.opacity = 0;
+
+  // The end card, and its fade back to the first frame.
+  const endA = TL.actions.find((a) => a.kind === "end");
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.35) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  $("end").style.transform = looping ? "none" : `translateY(${(1 - e) * 60}px)`;
+
+  // Nothing leaves its panel, or reaches YouTube's buttons.
+  const tb = $("talk").getBoundingClientRect();
+  for (const w of $("words").querySelectorAll(".w")) {
+    const r = w.getBoundingClientRect();
+    if (r.width && (r.right > Math.min(tb.right - 10, RIGHT) || r.left < tb.left || r.bottom > tb.bottom - 4 || r.top < tb.top + 4))
+      throw new Error(`caption word "${w.textContent}" leaves its panel at t=${t.toFixed(2)}`);
+  }
+  const fb = $("flat").getBoundingClientRect(), rb = $("rota").getBoundingClientRect();
+  if (rb.bottom > fb.bottom || rb.left < fb.left) throw new Error("the rota leaves the flat");
+  for (const el of [...$("title").children, ...document.querySelectorAll(".mate .tag"), ...document.querySelectorAll("#endtext > *")]) {
+    const g = document.createRange(); g.selectNodeContents(el);
+    const r = g.getBoundingClientRect(); if (r.width && (r.right > RIGHT || r.left < 0)) throw new Error(`"${el.textContent}" passes x = 940`);
+  }
+  if (e < 1 && stamp && at - stamp.t >= 0.12 && st.style.opacity > 0) {
+    const r = st.getBoundingClientRect();
+    if (r.right > RIGHT) throw new Error(`stamp "${st.textContent}" reaches YouTube's buttons`);
+    const over = (b) => r.left < b.right && b.left < r.right && r.top < b.bottom && b.top < r.bottom;
+    const texts = [$("editor"), $("console"), $("talk"), $("rota"), ...document.querySelectorAll(".mate .tag"), ...$("title").children];
+    for (const el of texts) if (over(el.getBoundingClientRect())) throw new Error(`stamp "${st.textContent}" covers ${el.id || el.textContent} at t=${t.toFixed(2)}`);
+  }
+
+  // For the renderer's checks: what the console on screen shows, held to
+  // what this browser's own JavaScript did with the same program.
+  const code = TL.short.programs[program].code.join("\n");
+  const real = run ? REAL[run.program] : null;
+  return {
+    program: run && run.program, lines: shown, error: shownErr,
+    // the trap: a plain function in forEach, inside a class; nothing printed, and
+    // the error on screen is the one this browser threw: this was undefined.
+    trapUndefined: !!run && run.program === "trap" && shownErr !== null && shownErr === real.err && real.logs.length === 0
+      && /^TypeError: Cannot read properties of undefined \(reading 'name'\)$/.test(shownErr)
+      && /forEach\(function \(j\)/.test(code) && /^class /.test(code),
+    // the fix: the arrow, and the rota printed, this.name read as 'Jazz'.
+    fixed: !!run && run.program === "fix" && real.err === null && JSON.stringify(shown) === JSON.stringify(real.logs)
+      && JSON.stringify(shown) === JSON.stringify(["Jazz bins", "Jazz hob"]) && /forEach\(\(j\) => \{/.test(code),
+  };
+}
+</script>
+</body>
+</html>

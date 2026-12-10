@@ -1,4 +1,4 @@
-// The blog at /blog/: a page for each post in site/blog/, the index and the
+// The blog at /blog/: a page for each post in content/blog/, the index and the
 // RSS feed. The posts are the Dunder Club's newsletter too (deploy/src/post.ts).
 
 import { existsSync, readdirSync } from "node:fs";
@@ -7,16 +7,16 @@ import { gamePage } from "../static/social/bar.ts";
 import { clubJoinHtml } from "../static/social/club_button.ts";
 import { GAMES, type GameDef, type GameKey } from "../static/social/games.ts";
 import { KINDS, type Post, type PostKind, longDate, postLinks, readPost, renderHtml, sortPosts } from "../../deploy/src/post.ts";
-import { SITE, SITE_PAGE, SITE_URL, esc, page, read } from "../lib.ts";
+import { ROOT, SITE_PAGE, SITE_URL, esc, page, read } from "../lib.ts";
 
 // ---- The blog ----
 //
-// site/blog/*.md, one post a file (deploy/src/post.ts says how they're
+// content/blog/*.md, one post a file (deploy/src/post.ts says how they're
 // written). The Dunder Club's newsletter is these posts, mailed: the admin
 // area's editor (stats/src/routes/club.tsx) starts from one, and mail.ts
 // draws it with the same parser this does, so the two can't drift apart.
 
-export const BLOG = join(SITE, "blog");
+export const BLOG = join(ROOT, "content", "blog");
 export const BLOG_DESC = "The Dunder Quest blog: each new game when it's ready, and the things we tried that didn't work. It's the Dunder Club's newsletter too.";
 /** The blog's feed, for a page's <head>. */
 export const feedLink = (prefix: string) => `<link rel="alternate" type="application/rss+xml" title="The Dunder Quest blog" href="${prefix}blog/feed.xml">`;
@@ -27,8 +27,8 @@ export function loadPosts(): Post[] {
   const posts = files.map((f) => readPost(f, read(join(BLOG, f))));
   const seen = new Set<string>();
   for (const post of posts) {
-    if (post.game && !(post.game in GAMES)) throw new Error(`site/blog: "${post.slug}" names a game that isn't in games.ts: ${post.game}`);
-    if (seen.has(post.slug)) throw new Error(`site/blog: two posts are called "${post.slug}"`);
+    if (post.game && !(post.game in GAMES)) throw new Error(`content/blog: "${post.slug}" names a game that isn't in games.ts: ${post.game}`);
+    if (seen.has(post.slug)) throw new Error(`content/blog: two posts are called "${post.slug}"`);
     seen.add(post.slug);
   }
   return sortPosts(posts);
@@ -171,7 +171,7 @@ export function checkPostLinks(posts: Post[], out: string): void {
       const path = href.split(/[?#]/)[0];
       if (plays.has(path)) continue; // the games themselves are exported into the site after this (scripts/export_web.sh)
       const file = join(out, path.endsWith("/") ? `${path}index.html` : path);
-      if (!existsSync(file)) throw new Error(`site/blog: "${post.slug}" links to ${href}, which the site doesn't have`);
+      if (!existsSync(file)) throw new Error(`content/blog: "${post.slug}" links to ${href}, which the site doesn't have`);
     }
   }
 }

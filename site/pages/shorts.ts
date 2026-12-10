@@ -1,13 +1,13 @@
 // The YouTube Shorts: /shorts/, and the strip of a game's Shorts on its page.
 
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { gamePage } from "../static/social/bar.ts";
 import { GAMES, type GameKey } from "../static/social/games.ts";
 import { longDate } from "../../deploy/src/post.ts";
 import { CHANNEL, Json, ROOT, SITE_PAGE, SITE_URL, esc, page, read } from "../lib.ts";
 
-/** A YouTube Short, from its shorts/<name>/short.json (shorts/README.md). */
+/** A YouTube Short, from its content/shorts/<game>/<name>/short.json (content/shorts/README.md). */
 export type Short = {
   name: string; game: GameKey; title: string; lesson: string; video: string; published: string; background: string;
   code: { label: string; code: string[] }[]; script: { who: string; text: string }[];
@@ -15,17 +15,30 @@ export type Short = {
 
 export const SHORTS_DESC = "One-minute programming lessons from the Dunder Quest games: the trap first, then the fix, shown working, with the code and every word that's said.";
 
+/** Where the Shorts are: content/shorts/<game>/<name>/, a folder per game. */
+export const SHORTS = join(ROOT, "content", "shorts");
+
+/** Every Short's folder, by name (each game's Shorts are in a folder of its own, named for the game's key). */
+export function shortFolders(): { game: string; name: string }[] {
+  const all: { game: string; name: string }[] = [];
+  for (const game of readdirSync(SHORTS)) {
+    if (!statSync(join(SHORTS, game)).isDirectory()) continue;
+    for (const name of readdirSync(join(SHORTS, game))) all.push({ game, name });
+  }
+  return all.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+}
+
 /** Every Short that's public on YouTube, newest first: one with a video ID and the date it went public (`youtube.published`, which `--publish` writes). */
 export function loadShorts(): Short[] {
-  const dir = join(ROOT, "shorts");
   const shorts: Short[] = [];
-  for (const name of readdirSync(dir).sort()) {
-    const file = join(dir, name, "short.json");
+  for (const { game, name } of shortFolders()) {
+    const file = join(SHORTS, game, name, "short.json");
     if (!existsSync(file)) continue;
     const data = JSON.parse(read(file));
+    const where = `content/shorts/${game}/${name}/short.json`;
+    if (data.game !== game) throw new Error(`${where}: "game" is ${data.game}, but it's in ${game}'s folder`);
     const yt = data.youtube ?? {};
     if (!yt.video || !yt.published) continue;
-    const where = `shorts/${name}/short.json`;
     if (!(data.game in GAMES)) throw new Error(`${where}: "game" ${data.game} isn't in games.ts`);
     if (!/^\d{4}-\d\d-\d\d$/.test(yt.published)) throw new Error(`${where}: "published" should be a date, YYYY-MM-DD`);
     if (!data.lesson?.length) throw new Error(`${where}: a public Short needs a "lesson", the code it teaches, for /shorts/`);
