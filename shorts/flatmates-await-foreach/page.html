@@ -80,7 +80,7 @@
   #out .done { color: var(--js); }
   #out .ms { color: var(--cmt); font-size: 46px; }
 
-  #stamp { position: absolute; left: 620px; top: 1200px; font-family: "Pixelify"; font-weight: 700; font-size: 62px; padding: 4px 26px;
+  #stamp { position: absolute; left: 530px; top: 1200px; font-family: "Pixelify"; font-weight: 700; font-size: 54px; padding: 2px 22px;
            border: 10px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(245, 235, 214, .95); }
   #stamp.weird { color: var(--red); border-color: var(--red); }
   #stamp.good { color: #2f8a3e; border-color: #2f8a3e; }
@@ -144,7 +144,8 @@ const LOOP = 0.4;          // the last moments fade back to the first frame, so 
 const SPRITE = 8;          // px of the frame per px of a flatmate's 16x24 sprite
 const FLOOR = 236;         // where their feet are, in the flat panel
 const SLOW = 2;            // the console prints at twice the real time, so it can be seen
-const CMD = 0.25;          // after "$ node chores.mjs", before the program starts
+const CMD = 0.25;
+const STAND = { clive: 100, jazz: 380 };   // left of each flatmate in the flat, clear of the rota          // after "$ node chores.mjs", before the program starts
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -296,11 +297,11 @@ function render(t) {
     const m = $("mate-" + who), sh = $("shadow-" + who);
     const faceLeft = who === "jazz";
     m.style.backgroundPosition = `${-frame * 16 * SPRITE}px 0px`;
-    m.style.left = c.x - 40 + "px";
+    m.style.left = STAND[who] + "px";
     m.style.top = FLOOR - 24 * SPRITE - lift + "px";
     m.style.transform = faceLeft ? "scaleX(-1)" : "none";
     m.querySelector(".tag").style.transform = `translateX(-50%)${faceLeft ? " scaleX(-1)" : ""}`;
-    sh.style.left = c.x - 40 + 10 + "px"; sh.style.top = FLOOR - 9 + "px";
+    sh.style.left = STAND[who] + 10 + "px"; sh.style.top = FLOOR - 9 + "px";
     sh.style.opacity = 1 - lift / 160;
   }
 

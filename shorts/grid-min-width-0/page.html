@@ -41,42 +41,42 @@
 
   .panel { position: absolute; border: 4px solid var(--blue-dark); box-shadow: 0 10px 0 rgba(0, 0, 0, .45); }
   .panel .head { height: 50px; line-height: 52px; padding: 0 18px; font-size: 30px; display: flex; justify-content: space-between; }
-  #plan { left: 36px; top: 372px; width: 1000px; height: 510px; background: var(--blue); }
+  #plan { left: 36px; top: 372px; width: 1000px; height: 430px; background: var(--blue); }
   #plan .head { background: var(--blue-dark); color: var(--cream); }
   #plan .head .note { color: var(--blue-light); font-size: 24px; }
-  #body { position: absolute; left: 0; top: 50px; width: 1000px; height: 460px; overflow: hidden; }
+  #body { position: absolute; left: 0; top: 50px; width: 1000px; height: 380px; overflow: hidden; }
   /* Scaled by a transform, so Chrome lays the hall out at its own size. */
   #stage { position: absolute; left: 0; top: 0; width: 313px; height: 144px; transform-origin: 0 0; }
   #hall { position: absolute; background-color: var(--blue-pale); line-height: 100px;
           background-image: linear-gradient(var(--blue-light) .4px, transparent .4px), linear-gradient(90deg, var(--blue-light) .4px, transparent .4px);
           background-size: 10px 10px; outline: 2.4px solid var(--concrete); }
   /* The board and the door: paint only, no size. */
-  #board { background: var(--cork); box-shadow: inset 0 0 0 1.4px #6e4a1c; font-family: "Pixelify"; font-size: 12px; color: var(--cream); text-shadow: .7px .7px 0 #1a0e04, -.5px -.5px 0 #1a0e04; }
+  #board { background: var(--cork); box-shadow: inset 0 0 0 1.4px #6e4a1c; font-family: "Pixelify"; font-size: 15px; color: var(--cream); text-shadow: .7px .7px 0 #1a0e04, -.5px -.5px 0 #1a0e04; }
   #door { background: linear-gradient(90deg, transparent 6px, #5a3418 6px, #5a3418 7px, transparent 7px),
                       radial-gradient(circle at 12px 54px, #f2c14e 2.6px, transparent 3px), var(--wood);
           box-shadow: inset 0 0 0 1.4px #3b220f; }
-  #halllabel { position: absolute; font-size: 9px; color: var(--blue-light); white-space: nowrap; }
+  #halllabel { position: absolute; font-family: "VT323"; font-size: 12px; color: var(--blue-light); white-space: nowrap; }
   #wall { position: absolute; width: 0; outline: 1.2px dashed var(--red-light); }
 
-  #stamp { position: absolute; left: 540px; top: 858px; font-family: "Pixelify"; font-weight: 700; font-size: 70px; padding: 8px 30px;
+  #stamp { position: absolute; left: 540px; top: 800px; font-family: "Pixelify"; font-weight: 700; font-size: 70px; padding: 8px 30px;
            border: 10px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(253, 248, 230, .92); }
   #stamp.ok { color: var(--green); border-color: var(--green); }
   #stamp.bad { color: var(--red); border-color: var(--red); }
 
-  #sheet { left: 36px; top: 902px; width: 884px; height: 452px; background: var(--paper); border-color: #6b2620; }
+  #sheet { left: 36px; top: 822px; width: 884px; height: 542px; background: var(--paper); border-color: #6b2620; }
   #sheet .head { background: var(--red); color: var(--cream); }
-  #code { padding: 14px 28px; font-family: "VT323"; font-size: 54px; line-height: 47px; color: var(--ink); white-space: pre; }
+  #code { padding: 14px 28px; font-family: "VT323"; font-size: 74px; line-height: 58px; color: var(--ink); white-space: pre; }
   #code .dim { color: var(--dim); }
   #code .new { color: var(--green); }
   #code .gone { color: var(--red); text-decoration: line-through; text-decoration-thickness: 4px; }
   #code .cmt { color: var(--dim); }
 
-  #talk { left: 36px; top: 1402px; width: 884px; height: 196px; background: rgba(15, 31, 58, .94); border-color: #000; }
-  #face { position: absolute; left: 12px; top: 12px; width: 172px; height: 172px; background: var(--slate); }
-  #face img { width: 172px; height: 172px; }
+  #talk { left: 36px; top: 1414px; width: 884px; height: 176px; background: rgba(15, 31, 58, .94); border-color: #000; }
+  #face { position: absolute; left: 12px; top: 12px; width: 152px; height: 152px; background: var(--slate); }
+  #face img { width: 152px; height: 152px; }
   #name { position: absolute; left: 0; top: -44px; height: 40px; line-height: 42px; padding: 0 14px; background: var(--orange); color: var(--ink);
           font-size: 28px; border: 4px solid #000; border-bottom: none; }
-  #words { position: absolute; left: 206px; top: 14px; right: 18px; bottom: 14px; display: flex; align-items: center;
+  #words { position: absolute; left: 186px; top: 14px; right: 18px; bottom: 14px; display: flex; align-items: center;
            font-family: "Josefin"; font-weight: 700; font-size: 50px; line-height: 56px; color: #fff; }
   #words .w.now { color: var(--orange-light); }
   #words .w.later { visibility: hidden; }
@@ -131,7 +131,7 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
 const SCALE = 3.2;           // css px of the hall -> px of the frame
-const HALL_X = 6, HALL_Y = 22; // where the hall's left wall sits on the plan, in its own px
+const HALL_X = 6, HALL_Y = 14; // where the hall's left wall sits on the plan, in its own px
 const LOOP = 0.4;            // the last moments fade back to the first frame, so the Short loops
 const EPS = 1 / 32;          // Chrome lays boxes out in 64ths of a pixel
 const clamp = (x) => Math.max(0, Math.min(1, x));
@@ -152,7 +152,7 @@ function setup(tl) {
   $("end").querySelector(".tag").textContent = tl.tagline;
   $("end").querySelector(".url").textContent = tl.url;
   $("board").textContent = tl.item.text;
-  return Promise.all([document.fonts.load('12px "Pixelify"'), document.fonts.load('54px "VT323"'), document.fonts.load('700 50px "Josefin"')])
+  return Promise.all([document.fonts.load('15px "Pixelify"'), document.fonts.load('74px "VT323"'), document.fonts.load('700 50px "Josefin"')])
     .then(() => document.fonts.ready)
     .then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
 }

@@ -325,7 +325,8 @@ function render(t) {
     st.className = stamp.ok ? "ok" : "bad";
     st.style.opacity = fade;
     const box = $("print").getBoundingClientRect();
-    st.style.top = (box.top + box.height * 0.6) + "px";
+    // Beside the rows when there are some (clear of the names), under the paper when it's empty.
+    st.style.top = (box.height < 200 ? box.bottom + 90 : box.top + box.height * 0.6) + "px";
     st.style.transform = `translate(-50%, -50%) rotate(-6deg) scale(${s})`;
   } else st.style.opacity = 0;
 
