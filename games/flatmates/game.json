@@ -1,0 +1,43 @@
+{
+  "name": "Flatmates.js",
+  "short": "Flatmates.js",
+  "lang": "JavaScript",
+  "page": "/flatmates/",
+  "play": "/flatmates/play/",
+  "og": "flatmates.png",
+  "unit": ["stage", "stages"],
+  "accent": "#f7de1f",
+  "ink": "#17161f",
+  "tag": "#LearnJavaScript",
+  "best": "time",
+  "collectible": ["biscuit", "biscuits"],
+  "levels": [
+    { "id": 1, "name": "Flat 5B", "lesson": "Calling methods", "max": 6 },
+    { "id": 2, "name": "Croydon Credit", "lesson": "Variables & strings", "max": 6 },
+    { "id": 3, "name": "Band Practice", "lesson": "Loops", "max": 6 },
+    { "id": 4, "name": "The Stag Do", "lesson": "Events & callbacks", "max": 6 },
+    { "id": 5, "name": "East Croydon", "lesson": "Timers & the event loop", "max": 6 },
+    { "id": 6, "name": "The Wedding", "lesson": "async & await", "max": 6 }
+  ],
+  "kind": "the JavaScript game",
+  "quiz": {
+    "slug": "javascript",
+    "name": "JavaScript"
+  },
+  "shorts": "flatmates",
+  "home": {
+    "cameo": {
+      "act": "flat"
+    },
+    "more": "Meet the flatmates",
+    "hook": "Two mismatched flatmates in a very small Croydon flat. Swap between Clive and Jazz, and script the one you aren't playing."
+  },
+  "trailer": {
+    "youtube": "EJ2w4MgKSpU",
+    "thumb": "flatmates/trailer.png",
+    "download": "flatmates_thumbnail.png",
+    "playlist": "Flatmates.js",
+    "master": "games/flatmates/trailer/out/flatmates_trailer_4k.mp4"
+  },
+  "certificate": { "bg": "#17161f", "panel": "#f5ebd6", "ink": "#17161f", "title": "#17161f", "muted": "#6b6a80", "accent": "#f7de1f", "seal": "#fa6b61", "sealInk": "#17161f" }
+}

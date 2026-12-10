@@ -1,0 +1,43 @@
+{
+  "name": "Dunder Quest",
+  "short": "Dunder Quest",
+  "lang": "Python",
+  "page": "/dunder-quest/",
+  "play": "/play/",
+  "og": "home.png",
+  "unit": ["stage", "stages"],
+  "accent": "#f2b544",
+  "ink": "#15122a",
+  "tag": "#LearnPython",
+  "best": "time",
+  "collectible": ["emberseed", "emberseeds"],
+  "levels": [
+    { "id": 1, "name": "Shrubbery Wood", "lesson": "Lists & indexing", "max": 8 },
+    { "id": 2, "name": "The Cheese Shoppe", "lesson": "Dictionaries & hashing", "max": 4 },
+    { "id": 3, "name": "Cave of the Bunny", "lesson": "Loops & range", "max": 7 },
+    { "id": 4, "name": "Ministry of Walks", "lesson": "Booleans & conditions", "max": 6 },
+    { "id": 5, "name": "Bridge of Peril", "lesson": "Functions & return", "max": 6 },
+    { "id": 6, "name": "Castle Aargh", "lesson": "Comprehensions", "max": 7 }
+  ],
+  "kind": "the Python game",
+  "quiz": {
+    "slug": "python",
+    "name": "Python"
+  },
+  "shorts": "dq",
+  "home": {
+    "cameo": {
+      "act": "quest"
+    },
+    "more": "Meet the squire",
+    "hook": "A platformer on a very silly quest for the Grail. Slice a list to lay a bridge, loop a lift up a cave wall, then duel the Bridgekeeper by jumping into the right answer."
+  },
+  "trailer": {
+    "youtube": "7a-I7FzQdD8",
+    "thumb": "trailer.png",
+    "download": "dunder_quest_thumbnail.png",
+    "playlist": "Dunder Quest",
+    "master": "games/dunder-quest/trailer/out/dunder_quest_trailer_4k.mp4"
+  },
+  "certificate": { "bg": "#15122a", "panel": "#f4e4c4", "ink": "#232849", "title": "#232849", "muted": "#6b5f88", "accent": "#f2b544", "seal": "#ff8a3d", "sealInk": "#15122a" }
+}

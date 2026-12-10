@@ -31,238 +31,45 @@ export interface GameDef {
   levels: Level[];
 }
 
-export type GameKey = "curb" | "dunder-quest" | "flatmates" | "prince" | "lieutenant" | "greedy" | "shell" | "nothing" | "who" | "grid";
+/** Everything else a game's `game.json` holds, for the site and its tools. */
+export interface GameFile extends GameDef {
+  /** How the other games' pages name it, after its name: "the CSS game". */
+  kind: string;
+  /** Its quiz: the address under /quiz/ (what it's about, as people search for it) and the subject in a word. */
+  quiz: { slug: string; name: string };
+  /** What its Shorts' folders under shorts/ start with. */
+  shorts: string;
+  /** Its card on the home page: what it sends to the cameos, the "Meet ..." link, and its one-line hook. */
+  home: { cameo: { peek?: string[]; trundle?: string; act?: string }; more: string; hook: string };
+  /** Its trailer: the YouTube ID (empty until it's up) and its upload form's files and playlist. */
+  trailer: { youtube: string; thumb: string; download: string; playlist: string; master: string };
+  /** Its certificate's colours, from its own page's palette (deploy/src/cards.ts). */
+  certificate: { bg: string; panel: string; ink: string; title: string; muted: string; accent: string; seal: string; sealInk: string };
+}
 
-/** One entry per game: its name, the language it teaches, where it lives on
- * the site, the levels in the order they're played, and what it calls them. */
-export const GAMES: Record<GameKey, GameDef> = {
-  curb: {
-    name: "Curb Your Oxidation",
-    short: "Curb",
-    lang: "Rust",
-    page: "/curb/",
-    play: "/curb/play/",
-    og: "curb.png",
-    unit: ["scene", "scenes"],
-    accent: "#fad41c",
-    ink: "#000000",
-    tag: "#LearnRust",
-    // Fewest tries is the tiebreak: the game counts a try per plan run past Sharon.
-    best: "tries",
-    levels: [
-      { id: 1, name: "The Second Latte", lesson: "let and mut" },
-      { id: 2, name: "The Sample Abuser", lesson: "Functions" },
-      { id: 3, name: "The Regift", lesson: "Ownership and moves" },
-      { id: 4, name: "The Lawnmower", lesson: "Borrowing with &" },
-      { id: 5, name: "The Last Shrimp", lesson: "&mut: one at a time" },
-      { id: 6, name: "The Mulligan", lesson: "Structs and methods" },
-      { id: 7, name: "The Maybe", lesson: "Enums, match and Option" },
-      { id: 8, name: "The Receipt", lesson: "Result and ?" },
-      { id: 9, name: "Stop and Chat", lesson: "Vec and for loops" },
-      { id: 10, name: "The Houseguest", lesson: "Lifetimes" },
-    ],
-  },
-  "dunder-quest": {
-    name: "Dunder Quest",
-    short: "Dunder Quest",
-    lang: "Python",
-    page: "/dunder-quest/",
-    play: "/play/",
-    og: "home.png",
-    unit: ["stage", "stages"],
-    accent: "#f2b544",
-    ink: "#15122a",
-    tag: "#LearnPython",
-    best: "time",
-    collectible: ["emberseed", "emberseeds"],
-    levels: [
-      { id: 1, name: "Shrubbery Wood", lesson: "Lists & indexing", max: 8 },
-      { id: 2, name: "The Cheese Shoppe", lesson: "Dictionaries & hashing", max: 4 },
-      { id: 3, name: "Cave of the Bunny", lesson: "Loops & range", max: 7 },
-      { id: 4, name: "Ministry of Walks", lesson: "Booleans & conditions", max: 6 },
-      { id: 5, name: "Bridge of Peril", lesson: "Functions & return", max: 6 },
-      { id: 6, name: "Castle Aargh", lesson: "Comprehensions", max: 7 },
-    ],
-  },
-  flatmates: {
-    name: "Flatmates.js",
-    short: "Flatmates.js",
-    lang: "JavaScript",
-    page: "/flatmates/",
-    play: "/flatmates/play/",
-    og: "flatmates.png",
-    unit: ["stage", "stages"],
-    accent: "#f7de1f",
-    ink: "#17161f",
-    tag: "#LearnJavaScript",
-    best: "time",
-    collectible: ["biscuit", "biscuits"],
-    levels: [
-      { id: 1, name: "Flat 5B", lesson: "Calling methods", max: 6 },
-      { id: 2, name: "Croydon Credit", lesson: "Variables & strings", max: 6 },
-      { id: 3, name: "Band Practice", lesson: "Loops", max: 6 },
-      { id: 4, name: "The Stag Do", lesson: "Events & callbacks", max: 6 },
-      { id: 5, name: "East Croydon", lesson: "Timers & the event loop", max: 6 },
-      { id: 6, name: "The Wedding", lesson: "async & await", max: 6 },
-    ],
-  },
-  prince: {
-    name: "Prince of Versions",
-    short: "Prince of Versions",
-    lang: "Git",
-    page: "/prince/",
-    play: "/prince/play/",
-    og: "prince.png",
-    unit: ["room", "rooms"],
-    accent: "#e9b949",
-    ink: "#171c33",
-    tag: "#LearnGit",
-    best: "time",
-    levels: [
-      { id: 1, name: "The Hall of Seals", lesson: "git commit" },
-      { id: 2, name: "The Vizier's Seal", lesson: "git reset" },
-      { id: 3, name: "The Princess's Bridge", lesson: "git revert" },
-      { id: 4, name: "Two Doors", lesson: "git branch and merge" },
-      { id: 5, name: "The Vizier's Gate", lesson: "Merge conflicts" },
-    ],
-  },
-  lieutenant: {
-    name: "Just One More JOIN",
-    short: "Just One More JOIN",
-    lang: "SQL",
-    page: "/lieutenant/",
-    play: "/lieutenant/play/",
-    og: "lieutenant.png",
-    unit: ["case", "cases"],
-    accent: "#f08033",
-    ink: "#211a20",
-    tag: "#LearnSQL",
-    best: "tries",
-    levels: [
-      { id: 1, name: "Select Company", lesson: "SELECT, FROM, WHERE" },
-      { id: 2, name: "Out of Order", lesson: "LIKE, AND, OR, ORDER BY, LIMIT" },
-      { id: 3, name: "Inner Circle", lesson: "JOIN ... ON" },
-      { id: 4, name: "Group Therapy", lesson: "COUNT, GROUP BY, HAVING" },
-      { id: 5, name: "Left for Dead", lesson: "LEFT JOIN, IS NULL" },
-    ],
-  },
-  greedy: {
-    name: "The Good, the Bad and the Greedy",
-    short: "Good, Bad & Greedy",
-    lang: "Regex",
-    page: "/greedy/",
-    play: "/greedy/play/",
-    og: "greedy.png",
-    unit: ["job", "jobs"],
-    accent: "#e8a13a",
-    ink: "#2a1710",
-    tag: "#LearnRegex",
-    // Fewest draws is the tiebreak: the game counts a try each time a poster is drawn.
-    best: "tries",
-    // A star for every poster written in par, the fewest chips it can be done in.
-    collectible: ["star", "stars"],
-    levels: [
-      { id: 1, name: "A Town Called Hobson", lesson: "Letters, the dot, [sets] and \\d", max: 4 },
-      { id: 2, name: "The Toll Gate", lesson: "Anchors ^ and $, and \\b", max: 4 },
-      { id: 3, name: "Beans", lesson: "Quantifiers +, *, ? and {3}", max: 4 },
-      { id: 4, name: "The Greedy and the Lazy", lesson: "Greedy .*, lazy .*?, ( ) and |", max: 4 },
-      { id: 5, name: "Showdown at Backslash Ridge", lesson: "Everything at once, and \\1", max: 3 },
-    ],
-  },
-  shell: {
-    name: "Yes, Shell!",
-    short: "Yes, Shell!",
-    lang: "Bash",
-    page: "/shell/",
-    play: "/shell/play/",
-    og: "shell.png",
-    unit: ["shift", "shifts"],
-    accent: "#f59e2e",
-    ink: "#12161c",
-    tag: "#LearnBash",
-    // Fewest fires is the tiebreak: the game counts a try each time a line is fired.
-    best: "tries",
-    // A star for every ticket sent in par, the fewest chips it can be done in.
-    collectible: ["star", "stars"],
-    levels: [
-      { id: 1, name: "Family Meal", lesson: "Commands: ls, cat, head and wc", max: 4 },
-      { id: 2, name: "The Rail", lesson: "grep, and -v, -i and -c", max: 4 },
-      { id: 3, name: "The Pass", lesson: "The pipe: |", max: 4 },
-      { id: 4, name: "Mise en Place", lesson: "sort and uniq", max: 4 },
-      { id: 5, name: "The Critic", lesson: "cut, tr, > and a five-command line", max: 4 },
-    ],
-  },
-  nothing: {
-    name: "A Game About Nothing",
-    short: "Nothing",
-    lang: "HTTP",
-    page: "/nothing/",
-    play: "/nothing/play/",
-    og: "nothing.png",
-    unit: ["episode", "episodes"],
-    accent: "#e8b03a",
-    ink: "#1c1421",
-    tag: "#LearnHTTP",
-    // Fewest takes is the tiebreak: the game counts a try each time a slip is sent.
-    best: "tries",
-    // A star for every scene done at par, with the fewest cards it can be.
-    collectible: ["star", "stars"],
-    levels: [
-      { id: 1, name: "The Order", lesson: "Requests: GET and POST", max: 4 },
-      { id: 2, name: "The Counter", lesson: "Headers and JSON bodies", max: 4 },
-      { id: 3, name: "The Duplicate", lesson: "PUT, PATCH and DELETE", max: 4 },
-      { id: 4, name: "The Mail", lesson: "Versions: ETags and If-Match", max: 4 },
-      { id: 5, name: "The Table Read", lesson: "Tokens: 401 and 403", max: 4 },
-    ],
-  },
-  who: {
-    name: "Docker Who",
-    short: "Docker Who",
-    lang: "Docker",
-    page: "/who/",
-    play: "/who/play/",
-    og: "who.png",
-    unit: ["episode", "episodes"],
-    accent: "#f5b021",
-    ink: "#0a1326",
-    tag: "#LearnDocker",
-    // Fewest commands is the tiebreak: the game counts a try each time a line is run.
-    best: "tries",
-    // A star for every scene done at par, in the fewest commands it can be.
-    collectible: ["star", "stars"],
-    levels: [
-      { id: 1, name: "The Box on Berth Nine", lesson: "Containers: run, ps, stop, rm", max: 4 },
-      { id: 2, name: "The Sealed Lighthouse", lesson: "In and out: logs, exec, -p, -e", max: 4 },
-      { id: 3, name: "The New Docker", lesson: "Volumes: what outlives a box", max: 4 },
-      { id: 4, name: "The Foundry", lesson: "Images: FROM, COPY, RUN, CMD", max: 4 },
-      { id: 5, name: "The Fleet of the Root", lesson: "Networks: boxes that find boxes", max: 4 },
-    ],
-  },
-  grid: {
-    name: "Grid Designs",
-    short: "Grid",
-    lang: "CSS",
-    page: "/grid/",
-    play: "/grid/play/",
-    og: "grid.png",
-    unit: ["build", "builds"],
-    accent: "#e8822a",
-    ink: "#141b24",
-    tag: "#LearnCSS",
-    // Fewest inspections is the tiebreak: the game counts a try each time a card is signed off.
-    best: "tries",
-    // A star for every room signed off at par, with the fewest chips it can be.
-    collectible: ["star", "stars"],
-    levels: [
-      { id: 1, name: "Hastings: The Long Hall", lesson: "display: flex and its direction", max: 4 },
-      { id: 2, name: "Leeds: The Galley Kitchen", lesson: "justify-content", max: 4 },
-      { id: 3, name: "Devon: The Barn", lesson: "align-items, gap and align-self", max: 4 },
-      { id: 4, name: "Bristol: The Warehouse", lesson: "flex-grow, flex and flex-wrap", max: 4 },
-      { id: 5, name: "Cornwall: The Glass Box", lesson: "CSS grid", max: 4 },
-    ],
-  },
-};
+// Each game's settings are in its own games/<game>/game.json: its name, the
+// language it teaches, where it lives on the site, the levels in the order
+// they're played and what it calls them, and the rest of what the site needs
+// (its quiz, its trailer, its home-page card, its certificate's colours). A new
+// game needs its file imported here, and its key in ORDER and RELEASED below;
+// scripts/check_games.ts says what else.
+import curb from "../../../games/curb/game.json";
+import dunderQuest from "../../../games/dunder-quest/game.json";
+import flatmates from "../../../games/flatmates/game.json";
+import prince from "../../../games/prince/game.json";
+import lieutenant from "../../../games/lieutenant/game.json";
+import greedy from "../../../games/greedy/game.json";
+import shell from "../../../games/shell/game.json";
+import nothing from "../../../games/nothing/game.json";
+import who from "../../../games/who/game.json";
+import grid from "../../../games/grid/game.json";
 
+const FILES = { curb, "dunder-quest": dunderQuest, flatmates, prince, lieutenant, greedy, shell, nothing, who, grid };
+
+export type GameKey = keyof typeof FILES;
+
+/** One entry per game, from its game.json (scripts/check_games.ts holds each file to GameFile's shape). */
+export const GAMES = FILES as unknown as Record<GameKey, GameFile>;
 
 /** Game keys in the order the leaderboards and Your progress show them. */
 export const ORDER: GameKey[] = ["curb", "dunder-quest", "flatmates", "prince", "lieutenant", "greedy", "shell", "nothing", "who", "grid"];

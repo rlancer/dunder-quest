@@ -1,0 +1,41 @@
+{
+  "name": "Prince of Versions",
+  "short": "Prince of Versions",
+  "lang": "Git",
+  "page": "/prince/",
+  "play": "/prince/play/",
+  "og": "prince.png",
+  "unit": ["room", "rooms"],
+  "accent": "#e9b949",
+  "ink": "#171c33",
+  "tag": "#LearnGit",
+  "best": "time",
+  "levels": [
+    { "id": 1, "name": "The Hall of Seals", "lesson": "git commit" },
+    { "id": 2, "name": "The Vizier's Seal", "lesson": "git reset" },
+    { "id": 3, "name": "The Princess's Bridge", "lesson": "git revert" },
+    { "id": 4, "name": "Two Doors", "lesson": "git branch and merge" },
+    { "id": 5, "name": "The Vizier's Gate", "lesson": "Merge conflicts" }
+  ],
+  "kind": "the Git game",
+  "quiz": {
+    "slug": "git",
+    "name": "Git"
+  },
+  "shorts": "prince",
+  "home": {
+    "cameo": {
+      "act": "rewind"
+    },
+    "more": "Meet the Prince",
+    "hook": "A palace platformer where the dagger that turns back time is version control. It only rewinds to a commit, so you learn when to make one."
+  },
+  "trailer": {
+    "youtube": "BGxekAJEUNA",
+    "thumb": "prince/trailer.png",
+    "download": "prince_thumbnail.png",
+    "playlist": "Prince of Versions",
+    "master": "games/prince/trailer/out/prince_trailer_4k.mp4"
+  },
+  "certificate": { "bg": "#171c33", "panel": "#f5ebcc", "ink": "#120d1a", "title": "#242b4a", "muted": "#6e6a80", "accent": "#e9b949", "seal": "#6ec8cc", "sealInk": "#120d1a" }
+}

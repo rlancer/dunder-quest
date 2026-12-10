@@ -61,4 +61,4 @@ trailer/
 
 - [ ] **Keep the cue and the masters.** They were made in a cloud session (November 2026), so they're not in any checkout: copy `audio/` and `out/` from the files handed over into `D:\src\dunder-quest\games\shell\trailer\`.
 - [ ] **Listening pass.** The cue's beats, its stop and its last hit were placed by measurement, and the frames were checked by eye, but nobody has listened to the mix: Rob to watch it.
-- [ ] **Upload** to [@dunderquest](https://www.youtube.com/@dunderquest) using the upload form on [dunderquest.com/brand/youtube/](https://dunderquest.com/brand/youtube/) (the steps are in `docs/playbooks/youtube-upload.md`), then paste its video ID into `SHELL_TRAILER_ID` in `site/build.ts`.
+- [ ] **Upload** to [@dunderquest](https://www.youtube.com/@dunderquest) using the upload form on [dunderquest.com/brand/youtube/](https://dunderquest.com/brand/youtube/) (the steps are in `docs/playbooks/youtube-upload.md`), then paste its video ID into `trailer.youtube` in `games/shell/game.json`.

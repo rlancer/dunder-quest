@@ -15,8 +15,10 @@
 //
 // A game has a check if it has games/<game>/tests/check.sh: a new game needs
 // nothing here. On a pull request ($PR is its number) a game's check runs
-// when something under its folder changed. Everything runs when CI itself
-// changed (.github/, scripts/), since every check leans on those, and on
+// when something under its folder changed, apart from its game.json (which
+// only the site reads, so it runs the quizzes' check instead) and its notes
+// for agents. Everything runs when CI itself changed (.github/, scripts/),
+// since every check leans on those, and on
 // every push to main or dev ($PR is empty), because the checks hold the
 // games to the runner's own tools (bash, git, rustc, Chrome, Docker), and
 // those change without a commit here.
@@ -32,8 +34,11 @@ const ROOT = join(dirname(Bun.fileURLToPath(import.meta.url)), "..");
 const SHARED = [".github/", "scripts/"];
 /** What the desktop builds are exported from. */
 const DESKTOP = "games/dunder-quest/";
-/** The quizzes at /quiz/, and what their check leans on. */
+/** The quizzes at /quiz/, and what their check leans on (each game's game.json names its quiz). */
 const QUIZ = ["site/quiz/", "site/static/social/games.ts"];
+const GAME_SETTINGS = /^games\/[^/]+\/game\.json$/;
+/** Files in a game's folder that its check never reads: its settings for the site, and its notes for agents. */
+const NOT_CHECKED = /^games\/[^/]+\/(game\.json|AGENTS\.md|CLAUDE\.md)$/;
 /** The most files GitHub lists for a pull request: at this many, some may be missing. */
 const LISTED_AT_MOST = 3000;
 /** How long --wait gives the checks, and how often it looks. */
@@ -52,9 +57,9 @@ export function pick(files: string[] | "all", games: string[]): Picked {
     return { games, desktop: true, quiz: true };
   }
   return {
-    games: games.filter((game) => files.some((file) => file.startsWith(`games/${game}/`))),
-    desktop: files.some((file) => file.startsWith(DESKTOP)),
-    quiz: files.some((file) => QUIZ.some((path) => file.startsWith(path))),
+    games: games.filter((game) => files.some((file) => file.startsWith(`games/${game}/`) && !NOT_CHECKED.test(file))),
+    desktop: files.some((file) => file.startsWith(DESKTOP) && !NOT_CHECKED.test(file)),
+    quiz: files.some((file) => QUIZ.some((path) => file.startsWith(path)) || GAME_SETTINGS.test(file)),
   };
 }
 

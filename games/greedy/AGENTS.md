@@ -5,6 +5,7 @@ Read the root [AGENTS.md](../../AGENTS.md) first: how to finish a change (PR, au
 | | |
 | --- | --- |
 | Folder | `games/greedy/` (its own Godot project) |
+| Settings | `games/greedy/game.json` (name, levels, quiz, trailer, home-page card, certificate) |
 | Teaches | regular expressions |
 | Page | `/greedy/` |
 | Game | `/greedy/play/` |
@@ -41,4 +42,4 @@ A first run opens with a voiced prologue (`ui/intro.gd`, replayed by the title's
 
 Its trailer is cut by `tools/make_trailer.py` from six captures of the bot (`tests/trailer_run.gd`; see `trailer/README.md`), to a generated cue (`tools/trailer_audio.py`), with the game's own voice clips laid in by the script, so a line can be trimmed to the sentence that lands.
 
-Its upload form is on /brand/youtube/, and the trailer is up on YouTube: `GREEDY_TRAILER_ID` holds its video ID, so the site embeds it. It has no brand-kit page or launch posts yet.
+Its upload form is on /brand/youtube/, and the trailer is up on YouTube: its `game.json`'s `trailer.youtube` holds its video ID, so the site embeds it. It has no brand-kit page or launch posts yet.

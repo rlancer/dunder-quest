@@ -8,6 +8,7 @@
     "types": ["./worker-configuration.d.ts", "vite/client"],
     "strict": true,
     "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
     "skipLibCheck": true,
     "noEmit": true
   },

@@ -1,0 +1,110 @@
+// Checks every game has everything the site and CI need, so a new game can't
+// be half wired in (docs/playbooks/new-game.md is the list in words).
+//
+//   bun scripts/check_games.ts
+//
+// A game is a folder in games/ with a project.godot. Each one needs:
+//   - games/<game>/game.json, in the shape of GameFile (site/static/social/games.ts),
+//     imported there, with its key in ORDER and RELEASED
+//   - its notes, games/<game>/AGENTS.md and a CLAUDE.md that loads them, and
+//     its rows in the root AGENTS.md and README.md
+//   - its checks, games/<game>/tests/check.sh (CI's `check (<game>)`)
+//   - its quiz, site/quiz/<game>.json
+//   - its page's stylesheet, playthings and pictures (all but Dunder Quest,
+//     whose page is the site's own): site/static/<game>.css,
+//     site/static/fun/<game>.ts and site/static/img/<game>/, with the
+//     portraits its home-page cameo names and its trailer's thumbnail
+// Exits 1 and says what's missing.
+
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { GAMES, ORDER, RELEASED } from "../site/static/social/games.ts";
+
+const ROOT = join(dirname(Bun.fileURLToPath(import.meta.url)), "..");
+const problems: string[] = [];
+const say = (game: string, problem: string) => problems.push(`${game}: ${problem}`);
+const has = (path: string) => existsSync(join(ROOT, path));
+const read = (path: string) => readFileSync(join(ROOT, path), "utf8");
+
+const HEX = /^#[0-9a-f]{6}$/;
+const str = (value: unknown) => typeof value === "string" && value.length > 0;
+
+/** What's wrong with a game.json's contents, field by field. */
+export function shapeProblems(json: any): string[] {
+  const out: string[] = [];
+  const need = (ok: boolean, field: string) => ok || out.push(`"${field}" is missing or the wrong type`);
+  for (const field of ["name", "short", "lang", "page", "play", "og", "tag", "kind", "shorts"]) need(str(json[field]), field);
+  need(HEX.test(json.accent ?? ""), "accent");
+  need(HEX.test(json.ink ?? ""), "ink");
+  need(Array.isArray(json.unit) && json.unit.length === 2 && json.unit.every(str), "unit");
+  need(json.best === "time" || json.best === "tries", "best");
+  if (json.collectible !== undefined) need(Array.isArray(json.collectible) && json.collectible.length === 2 && json.collectible.every(str), "collectible");
+  need(Array.isArray(json.levels) && json.levels.length > 0, "levels");
+  (json.levels ?? []).forEach((level: any, i: number) => {
+    need(level.id === i + 1, `levels[${i}].id`);
+    need(str(level.name) && str(level.lesson), `levels[${i}]`);
+    if (level.max !== undefined) need(Number.isInteger(level.max) && level.max > 0, `levels[${i}].max`);
+  });
+  need(str(json.quiz?.slug) && /^[a-z]+$/.test(json.quiz.slug) && str(json.quiz?.name), "quiz");
+  need(json.home && str(json.home.more) && str(json.home.hook) && typeof json.home.cameo === "object", "home");
+  const trailer = json.trailer ?? {};
+  need(typeof trailer.youtube === "string" && ["thumb", "download", "playlist", "master"].every((k) => str(trailer[k])), "trailer");
+  const cert = json.certificate ?? {};
+  need(["bg", "panel", "ink", "title", "muted", "accent", "seal", "sealInk"].every((k) => HEX.test(cert[k] ?? "")), "certificate");
+  return out;
+}
+
+export function check(): string[] {
+  const folders = readdirSync(join(ROOT, "games")).filter((name) => has(`games/${name}/project.godot`)).sort();
+  const agents = read("AGENTS.md");
+  const readme = read("README.md");
+  const slugs = new Map<string, string>();
+
+  for (const game of folders) {
+    const dir = `games/${game}`;
+    if (!has(`${dir}/game.json`)) { say(game, `no ${dir}/game.json`); continue; }
+    let json: any;
+    try { json = JSON.parse(read(`${dir}/game.json`)); } catch (error) { say(game, `${dir}/game.json doesn't parse: ${error}`); continue; }
+    for (const problem of shapeProblems(json)) say(game, `${dir}/game.json: ${problem}`);
+    if (!(game in GAMES)) say(game, "its game.json isn't imported in site/static/social/games.ts");
+    if (!ORDER.includes(game as never)) say(game, "its key isn't in ORDER (site/static/social/games.ts)");
+    if (!RELEASED.includes(game as never)) say(game, "its key isn't in RELEASED (site/static/social/games.ts)");
+
+    if (!has(`${dir}/tests/check.sh`)) say(game, `no ${dir}/tests/check.sh, so CI has no check for it`);
+    if (!has(`${dir}/AGENTS.md`)) say(game, `no ${dir}/AGENTS.md, its notes`);
+    if (!has(`${dir}/CLAUDE.md`) || !read(`${dir}/CLAUDE.md`).includes("@AGENTS.md")) say(game, `no ${dir}/CLAUDE.md that loads @AGENTS.md`);
+    if (!agents.includes(`games/${game}/AGENTS.md`)) say(game, "no row in the root AGENTS.md's table of games");
+    if (!readme.includes(`games/${game}/`)) say(game, "no row in README.md's table of folders");
+
+    if (!has(`site/quiz/${game}.json`)) say(game, `no quiz, site/quiz/${game}.json`);
+    const slug = json.quiz?.slug;
+    if (slugs.has(slug)) say(game, `its quiz slug "${slug}" is ${slugs.get(slug)}'s too`);
+    slugs.set(slug, game);
+
+    if (game === "dunder-quest") continue; // its page is the site's own
+    if (json.page !== `/${game}/` || json.play !== `/${game}/play/`) say(game, `its page should be /${game}/ and its game /${game}/play/`);
+    if (!has(`site/static/${game}.css`)) say(game, `no stylesheet, site/static/${game}.css`);
+    if (!has(`site/static/fun/${game}.ts`)) say(game, `no playthings, site/static/fun/${game}.ts`);
+    const img = `site/static/img/${game}`;
+    if (!has(img)) say(game, `no pictures, ${img}/`);
+    const cameo = json.home?.cameo ?? {};
+    for (const file of [...(cameo.peek ?? []), ...(cameo.trundle ? [cameo.trundle] : [])]) {
+      if (!has(`${img}/${file}`)) say(game, `its cameo's ${file} isn't in ${img}/`);
+    }
+    if (json.trailer?.thumb && !has(`site/static/img/${json.trailer.thumb}`)) say(game, `its trailer thumbnail site/static/img/${json.trailer.thumb} is missing`);
+  }
+
+  for (const key of Object.keys(GAMES)) {
+    if (!folders.includes(key)) say(key, `site/static/social/games.ts imports it, but games/${key}/ has no project.godot`);
+  }
+  return problems;
+}
+
+if (import.meta.main) {
+  const found = check();
+  if (found.length) {
+    console.error(`${found.length} thing(s) missing (docs/playbooks/new-game.md has the list):\n${found.map((p) => `  ${p}`).join("\n")}`);
+    process.exit(1);
+  }
+  console.log(`every game has what it needs (${Object.keys(GAMES).length} games)`);
+}

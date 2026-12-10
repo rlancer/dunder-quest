@@ -37,7 +37,7 @@ import { type Counter, asked, respond, wire } from "../games/nothing/http/counte
 import { gameIcon, gamePage, menuScript, siteNav } from "./static/social/bar.ts";
 import { clubJoinHtml } from "./static/social/club_button.ts";
 import { SKY_ART, skyHtml } from "./sky.ts";
-import { GAMES, RELEASED, isNew, type GameDef, type GameKey } from "./static/social/games.ts";
+import { GAMES, ORDER, RELEASED, isNew, type GameDef, type GameKey } from "./static/social/games.ts";
 import { Pixels } from "../deploy/src/png.ts";
 import { THEMES } from "../deploy/src/cards.ts";
 import { QUESTIONS, QUIZ_NAMES, QUIZ_SLUGS, type Quiz, loadQuizzes, rankFor } from "./quiz/quiz.ts";
@@ -63,46 +63,21 @@ const SITE_URL = "https://dunderquest.com/";
 // Analytics). It's public, since it ships in every page. Empty leaves the
 // beacon out.
 const CF_ANALYTICS_TOKEN = "6befdb51293b4efc966f8490afb169c8";
-// The trailer on YouTube (built by tools/make_trailer.py). Dunder Quest's page
-// shows its thumbnail and only loads the player once someone clicks it.
-const TRAILER_ID = "7a-I7FzQdD8";
-// Flatmates.js's trailer, once it's on YouTube. Empty shows the thumbnail
-// without a player.
-const FM_TRAILER_ID = "EJ2w4MgKSpU";
-// Curb Your Oxidation's trailer, once it's on YouTube: paste its video ID
-// here. Empty leaves the trailer off the /curb/ page.
-const CURB_TRAILER_ID = "QZsFLN5z7R4";
-// Prince of Versions' trailer (games/prince/tools/make_trailer.py), once it's
-// on YouTube: paste its video ID here. Empty leaves the trailer off the
-// /prince/ page and the splash's card, and shows the thumbnail alone on the
-// brand kit.
-const PRINCE_TRAILER_ID = "BGxekAJEUNA";
-// Just One More JOIN's trailer (games/lieutenant/tools/make_trailer.py), on
-// YouTube. Empty leaves the trailer off the
-// /lieutenant/ page and shows the thumbnail alone on the brand kit.
-const JOIN_TRAILER_ID = "ojUvSRr5Uq8";
-// The Good, the Bad and the Greedy's trailer (games/greedy/tools/make_trailer.py),
-// once it's on YouTube: paste its video ID here. Empty leaves the trailer off
-// the /greedy/ page and the splash's card, and shows the thumbnail alone on
-// the brand kit.
-const GREEDY_TRAILER_ID = "zsXZ5G07tcc";
-// Yes, Shell!'s trailer (games/shell/tools/make_trailer.py), once it's on
-// YouTube: paste its video ID here. Empty leaves the trailer off the /shell/
-// page and the splash's card, and shows the thumbnail alone on the brand kit.
-const SHELL_TRAILER_ID = "";
-// A Game About Nothing's trailer (games/nothing/tools/make_trailer.py), once
-// it's on YouTube: paste its video ID here. Empty leaves the trailer off the
-// /nothing/ page and the splash's card, and shows the thumbnail alone on the
-// brand kit.
-const NOTHING_TRAILER_ID = "Vv5iIuROf7Q";
-// Docker Who's trailer, once there is one and it's on YouTube: paste its
-// video ID here. Empty leaves the trailer off the /who/ page and the
-// splash's card.
-const WHO_TRAILER_ID = "nv5hdjsDqvU";
-// Grid Designs' trailer (games/grid/tools/make_trailer.py), once it's on
-// YouTube: paste its video ID here. Empty leaves the trailer off the /grid/
-// page and the splash's card, and shows the thumbnail alone on the brand kit.
-const GRID_TRAILER_ID = "SMZ90m7wcv4";
+// Each game's trailer on YouTube: the video ID in its game.json
+// (`trailer.youtube`), pasted in once it's up. Empty leaves the trailer off
+// the game's page and the splash's card, and shows the thumbnail alone on the
+// brand kit. A page shows the thumbnail and only loads the player once
+// someone clicks it.
+const TRAILER_ID = GAMES["dunder-quest"].trailer.youtube;
+const FM_TRAILER_ID = GAMES.flatmates.trailer.youtube;
+const CURB_TRAILER_ID = GAMES.curb.trailer.youtube;
+const PRINCE_TRAILER_ID = GAMES.prince.trailer.youtube;
+const JOIN_TRAILER_ID = GAMES.lieutenant.trailer.youtube;
+const GREEDY_TRAILER_ID = GAMES.greedy.trailer.youtube;
+const SHELL_TRAILER_ID = GAMES.shell.trailer.youtube;
+const NOTHING_TRAILER_ID = GAMES.nothing.trailer.youtube;
+const WHO_TRAILER_ID = GAMES.who.trailer.youtube;
+const GRID_TRAILER_ID = GAMES.grid.trailer.youtube;
 // The channel every trailer goes up on.
 const CHANNEL = "https://www.youtube.com/@dunderquest";
 // A rolling release CI refreshes on every push to main.
@@ -595,29 +570,24 @@ function cameoLanes(home: Record<GameKey, HomeGame>, img: (key: GameKey, file: s
   };
 }
 
+/** Links to every game but this one, for the foot of a game's page: "Docker Who, the Docker game". */
+function otherGames(key: GameKey, prefix: string): string {
+  return ORDER.filter((other) => other !== key)
+    .map((other) => `<a href="${prefix}${GAMES[other].page.slice(1)}">${esc(GAMES[other].name)}, ${GAMES[other].kind}</a>`).join(" · ");
+}
+
 function homeGames(): Record<GameKey, HomeGame> {
-  return {
-    "dunder-quest": { cameo: { act: "quest" }, more: "Meet the squire", alt: HOME_ALT, trailer: TRAILER_ID, thumbAlt: DQ_THUMB_ALT,
-      hook: "A platformer on a very silly quest for the Grail. Slice a list to lay a bridge, loop a lift up a cave wall, then duel the Bridgekeeper by jumping into the right answer." },
-    flatmates: { cameo: { act: "flat" }, more: "Meet the flatmates", alt: FLATMATES_ALT, trailer: FM_TRAILER_ID, thumbAlt: FM_THUMB_ALT,
-      hook: "Two mismatched flatmates in a very small Croydon flat. Swap between Clive and Jazz, and script the one you aren't playing." },
-    curb: { cameo: { act: "stare" }, more: "Meet Barry", alt: CURB_ALT, trailer: CURB_TRAILER_ID, thumbAlt: CURB_THUMB_ALT,
-      hook: "The borrow checker is the unwritten social contract. Settle ten petty disputes on the Westside in Rust, and Sharon interrupts at the exact line rustc rejects." },
-    prince: { cameo: { act: "rewind" }, more: "Meet the Prince", alt: PV_ALT, trailer: PRINCE_TRAILER_ID, thumbAlt: PV_THUMB_ALT,
-      hook: "A palace platformer where the dagger that turns back time is version control. It only rewinds to a commit, so you learn when to make one." },
-    lieutenant: { cameo: { act: "door" }, more: "Meet the Lieutenant", alt: JJ_ALT, trailer: JOIN_TRAILER_ID, thumbAlt: JJ_THUMB_ALT,
-      hook: "A rumpled homicide lieutenant, and five people who thought of everything. You watch each of them do it, then write the query that proves it." },
-    greedy: { cameo: { peek: ["cast_kid.png", "cast_sheriff.png"] }, more: "Meet the Sheriff", alt: GR_ALT, trailer: GREEDY_TRAILER_ID, thumbAlt: GR_THUMB_ALT,
-      hook: "A town where everybody is named Hobson, and the law is the wanted poster. Write each one as a regular expression, and catch only who it says." },
-    shell: { cameo: { peek: ["cast_shell.png", "cast_chef.png"] }, more: "Meet the kitchen", alt: YS_ALT, trailer: SHELL_TRAILER_ID, thumbAlt: YS_THUMB_ALT,
-      hook: "A sandwich shop that ran on shouting, and a chef who came home with a system. Every station is a command, and the pass is a pipe." },
-    nothing: { cameo: { peek: ["cast_zelnick.png", "cast_stu.png"] }, more: "Meet the gang", alt: AN_ALT, trailer: NOTHING_TRAILER_ID, thumbAlt: AN_THUMB_ALT,
-      hook: "Four friends, one coffee shop, and five counters in New York that run on rules. Every counter is a web server, and every errand is a request." },
-    who: { cameo: { peek: ["cast_pid.png"], trundle: "cast_pruner.png" }, more: "Meet the Docker", alt: DW_ALT, trailer: WHO_TRAILER_ID, thumbAlt: DW_THUMB_ALT,
-      hook: "A blue shipping container that's bigger than it looks, and the last of the Uptime Lords. Every command changes the dock, and when it goes wrong, rewind." },
-    grid: { cameo: { peek: ["cast_al.png", "cast_hugh.png"] }, more: "Meet Hugh", alt: GD_ALT, trailer: GRID_TRAILER_ID, thumbAlt: GD_THUMB_ALT,
-      hook: "A presenter in a linen jacket, five self-builds and the rain. Nobody carries the furniture: write the CSS and the room lays itself out." },
+  // The card's words and cameo are the game's game.json (`home`); the pictures' alt text is its page's.
+  const ALTS: Record<GameKey, [string, string]> = {
+    "dunder-quest": [HOME_ALT, DQ_THUMB_ALT], flatmates: [FLATMATES_ALT, FM_THUMB_ALT], curb: [CURB_ALT, CURB_THUMB_ALT],
+    prince: [PV_ALT, PV_THUMB_ALT], lieutenant: [JJ_ALT, JJ_THUMB_ALT], greedy: [GR_ALT, GR_THUMB_ALT], shell: [YS_ALT, YS_THUMB_ALT],
+    nothing: [AN_ALT, AN_THUMB_ALT], who: [DW_ALT, DW_THUMB_ALT], grid: [GD_ALT, GD_THUMB_ALT],
   };
+  return Object.fromEntries(RELEASED.map((key) => {
+    const { cameo, more, hook } = GAMES[key].home;
+    const [alt, thumbAlt] = ALTS[key];
+    return [key, { cameo: cameo as HomeGame["cameo"], more, alt, trailer: GAMES[key].trailer.youtube, thumbAlt, hook }];
+  })) as Record<GameKey, HomeGame>;
 }
 
 /** The site root. The Dunder Club's invitation shares the top with the name;
@@ -2870,38 +2840,25 @@ function buildBrandTrailers(prefix: string): string {
 // scripts/youtube_upload.py, so a terminal upload uses the same words.
 type Upload = { game: string; name: string; video: string; thumb: string; download: string; title: string;
   description: string; tags: string; playlist: string; master: string };
-const UPLOADS: Upload[] = [
-  { game: "dunder-quest", name: "Dunder Quest", video: TRAILER_ID, thumb: "trailer.png", download: "dunder_quest_thumbnail.png",
-    title: YOUTUBE_TITLE, description: YOUTUBE_DESCRIPTION, tags: YOUTUBE_TAGS, playlist: "Dunder Quest",
-    master: "games/dunder-quest/trailer/out/dunder_quest_trailer_4k.mp4" },
-  { game: "flatmates", name: "Flatmates.js", video: FM_TRAILER_ID, thumb: "flatmates/trailer.png", download: "flatmates_thumbnail.png",
-    title: FM_YOUTUBE_TITLE, description: FM_YOUTUBE_DESCRIPTION, tags: FM_YOUTUBE_TAGS, playlist: "Flatmates.js",
-    master: "games/flatmates/trailer/out/flatmates_trailer_4k.mp4" },
-  { game: "curb", name: "Curb Your Oxidation", video: CURB_TRAILER_ID, thumb: "curb/trailer.png", download: "curb_thumbnail.png",
-    title: CURB_YOUTUBE_TITLE, description: CURB_YOUTUBE_DESCRIPTION, tags: CURB_YOUTUBE_TAGS, playlist: "Curb Your Oxidation",
-    master: "games/curb/trailer/out/curb_trailer_4k.mp4" },
-  { game: "prince", name: "Prince of Versions", video: PRINCE_TRAILER_ID, thumb: "prince/trailer.png", download: "prince_thumbnail.png",
-    title: PV_YOUTUBE_TITLE, description: PV_YOUTUBE_DESCRIPTION, tags: PV_YOUTUBE_TAGS, playlist: "Prince of Versions",
-    master: "games/prince/trailer/out/prince_trailer_4k.mp4" },
-  { game: "lieutenant", name: "Just One More JOIN", video: JOIN_TRAILER_ID, thumb: "lieutenant/trailer.png", download: "join_thumbnail.png",
-    title: JJ_YOUTUBE_TITLE, description: JJ_YOUTUBE_DESCRIPTION, tags: JJ_YOUTUBE_TAGS, playlist: "Just One More JOIN",
-    master: "games/lieutenant/trailer/out/join_trailer_4k.mp4" },
-  { game: "greedy", name: "The Good, the Bad and the Greedy", video: GREEDY_TRAILER_ID, thumb: "greedy/trailer.png", download: "greedy_thumbnail.png",
-    title: GR_YOUTUBE_TITLE, description: GR_YOUTUBE_DESCRIPTION, tags: GR_YOUTUBE_TAGS, playlist: "The Good, the Bad and the Greedy",
-    master: "games/greedy/trailer/out/greedy_trailer_4k.mp4" },
-  { game: "shell", name: "Yes, Shell!", video: SHELL_TRAILER_ID, thumb: "shell/trailer.png", download: "shell_thumbnail.png",
-    title: YS_YOUTUBE_TITLE, description: YS_YOUTUBE_DESCRIPTION, tags: YS_YOUTUBE_TAGS, playlist: "Yes, Shell!",
-    master: "games/shell/trailer/out/shell_trailer_4k.mp4" },
-  { game: "nothing", name: "A Game About Nothing", video: NOTHING_TRAILER_ID, thumb: "nothing/trailer.png", download: "nothing_thumbnail.png",
-    title: AN_YOUTUBE_TITLE, description: AN_YOUTUBE_DESCRIPTION, tags: AN_YOUTUBE_TAGS, playlist: "A Game About Nothing",
-    master: "games/nothing/trailer/out/nothing_trailer_4k.mp4" },
-  { game: "who", name: "Docker Who", video: WHO_TRAILER_ID, thumb: "who/trailer.png", download: "who_thumbnail.png",
-    title: DW_YOUTUBE_TITLE, description: DW_YOUTUBE_DESCRIPTION, tags: DW_YOUTUBE_TAGS, playlist: "Docker Who",
-    master: "games/who/trailer/out/who_trailer_4k.mp4" },
-  { game: "grid", name: "Grid Designs", video: GRID_TRAILER_ID, thumb: "grid/trailer.png", download: "grid_thumbnail.png",
-    title: GD_YOUTUBE_TITLE, description: GD_YOUTUBE_DESCRIPTION, tags: GD_YOUTUBE_TAGS, playlist: "Grid Designs",
-    master: "games/grid/trailer/out/grid_trailer_4k.mp4" },
-];
+// Each video's title, description and tags; the rest of its form (the files,
+// the playlist, the video ID once it's up) is the game's game.json, `trailer`.
+const UPLOAD_COPY: Record<GameKey, [string, string, string]> = {
+  "dunder-quest": [YOUTUBE_TITLE, YOUTUBE_DESCRIPTION, YOUTUBE_TAGS],
+  flatmates: [FM_YOUTUBE_TITLE, FM_YOUTUBE_DESCRIPTION, FM_YOUTUBE_TAGS],
+  curb: [CURB_YOUTUBE_TITLE, CURB_YOUTUBE_DESCRIPTION, CURB_YOUTUBE_TAGS],
+  prince: [PV_YOUTUBE_TITLE, PV_YOUTUBE_DESCRIPTION, PV_YOUTUBE_TAGS],
+  lieutenant: [JJ_YOUTUBE_TITLE, JJ_YOUTUBE_DESCRIPTION, JJ_YOUTUBE_TAGS],
+  greedy: [GR_YOUTUBE_TITLE, GR_YOUTUBE_DESCRIPTION, GR_YOUTUBE_TAGS],
+  shell: [YS_YOUTUBE_TITLE, YS_YOUTUBE_DESCRIPTION, YS_YOUTUBE_TAGS],
+  nothing: [AN_YOUTUBE_TITLE, AN_YOUTUBE_DESCRIPTION, AN_YOUTUBE_TAGS],
+  who: [DW_YOUTUBE_TITLE, DW_YOUTUBE_DESCRIPTION, DW_YOUTUBE_TAGS],
+  grid: [GD_YOUTUBE_TITLE, GD_YOUTUBE_DESCRIPTION, GD_YOUTUBE_TAGS],
+};
+const UPLOADS: Upload[] = RELEASED.map((game) => {
+  const { youtube: video, thumb, download, playlist, master } = GAMES[game].trailer;
+  const [title, description, tags] = UPLOAD_COPY[game];
+  return { game, name: GAMES[game].name, video, thumb, download, title, description, tags, playlist, master };
+});
 
 /** One video's YouTube upload form, field by field. */
 function uploadKit(name: string, video: string, thumb: string, download: string, title: string, description: string,
@@ -3415,7 +3372,7 @@ ${body}
 </main>
 <footer class="foot">
   <p><img src="${prefix}static/img/flatmates/jazz.png" alt="" width="16" height="24"> Flatmates.js. Two flatmates, one Croydon, six stops of JavaScript.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="#line">The stops</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${REPO}/tree/main/games/flatmates">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-flatmates">Dunder Club</a> · <a href="${prefix}feedback/?game=flatmates">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="#line">The stops</a> · ${otherGames("flatmates", prefix)} · <a href="${REPO}/tree/main/games/flatmates">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-flatmates">Dunder Club</a> · <a href="${prefix}feedback/?game=flatmates">Feedback</a></p>
 </footer>
 <script src="${prefix}static/laptop.js"></script>
 <script src="${prefix}static/trailer.js"></script>
@@ -3749,7 +3706,7 @@ ${body}
 </main>
 <footer class="foot">
   <p><img src="${prefix}static/img/curb/sharon.png" alt="" width="12" height="24"> Curb Your Oxidation. One Westside, ten petty disputes, ten pieces of Rust.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="#season">The episodes</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${REPO}/tree/main/games/curb">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-curb">Dunder Club</a> · <a href="${prefix}feedback/?game=curb">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="#season">The episodes</a> · ${otherGames("curb", prefix)} · <a href="${REPO}/tree/main/games/curb">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-curb">Dunder Club</a> · <a href="${prefix}feedback/?game=curb">Feedback</a></p>
 </footer>
 <script src="${prefix}static/pad.js"></script>
 <script src="${prefix}static/trailer.js"></script>
@@ -3911,7 +3868,7 @@ ${body}
 </main>
 <footer class="pv-foot">
   <p>Prince of Versions. One prince, one dagger, and every commit you'll wish you'd made.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/prince">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-prince">Dunder Club</a> · <a href="${prefix}feedback/?game=prince">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · ${otherGames("prince", prefix)} · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/prince">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-prince">Dunder Club</a> · <a href="${prefix}feedback/?game=prince">Feedback</a></p>
 </footer>
 ${PRINCE_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>
 ` : ""}<script src="${prefix}static/fun/prince.js" defer></script>
@@ -4090,7 +4047,7 @@ ${body}
 </main>
 <footer class="jj-foot">
   <p>Just One More JOIN. One lieutenant, one basset hound, and a records desk that takes you at your exact word.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/lieutenant">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-lieutenant">Dunder Club</a> · <a href="${prefix}feedback/?game=lieutenant">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · ${otherGames("lieutenant", prefix)} · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/lieutenant">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-lieutenant">Dunder Club</a> · <a href="${prefix}feedback/?game=lieutenant">Feedback</a></p>
 </footer>
 ${JOIN_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>` : ""}
 <script src="${prefix}static/fun/lieutenant.js" defer></script>
@@ -4328,7 +4285,7 @@ ${body}
 </main>
 <footer class="gr-foot">
   <p>The Good, the Bad and the Greedy. One sheriff, one lazy deputy, and a town full of Hobsons who all fit the description.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/greedy">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-greedy">Dunder Club</a> · <a href="${prefix}feedback/?game=greedy">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · ${otherGames("greedy", prefix)} · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/greedy">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-greedy">Dunder Club</a> · <a href="${prefix}feedback/?game=greedy">Feedback</a></p>
 </footer>
 ${GREEDY_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>` : ""}
 <script src="${prefix}static/fun/greedy.js" defer></script>
@@ -4532,7 +4489,7 @@ ${body}
 </main>
 <footer class="ys-foot">
   <p>Yes, Shell! One chef, one pass, and a kitchen that does exactly what you say.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${prefix}nothing/">A Game About Nothing, the HTTP game</a> · <a href="${prefix}who/">Docker Who, the Docker game</a> · <a href="${prefix}grid/">Grid Designs, the CSS game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/shell">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-shell">Dunder Club</a> · <a href="${prefix}feedback/?game=shell">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · ${otherGames("shell", prefix)} · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/shell">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-shell">Dunder Club</a> · <a href="${prefix}feedback/?game=shell">Feedback</a></p>
 </footer>
 ${SHELL_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>` : ""}
 <script src="${prefix}static/fun/shell.js" defer></script>
@@ -4739,7 +4696,7 @@ ${body}
 </main>
 <footer class="an-foot">
   <p>A Game About Nothing. Four friends, five counters, and a request for everything.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${prefix}shell/">Yes, Shell!, the shell game</a> · <a href="${prefix}who/">Docker Who, the Docker game</a> · <a href="${prefix}grid/">Grid Designs, the CSS game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/nothing">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-nothing">Dunder Club</a> · <a href="${prefix}feedback/?game=nothing">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · ${otherGames("nothing", prefix)} · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/nothing">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-nothing">Dunder Club</a> · <a href="${prefix}feedback/?game=nothing">Feedback</a></p>
 </footer>
 ${NOTHING_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>` : ""}
 <script src="${prefix}static/fun/nothing.js" defer></script>
@@ -4944,7 +4901,7 @@ ${body}
 </main>
 <footer class="dw-foot">
   <p>Docker Who. One blue box, five stops, and a dock that changes with every command.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${prefix}shell/">Yes, Shell!, the shell game</a> · <a href="${prefix}nothing/">A Game About Nothing, the HTTP game</a> · <a href="${prefix}grid/">Grid Designs, the CSS game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/who">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-who">Dunder Club</a> · <a href="${prefix}feedback/?game=who">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · ${otherGames("who", prefix)} · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/who">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-who">Dunder Club</a> · <a href="${prefix}feedback/?game=who">Feedback</a></p>
 </footer>
 ${WHO_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>` : ""}
 <script src="${prefix}static/fun/who.js" defer></script>
@@ -5207,7 +5164,7 @@ ${body}
 </main>
 <footer class="gd-foot">
   <p>Grid Designs. Five builds, a box of chips, and the rain.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="${prefix}curb/">Curb Your Oxidation, the Rust game</a> · <a href="${prefix}${QUEST_PAGE}">Dunder Quest, the Python game</a> · <a href="${prefix}flatmates/">Flatmates.js, the JavaScript game</a> · <a href="${prefix}prince/">Prince of Versions, the Git game</a> · <a href="${prefix}lieutenant/">Just One More JOIN, the SQL game</a> · <a href="${prefix}greedy/">The Good, the Bad and the Greedy, the regex game</a> · <a href="${prefix}shell/">Yes, Shell!, the shell game</a> · <a href="${prefix}nothing/">A Game About Nothing, the HTTP game</a> · <a href="${prefix}who/">Docker Who, the Docker game</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/grid">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}shorts/">Shorts</a> · <a href="${prefix}club/?from=foot-grid">Dunder Club</a> · <a href="${prefix}feedback/?game=grid">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · ${otherGames("grid", prefix)} · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/grid">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}shorts/">Shorts</a> · <a href="${prefix}club/?from=foot-grid">Dunder Club</a> · <a href="${prefix}feedback/?game=grid">Feedback</a></p>
 </footer>
 ${GRID_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>` : ""}
 <script src="${prefix}static/fun/grid.js" defer></script>

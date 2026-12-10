@@ -1,0 +1,43 @@
+{
+  "//": ["Fewest draws is the tiebreak: the game counts a try each time a poster is drawn.", "A star for every poster written in par, the fewest chips it can be done in."],
+  "name": "The Good, the Bad and the Greedy",
+  "short": "Good, Bad & Greedy",
+  "lang": "Regex",
+  "page": "/greedy/",
+  "play": "/greedy/play/",
+  "og": "greedy.png",
+  "unit": ["job", "jobs"],
+  "accent": "#e8a13a",
+  "ink": "#2a1710",
+  "tag": "#LearnRegex",
+  "best": "tries",
+  "collectible": ["star", "stars"],
+  "levels": [
+    { "id": 1, "name": "A Town Called Hobson", "lesson": "Letters, the dot, [sets] and \\d", "max": 4 },
+    { "id": 2, "name": "The Toll Gate", "lesson": "Anchors ^ and $, and \\b", "max": 4 },
+    { "id": 3, "name": "Beans", "lesson": "Quantifiers +, *, ? and {3}", "max": 4 },
+    { "id": 4, "name": "The Greedy and the Lazy", "lesson": "Greedy .*, lazy .*?, ( ) and |", "max": 4 },
+    { "id": 5, "name": "Showdown at Backslash Ridge", "lesson": "Everything at once, and \\1", "max": 3 }
+  ],
+  "kind": "the regex game",
+  "quiz": {
+    "slug": "regex",
+    "name": "Regex"
+  },
+  "shorts": "greedy",
+  "home": {
+    "cameo": {
+      "peek": ["cast_kid.png", "cast_sheriff.png"]
+    },
+    "more": "Meet the Sheriff",
+    "hook": "A town where everybody is named Hobson, and the law is the wanted poster. Write each one as a regular expression, and catch only who it says."
+  },
+  "trailer": {
+    "youtube": "zsXZ5G07tcc",
+    "thumb": "greedy/trailer.png",
+    "download": "greedy_thumbnail.png",
+    "playlist": "The Good, the Bad and the Greedy",
+    "master": "games/greedy/trailer/out/greedy_trailer_4k.mp4"
+  },
+  "certificate": { "bg": "#3b1f4a", "panel": "#ecd9a6", "ink": "#2a1710", "title": "#2a1710", "muted": "#7a5f45", "accent": "#e8a13a", "seal": "#a3271c", "sealInk": "#ecd9a6" }
+}

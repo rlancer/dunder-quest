@@ -5,6 +5,7 @@ Read the root [AGENTS.md](../../AGENTS.md) first: how to finish a change (PR, au
 | | |
 | --- | --- |
 | Folder | `games/nothing/` (its own Godot project) |
+| Settings | `games/nothing/game.json` (name, levels, quiz, trailer, home-page card, certificate) |
 | Teaches | HTTP and REST |
 | Page | `/nothing/` |
 | Game | `/nothing/play/` |
@@ -39,4 +40,4 @@ The site's screenshots and social card come from `tools/site_art.py`; in a cloud
 
 Its trailer is cut by `tools/make_trailer.py` from six captures of the bot (`tests/trailer_run.gd`; see `trailer/README.md`), to a generated cue (`tools/trailer_audio.py`: slap bass and finger snaps in the style of an early-1990s sitcom, never a recreation of any show's theme), with the game's own voice clips laid in by the script. `trailer/capture.sh` records under `xvfb-run` when there's no display, so the trailer can be made in a cloud session, as it was (November 2026).
 
-Its upload form is on /brand/youtube/, and the trailer is up on YouTube: `NOTHING_TRAILER_ID` holds its video ID, so the /nothing/ page and its splash card embed it. It has no brand-kit page or launch posts yet.
+Its upload form is on /brand/youtube/, and the trailer is up on YouTube: its `game.json`'s `trailer.youtube` holds its video ID, so the /nothing/ page and its splash card embed it. It has no brand-kit page or launch posts yet.

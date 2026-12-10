@@ -1,0 +1,43 @@
+{
+  "//": ["Fewest takes is the tiebreak: the game counts a try each time a slip is sent.", "A star for every scene done at par, with the fewest cards it can be."],
+  "name": "A Game About Nothing",
+  "short": "Nothing",
+  "lang": "HTTP",
+  "page": "/nothing/",
+  "play": "/nothing/play/",
+  "og": "nothing.png",
+  "unit": ["episode", "episodes"],
+  "accent": "#e8b03a",
+  "ink": "#1c1421",
+  "tag": "#LearnHTTP",
+  "best": "tries",
+  "collectible": ["star", "stars"],
+  "levels": [
+    { "id": 1, "name": "The Order", "lesson": "Requests: GET and POST", "max": 4 },
+    { "id": 2, "name": "The Counter", "lesson": "Headers and JSON bodies", "max": 4 },
+    { "id": 3, "name": "The Duplicate", "lesson": "PUT, PATCH and DELETE", "max": 4 },
+    { "id": 4, "name": "The Mail", "lesson": "Versions: ETags and If-Match", "max": 4 },
+    { "id": 5, "name": "The Table Read", "lesson": "Tokens: 401 and 403", "max": 4 }
+  ],
+  "kind": "the HTTP game",
+  "quiz": {
+    "slug": "http",
+    "name": "HTTP"
+  },
+  "shorts": "nothing",
+  "home": {
+    "cameo": {
+      "peek": ["cast_zelnick.png", "cast_stu.png"]
+    },
+    "more": "Meet the gang",
+    "hook": "Four friends, one coffee shop, and five counters in New York that run on rules. Every counter is a web server, and every errand is a request."
+  },
+  "trailer": {
+    "youtube": "Vv5iIuROf7Q",
+    "thumb": "nothing/trailer.png",
+    "download": "nothing_thumbnail.png",
+    "playlist": "A Game About Nothing",
+    "master": "games/nothing/trailer/out/nothing_trailer_4k.mp4"
+  },
+  "certificate": { "bg": "#2a1d36", "panel": "#f7f0db", "ink": "#1c1421", "title": "#1c1421", "muted": "#7a6f80", "accent": "#e8b03a", "seal": "#b5452e", "sealInk": "#f7f0db" }
+}

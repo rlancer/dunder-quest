@@ -1,0 +1,43 @@
+{
+  "//": ["Fewest inspections is the tiebreak: the game counts a try each time a card is signed off.", "A star for every room signed off at par, with the fewest chips it can be."],
+  "name": "Grid Designs",
+  "short": "Grid",
+  "lang": "CSS",
+  "page": "/grid/",
+  "play": "/grid/play/",
+  "og": "grid.png",
+  "unit": ["build", "builds"],
+  "accent": "#e8822a",
+  "ink": "#141b24",
+  "tag": "#LearnCSS",
+  "best": "tries",
+  "collectible": ["star", "stars"],
+  "levels": [
+    { "id": 1, "name": "Hastings: The Long Hall", "lesson": "display: flex and its direction", "max": 4 },
+    { "id": 2, "name": "Leeds: The Galley Kitchen", "lesson": "justify-content", "max": 4 },
+    { "id": 3, "name": "Devon: The Barn", "lesson": "align-items, gap and align-self", "max": 4 },
+    { "id": 4, "name": "Bristol: The Warehouse", "lesson": "flex-grow, flex and flex-wrap", "max": 4 },
+    { "id": 5, "name": "Cornwall: The Glass Box", "lesson": "CSS grid", "max": 4 }
+  ],
+  "kind": "the CSS game",
+  "quiz": {
+    "slug": "css",
+    "name": "CSS"
+  },
+  "shorts": "grid",
+  "home": {
+    "cameo": {
+      "peek": ["cast_al.png", "cast_hugh.png"]
+    },
+    "more": "Meet Hugh",
+    "hook": "A presenter in a linen jacket, five self-builds and the rain. Nobody carries the furniture: write the CSS and the room lays itself out."
+  },
+  "trailer": {
+    "youtube": "SMZ90m7wcv4",
+    "thumb": "grid/trailer.png",
+    "download": "grid_thumbnail.png",
+    "playlist": "Grid Designs",
+    "master": "games/grid/trailer/out/grid_trailer_4k.mp4"
+  },
+  "certificate": { "bg": "#1f2a38", "panel": "#eef3f8", "ink": "#141b24", "title": "#2f5d9e", "muted": "#6b7787", "accent": "#e8822a", "seal": "#2f5d9e", "sealInk": "#eef3f8" }
+}

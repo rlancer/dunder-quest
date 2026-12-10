@@ -7,19 +7,8 @@ import { Pixels } from "./png";
 
 type Game = keyof typeof GAMES;
 
-/** Each game's certificate colors, from its own page's palette. */
-export const THEMES: Record<Game, { bg: string; panel: string; ink: string; title: string; muted: string; accent: string; seal: string; sealInk: string }> = {
-  curb: { bg: "#fad41c", panel: "#000000", ink: "#ffffff", title: "#fad41c", muted: "#a8a8a8", accent: "#fad41c", seal: "#fad41c", sealInk: "#000000" },
-  "dunder-quest": { bg: "#15122a", panel: "#f4e4c4", ink: "#232849", title: "#232849", muted: "#6b5f88", accent: "#f2b544", seal: "#ff8a3d", sealInk: "#15122a" },
-  flatmates: { bg: "#17161f", panel: "#f5ebd6", ink: "#17161f", title: "#17161f", muted: "#6b6a80", accent: "#f7de1f", seal: "#fa6b61", sealInk: "#17161f" },
-  prince: { bg: "#171c33", panel: "#f5ebcc", ink: "#120d1a", title: "#242b4a", muted: "#6e6a80", accent: "#e9b949", seal: "#6ec8cc", sealInk: "#120d1a" },
-  lieutenant: { bg: "#211a20", panel: "#f5edd6", ink: "#17120f", title: "#2a2019", muted: "#7a6a58", accent: "#f08033", seal: "#99bbdb", sealInk: "#17120f" },
-  greedy: { bg: "#3b1f4a", panel: "#ecd9a6", ink: "#2a1710", title: "#2a1710", muted: "#7a5f45", accent: "#e8a13a", seal: "#a3271c", sealInk: "#ecd9a6" },
-  shell: { bg: "#1a2540", panel: "#f2f0e6", ink: "#12161c", title: "#12161c", muted: "#5f6873", accent: "#f59e2e", seal: "#c22c22", sealInk: "#f2f0e6" },
-  nothing: { bg: "#2a1d36", panel: "#f7f0db", ink: "#1c1421", title: "#1c1421", muted: "#7a6f80", accent: "#e8b03a", seal: "#b5452e", sealInk: "#f7f0db" },
-  who: { bg: "#0f1f3d", panel: "#f2f0e0", ink: "#0a1326", title: "#14305c", muted: "#5f6b80", accent: "#f5b021", seal: "#2457b3", sealInk: "#f2f0e0" },
-  grid: { bg: "#1f2a38", panel: "#eef3f8", ink: "#141b24", title: "#2f5d9e", muted: "#6b7787", accent: "#e8822a", seal: "#2f5d9e", sealInk: "#eef3f8" },
-};
+/** Each game's certificate colors, from its own page's palette (its game.json, `certificate`). */
+export const THEMES = Object.fromEntries(ORDER.map((key) => [key, GAMES[key].certificate])) as Record<Game, (typeof GAMES)[Game]["certificate"]>;
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 

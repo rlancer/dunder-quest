@@ -5,6 +5,7 @@ Read the root [AGENTS.md](../../AGENTS.md) first: how to finish a change (PR, au
 | | |
 | --- | --- |
 | Folder | `games/shell/` (its own Godot project) |
+| Settings | `games/shell/game.json` (name, levels, quiz, trailer, home-page card, certificate) |
 | Teaches | the Unix shell |
 | Page | `/shell/` |
 | Game | `/shell/play/` |
@@ -41,4 +42,4 @@ Cloud sessions for this repo run in the `dunder-quest` environment, which holds 
 
 Its trailer is cut by `tools/make_trailer.py` from six captures of the bot (`tests/trailer_run.gd`; see `trailer/README.md`), to a generated cue (`tools/trailer_audio.py`), with the game's own voice clips laid in by the script; `capture.sh` runs Godot under `xvfb-run` where there's no display, so it can be captured in a cloud session.
 
-Its upload form is on /brand/youtube/, and `SHELL_TRAILER_ID` waits for its video ID. It has no brand-kit page or launch posts yet.
+Its upload form is on /brand/youtube/, and its `game.json`'s `trailer.youtube` waits for its video ID. It has no brand-kit page or launch posts yet.

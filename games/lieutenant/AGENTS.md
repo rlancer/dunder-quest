@@ -5,6 +5,7 @@ Read the root [AGENTS.md](../../AGENTS.md) first: how to finish a change (PR, au
 | | |
 | --- | --- |
 | Folder | `games/lieutenant/` (its own Godot project) |
+| Settings | `games/lieutenant/game.json` (name, levels, quiz, trailer, home-page card, certificate) |
 | Teaches | SQL |
 | Page | `/lieutenant/` |
 | Game | `/lieutenant/play/` |
@@ -33,4 +34,4 @@ A first run opens with a prologue (`ui/intro.gd`, replayed by the title's Story 
 
 Its other art and sound are made in code (`tools/paint.py`, `tools/scenery.py`, `tools/audio.py`), because it was built in a cloud session with no OpenRouter key: the rooms and the music are stand-ins that generated ones can replace.
 
-Its trailer is cut by `tools/make_trailer.py` from six captures of the bot (see `trailer/README.md`), to a generated cue (`tools/trailer_audio.py`, through OpenRouter like the other games' trailers); its upload form is on /brand/youtube/ and the trailer is up on YouTube: `JOIN_TRAILER_ID` holds its video ID, so the site embeds it. It has no brand-kit page or launch posts yet.
+Its trailer is cut by `tools/make_trailer.py` from six captures of the bot (see `trailer/README.md`), to a generated cue (`tools/trailer_audio.py`, through OpenRouter like the other games' trailers); its upload form is on /brand/youtube/ and the trailer is up on YouTube: its `game.json`'s `trailer.youtube` holds its video ID, so the site embeds it. It has no brand-kit page or launch posts yet.

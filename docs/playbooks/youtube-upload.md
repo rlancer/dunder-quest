@@ -12,7 +12,7 @@ The trick is that Studio's drop zone and its thumbnail button each sit on a hidd
 6. **Playlists.** Open "Select playlists", tick Trailers and the game's own. A new game's playlist is made there: "New playlist", its name, Public, Create.
 7. **The rest of the form**, from `UPLOAD_SETTINGS` in `site/build.ts`: "No, it's not made for kids"; then "Show more": altered or synthetic content No, the tags typed with a comma after every one (the last too), video language English, category Gaming. Typing doesn't filter the language list: `find` the English option, scroll to it and click it.
 8. **Publish.** Next three times, choose Public, re-read the title, thumbnail and visibility on screen, then Publish.
-9. **Check and wire it in.** Open the watch URL and confirm the title and that it's public, then put the ID in that game's `..._TRAILER_ID` in `site/build.ts` and tick the Upload item in the trailer's README.
+9. **Check and wire it in.** Open the watch URL and confirm the title and that it's public, then put the ID in that game's `games/<game>/game.json`, as `trailer.youtube` and tick the Upload item in the trailer's README.
 
 Limits and loose ends:
 

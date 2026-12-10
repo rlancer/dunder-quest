@@ -20,9 +20,13 @@ cd "$ROOT"
 GODOT_TEMPLATES="web"
 source "${ROOT}/scripts/godot_setup.sh"
 
-# Every game but Dunder Quest: its folder in games/ is its place on the site
-# and its flag to site/build.ts.
-GAMES=(flatmates curb prince lieutenant greedy shell nothing who grid)
+# Every game but Dunder Quest (every folder in games/ with a game.json): its
+# folder is its place on the site and its flag to site/build.ts.
+GAMES=()
+for settings in "${ROOT}"/games/*/game.json; do
+  game="$(basename "$(dirname "$settings")")"
+  [[ "$game" == dunder-quest ]] || GAMES+=("$game")
+done
 
 # Godot's export of one game into a folder: from the cache if this very
 # tree was exported before, else made now (and kept, in place of the game's

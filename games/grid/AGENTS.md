@@ -5,6 +5,7 @@ Read the root [AGENTS.md](../../AGENTS.md) first: how to finish a change (PR, au
 | | |
 | --- | --- |
 | Folder | `games/grid/` (its own Godot project) |
+| Settings | `games/grid/game.json` (name, levels, quiz, trailer, home-page card, certificate) |
 | Teaches | CSS layout (flexbox and grid) |
 | Page | `/grid/` |
 | Game | `/grid/play/` |
@@ -41,4 +42,4 @@ The site's screenshots and social card come from `tools/site_art.py` (run `tests
 
 Its trailer (December 2026) is cut by `tools/make_trailer.py` from six captures of the bot (`tests/trailer_run.gd`, recorded one at a time by `trailer/capture.sh`, under `xvfb-run` where there's no display; see `trailer/README.md`), to a generated cue (`tools/trailer_audio.py`: strummed acoustic guitar, staccato strings, claps and brass in the style of a lively British factual-TV building programme, never a recreation of any programme's theme), with the game's own voice clips laid in by the script, plus Hugh's over-budget line, which the game shows but doesn't voice, read for the trailer by the same voice. It was rendered in a cloud session, so its masters, thumbnail and cue were sent to Rob as files to save in `games/grid/trailer/`.
 
-Its upload form is on /brand/youtube/, and the trailer is up on YouTube (December 2026, uploaded in pieces as below): `GRID_TRAILER_ID` holds its video ID, so the /grid/ page and its splash card embed it. It has no brand-kit page or launch posts yet.
+Its upload form is on /brand/youtube/, and the trailer is up on YouTube (December 2026, uploaded in pieces as below): its `game.json`'s `trailer.youtube` holds its video ID, so the /grid/ page and its splash card embed it. It has no brand-kit page or launch posts yet.

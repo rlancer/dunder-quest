@@ -100,10 +100,13 @@ jobs:
     permissions:
       contents: read
     steps:
+      # The quizzes, and each game's game.json, which names its quiz.
       - uses: actions/checkout@v7
         with:
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            site
+            /site/
+            /games/*/game.json
 
       - uses: oven-sh/setup-bun@v2
         with:
@@ -154,6 +157,11 @@ jobs:
       # every player, again (scripts/scene_ids.ts).
       - name: Check every scene's nodes have ids
         run: bun scripts/scene_ids.ts --check
+
+      # Every game has its game.json, its notes, its check, its quiz and its
+      # page's files, so a new game can't be half wired in.
+      - name: Check every game has what it needs
+        run: bun scripts/check_games.ts
 
       # The site's browser code (site/static/**/*.ts) is TypeScript, compiled
       # by site/build.ts with Bun.build; this fails the build on a type error.
