@@ -58,12 +58,12 @@
   /* Scaled by a transform, so Chrome lays the page out at its own size. */
   #stage { position: absolute; left: 0; top: 0; width: 300px; height: 140px; transform-origin: 0 0; }
   #page { position: absolute; border: 0; display: block; outline: 1.6px solid var(--ink); background: var(--paper); }
-  .label { position: absolute; font-family: "VT323"; font-weight: 400; font-size: 10px; line-height: 10px; padding: 1px 2px 0; color: var(--ink);
+  .label { position: absolute; font-family: "VT323"; font-weight: 400; font-size: 15px; line-height: 15px; padding: 1px 2px 0; color: var(--ink);
            background: rgba(253, 248, 230, .92); border-radius: 1px; white-space: nowrap; }
   .label b { font-weight: 400; color: var(--red); }
   /* The client's drawing: the bookcase floor to ceiling, dashed on the plan (paint only, outside the page). */
   #ghost { position: absolute; outline: 1px dashed var(--red); outline-offset: -1px; }
-  #ghost span { position: absolute; left: calc(100% + 3px); bottom: 1px; font-family: "Josefin"; font-weight: 700; font-size: 6px; line-height: 7px; color: var(--red); white-space: nowrap; }
+  #ghost span { position: absolute; left: calc(100% + 3px); bottom: 1px; font-family: "Josefin"; font-weight: 700; font-size: 8px; line-height: 9px; color: var(--red); white-space: nowrap; }
   #tag { position: absolute; font-family: "Josefin"; font-weight: 700; font-size: 8px; line-height: 11px; padding: 1px 4px 0; white-space: nowrap;
          background: var(--red); color: var(--cream); border-radius: 2px; }
 
@@ -179,9 +179,9 @@ function setup(tl) {
       background-clip: content-box; padding-top: 1.6px; box-sizing: border-box; }
   </style></head><body><div class="${room.name}"><div class="${item.name}"><div class="books" style="height:${item.books}px"></div></div></div></body></html>`);
   DOC.close();
-  return Promise.all([document.fonts.load('10px "VT323"'), document.fonts.load('700 60px "Josefin"'), document.fonts.load('64px "VT323"'),
+  return Promise.all([document.fonts.load('15px "VT323"'), document.fonts.load('700 60px "Josefin"'), document.fonts.load('64px "VT323"'),
                       document.fonts.load('52px "VT323"'), document.fonts.load('112px "VT323"'), document.fonts.load('700 42px "Josefin"'),
-                      document.fonts.load('700 8px "Josefin"'), document.fonts.load('700 6px "Josefin"'), document.fonts.load('600 42px "Josefin"'), document.fonts.load('700 108px "Josefin"')])
+                      document.fonts.load('700 8px "Josefin"'), document.fonts.load('700 8px "Josefin"'), document.fonts.load('600 42px "Josefin"'), document.fonts.load('700 108px "Josefin"')])
     .then(() => document.fonts.ready)
     .then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))))
     .then(() => {
@@ -255,7 +255,9 @@ function render(t) {
   ls.textContent = `${Math.round(b.height * 10) / 10}px tall`;
   ls.style.left = "0px"; ls.style.top = "0px";
   const lw = ls.getBoundingClientRect().width / SCALE, lh = ls.getBoundingClientRect().height / SCALE;
-  ls.style.left = PAGE_X + b.left - 4 - lw + "px"; ls.style.top = PAGE_Y + b.bottom - lh - 2 + "px";
+  // Beside the bookcase's foot: just under it while there's room in the study, else inside its last shelf.
+  const below = b.bottom + 3 + lh <= s.bottom - 2;
+  ls.style.left = PAGE_X + b.left - 4 - lw + "px"; ls.style.top = PAGE_Y + (below ? b.bottom + 3 : b.bottom - lh - 2) + "px";
   const pr = frame.getBoundingClientRect(), shelfLeft = pr.left + b.left * SCALE;
   for (const e of [lr, ls]) if (e.getBoundingClientRect().right > shelfLeft - 2) throw new Error(`label ${e.id} runs into the bookcase at ${t}`);
   if (overlap(lr.getBoundingClientRect(), ls.getBoundingClientRect())) throw new Error(`the labels overlap at ${t}`);
@@ -285,7 +287,7 @@ function render(t) {
   const marks = TL.actions.filter((a) => a.kind === "mark" && a.t <= at && at - a.t < a.dur);
   const lines = [];
   const decl = (sel, d) => {
-    let cls = d.died !== undefined ? "gone" : (d.born >= 0 && at - d.born < 2.2 ? "new" : (d.born < 0 ? "dim" : ""));
+    let cls = d.died !== undefined ? "gone" : (d.born >= 0 && at - d.born < 2.2 ? "new" : "");
     if (d.died === undefined && marks.some((m) => m.rule === sel && m.css === d.css)) cls = "mark";
     return `<span class="${cls}">${d.css};</span>`;
   };
