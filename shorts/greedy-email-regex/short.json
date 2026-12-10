@@ -112,12 +112,12 @@
       "text": "Leave it to me. Letters, digits and dots. An at. A name. A dot. Two or three letters. Done.",
       "say": "[confident, brisk] Leave it to me. Letters, digits and dots. An at. A name. A dot. Two or three letters. [smugly] Done.",
       "do": [
-        { "at": 0.2, "kind": "chip", "chip": "^", "sfx": "card" },
-        { "at": 1.2, "kind": "chip", "chip": "[a-zA-Z0-9._]+", "sfx": "card" },
-        { "at": 2.4, "kind": "chip", "chip": "@", "sfx": "card" },
-        { "at": 3.0, "kind": "chip", "chip": "[a-zA-Z]+", "sfx": "card" },
-        { "at": 3.6, "kind": "chip", "chip": "\\.", "sfx": "card" },
-        { "at": 4.3, "kind": "chip", "chip": "[a-zA-Z]{2,3}", "sfx": "card" },
+        { "at": 0.9, "kind": "chip", "chip": "^", "sfx": "card" },
+        { "at": 1.45, "kind": "chip", "chip": "[a-zA-Z0-9._]+", "sfx": "card" },
+        { "at": 3.2, "kind": "chip", "chip": "@", "sfx": "card" },
+        { "at": 3.7, "kind": "chip", "chip": "[a-zA-Z]+", "sfx": "card" },
+        { "at": 4.5, "kind": "chip", "chip": "\\.", "sfx": "card" },
+        { "at": 5.0, "kind": "chip", "chip": "[a-zA-Z]{2,3}", "sfx": "card" },
         { "at": "end-0.3", "kind": "chip", "chip": "$", "sfx": "card" },
         { "at": "end+0.5", "stamp": "TURNED AWAY REAL MAIL", "ok": false, "check": "right", "sfx": "buzz" }
       ],
@@ -136,9 +136,9 @@
       "text": "Too fussy. Anything but a space or an at. There, there and there.",
       "say": "[lazily] Too fussy. Anything but a space or an at. [beat] There, there, and there.",
       "do": [
-        { "at": "end-1.5", "kind": "set", "index": 1, "chip": "[^\\s@]+", "sfx": "card" },
-        { "at": "end-0.9", "kind": "set", "index": 3, "chip": "[^\\s@]+", "sfx": "card" },
-        { "at": "end-0.3", "kind": "set", "index": 5, "chip": "[^\\s@]+", "sfx": "card" },
+        { "at": "end-2.0", "kind": "set", "index": 1, "chip": "[^\\s@]+", "sfx": "card" },
+        { "at": "end-1.45", "kind": "set", "index": 3, "chip": "[^\\s@]+", "sfx": "card" },
+        { "at": "end-0.9", "kind": "set", "index": 5, "chip": "[^\\s@]+", "sfx": "card" },
         { "at": "end+0.5", "stamp": "EVERY REAL ONE CAUGHT", "ok": true, "check": "right", "sfx": "win" }
       ],
       "hold": 1.5

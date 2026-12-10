@@ -35,7 +35,7 @@
   #shade { background: linear-gradient(180deg, rgba(4, 9, 20, .74) 0%, rgba(4, 9, 20, .5) 40%, rgba(4, 9, 20, .8) 100%); }
 
   /* The hook: on screen from the first frame to the last. */
-  #title { position: absolute; left: 0; right: 0; top: 64px; text-align: center; font-family: "Audiowide";
+  #title { position: absolute; left: 0; right: 140px; top: 64px; text-align: center; font-family: "Audiowide";
            text-shadow: 0 6px 0 rgba(0, 0, 0, .6); line-height: 1.04; }
   #title .small { font-size: 54px; color: var(--cream); letter-spacing: 1px; }
   #title .big { font-size: 112px; color: var(--amber); }
@@ -220,7 +220,7 @@ function noteHtml(path, text) {
   return `<div class="note"><div class="path">${esc(path)}</div><div class="text">${esc(text)}</div></div>`;
 }
 const chips = (nets, cls, pop) => `<div class="chips ${cls}">` +
-  nets.map((n) => `<span class="chip ${n === "bridge" ? "bridge" : "crate"}" style="${pop && n === pop.net ? `transform: scale(${pop.s}); opacity:${pop.o}` : ""}">${n === "bridge" ? "bridge (default)" : esc(n)}</span>`).join("") + `</div>`;
+  nets.map((n) => `<span class="chip ${n === "bridge" ? "bridge" : "crate"}" style="${pop && n === pop.net ? `transform: scale(${pop.s}); opacity:${pop.o}` : ""}">${esc(n)}</span>`).join("") + `</div>`;
 
 // An arrow in the yard: a straight one from the new box towards tea, or a loop
 // back into the box it left (localhost), drawn as far as `grow` (0 to 1).
@@ -314,7 +314,11 @@ function fits() {
   if ($("lines").scrollWidth > $("lines").clientWidth + 1) bad.push("console line too wide");
   const w = $("words").firstElementChild;
   if (w && (w.scrollWidth > $("words").clientWidth + 1 || w.offsetHeight > $("words").clientHeight + 1)) bad.push("caption too big");
-  for (const el of document.querySelectorAll("#title > div")) if (el.scrollWidth > 1080 - 140) bad.push("title too wide");
+  for (const el of document.querySelectorAll("#title > div")) {
+    const r = document.createRange(); r.selectNodeContents(el);
+    const b = r.getBoundingClientRect();
+    if (b.left < 16 || b.right > 1080 - 140) bad.push(`title too wide: ${el.textContent}`);
+  }
   if (bad.length) throw new Error("text off its panel: " + bad.join("; "));
 }
 

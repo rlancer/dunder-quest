@@ -269,7 +269,7 @@ function render(t) {
   for (const x of beat.sentences) if (x.start <= at) sentence = x;
   const said = sentence.words.filter((w) => w.start <= at).length;
   // A line that is a command is captioned in the console's font, so -- and ~ read as they're typed.
-  $("words").className = /^git /.test(beat.text) ? "code" : "";
+  $("words").className = sentence.words[0].text === "git" ? "code" : "";
   $("words").innerHTML = "<div>" + sentence.words.map((w, i) =>
     `<span class="w ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${esc(w.text)}</span>`).join(" ") + "</div>";
 

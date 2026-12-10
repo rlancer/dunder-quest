@@ -168,14 +168,14 @@ function setup(tl) {
 
 // The state of the kitchen at time `at`.
 function stateAt(at) {
-  const s = { typed: "", typeStart: -1, typeFrom: "", typeDur: 0, run: null, runAt: -1, delay: PRINT, mark: null, space: false,
+  const s = { typed: "", typeStart: -1, typeFrom: "", typeDur: 0, run: null, runAt: -1, delay: PRINT, mark: null, space: false, hist: [],
               files: ALL.slice(), before: ALL.slice(), restoreAt: -99 };
   for (const a of TL.actions) {
     if (a.t > at) break;
     if (a.kind === "type") { s.typeFrom = a.append ? s.typed : ""; s.typed = s.typeFrom + a.text; s.typeStart = a.t; s.typeDur = a.dur ?? 0.8; s.typeText = a.text; s.space = false; }
-    if (a.kind === "run") { s.before = s.files; s.files = S.runs[a.cmd].ls; s.run = a.cmd; s.runAt = a.t; s.delay = a.lineDelay ?? PRINT; s.mark = null; }
-    if (a.kind === "restore") { s.before = s.files; s.files = ALL.slice(); s.restoreAt = a.t; s.run = null; s.typed = ""; s.typeStart = -1; }
-    if (a.kind === "mark") s.mark = { re: new RegExp(a.re), tone: a.tone };
+    if (a.kind === "run") { s.before = s.files; s.files = S.runs[a.cmd].ls; s.run = a.cmd; s.runAt = a.t; s.delay = a.lineDelay ?? PRINT; s.mark = null; s.hist.push({ cmd: a.cmd, mark: null }); }
+    if (a.kind === "restore") { s.before = s.files; s.files = ALL.slice(); s.restoreAt = a.t; s.run = null; s.typed = ""; s.typeStart = -1; s.hist = []; }
+    if (a.kind === "mark") { s.mark = { re: new RegExp(a.re), tone: a.tone }; if (s.hist.length) s.hist[s.hist.length - 1].mark = s.mark; }
     if (a.kind === "space") s.space = true;
   }
   return s;
@@ -195,13 +195,22 @@ function render(t) {
   const out = run ? run.screen : [];
   const printed = ranThis ? Math.min(out.length, Math.floor((at - s.runAt) / s.delay) + 1) : out.length;
   const blink = Math.floor(at * 2.5) % 2 === 0;
+  // The last command before this one stays above it, dimmed, as a terminal keeps it.
   const rows = [];
-  if (s.typeStart >= 0) rows.push(`<span class="prompt">$ </span><span class="cmd">${showCmd(line, s.space ? "sp" : "")}</span>${!ranThis && (typing || blink) ? '<span class="cursor"></span>' : ""}`);
-  else rows.push(`<span class="prompt">$ </span>${blink ? '<span class="cursor"></span>' : ""}`);
-  for (const l of out.slice(0, printed)) {
-    const err = /^rm: cannot/.test(l) ? "err" : "";
-    const body = s.mark ? l.split(" ").map((w) => `<span class="tok ${s.mark.re.test(w) ? s.mark.tone : ""}">${esc(w)}</span>`).join(" ") : esc(l);
-    rows.push(`<span class="${ranThis ? "" : "old"} ${err}">${body}</span>`);
+  const shown = ranThis ? s.hist.slice(-2) : s.hist.slice(-1);
+  shown.forEach((h, i) => {
+    const live = ranThis && i === shown.length - 1;
+    const dim = live ? "" : "old";
+    const lines = S.runs[h.cmd].screen;
+    rows.push(`<span class="${dim}"><span class="prompt">$ </span><span class="cmd">${showCmd(h.cmd, live && s.space ? "sp" : "")}</span></span>`);
+    for (const l of lines.slice(0, live ? printed : lines.length)) {
+      const err = /^rm: cannot/.test(l) ? "err" : "";
+      const body = h.mark ? l.split(" ").map((w) => `<span class="tok ${h.mark.re.test(w) ? h.mark.tone : ""}">${esc(w)}</span>`).join(" ") : esc(l);
+      rows.push(`<span class="${dim} ${err}">${body}</span>`);
+    }
+  });
+  if (!ranThis) {
+    if (s.typeStart > s.runAt || !s.hist.length) rows.push(`<span class="prompt">$ </span>${s.typeStart >= 0 && s.typeStart > s.runAt ? `<span class="cmd">${showCmd(line, "")}</span>` : ""}${typing || blink ? '<span class="cursor"></span>' : ""}`);
   }
   $("screen").innerHTML = rows.map((r) => `<div>${r}</div>`).join("");
 

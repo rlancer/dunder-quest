@@ -264,7 +264,7 @@
     },
     {
       "who": "prince",
-      "text": "git cherry-pick 45a9e5f.",
+      "text": "git cherry-pick 45a9e5f",
       "say": "Git cherry-pick, four five, A nine, E five F.",
       "do": [
         {
@@ -303,7 +303,7 @@
     },
     {
       "who": "prince",
-      "text": "git reset --hard HEAD~1.",
+      "text": "git reset --hard HEAD~1",
       "say": "Git reset, dash dash hard, HEAD tilde one.",
       "do": [
         {

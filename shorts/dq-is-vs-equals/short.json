@@ -229,7 +229,7 @@
           "check": "isMatchesValue"
         }
       ],
-      "hold": 1.5
+      "hold": 1.0
     },
     {
       "who": "tom",
@@ -246,8 +246,8 @@
     },
     {
       "who": "tom",
-      "text": "CPython keeps one copy of each small number, -5 to 256. Past that, each one is new.",
-      "say": "C Python keeps one copy of each small number, minus five to two fifty-six. [beat] Past that, each one is new."
+      "text": "CPython reuses one copy of -5 to 256. Past that, each one is new.",
+      "say": "C Python reuses one copy of minus five to two fifty-six. [beat] Past that, each one's new."
     },
     {
       "who": "tom",
@@ -319,7 +319,7 @@
           "sfx": "card"
         }
       ],
-      "hold": 1.4
+      "hold": 1.0
     },
     {
       "who": "tom",
@@ -351,25 +351,18 @@
       "hold": 0.4
     },
     {
-      "who": "squire",
-      "text": "So when do I use is?",
-      "say": "[groans] So when do I use 'is'?",
-      "do": [
-        {
-          "at": 0.2,
-          "kind": "show",
-          "scene": "fixed",
-          "n": 0
-        }
-      ]
-    },
-    {
       "who": "tom",
       "text": "Double equals for values. Every time.",
       "say": "Double equals for values. [beat] Every time.",
       "do": [
         {
           "at": 0,
+          "kind": "show",
+          "scene": "fixed",
+          "n": 0
+        },
+        {
+          "at": 0.15,
           "kind": "show",
           "scene": "fixed",
           "n": 1,
@@ -434,18 +427,18 @@
           "sfx": "win"
         }
       ],
-      "hold": 1.3
+      "hold": 1.2
     },
     {
       "who": "squire",
-      "text": "But my script said 257 is 257 was True!",
-      "say": "[indignant] But my script said two fifty-seven is two fifty-seven was True!"
+      "text": "But my script said True for 257!",
+      "say": "[indignant] But my script said True for two fifty-seven!"
     },
     {
       "who": "tom",
       "text": "In a script, it can. Never count on it.",
       "say": "[smugly] In a script, it can. [beat] Never count on it.",
-      "hold": 0.4
+      "hold": 0.2
     },
     {
       "who": "tom",
@@ -456,7 +449,7 @@
           "end": true
         }
       ],
-      "hold": 0.9
+      "hold": 0.5
     }
   ]
 }

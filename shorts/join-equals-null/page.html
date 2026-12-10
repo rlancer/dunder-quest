@@ -79,12 +79,12 @@
   #paper.dim { opacity: .35; }
   #print .head .dots { color: var(--mustard); }
 
-  #stamp { position: absolute; left: 488px; top: 1050px; font-family: "Pixelify"; font-weight: 700; font-size: 66px; padding: 6px 28px;
+  #stamp { position: absolute; left: 620px; top: 1050px; font-family: "Pixelify"; font-weight: 700; font-size: 66px; padding: 6px 28px;
            border: 10px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(253, 246, 226, .94); }
   #stamp.ok { color: var(--green); border-color: var(--green); }
   #stamp.bad { color: var(--red); border-color: var(--red); }
 
-  #dog { position: absolute; width: 160px; height: 96px; background-size: 800px 96px; background-repeat: no-repeat; image-rendering: pixelated; opacity: 0; }
+  #dog { position: absolute; width: 240px; height: 144px; background-size: 1200px 144px; background-repeat: no-repeat; image-rendering: pixelated; opacity: 0; }
 
   #talk { top: 1384px; height: 206px; background: rgba(23, 31, 61, .95); overflow: visible; }
   #face { position: absolute; left: 13px; top: 13px; width: 172px; height: 172px; background-color: #2c2a3a; background-repeat: no-repeat; image-rendering: pixelated; }
@@ -271,13 +271,14 @@ function drawDog(at) {
   if (!d) { el.style.opacity = 0; return; }
   const p = (at - d.t) / d.dur;
   const walk = clamp(p / 0.8);
-  const x = -170 + walk * (170 + 560);
-  const top = parseFloat($("print").style.top || 750) + parseFloat($("print").style.height) + 24;
+  const x = -250 + walk * (250 + 520);
+  // On the bar's counter (its top edge is at y 1195 in gala.png at this size), never over the printout.
+  const top = Math.max(1195 - 144 + 6, parseFloat($("print").style.top || 750) + parseFloat($("print").style.height) + 12);
   const frame = walk < 1 ? 1 + Math.floor((at - d.t) / 0.12) % 4 : 0;
   el.style.opacity = 1;
   el.style.left = x + "px";
-  el.style.top = Math.min(top, 1250) + "px";
-  el.style.backgroundPosition = `${-frame * 160}px 0`;
+  el.style.top = top + "px";
+  el.style.backgroundPosition = `${-frame * 240}px 0`;
 }
 
 // Text must stay inside its panel: the render fails if any of it spills.

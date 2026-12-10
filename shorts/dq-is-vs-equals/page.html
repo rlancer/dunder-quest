@@ -40,13 +40,13 @@
   #shade { background: linear-gradient(180deg, rgba(12, 8, 28, .66) 0%, rgba(12, 8, 28, .46) 40%, rgba(12, 8, 28, .8) 100%); }
 
   /* The hook: on screen from the first frame to the last. */
-  #title { position: absolute; left: 0; width: 960px; top: 40px; text-align: center; font-weight: 700; line-height: 1;
+  #title { position: absolute; left: 0; width: 960px; top: 26px; text-align: center; font-weight: 700; line-height: 1;
            text-shadow: 0 6px 0 rgba(0, 0, 0, .6); }
-  #title .small { font-size: 50px; color: var(--cream); letter-spacing: 3px; }
-  #title .big { font-size: 118px; color: var(--gold); margin: 0; }
+  #title .small { height: 56px; line-height: 56px; font-size: 50px; color: var(--cream); letter-spacing: 3px; }
+  #title .big { height: 124px; line-height: 124px; font-size: 118px; color: var(--gold); margin: 0; }
   #title .big .code { font-family: "VT323"; font-weight: 400; font-size: 150px; color: var(--gold-light); }
   #title .big .vs { font-size: 70px; color: var(--cream); margin: 0 18px; vertical-align: 14px; }
-  #title .site { font-size: 30px; font-weight: 400; color: var(--gold-light); margin-top: 10px; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
+  #title .site { height: 40px; line-height: 40px; font-size: 30px; font-weight: 400; color: var(--gold-light); margin-top: 6px; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
 
   .panel { position: absolute; border: 4px solid #000; box-shadow: 0 10px 0 rgba(0, 0, 0, .45); }
   .panel .head { height: 50px; line-height: 52px; padding: 0 18px; font-size: 30px; display: flex; justify-content: space-between; }
@@ -57,7 +57,10 @@
   #out { position: absolute; left: 22px; top: 64px; font-family: "VT323"; font-size: 86px; line-height: 80px; color: var(--cream); white-space: pre; }
   #out .ln { display: block; height: 80px; }
   #out .ln > span.body { display: inline-block; border-radius: 6px; margin: 0 -10px; padding: 0 10px; }
-  #out .prompt { color: var(--dim); }
+  #out .prompt { color: var(--dim); font-family: "Pixelify"; font-weight: 700; font-size: 62px; vertical-align: 6px; letter-spacing: -2px; margin-right: 6px; }
+  .dg { font-family: "VT323"; font-weight: 400; }
+  #words .dg { font-size: 64px; }
+  #title .small .dg { font-size: 70px; }
   #out .ans { font-size: 92px; }
   #out .ans.T { color: var(--green-light); }
   #out .ans.F { color: var(--red-light); }
@@ -113,7 +116,7 @@
   <img id="bg2" class="bg pixel" alt="">
   <div id="shade" class="layer"></div>
 
-  <div id="title"><div class="small">PYTHON</div><div class="big"><span class="code">is</span><span class="vs">vs</span><span class="code">==</span></div><div class="small">WHEN 257 ISN'T 257</div><div class="site"></div></div>
+  <div id="title"><div class="small">PYTHON</div><div class="big"><span class="code">is</span><span class="vs">vs</span><span class="code">==</span></div><div class="small">WHEN <span class="dg">257</span> ISN'T <span class="dg">257</span></div><div class="site"></div></div>
 
   <div id="repl" class="panel"><div class="head"><span>PYTHON REPL</span><span class="note">real python3, typed line by line</span></div>
     <div id="out"></div>
@@ -140,6 +143,7 @@ const $ = (id) => document.getElementById(id);
 const LOOP = 0.4;            // the last moments fade back to the first frame, so the Short loops
 const TYPE = 0.35;           // seconds to type a line
 const PROMPT = ">>> ";
+const SHOWN_PROMPT = ">>>";
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -235,11 +239,11 @@ function render(t) {
     let code = l.slice(PROMPT.length);
     let cur = "";
     if (i === last && typing < 1) { code = code.slice(0, Math.round(code.length * typing)); cur = `<span class="cursor"></span>`; }
-    return `<span class="ln"><span class="body"><span class="prompt">${PROMPT}</span>${codeLine(code, st.mark && st.mark.text)}${cur}</span></span>`;
+    return `<span class="ln"><span class="body"><span class="prompt">${esc(SHOWN_PROMPT)}</span> ${codeLine(code, st.mark && st.mark.text)}${cur}</span></span>`;
   });
   // The next prompt, waiting, once the last line has been entered.
   if (typing >= 1 && !(last >= 0 && lines[last].startsWith(PROMPT) && at - st.shownAt < TYPE + 0.15))
-    html.push(`<span class="ln"><span class="body"><span class="prompt">${PROMPT}</span>${Math.floor(at * 2) % 2 === 0 ? `<span class="cursor"></span>` : ""}</span></span>`);
+    html.push(`<span class="ln"><span class="body"><span class="prompt">${esc(SHOWN_PROMPT)}</span> ${Math.floor(at * 2) % 2 === 0 ? `<span class="cursor"></span>` : ""}</span></span>`);
   $("out").innerHTML = html.join("");
 
   // Only what Python has finished answering counts.
@@ -298,7 +302,7 @@ function render(t) {
   for (const s of beat.sentences) if (s.start <= at) sentence = s;
   const said = sentence.words.filter((w) => w.start <= at).length;
   $("words").innerHTML = "<div>" + sentence.words.map((w, i) =>
-    `<span class="w ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${esc(w.text)}</span>`).join(" ") + "</div>";
+    `<span class="w ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${esc(w.text).replace(/-?\d+/g, '<span class="dg">$&</span>')}</span>`).join(" ") + "</div>";
   const words = $("words");
   if (words.firstChild.offsetHeight > words.clientHeight) throw new Error(`a caption doesn't fit: ${sentence.words.map((w) => w.text).join(" ")}`);
 
