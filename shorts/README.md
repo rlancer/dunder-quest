@@ -14,15 +14,16 @@ Every Short goes through these steps, in this order. Rob asked for a process in 
    - `tags`: 5 to 15 phrases people search for the lesson, then the game's name and Dunder Quest.
    - `playlists`: `["Shorts", "<the game's playlist>"]`.
    - `category` is left out: a Short is Education (`27`), a trailer is Gaming.
-   - `video`: `""`, which the upload fills in.
+   - `video`: `""`, which the upload fills in, and `published`, the date it went public, which `--publish` fills in.
+   - Beside the `youtube` block, a `lesson`: the code the Short teaches, as it should appear on [/shorts/](https://dunderquest.com/shorts/), in one or more labelled blocks (`{"label": "With flexbox", "code": [lines]}`). For a CSS Short, the site's build fails if a declaration in it never goes on in the Short's beats.
 4. **Voices**, then **stills**, then **render** (the commands are under "Making one"). The renderer fails if a stamp on screen isn't what the browser did: fix the Short, never the check.
 5. **Rob listens to the render** before it goes anywhere. Agents can't hear, so send him `out/<short>.mp4` and wait for his word on the mix and the readings.
 6. **Dry run**: `scripts/youtube_upload.py <short> --dry-run` checks the render is vertical and three minutes or less and holds the `youtube` block to step 3 (link, hashtag, playlists, title length, tags). Fix whatever it lists.
 7. **Upload**: `scripts/youtube_upload.py <short>`. A Short goes up **private**, into its playlists, and its video ID is written into `short.json`.
 8. **Watch it on a phone**, in the YouTube app: the captions and code clear of YouTube's buttons, the sound, the loop back to the start.
-9. **Publish**: `scripts/youtube_upload.py <short> --publish`, only once Rob says so. It checks from outside that it's public.
+9. **Publish**: `scripts/youtube_upload.py <short> --publish`, only once Rob says so. It checks from outside that it's public, and writes the day into `short.json`'s `published`.
 10. **In YouTube Studio, by hand** (the API can't do these): set the Short's **related video** to the game's trailer, so a viewer is one tap from the game; and **pin a comment** that asks the question the Short sets up ("Flex or grid?"), which is where the argument goes.
-11. **Record it**: a row in "Shorts so far" below, in a PR with `short.json`.
+11. **Record it**: a row in "Shorts so far" below, in a PR with `short.json`. The site's page of Shorts, /shorts/, updates by itself from `short.json` (`buildShorts` in `site/build.ts`): every Short with a `video` and a `published` date is on it, newest first, with its lesson, the code, every line that's said and a link to its game, and the game's own page links to it (Grid Designs' does through `gameShortLinks`; add that call to another game's page builder with its first Short).
 12. **Two days later, note the numbers** in its row: views, how many viewed rather than swiped away, and the average view duration (YouTube Studio, Analytics). What works goes into "The strategy".
 
 To change a title, description or tags after it's up, edit `short.json` and run `scripts/youtube_upload.py <short> --update`.
@@ -82,7 +83,7 @@ mise exec -- python scripts/youtube_upload.py grid-center-a-div --update    # se
 
 Each one that changes something asks first (`--yes` doesn't). The first Short went up this way and was made public through the API on 9 December 2026, with no audit needed (see AGENTS.md). If the script can't be run, upload in Rob's Chrome the way AGENTS.md describes for trailers (a Short is under 10 MB, so it goes up in one piece), typing the same form.
 
-Not done yet: the brand kit's YouTube page (/brand/youtube/) lists a "Vertical Short" as coming, but doesn't have a form for Shorts (the form lives in `short.json` instead). A caption track uploaded with each Short would give YouTube's search the words as well as the burned-in captions, but it needs the `youtube.force-ssl` scope, so a new sign-in. The site has no page of Shorts yet.
+Not done yet: the brand kit's YouTube page (/brand/youtube/) lists a "Vertical Short" as coming, but doesn't have a form for Shorts (the form lives in `short.json` instead). A caption track uploaded with each Short would give YouTube's search the words as well as the burned-in captions, but it needs the `youtube.force-ssl` scope, so a new sign-in. The site lists the public Shorts at /shorts/ (step 11).
 
 ## Shorts so far
 

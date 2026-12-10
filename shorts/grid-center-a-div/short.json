@@ -7,8 +7,13 @@
     "description": "Two lines of CSS, and the box stays in the middle whatever the room does. Big Al measures it; Hugh writes a rule on the room. Flex or grid? Both are two lines.\n\nEvery room in the game is laid out by a real browser: learn CSS layout by building houses at https://dunderquest.com/grid/ (free, in your browser, no sign-up).",
     "tags": ["center a div", "centre a div", "css", "flexbox", "css grid", "justify-content", "align-items", "place-items", "learn css", "web development", "Grid Designs", "Dunder Quest"],
     "playlists": ["Shorts", "Grid Designs"],
-    "video": "vWdi4rjFjX8"
+    "video": "vWdi4rjFjX8",
+    "published": "2026-12-09"
   },
+  "lesson": [
+    {"label": "With flexbox", "code": [".barn {", "  display: flex;", "  justify-content: center;", "  align-items: center;", "}"]},
+    {"label": "With grid", "code": [".barn {", "  display: grid;", "  place-items: center;", "}"]}
+  ],
   "fps": 30,
   "tempo": 1.08,
   "tagline": "Learn CSS layout by building houses. Free, in your browser.",

@@ -1,4 +1,4 @@
-// Each trailer starts as a plain link to YouTube with the thumbnail.
+// Each trailer (and each Short on /shorts/) starts as a plain link to YouTube with the thumbnail.
 // Clicking it swaps in the privacy-enhanced player, so nobody downloads
 // YouTube's scripts just for opening the page.
 (function () {
@@ -12,7 +12,8 @@
       frame.title = label ? label.textContent!.replace(/^Play the /, "") : "Trailer";
       frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       frame.allowFullscreen = true;
-      const box = Object.assign(document.createElement("div"), { className: "trailer" });
+      // The same classes as the link, so a Short's player stays as tall as its poster.
+      const box = Object.assign(document.createElement("div"), { className: link.className });
       box.appendChild(frame);
       link.replaceWith(box);
     });
