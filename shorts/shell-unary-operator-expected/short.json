@@ -1,0 +1,182 @@
+{
+  "title": "bash: [: =: unary operator expected: why, and the fix",
+  "game": "shell",
+  "url": "dunderquest.com/shell",
+  "youtube": {
+    "title": "bash: unary operator expected? Quote your variable #bash #linux",
+    "description": "Your script says: pass.sh: line 2: [: =: unary operator expected. The variable is empty. With order empty, if [ $order = ready ] becomes [ = ready ], so [ gets two words, = and ready, reads = as a one-word test, and chokes. It exits 2, and if quietly takes the else branch.\n\nThe fix: quote the variable. [ \"$order\" = ready ] keeps an empty word in its place, so [ gets three words and compares them: empty prints the else, ready prints the then. Or use bash's [[ $order = ready ]], which never splits a variable.\n\npass.sh:\norder=$1\nif [ \"$order\" = ready ]; then\n  echo \"Plate up!\"\nelse\n  echo \"Not yet.\"\nfi\n\nLearn the Unix shell in a restaurant kitchen, where every station is a command and the pass is a pipe: https://dunderquest.com/shell/ (free, in your browser, no sign-up).",
+    "tags": [
+      "unary operator expected",
+      "bash unary operator expected",
+      "bash if empty variable",
+      "bash test empty string",
+      "bash quote variables",
+      "bash if statement",
+      "double brackets bash",
+      "bash [ vs [[",
+      "shell script error",
+      "linux command line",
+      "bash",
+      "learn bash",
+      "terminal for beginners",
+      "Yes, Shell!",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Yes, Shell!"
+    ],
+    "video": "p6y7OgtvPy4",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "Not this: with order empty, [ $order = ready ] becomes [ = ready ]: unary operator expected, exit 2, and if takes the else",
+      "code": [
+        "order=$1",
+        "if [ $order = ready ]; then"
+      ]
+    },
+    {
+      "label": "Quote it: \"$order\" stays one word, even empty (or use [[ $order = ready ]])",
+      "code": [
+        "if [ \"$order\" = ready ]; then"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn the Unix shell in a restaurant kitchen. Free, in your browser.",
+  "background": "games/shell/assets/backgrounds/pass.png",
+  "endBackground": "games/shell/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/shell/assets/audio/music_service.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/shell/assets/audio",
+  "sfxFiles": {
+    "chip": "games/shell/assets/audio/chip.wav",
+    "printer": "games/shell/assets/audio/printer.wav",
+    "page": "games/shell/assets/audio/page.wav",
+    "miss": "games/shell/assets/audio/miss.wav",
+    "erase": "games/shell/assets/audio/erase.wav",
+    "stamp": "games/shell/assets/audio/plate.wav",
+    "buzz": "games/shell/assets/audio/buzz.wav",
+    "win": "games/shell/assets/audio/win.wav",
+    "sting": "games/shell/assets/audio/sting.wav"
+  },
+  "sfxGain": {
+    "printer": -14,
+    "chip": -10
+  },
+  "cast": {
+    "awk": { "name": "Uncle Awk", "sprite": "games/shell/assets/sprites/awk.png", "voice": "bill" },
+    "chef": { "name": "Chef Bourne", "sprite": "games/shell/assets/sprites/chef.png", "voice": "will" },
+    "shell": { "name": "Shell", "sprite": "games/shell/assets/sprites/shell.png", "voice": "matilda" },
+    "dev": { "name": "Dev Null", "sprite": "games/shell/assets/sprites/dev.png", "voice": "roger" },
+    "narrator": { "name": "", "sprite": "games/shell/assets/sprites/chef.png", "voice": "brian" }
+  },
+  "codeWords": ["$order", "\"$order\"", "[", "]", "[[", "]]", "=", "bash", "pass.sh", "ready", "2", "if", "else"],
+  "script": "pass.sh",
+  "versions": {
+    "trap": ["order=$1", "if [ $order = ready ]; then", "  echo \"Plate up!\"", "else", "  echo \"Not yet.\"", "fi"],
+    "fixed": ["order=$1", "if [ \"$order\" = ready ]; then", "  echo \"Plate up!\"", "else", "  echo \"Not yet.\"", "fi"]
+  },
+  "steps": [
+    { "version": "trap", "cmd": "bash pass.sh", "screen": ["pass.sh: line 2: [: =: unary operator expected", "Not yet."], "status": 0 },
+    { "version": "fixed", "cmd": "bash pass.sh", "screen": ["Not yet."], "status": 0 },
+    { "version": "fixed", "cmd": "bash pass.sh ready", "screen": ["Plate up!"], "status": 0 }
+  ],
+  "sees": {
+    "trap": { "test": "[ $order = ready ]", "order": "", "words": ["=", "ready"], "status": 2 },
+    "fixed": { "test": "[ \"$order\" = ready ]", "order": "", "words": ["", "=", "ready"], "status": 1 }
+  },
+  "doubleBracket": { "test": "[[ $order = ready ]]", "statuses": { "": 1, "ready": 0 } },
+  "beats": [
+    {
+      "who": "awk",
+      "text": "Chef! Table four! Is it ready or not?!",
+      "say": "[shouting] Chef! Table four! Is it ready or not?!"
+    },
+    {
+      "who": "chef",
+      "text": "My script checks. bash pass.sh.",
+      "say": "[confident] My script checks. Bash, pass dot S H.",
+      "do": [
+        { "at": "end-0.9", "kind": "type", "step": 0, "dur": 0.6, "sfx": "chip" },
+        { "at": "end+0.1", "kind": "run", "step": 0, "sfx": "printer" },
+        { "at": "end+0.35", "kind": "sfx", "sfx": "buzz" }
+      ],
+      "hold": 1.4
+    },
+    {
+      "who": "awk",
+      "text": "Unary operator WHAT?! Is it ready?!",
+      "say": "[confused, then panicking] Unary operator... WHAT?! [beat] Is it ready?!",
+      "do": [
+        { "at": 0.2, "stamp": "TEST BROKE", "ok": false, "check": "testOk", "x": 690, "y": 1222 }
+      ]
+    },
+    {
+      "who": "shell",
+      "text": "You gave it no order, Chef. $order is empty, so line two runs [ = ready ].",
+      "say": "[dry] You gave it no order, Chef. [beat] Dollar order is empty, so line two runs: bracket, equals, ready.",
+      "do": [
+        { "at": "end-1.6", "kind": "sees", "version": "trap", "sfx": "miss" }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "So [ gets two words, takes = for a one-word test, and chokes. It exits 2. And if quietly takes the else.",
+      "say": "[flat, deadpan] So bracket gets two words, takes equals for a one-word test, and chokes. [beat] It exits two. [beat] And if quietly takes the else.",
+      "do": [
+        { "at": "end-1.4", "kind": "else", "sfx": "page" }
+      ],
+      "hold": 0.4
+    },
+    {
+      "who": "shell",
+      "text": "Quote it. \"$order\" stays one word, even empty.",
+      "say": "Quote it. [beat] Dollar order, in quotes, stays one word, even empty.",
+      "do": [
+        { "at": 0.2, "kind": "edit", "version": "fixed", "sfx": "erase" },
+        { "at": "end-1.2", "kind": "sees", "version": "fixed", "sfx": "chip" },
+        { "at": "end-0.3", "kind": "type", "step": 1, "dur": 0.5, "sfx": "chip" },
+        { "at": "end+0.3", "kind": "run", "step": 1, "sfx": "printer" }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "chef",
+      "text": "And with an order: bash pass.sh ready.",
+      "say": "And with an order: bash, pass dot S H, ready.",
+      "do": [
+        { "at": "end-1.0", "kind": "type", "step": 2, "dur": 0.7, "sfx": "chip" },
+        { "at": "end+0.1", "kind": "run", "step": 2, "sfx": "printer" },
+        { "at": "end+0.6", "stamp": "PLATE UP", "ok": true, "holds": true, "check": "testOk", "x": 690, "y": 1222, "sfx": "win" }
+      ],
+      "hold": 1.6
+    },
+    {
+      "who": "chef",
+      "text": "Yes, Shell."
+    },
+    {
+      "who": "dev",
+      "text": "Or use double brackets. Inside [[ ]], $order never splits.",
+      "say": "[flat, deadpan] Or use double brackets. [beat] Inside those, dollar order never splits."
+    },
+    {
+      "who": "narrator",
+      "text": "Yes, Shell! Learn the shell in a sandwich shop kitchen. Free, in your browser.",
+      "do": [
+        { "at": 0, "end": true }
+      ],
+      "hold": 0.9
+    }
+  ],
+  "endLines": [
+    "if [ \"$order\" = ready ]",
+    "if [[ $order = ready ]]"
+  ]
+}

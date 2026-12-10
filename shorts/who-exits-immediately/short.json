@@ -1,0 +1,213 @@
+{
+  "title": "Docker container exits immediately? Its command finished",
+  "game": "who",
+  "url": "dunderquest.com/who",
+  "youtube": {
+    "title": "Docker container exits immediately? Here's why #docker",
+    "description": "A container lives only as long as its main process, PID 1. busybox's default command is sh, a shell: run with -d it has no terminal and nothing to read, so it ends at once, and the container stops with it. So docker run -d --name crate busybox prints an id, but docker ps lists nothing. docker ps -a shows the container: \"sh\", Exited (0). It didn't crash; its command finished.\n\nThe fix: give it a command that keeps running. An exited container still holds its name, so remove it first:\n\ndocker rm crate\ndocker run -d --name crate busybox sleep 3600\ndocker ps\n\nNow docker ps lists crate, \"sleep 3600\", Up. (On screen docker ps shows 3 of its 7 columns, without the clock.)\n\nEvery command in the game answers the way the real Docker does: learn Docker and containers at https://dunderquest.com/who/ (free, in your browser, no sign-up).",
+    "tags": [
+      "docker container exits immediately",
+      "docker container exited with code 0",
+      "docker container stops right away",
+      "docker run -d exits",
+      "docker ps empty",
+      "docker ps -a",
+      "docker keep container running",
+      "docker pid 1",
+      "docker run -d",
+      "learn docker",
+      "docker tutorial",
+      "devops",
+      "Docker Who",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Docker Who"
+    ],
+    "video": "dkGnJY-bEzs",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "Its command finished, so the container did",
+      "code": [
+        "docker run -d --name crate busybox",
+        "docker ps",
+        "# nothing: busybox runs sh, which ends at once",
+        "docker ps -a",
+        "# \"sh\"   Exited (0)   crate"
+      ]
+    },
+    {
+      "label": "Give it a command that keeps running",
+      "code": [
+        "docker rm crate",
+        "docker run -d --name crate busybox sleep 3600",
+        "docker ps",
+        "# \"sleep 3600\"   Up   crate"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.1,
+  "tagline": "Learn Docker in a box that's bigger inside. Free, in your browser.",
+  "background": "games/who/assets/backgrounds/docks.png",
+  "endBackground": "games/who/assets/backgrounds/berth.png",
+  "music": {
+    "file": "games/who/assets/audio/music_docks.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/who/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/who/assets/audio/card.wav"
+  },
+  "steps": [
+    {
+      "id": "run",
+      "cmd": ["docker run -d --name crate busybox"],
+      "out": ["@id"],
+      "err": [],
+      "code": 0,
+      "box": { "name": "crate", "status": "Exited (0)", "cmd": "sh" }
+    },
+    {
+      "id": "ps",
+      "cmd": ["docker ps"],
+      "cols": ["COMMAND", "STATUS", "NAMES"],
+      "out": ["COMMAND   STATUS    NAMES"],
+      "err": [],
+      "code": 0,
+      "box": { "name": "crate", "status": "Exited (0)", "cmd": "sh" }
+    },
+    {
+      "id": "psa",
+      "cmd": ["docker ps -a"],
+      "cols": ["COMMAND", "STATUS", "NAMES"],
+      "out": ["COMMAND   STATUS       NAMES", "\"sh\"      Exited (0)   crate"],
+      "err": [],
+      "code": 0,
+      "box": { "name": "crate", "status": "Exited (0)", "cmd": "sh" }
+    },
+    {
+      "id": "rm",
+      "cmd": ["docker rm crate"],
+      "out": ["crate"],
+      "err": [],
+      "code": 0,
+      "box": null
+    },
+    {
+      "id": "up",
+      "cmd": ["docker run -d --name crate \\", "  busybox sleep 3600"],
+      "out": ["@id"],
+      "err": [],
+      "code": 0,
+      "box": { "name": "crate", "status": "Up", "cmd": "sleep 3600" }
+    },
+    {
+      "id": "ps2",
+      "cmd": ["docker ps"],
+      "cols": ["COMMAND", "STATUS", "NAMES"],
+      "out": ["COMMAND        STATUS    NAMES", "\"sleep 3600\"   Up        crate"],
+      "err": [],
+      "code": 0,
+      "box": { "name": "crate", "status": "Up", "cmd": "sleep 3600" }
+    }
+  ],
+  "cast": {
+    "docker": { "name": "The Docker", "sprite": "games/who/assets/sprites/docker.png", "voice": "callum" },
+    "kit": { "name": "Kit Marlow", "sprite": "games/who/assets/sprites/kit.png", "voice": "jessica" },
+    "pid": { "name": "Pid", "sprite": "games/who/assets/sprites/pid.png", "voice": "liam" }
+  },
+  "beats": [
+    {
+      "who": "kit",
+      "text": "Night shift. One box called crate, in the background.",
+      "say": "[brisk] Night shift. One box called crate, in the background.",
+      "do": [
+        { "at": 0.3, "kind": "cmd", "step": "run", "type": 1.4, "sfx": "run", "sfxAt": 1.4 }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "kit",
+      "text": "It gave me an id. So it's running?",
+      "say": "[pleased with herself] It gave me an I D. [beat] So it's running?",
+      "do": [
+        { "at": "end-0.6", "kind": "cmd", "step": "ps", "type": 0.6, "sfx": "run", "sfxAt": 0.6 },
+        { "at": "end+0.6", "stamp": "NOT RUNNING", "ok": false, "check": "running", "sfx": "miss" }
+      ],
+      "hold": 1.4
+    },
+    {
+      "who": "kit",
+      "text": "Nothing? It's gone already!",
+      "say": "[indignant] Nothing? [disbelieving] It's gone already!"
+    },
+    {
+      "who": "docker",
+      "text": "Not gone. Stopped. docker ps lists running boxes. Add -a.",
+      "say": "[explaining fast] Not gone. Stopped. Docker P S only lists running boxes. [quick] Add dash A.",
+      "do": [
+        { "at": "end-0.2", "kind": "cmd", "step": "psa", "type": 0.8, "sfx": "run", "sfxAt": 0.8 }
+      ],
+      "hold": 0.7
+    },
+    {
+      "who": "docker",
+      "text": "Exited, code 0. No crash. Its command just finished.",
+      "say": "[pointing it out] Exited, code zero. No crash. [beat] Its command just finished."
+    },
+    {
+      "who": "pid",
+      "text": "Pid is process 1. My command was sh. No terminal, so sh ended.",
+      "say": "[flat, small, helpful robot voice] Pid is process one. My command was S H. No terminal, so S H ended.",
+      "do": [
+        { "at": 0.0, "kind": "woof", "sfx": "woof" }
+      ],
+      "hold": 0.2
+    },
+    {
+      "who": "docker",
+      "text": "A box lives as long as its process 1. So give it one that keeps going.",
+      "say": "[brightly] A box lives as long as its process one. [quick] So give it one that keeps going.",
+      "do": [
+        { "at": 0.3, "kind": "clear", "sfx": "erase" },
+        { "at": 0.6, "kind": "cmd", "step": "rm", "type": 0.8, "sfx": "card", "sfxAt": 0.8 },
+        { "at": 2.2, "kind": "cmd", "step": "up", "type": 1.6, "sfx": "ok", "sfxAt": 1.6 }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "kit",
+      "text": "sleep 3600. And now?",
+      "say": "[curious] Sleep thirty six hundred. [beat] And now?",
+      "do": [
+        { "at": "end-0.3", "kind": "cmd", "step": "ps2", "type": 0.6, "sfx": "run", "sfxAt": 0.6 },
+        { "at": "end+0.6", "stamp": "UP", "ok": true, "check": "running", "holds": true, "sfx": "win_scene" }
+      ],
+      "hold": 1.3
+    },
+    {
+      "who": "kit",
+      "text": "Up, and staying up!",
+      "say": "[delighted] Up, [warm] and staying up!"
+    },
+    {
+      "who": "docker",
+      "text": "Exits at once? Its command finished. Run one that keeps running.",
+      "say": "[grinning] Exits at once? Its command finished. [beat] Run one that keeps running.",
+      "hold": 0.4
+    },
+    {
+      "who": "docker",
+      "text": "Docker Who. Learn Docker free, in your browser.",
+      "say": "Docker Who. Learn Docker free, in your browser.",
+      "do": [
+        { "at": 0, "end": true, "sfx": "win" }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

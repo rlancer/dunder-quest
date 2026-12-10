@@ -1,0 +1,347 @@
+{
+  "title": "Python: -7 // 2 gives -4, not -3",
+  "game": "dunder-quest",
+  "url": "dunderquest.com/dunder-quest",
+  "youtube": {
+    "title": "Python: why is -7 // 2 equal to -4? #python",
+    "description": "Python's // is floor division: it rounds down, toward minus infinity, so -7 // 2 is -4, not -3 (-3.5 floors to -4). And % agrees with it: -7 % 2 is 1, because (a // b) * b + a % b == a, and -4 * 2 + 1 is -7. C and JavaScript truncate toward zero instead. To get -3 in Python, use int(-7 / 2) or math.trunc(-7 / 2); both go through a float, so for very large integers they lose digits. #learnpython\n\ndebt = -7\nprint(debt // 2)  # -4\nprint(debt % 2)  # 1\n\nimport math\ndebt = -7\nprint(int(debt / 2))  # -3\nprint(math.trunc(debt / 2))  # -3\n\nLearn Python on a very silly grail quest at https://dunderquest.com/dunder-quest/ (free, in your browser, no sign-up).",
+    "tags": [
+      "python floor division",
+      "python floor division negative",
+      "python -7 // 2",
+      "python integer division negative",
+      "python // operator",
+      "python modulo negative",
+      "python truncate division",
+      "python math.trunc",
+      "python int division rounds down",
+      "python gotcha",
+      "learn python",
+      "python tips",
+      "python for beginners",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Dunder Quest"
+    ],
+    "video": "-8Wzi3UFryE",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "The trap: // rounds down, toward minus infinity",
+      "code": [
+        "debt = -7",
+        "print(debt // 2)  # -4",
+        "print(debt % 2)  # 1"
+      ]
+    },
+    {
+      "label": "The fix: truncate toward zero",
+      "code": [
+        "import math",
+        "debt = -7",
+        "print(int(debt / 2))  # -3",
+        "print(math.trunc(debt / 2))  # -3"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.14,
+  "tagline": "Learn Python on a very silly grail quest. Free, in your browser.",
+  "background": "games/dunder-quest/assets/backgrounds/wood_far.png",
+  "layers": [
+    "games/dunder-quest/assets/backgrounds/wood_mid.png",
+    "games/dunder-quest/assets/backgrounds/wood_near.png"
+  ],
+  "endBackground": "games/dunder-quest/assets/backgrounds/title_art.png",
+  "music": {
+    "file": "games/dunder-quest/assets/audio/music_march.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/dunder-quest/assets/audio",
+  "sfxFiles": {
+    "card": "games/dunder-quest/assets/audio/pickup.wav",
+    "print": "games/dunder-quest/assets/audio/bump.wav",
+    "show": "games/dunder-quest/assets/audio/jump.wav",
+    "stamp": "games/dunder-quest/assets/audio/stomp.wav",
+    "buzz": "games/dunder-quest/assets/audio/break.wav",
+    "win": "games/dunder-quest/assets/audio/goal.wav",
+    "sting": "games/dunder-quest/assets/audio/coconut.wav"
+  },
+  "file": "debt.py",
+  "code": {
+    "trap": [
+      "debt = -7",
+      "print(debt // 2)",
+      "print(debt % 2)"
+    ],
+    "fixed": [
+      "import math",
+      "debt = -7",
+      "print(int(debt / 2))",
+      "print(math.trunc(debt / 2))"
+    ]
+  },
+  "runs": {
+    "trap": [
+      "-4",
+      "1"
+    ],
+    "fixed": [
+      "-3",
+      "-3"
+    ]
+  },
+  "probes": {
+    "trap": {
+      "label": "x // 2",
+      "expr": "x // 2",
+      "rows": [
+        [
+          "7",
+          "3"
+        ],
+        [
+          "-7",
+          "-4"
+        ],
+        [
+          "3",
+          "1"
+        ],
+        [
+          "-3",
+          "-2"
+        ]
+      ]
+    },
+    "fixed": {
+      "label": "int(x / 2)",
+      "expr": "int(x / 2)",
+      "rows": [
+        [
+          "7",
+          "3"
+        ],
+        [
+          "-7",
+          "-3"
+        ],
+        [
+          "3",
+          "1"
+        ],
+        [
+          "-3",
+          "-1"
+        ]
+      ]
+    }
+  },
+  "captionCode": [
+    "debt // 2",
+    "debt % 2",
+    "int(debt / 2)",
+    "math.trunc",
+    "int()",
+    "-4 * 2 + 1",
+    "//",
+    "%",
+    "-3.5",
+    "-7",
+    "-4",
+    "-3",
+    "1",
+    "7"
+  ],
+  "cast": {
+    "squire": {
+      "name": "The Squire",
+      "sprite": "games/dunder-quest/assets/sprites/squire.png",
+      "frame": [
+        16,
+        24
+      ],
+      "voice": "will"
+    },
+    "tom": {
+      "name": "Tom the Enchanter",
+      "sprite": "games/dunder-quest/assets/sprites/foe_3.png",
+      "frame": [
+        18,
+        28
+      ],
+      "voice": "callum"
+    }
+  },
+  "beats": [
+    {
+      "who": "squire",
+      "text": "We owe 7 gold, split two ways. debt // 2 is my share.",
+      "say": "[proudly] We owe seven gold, split two ways! [beat] Debt, floor divided by two, is my share.",
+      "do": [
+        {
+          "at": "end-1.8",
+          "kind": "mark",
+          "text": "debt // 2",
+          "dur": 2.0
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "That's -3 each, near enough. Run it!",
+      "say": "That's minus three each, near enough. [beat] Run it!",
+      "do": [
+        {
+          "at": "end",
+          "kind": "print",
+          "run": "trap",
+          "n": 1,
+          "sfx": "print"
+        },
+        {
+          "at": "end+0.5",
+          "kind": "print",
+          "run": "trap",
+          "n": 2,
+          "sfx": "print"
+        }
+      ],
+      "hold": 0.7
+    },
+    {
+      "who": "squire",
+      "text": "-4?! And debt % 2 says 1?",
+      "say": "[indignant] Minus four?! [beat] And the remainder says one?"
+    },
+    {
+      "who": "tom",
+      "text": "// is floor division. It rounds down, toward minus infinity.",
+      "say": "[smugly] Double slash is floor division. [beat] It rounds down... toward minus infinity.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "mark",
+          "text": "debt // 2",
+          "dur": 2.4
+        },
+        {
+          "at": "end-0.8",
+          "kind": "show",
+          "sfx": "show"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "-3.5 floors to -4. Down, not toward zero.",
+      "say": "Minus three point five floors to minus four. [beat] Down, not toward zero.",
+      "do": [
+        {
+          "at": "end+0.2",
+          "stamp": "-7 // 2 IS -4",
+          "lines": [
+            "✗ -7 // 2",
+            "IS -4"
+          ],
+          "ok": false,
+          "check": "truncated",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "tom",
+      "text": "And % keeps step: -4 * 2 + 1 is -7.",
+      "say": "And the remainder keeps step: [beat] minus four times two, plus one, is minus seven.",
+      "do": [
+        {
+          "at": 0.2,
+          "kind": "mark",
+          "text": "debt % 2",
+          "dur": 2.4
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "So how do I get -3?",
+      "say": "[groans] So how do I get minus three?"
+    },
+    {
+      "who": "tom",
+      "text": "Truncate toward zero. int(debt / 2), or math.trunc.",
+      "say": "Truncate toward zero: [beat] int of debt over two, or math dot trunc.",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "version",
+          "v": "fixed",
+          "sfx": "card"
+        },
+        {
+          "at": "end-1.9",
+          "kind": "mark",
+          "text": "int(debt / 2)",
+          "dur": 2.2
+        }
+      ],
+      "hold": 0.2
+    },
+    {
+      "who": "squire",
+      "text": "Run it again!",
+      "say": "[hopefully] Run it again!",
+      "do": [
+        {
+          "at": "end",
+          "kind": "print",
+          "run": "fixed",
+          "n": 2,
+          "sfx": "print"
+        },
+        {
+          "at": "end+0.6",
+          "kind": "show",
+          "sfx": "show"
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "tom",
+      "text": "-3 each. Toward zero, like JavaScript.",
+      "say": "Minus three each. [beat] Toward zero, like JavaScript.",
+      "do": [
+        {
+          "at": "end+0.1",
+          "stamp": "int(-7 / 2) IS -3",
+          "lines": [
+            "✓ int(-7/2)",
+            "IS -3"
+          ],
+          "ok": true,
+          "check": "truncated",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "tom",
+      "text": "Dunder Quest. Learn Python on a very silly grail quest. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}
