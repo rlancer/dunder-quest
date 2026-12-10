@@ -166,7 +166,12 @@
           "at": 0.2,
           "stamp": "ONE PLANTED, THREE GREW",
           "ok": false,
-          "check": "oneShrub"
+          "check": "oneShrub",
+          "lines": [
+            "✗ ONE",
+            "PLANTED,",
+            "THREE GREW"
+          ]
         }
       ],
       "hold": 0.5
@@ -274,7 +279,12 @@
           "ok": true,
           "check": "oneShrub",
           "holds": true,
-          "sfx": "win"
+          "sfx": "win",
+          "lines": [
+            "✓ ONE",
+            "PLANTED,",
+            "ONE GREW"
+          ]
         }
       ],
       "hold": 1.1

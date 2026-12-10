@@ -87,8 +87,8 @@
   #knight { position: absolute; left: 650px; top: 60px; width: 144px; height: 224px; image-rendering: pixelated; background-repeat: no-repeat; }
   #kname { position: absolute; left: 572px; width: 300px; top: 292px; text-align: center; font-size: 22px; color: var(--dim); }
 
-  #stamp { position: absolute; left: 478px; top: 590px; font-weight: 700; font-size: 54px; padding: 8px 24px;
-           border: 10px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(246, 236, 210, .95); }
+  #stamp { position: absolute; left: 774px; top: 1160px; font-weight: 700; font-size: 38px; line-height: 44px; padding: 8px 14px; text-align: center;
+           border: 8px solid; border-radius: 12px; white-space: pre; transform-origin: 50% 50%; background: rgba(246, 236, 210, .95); }
   #stamp.ok { color: var(--green); border-color: var(--green); }
   #stamp.bad { color: var(--red); border-color: var(--red); }
 
@@ -159,6 +159,7 @@ const SAFE_RIGHT = 940;      // YouTube's buttons are to the right of this
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const STAMP_LEFT = 632;     // the row tags end left of this (checked below)
 const TAG_COLOURS = { A: "#f2b544", B: "#8fe09f", C: "#8ec8ff" };
 
 let TL = null, S = null, CODE_FS = 60, CODE_LH = 62, OUT_FS = 60, OUT_LH = 62;
@@ -336,7 +337,7 @@ function render(t) {
   const words = $("words");
   if (words.firstChild.offsetHeight > words.clientHeight) throw new Error(`a caption doesn't fit: ${sentence.words.map((w) => w.text).join(" ")}`);
 
-  // The stamp, over the print lines of the scroll (never the code the lesson is about, the console or the map).
+  // The stamp, in the map panel to the right of the squares and row tags (over the knight): never over code, console, squares or tags.
   const stp = $("stamp");
   let stamp = null;
   for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 1.8) stamp = a;
@@ -344,20 +345,25 @@ function render(t) {
     const p = at - stamp.t;
     const s = p < 0.12 ? 2.2 - 1.2 * (p / 0.12) : 1;
     const fade = p > 1.55 ? 1 - (p - 1.55) / 0.25 : 1;
-    stp.textContent = (stamp.ok ? "✓ " : "✗ ") + stamp.text;
+    stp.textContent = stamp.lines.join("\n");
     stp.className = stamp.ok ? "ok" : "bad";
     stp.style.opacity = fade;
-    const sr = $("scroll").getBoundingClientRect();
-    stp.style.top = sr.bottom - 60 + "px";
-    stp.style.transform = `translate(-50%, -50%) rotate(-5deg) scale(${s})`;
+    const mr = $("map").getBoundingClientRect();
+    stp.style.left = (STAMP_LEFT + mr.right - 4) / 2 + "px";
+    stp.style.top = (mr.top + 54 + mr.bottom - 4) / 2 + "px";
+    stp.style.transform = `translate(-50%, -50%) rotate(-4deg) scale(${s})`;
     if (s === 1) {
       const r = stp.getBoundingClientRect();
       if (r.left < 16 || r.right > SAFE_RIGHT || r.bottom > 1920 - 330) throw new Error(`the stamp leaves the safe area: ${stamp.text}`);
-      const lesson = $("code").children[0].getBoundingClientRect();
-      if (r.top < lesson.bottom - 2) throw new Error(`the stamp covers the line the lesson is about: ${stamp.text}`);
+      const overlaps = (b) => r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top;
+      const m = $("map").getBoundingClientRect();
+      if (r.left < STAMP_LEFT || r.right > m.right - 4 || r.top < m.top + 54 || r.bottom > m.bottom - 4) throw new Error(`the stamp leaves the map's free corner: ${stamp.text} ${JSON.stringify([r.left, r.top, r.right, r.bottom])}`);
+      for (const el of [$("scroll"), $("console"), $("talk"), $("name"), ...$("board").querySelectorAll(".sq, .tag, .lab")])
+        if (overlaps(el.getBoundingClientRect())) throw new Error(`the stamp covers ${el.id || el.className}: ${stamp.text}`);
     }
   } else stp.style.opacity = 0;
 
+  for (const el of $("board").querySelectorAll(".sq, .tag")) if (el.getBoundingClientRect().right > STAMP_LEFT - 8) throw new Error("the map's squares or tags reach the stamp's corner");
   // Nothing leaves its panel.
   for (const el of $("code").children) inside(textWidth(el).width ? { getBoundingClientRect: () => textWidth(el), textContent: el.textContent } : el, $("scroll"), "a code line");
   for (const el of $("out").children) inside({ getBoundingClientRect: () => textWidth(el), textContent: el.textContent }, $("console"), "a console line");
