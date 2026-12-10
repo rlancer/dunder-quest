@@ -20,7 +20,7 @@ python tools/make_trailer.py             # -> trailer/out/, and the thumbnail to
 
 Shots look up their capture frames by name in the logs (`MARK <frame> write 1b 0`, `caught 5c`, `say 1 sheriff 2.478| Everybody in this town...`), so a fresh capture needs no renumbering. The voices aren't taken from the captures: `voices()` in `make_trailer.py` lays the game's clips (`assets/voice/`, named the way `core/voice.gd` names them) straight into the mix, so a line can be cut to the sentence that lands (`cut`) or have its pauses closed up (`tight`). The captures' own sound is used only on the desk, for the chips, the draw and the verdicts.
 
-The cue is generated, so running `trailer_audio.py` again gives different music (`cue_greedy:3` makes three takes to choose from; the trailer uses the third of the first three, saved as `cue_greedy.wav`). Keep `audio/` (and `out/`) safe outside the worktree, as AGENTS.md says, and copy it back rather than regenerating. A new cue has to be measured again: its tempo, where the sparse opening and the band start (`CUE_SPARSE`, `CUE_BAND`), the stop, the build, and the last hit.
+The cue is generated, so running `trailer_audio.py` again gives different music (`cue_greedy:3` makes three takes to choose from; the trailer uses the third of the first three, saved as `cue_greedy.wav`). Keep `audio/` (and `out/`) safe outside the worktree, as `docs/playbooks/trailer.md` says, and copy it back rather than regenerating. A new cue has to be measured again: its tempo, where the sparse opening and the band start (`CUE_SPARSE`, `CUE_BAND`), the stop, the build, and the last hit.
 
 ## How it's cut
 
@@ -60,4 +60,4 @@ trailer/
 ## Backlog
 
 - [ ] **Listening pass.** The cue's beats, its stop and its last hit were placed by measurement, and the frames were checked by eye, but nobody has listened to the mix: Rob to watch it.
-- [x] **Upload** to [@dunderquest](https://www.youtube.com/@dunderquest) using the upload form on [dunderquest.com/brand/youtube/](https://dunderquest.com/brand/youtube/) (the steps are in AGENTS.md), then paste its video ID into `GREEDY_TRAILER_ID` in `site/build.ts`.
+- [x] **Upload** to [@dunderquest](https://www.youtube.com/@dunderquest) using the upload form on [dunderquest.com/brand/youtube/](https://dunderquest.com/brand/youtube/) (the steps are in `docs/playbooks/youtube-upload.md`), then paste its video ID into `GREEDY_TRAILER_ID` in `site/build.ts`.

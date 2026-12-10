@@ -1,8 +1,8 @@
 # The YouTube API audit (submitted 9 December 2026)
 
-YouTube locks every video uploaded through an unaudited API project to private (see "From a terminal, through the YouTube Data API" in AGENTS.md). Passing the audit lifts that lock, so `scripts/youtube_upload.py` can publish trailers and Shorts without anyone opening YouTube Studio. This page has every answer the form asks for, drafted in December 2026 from what the form showed then. Only Rob can submit it: it asks for his legal name and address and his own agreement, and it's filed under his Google account. Nothing personal is written here, because this repo is public: the blanks marked **(Rob)** are filled in on the form itself.
+YouTube locks every video uploaded through an unaudited API project to private (see "From a terminal, through the YouTube Data API" in [the upload playbook](playbooks/youtube-upload.md)). Passing the audit lifts that lock, so `scripts/youtube_upload.py` can publish trailers and Shorts without anyone opening YouTube Studio. This page has every answer the form asks for, drafted in December 2026 from what the form showed then. Only Rob can submit it: it asks for his legal name and address and his own agreement, and it's filed under his Google account. Nothing personal is written here, because this repo is public: the blanks marked **(Rob)** are filled in on the form itself.
 
-**Status:** Rob submitted it on 9 December 2026, with the answers below. Google's automatic first reply said public uploads may not need an audit, and the same day the first Short, uploaded through the project, was made public through the API and stayed public, so the lock didn't hold for us (see AGENTS.md). The rest of this page is kept as what was sent, for answering those questions or filing it again.
+**Status:** Rob submitted it on 9 December 2026, with the answers below. Google's automatic first reply said public uploads may not need an audit, and the same day the first Short, uploaded through the project, was made public through the API and stayed public, so the lock didn't hold for us (see [the upload playbook](playbooks/youtube-upload.md)). The rest of this page is kept as what was sent, for answering those questions or filing it again.
 
 **Form:** https://support.google.com/youtube/contact/yt_api_form (sign in as the Google account that owns the "Dunder Quest" Cloud project first; it prefills some fields).
 
@@ -104,10 +104,10 @@ The script's link, the screencast's link, and anything else the form asks for th
 >
 > **Changes.** We may update these terms; the date at the top says when they last changed. Questions: open an issue on GitHub.
 
-The licence line matches the repository's `LICENSE`: MIT for the code, all rights reserved for the games' content (see AGENTS.md).
+The licence line matches the repository's `LICENSE`: MIT for the code, all rights reserved for the games' content (see [the licence decision](decisions/licence.md)).
 
 ## After it passes
 
-- `scripts/youtube_upload.py` stops seeing the private lock. Take its warning out, and the "private lock" note in AGENTS.md.
+- `scripts/youtube_upload.py` stops seeing the private lock. Take its warning out, and the "private lock" note in `docs/playbooks/youtube-upload.md`.
 - Publish the OAuth consent screen (out of "Testing"), so the script's sign-in token doesn't expire every seven days. Google may want the app verified for the upload scope first.
 - Upload the Shorts with it: `scripts/youtube_upload.py <short>` reads the form from the `youtube` block of `shorts/<short>/short.json` (added 9 December 2026, while the audit was waiting).
