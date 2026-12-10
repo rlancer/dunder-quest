@@ -8,7 +8,7 @@ import { Pixels } from "./png";
 type Game = keyof typeof GAMES;
 
 /** Each game's certificate colors, from its own page's palette. */
-const THEMES: Record<Game, { bg: string; panel: string; ink: string; title: string; muted: string; accent: string; seal: string; sealInk: string }> = {
+export const THEMES: Record<Game, { bg: string; panel: string; ink: string; title: string; muted: string; accent: string; seal: string; sealInk: string }> = {
   curb: { bg: "#fad41c", panel: "#000000", ink: "#ffffff", title: "#fad41c", muted: "#a8a8a8", accent: "#fad41c", seal: "#fad41c", sealInk: "#000000" },
   "dunder-quest": { bg: "#15122a", panel: "#f4e4c4", ink: "#232849", title: "#232849", muted: "#6b5f88", accent: "#f2b544", seal: "#ff8a3d", sealInk: "#15122a" },
   flatmates: { bg: "#17161f", panel: "#f5ebd6", ink: "#17161f", title: "#17161f", muted: "#6b6a80", accent: "#f7de1f", seal: "#fa6b61", sealInk: "#17161f" },

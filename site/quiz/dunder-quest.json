@@ -1,0 +1,97 @@
+{
+  "game": "dunder-quest",
+  "title": "The Python quiz",
+  "topic": "Python",
+  "tool": "python",
+  "lang": "Python",
+  "host": { "name": "The Bridgekeeper", "img": "foes/foe_5.png" },
+  "blurb": "Halt! Nobody crosses the Bridge of Peril without answering my questions. Ten of them, all about Python, and the gorge is very deep.",
+  "ranks": [
+    { "min": 0, "title": "Into the Gorge", "line": "The gorge has room for one more. Six stages of Dunder Quest and you'd walk across." },
+    { "min": 4, "title": "Coconut Carrier", "line": "You know your way round a list. The traps are where the quest teaches most." },
+    { "min": 7, "title": "Knight of the Bridge", "line": "Most of the way across, and only a plank or two missing." },
+    { "min": 10, "title": "Keeper of the Grail", "line": "Ten out of ten. The Bridgekeeper has run out of questions." }
+  ],
+  "questions": [
+    {
+      "ask": "What does this print?",
+      "code": "word = \"shrubbery\"\nprint(word[-3:])",
+      "choices": ["shr", "ery", "y", "rry"],
+      "answer": 1,
+      "why": "A negative index counts from the end, so -3 is the third letter from the end, and a slice with nothing after the colon runs to the end.",
+      "run": {}
+    },
+    {
+      "ask": "What does this print?",
+      "code": "print([1, 2, 3] * 2)",
+      "choices": ["[2, 4, 6]", "[[1, 2, 3], [1, 2, 3]]", "[1, 2, 3, 1, 2, 3]"],
+      "answer": 2,
+      "why": "Multiplying a list repeats it. Python lists aren't vectors: to double every number you'd write [n * 2 for n in nums].",
+      "run": {}
+    },
+    {
+      "ask": "What happens?",
+      "code": "print(\"10\" + 5)",
+      "choices": ["It prints 105", "It prints 15", "It raises a TypeError"],
+      "answer": 2,
+      "why": "Python won't guess whether you meant text or a number, so adding a str to an int is a TypeError. Say which you mean: int(\"10\") + 5 or \"10\" + str(5).",
+      "run": { "out": "!TypeError" }
+    },
+    {
+      "ask": "What does this print?",
+      "code": "knights = [\"Robin\", \"Lancelot\"]\nparty = knights\nparty.append(\"Galahad\")\nprint(len(knights))",
+      "choices": ["2", "3", "4"],
+      "answer": 1,
+      "why": "party = knights doesn't copy the list: both names point at the same one. Append through either and both see it. knights.copy() makes a second list.",
+      "run": {}
+    },
+    {
+      "ask": "What does this print?",
+      "code": "a = [1, 2]\nb = [1, 2]\nprint(a == b, a is b)",
+      "choices": ["True True", "False False", "True False", "False True"],
+      "answer": 2,
+      "why": "== asks whether two things hold the same values; is asks whether they're the very same object. Two lists built separately are equal but not identical.",
+      "run": {}
+    },
+    {
+      "ask": "What does this print?",
+      "code": "print(0.1 + 0.2)",
+      "choices": ["0.3", "0.30000000000000004", "0.30000000000000001", "0.2999999999999999"],
+      "answer": 1,
+      "why": "Floats are binary fractions, and 0.1 has no exact binary form, so a tiny error shows up. Compare floats with math.isclose, never with ==.",
+      "run": {}
+    },
+    {
+      "ask": "What does this print?",
+      "code": "print(round(2.5), round(3.5))",
+      "choices": ["3 4", "2 4", "2 3", "3 3"],
+      "answer": 1,
+      "why": "Python rounds halves to the nearest even number (banker's rounding), so 2.5 goes down to 2 and 3.5 goes up to 4. It keeps the totals of long columns of figures honest.",
+      "run": {}
+    },
+    {
+      "ask": "What does the last line print?",
+      "code": "def add(item, bag=[]):\n    bag.append(item)\n    return bag\n\nadd(\"grail\")\nprint(add(\"coconut\"))",
+      "choices": ["['coconut']", "['grail', 'coconut']", "['coconut', 'grail']", "None"],
+      "answer": 1,
+      "why": "A default value is made once, when the def runs, not on every call, so every call shares the same list. Use bag=None and make a new list inside.",
+      "run": {}
+    },
+    {
+      "ask": "What does this print?",
+      "code": "d = {1: \"a\", True: \"b\", 1.0: \"c\"}\nprint(d)",
+      "choices": ["{1: 'a', True: 'b', 1.0: 'c'}", "{1: 'c'}", "{True: 'c'}", "{1: 'a'}"],
+      "answer": 1,
+      "why": "1, True and 1.0 are equal and hash the same, so to a dict they're one key. The key keeps its first spelling, 1, and the value is the last one written, 'c'.",
+      "run": {}
+    },
+    {
+      "ask": "What does this print?",
+      "code": "spells = [lambda: i for i in range(3)]\nprint([s() for s in spells])",
+      "choices": ["[0, 1, 2]", "[0, 0, 0]", "[3, 3, 3]", "[2, 2, 2]"],
+      "answer": 3,
+      "why": "Each lambda looks up i when it's called, not when it's made, and by then the loop has finished with i at 2. Bind it early with lambda i=i: i.",
+      "run": {}
+    }
+  ]
+}

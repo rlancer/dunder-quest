@@ -1,0 +1,98 @@
+{
+  "game": "lieutenant",
+  "title": "The SQL quiz",
+  "topic": "SQL",
+  "tool": "sqlite",
+  "lang": "SQL",
+  "host": { "name": "Lieutenant Colonna", "img": "lieutenant/cast_colonna.png" },
+  "blurb": "Sorry to bother you. My wife says I ask too many questions, so I wrote them down: ten, all SQL, and Doris in Records reads back exactly what the database says.",
+  "setup": "CREATE TABLE guests (name TEXT, room INTEGER, arrived TEXT);\nCREATE TABLE alibis (name TEXT, place TEXT);\nCREATE TABLE calls (caller TEXT, minutes INTEGER);\nCREATE TABLE keys (room INTEGER, holder TEXT);",
+  "ranks": [
+    { "min": 0, "title": "Wrong Suspect", "line": "The suspect thanks you for your time and shows you the door. Doris will be in Records whenever you're ready." },
+    { "min": 4, "title": "Desk Sergeant", "line": "You can read a guest book. The NULLs are where the alibis hide." },
+    { "min": 7, "title": "Detective", "line": "Nearly airtight. One more join and you'd have had them." },
+    { "min": 10, "title": "Turned Round at the Door", "line": "Ten out of ten. You were halfway out, turned round, and proved every one of them." }
+  ],
+  "questions": [
+    {
+      "ask": "How many guests does Doris count?",
+      "code": "INSERT INTO guests (name, arrived) VALUES\n  ('Voss', '20:00'), ('Brandt', '20:30'),\n  ('Sloane', '21:00'), ('Harrow', '21:30');\nSELECT COUNT(*) FROM guests\nWHERE arrived BETWEEN '20:00' AND '21:00';",
+      "choices": ["1", "2", "3", "4"],
+      "answer": 2,
+      "why": "BETWEEN takes in both ends: it's arrived >= '20:00' AND arrived <= '21:00'. So Voss, Brandt and Sloane all count, and only Harrow, at half past nine, is out.",
+      "run": {}
+    },
+    {
+      "ask": "What does Doris read back? (A bar splits the columns.)",
+      "code": "INSERT INTO guests (name, room) VALUES\n  ('Voss', 12), ('Sloane', NULL), ('Brandt', 7);\nSELECT COUNT(*), COUNT(room) FROM guests;",
+      "choices": ["3|3", "3|2", "2|2", "2|3"],
+      "answer": 1,
+      "why": "COUNT(*) counts rows, and there are three. COUNT(room) counts the rows where room isn't NULL, and Dr. Sloane never took a room.",
+      "run": {}
+    },
+    {
+      "ask": "Who has no room?",
+      "code": "INSERT INTO guests (name, room) VALUES\n  ('Voss', 12), ('Sloane', NULL), ('Brandt', 7);\nSELECT name FROM guests WHERE room = NULL;",
+      "choices": ["Sloane", "NULL", "(no rows)"],
+      "answer": 2,
+      "why": "NULL means unknown, and unknown = NULL is unknown too, never true, so no row passes. Ask the way the database understands: WHERE room IS NULL.",
+      "run": {}
+    },
+    {
+      "ask": "Somebody wrote up the guest book in a hurry. How many names does this find?",
+      "code": "INSERT INTO guests (name) VALUES\n  ('Voss'), ('vance'), ('Sloane');\nSELECT COUNT(*) FROM guests\nWHERE name LIKE 'V%';",
+      "choices": ["2", "1", "3"],
+      "answer": 0,
+      "why": "In SQLite, LIKE ignores the case of plain A to Z letters, so 'vance' fits 'V%' too. = doesn't, and nor does LIKE in PostgreSQL, which has ILIKE for that.",
+      "run": {}
+    },
+    {
+      "ask": "Voss was on the car telephone for 90 minutes. How many hours does Doris make it?",
+      "code": "INSERT INTO calls VALUES ('Voss', 90);\nSELECT minutes / 60, minutes / 60.0\nFROM calls;",
+      "choices": ["1.5|1.5", "2|1.5", "1|1", "1|1.5"],
+      "answer": 3,
+      "why": "Two whole numbers divide into a whole number, rounded towards zero, so 90 / 60 is 1. Make one side a real number (60.0, or CAST(minutes AS REAL)) and you get 1.5.",
+      "run": {}
+    },
+    {
+      "ask": "Who comes first?",
+      "code": "INSERT INTO guests (name, room) VALUES\n  ('Voss', 12), ('Sloane', NULL), ('Brandt', 7);\nSELECT name FROM guests\nORDER BY room LIMIT 1;",
+      "choices": ["Brandt", "Sloane", "Voss"],
+      "answer": 1,
+      "why": "SQLite sorts NULL before every number, so the guest with no room comes first. PostgreSQL puts them last. Say which you want: ORDER BY room NULLS LAST.",
+      "run": {}
+    },
+    {
+      "ask": "How many rows come back?",
+      "code": "INSERT INTO guests (name) VALUES\n  ('Voss'), ('Sloane'), ('Brandt');\nINSERT INTO alibis VALUES ('Voss', 'gala'),\n  ('Voss', 'bar'), ('Voss', 'pool'),\n  ('Brandt', 'home');\nSELECT COUNT(*) FROM guests\nJOIN alibis USING (name);",
+      "choices": ["2", "3", "4"],
+      "answer": 2,
+      "why": "A join makes one row for every pair that matches, so Voss, with three alibis, turns up three times. A man with that many alibis, I'd like a word with. COUNT(DISTINCT name) counts people.",
+      "run": {}
+    },
+    {
+      "ask": "Brandt's call has no length on record. What's the average?",
+      "code": "INSERT INTO calls VALUES ('Voss', 10),\n  ('Brandt', NULL), ('Sloane', 20);\nSELECT AVG(minutes) FROM calls;",
+      "choices": ["10", "NULL", "30", "15"],
+      "answer": 3,
+      "why": "AVG, SUM and COUNT(col) skip NULLs, so this is (10 + 20) / 2. If an unknown call should count as zero, say so: AVG(COALESCE(minutes, 0)) gives 10.",
+      "run": {}
+    },
+    {
+      "ask": "Who wasn't at the gala? How many names does Doris read back?",
+      "code": "INSERT INTO guests (name) VALUES\n  ('Voss'), ('Sloane'), ('Brandt');\nINSERT INTO alibis VALUES ('Voss', 'gala'),\n  ('Brandt', 'home');\nSELECT COUNT(*) FROM guests g\nLEFT JOIN alibis a ON a.name = g.name\nWHERE a.place <> 'gala';",
+      "choices": ["1", "2", "3"],
+      "answer": 0,
+      "why": "The LEFT JOIN keeps Sloane with a NULL place, then WHERE throws her out, because NULL <> 'gala' isn't true. Only Brandt is left. Ask WHERE a.place IS NULL OR a.place <> 'gala'.",
+      "run": {}
+    },
+    {
+      "ask": "Null the basset hound has a key with no number on it. How many guests' rooms have no key out?",
+      "code": "INSERT INTO guests (name, room) VALUES\n  ('Voss', 12), ('Sloane', 4), ('Brandt', 7);\nINSERT INTO keys VALUES\n  (12, 'Voss'), (NULL, 'Null');\nSELECT COUNT(*) FROM guests\nWHERE room NOT IN (SELECT room FROM keys);",
+      "choices": ["2", "0", "3", "1"],
+      "answer": 1,
+      "why": "NOT IN means not 12 and not NULL, and 4 <> NULL is unknown, so no room is ever surely not in the list. One NULL empties it. Use NOT EXISTS, or leave NULLs out of the list.",
+      "run": {}
+    }
+  ]
+}

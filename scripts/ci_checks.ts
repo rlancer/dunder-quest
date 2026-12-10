@@ -7,8 +7,11 @@
 //                                          tests/check.sh must run
 //                                        desktop=true  whether Dunder Quest's
 //                                          desktop builds are exported
+//                                        quiz=true  whether the quizzes'
+//                                          check (site/quiz/verify.ts) runs
 //   bun scripts/ci_checks.ts --wait    waits for this run's "check (<game>)"
-//                                      jobs, and fails if one of them did
+//                                      jobs (and "check (quiz)"), and fails
+//                                      if one of them did
 //
 // A game has a check if it has games/<game>/tests/check.sh: a new game needs
 // nothing here. On a pull request ($PR is its number) a game's check runs
@@ -29,13 +32,15 @@ const ROOT = join(dirname(Bun.fileURLToPath(import.meta.url)), "..");
 const SHARED = [".github/", "scripts/"];
 /** What the desktop builds are exported from. */
 const DESKTOP = "games/dunder-quest/";
+/** The quizzes at /quiz/, and what their check leans on. */
+const QUIZ = ["site/quiz/", "site/static/social/games.ts"];
 /** The most files GitHub lists for a pull request: at this many, some may be missing. */
 const LISTED_AT_MOST = 3000;
 /** How long --wait gives the checks, and how often it looks. */
 const WAIT_MINUTES = 30;
 const LOOK_EVERY_MS = 5000;
 
-export type Picked = { games: string[]; desktop: boolean };
+export type Picked = { games: string[]; desktop: boolean; quiz: boolean };
 
 export function gamesWithChecks(root = ROOT): string[] {
   const found = [...new Glob("games/*/tests/check.sh").scanSync({ cwd: root })];
@@ -44,11 +49,12 @@ export function gamesWithChecks(root = ROOT): string[] {
 
 export function pick(files: string[] | "all", games: string[]): Picked {
   if (files === "all" || files.length >= LISTED_AT_MOST || files.some((file) => SHARED.some((dir) => file.startsWith(dir)))) {
-    return { games, desktop: true };
+    return { games, desktop: true, quiz: true };
   }
   return {
     games: games.filter((game) => files.some((file) => file.startsWith(`games/${game}/`))),
     desktop: files.some((file) => file.startsWith(DESKTOP)),
+    quiz: files.some((file) => QUIZ.some((path) => file.startsWith(path))),
   };
 }
 
@@ -134,11 +140,13 @@ async function wait(games: string[]): Promise<void> {
 }
 
 if (import.meta.main) {
-  const { games, desktop } = await picked();
+  const { games, desktop, quiz } = await picked();
   if (process.argv.includes("--wait")) {
-    await wait(games);
+    // The quizzes' job is called "check (quiz)", so it's waited on like a game's.
+    await wait(quiz ? [...games, "quiz"] : games);
   } else {
     console.log(`games=${JSON.stringify(games)}`);
     console.log(`desktop=${desktop}`);
+    console.log(`quiz=${quiz}`);
   }
 }

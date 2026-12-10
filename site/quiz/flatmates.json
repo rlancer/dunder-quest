@@ -1,0 +1,97 @@
+{
+  "game": "flatmates",
+  "title": "The JavaScript quiz",
+  "topic": "JavaScript",
+  "tool": "node",
+  "lang": "JavaScript",
+  "host": { "name": "Clive", "img": "flatmates/clive.png" },
+  "blurb": "Right. Ten questions on JavaScript, and I'll be doing the marking, because Jazz marked his own and gave himself eleven. Every answer is checked against Node, so no arguing.",
+  "ranks": [
+    { "min": 0, "title": "Back on the Sofa", "line": "The sofa's very comfy and very far from the answers. Six stops of Flatmates.js and you'd be off it." },
+    { "min": 4, "title": "Band Practice Regular", "line": "You can hold a tune in JavaScript. It's the quiet traps that trip you, and the game is full of them." },
+    { "min": 7, "title": "Croydon Credit Clerk", "line": "Neat, careful and nearly always right. Clive would trust you with the petty cash." },
+    { "min": 10, "title": "Keeper of Flat 5B", "line": "Ten out of ten. Clive has put you on the rota for life, and he means it kindly." }
+  ],
+  "questions": [
+    {
+      "ask": "What does this print?",
+      "code": "const floor = \"2\";\nconsole.log(floor + 1);",
+      "choices": ["3", "21", "NaN"],
+      "answer": 1,
+      "why": "When either side of + is a string, JavaScript joins them as text. That's why the lift wants goTo(2), not goTo(\"2\"). Number(floor) + 1 gives 3.",
+      "run": {}
+    },
+    {
+      "ask": "What happens?",
+      "code": "const rent = 500;\nrent += 50;\nconsole.log(rent);",
+      "choices": ["It prints 550", "It prints 500", "It throws a TypeError"],
+      "answer": 2,
+      "why": "const means the name can never be pointed at a new value, and += tries to. Use let for something that changes, like the rent, sadly.",
+      "run": { "out": "!TypeError" }
+    },
+    {
+      "ask": "What does this print?",
+      "code": "let strums = 0;\nfor (let i = 0; i <= 4; i++) {\n  strums++;\n}\nconsole.log(strums);",
+      "choices": ["5", "4", "3"],
+      "answer": 0,
+      "why": "i runs 0, 1, 2, 3 and 4: that's five times round, because <= lets the 4 in too. To go round four times, start at 0 and stop with i < 4.",
+      "run": {}
+    },
+    {
+      "ask": "What does this print?",
+      "code": "console.log(0 == \"\", 0 === \"\");",
+      "choices": ["false false", "true true", "false true", "true false"],
+      "answer": 3,
+      "why": "== converts both sides first, and an empty string turns into 0, so they're equal. === never converts: a number is never a string. Use === and nothing surprises you.",
+      "run": {}
+    },
+    {
+      "ask": "What does this print?",
+      "code": "console.log([10, 9, 1].sort());",
+      "choices": ["[ 1, 9, 10 ]", "[ 1, 10, 9 ]", "[ 10, 9, 1 ]"],
+      "answer": 1,
+      "why": "sort() with nothing passed in compares everything as text, and \"10\" comes before \"9\" the way \"ab\" comes before \"b\". For numbers, pass a compare: sort((a, b) => a - b).",
+      "run": {}
+    },
+    {
+      "ask": "What does this print?",
+      "code": "let kettle = \"cold\";\nsetTimeout(() => {\n  kettle = \"boiled\";\n}, 0);\nconsole.log(kettle);",
+      "choices": ["cold", "boiled", "undefined"],
+      "answer": 0,
+      "why": "A timer never interrupts. Even at 0 ms, its callback waits until the script's own lines have finished, so the log runs first, with the kettle still cold.",
+      "run": {}
+    },
+    {
+      "ask": "What does this print?",
+      "code": "async function reach() {\n  return \"altar\";\n}\nconsole.log(reach());",
+      "choices": ["altar", "undefined", "Promise { 'altar' }", "Promise { <pending> }"],
+      "answer": 2,
+      "why": "An async function always hands back a promise, even when it returns straight away. Here it's already settled with \"altar\". To get the string itself, await reach().",
+      "run": {}
+    },
+    {
+      "ask": "What does this print?",
+      "code": "const amps = [];\nfor (var i = 0; i < 3; i++) {\n  amps.push(() => i);\n}\nconsole.log(amps.map((f) => f()));",
+      "choices": ["[ 0, 1, 2 ]", "[ 2, 2, 2 ]", "[ 0, 0, 0 ]", "[ 3, 3, 3 ]"],
+      "answer": 3,
+      "why": "var makes one i for the whole loop, and every arrow reads it when called, after the loop has left it at 3. With let, each time round gets its own i, and you'd get 0, 1, 2.",
+      "run": {}
+    },
+    {
+      "ask": "What does this print?",
+      "code": "const log = [];\nsetTimeout(() => log.push(\"timer\"), 0);\nPromise.resolve().then(() => log.push(\"then\"));\nlog.push(\"sync\");\nsetTimeout(() => console.log(log), 0);",
+      "choices": ["[ 'sync', 'timer', 'then' ]", "[ 'sync', 'then', 'timer' ]", "[ 'timer', 'then', 'sync' ]", "[ 'then', 'sync', 'timer' ]"],
+      "answer": 1,
+      "why": "The script's own lines run first. Then every waiting promise callback runs before the next timer gets a turn, so then beats timer even though the timer was set first.",
+      "run": {}
+    },
+    {
+      "ask": "What does this print?",
+      "code": "console.log([\"1\", \"7\", \"11\"].map(parseInt));",
+      "choices": ["[ 1, 7, 11 ]", "[ 1, NaN, NaN ]", "[ 1, NaN, 3 ]", "[ NaN, NaN, NaN ]"],
+      "answer": 2,
+      "why": "map passes each item and its index, and parseInt takes the second as the base: \"7\" in base 1 is NaN and \"11\" in base 2 is 3. Write map((s) => parseInt(s, 10)), or map(Number).",
+      "run": {}
+    }
+  ]
+}
