@@ -42,12 +42,12 @@
   #title .site { font-size: 30px; color: var(--sand-pale); margin-top: 14px; font-weight: 400; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
 
   .panel { position: absolute; left: 36px; width: 896px; border: 4px solid #000; box-shadow: 0 10px 0 rgba(0, 0, 0, .45); }
-  .panel .head { height: 50px; line-height: 52px; padding: 0 20px; font-size: 28px; display: flex; justify-content: space-between; white-space: nowrap; }
+  .panel .head { height: 50px; line-height: 52px; padding: 0 20px; font-family: "Franklin"; font-weight: 700; letter-spacing: 1px; font-size: 26px; display: flex; justify-content: space-between; white-space: nowrap; }
   .mono { font-family: "VT323"; white-space: pre; }
 
   #ledger { top: 356px; height: 222px; background: rgba(18, 13, 26, .95); border-color: #000; }
   #ledger .head { background: var(--stone); color: var(--sand-pale); }
-  #ledger .head .cmd { font-family: "VT323"; font-size: 36px; color: var(--paper); }
+  #ledger .head .cmd { font-family: "VT323"; font-weight: 400; letter-spacing: 0; font-size: 36px; color: var(--paper); }
   #log { padding: 14px 18px; font-size: 38px; line-height: 46px; }
   #log .line { transition: none; }
   #log .id { color: var(--sand); }
@@ -116,10 +116,10 @@
   #endshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 8, 20, .25) 0%, rgba(10, 8, 20, .55) 45%, rgba(10, 8, 20, .9) 100%); }
   #endtext { position: absolute; left: 36px; width: 904px; top: 300px; text-align: center; font-family: "Pixelify"; font-weight: 700;
              text-shadow: 0 8px 0 rgba(0, 0, 0, .6); line-height: .95; }
-  #endtext .prince { font-size: 190px; color: var(--sand); }
-  #endtext .of { font-size: 90px; color: var(--paper); margin: 10px 0; }
-  #endtext .versions { font-size: 168px; color: var(--sand); }
-  #endtext .tag { font-weight: 400; font-size: 46px; line-height: 62px; margin: 52px auto 0; width: 800px;
+  #endtext .prince { font-family: "Franklin"; font-weight: 900; font-size: 170px; color: var(--sand); }
+  #endtext .of { font-family: "Franklin"; font-weight: 700; font-style: italic; font-size: 80px; color: var(--paper); margin: 10px 0; }
+  #endtext .versions { font-family: "Franklin"; font-weight: 900; font-size: 150px; color: var(--sand); }
+  #endtext .tag { font-family: "Franklin"; font-weight: 500; font-size: 46px; line-height: 62px; margin: 52px auto 0; width: 800px;
                   background: rgba(18, 13, 26, .88); padding: 18px 20px; text-shadow: none; color: var(--paper); }
   #endtext .url { display: inline-block; font-size: 58px; color: var(--ink); background: var(--sand);
                   padding: 14px 34px; margin-top: 40px; text-shadow: none; border: 5px solid #000; }
@@ -283,6 +283,7 @@ function render(t) {
   const said = sentence.words.filter((w) => w.start <= at).length;
   // A line that is a command is captioned in the console's font, so -- and > read as they're typed.
   $("words").className = sentence.words[0].text === "git" ? "code" : "";
+  $("words").style.fontSize = sentence.words[0].text === "git" && sentence.words.map((w) => w.text).join(" ").length > 30 ? "52px" : "";
   $("words").innerHTML = "<div>" + sentence.words.map((w, i) =>
     `<span class="w ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}${CODE.test(w.text) ? " mono-w" : ""}">${esc(w.text)}</span>`).join(" ") + "</div>";
 

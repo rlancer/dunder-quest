@@ -62,7 +62,7 @@
   "fps": 30,
   "tempo": 1.08,
   "tagline": "He knows who did it. He needs a query that proves it. Learn SQL, free, in your browser.",
-  "background": "games/lieutenant/assets/backgrounds/hotel.png",
+  "background": "games/lieutenant/assets/backgrounds/club.png",
   "endBackground": "games/lieutenant/assets/backgrounds/title.png",
   "music": {
     "file": "games/lieutenant/assets/audio/music_case.ogg",
@@ -416,7 +416,7 @@
           "sfx": "teletype"
         },
         {
-          "at": "end-0.1",
+          "at": 0.5,
           "kind": "dog",
           "dur": 3.4
         }

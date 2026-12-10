@@ -98,8 +98,8 @@
   "beats": [
     {
       "who": "sheriff",
-      "text": "Everybody in Backslash Ridge is a Hobson. Run the poster over every one.",
-      "say": "[firm, unhurried] Everybody in Backslash Ridge is a Hobson. [beat] Run the poster over every one."
+      "text": "Everybody in Backslash Ridge is a Hobson. Check every one.",
+      "say": "[firm, unhurried] Everybody in Backslash Ridge is a Hobson. [beat] Check every one."
     },
     {
       "who": "kid",
@@ -184,7 +184,7 @@
       "do": [
         { "at": 0, "end": true, "sfx": "shot" }
       ],
-      "hold": 0.9
+      "hold": 0.6
     }
   ]
 }

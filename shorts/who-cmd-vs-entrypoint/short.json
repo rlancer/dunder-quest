@@ -222,8 +222,8 @@
     },
     {
       "who": "kit",
-      "text": "No argument: hello. Give it one, and it takes the CMD's place.",
-      "say": "[working it out] No argument: hello. [beat] Give it one, and it takes the C M D's place.",
+      "text": "No argument: hello. With one, it replaces the CMD.",
+      "say": "[working it out] No argument: hello. [beat] With one, it replaces the C M D.",
       "hold": 0.3
     },
     {

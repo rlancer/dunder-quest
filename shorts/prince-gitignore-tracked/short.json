@@ -356,8 +356,8 @@
     },
     {
       "who": "prince",
-      "text": "Modified? But it's in .gitignore!",
-      "say": "[confused] Modified?! But it's in dot git ignore!"
+      "text": "Modified? It's in .gitignore!",
+      "say": "[confused] Modified?! It's in dot git ignore!"
     },
     {
       "who": "princess",
@@ -461,8 +461,8 @@
     },
     {
       "who": "princess",
-      "text": "But the old commit still holds it. Change that key!",
-      "say": "[warning] But the old commit still holds it. Change that key!",
+      "text": "The old commit still holds it, so change that key!",
+      "say": "[warning] The old commit still holds it, so change that key!",
       "do": [
         {
           "at": 0.05,

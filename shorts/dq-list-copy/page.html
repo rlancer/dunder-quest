@@ -83,11 +83,11 @@
   #arrows { position: absolute; left: 0; top: 0; width: 876px; height: 272px; overflow: visible; }
   .tag { position: absolute; left: 18px; height: 64px; line-height: 64px; padding: 0 16px; font-family: "VT323"; font-size: 50px;
          background: var(--gold); color: var(--ink); border: 4px solid #000; }
-  .sack { position: absolute; height: 84px; padding: 0 14px; border: 4px solid var(--sack-dark); border-radius: 14px 14px 26px 26px;
-          background: var(--sack); display: flex; align-items: center; gap: 10px; }
+  .sack { position: absolute; height: 84px; padding: 0 10px; border: 4px solid var(--sack-dark); border-radius: 14px 14px 26px 26px;
+          background: var(--sack); display: flex; align-items: center; gap: 6px; }
   .sack::before { content: ""; position: absolute; left: 50%; top: -14px; width: 40px; height: 12px; margin-left: -24px;
                   background: var(--sack-dark); border: 4px solid var(--sack-dark); border-radius: 8px 8px 0 0; }
-  .item { font-family: "VT323"; font-size: 36px; line-height: 50px; height: 50px; padding: 0 8px; background: var(--cream); color: var(--ink);
+  .item { font-family: "VT323"; font-size: 46px; line-height: 56px; height: 56px; padding: 0 8px; background: var(--cream); color: var(--ink);
           border: 3px solid #000; white-space: pre; display: flex; align-items: center; gap: 4px; }
   .item.new { background: var(--gold-light); }
   .item .spr { width: 24px; height: 28px; image-rendering: pixelated; background-size: auto 28px; background-repeat: no-repeat; }
@@ -129,9 +129,9 @@
   <div id="shade" class="layer"></div>
 
   <div id="title">
-    <div class="small"><span class="t">PYTHON: I CHANGED THE COPY...</span></div>
+    <div class="small"><span class="t">PYTHON: I ONLY EDITED THE SPARE...</span></div>
     <div class="big"><span class="t">MY FIRST LIST</span></div>
-    <div class="small"><span class="t">CHANGED TOO?!</span></div>
+    <div class="small"><span class="t">WAS EDITED TOO?!</span></div>
     <div class="site"><span class="t" id="site"></span></div>
   </div>
 
@@ -264,7 +264,7 @@ function drawBoard(model, pop, grailNew) {
   model.lists.forEach((items, k) => {
     const chips = items.map((it) => {
       const spr = "";
-      return `<span class="item${it === "grail" && grailNew ? " new" : ""}">${spr}${esc(`'${it}'`)}</span>`;
+      return `<span class="item${it === "grail" && grailNew ? " new" : ""}">${spr}${esc(it)}</span>`;
     }).join("");
     html.push(`<div class="sack" data-k="${k}" style="left:${SACK_LEFT}px;top:${ys[k] - 46}px;transform:translateY(${(1 - pop) * -24}px);opacity:${pop}">${chips}</div>`);
   });

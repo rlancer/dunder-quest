@@ -12,7 +12,7 @@
  * - the headers the game shows (Content-Type, Location, ETag, Allow,
  *   WWW-Authenticate), in the game's order, and no others of those;
  * - the body, character for character, and its size in bytes (the
- *   response panel's "BODY n BYTES"), counted from fetch's body and again
+ *   response panel's "BODY n BYTES", or "BODY: EMPTY" for 0), counted from fetch's body and again
  *   from the raw bytes after the blank line on the wire;
  * - the data left behind: "ON THE BOOK" is a real GET /tables, one row per
  *   table, read before the first send and after every send.

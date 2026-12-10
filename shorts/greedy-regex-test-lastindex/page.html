@@ -58,7 +58,8 @@
   #poster { left: 36px; top: 346px; width: 900px; height: 160px; background: var(--paper); }
   #poster .head { background: var(--wood-dark); }
   #poster .head .wanted { font-family: "Rye"; font-size: 36px; color: var(--gold-light); }
-  #badge { font-family: "Pixelify"; font-weight: 700; font-size: 28px; line-height: 34px; padding: 2px 14px 0; border: 4px solid; }
+  #badge { font-family: "Rye"; font-size: 28px; line-height: 34px; padding: 2px 14px 0; border: 4px solid; }
+  #badge .code { font-size: 38px; line-height: 30px; }
   #badge.trap { color: var(--red-light); border-color: var(--red-light); }
   #badge.fix { color: var(--green-light); border-color: var(--green-light); }
   #src { position: absolute; left: 24px; top: 62px; height: 80px; font-family: "VT323"; font-size: 70px; line-height: 80px; color: var(--ink); white-space: pre; }
@@ -67,7 +68,7 @@
   #src .kw { color: var(--red); }
 
   /* The console: each call and what it printed. */
-  #console { left: 36px; top: 530px; width: 900px; height: 486px; background: rgba(41, 23, 15, .96); }
+  #console { left: 36px; top: 530px; width: 900px; height: 404px; background: rgba(41, 23, 15, .96); }
   #console .head { background: var(--red); font-family: "Rye"; font-size: 32px; color: var(--cream); }
   #console .head .note { font-family: "Pixelify"; font-size: 24px; color: var(--gold-light); }
   .row { position: absolute; left: 0; width: 890px; height: 84px; border-bottom: 3px solid rgba(140, 92, 51, .6); }
@@ -82,24 +83,24 @@
   .row .out.num { background: var(--gold-light); }
 
   /* Where Gibber's test started: one cell per character, with its index. */
-  #ruler { left: 36px; top: 1034px; width: 900px; height: 290px; background: var(--paper); }
+  #ruler { left: 36px; top: 958px; width: 900px; height: 360px; background: var(--paper); }
   #ruler .head { background: var(--wood-dark); font-family: "Rye"; font-size: 30px; color: var(--gold-light); justify-content: center; }
-  #cells { position: absolute; top: 104px; height: 74px; }
+  #cells { position: absolute; top: 116px; height: 74px; }
   .cell { position: absolute; top: 0; height: 74px; font-family: "VT323"; font-size: 70px; line-height: 74px; text-align: center; color: var(--ink); }
   .cell.skip { background: rgba(128, 102, 77, .45); color: rgba(41, 23, 15, .45); }
   .cell.start { background: var(--gold); }
   .idx { position: absolute; top: 76px; height: 34px; font-family: "VT323"; font-size: 34px; line-height: 34px; text-align: center; color: var(--wood); }
   .idx.start { color: var(--ink); background: var(--gold); }
-  #startlab { position: absolute; top: 58px; height: 42px; font-family: "Pixelify"; font-weight: 700; font-size: 30px; line-height: 42px; color: var(--ink); white-space: nowrap; }
-  #hobband { position: absolute; top: 218px; height: 40px; background: var(--green-light); border: 3px solid var(--green); font-family: "Pixelify"; font-weight: 700;
-             font-size: 26px; line-height: 34px; text-align: center; color: var(--ink); white-space: nowrap; }
-  #verdict { position: absolute; left: 20px; top: 58px; height: 42px; font-family: "Pixelify"; font-weight: 700; font-size: 30px; line-height: 42px; color: var(--ink); white-space: nowrap; }
-  .chipc { display: inline-block; font-family: "VT323"; font-weight: 400; font-size: 40px; line-height: 36px; padding: 0 8px; border: 3px solid #000; vertical-align: 1px; }
+  #startlab { position: absolute; top: 64px; height: 42px; font-family: "Pixelify"; font-weight: 700; font-size: 30px; line-height: 42px; color: var(--ink); white-space: nowrap; }
+  #hobband { position: absolute; top: 236px; height: 44px; background: var(--green-light); border: 3px solid var(--green); font-family: "Pixelify"; font-weight: 700;
+             font-size: 28px; line-height: 38px; text-align: center; color: var(--ink); white-space: nowrap; }
+  #verdict { position: absolute; left: 0; width: 890px; text-align: center; top: 294px; height: 42px; font-family: "Pixelify"; font-weight: 700; font-size: 30px; line-height: 42px; color: var(--ink); white-space: nowrap; }
+  .chipc { display: inline-block; font-family: "VT323"; font-weight: 400; font-size: 40px; line-height: 36px; padding: 0 8px; border: 3px solid #000; vertical-align: 1px; background: var(--cream); }
   .chipc.false { background: var(--red-light); }
   .chipc.num { background: var(--gold-light); }
 
   /* The stamp's own place: the empty strip under the console, where the ruler sits when it's up. */
-  #stamp { position: absolute; left: 470px; top: 1176px; font-family: "Rye"; font-size: 52px; padding: 18px 30px 8px; border: 10px solid; border-radius: 14px;
+  #stamp { position: absolute; left: 470px; top: 1138px; font-family: "Rye"; font-size: 52px; padding: 18px 30px 8px; border: 10px solid; border-radius: 14px;
            white-space: nowrap; transform-origin: 50% 50%; background: rgba(255, 237, 194, .96); }
   #stamp.ok { color: var(--green); border-color: var(--green); }
   #stamp.bad { color: var(--red); border-color: var(--red); }
@@ -110,7 +111,7 @@
   #name { position: absolute; left: 0; top: -48px; height: 44px; line-height: 46px; padding: 0 16px; background: var(--gold); color: var(--ink);
           font-size: 30px; border: 5px solid #000; border-bottom: none; }
   #words { position: absolute; left: 196px; top: 10px; right: 18px; bottom: 10px; display: flex; align-items: center;
-           font-family: "Pixelify"; font-weight: 600; font-size: 42px; line-height: 54px; color: #fff; }
+           font-family: "Rye"; font-size: 40px; line-height: 56px; color: #fff; letter-spacing: 0.5px; }
   #words .w.now { color: var(--gold-light); }
   #words .cw { font-family: "VT323"; font-weight: 400; font-size: 54px; color: var(--ink); background: var(--cream); padding: 0 7px; border-radius: 4px; }
   #words .w.now .cw { background: var(--gold-light); }
@@ -218,7 +219,7 @@ function setup(tl) {
   if (JSON.stringify(PROBES.map((p) => p.p)) !== JSON.stringify(S.probes)) throw new Error(`Chromium's probe ${JSON.stringify(PROBES.map((p) => p.p))} isn't short.json's ${JSON.stringify(S.probes)}`);
 
   const fonts = ["58px VT323", "70px VT323", "34px VT323", "40px VT323", "54px VT323", "96px VT323", "36px Rye", "58px Rye", "84px Rye", "30px Rye",
-                 "42px Pixelify", "600 42px Pixelify", "700 30px Pixelify", "700 26px Pixelify", "24px Pixelify"].map((f) => document.fonts.load(f));
+                 "40px Rye", "42px Pixelify", "700 30px Pixelify", "700 26px Pixelify", "24px Pixelify"].map((f) => document.fonts.load(f));
   return Promise.all(fonts).then(() => document.fonts.ready).then(() => {
     const probe = document.createElement("span");
     probe.style.cssText = "position:absolute;visibility:hidden;font-family:VT323;font-size:70px;white-space:pre";
@@ -264,8 +265,8 @@ function render(t) {
   $("src").innerHTML = `<span class="kw">const</span> wanted = /${esc(S.start.source)}/${flagHtml};`;
   inside($("src"), innerOf($("poster")), "poster code", at);
   const badge = $("badge");
-  if (flags.includes("g")) { badge.textContent = "g REMEMBERS"; badge.className = "trap"; }
-  else { badge.textContent = "NO g: YES OR NO"; badge.className = "fix"; }
+  if (flags.includes("g")) { badge.innerHTML = `<span class="code">g</span> REMEMBERS`; badge.className = "trap"; }
+  else { badge.innerHTML = `NO <span class="code">g</span>: YES OR NO`; badge.className = "fix"; }
 
   // Rows pointed at during the probe.
   let probe = null, penv = 0;
@@ -308,16 +309,16 @@ function render(t) {
              `<div class="idx${cls === " start" ? " start" : ""}" style="left:${i * CELL}px;width:${CELL}px">${i}</div>`;
     }).join("");
     const sl = $("startlab");
-    sl.innerHTML = `search starts at lastIndex <span class="chipc num">${p.start}</span>`;
-    sl.style.opacity = k1 * (1 - k3);
+    sl.innerHTML = `test starts at <span class="chipc">lastIndex</span> <span class="chipc num">${p.start}</span>`;
+    sl.style.opacity = k1;
     const slw = box(sl).width;
     sl.style.left = Math.max(20, Math.min(870 - slw, x0 + (p.start + 0.5) * CELL - slw)) + "px";
     const hb = $("hobband");
     hb.style.left = (x0 + p.at * CELL) + "px"; hb.style.width = (p.len * CELL) + "px";
-    hb.textContent = `Hobson: from ${p.at}`;
+    hb.innerHTML = `Hobson starts at <span class="chipc num">${p.at}</span>`;
     hb.style.opacity = k2;
     const vd = $("verdict");
-    vd.innerHTML = p.found === null ? `nothing from <span class="chipc num">${p.start}</span> on: <span class="chipc false">false</span>, lastIndex back to <span class="chipc num">${p.after}</span>` : "found";
+    vd.innerHTML = p.found === null ? `nothing from <span class="chipc num">${p.start}</span> on: <span class="chipc false">false</span>, then <span class="chipc">lastIndex</span> is <span class="chipc num">${p.after}</span>` : "found";
     vd.style.opacity = k3;
     const rin = innerOf(ru);
     for (const el of [...$("cells").children, sl, hb, vd]) if (+el.style.opacity !== 0 || !el.style.opacity) inside(el, rin, "ruler", at);
