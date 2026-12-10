@@ -1,0 +1,245 @@
+{
+  "title": "SQL UNION vs UNION ALL",
+  "game": "lieutenant",
+  "url": "dunderquest.com/lieutenant",
+  "youtube": {
+    "title": "SQL UNION vs UNION ALL: why rows disappear #sql",
+    "description": "UNION throws out duplicate rows. Two payments with the same payer and the same amount come back as one, so the count and the total come out short. And it isn't only rows that appear in both tables: UNION drops a repeat inside one table too. UNION ALL keeps every row (and it's quicker: it doesn't have to sort the rows to hunt for repeats).\n\nThe tables:\ncheques: Voss 500, Harrow 200\ncash: Voss 500, Voss 500\n\nReturns 2 rows (Harrow 200, Voss 500):\nSELECT payer, amount\nFROM cheques\nUNION\nSELECT payer, amount\nFROM cash\nORDER BY payer;\n\nReturns all 4 rows (Voss 500 three times):\nSELECT payer, amount\nFROM cheques\nUNION ALL\nSELECT payer, amount\nFROM cash\nORDER BY payer;\n\nEvery query in the game runs as real SQL: learn SQL by solving murders in Just One More JOIN at https://dunderquest.com/lieutenant/ (free, in your browser, no sign-up).",
+    "tags": [
+      "sql union vs union all",
+      "union vs union all",
+      "sql union",
+      "sql union all",
+      "sql union removes duplicates",
+      "sql duplicate rows",
+      "sql combine two tables",
+      "sql set operators",
+      "sqlite",
+      "learn sql",
+      "sql tutorial",
+      "Just One More JOIN",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Just One More JOIN"
+    ],
+    "video": "SQavvqQG-ZM",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "UNION drops duplicate rows: 2 rows",
+      "code": [
+        "SELECT payer, amount",
+        "FROM cheques",
+        "UNION",
+        "SELECT payer, amount",
+        "FROM cash",
+        "ORDER BY payer;"
+      ]
+    },
+    {
+      "label": "UNION ALL keeps every row: 4 rows",
+      "code": [
+        "SELECT payer, amount",
+        "FROM cheques",
+        "UNION ALL",
+        "SELECT payer, amount",
+        "FROM cash",
+        "ORDER BY payer;"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "He knows who did it. He needs a query that proves it. Learn SQL, free, in your browser.",
+  "background": "games/lieutenant/assets/backgrounds/office.png",
+  "endBackground": "games/lieutenant/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/lieutenant/assets/audio/music_case.ogg",
+    "gain_db": -20
+  },
+  "sfx": "games/lieutenant/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/lieutenant/assets/audio/bump.wav",
+    "win": "games/lieutenant/assets/audio/ding.wav",
+    "applause": "games/lieutenant/assets/audio/ding.wav"
+  },
+  "cast": {
+    "lt": {
+      "name": "Lt. Colonna",
+      "sprite": "games/lieutenant/assets/sprites/lt.png",
+      "voice": "chris",
+      "face": [15, 12, 38]
+    },
+    "voss": {
+      "name": "Mr. Voss",
+      "sprite": "games/lieutenant/assets/sprites/voss.png",
+      "voice": "roger",
+      "face": [15, 11, 38]
+    },
+    "doris": {
+      "name": "Doris, Records",
+      "sprite": "shorts/join-union-vs-union-all/phone.svg",
+      "voice": "sarah",
+      "phone": true
+    },
+    "null": {
+      "name": "Null",
+      "sprite": "games/lieutenant/assets/sprites/null.png"
+    }
+  },
+  "db": {
+    "setup": [
+      "CREATE TABLE cheques (payer TEXT, amount INTEGER)",
+      "INSERT INTO cheques VALUES ('Voss', 500), ('Harrow', 200)",
+      "CREATE TABLE cash (payer TEXT, amount INTEGER)",
+      "INSERT INTO cash VALUES ('Voss', 500), ('Voss', 500)"
+    ],
+    "suspect": "Voss",
+    "ledgers": {
+      "cheques": { "query": "SELECT payer, amount FROM cheques ORDER BY rowid;", "columns": ["payer", "amount"], "rows": [["Voss", 500], ["Harrow", 200]] },
+      "cash": { "query": "SELECT payer, amount FROM cash ORDER BY rowid;", "columns": ["payer", "amount"], "rows": [["Voss", 500], ["Voss", 500]] }
+    },
+    "queries": {
+      "trap": [
+        "SELECT payer, amount",
+        "FROM cheques",
+        "UNION",
+        "SELECT payer, amount",
+        "FROM cash",
+        "ORDER BY payer;"
+      ],
+      "fix": [
+        "SELECT payer, amount",
+        "FROM cheques",
+        "UNION ALL",
+        "SELECT payer, amount",
+        "FROM cash",
+        "ORDER BY payer;"
+      ]
+    },
+    "rule": [
+      "UNION",
+      "  -- drops repeats,",
+      "  -- even in one table",
+      "UNION ALL",
+      "  -- keeps every row"
+    ],
+    "printouts": {
+      "trap": {
+        "label": "Records reads back",
+        "columns": ["payer", "amount"],
+        "rows": [["Harrow", 200], ["Voss", 500]]
+      },
+      "fix": {
+        "label": "Records reads back",
+        "columns": ["payer", "amount"],
+        "rows": [["Harrow", 200], ["Voss", 500], ["Voss", 500], ["Voss", 500]]
+      }
+    }
+  },
+  "beats": [
+    {
+      "who": "voss",
+      "text": "I paid him $500, Lieutenant. Once. That's all.",
+      "say": "[smugly] I paid him five hundred dollars, Lieutenant. Once. That's all."
+    },
+    {
+      "who": "lt",
+      "text": "Of course, sir. Records? Both ledgers, cheques and cash, in one list.",
+      "say": "[politely] Of course, sir. Records? Both ledgers, cheques and cash, in one list.",
+      "do": [
+        { "at": "end+0.05", "kind": "dial", "sfx": "dial" }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "doris",
+      "text": "Records. 2 rows, Lieutenant.",
+      "say": "Records. Two rows, Lieutenant.",
+      "clip": "shorts/join-union-vs-union-all/phone/doris_trap.ogg",
+      "do": [
+        { "at": 0, "kind": "print", "set": "trap", "sfx": "teletype" },
+        { "at": "end+0.15", "stamp": "ROWS LOST", "ok": false, "check": "complete" }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "voss",
+      "text": "You see? Once.",
+      "say": "[pleased with himself] You see? Once.",
+      "do": [
+        { "at": 0.1, "kind": "spot", "names": ["Voss"] }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Oh, that's mine. UNION throws out duplicate rows. Same payer, same amount: one row.",
+      "say": "[thinking aloud] Oh, that's mine. Union throws out duplicate rows. [beat] Same payer, same amount: one row.",
+      "do": [
+        { "at": 0.9, "kind": "blame", "line": 2, "sfx": "buzz" }
+      ],
+      "hold": 0.2
+    },
+    {
+      "who": "lt",
+      "text": "Not just across the two ledgers, sir. Cash had you twice on its own.",
+      "say": "[mildly] Not just across the two ledgers, sir. Cash had you twice, on its own.",
+      "do": [
+        { "at": 0, "kind": "print", "set": "ledgers", "sfx": "page" },
+        { "at": 1.6, "kind": "spot", "names": ["Voss"], "table": "cash" }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "lt",
+      "text": "UNION ALL keeps every row.",
+      "say": "Union all keeps every row.",
+      "do": [
+        { "at": 0.1, "kind": "query", "set": "fix", "from": "trap", "sfx": "page" },
+        { "at": "end+0.6", "kind": "dial", "sfx": "dial" }
+      ],
+      "hold": 0.9
+    },
+    {
+      "who": "doris",
+      "text": "Records. 4 rows, Lieutenant.",
+      "say": "Records. Four rows, Lieutenant.",
+      "clip": "shorts/join-union-vs-union-all/phone/doris_fix.ogg",
+      "do": [
+        { "at": 0, "kind": "print", "set": "fix", "sfx": "teletype" },
+        { "at": "end+0.15", "stamp": "EVERY ROW", "ok": true, "holds": true, "check": "complete", "sfx": "win" }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "lt",
+      "text": "3 payments, sir. $1500.",
+      "say": "[gently] Three payments, sir. [beat] Fifteen hundred dollars.",
+      "do": [
+        { "at": 0.1, "kind": "spot", "names": ["Voss"] }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "lt",
+      "text": "UNION drops repeats, even in one table. UNION ALL keeps them all, and it's quicker.",
+      "say": "Union drops repeats, even in one table. Union all keeps them all, and it's quicker.",
+      "do": [
+        { "at": 0, "kind": "query", "set": "rule", "sfx": "page" },
+        { "at": 1.0, "kind": "dog", "dur": 3.4 }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "lt",
+      "text": "Just One More JOIN. Every query is real SQL. Free, in your browser.",
+      "do": [
+        { "at": 0, "end": true }
+      ],
+      "hold": 0.7
+    }
+  ]
+}

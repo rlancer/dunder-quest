@@ -1,0 +1,340 @@
+{
+  "title": "Python: if not gold: says 0 gold is no purse",
+  "game": "dunder-quest",
+  "url": "dunderquest.com/dunder-quest",
+  "youtube": {
+    "title": "Python if not x: why 0 counts as missing #python",
+    "description": "if not gold: is meant to catch a value that was never given (None). But 0 is falsy too, like 0.0, \"\", [] and {}, so a purse of 0 gold looks exactly like no purse at all. To check for a missing value, ask for it exactly: if gold is None: (PEP 8 says use is None, not == None). For an empty list, if not items: is fine. #learnpython\n\ndef count(gold=None):\n    if not gold:\n        return \"no purse given\"\n    return f\"{gold} gold\"\nprint(count())    # no purse given\nprint(count(0))   # no purse given\n\ndef count(gold=None):\n    if gold is None:\n        return \"no purse given\"\n    return f\"{gold} gold\"\nprint(count())    # no purse given\nprint(count(0))   # 0 gold\n\nLearn Python on a very silly grail quest at https://dunderquest.com/dunder-quest/ (free, in your browser, no sign-up).",
+    "tags": [
+      "python if not",
+      "python if not 0",
+      "python check if variable is none",
+      "python is none",
+      "python if not none",
+      "python falsy values",
+      "python truthy falsy",
+      "python 0 is false",
+      "python is none vs == none",
+      "python gotcha",
+      "learn python",
+      "python tips",
+      "python for beginners",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Dunder Quest"
+    ],
+    "video": "kBnYBN4F1SI",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "The trap: if not catches 0 as well as None",
+      "code": [
+        "def count(gold=None):",
+        "    if not gold:",
+        "        return \"no purse given\"",
+        "    return f\"{gold} gold\"",
+        "print(count())  # no purse given",
+        "print(count(0))  # no purse given"
+      ]
+    },
+    {
+      "label": "The fix: ask for None exactly",
+      "code": [
+        "def count(gold=None):",
+        "    if gold is None:",
+        "        return \"no purse given\"",
+        "    return f\"{gold} gold\"",
+        "print(count())  # no purse given",
+        "print(count(0))  # 0 gold"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.14,
+  "tagline": "Learn Python on a very silly grail quest. Free, in your browser.",
+  "background": "games/dunder-quest/assets/backgrounds/wood_far.png",
+  "layers": [
+    "games/dunder-quest/assets/backgrounds/wood_mid.png",
+    "games/dunder-quest/assets/backgrounds/wood_near.png"
+  ],
+  "endBackground": "games/dunder-quest/assets/backgrounds/title_art.png",
+  "music": {
+    "file": "games/dunder-quest/assets/audio/music_march.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/dunder-quest/assets/audio",
+  "sfxFiles": {
+    "card": "games/dunder-quest/assets/audio/pickup.wav",
+    "print": "games/dunder-quest/assets/audio/bump.wav",
+    "show": "games/dunder-quest/assets/audio/jump.wav",
+    "stamp": "games/dunder-quest/assets/audio/stomp.wav",
+    "buzz": "games/dunder-quest/assets/audio/break.wav",
+    "win": "games/dunder-quest/assets/audio/goal.wav",
+    "sting": "games/dunder-quest/assets/audio/coconut.wav"
+  },
+  "file": "purse.py",
+  "code": {
+    "trap": [
+      "def count(gold=None):",
+      "    if not gold:",
+      "        return \"no purse given\"",
+      "    return f\"{gold} gold\"",
+      "print(count())",
+      "print(count(0))"
+    ],
+    "fixed": [
+      "def count(gold=None):",
+      "    if gold is None:",
+      "        return \"no purse given\"",
+      "    return f\"{gold} gold\"",
+      "print(count())",
+      "print(count(0))"
+    ]
+  },
+  "runs": {
+    "trap": [
+      "no purse given",
+      "no purse given"
+    ],
+    "fixed": [
+      "no purse given",
+      "0 gold"
+    ]
+  },
+  "probes": {
+    "trap": {
+      "expr": "bool(gold)",
+      "rows": [
+        [
+          "gold = None",
+          "False"
+        ],
+        [
+          "gold = 0",
+          "False"
+        ],
+        [
+          "gold = \"\"",
+          "False"
+        ],
+        [
+          "gold = []",
+          "False"
+        ]
+      ]
+    },
+    "fixed": {
+      "expr": "gold is None",
+      "rows": [
+        [
+          "gold = None",
+          "True"
+        ],
+        [
+          "gold = 0",
+          "False"
+        ]
+      ]
+    }
+  },
+  "aside": {
+    "equals": "gold == None",
+    "empty": "if not items:"
+  },
+  "captionCode": [
+    "if not gold:",
+    "if gold is None:",
+    "gold is None",
+    "is None",
+    "== None",
+    "if not items:",
+    "None",
+    "0",
+    "False",
+    "\"\"",
+    "[]"
+  ],
+  "cast": {
+    "squire": {
+      "name": "The Squire",
+      "sprite": "games/dunder-quest/assets/sprites/squire.png",
+      "frame": [
+        16,
+        24
+      ],
+      "voice": "will"
+    },
+    "tom": {
+      "name": "Tom the Enchanter",
+      "sprite": "games/dunder-quest/assets/sprites/foe_3.png",
+      "frame": [
+        18,
+        28
+      ],
+      "voice": "callum"
+    }
+  },
+  "beats": [
+    {
+      "who": "squire",
+      "text": "My purse counter. if not gold: means no purse was given.",
+      "say": "[proudly] My purse counter! [beat] If not gold... means no purse was given.",
+      "do": [
+        {
+          "at": "end-1.8",
+          "kind": "mark",
+          "text": "if not gold:",
+          "dur": 2.0
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Count no purse. Then count my 0 gold.",
+      "say": "Count no purse. [beat] Then count my zero gold.",
+      "do": [
+        {
+          "at": 0.9,
+          "kind": "print",
+          "run": "trap",
+          "n": 1,
+          "sfx": "print"
+        },
+        {
+          "at": "end",
+          "kind": "print",
+          "run": "trap",
+          "n": 2,
+          "sfx": "print"
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "squire",
+      "text": "No purse given? I gave one!",
+      "say": "[indignant] No purse given?! [beat] I gave one!"
+    },
+    {
+      "who": "tom",
+      "text": "if not gold: catches None. But 0 is falsy too.",
+      "say": "[smugly] If not gold catches None. [beat] But zero is falsy too.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "mark",
+          "text": "if not gold:",
+          "dur": 2.4
+        },
+        {
+          "at": "end-1.0",
+          "kind": "show",
+          "sfx": "show"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "None, 0, \"\" and [] are all False. They all look missing.",
+      "say": "None, zero, empty strings, empty lists: all False. [beat] They all look missing.",
+      "do": [
+        {
+          "at": "end+0.2",
+          "stamp": "0 LOOKS MISSING",
+          "lines": [
+            "✗ 0 LOOKS",
+            "MISSING"
+          ],
+          "ok": false,
+          "check": "zeroCounted",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "squire",
+      "text": "So how do I catch only None?",
+      "say": "[groans] So how do I catch... only None?"
+    },
+    {
+      "who": "tom",
+      "text": "Ask exactly. if gold is None:",
+      "say": "Ask exactly. [beat] If gold is None.",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "version",
+          "v": "fixed",
+          "sfx": "card"
+        },
+        {
+          "at": "end-1.2",
+          "kind": "mark",
+          "text": "is None",
+          "dur": 2.2
+        }
+      ],
+      "hold": 0.2
+    },
+    {
+      "who": "squire",
+      "text": "Count again!",
+      "say": "[hopefully] Count again!",
+      "do": [
+        {
+          "at": "end",
+          "kind": "print",
+          "run": "fixed",
+          "n": 2,
+          "sfx": "print"
+        },
+        {
+          "at": "end+0.6",
+          "kind": "show",
+          "sfx": "show"
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "tom",
+      "text": "0 gold, counted. gold is None? False.",
+      "say": "Zero gold, counted. [beat] Gold is None? [beat] False.",
+      "do": [
+        {
+          "at": "end+0.1",
+          "stamp": "0 GOLD COUNTED",
+          "lines": [
+            "✓ 0 GOLD",
+            "COUNTED"
+          ],
+          "ok": true,
+          "check": "zeroCounted",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "tom",
+      "text": "Write is None, not == None. For an empty list, if not items: is fine.",
+      "say": "Write is None, not equals-equals None. [beat] For an empty list, if not items is fine."
+    },
+    {
+      "who": "tom",
+      "text": "Dunder Quest. Learn Python on a very silly grail quest. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

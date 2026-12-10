@@ -1,0 +1,469 @@
+{
+  "title": "Rust E0597: borrowed value does not live long enough",
+  "game": "curb",
+  "url": "dunderquest.com/curb",
+  "youtube": {
+    "title": "Rust E0597: borrowed value does not live long enough #rust",
+    "description": "Rust's E0597, borrowed value does not live long enough, in under a minute. A reference can't outlive the thing it borrows: here chair is a String made inside a block, seat borrows it, the block ends and chair is dropped, and then seat is used. The error is about that later use: use seat inside the block and it compiles. To use it after, own the value (move the String into seat), or keep the owner alive as long as the reference.\n\nThe error:\nfn main() {\n    let seat;\n    {\n        let chair = String::from(\"Gil's\");\n        seat = &chair;\n    }\n    println!(\"{seat}\");\n}\nerror[E0597]: `chair` does not live long enough\n\nThe fix, take ownership instead of borrowing:\nfn main() {\n    let seat;\n    {\n        let chair = String::from(\"Gil's\");\n        seat = chair;\n    }\n    println!(\"{seat}\");\n}\n\nIt prints: Gil's\n\nOr keep the owner alive as long as the borrow:\nfn main() {\n    let chair = String::from(\"Gil's\");\n    let seat = &chair;\n    println!(\"{seat}\");\n}\n\nEvery plan in the game is real Rust, checked by the real rustc: learn Rust one petty dispute at a time at https://dunderquest.com/curb/ (free, in your browser, no sign-up). #rustlang",
+    "tags": [
+      "rust E0597",
+      "borrowed value does not live long enough",
+      "does not live long enough",
+      "dropped here while still borrowed",
+      "rust lifetimes",
+      "rust dangling reference",
+      "rust borrow checker",
+      "borrow checker error",
+      "rust ownership",
+      "rust borrowing",
+      "learn rust",
+      "rust tutorial",
+      "rustlang",
+      "Curb Your Oxidation",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Curb Your Oxidation"
+    ],
+    "video": "TyC8zYyZEpQ",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "error[E0597]: `chair` does not live long enough",
+      "code": [
+        "fn main() {",
+        "    let seat;",
+        "    {",
+        "        let chair = String::from(\"Gil's\");",
+        "        seat = &chair;",
+        "    }",
+        "    println!(\"{seat}\");",
+        "}"
+      ]
+    },
+    {
+      "label": "The fix: own the value (move the String) instead of borrowing it",
+      "code": [
+        "fn main() {",
+        "    let seat;",
+        "    {",
+        "        let chair = String::from(\"Gil's\");",
+        "        seat = chair;",
+        "    }",
+        "    println!(\"{seat}\");",
+        "}"
+      ]
+    },
+    {
+      "label": "Or keep the owner alive as long as the borrow",
+      "code": [
+        "fn main() {",
+        "    let chair = String::from(\"Gil's\");",
+        "    let seat = &chair;",
+        "    println!(\"{seat}\");",
+        "}"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.15,
+  "tagline": "Learn Rust, one petty dispute at a time. Free, in your browser.",
+  "background": "games/curb/assets/backgrounds/lawn.png",
+  "endBackground": "games/curb/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/curb/assets/audio/music_scene.ogg",
+    "gain_db": -22
+  },
+  "sfx": "games/curb/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/curb/assets/audio/bump.wav",
+    "type": "games/curb/assets/audio/bump.wav",
+    "move": "games/curb/assets/audio/bump.wav",
+    "applause": "games/curb/assets/audio/goal.wav",
+    "buzz": "games/curb/assets/audio/scratch.wav",
+    "sting": "games/curb/assets/audio/sting.wav",
+    "card": "games/curb/assets/audio/bump.wav"
+  },
+  "sfxGain": {
+    "type": -16,
+    "move": -12,
+    "stamp": -12,
+    "buzz": -6,
+    "applause": -9,
+    "sting": -7,
+    "card": -14
+  },
+  "hook": {
+    "small": "RUST ERROR E0597",
+    "big": [
+      "BORROWED VALUE",
+      "DOES NOT LIVE"
+    ],
+    "rest": "long enough"
+  },
+  "endCard": {
+    "name": [
+      "CURB YOUR",
+      "OXIDATION"
+    ],
+    "scenes": 10
+  },
+  "rust": {
+    "file": "seat.rs",
+    "preset": [
+      0,
+      7
+    ],
+    "programs": {
+      "broken": {
+        "lines": [
+          "fn main() {",
+          "    let seat;",
+          "    {",
+          "        let chair = String::from(\"Gil's\");",
+          "        seat = &chair;",
+          "    }",
+          "    println!(\"{seat}\");",
+          "}"
+        ],
+        "code": "E0597",
+        "message": "`chair` does not live long enough",
+        "arrow": 5,
+        "stop": 7,
+        "labels": [
+          "borrowed value does not live long enough",
+          "`chair` dropped here while still borrowed",
+          "borrow later used here"
+        ],
+        "shown": [
+          {
+            "text": "error[E0597]: `chair` does not live long enough",
+            "kind": "hdr"
+          },
+          {
+            "text": " --> seat.rs:5:16",
+            "kind": "at"
+          },
+          {
+            "text": "5 |         seat = &chair;",
+            "kind": "src"
+          },
+          {
+            "text": "  |                ^^^^^^",
+            "kind": "carets"
+          },
+          {
+            "text": "borrowed value does not live long enough",
+            "kind": "label"
+          },
+          {
+            "text": "6 |     }",
+            "kind": "src"
+          },
+          {
+            "text": "  |     -",
+            "kind": "carets"
+          },
+          {
+            "text": "`chair` dropped here while still borrowed",
+            "kind": "label"
+          },
+          {
+            "text": "7 |     println!(\"{seat}\");",
+            "kind": "src"
+          },
+          {
+            "text": "  |                ----",
+            "kind": "carets"
+          },
+          {
+            "text": "borrow later used here",
+            "kind": "label"
+          }
+        ]
+      },
+      "fixed": {
+        "lines": [
+          "fn main() {",
+          "    let seat;",
+          "    {",
+          "        let chair = String::from(\"Gil's\");",
+          "        seat = chair;",
+          "    }",
+          "    println!(\"{seat}\");",
+          "}"
+        ],
+        "stdout": [
+          "Gil's"
+        ]
+      }
+    },
+    "alt": {
+      "lines": [
+        "fn main() {",
+        "    let chair = String::from(\"Gil's\");",
+        "    let seat = &chair;",
+        "    println!(\"{seat}\");",
+        "}"
+      ],
+      "stdout": [
+        "Gil's"
+      ]
+    }
+  },
+  "cast": {
+    "barry": {
+      "name": "Barry Danvers",
+      "sprite": "games/curb/assets/sprites/barry.png",
+      "face": "games/curb/assets/sprites/barry_face.png",
+      "voice": "eric"
+    },
+    "sharon": {
+      "name": "Sharon Greene",
+      "sprite": "games/curb/assets/sprites/sharon.png",
+      "face": "games/curb/assets/sprites/sharon_face.png",
+      "voice": "jessica"
+    },
+    "gil": {
+      "name": "Gil Greene",
+      "sprite": "games/curb/assets/sprites/gil.png",
+      "face": "games/curb/assets/sprites/gil_face.png"
+    }
+  },
+  "beats": [
+    {
+      "who": "barry",
+      "text": "Gil's barbecue. I'm saving myself a seat.",
+      "say": "[smugly] Gil's barbecue. I'm saving myself a seat.",
+      "do": [
+        {
+          "at": "end-0.6",
+          "kind": "type",
+          "line": 1,
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "Gil lends me a chair. My `seat` borrows it.",
+      "say": "Gil lends me a chair. My seat borrows it.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "walk",
+          "who": "gil",
+          "dur": 1.2
+        },
+        {
+          "at": 0.6,
+          "kind": "type",
+          "line": 2,
+          "sfx": "type"
+        },
+        {
+          "at": 1.3,
+          "kind": "type",
+          "line": 3,
+          "sfx": "type"
+        },
+        {
+          "at": "end-0.5",
+          "kind": "type",
+          "line": 4,
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "Party's over. Then I sit down.",
+      "say": "[briskly] Party's over. Then I sit down.",
+      "do": [
+        {
+          "at": 0.5,
+          "kind": "type",
+          "line": 5,
+          "sfx": "type"
+        },
+        {
+          "at": "end-0.4",
+          "kind": "type",
+          "line": 6,
+          "sfx": "type"
+        },
+        {
+          "at": "end+0.15",
+          "kind": "rehearse",
+          "line": 5
+        },
+        {
+          "at": "end+0.45",
+          "kind": "rehearse",
+          "line": 6
+        },
+        {
+          "at": "end+0.45",
+          "kind": "walk",
+          "who": "gil",
+          "dur": 0.6,
+          "out": true
+        },
+        {
+          "at": "end+0.85",
+          "kind": "rehearse",
+          "line": 7
+        },
+        {
+          "at": "end+1.15",
+          "kind": "interrupt"
+        },
+        {
+          "at": "end+1.15",
+          "stamp": "WON'T COMPILE",
+          "ok": false,
+          "check": "compiles"
+        }
+      ],
+      "hold": 1.6
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "`E0597`! That chair does not live long enough!",
+      "say": "[shouting] E, oh five nine seven! That chair does NOT live long enough!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "point",
+          "row": 0
+        }
+      ]
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "You borrow Gil's chair here.",
+      "say": "You borrow Gil's chair HERE.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "point",
+          "row": 2
+        }
+      ]
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "The party ends HERE. The chair goes back. Dropped!",
+      "say": "[exasperated] The party ends HERE. The chair goes back. Dropped!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "point",
+          "row": 5
+        }
+      ]
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "And HERE you sit on it. It's gone!",
+      "say": "And HERE you sit on it. It's GONE!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "point",
+          "row": 8
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "So I can't borrow a chair.",
+      "say": "[slowly, suspicious] So I can't... borrow a chair.",
+      "hold": 0.4
+    },
+    {
+      "who": "sharon",
+      "text": "At the party? Fine. To sit after, you own it. Take the chair!",
+      "say": "[firmly] At the party? Fine. To sit after, you OWN it. Take the chair!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "close"
+        },
+        {
+          "at": "end-0.9",
+          "kind": "program",
+          "name": "fixed",
+          "sfx": "move"
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "sharon",
+      "text": "No `&`. The `String` moves into your `seat`. It lives as long as you need.",
+      "say": "[patiently] No ampersand. The String moves into your seat. It lives as long as you need.",
+      "do": [
+        {
+          "at": 0.4,
+          "kind": "mark",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "Gil's chair. Mine now.",
+      "say": "[pleased] Gil's chair. [beat] Mine now.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "print",
+          "line": 0
+        },
+        {
+          "at": "end+0.1",
+          "stamp": "IT COMPILES",
+          "ok": true,
+          "check": "runs",
+          "holds": true
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "He lent it. He knew the risks.",
+      "say": "[squinting, deadpan] He lent it. He knew the risks.",
+      "do": [
+        {
+          "at": "end+0.1",
+          "kind": "freeze",
+          "sfx": "sting",
+          "sfxAt": 0.35
+        }
+      ],
+      "hold": 1.6
+    },
+    {
+      "who": "sharon",
+      "text": "Curb Your Oxidation. Ten scenes of real Rust. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true,
+          "sfx": "card"
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

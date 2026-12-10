@@ -1,0 +1,438 @@
+{
+  "title": "git pull: your local changes would be overwritten? Use git stash",
+  "game": "prince",
+  "url": "dunderquest.com/prince",
+  "youtube": {
+    "title": "git pull: local changes would be overwritten? Use git stash #git",
+    "description": "git pull says \"error: Your local changes to the following files would be overwritten by merge\" and stops with \"Aborting\"? Someone pushed a change to a file you've edited but not committed, so git won't merge over your edit, even when the two changes are on different lines. Put your edit aside, pull, then put it back:\n\ngit stash\ngit pull\ngit stash pop\n\ngit stash pop reapplies your edit on top of what you pulled and drops the stash, so both changes are there. If you both changed the same line, pop stops with a conflict instead, and the stash is kept. git pull --autostash does all three in one go.\n\nLearn Git with a dagger that only rewinds to a commit, in a palace where every torch and door is a file in a real Git repo: https://dunderquest.com/prince/ (free, in your browser, no sign-up).",
+    "tags": [
+      "git pull your local changes would be overwritten by merge",
+      "git stash",
+      "git stash pop",
+      "git pull error",
+      "please commit your changes or stash them before you merge",
+      "git pull aborting",
+      "git pull autostash",
+      "git pull with uncommitted changes",
+      "git stash before pull",
+      "learn git",
+      "git tutorial",
+      "Prince of Versions",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Prince of Versions"
+    ],
+    "video": "SKcxULVOhTQ",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "The trap: a pull over an edit you haven't committed",
+      "code": [
+        "git pull",
+        "# error: Your local changes to the following files would be overwritten by merge:",
+        "#     hall.txt",
+        "# Please commit your changes or stash them before you merge.",
+        "# Aborting"
+      ]
+    },
+    {
+      "label": "The fix: put your edit aside, pull, put it back",
+      "code": [
+        "git stash",
+        "git pull",
+        "git stash pop"
+      ]
+    },
+    {
+      "label": "Or all three in one go",
+      "code": [
+        "git pull --autostash"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn Git with a dagger that only rewinds to a commit. Free, in your browser.",
+  "background": "games/prince/assets/backgrounds/hall.png",
+  "endBackground": "games/prince/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/prince/assets/audio/music_room.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/prince/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/prince/assets/audio/lever.wav",
+    "buzz": "games/prince/assets/audio/error.wav",
+    "win": "games/prince/assets/audio/clear.wav",
+    "sting": "games/prince/assets/audio/commit.wav",
+    "applause": "games/prince/assets/audio/gate.wav"
+  },
+  "cast": {
+    "prince": {
+      "name": "The Prince",
+      "sprite": "games/prince/assets/sprites/prince.png",
+      "voice": "harry",
+      "face": [
+        21,
+        2,
+        21,
+        21
+      ]
+    },
+    "princess": {
+      "name": "Princess Shirin",
+      "sprite": "games/prince/assets/sprites/princess.png",
+      "voice": "lily",
+      "face": [
+        12,
+        4,
+        24,
+        24
+      ]
+    },
+    "vizier": {
+      "name": "Grand Vizier Rebasir",
+      "sprite": "games/prince/assets/sprites/vizier.png",
+      "voice": "callum",
+      "face": [
+        10,
+        0,
+        28,
+        28
+      ]
+    },
+    "narrator": {
+      "name": "Prince of Versions",
+      "sprite": "games/prince/assets/sprites/prince.png",
+      "voice": "george",
+      "face": [
+        1109,
+        2,
+        21,
+        21
+      ]
+    }
+  },
+  "git": {
+    "date": "1796900400 +0000",
+    "authors": {
+      "prince": [
+        "The Prince",
+        "prince@palace.example"
+      ],
+      "princess": [
+        "Princess Shirin",
+        "shirin@palace.example"
+      ]
+    },
+    "setup": [
+      {
+        "who": "prince",
+        "files": {
+          "hall.txt": [
+            "torch: out",
+            "rug: red",
+            "gate: shut"
+          ]
+        },
+        "commit": "Build the hall",
+        "date": "1796893200 +0000"
+      },
+      {
+        "who": "princess",
+        "files": {
+          "hall.txt": [
+            "torch: lit",
+            "rug: red",
+            "gate: shut"
+          ]
+        },
+        "commit": "Light the torch",
+        "date": "1796896800 +0000"
+      }
+    ],
+    "steps": [
+      {
+        "start": true,
+        "files": {
+          "hall.txt": [
+            "torch: out",
+            "rug: red",
+            "gate: open"
+          ]
+        },
+        "exit": 0,
+        "out": [],
+        "hall": [
+          "torch: out",
+          "rug: red",
+          "gate: open"
+        ],
+        "head": "dd030a5",
+        "stash": [],
+        "committed": [
+          "torch: out",
+          "rug: red",
+          "gate: shut"
+        ]
+      },
+      {
+        "cmd": "git pull",
+        "exit": 1,
+        "out": [
+          "From ../ledger",
+          "   dd030a5..bc33314  main       -> origin/main",
+          "Updating dd030a5..bc33314",
+          "error: Your local changes to the following files would be overwritten by merge:",
+          "\thall.txt",
+          "Please commit your changes or stash them before you merge.",
+          "Aborting"
+        ],
+        "hall": [
+          "torch: out",
+          "rug: red",
+          "gate: open"
+        ],
+        "head": "dd030a5",
+        "stash": [],
+        "committed": [
+          "torch: out",
+          "rug: red",
+          "gate: shut"
+        ]
+      },
+      {
+        "cmd": "git stash",
+        "exit": 0,
+        "out": [
+          "Saved working directory and index state WIP on main: dd030a5 Build the hall"
+        ],
+        "hall": [
+          "torch: out",
+          "rug: red",
+          "gate: shut"
+        ],
+        "head": "dd030a5",
+        "stash": [
+          "stash@{0}: WIP on main: dd030a5 Build the hall"
+        ],
+        "committed": [
+          "torch: out",
+          "rug: red",
+          "gate: shut"
+        ]
+      },
+      {
+        "cmd": "git pull",
+        "exit": 0,
+        "out": [
+          "Updating dd030a5..bc33314",
+          "Fast-forward",
+          " hall.txt | 2 +-",
+          " 1 file changed, 1 insertion(+), 1 deletion(-)"
+        ],
+        "hall": [
+          "torch: lit",
+          "rug: red",
+          "gate: shut"
+        ],
+        "head": "bc33314",
+        "stash": [
+          "stash@{0}: WIP on main: dd030a5 Build the hall"
+        ],
+        "committed": [
+          "torch: lit",
+          "rug: red",
+          "gate: shut"
+        ]
+      },
+      {
+        "cmd": "git stash pop",
+        "exit": 0,
+        "out": [
+          "Auto-merging hall.txt",
+          "On branch main",
+          "Your branch is up to date with 'origin/main'.",
+          "",
+          "Changes not staged for commit:",
+          "  (use \"git add <file>...\" to update what will be committed)",
+          "  (use \"git restore <file>...\" to discard changes in working directory)",
+          "\tmodified:   hall.txt",
+          "",
+          "no changes added to commit (use \"git add\" and/or \"git commit -a\")",
+          "Dropped refs/stash@{0} (e19dd9bfd1f09f9e35b3534393fa6e2ab98e1f43)"
+        ],
+        "hall": [
+          "torch: lit",
+          "rug: red",
+          "gate: open"
+        ],
+        "head": "bc33314",
+        "stash": [],
+        "committed": [
+          "torch: lit",
+          "rug: red",
+          "gate: shut"
+        ]
+      }
+    ]
+  },
+  "beats": [
+    {
+      "who": "princess",
+      "text": "I lit the torch and pushed it. Pull it down!",
+      "say": "[cheerful] I lit the torch and pushed it. Pull it down!"
+    },
+    {
+      "who": "prince",
+      "text": "git pull",
+      "say": "Git pull.",
+      "do": [
+        {
+          "at": 0.05,
+          "kind": "run",
+          "step": 1,
+          "type": 0.5,
+          "sfx": "draw",
+          "sfxAt": 0.55
+        },
+        {
+          "at": "end+0.1",
+          "kind": "mark",
+          "line": 3,
+          "sfx": "buzz"
+        },
+        {
+          "at": "end+0.3",
+          "stamp": "PULL REFUSED",
+          "ok": false,
+          "check": "both",
+          "x": 680,
+          "y": 1240,
+          "size": 42,
+          "tilt": -4
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "prince",
+      "text": "Aborting? I only opened the gate!",
+      "say": "[indignant] Aborting?! I only opened the gate!"
+    },
+    {
+      "who": "vizier",
+      "text": "Refused! Your gate or her torch, Prince. Choose!",
+      "say": "[gleefully] Refused! Your gate, or her torch, Prince. Choose!"
+    },
+    {
+      "who": "princess",
+      "text": "My push changed hall.txt too, and git won't overwrite your edit.",
+      "say": "My push changed hall dot T X T too, and git won't overwrite your edit."
+    },
+    {
+      "who": "princess",
+      "text": "So stash it, pull, then pop it back.",
+      "say": "So stash it, pull, then pop it back."
+    },
+    {
+      "who": "prince",
+      "text": "git stash",
+      "say": "Git stash.",
+      "do": [
+        {
+          "at": 0.05,
+          "kind": "run",
+          "step": 2,
+          "type": 0.6,
+          "sfx": "gate",
+          "sfxAt": 0.65
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "prince",
+      "text": "Wait, my gate shut!",
+      "say": "[alarmed] Wait, my gate shut!"
+    },
+    {
+      "who": "princess",
+      "text": "It's safe in the stash. Now pull.",
+      "say": "It's safe in the stash. Now pull."
+    },
+    {
+      "who": "prince",
+      "text": "git pull",
+      "say": "Git pull.",
+      "do": [
+        {
+          "at": 0.05,
+          "kind": "run",
+          "step": 3,
+          "type": 0.5,
+          "sfx": "torch",
+          "sfxAt": 0.55
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "prince",
+      "text": "git stash pop",
+      "say": "Git stash pop.",
+      "do": [
+        {
+          "at": 0.05,
+          "kind": "run",
+          "step": 4,
+          "type": 0.8,
+          "sfx": "gate",
+          "sfxAt": 0.85
+        },
+        {
+          "at": "end+0.3",
+          "stamp": "BOTH CHANGES",
+          "ok": true,
+          "holds": true,
+          "check": "both",
+          "sfx": "win",
+          "x": 680,
+          "y": 1240,
+          "size": 42,
+          "tilt": -3
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "princess",
+      "text": "Torch lit, gate open. Pop puts your edit back and drops the stash.",
+      "say": "Torch lit, gate open. Pop puts your edit back, and drops the stash."
+    },
+    {
+      "who": "vizier",
+      "text": "Change the same line, though, and pop stops with a conflict.",
+      "say": "[slyly] Change the same line, though, and pop stops with a conflict."
+    },
+    {
+      "who": "princess",
+      "text": "Or let git pull --autostash do all three.",
+      "say": "Or let git pull, dash dash autostash, do all three."
+    },
+    {
+      "who": "narrator",
+      "text": "Prince of Versions. Learn Git with a dagger that only rewinds to a commit. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.6
+    }
+  ]
+}

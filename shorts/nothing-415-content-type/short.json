@@ -1,0 +1,312 @@
+{
+  "title": "415 Unsupported Media Type? Set Content-Type",
+  "game": "nothing",
+  "url": "dunderquest.com/nothing",
+  "youtube": {
+    "title": "415 Unsupported Media Type? Set Content-Type #http #javascript",
+    "description": "Your JSON body is fine, but the request never said it was JSON. With fetch, a string body (JSON.stringify) goes out labelled Content-Type: text/plain;charset=UTF-8 (in a browser and in Node), so a server that only takes JSON answers 415 Unsupported Media Type. Add the header and the same body goes through: 201 Created. If you do say application/json and the body isn't JSON, that's a 400 Bad Request instead.\n\nfetch(\"/orders\", { method: \"POST\", body: JSON.stringify(order) }) → Content-Type: text/plain;charset=UTF-8 → HTTP/1.1 415 Unsupported Media Type\nfetch(\"/orders\", { method: \"POST\", headers: { \"Content-Type\": \"application/json\" }, body: JSON.stringify(order) }) → Content-Type: application/json → HTTP/1.1 201 Created, Location: /orders/31\n\n(Bun's fetch sends no Content-Type at all for a string body; the counter answers 415 to that too.)\n\nEvery answer in the game comes from a real HTTP server: learn HTTP and REST one counter at a time at https://dunderquest.com/nothing/ (free, in your browser, no sign-up).",
+    "tags": [
+      "415 unsupported media type",
+      "fetch post json 415",
+      "content-type application/json",
+      "fetch post json",
+      "http 415",
+      "content-type header",
+      "text/plain charset utf-8",
+      "fetch api",
+      "rest api",
+      "http status codes",
+      "learn http",
+      "web development",
+      "A Game About Nothing",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "A Game About Nothing"
+    ],
+    "video": "neBvOXyWfa0",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "No Content-Type: fetch sends text/plain, 415",
+      "code": [
+        "await fetch(\"/orders\", {",
+        "  method: \"POST\",",
+        "  body: JSON.stringify(order),",
+        "});",
+        "",
+        "Content-Type: text/plain;charset=UTF-8",
+        "",
+        "HTTP/1.1 415 Unsupported Media Type"
+      ]
+    },
+    {
+      "label": "Say it's JSON: 201",
+      "code": [
+        "await fetch(\"/orders\", {",
+        "  method: \"POST\",",
+        "  headers: {",
+        "    \"Content-Type\": \"application/json\",",
+        "  },",
+        "  body: JSON.stringify(order),",
+        "});",
+        "",
+        "Content-Type: application/json",
+        "",
+        "HTTP/1.1 201 Created",
+        "Location: /orders/31"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn HTTP one counter at a time. Free, in your browser.",
+  "background": "games/nothing/assets/backgrounds/counter.png",
+  "stageBackground": "games/nothing/assets/backgrounds/club.png",
+  "endBackground": "games/nothing/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/nothing/assets/audio/music_garage.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/nothing/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/nothing/assets/audio/card.wav",
+    "sting": "games/nothing/assets/audio/sting_4.ogg"
+  },
+  "cast": {
+    "stu": {
+      "name": "Stu Lerner",
+      "sprite": "games/nothing/assets/sprites/stu.png",
+      "voice": "chris"
+    },
+    "lenny": {
+      "name": "Lenny Kaplan",
+      "sprite": "games/nothing/assets/sprites/lenny.png",
+      "voice": "liam"
+    },
+    "kasimir": {
+      "name": "Kasimir",
+      "sprite": "games/nothing/assets/sprites/kasimir.png",
+      "voice": "adam"
+    }
+  },
+  "counter": "broth",
+  "host": "broth.example",
+  "place": "the broth counter",
+  "collection": "/orders",
+  "data": {
+    "broths": [
+      "mulligatawny",
+      "lobster bisque",
+      "split pea",
+      "turkey chili"
+    ],
+    "orders": [
+      {
+        "id": 30,
+        "broth": "turkey chili",
+        "size": "bowl"
+      }
+    ]
+  },
+  "versions": {},
+  "order": {
+    "broth": "split pea",
+    "size": "cup"
+  },
+  "code": [
+    "await fetch(\"/orders\", {",
+    "  method: \"POST\",",
+    "  body: JSON.stringify(order),",
+    "});"
+  ],
+  "claims": [
+    {
+      "why": "Stu: 400 is when you say JSON and it isn't",
+      "code": [
+        "await fetch(\"/orders\", {",
+        "  method: \"POST\",",
+        "  headers: {",
+        "    \"Content-Type\": \"application/json\",",
+        "  },",
+        "  body: \"split pea, a cup\",",
+        "});"
+      ],
+      "response": [
+        "HTTP/1.1 400 Bad Request",
+        "Content-Type: application/json",
+        "",
+        "{\"error\":\"Next!\"}"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "who": "stu",
+      "stage": true,
+      "text": "415, Unsupported Media Type. Your JSON was fine. The label wasn't.",
+      "say": "[dry, wry] Four fifteen. Unsupported Media Type. [beat] Your JSON was fine. The label wasn't."
+    },
+    {
+      "who": "lenny",
+      "text": "Split pea, a cup. In JSON, like he wants. Send!",
+      "say": "[eager, fast] Split pea, a cup. In JSON, like he wants. Send!",
+      "do": [
+        {
+          "at": "end",
+          "kind": "send",
+          "sfx": "roll",
+          "code": [
+            "await fetch(\"/orders\", {",
+            "  method: \"POST\",",
+            "  body: JSON.stringify(order),",
+            "});"
+          ],
+          "got": [
+            "POST /orders HTTP/1.1",
+            "Content-Type: text/plain;charset=UTF-8",
+            "{\"broth\":\"split pea\",\"size\":\"cup\"}"
+          ],
+          "response": [
+            "HTTP/1.1 415 Unsupported Media Type",
+            "Content-Type: application/json",
+            "",
+            "{\"error\":\"Next!\"}"
+          ]
+        }
+      ],
+      "hold": 0.6
+    },
+    {
+      "who": "kasimir",
+      "text": "Next!",
+      "say": "[curt, stern] Next!",
+      "do": [
+        {
+          "at": "end+0.2",
+          "stamp": "415 · NEXT!",
+          "ok": true,
+          "tone": "bad",
+          "check": "unsupported",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 1.4
+    },
+    {
+      "who": "lenny",
+      "text": "But it IS JSON! Look at it!",
+      "say": "[panicking] But it IS JSON! Look at it!",
+      "do": [
+        {
+          "at": 0.5,
+          "kind": "hl",
+          "panel": "got",
+          "line": "{"
+        }
+      ]
+    },
+    {
+      "who": "stu",
+      "stage": true,
+      "text": "Read the label. You never said JSON, so fetch wrote one for you: text/plain.",
+      "say": "[patient] Read the label. [beat] You never said JSON, so fetch wrote one for you: text, slash, plain.",
+      "do": [
+        {
+          "at": "end-2.2",
+          "kind": "hl",
+          "panel": "got",
+          "line": "Content-Type:"
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "stu",
+      "text": "Say it. Content-Type: application/json. Same body.",
+      "say": "[dry] Say it. [beat] Content type: application slash JSON. Same body.",
+      "do": [
+        {
+          "at": 0.8,
+          "kind": "code",
+          "op": "insert",
+          "after": "  method: \"POST\",",
+          "lines": [
+            "  headers: {",
+            "    \"Content-Type\": \"application/json\",",
+            "  },"
+          ],
+          "sfx": "card"
+        },
+        {
+          "at": "end+0.2",
+          "kind": "send",
+          "sfx": "roll",
+          "code": [
+            "await fetch(\"/orders\", {",
+            "  method: \"POST\",",
+            "  headers: {",
+            "    \"Content-Type\": \"application/json\",",
+            "  },",
+            "  body: JSON.stringify(order),",
+            "});"
+          ],
+          "got": [
+            "POST /orders HTTP/1.1",
+            "Content-Type: application/json",
+            "{\"broth\":\"split pea\",\"size\":\"cup\"}"
+          ],
+          "response": [
+            "HTTP/1.1 201 Created",
+            "Content-Type: application/json",
+            "Location: /orders/31",
+            "",
+            "{\"id\":31,\"broth\":\"split pea\",\"size\":\"cup\"}"
+          ]
+        }
+      ],
+      "hold": 0.6
+    },
+    {
+      "who": "kasimir",
+      "text": "Good. Next!",
+      "say": "[grudgingly] Good. [barking] Next!",
+      "do": [
+        {
+          "at": "end+0.2",
+          "stamp": "201 CREATED",
+          "ok": true,
+          "tone": "good",
+          "check": "created",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.3
+    },
+    {
+      "who": "lenny",
+      "text": "201! He took it! Same soup, new label!",
+      "say": "[whispering, thrilled] Two oh one! He took it! Same soup, new label!"
+    },
+    {
+      "who": "stu",
+      "stage": true,
+      "text": "415: you never said it's JSON. 400: you said so, and it wasn't.",
+      "say": "Four fifteen: you never said it's JSON. [beat] Four hundred: you said so, [deadpan] and it wasn't."
+    },
+    {
+      "who": "stu",
+      "text": "A Game About Nothing. HTTP, one counter at a time. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

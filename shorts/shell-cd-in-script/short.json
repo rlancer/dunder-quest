@@ -1,0 +1,202 @@
+{
+  "title": "cd in a bash script doesn't change your directory: why, and source",
+  "game": "shell",
+  "url": "dunderquest.com/shell",
+  "youtube": {
+    "title": "cd in a bash script doesn't change directory? Here's why #bash",
+    "description": "Your script does cd walk-in, it runs, and afterwards you're still where you were. Inside the script the cd worked: ls in the script lists the walk-in. But ./go.sh runs in a new bash process, a child, and a child can't change its parent's working directory. When the script ends, the child is gone, and your shell never moved. Same with bash go.sh.\n\nThe fix: source go.sh (or . go.sh) runs the script in your own shell, so its cd moves you. One caution: sourced, the script's variables stay in your shell, and an exit in it closes your shell.\n\ngo.sh:\n#!/bin/bash\ncd walk-in\nls\n\nLearn the Unix shell in a restaurant kitchen, where every station is a command and the pass is a pipe: https://dunderquest.com/shell/ (free, in your browser, no sign-up).",
+    "tags": [
+      "cd in bash script not working",
+      "bash script change directory",
+      "cd in shell script",
+      "bash source vs execute",
+      "source vs ./script",
+      "bash source command",
+      "child process working directory",
+      "shell script cd not working",
+      "linux command line",
+      "bash",
+      "learn bash",
+      "terminal for beginners",
+      "Yes, Shell!",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Yes, Shell!"
+    ],
+    "video": "ohnt43rm9Vk",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "The script (made executable with chmod +x go.sh)",
+      "code": [
+        "#!/bin/bash",
+        "cd walk-in",
+        "ls"
+      ]
+    },
+    {
+      "label": "Not this: ./go.sh runs in a child bash; its cd ends with it, and you stay put",
+      "code": [
+        "~ $ ./go.sh",
+        "fish",
+        "~ $ cat fish",
+        "cat: fish: No such file or directory"
+      ]
+    },
+    {
+      "label": "source runs it in your own shell, so the cd moves you (. go.sh is the same)",
+      "code": [
+        "~ $ source go.sh",
+        "fish",
+        "~/walk-in $ cat fish",
+        "2 cod fillets"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn the Unix shell in a restaurant kitchen. Free, in your browser.",
+  "background": "games/shell/assets/backgrounds/kitchen.png",
+  "endBackground": "games/shell/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/shell/assets/audio/music_service.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/shell/assets/audio",
+  "sfxFiles": {
+    "chip": "games/shell/assets/audio/chip.wav",
+    "printer": "games/shell/assets/audio/printer.wav",
+    "page": "games/shell/assets/audio/page.wav",
+    "miss": "games/shell/assets/audio/miss.wav",
+    "stamp": "games/shell/assets/audio/plate.wav",
+    "buzz": "games/shell/assets/audio/buzz.wav",
+    "win": "games/shell/assets/audio/win.wav",
+    "sting": "games/shell/assets/audio/sting.wav"
+  },
+  "sfxGain": {
+    "printer": -14,
+    "chip": -10
+  },
+  "cast": {
+    "awk": { "name": "Uncle Awk", "sprite": "games/shell/assets/sprites/awk.png", "voice": "bill" },
+    "chef": { "name": "Chef Bourne", "sprite": "games/shell/assets/sprites/chef.png", "voice": "will" },
+    "shell": { "name": "Shell", "sprite": "games/shell/assets/sprites/shell.png", "voice": "matilda" },
+    "dev": { "name": "Dev Null", "sprite": "games/shell/assets/sprites/dev.png", "voice": "roger" },
+    "narrator": { "name": "", "sprite": "games/shell/assets/sprites/chef.png", "voice": "brian" }
+  },
+  "codeWords": ["./go.sh", "go.sh", "cd", "source", "bash", "exit", "~", "ls"],
+  "ps1": "\\w $ ",
+  "files": {
+    "go.sh": ["#!/bin/bash", "cd walk-in", "ls"],
+    "walk-in/fish": ["2 cod fillets"]
+  },
+  "executable": ["go.sh"],
+  "takes": [
+    {
+      "steps": [
+        { "cmd": "./go.sh", "prompt": "~ $ ", "screen": ["fish"], "status": 0, "child": { "start": "~", "cd": "~/walk-in" } },
+        { "cmd": "cat fish", "prompt": "~ $ ", "screen": ["cat: fish: No such file or directory"], "status": 1, "child": null }
+      ],
+      "after": "~ $ "
+    },
+    {
+      "steps": [
+        { "cmd": "source go.sh", "prompt": "~ $ ", "screen": ["fish"], "status": 0, "child": null },
+        { "cmd": "cat fish", "prompt": "~/walk-in $ ", "screen": ["2 cod fillets"], "status": 0, "child": null }
+      ],
+      "after": "~/walk-in $ "
+    }
+  ],
+  "sameAs": {
+    "bash go.sh": "./go.sh",
+    ". go.sh": "source go.sh"
+  },
+  "exitTrap": {
+    "script": ["cd walk-in", "exit"],
+    "cmd": "source shut.sh",
+    "after": "echo still here"
+  },
+  "beats": [
+    {
+      "who": "awk",
+      "text": "Chef! Get in the walk-in and fetch me the fish!",
+      "say": "[shouting] Chef! Get in the walk-in and fetch me the fish!"
+    },
+    {
+      "who": "chef",
+      "text": "I've got a script for that. ./go.sh does cd walk-in.",
+      "say": "[confident] I've got a script for that. Dot slash go dot S H does C D, walk-in.",
+      "do": [
+        { "at": 0.3, "kind": "type", "take": 0, "step": 0, "dur": 0.7, "sfx": "chip" },
+        { "at": "end+0.1", "kind": "run", "take": 0, "step": 0, "sfx": "printer" },
+        { "at": "end+0.6", "kind": "type", "take": 0, "step": 1, "dur": 0.6, "sfx": "chip" },
+        { "at": "end+1.3", "kind": "run", "take": 0, "step": 1, "sfx": "printer" },
+        { "at": "end+1.5", "kind": "sfx", "sfx": "buzz" }
+      ],
+      "hold": 1.8
+    },
+    {
+      "who": "awk",
+      "text": "It listed the fish! So why is there no such file?!",
+      "say": "[confused, then panicking] It listed the fish! [beat] So why is there no such file?!",
+      "do": [
+        { "at": 0.2, "stamp": "STILL OUT HERE", "ok": false, "check": "moved" }
+      ]
+    },
+    {
+      "who": "shell",
+      "text": "Look at the prompt, Chef: still ~, home. ./go.sh starts a new bash, a child. The child went into the walk-in, listed the fish, and ended.",
+      "say": "[dry] Look at the prompt, Chef: still tilde, home. [beat] Dot slash go starts a new bash: a child. [beat] The child went into the walk-in, listed the fish, and ended.",
+      "do": [
+        { "at": "end-6.4", "kind": "proc", "take": 0, "stage": 1, "sfx": "page" },
+        { "at": "end-3.4", "kind": "proc", "take": 0, "stage": 2, "sfx": "chip" },
+        { "at": "end-0.4", "kind": "proc", "take": 0, "stage": 3, "sfx": "miss" }
+      ],
+      "hold": 0.6
+    },
+    {
+      "who": "dev",
+      "text": "A child can't change its parent's directory. Same with bash go.sh.",
+      "say": "[flat, deadpan] A child can't change its parent's directory. [beat] Same with bash go dot S H."
+    },
+    {
+      "who": "shell",
+      "text": "Take two. source go.sh runs it in your own shell.",
+      "say": "Take two. [beat] Source, go dot S H, runs it in your own shell.",
+      "do": [
+        { "at": 0.1, "kind": "restore", "sfx": "page" },
+        { "at": 0.6, "kind": "type", "take": 1, "step": 0, "dur": 0.8, "sfx": "chip" },
+        { "at": "end+0.1", "kind": "run", "take": 1, "step": 0, "sfx": "printer" },
+        { "at": "end+0.2", "kind": "proc", "take": 1, "stage": 1, "sfx": "chip" },
+        { "at": "end+0.7", "kind": "type", "take": 1, "step": 1, "dur": 0.6, "sfx": "chip" },
+        { "at": "end+1.4", "kind": "run", "take": 1, "step": 1, "sfx": "printer" },
+        { "at": "end+1.8", "stamp": "IN THE WALK-IN", "ok": true, "holds": true, "check": "moved", "sfx": "win" }
+      ],
+      "hold": 2.6
+    },
+    {
+      "who": "chef",
+      "text": "Yes, Shell."
+    },
+    {
+      "who": "dev",
+      "text": "Careful. Sourced, an exit in it closes your own shell.",
+      "say": "[flat, deadpan] Careful. [beat] Sourced, an exit in it closes your own shell."
+    },
+    {
+      "who": "narrator",
+      "text": "Yes, Shell! Learn the shell in a sandwich shop kitchen. Free, in your browser.",
+      "do": [
+        { "at": 0, "end": true }
+      ],
+      "hold": 0.9
+    }
+  ],
+  "endLines": [
+    "source go.sh",
+    ". go.sh"
+  ]
+}
