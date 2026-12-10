@@ -455,6 +455,7 @@ function buildHome(bank: Json, prefix = ""): string {
       <a class="btn" href="${prefix}play/">Play in your browser</a>
       <a class="btn btn-ghost" href="#download">Download for desktop</a>
       <a class="btn btn-ghost" href="#trailer">Watch the trailer</a>
+      ${quizLink("dunder-quest", prefix, "btn btn-ghost")}
     </div>
     ${resumePanel("dunder-quest", "btn btn-small")}
     <p class="fine">Keyboard, gamepad or touch. On a phone, turn it sideways and use the on-screen buttons.</p>
@@ -632,8 +633,17 @@ function buildSplash(posts: Post[], prefix = ""): string {
   const count = (key: GameKey) => `${GAMES[key].levels.length} ${GAMES[key].unit[GAMES[key].levels.length === 1 ? 0 : 1]}`;
   const levels = RELEASED.reduce((n, key) => n + GAMES[key].levels.length, 0);
 
-  const chips = newestFirst.map((key) =>
-    `<li><a href="${gamePage(key, prefix)}" style="--accent:${GAMES[key].accent}">${esc(GAMES[key].lang)}</a></li>`).join("");
+  // The subjects lead to their quizzes, oldest game first, like /quiz/.
+  const quizzes = allQuizzes();
+  const chips = quizzes.map((quiz) =>
+    `<li><a href="${prefix}quiz/${quizSlug(quiz)}/" style="--accent:${GAMES[quiz.game].accent}">${esc(QUIZ_NAMES[quiz.game])}</a></li>`).join("");
+  const shorts = allShorts();
+  // The newest four, one a game, so the band shows four subjects.
+  const picked = shorts.filter((s, i) => shorts.findIndex((t) => t.game === s.game) === i).slice(0, 4);
+  const shortCards = picked.map((s) => `
+    <li style="--accent:${GAMES[s.game].accent}"><a href="${prefix}shorts/#${s.name}">
+      <img src="${prefix}static/img/shorts/${s.name}.png" alt="" width="480" height="270" loading="lazy">
+      <span class="kicker">${esc(topic(s.game))}</span><b>${esc(s.title)}</b></a></li>`).join("");
   // The club's card shows the last few games out, and an empty place for the next.
   const slots = RELEASED.slice(-4).map((key) => `<img src="${gameIcon(key, prefix)}" alt="" width="44" height="44">`).join("");
 
@@ -661,9 +671,14 @@ function buildSplash(posts: Post[], prefix = ""): string {
   <div class="home-pitch">
     <p class="prompt" aria-hidden="true">&gt;&gt;&gt; help(games)</p>
     <h1>${WORDMARK}</h1>
-    <p class="tag">Pixel-art games that teach real programming. Free, in your browser.</p>
-    ${resumePanel("any")}
-    <p class="chips-label" id="chips-h">Pick what you want to learn</p>
+    <p class="tag">Learn real programming, a few minutes at a time. Free, in your browser.</p>
+    <ul class="doors">
+      <li><a href="${prefix}quiz/"><span class="door-kick">${quizzes.length} quizzes</span><b>Test yourself</b><span>Ten questions, three minutes, then share your score.</span></a></li>
+      <li><a href="${prefix}shorts/"><span class="door-kick">${shorts.length} lessons</span><b>Learn in a minute</b><span>The trap first, then the fix, shown working.</span></a></li>
+      <li><a href="#games"><span class="door-kick">${RELEASED.length} games</span><b>Play to learn</b><span>One skill each, start to finish, with a story.</span></a></li>
+    </ul>
+    ${resumePanel("any", "btn btn-small")}
+    <p class="chips-label" id="chips-h">Take a quiz on</p>
     <ul class="chips" aria-labelledby="chips-h">${chips}</ul>
   </div>
   <aside class="club-card" id="club" aria-labelledby="club-h">
@@ -677,6 +692,15 @@ function buildSplash(posts: Post[], prefix = ""): string {
 </section>
 
 ${cast.top}
+<section class="section home-shorts" aria-labelledby="shorts-h">
+  <p class="kicker">One-minute lessons</p>
+  <h2 id="shorts-h">Learn something in a minute</h2>
+  <p class="lede">Short videos, each about one thing people search for, acted by the characters of our games: the trap first, then the fix, shown working. Every one has its code and every word that's said on <a href="${prefix}shorts/">our page of lessons</a>.</p>
+  <ul class="shorts-home">${shortCards}
+  </ul>
+  <div class="cta"><a class="btn btn-small" href="${prefix}shorts/">Every lesson</a><a class="btn btn-small btn-ghost" href="${prefix}quiz/">Every quiz</a></div>
+</section>
+
 <section class="latest" style="--accent:${def.accent}" aria-labelledby="latest-h">
   <div class="latest-in">
     <div class="latest-copy">
@@ -713,14 +737,6 @@ ${cast.wall}
   <p class="lede">Every level you clear in any game earns XP and puts you on the boards, with no sign-up. Finish a game and you get a certificate with your name on it, ready for LinkedIn.</p>
   <div class="dq-mini" id="dq-mini-board"></div>
   <div class="cta"><a class="btn btn-small" href="${prefix}leaderboards/">Every leaderboard</a><a class="btn btn-small btn-ghost" href="${prefix}me/">Your progress</a></div>
-</section>
-
-<section class="section" aria-labelledby="quiz-h">
-  <p class="kicker">Quizzes</p>
-  <h2 id="quiz-h">How good are you, really?</h2>
-  <p class="lede">Ten questions on each thing the games teach, asked by their characters, and mostly about the traps that catch people out. Every answer was checked by running it. Share your score and see who can beat it.</p>
-  <ul class="chips quiz-chips">${allQuizzes().map((quiz) => `<li><a href="${prefix}quiz/${quizSlug(quiz)}/" style="--accent:${GAMES[quiz.game].accent}">${esc(QUIZ_NAMES[quiz.game])}</a></li>`).join("")}</ul>
-  <div class="cta"><a class="btn btn-small" href="${prefix}quiz/">Every quiz</a></div>
 </section>
 
 <section class="section" aria-labelledby="blog-h">
@@ -1266,6 +1282,12 @@ async function quizPng(quiz: Quiz, score: number | null): Promise<Uint8Array> {
   else p.text("Can you beat it?", 564, 230, t.ink, 2, "right");
   p.text(`dunderquest.com/quiz/${quizSlug(quiz)}/`, 300, 270, t.muted, 1, "center");
   return p.png(2);
+}
+
+/** "Take the Rust quiz", linking to a game's quiz, for its own page ("" if it has none). */
+function quizLink(key: GameKey, prefix: string, cls: string): string {
+  const quiz = allQuizzes().find((q) => q.game === key);
+  return quiz ? `<a class="${cls}" href="${prefix}quiz/${quizSlug(quiz)}/">Take the ${esc(QUIZ_NAMES[key])} quiz${cls.endsWith("-more") ? " →" : ""}</a>` : "";
 }
 
 /** /quiz/'s card: every subject, in the colours of its game. */
@@ -3299,6 +3321,7 @@ function buildFlatmates(prefix: string): string {
     <div class="cta">
       <a class="btn" href="play/">Play in your browser</a>
       <a class="btn btn-ghost" href="#line">See the six stops</a>
+      ${quizLink("flatmates", prefix, "btn btn-ghost")}
     </div>
     ${resumePanel("flatmates", "btn btn-small")}
     <p class="fine">Free, no signup. Keyboard, gamepad or touch.</p>
@@ -3629,6 +3652,7 @@ function buildCurb(prefix: string): string {
     <div class="cta">
       <a class="btn" href="play/">Play in your browser</a>
       <a class="btn btn-ghost" href="#season">See the ten episodes</a>
+      ${quizLink("curb", prefix, "btn btn-ghost")}
     </div>
     ${resumePanel("curb", "btn btn-small")}
     <p class="fine">Free, no signup. Keyboard, gamepad or touch.</p>
@@ -3807,7 +3831,7 @@ function buildPrince(prefix: string): string {
     <p class="pv-kicker">a dunder_quest game · learn Git</p>
     <h1><span>Prince of</span> Versions</h1>
     <p class="pv-lede">The Vizier has the Princess, the hourglass is running, and all you have is a dagger full of sand. It turns back time, but only to a moment you sealed. A seal is a <code>git commit</code>.</p>
-    <p class="pv-actions"><a class="pv-btn" href="play/">Play in your browser</a><a class="pv-more" href="#rooms">The five rooms →</a></p>
+    <p class="pv-actions"><a class="pv-btn" href="play/">Play in your browser</a><a class="pv-more" href="#rooms">The five rooms →</a>${quizLink("prince", prefix, "pv-more")}</p>
     ${resumePanel("prince", "pv-btn pv-btn-small")}
     <p class="pv-fine">Free. Works on a phone held sideways, or with a keyboard or gamepad. Act I is playable now.</p>
   </div>
@@ -3977,7 +4001,7 @@ function buildLieutenant(prefix: string): string {
     <p class="jj-kicker">a dunder_quest game · learn SQL</p>
     <h1><span>Just One More</span> JOIN</h1>
     <p class="jj-lede">He knows who did it inside five minutes. Knowing isn't proof. Proof is one question, asked exactly right, and the department's new machine only takes questions in <code>SQL</code>.</p>
-    <p class="jj-actions"><a class="jj-btn" href="play/">Play in your browser</a><a class="jj-more" href="#cases">The five cases →</a></p>
+    <p class="jj-actions"><a class="jj-btn" href="play/">Play in your browser</a><a class="jj-more" href="#cases">The five cases →</a>${quizLink("lieutenant", prefix, "jj-more")}</p>
     ${resumePanel("lieutenant", "jj-btn jj-btn-small")}
     <p class="jj-fine">Free. Works on a phone held sideways, or with a keyboard or gamepad. No typing: you build each query from chips.</p>
   </div>
@@ -4222,7 +4246,7 @@ function buildGreedy(prefix: string): string {
     <p class="gr-kicker">a dunder_quest game · learn regex</p>
     <h1><span>The Good, the Bad and the</span> Greedy</h1>
     <p class="gr-lede">In Backslash Ridge everybody is named Hobson, which makes wanted posters hell. Nobody shoots anybody here. The law is the wanted poster, and a poster catches exactly what's written on it. Not who you meant. What you wrote.</p>
-    <p class="gr-actions"><a class="gr-btn" href="play/">Play in your browser</a><a class="gr-more" href="#jobs">The five jobs →</a></p>
+    <p class="gr-actions"><a class="gr-btn" href="play/">Play in your browser</a><a class="gr-more" href="#jobs">The five jobs →</a>${quizLink("greedy", prefix, "gr-more")}</p>
     ${resumePanel("greedy", "gr-btn gr-btn-small")}
     <p class="gr-fine">Free. No typing: you build every poster from chips, and a real regex engine reads it.</p>
   </div>
@@ -4425,7 +4449,7 @@ function buildShell(prefix: string): string {
     <p class="ys-kicker">a dunder_quest game · learn the command line</p>
     <h1><span>The Standard Inn presents</span> Yes, Shell!</h1>
     <p class="ys-lede">The Standard Inn ran on shouting for forty years. Then the chef came home with a roll of green tape and a system: every station does one thing, does it well, and passes it down the line. That is also, word for word, how the Unix shell works.</p>
-    <p class="ys-actions"><a class="ys-btn" href="play/">Play in your browser</a><a class="ys-more" href="#shifts">The five shifts →</a></p>
+    <p class="ys-actions"><a class="ys-btn" href="play/">Play in your browser</a><a class="ys-more" href="#shifts">The five shifts →</a>${quizLink("shell", prefix, "ys-more")}</p>
     ${resumePanel("shell", "ys-btn ys-btn-small")}
     <p class="ys-fine">Free. No typing: you build every line from chips, and it runs exactly as written.</p>
   </div>
@@ -4634,7 +4658,7 @@ function buildNothing(prefix: string): string {
     <p class="an-kicker">a dunder_quest game · learn HTTP and REST APIs</p>
     <h1><span>A game about</span> Nothing</h1>
     <p class="an-lede">Four friends, one coffee shop, and five counters in New York that run on rules nobody explains. A diner, a broth stand with a line round the block, a restaurant, the post office and a television network. Every one of them is a web server, and every errand is a request.</p>
-    <p class="an-actions"><a class="an-btn" href="play/">Play in your browser</a><a class="an-more" href="#episodes">The five episodes →</a></p>
+    <p class="an-actions"><a class="an-btn" href="play/">Play in your browser</a><a class="an-more" href="#episodes">The five episodes →</a>${quizLink("nothing", prefix, "an-more")}</p>
     ${resumePanel("nothing", "an-btn an-btn-small")}
     <p class="an-fine">Free. No typing: every request is made from cards, and what's on the slip is exactly what's sent.</p>
   </div>
@@ -4839,7 +4863,7 @@ function buildWho(prefix: string): string {
     <p class="dw-kicker">a dunder_quest game · learn Docker and containers</p>
     <h1>Docker <span>Who</span></h1>
     <p class="dw-lede">Three in the morning at Tilbury Docks. Forty thousand containers on the manifest, and forty thousand and one on the quay. The extra one is blue, it's humming, and the inside doesn't match the outside. The man who lives in it needs a hand with his boxes.</p>
-    <p class="dw-actions"><a class="dw-btn" href="play/">Play in your browser</a><a class="dw-more" href="#episodes">The five episodes →</a></p>
+    <p class="dw-actions"><a class="dw-btn" href="play/">Play in your browser</a><a class="dw-more" href="#episodes">The five episodes →</a>${quizLink("who", prefix, "dw-more")}</p>
     ${resumePanel("who", "dw-btn dw-btn-small")}
     <p class="dw-fine">Free. No typing: every command is made from cards, and what's on the line is exactly what's run.</p>
   </div>
@@ -5098,7 +5122,7 @@ function buildGrid(prefix: string): string {
     <p class="gd-kicker">a dunder_quest game · learn CSS flexbox and grid</p>
     <h1>Grid <span>Designs</span></h1>
     <p class="gd-lede">A presenter in a linen jacket, a site foreman called Big Al, five self-builders with a drawing and a deadline, and the rain. Nobody carries the furniture. You write the rule, and the house lays itself out.</p>
-    <p class="gd-actions"><a class="gd-btn" href="play/">Play in your browser</a><a class="gd-more" href="#builds">The five builds →</a></p>
+    <p class="gd-actions"><a class="gd-btn" href="play/">Play in your browser</a><a class="gd-more" href="#builds">The five builds →</a>${quizLink("grid", prefix, "gd-more")}</p>
     ${resumePanel("grid", "gd-btn gd-btn-small")}
     <p class="gd-fine">Free. No typing: every rule is a chip, and what's on the card is exactly the CSS that's laid out.</p>
   </div>

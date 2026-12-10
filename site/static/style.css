@@ -699,6 +699,8 @@ input, textarea, [contenteditable] { cursor: text; }
 }
 .home-hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.3rem); color: #ffe08a; text-shadow: 0 4px 0 #8a3b12; margin-bottom: 0.25em; }
 .home-hero .tag { max-width: 24ch; margin-bottom: 1.1em; }
+/* A returning player's "Welcome back", between the doors and the subjects. */
+.home-hero .dq-resume { margin: 0 0 24px; }
 .chips-label { margin: 0 0 10px; font: 1.4rem/1 var(--label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ember); }
 .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .chips a {
@@ -707,6 +709,30 @@ input, textarea, [contenteditable] { cursor: text; }
   transition: border-color 0.1s ease, transform 0.08s ease;
 }
 .chips a:hover, .chips a:focus-visible { border-color: var(--accent, var(--gold)); color: var(--accent, var(--gold)); transform: translateY(-1px); }
+
+/* The three ways in, under the name: a quiz, a one-minute lesson, a game. */
+.doors { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.doors a {
+  display: grid; gap: 2px; align-content: start; height: 100%; padding: 12px 14px; text-decoration: none; color: var(--ash);
+  background: var(--night); border: 2px solid var(--line); border-bottom-width: 4px; font-size: 0.92rem; line-height: 1.35;
+  transition: border-color 0.1s ease, transform 0.08s ease;
+}
+.doors a:hover, .doors a:focus-visible { border-color: var(--gold); transform: translateY(-2px); color: var(--ash); }
+.doors b { font: 600 1.2rem/1.15 var(--display); color: var(--parchment); }
+.door-kick { font: 1.15rem/1 var(--label); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ember); }
+@media (max-width: 560px) { .doors { grid-template-columns: 1fr; } }
+
+/* The latest Shorts, on the home page. */
+.shorts-home { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px; }
+.shorts-home a {
+  display: grid; gap: 6px; align-content: start; height: 100%; padding: 0 0 14px; text-decoration: none; color: var(--parchment);
+  background: var(--night); border: 2px solid var(--line); transition: border-color 0.1s ease, transform 0.08s ease;
+}
+.shorts-home a:hover, .shorts-home a:focus-visible { border-color: var(--accent); transform: translateY(-2px); color: var(--parchment); }
+.shorts-home img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 4px; }
+.shorts-home .kicker, .shorts-home b { padding: 0 14px; }
+.shorts-home .kicker { color: var(--accent); }
+.shorts-home b { font: 600 1.1rem/1.25 var(--display); }
 
 /* The Dunder Club's invitation: a gold-edged membership card. */
 .club-card {
@@ -740,6 +766,7 @@ input, textarea, [contenteditable] { cursor: text; }
   .home-hero .tag { max-width: none; }
   .club-card { order: 1; margin: 10px 6px 32px; }
   .chips-label, .chips { order: 2; }
+  .doors { order: 0; }
   .club-end { grid-template-columns: 1fr; }
 }
 @media (max-width: 420px) { .club-slots img:nth-child(-n+2) { display: none; } .club-card { padding: 22px 18px 18px; } }
