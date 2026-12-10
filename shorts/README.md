@@ -68,6 +68,20 @@ The sound is the game's own: its music for that place, low under the voices, and
 
 A Short for another game can copy `page.html` and change what it draws: `render.ts` only needs the page to have `setup(timeline)` and `render(t)`, and `render(t)` to return `centred` where the Short's stamps make that claim (change the check to whatever the game's stamps claim).
 
+## What went wrong last time
+
+The nine Shorts made on 10 December 2026 (one agent a game, all at once) hit these. Put them in the brief of every agent that makes a Short, and check for them in the stills.
+
+- **Letters joined up.** Pixelify Sans and VT323 draw "fi" and "fl" as one glyph that reads as "A": "first" came out "Arst" and "flatmates" "Aatmates". `render.ts` now turns ligatures off on every page itself.
+- **Measured before the font loaded.** Greedy's highlight bands came out too wide and ran out of their panel, because the page measured a character's width in the fallback font. Wait for `document.fonts.load(...)` before measuring text.
+- **Text out of its panel.** A witness line was cut off at the panel's edge. Have `render(t)` throw if any text or highlight passes its panel's inner edge or x = 940 (YouTube's buttons), so the render stops instead.
+- **Glyphs that misread.** A heading font made "JAVASCRIPT" read "JAVASORIPT", and VT323's `>` reads as `)` at console size. Look at every big word and every symbol in the stills.
+- **Stale stills.** An agent judged its Short by a contact sheet from an earlier pass. Make the stills again after every change, and look at frames during the stamps too (`--stills` now takes one just after each stamp).
+- **`<` and `>` in the YouTube form.** YouTube refuses them in a title or description (`invalidDescription`), which turned two uploads down: write an arrow as → and leave shell redirects and HTML tags out. The dry run flags them now.
+- **A tool the check needs isn't running.** Docker Who's `verify.ts` needs the Docker daemon: start `dockerd` first in a cloud session.
+- **Voices.** Games without a `tools/voice.py` have stock voices chosen for their Shorts; reuse them so a character sounds the same from Short to Short: Flatmates.js' Clive `daniel` and Jazz `callum`, Curb's Barry `eric` and Sharon `jessica`, Dunder Quest's squire `will` and Tom the Enchanter `callum`, and Prince of Versions' Prince `harry`. Doris (Just One More JOIN) is heard down a phone line: her clips are made by `join-left-join-where/phone.py`.
+- **Uploading from a cloud session** works with Rob's sign-in in the environment variable `DQ_YT_TOKEN_JSON` (AGENTS.md, the Shorts decision, says how it was made); if a network secret on `youtube.googleapis.com` ever overwrites the token (a 401 just after a token refresh that worked), reach the API at `www.googleapis.com` instead.
+
 ## Uploading
 
 A Short's upload form is the `youtube` block of its `short.json` (step 3 above). YouTube makes a vertical video of three minutes or less a Short by itself; there's no flag for it, and a Short has no custom thumbnail.
