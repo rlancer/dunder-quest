@@ -8,7 +8,7 @@ import { quizWord } from "../../content/quiz/quiz.ts";
 import { type Post } from "../../deploy/src/post.ts";
 import { CHANNEL, CURB, FLATMATES, LIEUTENANT, PRINCE, QUEST, QUEST_PAGE, SITE_PAGE, WORDMARK, esc, page, resumePanel, topic, trailerPlayer } from "../lib.ts";
 import { postCard } from "./blog.ts";
-import { allShorts } from "./shorts.ts";
+import { allShorts, shortUrl } from "./shorts.ts";
 import { allQuizzes, quizSlug } from "./quiz.ts";
 
 /** "Rust in Curb Your Oxidation, Python in Dunder Quest ... and CSS in Grid Designs", for the descriptions search engines show. */
@@ -110,7 +110,7 @@ export function buildSplash(posts: Post[], prefix = ""): string {
   // The newest four, one a game, so the band shows four subjects.
   const picked = shorts.filter((s, i) => shorts.findIndex((t) => t.game === s.game) === i).slice(0, 4);
   const shortCards = picked.map((s) => `
-    <li style="--accent:${GAMES[s.game].accent}"><a href="${prefix}shorts/#${s.name}">
+    <li style="--accent:${GAMES[s.game].accent}"><a href="${shortUrl(s, prefix)}">
       <img src="${prefix}static/img/shorts/${s.name}.png" alt="" width="480" height="270" loading="lazy">
       <span class="kicker">${esc(topic(s.game))}</span><b>${esc(s.title)}</b></a></li>`).join("");
   // The club's card shows the last few games out, and an empty place for the next.

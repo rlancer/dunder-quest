@@ -19,3 +19,6 @@ export type TopicKey = keyof typeof TOPIC_FILE;
 export const TOPICS = TOPIC_FILE as Record<TopicKey, Topic>;
 
 export const isTopic = (key: string): key is TopicKey => Object.hasOwn(TOPICS, key);
+
+/** "Regular expressions", "The Unix shell": a topic's name at the start of a heading. */
+export const topicTitle = (key: TopicKey) => TOPICS[key].name.replace(/^./, (c) => c.toUpperCase());

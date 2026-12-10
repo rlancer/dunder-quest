@@ -1,4 +1,5 @@
-// The YouTube Shorts: /shorts/, and the strip of a game's Shorts on its page.
+// The YouTube Shorts: /shorts/, an index of every topic's newest few; /shorts/<topic>/,
+// each topic's Shorts as mini lessons; and the strip of a game's Shorts on its page.
 
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -6,7 +7,7 @@ import { gamePage } from "../static/social/bar.ts";
 import { GAMES, type GameKey } from "../static/social/games.ts";
 import { longDate } from "../../deploy/src/post.ts";
 import { CHANNEL, Json, ROOT, SITE_PAGE, SITE_URL, esc, page, read } from "../lib.ts";
-import { type TopicKey, isTopic } from "../../content/topics.ts";
+import { TOPICS, type TopicKey, isTopic, topicTitle } from "../../content/topics.ts";
 
 /** A YouTube Short, from its content/shorts/<topic>/<name>/short.json (content/shorts/README.md). `game` is whose cast acts it. */
 export type Short = {
@@ -76,18 +77,27 @@ export function loadShorts(): Short[] {
 export let shortsRead: Short[] | undefined;
 export const allShorts = (): Short[] => (shortsRead ??= loadShorts());
 
-/** Links to a game's Shorts on /shorts/, for its own page ("" if it has none yet): "<a>How to center a div</a>, <a>...</a>". */
+/** Where a Short's lesson is on the site: its topic's page, at its own anchor. */
+export const shortUrl = (s: Short, prefix: string) => `${prefix}shorts/${s.topic}/#${s.name}`;
+
+/** The topics with a public Short, in content/topics.json's order (the order their first game came out). */
+export const shortTopics = (shorts: Short[]): TopicKey[] => (Object.keys(TOPICS) as TopicKey[]).filter((key) => shorts.some((s) => s.topic === key));
+
+/** How many of a topic's Shorts /shorts/ shows, newest first; the rest are on its own page. */
+export const SHORTS_PER_TOPIC = 4;
+
+/** Links to a game's Shorts, for its own page ("" if it has none yet): "<a>How to center a div</a>, <a>...</a>". */
 export function gameShortLinks(key: GameKey, prefix: string): string {
   return allShorts().filter((s) => s.game === key)
-    .map((s) => `<a href="${prefix}shorts/#${s.name}">${esc(s.title)}</a>`).join(", ");
+    .map((s) => `<a href="${shortUrl(s, prefix)}">${esc(s.title)}</a>`).join(", ");
 }
 
-/** A game page's "One-minute lessons" section, linking its Shorts on /shorts/ ("" until it has one). `cls` is the
+/** A game page's "One-minute lessons" section, linking its Shorts on its topic's page of Shorts ("" until it has one). `cls` is the
  * page's section class, and `who` says who teaches ("Hugh and Big Al teach"): "section" draws the shared kicker-and-heading style, any other ("pv-section"...) a bare h2. */
 export function shortsSection(key: GameKey, prefix: string, cls: string, who: string): string {
   const links = gameShortLinks(key, prefix);
   if (!links) return "";
-  const text = `<p>${esc(who)} in YouTube Shorts too: one thing people search for, the trap first and then the fix, in under a minute. ${links}. Each is on <a href="${prefix}shorts/">our page of Shorts</a> with the code it teaches and every word that's said.</p>`;
+  const text = `<p>${esc(who)} in YouTube Shorts too: one thing people search for, the trap first and then the fix, in under a minute. ${links}. Each is on <a href="${prefix}shorts/${GAMES[key].topic}/">our page of ${esc(TOPICS[GAMES[key].topic as TopicKey].name)} Shorts</a> with the code it teaches and every word that's said.</p>`;
   const head = cls === "section"
     ? `<p class="kicker">Shorts</p>\n  <h2 id="shorts-h">One-minute lessons</h2>`
     : `<h2>One-minute lessons</h2>`;
@@ -99,8 +109,46 @@ export function shortsSection(key: GameKey, prefix: string, cls: string, who: st
 `;
 }
 
-/** /shorts/: every public Short as a mini lesson, so the lessons can be found from search and the site, not only on YouTube. */
+/** A Short as a card: its poster and title, linking to its lesson. `id` puts its name on the card, so an old /shorts/#<name> link still lands. */
+function shortCard(s: Short, prefix: string, id = false): string {
+  return `
+    <li${id ? ` id="${s.name}"` : ""} style="--accent:${GAMES[s.game].accent}"><a href="${shortUrl(s, prefix)}">
+      <img src="${prefix}static/img/shorts/${s.name}.png" alt="" width="480" height="270" loading="lazy">
+      <span class="kicker">${esc(GAMES[s.game].name)}</span><b>${esc(s.title)}</b></a></li>`;
+}
+
+/** /shorts/: each topic's newest few Shorts as cards, and a link to all of them. Old links to /shorts/#<name> are sent on to the Short's topic page. */
 export function buildShorts(shorts: Short[], prefix: string): string {
+  const topics = shortTopics(shorts).map((key) => {
+    const mine = shorts.filter((s) => s.topic === key);
+    const more = mine.length > SHORTS_PER_TOPIC ? `<a href="${prefix}shorts/${key}/">All ${mine.length} →</a>` : `<a href="${prefix}shorts/${key}/">With their code →</a>`;
+    return `
+<section class="section shorts-topic" id="${key}" aria-labelledby="shorts-${key}-h" style="--accent:${GAMES[mine[0].game].accent}">
+  <div class="shorts-topic-head"><h2 id="shorts-${key}-h"><a href="${prefix}shorts/${key}/">${esc(topicTitle(key))}</a></h2>${more}</div>
+  <ul class="shorts-home">${mine.map((s, i) => (i < SHORTS_PER_TOPIC ? shortCard(s, prefix, true) : `\n    <li id="${s.name}" hidden><a href="${shortUrl(s, prefix)}">${esc(s.title)}</a></li>`)).join("")}
+  </ul>
+</section>`;
+  }).join("");
+  const where = Object.fromEntries(shorts.map((s) => [s.name, s.topic]));
+  const forward = `<script>(function(){var t=${JSON.stringify(where)}[location.hash.slice(1)];if(t)location.replace(t+"/"+location.hash);})();</script>`;
+  const jump = shortTopics(shorts).map((key) => `<a href="#${key}">${esc(TOPICS[key].word)}</a>`).join("");
+  const body = `
+<section class="section page-head shorts">
+  <p class="kicker">Shorts</p>
+  <h1>One-minute programming lessons</h1>
+  <p class="lede">Each Short is one thing people search for, acted by the characters of one of our games: the trap first, then the fix, shown working. Pick a topic to see all its lessons, each with the code it teaches and every word that's said. More are on <a href="${CHANNEL}/shorts">the YouTube channel</a>.</p>
+  <nav class="shorts-jump" aria-label="Topics">${jump}</nav>
+</section>
+${topics}`;
+  return page("Shorts", body, prefix, {
+    description: SHORTS_DESC, path: "shorts/", ...SITE_PAGE, head: forward,
+    fullTitle: "Shorts: one-minute programming lessons · Dunder Quest",
+  });
+}
+
+/** /shorts/<topic>/: a topic's public Shorts as mini lessons, so the lessons can be found from search and the site, not only on YouTube. */
+export function buildShortsTopic(key: TopicKey, all: Short[], prefix: string): string {
+  const shorts = all.filter((s) => s.topic === key);
   const items = shorts.map((s) => {
     const game = GAMES[s.game];
     const code = s.code.map((block) =>
@@ -127,20 +175,22 @@ export function buildShorts(shorts: Short[], prefix: string): string {
     "@type": "VideoObject", name: s.title, description: s.lesson, uploadDate: s.published,
     thumbnailUrl: `https://i.ytimg.com/vi/${s.video}/hqdefault.jpg`,
     contentUrl: `https://www.youtube.com/shorts/${s.video}`, embedUrl: `https://www.youtube-nocookie.com/embed/${s.video}`,
-    url: `${SITE_URL}shorts/#${s.name}`, transcript: s.script.map((l) => `${l.who}: ${l.text}`).join("\n"),
+    url: `${SITE_URL}shorts/${key}/#${s.name}`, transcript: s.script.map((l) => `${l.who}: ${l.text}`).join("\n"),
   }));
   const ld = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": videos }).replace(/</g, "\\u003c")}</script>`;
+  const name = TOPICS[key].name;
   const body = `
-<section class="section page-head shorts">
-  <p class="kicker">Shorts</p>
-  <h1>One-minute programming lessons</h1>
-  <p class="lede">Each Short is one thing people search for, acted by the characters of one of our games: the trap first, then the fix, shown working. Under each one is the code it teaches and every word that's said. More are on <a href="${CHANNEL}/shorts">the YouTube channel</a>.</p>
+<section class="section page-head shorts" style="--accent:${GAMES[shorts[0].game].accent}">
+  <p class="kicker"><a href="${prefix}shorts/">Shorts</a></p>
+  <h1>${esc(topicTitle(key))} in a minute</h1>
+  <p class="lede">${shorts.length === 1 ? "One lesson" : `${shorts.length} lessons`} on ${esc(name)}, each one thing people search for: the trap first, then the fix, shown working, with the code it teaches and every word that's said. Everything else on ${esc(name)}, the game and the quiz included, is on <a href="${prefix}learn/${key}/">Learn ${esc(name)}</a>.</p>
   <ul class="shorts-list">${items}
   </ul>
 </section>`;
-  return page("Shorts", body, prefix, {
-    description: SHORTS_DESC, path: "shorts/", ...SITE_PAGE, head: ld,
-    fullTitle: "Shorts: one-minute programming lessons · Dunder Quest",
+  return page(`${topicTitle(key)} Shorts`, body, prefix, {
+    description: `One-minute ${name} lessons from the Dunder Quest games: the trap first, then the fix, shown working, with the code and every word that's said.`,
+    path: `shorts/${key}/`, ...SITE_PAGE, head: ld,
+    fullTitle: `${topicTitle(key)} in a minute: Shorts · Dunder Quest`,
     scripts: `<script src="${prefix}static/trailer.js"></script>`,
   });
 }

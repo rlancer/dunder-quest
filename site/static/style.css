@@ -732,7 +732,8 @@ input, textarea, [contenteditable] { cursor: text; }
 .shorts-home img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 4px; }
 .shorts-home .kicker, .shorts-home b { padding: 0 14px; }
 .shorts-home .kicker { color: var(--accent); }
-.shorts-home b { font: 600 1.1rem/1.25 var(--display); }
+.shorts-home b { font: 600 1.1rem/1.25 var(--display); overflow-wrap: anywhere; }
+.shorts-home li { min-width: 0; }
 
 /* The Dunder Club's invitation: a gold-edged membership card. */
 .club-card {
@@ -1088,6 +1089,21 @@ a.post-kind:hover { color: var(--night); filter: brightness(1.12); }
 }
 
 /* /shorts/: each Short beside its lesson. The player is the trailer's (trailer.ts), stood on end. */
+/* /shorts/: a row of each topic's newest Shorts, and a link to the rest. */
+.shorts-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.shorts-jump a { padding: 4px 12px; border: 2px solid var(--line); background: var(--night); color: var(--parchment); text-decoration: none; font-size: 0.95rem; }
+.shorts-jump a:hover, .shorts-jump a:focus-visible { border-color: var(--gold); color: var(--gold); }
+.shorts-topic { padding-top: 0; scroll-margin-top: 24px; }
+.shorts-topic-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; border-bottom: 2px solid var(--accent); padding-bottom: 6px; }
+.shorts-topic-head h2 { margin: 0; }
+.shorts-topic-head h2 a { color: var(--parchment); text-decoration: none; }
+.shorts-topic-head h2 a:hover { color: var(--accent); }
+.shorts-topic-head > a { color: var(--accent); white-space: nowrap; }
+.shorts-topic .shorts-home { margin-top: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
+@media (min-width: 720px) { .shorts-topic .shorts-home { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 719px) { .shorts-topic .shorts-home .kicker, .shorts-topic .shorts-home b { padding: 0 10px; } .shorts-topic .shorts-home b { font-size: 0.95rem; } }
+.shorts .kicker a { color: inherit; }
+
 .shorts-list { list-style: none; padding: 0; margin: 36px 0 0; display: grid; gap: 56px; }
 .short { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 36px; align-items: start; scroll-margin-top: 24px; }
 .trailer.short-player { margin: 0; aspect-ratio: 9 / 16; border-color: var(--accent, var(--gold)); overflow: hidden; }
