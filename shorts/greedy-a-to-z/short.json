@@ -1,0 +1,175 @@
+{
+  "title": "Regex [A-z] matches more than letters: use [A-Za-z]",
+  "game": "greedy",
+  "url": "dunderquest.com/greedy",
+  "youtube": {
+    "title": "Regex letters only: why [A-z] is wrong, use [A-Za-z] #regex",
+    "description": "A range in a regex runs by character code, not by the alphabet. Capital Z is 90 and little a is 97, and between them sit six characters that aren't letters: [ \\ ] ^ _ and the backtick (`). So [A-z] lets in an underscore, a backslash, a caret, a backtick and square brackets. For letters only, write two ranges, [A-Za-z], or [a-z] with the i flag.\n\n[A-z], the trap:\n/^[A-z]+$/.test(\"Hobson\")  // true\n/^[A-z]+$/.test(\"Big_Backtrack\")  // true\n/^[A-z]+$/.test(\"O`Hobson\")  // true\n/^[A-z]+$/.test(\"[Mayor]\")  // true\n\n[A-Za-z], letters only:\n/^[A-Za-z]+$/.test(\"Hobson\")  // true\n/^[A-Za-z]+$/.test(\"Big_Backtrack\")  // false\n/^[A-Za-z]+$/.test(\"O`Hobson\")  // false\n/^[A-Za-z]+$/.test(\"[Mayor]\")  // false\n\nOr ignore case:\n/^[a-z]+$/i.test(\"Exley\")  // true\n/^[a-z]+$/i.test(\"Big_Backtrack\")  // false\n\nIn JavaScript, [a-z] with i takes exactly the 52 ASCII letters. Add the u flag as well and it also takes the Kelvin sign (K, U+212A) and the long s (U+017F), which fold to k and s. And none of these match letters with accents, like é: for those, use /^\\p{L}+$/u.\n\nLearn regular expressions in a comic western, where every wanted poster is a real regex: https://dunderquest.com/greedy/ (free, in your browser, no sign-up).",
+    "tags": [
+      "regex letters only",
+      "regex [A-z] vs [a-zA-Z]",
+      "regex A-z underscore",
+      "regex character range",
+      "regex only letters",
+      "regex alphabet",
+      "regex character class",
+      "regex ascii table",
+      "javascript regex letters",
+      "regular expressions",
+      "javascript regex",
+      "learn regex",
+      "regex tutorial",
+      "The Good, the Bad and the Greedy",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "The Good, the Bad and the Greedy"
+    ],
+    "video": "SMwF6FkwUnE",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "A range runs by character code: [A-z] takes the six between Z and a",
+      "code": [
+        "/^[A-z]+$/.test(\"Big_Backtrack\")  // true",
+        "/^[A-z]+$/.test(\"[Mayor]\")  // true"
+      ]
+    },
+    {
+      "label": "Letters only: two ranges, or [a-z] with the i flag",
+      "code": [
+        "/^[A-Za-z]+$/.test(\"Big_Backtrack\")  // false",
+        "/^[A-Za-z]+$/.test(\"Hobson\")  // true",
+        "/^[a-z]+$/i.test(\"Exley\")  // true"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn regular expressions in a comic western. Free, in your browser.",
+  "background": "games/greedy/assets/backgrounds/street.png",
+  "endBackground": "games/greedy/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/greedy/assets/audio/music_town.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/greedy/assets/audio",
+  "sfxFiles": {
+    "card": "games/greedy/assets/audio/chip.wav",
+    "erase": "games/greedy/assets/audio/erase.wav",
+    "stamp": "games/greedy/assets/audio/draw.wav",
+    "buzz": "games/greedy/assets/audio/buzz.wav",
+    "win": "games/greedy/assets/audio/win.wav",
+    "sting": "games/greedy/assets/audio/sting.wav",
+    "page": "games/greedy/assets/audio/page.wav",
+    "shot": "games/greedy/assets/audio/shot.wav",
+    "tip": "games/greedy/assets/audio/tip.wav",
+    "scratch": "games/greedy/assets/audio/scratch.wav"
+  },
+  "cast": {
+    "sheriff": {
+      "name": "Sheriff Exley",
+      "sprite": "games/greedy/assets/sprites/sheriff.png",
+      "voice": "brian"
+    },
+    "kid": {
+      "name": "The Lazy Kid",
+      "sprite": "games/greedy/assets/sprites/kid.png",
+      "voice": "roger"
+    },
+    "dot": {
+      "name": "Dot Starr",
+      "sprite": "games/greedy/assets/sprites/dot.png",
+      "voice": "laura"
+    }
+  },
+  "codeWords": ["[A-z]", "[A-Za-z]", "[a-z]", "Z", "a", "A", "z", "i", "90", "97"],
+  "start": {
+    "chips": [],
+    "flags": ""
+  },
+  "register": {
+    "label": "THE TOWN REGISTER",
+    "lines": [
+      { "text": "Hobson", "want": "catch" },
+      { "text": "Exley", "want": "catch" },
+      { "text": "Starr", "want": "catch" },
+      { "text": "Big_Backtrack", "want": "free" },
+      { "text": "O`Hobson", "want": "free" },
+      { "text": "[Mayor]", "want": "free" }
+    ]
+  },
+  "codes": {
+    "first": [65, 66, 89, 90],
+    "gap": "[\\]^_`",
+    "last": [97, 98, 121, 122]
+  },
+  "shows": {"^/":[[0,""],[0,""],[0,""],[0,""],[0,""],[0,""]],"^[A-z]/":[[0,"H"],[0,"E"],[0,"S"],[0,"B"],[0,"O"],[0,"["]],"^[A-z]+/":[[0,"Hobson"],[0,"Exley"],[0,"Starr"],[0,"Big_Backtrack"],[0,"O`Hobson"],[0,"[Mayor]"]],"^[A-z]+$/":[[0,"Hobson"],[0,"Exley"],[0,"Starr"],[0,"Big_Backtrack"],[0,"O`Hobson"],[0,"[Mayor]"]],"^[A-Za-z]+$/":[[0,"Hobson"],[0,"Exley"],[0,"Starr"],null,null,null],"^[A-Za-z]+$/i":[[0,"Hobson"],[0,"Exley"],[0,"Starr"],null,null,null],"^[a-z]+$/i":[[0,"Hobson"],[0,"Exley"],[0,"Starr"],null,null,null]},
+  "beats": [
+    {
+      "who": "sheriff",
+      "text": "The Mayor wants the town register checked. Letters only. Catch the clean names, free the rest.",
+      "say": "[gruff, unhurried] The Mayor wants the town register checked. [beat] Letters only. Catch the clean names, free the rest."
+    },
+    {
+      "who": "kid",
+      "text": "Easy. Caret, then [A-z], capital A to little z. Plus, dollar. Done.",
+      "say": "[lazily] Easy. Caret, then capital A to little z. [beat] Plus, dollar. Done.",
+      "do": [
+        { "at": 0.7, "kind": "chip", "chip": "^", "sfx": "card" },
+        { "at": 1.4, "kind": "chip", "chip": "[A-z]", "sfx": "card" },
+        { "at": 2.8, "kind": "chip", "chip": "+", "sfx": "card" },
+        { "at": 3.3, "kind": "chip", "chip": "$", "sfx": "card" },
+        { "at": "end+0.4", "stamp": "LET IN THE JUNK", "ok": false, "check": "right", "sfx": "buzz" }
+      ],
+      "hold": 1.4
+    },
+    {
+      "who": "sheriff",
+      "text": "Kid. You caught an underscore. Backtick. Square brackets.",
+      "say": "[dry, patient] Kid. You caught an underscore. [beat] Backtick. [beat] Square brackets.",
+      "do": [
+        { "at": 0.6, "kind": "point", "rows": [3, 4, 5], "dur": 3.8, "sfx": "tip" }
+      ]
+    },
+    {
+      "who": "dot",
+      "text": "Ranges run by character code. Capital Z is 90, little a is 97. And the six in between aren't letters at all.",
+      "say": "[amused, purring] Ranges run by character code. [beat] Capital Z is ninety. Little A is ninety-seven. [smugly] And the six in between aren't letters at all.",
+      "do": [
+        { "at": 0.6, "kind": "probe", "dur": 8.0, "sfx": "scratch" }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "kid",
+      "text": "Then two ranges. [A-Za-z]: capital A to Z, little a to z.",
+      "say": "[unbothered] Then two ranges. [beat] Capital A to Z, and little A to Z.",
+      "do": [
+        { "at": 1.2, "kind": "set", "index": 1, "chip": "[A-Za-z]", "sfx": "card" },
+        { "at": "end+0.3", "stamp": "LETTERS ONLY", "ok": true, "check": "right", "holds": true, "sfx": "win" }
+      ],
+      "hold": 1.2
+    },
+    {
+      "who": "dot",
+      "text": "Or [a-z] with the i flag. Same letters, case ignored.",
+      "say": "[sweetly, teasing] Or little A to Z, with the I flag. [beat] Same letters, case ignored.",
+      "do": [
+        { "at": 0.5, "kind": "flag", "flags": "i", "sfx": "card" },
+        { "at": 0.9, "kind": "set", "index": 1, "chip": "[a-z]", "sfx": "card" }
+      ],
+      "hold": 0.6
+    },
+    {
+      "who": "sheriff",
+      "text": "The Good, the Bad and the Greedy. Regular expressions, the western way. Free, in your browser.",
+      "do": [
+        { "at": 0, "end": true, "sfx": "shot" }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

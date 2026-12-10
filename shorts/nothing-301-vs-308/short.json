@@ -1,0 +1,298 @@
+{
+  "title": "301 vs 308: why does my POST turn into a GET?",
+  "game": "nothing",
+  "url": "dunderquest.com/nothing",
+  "youtube": {
+    "title": "301 vs 308 redirect: why does my POST turn into a GET? #http #api",
+    "description": "Moved an endpoint with a 301 and now your POSTs do nothing? When fetch follows a 301 (or a 302), it sends the POST again as a GET, with no body. The new address answers 200 OK with what's already there, res.redirected is true, and your order never lands. Redirect with 308 Permanent Redirect (or 307 Temporary Redirect) instead: fetch keeps the method and the body, and the order is made, 201 Created. Chrome's, Node's and Bun's fetch all do the same.\n\nResponse.redirect(\"/orders\", 301) → POST /order, then GET /orders, no body → 200 OK\nResponse.redirect(\"/orders\", 308) → POST /order, then POST /orders, same body → 201 Created\n\n(The game's counters don't redirect; the Short puts a Bun.serve route for the old address in front of the broth counter's own code.)\n\nEvery answer in the game comes from a real HTTP server: learn HTTP and REST one counter at a time at https://dunderquest.com/nothing/ (free, in your browser, no sign-up).",
+    "tags": [
+      "301 vs 308",
+      "308 permanent redirect",
+      "redirect post becomes get",
+      "301 redirect post",
+      "fetch redirect post",
+      "307 vs 302",
+      "http redirect status codes",
+      "301 moved permanently",
+      "response.redirected",
+      "rest api",
+      "learn http",
+      "web development",
+      "A Game About Nothing",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "A Game About Nothing"
+    ],
+    "video": "6WCweW3BRQ8",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "301: fetch sends the POST again as a GET",
+      "code": [
+        "\"/order\": Response.redirect(\"/orders\", 301),",
+        "",
+        "POST /order   301 Moved Permanently",
+        "GET /orders   200 OK",
+        "body: (none)"
+      ]
+    },
+    {
+      "label": "308: the method and the body are kept",
+      "code": [
+        "\"/order\": Response.redirect(\"/orders\", 308),",
+        "",
+        "POST /order   308 Permanent Redirect",
+        "POST /orders  201 Created",
+        "body: {\"broth\":\"split pea\",\"size\":\"cup\"}"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn HTTP one counter at a time. Free, in your browser.",
+  "background": "games/nothing/assets/backgrounds/counter.png",
+  "stageBackground": "games/nothing/assets/backgrounds/club.png",
+  "endBackground": "games/nothing/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/nothing/assets/audio/music_garage.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/nothing/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/nothing/assets/audio/card.wav",
+    "sting": "games/nothing/assets/audio/sting_2.ogg"
+  },
+  "cast": {
+    "stu": {
+      "name": "Stu Lerner",
+      "sprite": "games/nothing/assets/sprites/stu.png",
+      "voice": "chris"
+    },
+    "lenny": {
+      "name": "Lenny Kaplan",
+      "sprite": "games/nothing/assets/sprites/lenny.png",
+      "voice": "liam"
+    },
+    "kasimir": {
+      "name": "Kasimir",
+      "sprite": "games/nothing/assets/sprites/kasimir.png",
+      "voice": "adam"
+    }
+  },
+  "counter": "broth",
+  "host": "broth.example",
+  "place": "the broth counter",
+  "oldPath": "/order",
+  "collection": "/orders",
+  "data": {
+    "broths": [
+      "mulligatawny",
+      "lobster bisque",
+      "split pea",
+      "turkey chili"
+    ],
+    "orders": [
+      {
+        "id": 30,
+        "broth": "turkey chili",
+        "size": "bowl"
+      }
+    ]
+  },
+  "versions": {},
+  "order": {
+    "broth": "split pea",
+    "size": "cup"
+  },
+  "sign": "\"/order\": Response.redirect(\"/orders\", 301),",
+  "code": [
+    "await fetch(\"/order\", {",
+    "  method: \"POST\",",
+    "  headers: { \"Content-Type\": \"application/json\" },",
+    "  body: JSON.stringify(order),",
+    "});"
+  ],
+  "claims": [
+    {
+      "why": "Stu: a 302 can turn a POST into a GET too",
+      "status": 302,
+      "method": "GET",
+      "final": 200
+    },
+    {
+      "why": "Stu: a 307 keeps it, like a 308",
+      "status": 307,
+      "method": "POST",
+      "final": 201
+    }
+  ],
+  "beats": [
+    {
+      "who": "stu",
+      "stage": true,
+      "text": "301 vs 308. One of them turns your POST into a GET.",
+      "say": "[dry, wry] Three oh one, versus three oh eight. [beat] One of them turns your POST into a GET."
+    },
+    {
+      "who": "lenny",
+      "text": "Kasimir moved his window to /orders. The old one sends you on. Split pea, a cup. Send!",
+      "say": "[eager, fast] Kasimir moved his window to slash orders. The old one sends you on. Split pea, a cup. Send!",
+      "do": [
+        {
+          "at": "end",
+          "kind": "send",
+          "sfx": "roll",
+          "sign": "\"/order\": Response.redirect(\"/orders\", 301),",
+          "code": [
+            "await fetch(\"/order\", {",
+            "  method: \"POST\",",
+            "  headers: { \"Content-Type\": \"application/json\" },",
+            "  body: JSON.stringify(order),",
+            "});"
+          ],
+          "trip": [
+            "POST /order   301 Moved Permanently",
+            "GET /orders   200 OK",
+            "body: (none)"
+          ],
+          "response": [
+            "res.status      200",
+            "res.redirected  true",
+            "[{\"id\":30,\"broth\":\"turkey chili\",\"size\":\"bowl\"}]"
+          ]
+        }
+      ],
+      "hold": 0.6
+    },
+    {
+      "who": "kasimir",
+      "text": "Next!",
+      "say": "[curt, stern] Next!",
+      "do": [
+        {
+          "at": "end+0.2",
+          "stamp": "301 · NOW A GET",
+          "ok": true,
+          "tone": "bad",
+          "check": "turned",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 1.2
+    },
+    {
+      "who": "lenny",
+      "text": "200 OK! So where's my soup?",
+      "say": "[proud, then confused] Two hundred, OK! [beat] So where's my soup?",
+      "do": [
+        {
+          "at": 0.2,
+          "kind": "hl",
+          "panel": "resp",
+          "line": "res.status"
+        }
+      ]
+    },
+    {
+      "who": "stu",
+      "stage": true,
+      "text": "Look what reached the new window: a GET, no body. On a 301, fetch sends your POST again as a GET.",
+      "say": "[patient] Look what reached the new window. A GET. No body. [beat] On a three oh one, fetch sends your POST again, as a GET.",
+      "do": [
+        {
+          "at": 0.9,
+          "kind": "hl",
+          "panel": "trip",
+          "line": "GET /orders"
+        },
+        {
+          "at": 2.4,
+          "kind": "hl",
+          "panel": "trip",
+          "line": "body:"
+        }
+      ],
+      "hold": 0.2
+    },
+    {
+      "who": "stu",
+      "text": "Kasimir, make it 308. Same move, but it keeps the method and the body.",
+      "say": "[dry] Kasimir. Make it three oh eight. [beat] Same move, but it keeps the method, and the body.",
+      "do": [
+        {
+          "at": 1.2,
+          "kind": "sign",
+          "from": "301",
+          "to": "308",
+          "sfx": "card"
+        },
+        {
+          "at": "end+0.2",
+          "kind": "send",
+          "sfx": "roll",
+          "sign": "\"/order\": Response.redirect(\"/orders\", 308),",
+          "code": [
+            "await fetch(\"/order\", {",
+            "  method: \"POST\",",
+            "  headers: { \"Content-Type\": \"application/json\" },",
+            "  body: JSON.stringify(order),",
+            "});"
+          ],
+          "trip": [
+            "POST /order   308 Permanent Redirect",
+            "POST /orders  201 Created",
+            "body: {\"broth\":\"split pea\",\"size\":\"cup\"}"
+          ],
+          "response": [
+            "res.status      201",
+            "res.redirected  true",
+            "{\"id\":31,\"broth\":\"split pea\",\"size\":\"cup\"}"
+          ]
+        }
+      ],
+      "hold": 0.6
+    },
+    {
+      "who": "kasimir",
+      "text": "Good. Next!",
+      "say": "[grudgingly] Good. [barking] Next!",
+      "do": [
+        {
+          "at": "end+0.2",
+          "stamp": "308 · 201 CREATED",
+          "ok": true,
+          "tone": "good",
+          "check": "kept",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.2
+    },
+    {
+      "who": "lenny",
+      "text": "201! Split pea! And I didn't change a thing!",
+      "say": "[whispering, thrilled] Two oh one! Split pea! And I didn't change a thing!"
+    },
+    {
+      "who": "stu",
+      "stage": true,
+      "text": "301 and 302 can turn a POST into a GET. 308 and 307 keep it.",
+      "say": "Three oh one and three oh two can turn a POST into a GET. [beat] Three oh eight and three oh seven [deadpan] keep it."
+    },
+    {
+      "who": "stu",
+      "text": "A Game About Nothing. HTTP, one counter at a time. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "title": "xargs and file names with spaces: find -print0 | xargs -0",
+  "game": "shell",
+  "url": "dunderquest.com/shell",
+  "youtube": {
+    "title": "xargs and file names with spaces: find -print0 | xargs -0 #bash",
+    "description": "find . -name 'old*' | xargs rm, on a file called old menu.txt. xargs splits its input at spaces, so rm gets two names: ./old and menu.txt. It says rm: cannot remove './old': No such file or directory, the old menu stays, and if there's a menu.txt next door, that's the one it deletes.\n\nThe fix: find -print0 ends every name with a null byte, and xargs -0 splits only there.\nfind . -name 'old*' -print0 | xargs -0 rm\n\nOr leave xargs out, and let find hand the names to rm itself:\nfind . -name 'old*' -exec rm {} +\n\nLearn the Unix shell in a restaurant kitchen, where every station is a command and the pass is a pipe: https://dunderquest.com/shell/ (free, in your browser, no sign-up).",
+    "tags": [
+      "xargs filenames with spaces",
+      "find xargs spaces",
+      "find -print0 xargs -0",
+      "xargs -0",
+      "find -exec rm",
+      "xargs rm wrong file",
+      "file names with spaces bash",
+      "xargs cannot remove no such file",
+      "find exec vs xargs",
+      "linux command line",
+      "bash",
+      "learn bash",
+      "Yes, Shell!",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Yes, Shell!"
+    ],
+    "video": "2aqs9C16P3A",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "Not this: xargs splits old menu.txt at the space, so rm gets ./old and menu.txt",
+      "code": [
+        "$ find . -name 'old*' | xargs rm",
+        "rm: cannot remove './old': No such file or directory"
+      ]
+    },
+    {
+      "label": "find -print0 ends each name with a null byte; xargs -0 splits only there",
+      "code": [
+        "$ find . -name 'old*' -print0 | xargs -0 rm"
+      ]
+    },
+    {
+      "label": "Or no xargs at all: find hands the names to rm itself",
+      "code": [
+        "$ find . -name 'old*' -exec rm {} +"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn the Unix shell in a restaurant kitchen. Free, in your browser.",
+  "background": "games/shell/assets/backgrounds/kitchen.png",
+  "endBackground": "games/shell/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/shell/assets/audio/music_service.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/shell/assets/audio",
+  "sfxFiles": {
+    "chip": "games/shell/assets/audio/chip.wav",
+    "printer": "games/shell/assets/audio/printer.wav",
+    "page": "games/shell/assets/audio/page.wav",
+    "miss": "games/shell/assets/audio/miss.wav",
+    "stamp": "games/shell/assets/audio/plate.wav",
+    "buzz": "games/shell/assets/audio/buzz.wav",
+    "win": "games/shell/assets/audio/win.wav",
+    "sting": "games/shell/assets/audio/sting.wav"
+  },
+  "sfxGain": {
+    "printer": -14,
+    "chip": -10
+  },
+  "cast": {
+    "awk": { "name": "Uncle Awk", "sprite": "games/shell/assets/sprites/awk.png", "voice": "bill" },
+    "chef": { "name": "Chef Bourne", "sprite": "games/shell/assets/sprites/chef.png", "voice": "will" },
+    "shell": { "name": "Shell", "sprite": "games/shell/assets/sprites/shell.png", "voice": "matilda" },
+    "dev": { "name": "Dev Null", "sprite": "games/shell/assets/sprites/dev.png", "voice": "roger" },
+    "narrator": { "name": "", "sprite": "games/shell/assets/sprites/chef.png", "voice": "brian" }
+  },
+  "codeWords": ["xargs", "rm", "./old", "menu.txt", "-print0", "-0", "-exec", "{}", "+", "find"],
+  "files": {
+    "old menu.txt": "beef dip, fries",
+    "menu.txt": "beef dip, fries, tuna melt",
+    "recipes.txt": "beef dip: braise 6 hours"
+  },
+  "pattern": "old*",
+  "takes": [
+    {
+      "cmd": "find . -name 'old*' | xargs rm",
+      "sends": "./old menu.txt\n",
+      "args": ["./old", "menu.txt"],
+      "screen": ["rm: cannot remove './old': No such file or directory"],
+      "status": 123,
+      "ls": ["old menu.txt", "recipes.txt"]
+    },
+    {
+      "cmd": "find . -name 'old*' -print0 | xargs -0 rm",
+      "sends": "./old menu.txt\u0000",
+      "args": ["./old menu.txt"],
+      "screen": [],
+      "status": 0,
+      "ls": ["menu.txt", "recipes.txt"]
+    }
+  ],
+  "sameAs": {
+    "find . -name 'old*' -exec rm {} +": 1
+  },
+  "endLines": [
+    "find . -name 'old*' -print0 | xargs -0 rm",
+    "find . -name 'old*' -exec rm {} +"
+  ],
+  "beats": [
+    {
+      "who": "awk",
+      "text": "Chef! Bin the old menu! Today's menu stays!",
+      "say": "[shouting] Chef! Bin the old menu! [beat] Today's menu stays!"
+    },
+    {
+      "who": "chef",
+      "text": "On it. find the old one, pipe it to xargs rm.",
+      "say": "[confident] On it. Find the old one, pipe it to X args, R M.",
+      "do": [
+        { "at": 0.3, "kind": "type", "take": 0, "dur": 1.2, "sfx": "chip" },
+        { "at": "end+0.1", "kind": "run", "take": 0, "sfx": "printer" },
+        { "at": "end+0.4", "kind": "sfx", "sfx": "buzz" }
+      ],
+      "hold": 1.4
+    },
+    {
+      "who": "awk",
+      "text": "The old one's still there! Where's TODAY's menu?!",
+      "say": "[confused, then panicking] The old one's still there! [beat] Where's TODAY's menu?!",
+      "do": [
+        { "at": 0.3, "stamp": "WRONG MENU BINNED", "ok": false, "check": "onlyOldGone" }
+      ]
+    },
+    {
+      "who": "shell",
+      "text": "xargs splits at spaces, Chef. So rm got two names: ./old, and menu.txt. Today's menu.",
+      "say": "[dry] X args splits at spaces, Chef. [beat] So R M got two names: dot slash old, [beat] and menu dot T X T. [beat] Today's menu.",
+      "do": [
+        { "at": 0.6, "kind": "split", "sfx": "miss" }
+      ],
+      "hold": 0.4
+    },
+    {
+      "who": "dev",
+      "text": "It's with me now.",
+      "say": "[flat, deadpan] It's with me now."
+    },
+    {
+      "who": "shell",
+      "text": "Take two. find -print0 ends each name with a null byte. xargs -0 splits only there.",
+      "say": "Take two. [beat] Find dash print zero ends each name with a null byte. [beat] X args dash zero splits only there.",
+      "do": [
+        { "at": 0.1, "kind": "restore", "sfx": "page" },
+        { "at": 1.0, "kind": "type", "take": 1, "dur": 1.6, "sfx": "chip" },
+        { "at": "end+0.1", "kind": "run", "take": 1, "sfx": "printer" },
+        { "at": "end+0.8", "stamp": "ONLY THE OLD MENU", "ok": true, "holds": true, "check": "onlyOldGone", "sfx": "win" }
+      ],
+      "hold": 1.9
+    },
+    {
+      "who": "chef",
+      "text": "Yes, Shell."
+    },
+    {
+      "who": "dev",
+      "text": "Or skip xargs: find -exec rm {} +",
+      "say": "[flat, deadpan] Or skip X args. [beat] Find, dash exec, R M, braces, plus."
+    },
+    {
+      "who": "narrator",
+      "text": "Yes, Shell! Learn the shell in a sandwich shop kitchen. Free, in your browser.",
+      "do": [
+        { "at": 0, "end": true }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

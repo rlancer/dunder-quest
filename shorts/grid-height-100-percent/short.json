@@ -1,0 +1,213 @@
+{
+  "title": "height: 100% not working? The parent's height is auto",
+  "game": "grid",
+  "url": "dunderquest.com/grid",
+  "youtube": {
+    "title": "CSS height: 100% not working? Look at the parent #css",
+    "description": "height: 100% on a div does nothing? A percentage height is a percentage of the parent's height, and if the parent's height is auto (sized by its content), there's nothing to take a percentage of, so height: 100% counts as auto and the box stays as tall as its content. min-height on the parent doesn't count: the parent looks taller, but its height is still auto. Give the parent a real height (height: 120px, or height: 100vh) and the child fills it. Or make the parent display: flex and take the height: 100% off the child: the default alignment stretches a flex item to fill it, with no percentage at all.\n\n.study { height: 120px; }\n.bookcase { height: 100%; }\n\nEvery room in the game is laid out by a real browser: learn CSS layout by building houses at https://dunderquest.com/grid/ (free, in your browser, no sign-up).",
+    "tags": [
+      "css height 100% not working",
+      "height 100% not working",
+      "div height 100% of parent",
+      "height 100% does nothing",
+      "css percentage height",
+      "min-height height 100%",
+      "css fill parent height",
+      "height auto css",
+      "100vh css",
+      "flexbox stretch height",
+      "learn css",
+      "web development",
+      "Grid Designs",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Grid Designs"
+    ],
+    "video": "PkyCYWarc2g",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "Give the parent a real height",
+      "code": [
+        ".study {",
+        "  height: 120px;",
+        "}",
+        ".bookcase {",
+        "  height: 100%;",
+        "}"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn CSS layout by building houses. Free, in your browser.",
+  "background": "games/grid/assets/backgrounds/cornwall.png",
+  "endBackground": "games/grid/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/grid/assets/audio/music_cornwall.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/grid/assets/audio",
+  "cast": {
+    "hugh": {
+      "name": "Hugh Lintel",
+      "sprite": "games/grid/assets/sprites/hugh.png",
+      "voice": "george"
+    },
+    "al": {
+      "name": "Big Al",
+      "sprite": "games/grid/assets/sprites/al.png",
+      "voice": "callum"
+    },
+    "anouk": {
+      "name": "Anouk Crane",
+      "sprite": "games/grid/assets/sprites/anouk.png",
+      "voice": "laura"
+    },
+    "julian": {
+      "name": "Julian Crane",
+      "sprite": "games/grid/assets/sprites/julian.png",
+      "voice": "roger"
+    }
+  },
+  "page": {
+    "w": 276,
+    "h": 130,
+    "padding": [
+      5,
+      0,
+      0,
+      22
+    ]
+  },
+  "room": {
+    "name": "study",
+    "w": 232,
+    "css": [
+      "min-height: 120px"
+    ]
+  },
+  "item": {
+    "name": "bookcase",
+    "w": 40,
+    "left": 128,
+    "books": 36,
+    "css": []
+  },
+  "beats": [
+    {
+      "who": "anouk",
+      "text": "We asked for a bookcase, floor to ceiling. It stops where the books stop.",
+      "say": "[drily] We asked for a bookcase, floor to ceiling. [beat] It stops where the books stop.",
+      "hold": 0.1
+    },
+    {
+      "who": "al",
+      "text": "Easy. height: 100% on the bookcase. Fill the room.",
+      "say": "[confidently] Easy. Height, a hundred percent, on the bookcase. [beat] Fill the room.",
+      "do": [
+        {
+          "at": 1.3,
+          "add": ".bookcase",
+          "css": "height: 100%"
+        },
+        {
+          "at": "end+0.2",
+          "stamp": "STILL SHORT",
+          "ok": false,
+          "check": "fills"
+        }
+      ],
+      "hold": 1.1
+    },
+    {
+      "who": "julian",
+      "text": "100%, and it hasn't grown a millimetre.",
+      "say": "[exasperated] A hundred percent, and it hasn't grown a millimetre.",
+      "do": [
+        {
+          "at": 0.2,
+          "kind": "tag",
+          "text": "← just its books",
+          "check": "onlyBooks",
+          "dur": 3.0
+        }
+      ]
+    },
+    {
+      "who": "hugh",
+      "text": "100% of what, though? The study's height is auto. min-height doesn't change that.",
+      "say": "A hundred percent of what, though? [beat] The study's height is auto. [beat] Min height doesn't change that.",
+      "do": [
+        {
+          "at": 1.4,
+          "kind": "mark",
+          "rule": ".study",
+          "css": "min-height: 120px",
+          "dur": 4.6
+        }
+      ]
+    },
+    {
+      "who": "hugh",
+      "text": "No height to take a percentage of, so 100% counts as auto.",
+      "say": "No height to take a percentage of, [beat] so a hundred percent counts as auto.",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "mark",
+          "rule": ".bookcase",
+          "css": "height: 100%",
+          "dur": 3.6
+        }
+      ]
+    },
+    {
+      "who": "hugh",
+      "text": "Give the study a real height. height: 120px.",
+      "say": "Give the study a real height. [beat] Height, a hundred and twenty pixels.",
+      "do": [
+        {
+          "at": "end-0.8",
+          "swap": ".study",
+          "css": "min-height: 120px",
+          "to": "height: 120px"
+        },
+        {
+          "at": "end+0.2",
+          "stamp": "SIGNED OFF",
+          "ok": true,
+          "check": "fills",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "al",
+      "text": "So the min-height was the problem?",
+      "say": "[puzzled] So the min height was the problem?"
+    },
+    {
+      "who": "hugh",
+      "text": "Any auto height is. Or make the study flex, drop the 100%, and stretch fills it.",
+      "say": "Any auto height is. [beat] Or make the study flex, drop the hundred percent, and stretch fills it.",
+      "hold": 0.4
+    },
+    {
+      "who": "hugh",
+      "text": "Grid Designs. Twenty rooms, all real CSS. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

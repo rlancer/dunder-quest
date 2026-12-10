@@ -1,0 +1,448 @@
+{
+  "title": "Git: discard changes to one file with git restore",
+  "game": "prince",
+  "url": "dunderquest.com/prince",
+  "youtube": {
+    "title": "Git: discard changes to one file (git restore) #git",
+    "description": "Want to throw away your changes to one file and keep the rest? git reset --hard (or git checkout .) throws away the changes in every file, and work you never committed can't be got back: there's nothing in the reflog. Discard just the one file:\n\ngit restore gate.txt\n\ngit status even says so, in its hint: use \"git restore\" to discard changes in working directory. git diff then shows your other file's changes still there. If you already ran git add on it, unstage it first with git restore --staged gate.txt, or do both at once with git restore --staged --worktree gate.txt.\n\nLearn Git with a dagger that only rewinds to a commit, in a palace where every torch and door is a file in a real Git repo: https://dunderquest.com/prince/ (free, in your browser, no sign-up).",
+    "tags": [
+      "git discard changes to one file",
+      "git restore",
+      "git restore file",
+      "git undo changes to a file",
+      "git discard local changes",
+      "git restore --staged",
+      "git reset --hard lost changes",
+      "git checkout file",
+      "git revert file to last commit",
+      "learn git",
+      "git tutorial",
+      "Prince of Versions",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Prince of Versions"
+    ],
+    "video": "iz6qb1aLY14",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "The trap: this throws away every file's changes",
+      "code": [
+        "git reset --hard",
+        "# or: git checkout ."
+      ]
+    },
+    {
+      "label": "The fix: throw away one file's changes",
+      "code": [
+        "git restore gate.txt",
+        "git diff   # torch.txt is still changed"
+      ]
+    },
+    {
+      "label": "Already staged with git add? Unstage it too",
+      "code": [
+        "git restore --staged --worktree gate.txt"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn Git with a dagger that only rewinds to a commit. Free, in your browser.",
+  "background": "games/prince/assets/backgrounds/hall.png",
+  "endBackground": "games/prince/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/prince/assets/audio/music_room.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/prince/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/prince/assets/audio/lever.wav",
+    "buzz": "games/prince/assets/audio/error.wav",
+    "win": "games/prince/assets/audio/clear.wav",
+    "sting": "games/prince/assets/audio/commit.wav",
+    "applause": "games/prince/assets/audio/gate.wav"
+  },
+  "cast": {
+    "prince": {
+      "name": "The Prince",
+      "sprite": "games/prince/assets/sprites/prince.png",
+      "voice": "harry",
+      "face": [
+        21,
+        2,
+        21,
+        21
+      ]
+    },
+    "princess": {
+      "name": "Princess Shirin",
+      "sprite": "games/prince/assets/sprites/princess.png",
+      "voice": "lily",
+      "face": [
+        12,
+        4,
+        24,
+        24
+      ]
+    },
+    "vizier": {
+      "name": "Grand Vizier Rebasir",
+      "sprite": "games/prince/assets/sprites/vizier.png",
+      "voice": "callum",
+      "face": [
+        10,
+        0,
+        28,
+        28
+      ]
+    },
+    "narrator": {
+      "name": "Prince of Versions",
+      "sprite": "games/prince/assets/sprites/prince.png",
+      "voice": "george",
+      "face": [
+        1109,
+        2,
+        21,
+        21
+      ]
+    }
+  },
+  "git": {
+    "date": "1796900400 +0000",
+    "authors": {
+      "prince": [
+        "The Prince",
+        "prince@palace.example"
+      ]
+    },
+    "setup": [
+      {
+        "who": "prince",
+        "files": {
+          "torch.txt": [
+            "torch: out"
+          ],
+          "gate.txt": [
+            "gate: open"
+          ]
+        },
+        "commit": "Build the room",
+        "date": "1796893200 +0000"
+      }
+    ],
+    "steps": [
+      {
+        "start": true,
+        "files": {
+          "torch.txt": [
+            "torch: lit"
+          ],
+          "gate.txt": [
+            "gate: barred"
+          ]
+        },
+        "exit": 0,
+        "out": [],
+        "room": [
+          "torch: lit",
+          "gate: barred"
+        ],
+        "head": "ab41c72",
+        "committed": [
+          "torch: out",
+          "gate: open"
+        ]
+      },
+      {
+        "cmd": "git reset --hard",
+        "exit": 0,
+        "out": [
+          "HEAD is now at ab41c72 Build the room"
+        ],
+        "room": [
+          "torch: out",
+          "gate: open"
+        ],
+        "head": "ab41c72",
+        "committed": [
+          "torch: out",
+          "gate: open"
+        ]
+      },
+      {
+        "files": {
+          "torch.txt": [
+            "torch: lit"
+          ]
+        },
+        "exit": 0,
+        "out": [],
+        "room": [
+          "torch: lit",
+          "gate: open"
+        ],
+        "head": "ab41c72",
+        "committed": [
+          "torch: out",
+          "gate: open"
+        ]
+      },
+      {
+        "files": {
+          "gate.txt": [
+            "gate: barred"
+          ]
+        },
+        "exit": 0,
+        "out": [],
+        "room": [
+          "torch: lit",
+          "gate: barred"
+        ],
+        "head": "ab41c72",
+        "committed": [
+          "torch: out",
+          "gate: open"
+        ]
+      },
+      {
+        "cmd": "git status",
+        "exit": 0,
+        "out": [
+          "On branch main",
+          "Changes not staged for commit:",
+          "  (use \"git add <file>...\" to update what will be committed)",
+          "  (use \"git restore <file>...\" to discard changes in working directory)",
+          "\tmodified:   gate.txt",
+          "\tmodified:   torch.txt",
+          "",
+          "no changes added to commit (use \"git add\" and/or \"git commit -a\")"
+        ],
+        "room": [
+          "torch: lit",
+          "gate: barred"
+        ],
+        "head": "ab41c72",
+        "committed": [
+          "torch: out",
+          "gate: open"
+        ]
+      },
+      {
+        "cmd": "git restore gate.txt",
+        "exit": 0,
+        "out": [],
+        "room": [
+          "torch: lit",
+          "gate: open"
+        ],
+        "head": "ab41c72",
+        "committed": [
+          "torch: out",
+          "gate: open"
+        ]
+      },
+      {
+        "cmd": "git diff",
+        "exit": 0,
+        "out": [
+          "diff --git a/torch.txt b/torch.txt",
+          "index 19e073f..97c8317 100644",
+          "--- a/torch.txt",
+          "+++ b/torch.txt",
+          "@@ -1 +1 @@",
+          "-torch: out",
+          "+torch: lit"
+        ],
+        "room": [
+          "torch: lit",
+          "gate: open"
+        ],
+        "head": "ab41c72",
+        "committed": [
+          "torch: out",
+          "gate: open"
+        ]
+      }
+    ]
+  },
+  "beats": [
+    {
+      "who": "prince",
+      "text": "I lit the torch! But someone barred the gate.",
+      "say": "[proudly] I lit the torch! [puzzled] But someone barred the gate."
+    },
+    {
+      "who": "vizier",
+      "text": "I did. Undo it, boy. Reset hard!",
+      "say": "[slyly] I did. Undo it, boy. Reset hard!"
+    },
+    {
+      "who": "prince",
+      "text": "git reset --hard",
+      "say": "Git reset, dash dash hard.",
+      "do": [
+        {
+          "at": 0.05,
+          "kind": "run",
+          "step": 1,
+          "type": 1.2,
+          "sfx": "rewind",
+          "sfxAt": 1.25
+        },
+        {
+          "at": "end+0.3",
+          "stamp": "TORCH OUT TOO",
+          "ok": false,
+          "check": "kept",
+          "x": 680,
+          "y": 1240,
+          "size": 42,
+          "tilt": -4
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "prince",
+      "text": "My torch went out! I never committed it!",
+      "say": "[alarmed] My torch went out! I never committed it!"
+    },
+    {
+      "who": "princess",
+      "text": "Reset hard resets every file. And uncommitted work has no reflog.",
+      "say": "Reset hard resets every file. [gravely] And uncommitted work has no reflog."
+    },
+    {
+      "who": "princess",
+      "text": "Light it again.",
+      "say": "Light it again.",
+      "do": [
+        {
+          "at": "end",
+          "kind": "run",
+          "step": 2,
+          "type": 0,
+          "sfx": "torch"
+        }
+      ]
+    },
+    {
+      "who": "vizier",
+      "text": "And I bar it again!",
+      "say": "[cackling] And I bar it again!",
+      "do": [
+        {
+          "at": "end-0.3",
+          "kind": "run",
+          "step": 3,
+          "type": 0,
+          "sfx": "gate"
+        }
+      ]
+    },
+    {
+      "who": "princess",
+      "text": "Now ask git status.",
+      "say": "Now ask git status."
+    },
+    {
+      "who": "prince",
+      "text": "git status",
+      "say": "Git status.",
+      "do": [
+        {
+          "at": 0.05,
+          "kind": "run",
+          "step": 4,
+          "type": 0.6,
+          "sfx": "draw",
+          "sfxAt": 0.65
+        }
+      ],
+      "hold": 0.6
+    },
+    {
+      "who": "princess",
+      "text": "It says it: git restore, just the file you name.",
+      "say": "It says it. Git restore, just the file you name.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "mark",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "who": "prince",
+      "text": "git restore gate.txt",
+      "say": "Git restore gate dot T X T.",
+      "do": [
+        {
+          "at": 0.05,
+          "kind": "run",
+          "step": 5,
+          "type": 1.0,
+          "sfx": "gate",
+          "sfxAt": 1.05
+        },
+        {
+          "at": "end+0.3",
+          "stamp": "TORCH KEPT",
+          "ok": true,
+          "holds": true,
+          "check": "kept",
+          "sfx": "win",
+          "x": 680,
+          "y": 1240,
+          "size": 42,
+          "tilt": -3
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "prince",
+      "text": "git diff",
+      "say": "Git diff.",
+      "do": [
+        {
+          "at": 0.05,
+          "kind": "run",
+          "step": 6,
+          "type": 0.5,
+          "sfx": "draw",
+          "sfxAt": 0.55
+        }
+      ],
+      "hold": 0.4
+    },
+    {
+      "who": "princess",
+      "text": "Torch still lit. Only the gate went back.",
+      "say": "Torch still lit. Only the gate went back."
+    },
+    {
+      "who": "vizier",
+      "text": "Already added it? Restore --staged first.",
+      "say": "[grumbling] Already added it? Restore, dash dash staged, first."
+    },
+    {
+      "who": "narrator",
+      "text": "Prince of Versions. Learn Git with a dagger that only rewinds to a commit. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.6
+    }
+  ]
+}

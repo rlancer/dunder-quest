@@ -1,0 +1,489 @@
+{
+  "title": "Rust E0507: cannot move out of index of Vec<String>",
+  "game": "curb",
+  "url": "dunderquest.com/curb",
+  "youtube": {
+    "title": "Rust E0507: cannot move out of index of Vec‹String› #rust",
+    "description": "Rust's E0507, cannot move out of index of Vec‹String›, in under a minute. Indexing a Vec doesn't hand you the value: the Vec owns it, and a String isn't Copy, so let mine = tray[0]; would move it out and leave a hole. rustc's own help says what to do: borrow it (&tray[0]), or clone it if the performance cost is acceptable (tray[0].clone()). (YouTube won't take angle brackets, so Vec‹String› is written with ‹ ›.)\n\nThe error:\nfn main() {\n    let tray = vec![\n        String::from(\"Shrimp\"),\n        String::from(\"Shrimp\"),\n    ];\n    let mine = tray[0];\n    println!(\"{mine} for Barry.\");\n}\nerror[E0507]: cannot move out of index of `Vec‹String›`\n\nThe fix, borrow it:\nfn main() {\n    let tray = vec![\n        String::from(\"Shrimp\"),\n        String::from(\"Shrimp\"),\n    ];\n    let mine = &tray[0];\n    println!(\"{mine} for Barry.\");\n}\n\nIt prints: Shrimp for Barry.\n\nOr, when you need a String of your own, clone it:\n    let mine = tray[0].clone();\n\nThe same E0507 comes up as \"cannot move out of `*r` which is behind a shared reference\" when you dereference a borrow (let mine = *r;) to take a String it points to: use the reference, or clone it.\n\nEvery plan in the game is real Rust, checked by the real rustc: learn Rust one petty dispute at a time at https://dunderquest.com/curb/ (free, in your browser, no sign-up). #rustlang",
+    "tags": [
+      "rust E0507",
+      "cannot move out of index of vec",
+      "cannot move out of index",
+      "cannot move out of borrowed content",
+      "behind a shared reference",
+      "rust move out of vec",
+      "rust clone",
+      "rust borrow checker",
+      "rust ownership",
+      "rust borrowing",
+      "learn rust",
+      "rust tutorial",
+      "rustlang",
+      "Curb Your Oxidation",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Curb Your Oxidation"
+    ],
+    "video": "cNgJF1f4owc",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "error[E0507]: cannot move out of index of `Vec<String>`",
+      "code": [
+        "fn main() {",
+        "    let tray = vec![",
+        "        String::from(\"Shrimp\"),",
+        "        String::from(\"Shrimp\"),",
+        "    ];",
+        "    let mine = tray[0];",
+        "    println!(\"{mine} for Barry.\");",
+        "}"
+      ]
+    },
+    {
+      "label": "The fix: borrow it (rustc's first help)",
+      "code": [
+        "fn main() {",
+        "    let tray = vec![",
+        "        String::from(\"Shrimp\"),",
+        "        String::from(\"Shrimp\"),",
+        "    ];",
+        "    let mine = &tray[0];",
+        "    println!(\"{mine} for Barry.\");",
+        "}"
+      ]
+    },
+    {
+      "label": "Or clone it, when you need a String of your own (rustc's second help)",
+      "code": [
+        "fn main() {",
+        "    let tray = vec![",
+        "        String::from(\"Shrimp\"),",
+        "        String::from(\"Shrimp\"),",
+        "    ];",
+        "    let mine = tray[0].clone();",
+        "    println!(\"{mine} for Barry.\");",
+        "}"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.15,
+  "tagline": "Learn Rust, one petty dispute at a time. Free, in your browser.",
+  "background": "games/curb/assets/backgrounds/buffet.png",
+  "endBackground": "games/curb/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/curb/assets/audio/music_tension.ogg",
+    "gain_db": -22
+  },
+  "sfx": "games/curb/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/curb/assets/audio/bump.wav",
+    "type": "games/curb/assets/audio/bump.wav",
+    "move": "games/curb/assets/audio/bump.wav",
+    "applause": "games/curb/assets/audio/goal.wav",
+    "buzz": "games/curb/assets/audio/scratch.wav",
+    "sting": "games/curb/assets/audio/sting.wav",
+    "card": "games/curb/assets/audio/bump.wav"
+  },
+  "sfxGain": {
+    "type": -16,
+    "move": -12,
+    "stamp": -12,
+    "buzz": -6,
+    "applause": -9,
+    "sting": -7,
+    "card": -14
+  },
+  "hook": {
+    "small": "RUST ERROR E0507",
+    "big": [
+      "CANNOT MOVE",
+      "OUT OF INDEX"
+    ],
+    "rest": "of Vec<String>"
+  },
+  "endCard": {
+    "name": [
+      "CURB YOUR",
+      "OXIDATION"
+    ],
+    "scenes": 10
+  },
+  "rust": {
+    "file": "shrimp.rs",
+    "preset": [
+      0,
+      7
+    ],
+    "programs": {
+      "broken": {
+        "lines": [
+          "fn main() {",
+          "    let tray = vec![",
+          "        String::from(\"Shrimp\"),",
+          "        String::from(\"Shrimp\"),",
+          "    ];",
+          "    let mine = tray[0];",
+          "    println!(\"{mine} for Barry.\");",
+          "}"
+        ],
+        "code": "E0507",
+        "message": "cannot move out of index of `Vec<String>`",
+        "arrow": 6,
+        "labels": [
+          "move occurs because value has type `String`, which does not implement the `Copy` trait"
+        ],
+        "helps": [
+          {
+            "text": "help: consider borrowing here",
+            "fix": "fixed"
+          },
+          {
+            "text": "help: consider cloning the value if the performance cost is acceptable",
+            "fix": "cloned"
+          }
+        ],
+        "shown": [
+          {
+            "text": "error[E0507]: cannot move out of index of `Vec<String>`",
+            "kind": "hdr"
+          },
+          {
+            "text": " --> shrimp.rs:6:16",
+            "kind": "at"
+          },
+          {
+            "text": "6 |     let mine = tray[0];",
+            "kind": "src"
+          },
+          {
+            "text": "  |                ^^^^^^^",
+            "kind": "carets"
+          },
+          {
+            "text": "move occurs because value has type `String`, which does not implement the `Copy` trait",
+            "kind": "label"
+          },
+          {
+            "text": "help: consider borrowing here",
+            "kind": "sugg"
+          },
+          {
+            "text": "6 |     let mine = &tray[0];",
+            "kind": "src"
+          },
+          {
+            "text": "  |                +",
+            "kind": "plus"
+          },
+          {
+            "text": "help: consider cloning the value if the performance cost is acceptable",
+            "kind": "sugg"
+          },
+          {
+            "text": "6 |     let mine = tray[0].clone();",
+            "kind": "src"
+          },
+          {
+            "text": "  |                       ++++++++",
+            "kind": "plus"
+          }
+        ]
+      },
+      "fixed": {
+        "lines": [
+          "fn main() {",
+          "    let tray = vec![",
+          "        String::from(\"Shrimp\"),",
+          "        String::from(\"Shrimp\"),",
+          "    ];",
+          "    let mine = &tray[0];",
+          "    println!(\"{mine} for Barry.\");",
+          "}"
+        ],
+        "stdout": [
+          "Shrimp for Barry."
+        ]
+      },
+      "cloned": {
+        "lines": [
+          "fn main() {",
+          "    let tray = vec![",
+          "        String::from(\"Shrimp\"),",
+          "        String::from(\"Shrimp\"),",
+          "    ];",
+          "    let mine = tray[0].clone();",
+          "    println!(\"{mine} for Barry.\");",
+          "}"
+        ],
+        "stdout": [
+          "Shrimp for Barry."
+        ]
+      }
+    },
+    "shared": {
+      "lines": [
+        "fn main() {",
+        "    let name = String::from(\"Gil\");",
+        "    let r = &name;",
+        "    let mine = *r;",
+        "    println!(\"{mine}\");",
+        "}"
+      ],
+      "message": "cannot move out of `*r` which is behind a shared reference",
+      "helps": [
+        "help: consider removing the dereference here",
+        "help: consider cloning the value if the performance cost is acceptable"
+      ]
+    }
+  },
+  "cast": {
+    "barry": {
+      "name": "Barry Danvers",
+      "sprite": "games/curb/assets/sprites/barry.png",
+      "face": "games/curb/assets/sprites/barry_face.png",
+      "voice": "eric"
+    },
+    "sharon": {
+      "name": "Sharon Greene",
+      "sprite": "games/curb/assets/sprites/sharon.png",
+      "face": "games/curb/assets/sprites/sharon_face.png",
+      "voice": "jessica"
+    },
+    "gil": {
+      "name": "Gil Greene",
+      "sprite": "games/curb/assets/sprites/gil.png",
+      "face": "games/curb/assets/sprites/gil_face.png"
+    }
+  },
+  "beats": [
+    {
+      "who": "barry",
+      "text": "Club brunch. One tray. Two shrimp left.",
+      "say": "[conspiratorially] Club brunch. One tray. Two shrimp left.",
+      "do": [
+        {
+          "at": 0.2,
+          "kind": "type",
+          "line": 1,
+          "sfx": "type"
+        },
+        {
+          "at": 1.0,
+          "kind": "type",
+          "line": 2,
+          "sfx": "type"
+        },
+        {
+          "at": 1.6,
+          "kind": "type",
+          "line": 3,
+          "sfx": "type"
+        },
+        {
+          "at": "end-0.3",
+          "kind": "type",
+          "line": 4,
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "Gil's eyeing them. I take the first one.",
+      "say": "Gil's eyeing them. [smugly] I take the first one.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "walk",
+          "who": "gil",
+          "dur": 1.2
+        },
+        {
+          "at": "end-0.6",
+          "kind": "type",
+          "line": 5,
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "Shrimp for Barry. Done.",
+      "say": "[briskly] Shrimp for Barry. Done.",
+      "do": [
+        {
+          "at": 0.2,
+          "kind": "type",
+          "line": 6,
+          "sfx": "type"
+        },
+        {
+          "at": "end+0.15",
+          "kind": "rehearse",
+          "line": 2
+        },
+        {
+          "at": "end+0.5",
+          "kind": "rehearse",
+          "line": 6
+        },
+        {
+          "at": "end+0.85",
+          "kind": "interrupt"
+        },
+        {
+          "at": "end+0.85",
+          "stamp": "WON'T COMPILE",
+          "ok": false,
+          "check": "compiles"
+        }
+      ],
+      "hold": 1.6
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "`E0507`! You can't move that shrimp out of the tray!",
+      "say": "[shouting] E, oh five oh seven! You can't MOVE that shrimp out of the tray!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "point",
+          "row": 0
+        }
+      ]
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "`tray[0]` is the tray's. The `Vec` owns it.",
+      "say": "Tray, zero, is the TRAY'S. The vec owns it.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "point",
+          "row": 2
+        }
+      ]
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "A `String` isn't `Copy`. Take it and the tray has a hole!",
+      "say": "[exasperated] A String isn't Copy. Take it, and the tray has a HOLE in it!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "point",
+          "row": 4
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "So I just stand here. And look at it.",
+      "say": "[slowly, suspicious] So I just... stand here. And look at it.",
+      "hold": 0.3
+    },
+    {
+      "who": "sharon",
+      "text": "Yes! Rust says so. Borrow it. Look, don't take!",
+      "say": "[firmly] Yes! Rust says so. Borrow it. LOOK, don't take!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "point",
+          "row": 5
+        }
+      ]
+    },
+    {
+      "who": "sharon",
+      "text": "Or `.clone()` it, if you can afford a second shrimp.",
+      "say": "Or clone it, if you can afford a second shrimp.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "point",
+          "row": 8
+        },
+        {
+          "at": "end+0.1",
+          "kind": "close"
+        },
+        {
+          "at": "end+0.2",
+          "kind": "program",
+          "name": "fixed",
+          "sfx": "move"
+        }
+      ],
+      "hold": 0.6
+    },
+    {
+      "who": "sharon",
+      "text": "One `&`. `mine` borrows it. The tray keeps its shrimp.",
+      "say": "[patiently] One ampersand. Mine borrows it. The tray keeps its shrimp.",
+      "do": [
+        {
+          "at": 0.4,
+          "kind": "mark",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "Shrimp for Barry.",
+      "say": "[pleased] Shrimp for Barry.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "print",
+          "line": 0
+        },
+        {
+          "at": "end+0.1",
+          "stamp": "IT COMPILES",
+          "ok": true,
+          "check": "runs",
+          "holds": true
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "A borrowed shrimp. At these dues.",
+      "say": "[squinting, deadpan] A borrowed shrimp. [beat] At these dues.",
+      "do": [
+        {
+          "at": "end+0.1",
+          "kind": "freeze",
+          "sfx": "sting",
+          "sfxAt": 0.35
+        }
+      ],
+      "hold": 1.6
+    },
+    {
+      "who": "sharon",
+      "text": "Curb Your Oxidation. Ten scenes of real Rust. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true,
+          "sfx": "card"
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}
