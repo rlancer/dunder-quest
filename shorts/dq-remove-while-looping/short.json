@@ -241,7 +241,8 @@
           "at": "end+0.6",
           "stamp": "ONE SLIPPED PAST",
           "lines": [
-            "ONE SLIPPED",
+            "ONE",
+            "SLIPPED",
             "PAST"
           ],
           "ok": false,
@@ -370,7 +371,8 @@
           "at": "end+0.6",
           "stamp": "NONE LEFT",
           "lines": [
-            "NONE LEFT"
+            "NONE",
+            "LEFT"
           ],
           "ok": true,
           "check": "clear",
