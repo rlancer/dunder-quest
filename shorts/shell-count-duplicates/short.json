@@ -5,16 +5,51 @@
   "youtube": {
     "title": "How to count duplicate lines in Linux (sort | uniq -c) #linux #bash",
     "description": "uniq -c only counts a repeat that's right next to the one before, so on an unsorted file the counts come out wrong. Sort first, then sort the counts biggest first:\n\nsort orders.txt | uniq -c | sort -rn\n\nLearn the Unix shell in a restaurant kitchen, where every station is a command and the pass is a pipe: https://dunderquest.com/shell/ (free, in your browser, no sign-up).",
-    "tags": ["count duplicate lines linux", "uniq -c", "sort uniq -c", "sort uniq -c sort -rn", "count occurrences bash", "uniq not working", "most common line in a file", "linux command line", "bash", "learn bash", "terminal for beginners", "Yes, Shell!", "Dunder Quest"],
-    "playlists": ["Shorts", "Yes, Shell!"],
-    "video": ""
+    "tags": [
+      "count duplicate lines linux",
+      "uniq -c",
+      "sort uniq -c",
+      "sort uniq -c sort -rn",
+      "count occurrences bash",
+      "uniq not working",
+      "most common line in a file",
+      "linux command line",
+      "bash",
+      "learn bash",
+      "terminal for beginners",
+      "Yes, Shell!",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Yes, Shell!"
+    ],
+    "video": "Dk6JRtoIeSg",
+    "published": "2026-12-10"
   },
+  "lesson": [
+    {
+      "label": "Not this: counts only repeats that are side by side",
+      "code": [
+        "uniq -c orders.txt"
+      ]
+    },
+    {
+      "label": "This: sort, count, biggest first",
+      "code": [
+        "sort orders.txt | uniq -c | sort -rn"
+      ]
+    }
+  ],
   "fps": 30,
   "tempo": 1.08,
   "tagline": "Learn the Unix shell in a restaurant kitchen. Free, in your browser.",
   "background": "games/shell/assets/backgrounds/pass.png",
   "endBackground": "games/shell/assets/backgrounds/title.png",
-  "music": {"file": "games/shell/assets/audio/music_service.ogg", "gain_db": -21},
+  "music": {
+    "file": "games/shell/assets/audio/music_service.ogg",
+    "gain_db": -21
+  },
   "sfx": "games/shell/assets/audio",
   "sfxFiles": {
     "chip": "games/shell/assets/audio/chip.wav",
@@ -26,17 +61,51 @@
     "win": "games/shell/assets/audio/win.wav",
     "sting": "games/shell/assets/audio/sting.wav"
   },
-  "sfxGain": {"printer": -14, "chip": -10},
+  "sfxGain": {
+    "printer": -14,
+    "chip": -10
+  },
   "cast": {
-    "awk": {"name": "Uncle Awk", "sprite": "games/shell/assets/sprites/awk.png", "voice": "bill"},
-    "chef": {"name": "Chef Bourne", "sprite": "games/shell/assets/sprites/chef.png", "voice": "will"},
-    "shell": {"name": "Shell", "sprite": "games/shell/assets/sprites/shell.png", "voice": "matilda"},
-    "dev": {"name": "Dev Null", "sprite": "games/shell/assets/sprites/dev.png", "voice": "roger"},
-    "narrator": {"name": "", "sprite": "games/shell/assets/sprites/chef.png", "voice": "brian"}
+    "awk": {
+      "name": "Uncle Awk",
+      "sprite": "games/shell/assets/sprites/awk.png",
+      "voice": "bill"
+    },
+    "chef": {
+      "name": "Chef Bourne",
+      "sprite": "games/shell/assets/sprites/chef.png",
+      "voice": "will"
+    },
+    "shell": {
+      "name": "Shell",
+      "sprite": "games/shell/assets/sprites/shell.png",
+      "voice": "matilda"
+    },
+    "dev": {
+      "name": "Dev Null",
+      "sprite": "games/shell/assets/sprites/dev.png",
+      "voice": "roger"
+    },
+    "narrator": {
+      "name": "",
+      "sprite": "games/shell/assets/sprites/chef.png",
+      "voice": "brian"
+    }
   },
   "file": {
     "name": "orders.txt",
-    "lines": ["beef dip", "beef dip", "beef dip", "fries", "tuna melt", "fries", "turkey club", "fries", "veggie melt", "fries"]
+    "lines": [
+      "beef dip",
+      "beef dip",
+      "beef dip",
+      "fries",
+      "tuna melt",
+      "fries",
+      "turkey club",
+      "fries",
+      "veggie melt",
+      "fries"
+    ]
   },
   "runs": {
     "uniq -c orders.txt": [
@@ -65,50 +134,201 @@
     ]
   },
   "facts": [
-    {"why": "Shell: fries is on there four times", "cmd": "grep -cx fries orders.txt", "out": ["4"]},
-    {"why": "Shell: and every one says 1", "cmd": "uniq -c orders.txt | grep -cx ' *1 fries'", "out": ["4"]},
-    {"why": "Awk reads the top of uniq -c: beef dip, three", "cmd": "uniq -c orders.txt | head -n 1", "out": ["      3 beef dip"]},
-    {"why": "the most ordered dish really is fries, four", "cmd": "sort orders.txt | uniq -c | sort -rn | head -n 1", "out": ["      4 fries"]}
+    {
+      "why": "Shell: fries is on there four times",
+      "cmd": "grep -cx fries orders.txt",
+      "out": [
+        "4"
+      ]
+    },
+    {
+      "why": "Shell: and every one says 1",
+      "cmd": "uniq -c orders.txt | grep -cx ' *1 fries'",
+      "out": [
+        "4"
+      ]
+    },
+    {
+      "why": "Awk reads the top of uniq -c: beef dip, three",
+      "cmd": "uniq -c orders.txt | head -n 1",
+      "out": [
+        "      3 beef dip"
+      ]
+    },
+    {
+      "why": "the most ordered dish really is fries, four",
+      "cmd": "sort orders.txt | uniq -c | sort -rn | head -n 1",
+      "out": [
+        "      4 fries"
+      ]
+    }
   ],
   "beats": [
-    {"who": "awk", "text": "Chef! What's our most ordered dish? I want it on the board!",
-     "say": "[shouting] Chef! What's our most ordered dish? I want it on the board!"},
-    {"who": "chef", "text": "uniq -c counts the repeats.",
-     "say": "Unique dash C counts the repeats.",
-     "do": [{"at": 0.1, "kind": "type", "text": "uniq -c orders.txt", "dur": 0.9, "sfx": "chip"},
-            {"at": "end+0.1", "kind": "run", "cmd": "uniq -c orders.txt", "sfx": "printer"}],
-     "hold": 1.3},
-    {"who": "awk", "text": "Beef dip! Three! Write it up!",
-     "say": "[triumphant, shouting] Beef dip! Three! Write it up!",
-     "do": [{"at": "end-0.2", "kind": "board", "dish": "beef dip", "count": 3, "sfx": "chalk"}],
-     "hold": 0.5},
-    {"who": "shell", "text": "Look again, Chef. Fries is on there four times, and every one says 1.",
-     "say": "[dry] Look again, Chef. Fries is on there four times, and every one says one.",
-     "do": [{"at": 1.1, "kind": "mark", "word": "fries", "tone": "bad", "sfx": "miss"},
-            {"at": "end+0.1", "stamp": "WRONG COUNT", "ok": false, "check": "boardTrue", "x": 640, "y": 700}],
-     "hold": 1.4},
-    {"who": "shell", "text": "uniq only counts a repeat that's right behind the one before. So sort first.",
-     "say": "Unique only counts a repeat that's right behind the one before. [beat] So sort first.",
-     "do": [{"at": "end-0.6", "kind": "type", "text": "sort orders.txt | uniq -c", "dur": 1.1, "sfx": "chip"},
-            {"at": "end+0.6", "kind": "run", "cmd": "sort orders.txt | uniq -c", "sfx": "printer"}],
-     "hold": 1.2},
-    {"who": "shell", "text": "Now the repeats stand together. Four fries.",
-     "do": [{"at": 0.5, "kind": "mark", "word": "fries", "tone": "good", "sfx": "chip"}]},
-    {"who": "awk", "text": "Then why isn't it on top?!",
-     "say": "[outraged, shouting] Then why isn't it on top?!"},
-    {"who": "shell", "text": "Pipe it into sort -rn. Numbers, biggest first.",
-     "say": "Pipe it into sort dash R N. [beat] Numbers, biggest first.",
-     "do": [{"at": 0.3, "kind": "type", "text": " | sort -rn", "append": true, "dur": 0.6, "sfx": "chip"},
-            {"at": "end+0.1", "kind": "run", "cmd": "sort orders.txt | uniq -c | sort -rn", "sfx": "printer"},
-            {"at": "end+0.6", "kind": "mark", "word": "fries", "tone": "good"},
-            {"at": "end+0.8", "kind": "board", "dish": "fries", "count": 4, "sfx": "chalk"},
-            {"at": "end+1.2", "stamp": "MOST ORDERED", "ok": true, "holds": true, "check": "right", "sfx": "win"}],
-     "hold": 1.9},
-    {"who": "chef", "text": "Yes, Shell."},
-    {"who": "dev", "text": "sort, uniq -c, sort -rn. Write it down. Don't hand it to me.",
-     "say": "[flat] Sort. Unique dash C. Sort dash R N. [beat] Write it down. [beat] Don't hand it to me."},
-    {"who": "narrator", "text": "Yes, Shell! Learn the shell in a sandwich shop kitchen. Free, in your browser.",
-     "do": [{"at": 0, "end": true}],
-     "hold": 0.9}
+    {
+      "who": "awk",
+      "text": "Chef! What's our most ordered dish? I want it on the board!",
+      "say": "[shouting] Chef! What's our most ordered dish? I want it on the board!"
+    },
+    {
+      "who": "chef",
+      "text": "uniq -c counts the repeats.",
+      "say": "Unique dash C counts the repeats.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "type",
+          "text": "uniq -c orders.txt",
+          "dur": 0.9,
+          "sfx": "chip"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "run",
+          "cmd": "uniq -c orders.txt",
+          "sfx": "printer"
+        }
+      ],
+      "hold": 1.3
+    },
+    {
+      "who": "awk",
+      "text": "Beef dip! Three! Write it up!",
+      "say": "[triumphant, shouting] Beef dip! Three! Write it up!",
+      "do": [
+        {
+          "at": "end-0.2",
+          "kind": "board",
+          "dish": "beef dip",
+          "count": 3,
+          "sfx": "chalk"
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "shell",
+      "text": "Look again, Chef. Fries is on there four times, and every one says 1.",
+      "say": "[dry] Look again, Chef. Fries is on there four times, and every one says one.",
+      "do": [
+        {
+          "at": 1.1,
+          "kind": "mark",
+          "word": "fries",
+          "tone": "bad",
+          "sfx": "miss"
+        },
+        {
+          "at": "end+0.1",
+          "stamp": "WRONG COUNT",
+          "ok": false,
+          "check": "boardTrue",
+          "x": 640,
+          "y": 700
+        }
+      ],
+      "hold": 1.4
+    },
+    {
+      "who": "shell",
+      "text": "uniq only counts a repeat that's right behind the one before. So sort first.",
+      "say": "Unique only counts a repeat that's right behind the one before. [beat] So sort first.",
+      "do": [
+        {
+          "at": "end-0.6",
+          "kind": "type",
+          "text": "sort orders.txt | uniq -c",
+          "dur": 1.1,
+          "sfx": "chip"
+        },
+        {
+          "at": "end+0.6",
+          "kind": "run",
+          "cmd": "sort orders.txt | uniq -c",
+          "sfx": "printer"
+        }
+      ],
+      "hold": 1.2
+    },
+    {
+      "who": "shell",
+      "text": "Now the repeats stand together. Four fries.",
+      "do": [
+        {
+          "at": 0.5,
+          "kind": "mark",
+          "word": "fries",
+          "tone": "good",
+          "sfx": "chip"
+        }
+      ]
+    },
+    {
+      "who": "awk",
+      "text": "Then why isn't it on top?!",
+      "say": "[outraged, shouting] Then why isn't it on top?!"
+    },
+    {
+      "who": "shell",
+      "text": "Pipe it into sort -rn. Numbers, biggest first.",
+      "say": "Pipe it into sort dash R N. [beat] Numbers, biggest first.",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "type",
+          "text": " | sort -rn",
+          "append": true,
+          "dur": 0.6,
+          "sfx": "chip"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "run",
+          "cmd": "sort orders.txt | uniq -c | sort -rn",
+          "sfx": "printer"
+        },
+        {
+          "at": "end+0.6",
+          "kind": "mark",
+          "word": "fries",
+          "tone": "good"
+        },
+        {
+          "at": "end+0.8",
+          "kind": "board",
+          "dish": "fries",
+          "count": 4,
+          "sfx": "chalk"
+        },
+        {
+          "at": "end+1.2",
+          "stamp": "MOST ORDERED",
+          "ok": true,
+          "holds": true,
+          "check": "right",
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.9
+    },
+    {
+      "who": "chef",
+      "text": "Yes, Shell."
+    },
+    {
+      "who": "dev",
+      "text": "sort, uniq -c, sort -rn. Write it down. Don't hand it to me.",
+      "say": "[flat] Sort. Unique dash C. Sort dash R N. [beat] Write it down. [beat] Don't hand it to me."
+    },
+    {
+      "who": "narrator",
+      "text": "Yes, Shell! Learn the shell in a sandwich shop kitchen. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
   ]
 }

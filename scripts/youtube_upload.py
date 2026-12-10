@@ -112,6 +112,8 @@ def check_short(form: dict) -> list[str]:
         problems.append(f"Playlists should be {SHORTS_PLAYLIST!r} and the game's own.")
     if len(form["title"]) > 70:
         problems.append(f"The title is {len(form['title'])} characters: a Short's title is cut at about 70 on a phone.")
+    if any(c in form["title"] + form["description"] for c in "<>"):
+        problems.append("The title or description has a < or >, which YouTube refuses (invalidDescription): write an arrow as → and leave shell redirects out.")
     if not 5 <= len(form["tags"]) <= 15:
         problems.append(f"{len(form['tags'])} tags: give 5 to 15, the words people search for the lesson.")
     if sum(len(t) + (2 if " " in t else 0) for t in form["tags"]) + len(form["tags"]) > 500:
