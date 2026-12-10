@@ -299,3 +299,6 @@ body.gd { margin: 0; color: var(--cream); font: 1.0625rem/1.6 var(--body);
   .gdf-cloud { translate: calc(var(--span) * 0.55) 0; }
   .gdf-cloud i { display: none; }
 }
+
+/* Pixelify and VT323 draw "fi" and "fl" as one glyph that reads "A"; every `font:` shorthand resets the ligatures. */
+*, *::before, *::after { font-variant-ligatures: none !important; }

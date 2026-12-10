@@ -164,3 +164,6 @@ html.pv-rewinding, html.pv-rewinding * { user-select: none; }
 @keyframes pv-flicker { 0% { background-position-x: 0; } 30% { background-position-x: -40px; } 55% { background-position-x: -80px; } 70% { background-position-x: 0; } 85% { background-position-x: -40px; } }
 @keyframes pv-glow { 0%, 100% { opacity: 0.85; scale: 1; } 40% { opacity: 1; scale: 1.06; } 70% { opacity: 0.7; scale: 0.96; } }
 @media (prefers-reduced-motion: reduce) { .pv-torch, .pv-torch::before { animation: none; } .pv-torch { cursor: default; } }
+
+/* Pixelify and VT323 draw "fi" and "fl" as one glyph that reads "A"; every `font:` shorthand resets the ligatures. */
+*, *::before, *::after { font-variant-ligatures: none !important; }

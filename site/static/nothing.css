@@ -228,3 +228,6 @@ body.an { margin: 0; color: var(--paper); font: 1.0625rem/1.6 var(--body);
   .anf-lit { animation: none; }
   .anf-lit:nth-child(odd) { opacity: 0; }
 }
+
+/* Pixelify and VT323 draw "fi" and "fl" as one glyph that reads "A"; every `font:` shorthand resets the ligatures. */
+*, *::before, *::after { font-variant-ligatures: none !important; }

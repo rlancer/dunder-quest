@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: localhost doesn't work between Docker containers?</title>
+<!--
+  One frame of the Short, drawn by `render(t)` from the timeline that
+  shorts/render.ts works out (window.TL). Everything the console prints and
+  everything the dock shows comes from short.json's `steps`, which verify.ts
+  runs through a real Docker daemon (the command as typed here, its stdout,
+  stderr and exit code, the boxes, their networks and the networks made after
+  it), so the page draws only what real Docker did. The two ids (from
+  `docker run -d` and `docker network create`) are new every run: verify.ts
+  writes the ones it got to out/real.js, loaded below, and the console shows
+  those. render(t) returns `served`: whether the last output on the console is
+  the tea, fetched by a new box (not from inside tea itself), the claim the
+  stamps make.
+-->
+<style>
+  * { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
+  @font-face { font-family: "Audiowide"; src: url("../../games/who/assets/fonts/Audiowide.ttf"); }
+  @font-face { font-family: "Pixelify"; src: url("../../games/who/assets/fonts/PixelifySans.ttf"); font-weight: 400 700; }
+  @font-face { font-family: "VT323"; src: url("../../games/who/assets/fonts/VT323.ttf"); }
+  :root {
+    --ink: #12172a; --paper: #f2f0e0; --paper-dark: #d4d1bf; --navy: #1a3870; --navy-dark: #0a1733; --navy-light: #5c8cd1;
+    --amber: #f5b021; --amber-light: #ffdb73; --steel: #336e85; --steel-light: #8cd9e6; --rust: #b84d24; --rust-light: #ff8f66;
+    --green: #298052; --green-light: #7aeb99; --cream: #faf7e6; --dim: #73808f; --glass: #080f14; --glass-text: #d6ede6; --glass-dim: #6b8c8f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { position: relative; font-family: "Pixelify", sans-serif; color: var(--cream); }
+  .layer { position: absolute; inset: 0; }
+  .pixel { image-rendering: pixelated; }
+  #bg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-50%); }
+  #shade { background: linear-gradient(180deg, rgba(4, 9, 20, .74) 0%, rgba(4, 9, 20, .5) 40%, rgba(4, 9, 20, .8) 100%); }
+
+  /* The hook: on screen from the first frame to the last. */
+  #title { position: absolute; left: 0; right: 140px; top: 64px; text-align: center; font-family: "Audiowide";
+           text-shadow: 0 6px 0 rgba(0, 0, 0, .6); line-height: 1.04; }
+  #title .small { font-size: 54px; color: var(--cream); letter-spacing: 1px; }
+  #title .big { font-size: 112px; color: var(--amber); }
+  #title .site { font-family: "Pixelify"; font-size: 28px; color: var(--amber-light); margin-top: 6px; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
+
+  .panel { position: absolute; border: 4px solid #000; box-shadow: 0 10px 0 rgba(0, 0, 0, .45); }
+  .panel .head { height: 50px; line-height: 52px; padding: 0 18px; font-size: 30px; display: flex; justify-content: space-between; }
+  .panel .head .note { font-size: 24px; }
+
+  /* The dock: the boxes and networks real Docker has after each command. */
+  #dock { left: 36px; top: 380px; width: 904px; height: 400px; background: rgba(10, 23, 51, .93); overflow: hidden; }
+  #dock .head { background: var(--navy-dark); color: var(--cream); }
+  #dock .head .note { color: var(--navy-light); }
+  #yard { position: absolute; left: 0; top: 50px; width: 896px; height: 342px; }
+  #arrows { position: absolute; left: 0; top: 0; width: 896px; height: 342px; }
+  .empty { position: absolute; border: 4px dashed rgba(92, 140, 209, .55); color: var(--navy-light); font-size: 30px;
+           display: grid; place-items: center; left: 30px; top: 28px; width: 290px; height: 180px; }
+
+  .box { position: absolute; top: 28px; width: 290px; height: 180px; transform-origin: 50% 100%; }
+  .box.client { left: 30px; }
+  .box.tea { left: 576px; }
+  .box .steel { position: absolute; inset: 0; border: 6px solid #05112a; background:
+      repeating-linear-gradient(90deg, #2453a3 0 18px, #1a3c7a 18px 24px, #2d5fb3 24px 30px); }
+  .box .plate { position: absolute; left: 14px; top: 12px; padding: 0 12px; background: var(--amber); color: var(--ink);
+                font-size: 34px; line-height: 44px; font-weight: 700; border: 4px solid #000; white-space: nowrap; }
+  .box .note { position: absolute; left: 14px; right: 14px; top: 72px; height: 92px; background: var(--paper); border: 4px solid #000;
+               color: var(--ink); font-family: "VT323"; padding: 2px 12px; overflow: hidden; }
+  .note .path { font-size: 30px; line-height: 32px; color: var(--dim); white-space: nowrap; }
+  .note .text { font-size: 42px; line-height: 46px; white-space: nowrap; }
+  .chips { position: absolute; top: 222px; display: flex; gap: 10px; }
+  .chips.client { left: 30px; }
+  .chips.tea { left: 576px; }
+  .chip { font-family: "VT323"; font-size: 34px; line-height: 40px; padding: 0 12px; border: 3px solid #000; white-space: nowrap; }
+  .chip.bridge { background: var(--steel); color: var(--cream); }
+  .chip.crate { background: var(--amber); color: var(--ink); }
+  #made { position: absolute; left: 30px; right: 30px; top: 284px; height: 46px; display: flex; gap: 12px; align-items: center;
+          font-family: "VT323"; font-size: 34px; color: var(--navy-light); border-top: 3px solid rgba(92, 140, 209, .4); padding-top: 6px; }
+  .tag { position: absolute; font-family: "VT323"; font-size: 36px; line-height: 38px; white-space: nowrap; padding: 0 8px; }
+  .tag.ok { color: var(--green-light); }
+  .tag.bad { color: var(--rust-light); }
+  #pid { position: absolute; left: 90px; top: 20px; width: 190px; height: 190px; }
+  #pid img { width: 100%; height: 100%; }
+
+  /* The console: what real Docker printed. */
+  #console { left: 36px; top: 808px; width: 904px; height: 548px; background: var(--glass); }
+  #console .head { background: var(--steel); color: var(--cream); }
+  #console .head .note { color: var(--steel-light); }
+  #screen { position: absolute; left: 0; right: 0; top: 64px; bottom: 0; overflow: hidden; }
+  #lines { position: absolute; left: 20px; right: 16px; bottom: 16px; font-family: "VT323"; font-size: 46px; line-height: 46px;
+           color: var(--glass-text); white-space: pre-wrap; }
+  #lines .p { color: var(--amber); }
+  #lines .err { color: var(--rust-light); }
+  #lines .out { color: var(--green-light); }
+  #lines .id { color: var(--glass-dim); font-size: 27px; }
+  /* VT323's ">" reads as ")" at this size: the redirect gets a clearer face. */
+  #lines .gt { font-family: "Pixelify"; font-size: 36px; font-weight: 700; }
+  #lines .cur { display: inline-block; width: 20px; height: 40px; background: var(--glass-text); vertical-align: -6px; }
+
+  #stamp { position: absolute; left: 488px; top: 880px; font-family: "Pixelify"; font-weight: 700; font-size: 66px; padding: 6px 28px;
+           border: 10px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(250, 247, 230, .94); }
+  #stamp.ok { color: var(--green); border-color: var(--green); }
+  #stamp.bad { color: var(--rust); border-color: var(--rust); }
+
+  #talk { left: 36px; top: 1398px; width: 904px; height: 184px; background: rgba(10, 23, 51, .95); border-color: #000; }
+  #face { position: absolute; left: 12px; top: 12px; width: 152px; height: 152px; background: var(--navy); }
+  #face img { width: 152px; height: 152px; }
+  #name { position: absolute; left: -4px; top: -48px; height: 44px; line-height: 46px; padding: 0 14px; background: var(--amber); color: var(--ink);
+          font-size: 30px; border: 4px solid #000; border-bottom: none; }
+  #words { position: absolute; left: 184px; top: 10px; right: 16px; bottom: 10px; display: flex; align-items: center;
+           font-family: "Pixelify"; font-weight: 600; font-size: 48px; line-height: 54px; color: #fff; }
+  #words .w.now { color: var(--amber-light); }
+  #words .w.later { visibility: hidden; }
+
+  #end { opacity: 0; }
+  #endbg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-38%); }
+  #endshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 9, 20, .25) 0%, rgba(4, 9, 20, .55) 45%, rgba(4, 9, 20, .9) 100%); }
+  #endtext { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-family: "Audiowide";
+             text-shadow: 0 8px 0 rgba(0, 0, 0, .6); line-height: 1; }
+  #endtext .a { font-size: 176px; color: var(--amber); }
+  #endtext .b { font-size: 210px; color: var(--cream); }
+  #endtext .tag { position: static; font-family: "Pixelify"; font-size: 46px; line-height: 62px; margin: 52px auto 0; width: 820px; white-space: normal;
+                  background: rgba(10, 23, 51, .88); padding: 18px 20px; text-shadow: none; border: 4px solid #000; }
+  #endtext .url { display: inline-block; font-family: "Pixelify"; font-size: 60px; color: var(--ink); background: var(--amber);
+                  padding: 14px 34px; margin-top: 40px; text-shadow: none; border: 5px solid #000; }
+</style>
+<script src="out/real.js"></script>
+</head>
+<body>
+  <img id="bg" class="pixel" alt="">
+  <div id="shade" class="layer"></div>
+
+  <div id="title"><div class="small">WHY DOESN'T</div><div class="big">LOCALHOST</div><div class="small">WORK IN DOCKER?</div><div class="site"></div></div>
+
+  <div id="dock" class="panel">
+    <div class="head"><span>THE DOCK</span><span class="note">docker ps · docker network ls</span></div>
+    <div id="yard"></div>
+  </div>
+
+  <div id="console" class="panel">
+    <div class="head"><span>CONSOLE</span><span class="note">real Docker, word for word</span></div>
+    <div id="screen"><div id="lines"></div></div>
+  </div>
+
+  <div id="talk" class="panel"><div id="name"></div><div id="face"><img class="pixel" alt=""></div><div id="words"></div></div>
+
+  <div id="stamp"></div>
+
+  <div id="end" class="layer">
+    <img id="endbg" class="pixel" alt="">
+    <div id="endshade"></div>
+    <div id="endtext">
+      <div class="a">DOCKER</div><div class="b">WHO</div>
+      <div class="tag"></div>
+      <div class="url"></div>
+    </div>
+  </div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LOOP = 0.4;          // the last moments fade back to the first frame, so the Short loops
+const OUT = 0.15;          // Enter, then the output this long after
+const RM_STAY = 1.6;       // a --rm box (or an exec's loop) stays this long after its output, then goes
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const term = (s) => esc(s).replace(/&gt;/g, '<span class="gt">&gt;</span>');
+
+let TL = null, STEPS = {}, CMDS = [], WOOF = null;
+function setup(tl) {
+  TL = tl;
+  if (!window.REAL_IDS) throw new Error("out/real.js is missing: verify.ts writes it");
+  for (const s of tl.short.steps) {
+    // "@id" is an id real Docker prints new every run: show the one verify.ts got.
+    const out = s.out.map((l) => {
+      if (l !== "@id") return l;
+      if (!window.REAL_IDS[s.id]) throw new Error(`no real id for ${s.id}`);
+      return window.REAL_IDS[s.id];
+    });
+    STEPS[s.id] = { ...s, out, ids: s.out.map((l) => l === "@id") };
+  }
+  CMDS = tl.actions.filter((a) => a.kind === "cmd").map((a) => ({ ...a, s: STEPS[a.step], enter: a.t + a.type, printed: a.t + a.type + OUT }));
+  WOOF = tl.actions.find((a) => a.kind === "woof") ?? null;
+  $("bg").src = tl.background;
+  $("endbg").src = tl.endBackground;
+  $("title").querySelector(".site").textContent = tl.url;
+  $("end").querySelector(".tag").textContent = tl.tagline;
+  $("end").querySelector(".url").textContent = tl.url;
+  return Promise.all([
+    document.fonts.load('46px "VT323"'), document.fonts.load('700 36px "Pixelify"'), document.fonts.load('600 48px "Pixelify"'),
+    document.fonts.load('112px "Audiowide"'),
+  ]).then(() => document.fonts.ready).then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
+}
+
+// The console as it stands at `at`: every command typed so far, and what it printed.
+function consoleAt(at) {
+  const out = [];
+  let typing = false;
+  for (const c of CMDS) {
+    if (c.t > at) break;
+    const full = c.s.cmd.join("\n");
+    const n = Math.floor(full.length * clamp((at - c.t) / c.type));
+    const shown = full.slice(0, n).split("\n");
+    shown.forEach((l, i) => out.push(i === 0 ? `<span class="p">$ </span>${term(l)}` : term(l)));
+    if (at < c.enter) { out[out.length - 1] += `<span class="cur"></span>`; typing = true; break; }
+    if (at >= c.printed) {
+      c.s.out.forEach((l, i) => out.push(`<span class="${c.s.ids[i] ? "id" : "out"}">${esc(l)}</span>`));
+      for (const l of c.s.err) out.push(`<span class="err">${esc(l)}</span>`);
+    }
+  }
+  if (!typing) {
+    const last = CMDS.filter((c) => c.t <= at).pop();
+    if (!last || at >= last.printed) out.push(`<span class="p">$ </span>` + (Math.floor(at * 2) % 2 === 0 ? `<span class="cur"></span>` : ""));
+  }
+  return out.join("\n");
+}
+
+// The last command whose output is on the console by `at`.
+const lastPrinted = (at) => CMDS.filter((c) => c.printed <= at).pop() ?? null;
+
+function noteHtml(path, text) {
+  return `<div class="note"><div class="path">${esc(path)}</div><div class="text">${esc(text)}</div></div>`;
+}
+const chips = (nets, cls, pop) => `<div class="chips ${cls}">` +
+  nets.map((n) => `<span class="chip ${n === "bridge" ? "bridge" : "crate"}" style="${pop && n === pop.net ? `transform: scale(${pop.s}); opacity:${pop.o}` : ""}">${esc(n)}</span>`).join("") + `</div>`;
+
+// An arrow in the yard: a straight one from the new box towards tea, or a loop
+// back into the box it left (localhost), drawn as far as `grow` (0 to 1).
+function arrow(kind, grow, ok) {
+  const col = ok === null ? "#d6ede6" : ok ? "#7aeb99" : "#ff8f66";
+  let d;
+  if (kind === "straight") d = `M 326 118 L ${326 + (566 - 326) * grow} 118`;
+  else if (kind === "half") d = `M 326 118 L ${326 + (446 - 326) * grow} 118`;
+  else if (kind === "loopL") d = `M 326 84 C ${326 + 170 * grow} 64, ${326 + 170 * grow} 172, 326 152`;
+  else d = `M 570 84 C ${570 - 170 * grow} 64, ${570 - 170 * grow} 172, 570 152`;
+  const head = kind === "straight" ? `<polygon points="${326 + (566 - 326) * grow},118 ${314 + (566 - 326) * grow},104 ${314 + (566 - 326) * grow},132" fill="${col}"/>`
+    : kind === "loopL" ? `<polygon points="326,152 344,140 344,166" fill="${col}"/>`
+    : kind === "loopR" ? `<polygon points="570,152 552,140 552,166" fill="${col}"/>` : "";
+  return `<path d="${d}" stroke="${col}" stroke-width="9" fill="none" stroke-dasharray="${ok === null ? "18 10" : "none"}"/>` + (grow >= 1 ? head : "");
+}
+
+function drawDock(at) {
+  const now = lastPrinted(at);
+  const dock = now ? now.s.dock : { boxes: [], networks: [] };
+  const prev = now ? (CMDS[CMDS.indexOf(now) - 1]?.s.dock ?? { boxes: [], networks: [] }) : null;
+  const since = now ? at - now.printed : 99;
+  let html = "", svg = "";
+
+  // tea, the box docker ps lists, with the page it serves and the networks it's on.
+  const tea = dock.boxes.find((b) => b.name === "tea");
+  if (tea) {
+    const isNew = prev && !prev.boxes.find((b) => b.name === "tea");
+    const inP = isNew ? ease(since / 0.3) : 1;
+    html += `<div class="box tea" style="transform: translateY(${(1 - inP) * -120}px); opacity:${inP}"><div class="steel"></div>` +
+      `<div class="plate">tea · ${esc(tea.status)}</div>${noteHtml(":8080/index.html", TL.short.note)}</div>`;
+    const joined = prev ? tea.nets.find((n) => !(prev.boxes.find((b) => b.name === "tea")?.nets ?? []).includes(n)) : null;
+    const pop = joined && !isNew ? { net: joined, s: 0.5 + 0.5 * ease(since / 0.3), o: ease(since / 0.2) } : null;
+    html += chips(tea.nets, "tea", pop);
+  }
+
+  // A --rm box: there from Enter until a moment after its output, on the network the command says.
+  const rmCmd = CMDS.find((c) => c.s.rm && at >= c.enter && at < c.printed + RM_STAY + 0.3);
+  const exCmd = CMDS.find((c) => c.s.exec && at >= c.enter && at < c.printed + RM_STAY + 0.3);
+  const pidOn = WOOF && at >= WOOF.t && exCmd === undefined ? at < WOOF.t + 3 : !!exCmd;
+  if (rmCmd) {
+    const p = at - rmCmd.enter, gone = clamp((at - rmCmd.printed - RM_STAY) / 0.3);
+    const o = ease(p / 0.25) * (1 - gone);
+    html += `<div class="box client" style="opacity:${o}; transform: translateY(${(1 - ease(p / 0.25)) * -120}px) scale(${1 - gone * .2})"><div class="steel"></div>` +
+      `<div class="plate">a new box</div>${noteHtml("--rm", "wget " + rmCmd.s.to)}</div>`;
+    html += `<div style="opacity:${o}">${chips([rmCmd.s.net], "client", null)}</div>`;
+    const done = at >= rmCmd.printed, ok = done ? rmCmd.s.code === 0 : null;
+    const kind = rmCmd.s.to === "localhost" ? "loopL" : ok === false ? "half" : "straight";
+    svg += `<g style="opacity:${o}">${arrow(kind, ease((at - rmCmd.enter) / OUT), ok)}</g>`;
+    if (done) {
+      const label = rmCmd.s.err.length ? (/refused/i.test(rmCmd.s.err[0]) ? "✗ refused" : "✗ bad address") : "✓ " + rmCmd.s.out[0];
+      const pos = kind === "loopL" ? "left:340px; top:176px" : "left:340px; top:136px";
+      html += `<div class="tag ${ok ? "ok" : "bad"}" style="${pos}; opacity:${o}">${esc(label)}</div>`;
+    }
+    const lbl = kind === "loopL" ? "localhost:8080" : `${rmCmd.s.to}:8080`;
+    const lpos = kind === "loopL" ? "left:356px; top:28px" : "left:340px; top:66px";
+    html += `<div class="tag" style="${lpos}; color: var(--glass-text); opacity:${o}">${esc(lbl)}</div>`;
+  } else if (!pidOn) {
+    html += `<div class="empty">no other box</div>`;
+  }
+  // Pid looks in, and the exec asks localhost from inside tea: the loop goes back into tea.
+  if (exCmd) {
+    const done = at >= exCmd.printed, o = 1 - clamp((at - exCmd.printed - RM_STAY) / 0.3);
+    svg += `<g style="opacity:${o}">${arrow("loopR", ease((at - exCmd.enter) / OUT), done ? exCmd.s.code === 0 : null)}</g>`;
+    html += `<div class="tag" style="left:330px; top:28px; color: var(--glass-text); opacity:${o}">localhost:8080</div>`;
+    if (done) html += `<div class="tag ok" style="left:330px; top:176px; opacity:${o}">✓ ${esc(exCmd.s.out[0])}</div>`;
+  }
+  if (pidOn) {
+    const p = WOOF ? at - WOOF.t : 1;
+    const end = exCmd ? 1 - clamp((at - exCmd.printed - RM_STAY) / 0.3) : 1;
+    html += `<div id="pid" style="opacity:${ease(p / 0.2) * end}; transform: translateY(${(1 - ease(p / 0.25)) * 60}px)"><img class="pixel" alt="" src="${TL.cast.pid.sprite}"></div>`;
+  }
+
+  // The networks made (docker network ls, past the three Docker always has).
+  const mine = dock.networks;
+  const newNet = prev ? mine.find((n) => !prev.networks.includes(n)) : null;
+  html += `<div id="made">networks you made:` + (mine.length ? mine.map((n) =>
+    `<span class="chip crate" style="${n === newNet ? `transform: scale(${0.5 + 0.5 * ease(since / 0.3)})` : ""}">${esc(n)}</span>`).join("") : " none") + `</div>`;
+
+  $("yard").innerHTML = `<svg id="arrows" viewBox="0 0 896 342">${svg}</svg>` + html;
+}
+
+// Nothing may pass its panel's inner edge.
+function fits() {
+  const bad = [];
+  const inside = (el, box, what) => {
+    const r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+    if (r.width && (r.left < b.left - 0.5 || r.right > b.right + 0.5)) bad.push(`${what}: ${el.textContent.slice(0, 40)}`);
+  };
+  for (const el of document.querySelectorAll("#yard .plate, #yard .note .path, #yard .note .text, #yard .chip, #yard .tag")) inside(el, $("yard"), "dock");
+  for (const el of document.querySelectorAll("#yard .note .path, #yard .note .text")) inside(el, el.closest(".note"), "note");
+  // and no label in the dock may sit on a box.
+  for (const tag of document.querySelectorAll("#yard .tag")) for (const box of document.querySelectorAll("#yard .box, #pid")) {
+    const a = tag.getBoundingClientRect(), b = box.getBoundingClientRect();
+    if (a.width && b.width && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) bad.push(`label on a box: ${tag.textContent}`);
+  }
+  if ($("lines").scrollWidth > $("lines").clientWidth + 1) bad.push("console line too wide");
+  const w = $("words").firstElementChild;
+  if (w && (w.scrollWidth > $("words").clientWidth + 1 || w.offsetHeight > $("words").clientHeight + 1)) bad.push("caption too big");
+  for (const el of document.querySelectorAll("#title > div")) {
+    const r = document.createRange(); r.selectNodeContents(el);
+    const b = r.getBoundingClientRect();
+    if (b.left < 16 || b.right > 1080 - 140) bad.push(`title too wide: ${el.textContent}`);
+  }
+  if (bad.length) throw new Error("text off its panel: " + bad.join("; "));
+}
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+
+  $("lines").innerHTML = consoleAt(at);
+  drawDock(at);
+
+  // Who's talking, and the words so far.
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= at) beat = b;
+  $("face").querySelector("img").src = TL.cast[beat.who].sprite;
+  $("name").textContent = TL.cast[beat.who].name;
+  let sentence = beat.sentences[0];
+  for (const s of beat.sentences) if (s.start <= at) sentence = s;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  $("words").innerHTML = "<div>" + sentence.words.map((w, i) =>
+    `<span class="w ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${esc(w.text)}</span>`).join(" ") + "</div>";
+
+  // The stamp.
+  const st = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 1.9) stamp = a;
+  if (stamp) {
+    const p = (at - stamp.t);
+    const s = p < 0.12 ? 2.2 - 1.2 * (p / 0.12) : 1;
+    const fade = p > 1.65 ? 1 - (p - 1.65) / 0.25 : 1;
+    st.textContent = (stamp.ok ? "✓ " : "✗ ") + stamp.text;
+    st.className = stamp.ok ? "ok" : "bad";
+    st.style.opacity = fade;
+    st.style.transform = `translate(-50%, -50%) rotate(-6deg) scale(${s})`;
+  } else st.style.opacity = 0;
+
+  // The end card, and its fade back to the first frame.
+  const endA = TL.actions.find((a) => a.kind === "end");
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.35) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  $("end").style.transform = looping ? "none" : `translateY(${(1 - e) * 60}px)`;
+
+  fits();
+
+  // For the renderer's check: is the last thing real Docker printed on the
+  // console the tea, fetched by a new box rather than from inside tea?
+  const last = lastPrinted(at);
+  const served = !!last && !!last.s.rm && last.s.code === 0 && last.s.err.length === 0 && last.s.out.length === 1 && last.s.out[0] === TL.short.note;
+  return { served, last: last ? last.s.id : null };
+}
+</script>
+</body>
+</html>

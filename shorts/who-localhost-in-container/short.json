@@ -1,0 +1,277 @@
+{
+  "title": "localhost doesn't work between Docker containers?",
+  "game": "who",
+  "url": "dunderquest.com/who",
+  "youtube": {
+    "title": "localhost doesn't work between Docker containers? #docker",
+    "description": "Inside a container, localhost is that container. So with another container serving port 8080, docker run --rm busybox wget -qO- http://localhost:8080 still gets Connection refused. Asking for it by name on Docker's default network fails too (bad address). Put both on a network you make and call the other one by its container name: docker network create crate, docker network connect crate tea (or start it with --network crate), then docker run --rm --network crate busybox wget -qO- http://tea:8080 prints two sugars.\n\nEvery command in the game answers the way the real Docker does: learn Docker and containers at https://dunderquest.com/who/ (free, in your browser, no sign-up).",
+    "tags": [
+      "docker localhost",
+      "localhost docker container",
+      "docker container connection refused",
+      "docker containers talk to each other",
+      "docker network create",
+      "docker network",
+      "docker container name dns",
+      "learn docker",
+      "docker tutorial",
+      "devops",
+      "Docker Who",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Docker Who"
+    ],
+    "video": "QldzRRR6wuY",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "localhost is the box itself",
+      "code": [
+        "docker run -d --name tea busybox \\",
+        "  sh -c 'echo two sugars > index.html;",
+        "  httpd -f -p 8080'",
+        "docker run --rm busybox \\",
+        "  wget -qO- http://localhost:8080",
+        "# wget: can't connect to remote host (127.0.0.1): Connection refused"
+      ]
+    },
+    {
+      "label": "One network, called by name",
+      "code": [
+        "docker network create crate",
+        "docker network connect crate tea",
+        "docker run --rm --network crate busybox \\",
+        "  wget -qO- http://tea:8080",
+        "# two sugars"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.1,
+  "tagline": "Learn Docker in a box that's bigger inside. Free, in your browser.",
+  "background": "games/who/assets/backgrounds/docks.png",
+  "endBackground": "games/who/assets/backgrounds/berth.png",
+  "music": {
+    "file": "games/who/assets/audio/music_docks.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/who/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/who/assets/audio/card.wav"
+  },
+  "note": "two sugars",
+  "steps": [
+    {
+      "id": "tea",
+      "cmd": [
+        "docker run -d --name tea busybox \\",
+        "  sh -c 'echo two sugars > index.html;",
+        "  httpd -f -p 8080'"
+      ],
+      "out": ["@id"],
+      "err": [],
+      "code": 0,
+      "dock": {
+        "boxes": [{ "name": "tea", "status": "Up", "nets": ["bridge"] }],
+        "networks": []
+      }
+    },
+    {
+      "id": "localhost",
+      "cmd": [
+        "docker run --rm busybox \\",
+        "  wget -qO- http://localhost:8080"
+      ],
+      "rm": true,
+      "net": "bridge",
+      "to": "localhost",
+      "out": [],
+      "err": ["wget: can't connect to remote host (127.0.0.1): Connection refused"],
+      "code": 1,
+      "dock": {
+        "boxes": [{ "name": "tea", "status": "Up", "nets": ["bridge"] }],
+        "networks": []
+      }
+    },
+    {
+      "id": "inside",
+      "cmd": [
+        "docker exec tea wget -qO- localhost:8080"
+      ],
+      "exec": "tea",
+      "to": "localhost",
+      "out": ["two sugars"],
+      "err": [],
+      "code": 0,
+      "dock": {
+        "boxes": [{ "name": "tea", "status": "Up", "nets": ["bridge"] }],
+        "networks": []
+      }
+    },
+    {
+      "id": "byname",
+      "cmd": [
+        "docker run --rm busybox \\",
+        "  wget -qO- http://tea:8080"
+      ],
+      "rm": true,
+      "net": "bridge",
+      "to": "tea",
+      "out": [],
+      "err": ["wget: bad address 'tea:8080'"],
+      "code": 1,
+      "dock": {
+        "boxes": [{ "name": "tea", "status": "Up", "nets": ["bridge"] }],
+        "networks": []
+      }
+    },
+    {
+      "id": "create",
+      "cmd": [
+        "docker network create crate"
+      ],
+      "out": ["@id"],
+      "err": [],
+      "code": 0,
+      "dock": {
+        "boxes": [{ "name": "tea", "status": "Up", "nets": ["bridge"] }],
+        "networks": ["crate"]
+      }
+    },
+    {
+      "id": "connect",
+      "cmd": [
+        "docker network connect crate tea"
+      ],
+      "out": [],
+      "err": [],
+      "code": 0,
+      "dock": {
+        "boxes": [{ "name": "tea", "status": "Up", "nets": ["bridge", "crate"] }],
+        "networks": ["crate"]
+      }
+    },
+    {
+      "id": "served",
+      "cmd": [
+        "docker run --rm --network crate busybox \\",
+        "  wget -qO- http://tea:8080"
+      ],
+      "rm": true,
+      "net": "crate",
+      "to": "tea",
+      "out": ["two sugars"],
+      "err": [],
+      "code": 0,
+      "dock": {
+        "boxes": [{ "name": "tea", "status": "Up", "nets": ["bridge", "crate"] }],
+        "networks": ["crate"]
+      }
+    }
+  ],
+  "cast": {
+    "docker": {
+      "name": "The Docker",
+      "sprite": "games/who/assets/sprites/docker.png",
+      "voice": "callum"
+    },
+    "kit": {
+      "name": "Kit Marlow",
+      "sprite": "games/who/assets/sprites/kit.png",
+      "voice": "jessica"
+    },
+    "pid": {
+      "name": "Pid",
+      "sprite": "games/who/assets/sprites/pid.png",
+      "voice": "liam"
+    }
+  },
+  "beats": [
+    {
+      "who": "docker",
+      "text": "Tea, brewing in a box called tea. Port 8080.",
+      "say": "[delighted] Tea, brewing in a box called tea. [proudly] Port eighty eighty.",
+      "do": [
+        { "at": 0.3, "kind": "cmd", "step": "tea", "type": 2.2, "sfx": "run", "sfxAt": 2.2 }
+      ]
+    },
+    {
+      "who": "kit",
+      "text": "So my box just asks localhost for a cup?",
+      "say": "[dryly] So my box just asks localhost for a cup?",
+      "do": [
+        { "at": 0.4, "kind": "cmd", "step": "localhost", "type": 1.8, "sfx": "run", "sfxAt": 1.8 },
+        { "at": "end+0.1", "stamp": "NO TEA", "ok": false, "check": "served", "sfx": "miss" }
+      ],
+      "hold": 0.7
+    },
+    {
+      "who": "docker",
+      "text": "Refused! Localhost in a box means that box. Yours. Not tea's.",
+      "say": "[wincing] Refused! [explaining fast] Localhost in a box means that box. [beat] Yours. Not tea's."
+    },
+    {
+      "who": "pid",
+      "text": "Pid checks. Inside tea, localhost is tea.",
+      "say": "[flat, small, helpful robot voice] Pid checks. Inside tea, localhost is tea.",
+      "do": [
+        { "at": 0.0, "kind": "woof", "sfx": "woof" },
+        { "at": 0.4, "kind": "cmd", "step": "inside", "type": 1.6, "sfx": "run", "sfxAt": 1.6 }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "kit",
+      "text": "Fine. I'll ask for tea by name.",
+      "say": "[unimpressed] Fine. I'll ask for tea by name.",
+      "do": [
+        { "at": 0.6, "kind": "cmd", "step": "byname", "type": 1.4, "sfx": "run", "sfxAt": 1.4 },
+        { "at": "end+0.1", "stamp": "BAD ADDRESS", "ok": false, "check": "served", "sfx": "buzz" }
+      ],
+      "hold": 0.7
+    },
+    {
+      "who": "docker",
+      "text": "Not on the default network. Make one, and put tea on it.",
+      "say": "[brightly] Not on the default network. [quick] Make one, and put tea on it.",
+      "do": [
+        { "at": 0.9, "kind": "cmd", "step": "create", "type": 1.1, "sfx": "ok", "sfxAt": 1.1 },
+        { "at": "end+0.0", "kind": "cmd", "step": "connect", "type": 1.1, "sfx": "card", "sfxAt": 1.1 }
+      ],
+      "hold": 1.5
+    },
+    {
+      "who": "kit",
+      "text": "My box joins crate, and asks for tea.",
+      "say": "[sceptical] My box joins crate, and asks for tea.",
+      "do": [
+        { "at": 0.3, "kind": "cmd", "step": "served", "type": 1.9, "sfx": "run", "sfxAt": 1.9 },
+        { "at": "end+0.1", "stamp": "TEA SERVED", "ok": true, "check": "served", "holds": true, "sfx": "win_scene" }
+      ],
+      "hold": 0.9
+    },
+    {
+      "who": "kit",
+      "text": "Two sugars. It found it by name!",
+      "say": "[surprised, warm] Two sugars. [delighted] It found it by name!"
+    },
+    {
+      "who": "docker",
+      "text": "Localhost is you. Every other box has a name.",
+      "say": "[grinning] Localhost is you. [beat] Every other box has a name.",
+      "hold": 0.4
+    },
+    {
+      "who": "docker",
+      "text": "Docker Who. Learn Docker free, in your browser.",
+      "say": "Docker Who. Learn Docker free, in your browser.",
+      "do": [
+        { "at": 0, "end": true, "sfx": "win" }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

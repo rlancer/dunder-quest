@@ -43,13 +43,15 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust
 }
 
 body {
-  font-variant-ligatures: none;
   margin: 0;
   background: var(--dusk);
   color: var(--parchment);
   font: 18px/1.6 var(--body);
   -webkit-font-smoothing: antialiased;
 }
+/* Pixelify draws "fi" and "fl" as one glyph that reads "A" ("How to fix it" came out "How to Ax it"). Every
+   `font:` shorthand resets the ligatures, so this has to be !important to hold everywhere. */
+*, *::before, *::after { font-variant-ligatures: none !important; }
 
 img { max-width: 100%; height: auto; }
 img[src$=".png"] { image-rendering: pixelated; }

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: Python is vs ==</title>
+<!--
+  One frame of the Short, drawn by `render(t)` from the timeline that
+  shorts/render.ts works out (window.TL). The REPL on screen is read from
+  short.json (`repl`), which verify.ts types into a real interactive python3
+  before a frame is drawn, so every True and False here is one Python
+  printed. The objects beside it are drawn from those answers too: two names
+  share a box only once Python has said `x is y` is True.
+
+  render(t) returns, read off what's on screen:
+    isMatchesValue  the last `x is y` answered agrees with whether x and y
+                    were given the same value (false for 257: the trap);
+    equalNotSame    some pair is == True and `is` False;
+    fixed           the fix's REPL: every == True between equal values,
+                    and the only `is` is `is None`, True.
+
+  The art, the fonts, the music and the effects are Dunder Quest's own: the
+  Bridge of Peril's three parallax layers, the squire and Tom the Enchanter's
+  duel sprite.
+-->
+<style>
+  * { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
+  @font-face { font-family: "Pixelify"; src: url("../../games/dunder-quest/assets/fonts/PixelifySans.ttf"); font-weight: 400 700; }
+  @font-face { font-family: "VT323"; src: url("../../games/dunder-quest/assets/fonts/VT323.ttf"); }
+  :root {
+    --ink: #15122a; --gold: #f2b544; --gold-light: #ffd98a; --cream: #f6ecd2; --parch: #f1e3bf; --parch-dark: #6b4a22;
+    --night: #1d1838; --dim: #8a7f9e; --green: #2f8a4c; --green-light: #8fe09f; --red: #b8352c; --red-light: #ff8a74;
+    --kw: #e59be0; --str: #9fe0a8; --num: #ffb070;
+  }
+  * { box-sizing: content-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { position: relative; font-family: "Pixelify", sans-serif; color: var(--cream); }
+  .layer { position: absolute; inset: 0; }
+  .pixel { image-rendering: pixelated; }
+  .bg { position: absolute; height: 1920px; left: 50%; top: 0; }
+  #shade { background: linear-gradient(180deg, rgba(12, 8, 28, .66) 0%, rgba(12, 8, 28, .46) 40%, rgba(12, 8, 28, .8) 100%); }
+
+  /* The hook: on screen from the first frame to the last. */
+  #title { position: absolute; left: 0; width: 960px; top: 26px; text-align: center; font-weight: 700; line-height: 1;
+           text-shadow: 0 6px 0 rgba(0, 0, 0, .6); }
+  #title .small { height: 56px; line-height: 56px; font-size: 50px; color: var(--cream); letter-spacing: 3px; }
+  #title .big { height: 124px; line-height: 124px; font-size: 118px; color: var(--gold); margin: 0; }
+  #title .big .code { font-family: "VT323"; font-weight: 400; font-size: 150px; color: var(--gold-light); }
+  #title .big .vs { font-size: 70px; color: var(--cream); margin: 0 18px; vertical-align: 14px; }
+  #title .site { height: 40px; line-height: 40px; font-size: 30px; font-weight: 400; color: var(--gold-light); margin-top: 6px; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
+
+  .panel { position: absolute; border: 4px solid #000; box-shadow: 0 10px 0 rgba(0, 0, 0, .45); }
+  .panel .head { height: 50px; line-height: 52px; padding: 0 18px; font-size: 30px; display: flex; justify-content: space-between; }
+
+  #repl { left: 36px; top: 318px; width: 884px; height: 930px; background: var(--night); border-color: #000; overflow: hidden; }
+  #repl .head { background: #0b0918; color: var(--gold); }
+  #repl .head .note { color: var(--dim); font-size: 24px; }
+  #out { position: absolute; left: 22px; top: 64px; font-family: "VT323"; font-size: 86px; line-height: 80px; color: var(--cream); white-space: pre; }
+  #out .ln { display: block; height: 80px; }
+  #out .ln > span.body { display: inline-block; border-radius: 6px; margin: 0 -10px; padding: 0 10px; }
+  #out .prompt { color: var(--dim); font-family: "Pixelify"; font-weight: 700; font-size: 62px; vertical-align: 6px; letter-spacing: -2px; margin-right: 6px; }
+  .dg { font-family: "VT323"; font-weight: 400; }
+  #words .dg { font-size: 64px; }
+  #title .small .dg { font-size: 70px; }
+  #out .ans { font-size: 92px; }
+  #out .ans.T { color: var(--green-light); }
+  #out .ans.F { color: var(--red-light); }
+  #out .fresh > span.body { background: rgba(242, 181, 68, .25); box-shadow: inset 6px 0 0 var(--gold); }
+  #out .kw { color: var(--kw); }
+  #out .num { color: var(--num); }
+  #out .mark { outline: 5px solid var(--gold); outline-offset: 0; border-radius: 4px; background: rgba(242, 181, 68, .3); }
+  #out .cursor { display: inline-block; width: 36px; height: 64px; background: var(--cream); vertical-align: -6px; }
+
+  /* The objects: one box per object Python said the names share. */
+  #objs { position: absolute; left: 600px; top: 520px; width: 264px; height: 330px; }
+  #objs .label { position: absolute; left: 0; right: 0; top: 0; text-align: center; font-size: 26px; color: var(--dim); }
+  #objs .row { position: absolute; left: 0; display: flex; align-items: center; }
+  #objs .tags { display: flex; flex-direction: column; gap: 8px; width: 54px; align-items: center; }
+  #objs .tag { width: 46px; height: 46px; line-height: 44px; text-align: center; background: var(--gold); color: var(--ink);
+               font-family: "VT323"; font-size: 46px; border: 3px solid #000; }
+  #objs .arrow { width: 34px; height: 6px; background: var(--gold); position: relative; margin: 0 4px 0 2px; }
+  #objs .arrow::after { content: ""; position: absolute; right: -12px; top: -9px; border: 12px solid transparent; border-left-color: var(--gold); border-right: 0; }
+  #objs .box { width: 150px; height: 88px; line-height: 90px; margin-left: 10px; text-align: center; background: var(--parch); color: var(--ink);
+               font-family: "VT323"; font-size: 54px; border: 4px solid var(--parch-dark); box-shadow: 0 6px 0 rgba(0, 0, 0, .4); white-space: nowrap; }
+
+  #stamp { position: absolute; left: 478px; top: 1180px; font-weight: 700; font-size: 50px; padding: 8px 24px;
+           border: 10px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(246, 236, 210, .95); }
+  #stamp.ok { color: var(--green); border-color: var(--green); }
+  #stamp.bad { color: var(--red); border-color: var(--red); }
+  #stamp.info { color: #8a5a08; border-color: #b07a10; }
+
+  #talk { left: 36px; top: 1300px; width: 884px; height: 196px; background: rgba(21, 18, 42, .95); border-color: #000; }
+  #face { position: absolute; left: 12px; top: 12px; width: 172px; height: 172px; background: #3a3358; overflow: hidden; }
+  #sprite { position: absolute; image-rendering: pixelated; background-repeat: no-repeat; }
+  #name { position: absolute; left: 0; top: -44px; height: 40px; line-height: 42px; padding: 0 14px; background: var(--gold); color: var(--ink);
+          font-size: 28px; border: 4px solid #000; border-bottom: none; }
+  #words { position: absolute; left: 206px; top: 14px; right: 18px; bottom: 14px; display: flex; align-items: center; overflow: hidden;
+           font-weight: 700; font-size: 50px; line-height: 58px; color: #fff; }
+  #words .w.now { color: var(--gold-light); }
+  #words .w.later { visibility: hidden; }
+
+  #end { opacity: 0; }
+  #endbg { position: absolute; height: 1920px; left: 0; top: 0; transform: translateX(-300px); }
+  #endshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 8, 28, .25) 0%, rgba(12, 8, 28, .55) 45%, rgba(12, 8, 28, .9) 100%); }
+  #endtext { position: absolute; left: 0; right: 0; top: 260px; text-align: center; font-weight: 700; text-shadow: 0 8px 0 rgba(0, 0, 0, .6); line-height: .95; }
+  #endtext .dunder { font-size: 200px; color: var(--gold); }
+  #endtext .quest { font-size: 200px; color: var(--cream); }
+  #endtext .tag { font-weight: 400; font-size: 46px; line-height: 62px; margin: 48px auto 0; width: 820px;
+                  background: rgba(21, 18, 42, .86); padding: 18px 20px; text-shadow: none; }
+  #endtext .url { display: inline-block; font-size: 44px; color: var(--ink); background: var(--gold);
+                  padding: 14px 30px; margin-top: 40px; text-shadow: none; border: 5px solid #000; }
+</style>
+</head>
+<body>
+  <img id="bg0" class="bg pixel" alt="">
+  <img id="bg1" class="bg pixel" alt="">
+  <img id="bg2" class="bg pixel" alt="">
+  <div id="shade" class="layer"></div>
+
+  <div id="title"><div class="small">PYTHON</div><div class="big"><span class="code">is</span><span class="vs">vs</span><span class="code">==</span></div><div class="small">WHEN <span class="dg">257</span> ISN'T <span class="dg">257</span></div><div class="site"></div></div>
+
+  <div id="repl" class="panel"><div class="head"><span>PYTHON REPL</span><span class="note">real python3, typed line by line</span></div>
+    <div id="out"></div>
+    <div id="objs"><div class="label">objects</div><div id="rows"></div></div>
+  </div>
+
+  <div id="talk" class="panel"><div id="name"></div><div id="face"><div id="sprite"></div></div><div id="words"></div></div>
+
+  <div id="stamp"></div>
+
+  <div id="end" class="layer">
+    <img id="endbg" class="pixel" alt="">
+    <div id="endshade"></div>
+    <div id="endtext">
+      <div class="dunder">DUNDER</div><div class="quest">QUEST</div>
+      <div class="tag"></div>
+      <div class="url"></div>
+    </div>
+  </div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LOOP = 0.4;            // the last moments fade back to the first frame, so the Short loops
+const TYPE = 0.35;           // seconds to type a line
+const PROMPT = ">>> ";
+const SHOWN_PROMPT = ">>>";
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+let TL = null, S = null;
+const sizes = {};
+function setup(tl) {
+  TL = tl; S = tl.short;
+  $("bg0").src = tl.background;
+  S.layers.forEach((p, i) => { $("bg" + (i + 1)).src = "../../" + p; });
+  $("endbg").src = tl.endBackground;
+  $("title").querySelector(".site").textContent = tl.url;
+  $("end").querySelector(".tag").textContent = tl.tagline;
+  $("end").querySelector(".url").textContent = tl.url;
+  for (const [who, c] of Object.entries(tl.cast)) { const img = new Image(); img.src = c.sprite; sizes["_" + who] = img; }
+  const loads = Object.values(sizes).map((i) => i.decode().catch(() => null));
+  return Promise.all([document.fonts.load('86px "VT323"'), document.fonts.load('700 50px "Pixelify"'), document.fonts.load('400 30px "Pixelify"')])
+    .then(() => document.fonts.ready)
+    .then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null)).concat(loads)));
+}
+
+// What's on screen at `at`: the REPL's scene, how many of its lines, since when.
+function stateAt(at) {
+  let scene = "numbers", n = 0, shownAt = -1, mark = null;
+  for (const a of TL.actions) {
+    if (a.t > at) break;
+    if (a.kind === "show") { scene = a.scene; n = a.n; shownAt = a.t; }
+    if (a.kind === "mark" && at - a.t < a.dur) mark = a;
+  }
+  return { scene, n, shownAt, mark };
+}
+
+function highlight(src) {
+  return esc(src)
+    .replace(/\b(is|None)\b/g, '<span class="kw">$1</span>')
+    .replace(/\b(\d+)\b/g, '<span class="num">$1</span>');
+}
+function codeLine(src, mark) {
+  if (!mark || !src.includes(mark)) return highlight(src);
+  const i = src.indexOf(mark);
+  return highlight(src.slice(0, i)) + `<span class="mark">${highlight(mark)}</span>` + highlight(src.slice(i + mark.length));
+}
+
+// Read the lines on screen the way a reader would: what each name was set to,
+// and what Python answered to each `x is y` and `x == y`.
+function readScreen(lines) {
+  const value = {};               // name -> the text it was last set to
+  const groups = [];              // [{names: [..], value}] objects Python has vouched for
+  const answers = [];             // {op, x, y, answer, same}
+  const drop = (n) => groups.forEach((g) => { g.names = g.names.filter((m) => m !== n); });
+  lines.forEach((l, i) => {
+    if (!l.startsWith(PROMPT)) return;
+    const code = l.slice(PROMPT.length);
+    let m = /^(\w+) = (.+)$/.exec(code);
+    if (m) { value[m[1]] = /^[A-Za-z_]\w*$/.test(m[2]) && m[2] !== "None" ? value[m[2]] : m[2]; drop(m[1]); return; }
+    m = /^(\w+) (is|==) (\w+)$/.exec(code);
+    const reply = lines[i + 1];
+    if (!m || (reply !== "True" && reply !== "False")) return;
+    const [, x, op, y] = m;
+    const vx = value[x], vy = y === "None" ? "None" : value[y];
+    answers.push({ op, x, y, answer: reply === "True", same: vx !== undefined && vx === vy });
+    if (op !== "is") return;
+    const find = (n) => groups.find((g) => g.names.includes(n));
+    if (y === "None") { drop(x); groups.push({ names: [x], value: "None" }); return; }
+    if (reply === "True") {
+      const g = find(y) || find(x);
+      if (g) { for (const n of [x, y]) if (!g.names.includes(n)) { drop(n); g.names.push(n); } }
+      else groups.push({ names: [x, y], value: vx });
+    } else {
+      for (const n of [x, y]) if (!find(n)) groups.push({ names: [n], value: value[n] });
+    }
+  });
+  return { groups: groups.filter((g) => g.names.length), answers };
+}
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+  const st = stateAt(at);
+
+  // The Bridge of Peril, drifting by.
+  [4, 9, 16].forEach((speed, i) => {
+    $("bg" + i).style.transform = `translateX(calc(-50% + ${-at * speed + 260}px))`;
+  });
+
+  // The REPL: the lines shown so far, the last input still being typed.
+  const lines = S.repl[st.scene].slice(0, st.n);
+  const last = lines.length - 1;
+  const typing = last >= 0 && lines[last].startsWith(PROMPT) ? clamp((at - st.shownAt) / TYPE) : 1;
+  const html = lines.map((l, i) => {
+    const fresh = i === last && at - st.shownAt < 1.3;
+    if (!l.startsWith(PROMPT)) return `<span class="ln${fresh ? " fresh" : ""}"><span class="body ans ${l === "True" ? "T" : "F"}">${esc(l)}</span></span>`;
+    let code = l.slice(PROMPT.length);
+    let cur = "";
+    if (i === last && typing < 1) { code = code.slice(0, Math.round(code.length * typing)); cur = `<span class="cursor"></span>`; }
+    return `<span class="ln"><span class="body"><span class="prompt">${esc(SHOWN_PROMPT)}</span> ${codeLine(code, st.mark && st.mark.text)}${cur}</span></span>`;
+  });
+  // The next prompt, waiting, once the last line has been entered.
+  if (typing >= 1 && !(last >= 0 && lines[last].startsWith(PROMPT) && at - st.shownAt < TYPE + 0.15))
+    html.push(`<span class="ln"><span class="body"><span class="prompt">${esc(SHOWN_PROMPT)}</span> ${Math.floor(at * 2) % 2 === 0 ? `<span class="cursor"></span>` : ""}</span></span>`);
+  $("out").innerHTML = html.join("");
+
+  // Only what Python has finished answering counts.
+  const answered = typing >= 1 ? lines : lines.slice(0, last);
+  const { groups, answers } = readScreen(answered);
+
+  // The objects, as Python's answers have them.
+  let y = 50;
+  $("rows").innerHTML = groups.map((g) => {
+    const h = Math.max(88 + 8, g.names.length * 54);
+    const row = `<div class="row" style="top:${y}px;height:${h}px"><div class="tags">${g.names.map((n) => `<div class="tag">${esc(n)}</div>`).join("")}</div><div class="arrow"></div><div class="box">${esc(g.value)}</div></div>`;
+    y += h + 22;
+    return row;
+  }).join("");
+  $("objs").style.opacity = groups.length ? 1 : 0;
+
+  // Nothing may leave the panel, or run under the objects.
+  const panel = $("repl").getBoundingClientRect();
+  const objs = $("rows").getBoundingClientRect();
+  const objTop = panel.top + 4 + 520, objBottom = objTop + 50 + y;
+  for (const el of $("out").querySelectorAll(".ln > .body")) {
+    const r = el.getBoundingClientRect();
+    if (r.right > panel.right - 14 || r.bottom > panel.bottom - 4) throw new Error(`a REPL line leaves its panel: ${el.textContent}`);
+    if (groups.length && r.right > panel.left + 4 + 590 && r.bottom > objTop && r.top < objBottom) throw new Error(`a REPL line runs under the objects: ${el.textContent}`);
+  }
+  for (const el of $("rows").querySelectorAll(".row")) {
+    const r = el.getBoundingClientRect();
+    if (r.right > panel.right - 8 || r.bottom > panel.bottom - 8) throw new Error("an object leaves the panel");
+  }
+
+  // Read back off the screen, for the stamps.
+  const lastIs = [...answers].reverse().find((a) => a.op === "is" && a.y !== "None");
+  const isMatchesValue = lastIs ? lastIs.answer === lastIs.same : true;
+  const equalNotSame = answers.some((a) => a.op === "==" && a.answer && answers.some((b) => b.op === "is" && !b.answer && b.x === a.x && b.y === a.y));
+  const eqs = answers.filter((a) => a.op === "=="), iss = answers.filter((a) => a.op === "is");
+  const fixed = st.scene === "fixed" && eqs.length > 0 && iss.length > 0 &&
+    eqs.every((a) => a.answer && a.same) && iss.every((a) => a.y === "None" && a.answer);
+
+  // Who's talking, and the words so far.
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= at) beat = b;
+  const who = S.cast[beat.who];
+  const [fw, fh] = who.frame;
+  const px = Math.floor(165 / fw);
+  const frames = sizes["_" + beat.who] ? Math.max(1, Math.round(sizes["_" + beat.who].naturalWidth / fw)) : 1;
+  const talking = at >= beat.start && at <= beat.end;
+  const frameNo = talking ? Math.floor(at * 5) % frames : 0;
+  const sp = $("sprite").style;
+  sp.backgroundImage = `url("${TL.cast[beat.who].sprite}")`;
+  sp.width = fw * px + "px"; sp.height = fh * px + "px";
+  sp.left = (172 - fw * px) / 2 + "px"; sp.top = "10px";
+  sp.backgroundSize = `auto ${fh * px}px`;
+  sp.backgroundPosition = `${-frameNo * fw * px}px 0`;
+  $("name").textContent = TL.cast[beat.who].name;
+  let sentence = beat.sentences[0];
+  for (const s of beat.sentences) if (s.start <= at) sentence = s;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  $("words").innerHTML = "<div>" + sentence.words.map((w, i) =>
+    `<span class="w ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${esc(w.text).replace(/-?\d+/g, '<span class="dg">$&</span>')}</span>`).join(" ") + "</div>";
+  const words = $("words");
+  if (words.firstChild.offsetHeight > words.clientHeight) throw new Error(`a caption doesn't fit: ${sentence.words.map((w) => w.text).join(" ")}`);
+
+  // The stamp.
+  const stp = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 1.8) stamp = a;
+  if (stamp) {
+    const p = at - stamp.t;
+    const s = p < 0.12 ? 2.2 - 1.2 * (p / 0.12) : 1;
+    const fade = p > 1.55 ? 1 - (p - 1.55) / 0.25 : 1;
+    stp.textContent = (stamp.tone === "info" ? "" : stamp.ok ? "✓ " : "✗ ") + stamp.text;
+    stp.className = stamp.tone || (stamp.ok ? "ok" : "bad");
+    stp.style.opacity = fade;
+    stp.style.transform = `translate(-50%, -50%) rotate(-6deg) scale(${s})`;
+    if (s === 1) {
+      const r = stp.getBoundingClientRect();
+      if (r.left < 16 || r.right > 1080 - 140 || r.bottom > 1920 - 330) throw new Error(`the stamp leaves the safe area: ${stamp.text}`);
+    }
+  } else stp.style.opacity = 0;
+
+  // The end card, and its fade back to the first frame.
+  const endA = TL.actions.find((a) => a.kind === "end");
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.35) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  $("end").style.transform = looping ? "none" : `translateY(${(1 - e) * 60}px)`;
+
+  return { isMatchesValue, equalNotSame, fixed, scene: st.scene, lines: answered.length };
+}
+</script>
+</body>
+</html>

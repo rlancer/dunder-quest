@@ -5,7 +5,8 @@ through the YouTube Data API v3, from a terminal: the video, its thumbnail
     mise exec -- python scripts/youtube_upload.py who --dry-run
     mise exec -- python scripts/youtube_upload.py who
     mise exec -- python scripts/youtube_upload.py grid-center-a-div --dry-run
-    mise exec -- python scripts/youtube_upload.py grid-center-a-div      # private
+    mise exec -- python scripts/youtube_upload.py grid-center-a-div      # public
+    mise exec -- python scripts/youtube_upload.py grid-center-a-div --private
     mise exec -- python scripts/youtube_upload.py grid-center-a-div --publish
     mise exec -- python scripts/youtube_upload.py grid-center-a-div --update
 
@@ -24,10 +25,11 @@ its own. --video and --thumbnail point elsewhere.
 
 A Short is held to the checklist in shorts/README.md before anything is
 sent (the link to its game in the description, a hashtag, the Shorts
-playlist...), goes up private unless --privacy says otherwise, and its
-video ID is written back into its short.json. --publish then makes it
-public once it has been watched on a phone, and --update sends an edited
-title, description and tags to a video that's already up (a trailer's too).
+playlist...), goes up public (Rob, 10 December 2026: Shorts are public by
+default), and its video ID and the day it went public are written back into
+its short.json. --private uploads it private instead, --publish makes one
+that's up public later, and --update sends an edited title, description and
+tags to a video that's already up (a trailer's too).
 
 Credentials live outside the repo, in ~/.config/dunder-quest/ (or
 $DQ_YOUTUBE_DIR):
@@ -355,7 +357,9 @@ def main() -> None:
     ap.add_argument("--thumbnail", help="the thumbnail PNG (default: a trailer's beside its master; "
                     "a Short has none)")
     ap.add_argument("--privacy", choices=["public", "unlisted", "private"],
-                    help="the upload's visibility (default: private for a Short, public for a trailer)")
+                    help="the upload's visibility (default: public, for a Short and a trailer)")
+    ap.add_argument("--private", action="store_true",
+                    help="upload private, to make public later with --publish (same as --privacy private)")
     ap.add_argument("--dry-run", action="store_true", help="show the form and check the files; upload nothing")
     ap.add_argument("--publish", action="store_true", help="make the video that's already up public; upload nothing")
     ap.add_argument("--update", action="store_true",
@@ -365,7 +369,7 @@ def main() -> None:
 
     form = load_short(args.name) or load_form(args.name, args.site)
     short = form["kind"] == "Short"
-    privacy = args.privacy or ("private" if short else "public")
+    privacy = "private" if args.private else (args.privacy or "public")
     if short:
         problems = check_short(form)
         if problems:
@@ -457,6 +461,16 @@ def main() -> None:
         print("\nYouTube locked it to private: the API project hasn't passed YouTube's audit, so videos it "
               "uploads stay private. Switch it to Public in YouTube Studio (Content → Visibility), or have "
               "the project audited.")
+    if short and status.get("privacyStatus") == "public":
+        form["video"] = vid
+        seen = False
+        for _ in range(6):  # oEmbed can take a moment to see a new video
+            seen = publicly_visible(vid)
+            if seen:
+                break
+            time.sleep(10)
+        print(f"  seen from outside: {'yes' if seen else 'not yet'}")
+        record_published(form)
     print(f"\nWatch: https://www.youtube.com/{'shorts/' + vid if short else 'watch?v=' + vid}")
     print(f"Next: {form['next'].format(vid=vid)}")
     if short and privacy == "private":

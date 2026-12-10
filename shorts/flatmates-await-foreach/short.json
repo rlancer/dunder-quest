@@ -1,0 +1,326 @@
+{
+  "title": "await inside forEach doesn't wait",
+  "game": "flatmates",
+  "url": "dunderquest.com/flatmates",
+  "youtube": {
+    "title": "Why doesn't await work in forEach? #javascript",
+    "description": "forEach doesn't wait for the promises an async callback returns, so chores.forEach(async function (c) { await doChore(c) }) starts every chore and moves on, and console.log(\"all done\") prints first. To go one at a time, use for (const c of chores) { await doChore(c) }. To run them all at once and wait for the lot, use await Promise.all(chores.map(doChore)). #webdev\n\nWrite real JavaScript for two flatmates in a very small Croydon flat at https://dunderquest.com/flatmates/ (free, in your browser, no sign-up).",
+    "tags": [
+      "await in forEach",
+      "async forEach",
+      "javascript async await",
+      "forEach async await not working",
+      "for of await",
+      "Promise.all",
+      "javascript promises",
+      "learn javascript",
+      "javascript tips",
+      "web development",
+      "Flatmates.js",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Flatmates.js"
+    ],
+    "video": "y5H6sucRm5g",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "forEach doesn't wait",
+      "code": [
+        "chores.forEach(async c => {",
+        "  await doChore(c)",
+        "})",
+        "console.log(\"all done\")  // prints first"
+      ]
+    },
+    {
+      "label": "One at a time: for...of",
+      "code": [
+        "for (const c of chores) {",
+        "  await doChore(c)",
+        "}",
+        "console.log(\"all done\")  // prints last"
+      ]
+    },
+    {
+      "label": "All at once: Promise.all",
+      "code": [
+        "await Promise.all(chores.map(doChore))",
+        "console.log(\"all done\")  // prints last"
+      ]
+    }
+  ],
+  "setup": [
+    "const chores = [\"dishes\", \"bins\", \"hoover\"]",
+    "const time = { dishes: 300, bins: 100, hoover: 200 }",
+    "const doChore = (c) => new Promise((done) =>",
+    "  setTimeout(() => { console.log(c); done() }, time[c]))"
+  ],
+  "programs": {
+    "trap": {
+      "file": "chores.mjs",
+      "code": [
+        "chores.forEach(async c => {",
+        "  await doChore(c)",
+        "})",
+        "console.log(\"all done\")"
+      ],
+      "out": [
+        [
+          "all done",
+          0
+        ],
+        [
+          "bins",
+          100
+        ],
+        [
+          "hoover",
+          200
+        ],
+        [
+          "dishes",
+          300
+        ]
+      ]
+    },
+    "forof": {
+      "file": "chores.mjs",
+      "code": [
+        "for (const c of chores) {",
+        "  await doChore(c)",
+        "}",
+        "console.log(\"all done\")"
+      ],
+      "out": [
+        [
+          "dishes",
+          300
+        ],
+        [
+          "bins",
+          400
+        ],
+        [
+          "hoover",
+          600
+        ],
+        [
+          "all done",
+          600
+        ]
+      ]
+    },
+    "all": {
+      "file": "chores.mjs",
+      "code": [
+        "await Promise.all(",
+        "  chores.map(doChore)",
+        ")",
+        "console.log(\"all done\")"
+      ],
+      "out": [
+        [
+          "bins",
+          100
+        ],
+        [
+          "hoover",
+          200
+        ],
+        [
+          "dishes",
+          300
+        ],
+        [
+          "all done",
+          300
+        ]
+      ]
+    }
+  },
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn JavaScript in a\nvery small Croydon flat.\nFree, in your browser.",
+  "background": "games/flatmates/assets/backgrounds/flat_far.png",
+  "endBackground": "games/flatmates/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/flatmates/assets/audio/music_flat.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/flatmates/assets/audio",
+  "sfxFiles": {
+    "run": "games/flatmates/assets/audio/pickup.wav",
+    "stamp": "games/flatmates/assets/audio/stomp.wav",
+    "buzz": "games/flatmates/assets/audio/bump.wav",
+    "win": "games/flatmates/assets/audio/goal.wav",
+    "jump": "games/flatmates/assets/audio/jump.wav",
+    "sting": "games/flatmates/assets/audio/strum.wav"
+  },
+  "sfxGain": {
+    "run": -12,
+    "stamp": -10,
+    "jump": -10
+  },
+  "cast": {
+    "clive": {
+      "name": "Clive",
+      "sprite": "games/flatmates/assets/sprites/clive.png",
+      "voice": "daniel",
+      "tint": "#75a8fa",
+      "x": 250
+    },
+    "jazz": {
+      "name": "Jazz",
+      "sprite": "games/flatmates/assets/sprites/jazz.png",
+      "voice": "callum",
+      "tint": "#fa6b61",
+      "x": 660
+    }
+  },
+  "beats": [
+    {
+      "who": "clive",
+      "text": "Jazz. The chores. Dishes, bins, hoover.",
+      "say": "[stiffly] Jazz. The chores. Dishes, bins, hoover."
+    },
+    {
+      "who": "jazz",
+      "text": "Sorted, mate. I wrote a script. It awaits every chore.",
+      "say": "[smugly] Sorted, mate. I wrote a script. It awaits every chore.",
+      "do": [
+        {
+          "at": "end+0.1",
+          "kind": "run",
+          "who": "jazz",
+          "program": "trap",
+          "sfx": "run"
+        },
+        {
+          "at": "end+0.5",
+          "stamp": "ALL DONE FIRST?!",
+          "ok": true,
+          "check": "doneFirst",
+          "tone": "weird",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 1.9
+    },
+    {
+      "who": "clive",
+      "text": "It said all done before a single chore was done.",
+      "say": "[flatly] It said all done before a single chore was done."
+    },
+    {
+      "who": "clive",
+      "text": "forEach doesn't wait. It drops every promise and walks off.",
+      "say": "[sighs] For each doesn't wait. It drops every promise and walks off."
+    },
+    {
+      "who": "jazz",
+      "text": "Respect. That's my move.",
+      "say": "[delighted] Respect. That's my move.",
+      "do": [
+        {
+          "at": 0.2,
+          "kind": "jump",
+          "who": "jazz",
+          "dur": 0.7,
+          "sfx": "jump"
+        }
+      ],
+      "hold": 0.2
+    },
+    {
+      "who": "clive",
+      "text": "Use for...of. Now await really waits, one chore at a time.",
+      "say": "[firmly] Use for, of. Now await really waits, one chore at a time.",
+      "do": [
+        {
+          "at": 0.2,
+          "kind": "type",
+          "who": "clive",
+          "program": "forof",
+          "dur": 1.3
+        },
+        {
+          "at": "end+0.1",
+          "kind": "run",
+          "who": "clive",
+          "program": "forof",
+          "sfx": "run"
+        },
+        {
+          "at": "end+1.75",
+          "stamp": "IN ORDER",
+          "ok": true,
+          "check": "inOrder",
+          "tone": "good",
+          "sfx": "win"
+        }
+      ],
+      "hold": 2.7
+    },
+    {
+      "who": "jazz",
+      "text": "Point six of a second? I want them all at once.",
+      "say": "[impatiently] Point six of a second? I want them all at once."
+    },
+    {
+      "who": "clive",
+      "text": "Then map them to promises, and await Promise.all.",
+      "say": "Then map them to promises, and await Promise dot all.",
+      "do": [
+        {
+          "at": 0.2,
+          "kind": "type",
+          "who": "clive",
+          "program": "all",
+          "dur": 1.3
+        },
+        {
+          "at": "end+0.1",
+          "kind": "run",
+          "who": "clive",
+          "program": "all",
+          "sfx": "run"
+        },
+        {
+          "at": "end+1.1",
+          "stamp": "ALL AT ONCE",
+          "ok": true,
+          "check": "allAtOnce",
+          "tone": "good",
+          "sfx": "win"
+        }
+      ],
+      "hold": 2.0
+    },
+    {
+      "who": "clive",
+      "text": "They all start together. All done waits for the slowest.",
+      "say": "They all start together. [beat] All done waits for the slowest."
+    },
+    {
+      "who": "jazz",
+      "text": "So who's actually doing the dishes?",
+      "say": "[innocently] So who's actually doing the dishes?"
+    },
+    {
+      "who": "clive",
+      "text": "Flatmates.js. Learn JavaScript in a very small flat. Free, in your browser.",
+      "say": "[wearily] Flatmates dot J S. [beat] Learn JavaScript in a very small flat. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.7
+    }
+  ]
+}
