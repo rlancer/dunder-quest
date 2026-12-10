@@ -5,6 +5,9 @@ through the YouTube Data API v3, from a terminal: the video, its thumbnail
     mise exec -- python scripts/youtube_upload.py who --dry-run
     mise exec -- python scripts/youtube_upload.py who
     mise exec -- python scripts/youtube_upload.py grid-center-a-div --dry-run
+    mise exec -- python scripts/youtube_upload.py grid-center-a-div      # private
+    mise exec -- python scripts/youtube_upload.py grid-center-a-div --publish
+    mise exec -- python scripts/youtube_upload.py grid-center-a-div --update
 
 Run from the repo root. The name is a game's folder under games/ or a
 Short's under shorts/.
@@ -18,6 +21,13 @@ JSON. A Short's form is the "youtube" block of its shorts/<short>/short.json
 shorts/<short>/out/<short>.mp4; the script checks it's vertical and three
 minutes or less, so YouTube makes it a Short. A Short has no thumbnail of
 its own. --video and --thumbnail point elsewhere.
+
+A Short is held to the checklist in shorts/README.md before anything is
+sent (the link to its game in the description, a hashtag, the Shorts
+playlist...), goes up private unless --privacy says otherwise, and its
+video ID is written back into its short.json. --publish then makes it
+public once it has been watched on a phone, and --update sends an edited
+title, description and tags to a video that's already up (a trailer's too).
 
 Credentials live outside the repo, in ~/.config/dunder-quest/ (or
 $DQ_YOUTUBE_DIR):
@@ -57,6 +67,11 @@ CHANNEL = "@dunderquest"
 # UPLOAD_SETTINGS in site/build.ts: Gaming, English, not made for kids,
 # no altered or synthetic content.
 CATEGORY_GAMING = "20"
+# A Short is a lesson first: Education, so it's offered beside other
+# lessons. A short.json can say otherwise with "category".
+CATEGORY_EDUCATION = "27"
+CATEGORIES = {CATEGORY_GAMING: "Gaming", CATEGORY_EDUCATION: "Education"}
+SHORTS_PLAYLIST = "Shorts"
 LANGUAGE = "en"
 TRAILERS_PLAYLIST = "Trailers"
 
@@ -65,7 +80,8 @@ def load_short(name: str) -> dict | None:
     path = ROOT / "shorts" / name / "short.json"
     if not path.is_file():
         return None
-    yt = json.loads(path.read_text(encoding="utf-8")).get("youtube")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    yt = data.get("youtube")
     if not yt:
         sys.exit(f"{path} has no \"youtube\" block (title, description, tags, playlists) to upload it with.")
     for key in ("title", "description", "tags", "playlists"):
@@ -74,10 +90,42 @@ def load_short(name: str) -> dict | None:
     return {
         "kind": "Short", "name": name, "title": yt["title"], "description": yt["description"],
         "tags": yt["tags"], "playlists": yt["playlists"], "video": yt.get("video", ""),
-        "master": f"shorts/{name}/out/{name}.mp4", "thumbnail": None,
-        "next": f"put it in the \"video\" of shorts/{name}/short.json's \"youtube\" block, and in the "
-                "table in shorts/README.md.",
+        "master": f"shorts/{name}/out/{name}.mp4", "thumbnail": None, "path": path,
+        "category": str(yt.get("category", CATEGORY_EDUCATION)), "url": data.get("url", ""),
+        "next": "add {vid} to the table in shorts/README.md (its short.json has it already).",
     }
+
+
+def check_short(form: dict) -> list[str]:
+    """The upload half of the checklist in shorts/README.md."""
+    problems = []
+    url = form["url"].removeprefix("https://").rstrip("/")
+    if not url:
+        problems.append('short.json has no "url" (the game\'s page, e.g. dunderquest.com/grid).')
+    elif f"https://{url}" not in form["description"]:
+        problems.append(f"The description doesn't link the game: put https://{url}/ in it, so a viewer can play.")
+    if "\n\n" not in form["description"]:
+        problems.append("The description is one paragraph: the lesson first, then a blank line and the game's link.")
+    if "#" not in form["title"] + form["description"]:
+        problems.append("No hashtag: put one or two (#css, #git...) in the title or the description.")
+    if SHORTS_PLAYLIST not in form["playlists"] or len(form["playlists"]) < 2:
+        problems.append(f"Playlists should be {SHORTS_PLAYLIST!r} and the game's own.")
+    if len(form["title"]) > 70:
+        problems.append(f"The title is {len(form['title'])} characters: a Short's title is cut at about 70 on a phone.")
+    if not 5 <= len(form["tags"]) <= 15:
+        problems.append(f"{len(form['tags'])} tags: give 5 to 15, the words people search for the lesson.")
+    if sum(len(t) + (2 if " " in t else 0) for t in form["tags"]) + len(form["tags"]) > 500:
+        problems.append("The tags are over YouTube's 500 characters.")
+    return problems
+
+
+def record_video_id(form: dict, vid: str) -> None:
+    text = form["path"].read_text(encoding="utf-8")
+    if '"video": ""' in text:
+        form["path"].write_text(text.replace('"video": ""', f'"video": "{vid}"', 1), encoding="utf-8", newline="\n")
+        print(f"Wrote {vid} into {form['path'].relative_to(ROOT)}")
+    else:
+        print(f'Put {vid} in the "video" of {form["path"].relative_to(ROOT)} by hand.')
 
 
 def load_form(game: str, site: str | None) -> dict:
@@ -93,8 +141,8 @@ def load_form(game: str, site: str | None) -> dict:
         shorts = sorted(p.parent.name for p in (ROOT / "shorts").glob("*/short.json"))
         sys.exit(f"No upload form for {game!r}. Games: {', '.join(forms)}. Shorts: {', '.join(shorts)}")
     form = dict(forms[game])
-    form.update(kind="trailer", playlists=[TRAILERS_PLAYLIST, form["playlist"]],
-                next="put it in the game's ..._TRAILER_ID in site/build.ts.")
+    form.update(kind="trailer", playlists=[TRAILERS_PLAYLIST, form["playlist"]], category=CATEGORY_GAMING,
+                next="put {vid} in the game's ..._TRAILER_ID in site/build.ts.")
     return form
 
 
@@ -214,6 +262,70 @@ def upload(yt, video: Path, body: dict) -> str:
     return response["id"]
 
 
+def youtube():
+    from googleapiclient.discovery import build
+
+    yt = build("youtube", "v3", credentials=credentials())
+    mine = yt.channels().list(part="snippet", mine=True).execute().get("items", [])
+    handle = mine[0]["snippet"].get("customUrl", "") if mine else ""
+    if handle.lower() != CHANNEL:
+        sys.exit(f"Signed in to {handle or 'no channel'}, not {CHANNEL}. Delete {TOKEN} and sign in again, "
+                 f"choosing {CHANNEL}.")
+    print(f"\nSigned in to {mine[0]['snippet']['title']} ({handle}).")
+    return yt
+
+
+def snippet(form: dict) -> dict:
+    return {
+        "title": form["title"], "description": form["description"], "tags": form["tags"],
+        "categoryId": form["category"], "defaultLanguage": LANGUAGE, "defaultAudioLanguage": LANGUAGE,
+    }
+
+
+def publicly_visible(vid: str) -> bool:
+    # YouTube's oEmbed answers for public and unlisted videos only: a check
+    # from outside, signed in as nobody.
+    import urllib.error
+    import urllib.request
+    try:
+        with urllib.request.urlopen(f"https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v={vid}", timeout=20) as r:
+            return r.status == 200
+    except urllib.error.URLError:
+        return False
+
+
+def change_existing(form: dict, args) -> None:
+    vid = form["video"]
+    yt = youtube()
+    items = yt.videos().list(part="snippet,status", id=vid).execute().get("items", [])
+    if not items:
+        sys.exit(f"{vid} isn't on the channel (deleted?).")
+    current = items[0]
+    if args.update:
+        print(f"Update {vid}:\n  {current['snippet']['title']}\n  -> {form['title']}")
+        if not args.yes and input("Send the form's title, description, tags and category? Type yes: ").strip().lower() != "yes":
+            sys.exit("Nothing changed.")
+        yt.videos().update(part="snippet", body={"id": vid, "snippet": snippet(form)}).execute()
+        print("Updated.")
+        return
+    status = current["status"]
+    if status.get("privacyStatus") == "public":
+        print(f"{vid} is already public.")
+    else:
+        print(f"Publish {vid} ({status.get('privacyStatus')}): {current['snippet']['title']}")
+        if not args.yes and input("Make it public? Type yes: ").strip().lower() != "yes":
+            sys.exit("Nothing changed.")
+        keep = {k: status[k] for k in ("embeddable", "license", "publicStatsViewable",
+                                       "selfDeclaredMadeForKids", "containsSyntheticMedia") if k in status}
+        yt.videos().update(part="status", body={"id": vid, "status": {**keep, "privacyStatus": "public"}}).execute()
+    time.sleep(3)
+    after = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"].get("privacyStatus")
+    print(f"  visibility: {after}; seen from outside: {'yes' if publicly_visible(vid) else 'not yet'}")
+    if after != "public":
+        print("YouTube kept it private: switch it in YouTube Studio (Content → Visibility).")
+    print(f"Watch: https://www.youtube.com/{'shorts/' if form['kind'] == 'Short' else 'watch?v='}{vid}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("name", help="a game's folder under games/ (its trailer), e.g. who, "
@@ -223,13 +335,30 @@ def main() -> None:
                     "/brand/youtube/, a Short's render in its out/)")
     ap.add_argument("--thumbnail", help="the thumbnail PNG (default: a trailer's beside its master; "
                     "a Short has none)")
-    ap.add_argument("--privacy", default="public", choices=["public", "unlisted", "private"])
+    ap.add_argument("--privacy", choices=["public", "unlisted", "private"],
+                    help="the upload's visibility (default: private for a Short, public for a trailer)")
     ap.add_argument("--dry-run", action="store_true", help="show the form and check the files; upload nothing")
-    ap.add_argument("--yes", action="store_true", help="don't ask before uploading")
+    ap.add_argument("--publish", action="store_true", help="make the video that's already up public; upload nothing")
+    ap.add_argument("--update", action="store_true",
+                    help="send the form's title, description, tags and category to the video that's already up")
+    ap.add_argument("--yes", action="store_true", help="don't ask before changing anything on YouTube")
     args = ap.parse_args()
 
     form = load_short(args.name) or load_form(args.name, args.site)
     short = form["kind"] == "Short"
+    privacy = args.privacy or ("private" if short else "public")
+    if short:
+        problems = check_short(form)
+        if problems:
+            sys.exit("The Short isn't ready (shorts/README.md has the checklist):\n  - " + "\n  - ".join(problems))
+    if args.publish or args.update:
+        if not form["video"]:
+            sys.exit(f"{form['name']} has no video ID yet: upload it first.")
+        if args.dry_run:
+            print(f"Would {'publish' if args.publish else 'update'} {form['video']}: {form['title']}")
+            return
+        change_existing(form, args)
+        return
     video = Path(args.video) if args.video else ROOT / form["master"]
     thumb = Path(args.thumbnail) if args.thumbnail else (ROOT / form["thumbnail"] if form["thumbnail"] else None)
     for f in (video, thumb):
@@ -258,36 +387,28 @@ def main() -> None:
     print(f"  Video:       {video} ({video.stat().st_size / 1e6:.1f} MB; {describe(info)})")
     print(f"  Thumbnail:   {thumb or 'none (YouTube picks a frame)'}")
     print(f"  Playlists:   {', '.join(form['playlists'])}")
-    print(f"  Visibility:  {args.privacy}; Gaming; English; not made for kids; no altered or synthetic content")
+    print(f"  Visibility:  {privacy}; {CATEGORIES.get(form['category'], form['category'])}; English; "
+          "not made for kids; no altered or synthetic content")
     if form["video"]:
         print(f"\nNote: it already has a video ID: {form['video']}. Uploading again makes a second copy.")
     if args.dry_run:
         return
 
-    from googleapiclient.discovery import build
-
-    yt = build("youtube", "v3", credentials=credentials())
-    mine = yt.channels().list(part="snippet", mine=True).execute().get("items", [])
-    handle = mine[0]["snippet"].get("customUrl", "") if mine else ""
-    if handle.lower() != CHANNEL:
-        sys.exit(f"Signed in to {handle or 'no channel'}, not {CHANNEL}. Delete {TOKEN} and sign in again, "
-                 f"choosing {CHANNEL}.")
-    print(f"\nSigned in to {mine[0]['snippet']['title']} ({handle}).")
-    if not args.yes and input(f"Upload it to {CHANNEL} as {args.privacy}? Type yes: ").strip().lower() != "yes":
+    yt = youtube()
+    if not args.yes and input(f"Upload it to {CHANNEL} as {privacy}? Type yes: ").strip().lower() != "yes":
         sys.exit("Nothing uploaded.")
 
     body = {
-        "snippet": {
-            "title": form["title"], "description": form["description"], "tags": form["tags"],
-            "categoryId": CATEGORY_GAMING, "defaultLanguage": LANGUAGE, "defaultAudioLanguage": LANGUAGE,
-        },
+        "snippet": snippet(form),
         "status": {
-            "privacyStatus": args.privacy, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False,
+            "privacyStatus": privacy, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False,
         },
     }
     print("Uploading the video")
     vid = upload(yt, video, body)
     print(f"  video ID {vid}")
+    if short:
+        record_video_id(form, vid)
 
     if thumb:
         from googleapiclient.http import MediaFileUpload
@@ -313,12 +434,14 @@ def main() -> None:
     print(f"  processing: {item.get('processingDetails', {}).get('processingStatus', 'unknown')}")
     print(f"  upload:     {status.get('uploadStatus')}")
     print(f"  visibility: {status.get('privacyStatus')}")
-    if args.privacy != "private" and status.get("privacyStatus") == "private":
+    if privacy != "private" and status.get("privacyStatus") == "private":
         print("\nYouTube locked it to private: the API project hasn't passed YouTube's audit, so videos it "
               "uploads stay private. Switch it to Public in YouTube Studio (Content → Visibility), or have "
               "the project audited.")
     print(f"\nWatch: https://www.youtube.com/{'shorts/' + vid if short else 'watch?v=' + vid}")
-    print(f"Next: put {vid} in {form['next'].removeprefix('put it in ')}")
+    print(f"Next: {form['next'].format(vid=vid)}")
+    if short and privacy == "private":
+        print(f"Then watch it on a phone, and make it public: scripts/youtube_upload.py {form['name']} --publish")
 
 
 if __name__ == "__main__":

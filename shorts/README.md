@@ -2,6 +2,31 @@
 
 Short, vertical lessons that bring people to the games. Each one teaches one thing a programmer can use the same day, in under a minute, with the games' own characters, art, voices and sound, and ends on the game that teaches the rest. The first is **How to center a div** (`grid-center-a-div/`), for Grid Designs. It started in December 2026, when Rob asked to explore Shorts as a marketing strategy, with the hope that some go viral. A lesson doesn't have to come from the game, but this one does: centring a box is Build 3's first room, and Hugh already says in the game that it takes two lines.
 
+## The process, from idea to public
+
+Every Short goes through these steps, in this order. Rob asked for a process in December 2026, after the first one went up: the aim is Shorts that get picked up as mini lessons, so each is a fun way to learn one thing, and each leads to the game that teaches the rest. The upload script enforces the half of this list it can check.
+
+1. **Pick the lesson by what people search for.** One idea, the question people actually type ("how to center a div", "undo a git commit", "sql left join not working"), from or next to a game's curriculum. The ideas below are a queue.
+2. **Write `short.json`**: the trap first, then the fix, shown working; the hook on screen from the first frame; the game's own characters, art and music, within that game's homage limits (AGENTS.md); an end card that names the game. A Short for another game copies `page.html` and draws its own room (see "Making one").
+3. **Write the `youtube` block at the same time**, because the title is part of the lesson:
+   - `title`: the searched question, plus one or two hashtags, 70 characters at most (a phone cuts the rest).
+   - `description`: the lesson in a sentence or two, with the code in plain text (YouTube's search reads it); a blank line; then the game, linked as `https://dunderquest.com/<game>/`.
+   - `tags`: 5 to 15 phrases people search for the lesson, then the game's name and Dunder Quest.
+   - `playlists`: `["Shorts", "<the game's playlist>"]`.
+   - `category` is left out: a Short is Education (`27`), a trailer is Gaming.
+   - `video`: `""`, which the upload fills in.
+4. **Voices**, then **stills**, then **render** (the commands are under "Making one"). The renderer fails if a stamp on screen isn't what the browser did: fix the Short, never the check.
+5. **Rob listens to the render** before it goes anywhere. Agents can't hear, so send him `out/<short>.mp4` and wait for his word on the mix and the readings.
+6. **Dry run**: `scripts/youtube_upload.py <short> --dry-run` checks the render is vertical and three minutes or less and holds the `youtube` block to step 3 (link, hashtag, playlists, title length, tags). Fix whatever it lists.
+7. **Upload**: `scripts/youtube_upload.py <short>`. A Short goes up **private**, into its playlists, and its video ID is written into `short.json`.
+8. **Watch it on a phone**, in the YouTube app: the captions and code clear of YouTube's buttons, the sound, the loop back to the start.
+9. **Publish**: `scripts/youtube_upload.py <short> --publish`, only once Rob says so. It checks from outside that it's public.
+10. **In YouTube Studio, by hand** (the API can't do these): set the Short's **related video** to the game's trailer, so a viewer is one tap from the game; and **pin a comment** that asks the question the Short sets up ("Flex or grid?"), which is where the argument goes.
+11. **Record it**: a row in "Shorts so far" below, in a PR with `short.json`.
+12. **Two days later, note the numbers** in its row: views, how many viewed rather than swiped away, and the average view duration (YouTube Studio, Analytics). What works goes into "The strategy".
+
+To change a title, description or tags after it's up, edit `short.json` and run `scripts/youtube_upload.py <short> --update`.
+
 ## The strategy
 
 These are the bets. None of them is measured yet: the first Shorts are how we find out.
@@ -43,23 +68,23 @@ A Short for another game can copy `page.html` and change what it draws: `render.
 
 ## Uploading
 
-A Short's upload form is the `youtube` block of its `short.json`: `title`, `description`, `tags`, `playlists` (Shorts and the game's), and `video`, its ID once it's up. YouTube makes a vertical video of three minutes or less a Short by itself; there's no flag for it, and a Short has no custom thumbnail.
+A Short's upload form is the `youtube` block of its `short.json` (step 3 above). YouTube makes a vertical video of three minutes or less a Short by itself; there's no flag for it, and a Short has no custom thumbnail.
 
-**From a terminal:** `scripts/youtube_upload.py <short>` (Python from mise) uploads the render in `out/` with that form and the rest of `UPLOAD_SETTINGS`, adds it to its playlists (making either, public, if it's missing) and prints its link. It refuses a render that isn't vertical or is over three minutes. `--dry-run` shows the form and checks the render without signing in. The first Short went up this way and was made public through the API on 9 December 2026, with no audit needed (see AGENTS.md).
+`scripts/youtube_upload.py` (Python from mise, run from the repo root; the credentials are on Rob's machine, so a cloud session can't run it) does steps 6, 7 and 9, and sets the rest of `UPLOAD_SETTINGS` (English, not made for kids, no altered or synthetic content), with Education as the category:
 
 ```sh
-mise exec -- python scripts/youtube_upload.py grid-center-a-div --dry-run
-mise exec -- python scripts/youtube_upload.py grid-center-a-div
+mise exec -- python scripts/youtube_upload.py grid-center-a-div --dry-run   # check, sign in to nothing
+mise exec -- python scripts/youtube_upload.py grid-center-a-div             # upload, private
+mise exec -- python scripts/youtube_upload.py grid-center-a-div --publish   # make it public
+mise exec -- python scripts/youtube_upload.py grid-center-a-div --update    # send an edited form
 ```
 
-**Or in Rob's Chrome**, the way AGENTS.md describes for trailers (a Short is under 10 MB, so it goes up in one piece), typing the same form.
+Each one that changes something asks first (`--yes` doesn't). The first Short went up this way and was made public through the API on 9 December 2026, with no audit needed (see AGENTS.md). If the script can't be run, upload in Rob's Chrome the way AGENTS.md describes for trailers (a Short is under 10 MB, so it goes up in one piece), typing the same form.
 
-Then put the video's ID in the `youtube` block's `video` and in the table below.
-
-Not done yet: the brand kit's YouTube page (/brand/youtube/) lists a "Vertical Short" as coming, but doesn't have a form for Shorts. Add one there once the first is up and its form has been tried.
+Not done yet: the brand kit's YouTube page (/brand/youtube/) lists a "Vertical Short" as coming, but doesn't have a form for Shorts (the form lives in `short.json` instead). A caption track uploaded with each Short would give YouTube's search the words as well as the burned-in captions, but it needs the `youtube.force-ssl` scope, so a new sign-in. The site has no page of Shorts yet.
 
 ## Shorts so far
 
 | Short | Game | Length | Status |
 |---|---|---|---|
-| `grid-center-a-div`: How to center a div | Grid Designs | 46 s | Rendered in a cloud session (December 2026), rendered again on Rob's Windows machine and uploaded with `scripts/youtube_upload.py` on 9 December 2026 as private, then made **public** the same day at Rob's word ([vWdi4rjFjX8](https://www.youtube.com/shorts/vWdi4rjFjX8)), in the Shorts and Grid Designs playlists. |
+| `grid-center-a-div`: How to center a div | Grid Designs | 46 s | Rendered in a cloud session (December 2026), rendered again on Rob's Windows machine and uploaded with `scripts/youtube_upload.py` on 9 December 2026 as private, then made **public** the same day at Rob's word ([vWdi4rjFjX8](https://www.youtube.com/shorts/vWdi4rjFjX8)), in the Shorts and Grid Designs playlists; its category was moved to Education with `--update`. Related video and pinned comment (step 10): not done yet. Numbers (step 12): due 11 December 2026. |
