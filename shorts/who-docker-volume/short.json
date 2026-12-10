@@ -1,0 +1,364 @@
+{
+  "title": "Docker container data lost after rm? Keep it in a volume",
+  "game": "who",
+  "url": "dunderquest.com/who",
+  "youtube": {
+    "title": "Docker container data lost after rm? Keep it in a volume #docker",
+    "description": "Whatever a container writes inside itself goes when the container is removed; stopping or restarting it keeps it. A named volume lives outside the box: docker run --name brain -v notes:/notes busybox sh -c 'echo Kit is a friend > /notes/diary', then docker rm brain, and docker run --rm -v notes:/notes busybox cat /notes/diary still prints Kit is a friend.\n\nEvery command in the game answers the way the real Docker does: learn Docker and containers at https://dunderquest.com/who/ (free, in your browser, no sign-up).",
+    "tags": [
+      "docker volume",
+      "docker data lost",
+      "docker container data lost after restart",
+      "docker persistent data",
+      "docker named volume",
+      "docker rm",
+      "docker run -v",
+      "learn docker",
+      "docker tutorial",
+      "devops",
+      "Docker Who",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Docker Who"
+    ],
+    "video": ""
+  },
+  "fps": 30,
+  "tempo": 1.1,
+  "tagline": "Learn Docker in a box that's bigger inside. Free, in your browser.",
+  "background": "games/who/assets/backgrounds/crate.png",
+  "endBackground": "games/who/assets/backgrounds/berth.png",
+  "music": {
+    "file": "games/who/assets/audio/music_crate.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/who/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/who/assets/audio/card.wav"
+  },
+  "note": "Kit is a friend",
+  "steps": [
+    {
+      "id": "write",
+      "cmd": [
+        "docker run --name brain busybox \\",
+        "  sh -c 'echo Kit is a friend > /diary'"
+      ],
+      "out": [],
+      "err": [],
+      "code": 0,
+      "dock": {
+        "boxes": [
+          {
+            "name": "brain",
+            "status": "Exited (0)",
+            "mounts": [],
+            "files": {
+              "/diary": "Kit is a friend"
+            }
+          }
+        ],
+        "volumes": []
+      }
+    },
+    {
+      "id": "prune",
+      "cmd": [
+        "docker rm brain"
+      ],
+      "out": [
+        "brain"
+      ],
+      "err": [],
+      "code": 0,
+      "dock": {
+        "boxes": [],
+        "volumes": []
+      }
+    },
+    {
+      "id": "forgot",
+      "cmd": [
+        "docker run --rm busybox cat /diary"
+      ],
+      "rm": true,
+      "out": [],
+      "err": [
+        "cat: can't open '/diary': No such file or directory"
+      ],
+      "code": 1,
+      "dock": {
+        "boxes": [],
+        "volumes": []
+      }
+    },
+    {
+      "id": "volume",
+      "cmd": [
+        "docker run --name brain \\",
+        "  -v notes:/notes busybox \\",
+        "  sh -c 'echo Kit is a friend > /notes/diary'"
+      ],
+      "out": [],
+      "err": [],
+      "code": 0,
+      "dock": {
+        "boxes": [
+          {
+            "name": "brain",
+            "status": "Exited (0)",
+            "mounts": [
+              "notes:/notes"
+            ],
+            "files": {}
+          }
+        ],
+        "volumes": [
+          {
+            "name": "notes",
+            "files": {
+              "diary": "Kit is a friend"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "prune2",
+      "cmd": [
+        "docker rm brain"
+      ],
+      "out": [
+        "brain"
+      ],
+      "err": [],
+      "code": 0,
+      "dock": {
+        "boxes": [],
+        "volumes": [
+          {
+            "name": "notes",
+            "files": {
+              "diary": "Kit is a friend"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "remember",
+      "cmd": [
+        "docker run --rm -v notes:/notes busybox \\",
+        "  cat /notes/diary"
+      ],
+      "rm": true,
+      "mounts": [
+        "notes:/notes"
+      ],
+      "out": [
+        "Kit is a friend"
+      ],
+      "err": [],
+      "code": 0,
+      "dock": {
+        "boxes": [],
+        "volumes": [
+          {
+            "name": "notes",
+            "files": {
+              "diary": "Kit is a friend"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "cast": {
+    "docker": {
+      "name": "The Docker",
+      "sprite": "games/who/assets/sprites/docker.png",
+      "voice": "callum"
+    },
+    "kit": {
+      "name": "Kit Marlow",
+      "sprite": "games/who/assets/sprites/kit.png",
+      "voice": "jessica"
+    },
+    "pid": {
+      "name": "Pid",
+      "sprite": "games/who/assets/sprites/pid.png",
+      "voice": "liam"
+    },
+    "pruner": {
+      "name": "A Pruner",
+      "sprite": "games/who/assets/sprites/pruner.png",
+      "voice": "adam"
+    }
+  },
+  "beats": [
+    {
+      "who": "kit",
+      "text": "Write me down, Docker. So you never forget me.",
+      "say": "[dryly] Write me down, Docker. So you never forget me.",
+      "do": [
+        {
+          "at": 0.5,
+          "kind": "cmd",
+          "step": "write",
+          "type": 2.0,
+          "sfx": "run",
+          "sfxAt": 2.0
+        }
+      ]
+    },
+    {
+      "who": "docker",
+      "text": "Done! Written inside my box. Safe as houses.",
+      "say": "[delighted] Done! Written inside my box. [proudly] Safe as houses."
+    },
+    {
+      "who": "pruner",
+      "text": "STOPPED BOX. PRUNE!",
+      "say": "[deep, booming, flat, like a foghorn] Stopped box! [shouting] Prune!",
+      "do": [
+        {
+          "at": 0.0,
+          "kind": "cmd",
+          "step": "prune",
+          "type": 0.5,
+          "pruner": true,
+          "sfx": "prune",
+          "sfxAt": 0.5
+        }
+      ],
+      "hold": 0.6
+    },
+    {
+      "who": "docker",
+      "text": "No matter. Same image, new box. Now, what do I know?",
+      "say": "[breezily] No matter. Same image, new box. [cheerfully] Now, what do I know?",
+      "do": [
+        {
+          "at": 1.2,
+          "kind": "cmd",
+          "step": "forgot",
+          "type": 2.4,
+          "sfx": "run",
+          "sfxAt": 2.4
+        },
+        {
+          "at": "end+0.1",
+          "stamp": "KIT FORGOTTEN",
+          "ok": false,
+          "check": "remembered",
+          "sfx": "miss"
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "kit",
+      "text": "You've forgotten me. Again.",
+      "say": "[flatly, unimpressed] You've forgotten me. [beat] Again."
+    },
+    {
+      "who": "docker",
+      "text": "Ah. What's in a box goes with the box. Stopping's fine. rm isn't.",
+      "say": "[sheepishly] Ah. What's in a box goes with the box. Stopping's fine. [beat] R M isn't."
+    },
+    {
+      "who": "pid",
+      "text": "Pid suggests a volume. A volume lives outside the box.",
+      "say": "[flat, small, helpful robot voice] Pid suggests a volume. A volume lives outside the box.",
+      "do": [
+        {
+          "at": 0.0,
+          "kind": "woof",
+          "sfx": "woof"
+        }
+      ]
+    },
+    {
+      "who": "docker",
+      "text": "-v: a volume called notes, on /notes.",
+      "say": "[brightly] Dash V. A volume called notes, on slash notes.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "cmd",
+          "step": "volume",
+          "type": 2.6,
+          "sfx": "run",
+          "sfxAt": 2.6
+        }
+      ]
+    },
+    {
+      "who": "pruner",
+      "text": "ANOTHER STOPPED BOX. PRUNE!",
+      "say": "[deep, booming, flat, like a foghorn] Another stopped box! [shouting] Prune!",
+      "do": [
+        {
+          "at": 0.0,
+          "kind": "cmd",
+          "step": "prune2",
+          "type": 0.5,
+          "pruner": true,
+          "sfx": "prune",
+          "sfxAt": 0.5
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "docker",
+      "text": "Prune away. New box, same volume. Now, what do I know?",
+      "say": "[cheerfully] Prune away. New box, same volume. Now, what do I know?",
+      "do": [
+        {
+          "at": 1.2,
+          "kind": "cmd",
+          "step": "remember",
+          "type": 2.6,
+          "sfx": "run",
+          "sfxAt": 2.6
+        },
+        {
+          "at": "end+0.1",
+          "stamp": "KIT REMEMBERED",
+          "ok": true,
+          "check": "remembered",
+          "holds": true,
+          "sfx": "win_scene"
+        }
+      ],
+      "hold": 0.9
+    },
+    {
+      "who": "kit",
+      "text": "You remembered me!",
+      "say": "[surprised, warm] You remembered me!"
+    },
+    {
+      "who": "docker",
+      "text": "The volume did. Boxes never do.",
+      "say": "[grinning] The volume did. [beat] Boxes never do.",
+      "hold": 0.4
+    },
+    {
+      "who": "docker",
+      "text": "Docker Who. Learn Docker free, in your browser.",
+      "say": "Docker Who. Learn Docker free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

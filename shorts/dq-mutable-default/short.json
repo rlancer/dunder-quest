@@ -1,0 +1,113 @@
+{
+  "title": "Python's mutable default argument: the sack that never empties",
+  "game": "dunder-quest",
+  "url": "dunderquest.com/dunder-quest",
+  "youtube": {
+    "title": "Python mutable default argument: why your list keeps old items #python",
+    "description": "A default like sack=[] is made once, when the def runs, so every call shares the same list. Default to None and make a new list inside instead. #learnpython\n\ndef pack(item, sack=None):\n    if sack is None:\n        sack = []\n    sack.append(item)\n    return sack\n\nLearn Python on a very silly grail quest at https://dunderquest.com/dunder-quest/ (free, in your browser, no sign-up).",
+    "tags": ["python mutable default argument", "mutable default argument", "python default list", "python list keeps old values", "python default parameter", "def f(x=[])", "python gotcha", "learn python", "python tips", "python for beginners", "Dunder Quest"],
+    "playlists": ["Shorts", "Dunder Quest"],
+    "video": ""
+  },
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn Python on a very silly grail quest. Free, in your browser.",
+  "background": "games/dunder-quest/assets/backgrounds/gorge_far.png",
+  "layers": ["games/dunder-quest/assets/backgrounds/gorge_mid.png", "games/dunder-quest/assets/backgrounds/gorge_near.png"],
+  "endBackground": "games/dunder-quest/assets/backgrounds/title_art.png",
+  "music": {"file": "games/dunder-quest/assets/audio/music_gorge.ogg", "gain_db": -21},
+  "sfx": "games/dunder-quest/assets/audio",
+  "sfxFiles": {
+    "card": "games/dunder-quest/assets/audio/pickup.wav",
+    "print": "games/dunder-quest/assets/audio/bump.wav",
+    "stamp": "games/dunder-quest/assets/audio/stomp.wav",
+    "buzz": "games/dunder-quest/assets/audio/break.wav",
+    "win": "games/dunder-quest/assets/audio/goal.wav",
+    "sting": "games/dunder-quest/assets/audio/coconut.wav"
+  },
+  "items": {
+    "shrub": "games/dunder-quest/assets/sprites/shrub.png",
+    "grail": "games/dunder-quest/assets/sprites/grail.png"
+  },
+  "file": "quest.py",
+  "code": {
+    "trap": [
+      "def pack(item, sack=[]):",
+      "    sack.append(item)",
+      "    return sack",
+      "",
+      "print(pack(\"shrub\"))",
+      "print(pack(\"grail\"))"
+    ],
+    "none": [
+      "def pack(item, sack=None):",
+      "    sack.append(item)",
+      "    return sack",
+      "",
+      "print(pack(\"shrub\"))",
+      "print(pack(\"grail\"))"
+    ],
+    "fixed": [
+      "def pack(item, sack=None):",
+      "    if sack is None:",
+      "        sack = []",
+      "    sack.append(item)",
+      "    return sack",
+      "",
+      "print(pack(\"shrub\"))",
+      "print(pack(\"grail\"))"
+    ]
+  },
+  "runs": {
+    "trap": ["['shrub']", "['shrub', 'grail']"],
+    "fixed": ["['shrub']", "['grail']"]
+  },
+  "cast": {
+    "squire": {"name": "The Squire", "sprite": "games/dunder-quest/assets/sprites/squire.png", "frame": [16, 24], "voice": "will"},
+    "tom": {"name": "Tom the Enchanter", "sprite": "games/dunder-quest/assets/sprites/foe_3.png", "frame": [18, 28], "voice": "callum"}
+  },
+  "beats": [
+    {"who": "squire", "text": "New quest, new sack. I wrote a spell that packs one.",
+     "say": "[cheerfully] New quest, new sack! I wrote a spell that packs one."},
+    {"who": "squire", "text": "Quest one: a shrub.",
+     "do": [{"at": "end", "kind": "print", "run": "trap", "n": 1, "sfx": "print"}],
+     "hold": 0.5},
+    {"who": "squire", "text": "Quest two: just the grail.",
+     "say": "Quest two: [proudly] just the grail.",
+     "do": [{"at": "end", "kind": "print", "run": "trap", "n": 2, "sfx": "print"},
+            {"at": "end+0.6", "stamp": "OLD SHRUB IN THE SACK", "ok": false, "check": "fresh"}],
+     "hold": 1.4},
+    {"who": "squire", "text": "Where did that shrub come from?",
+     "say": "[baffled] Where did that shrub come from?!"},
+    {"who": "tom", "text": "That empty list is made once, when the def runs. Every call shares it.",
+     "say": "[smugly] That empty list is made once, when the def runs. [beat] Every call shares it.",
+     "do": [{"at": 0.1, "kind": "mark", "text": "sack=[]", "dur": 5.5}]},
+    {"who": "squire", "text": "So every quest gets the same sack?",
+     "say": "[groans] So every quest gets the same sack?"},
+    {"who": "tom", "text": "Default to None instead.",
+     "say": "Default to None instead.",
+     "do": [{"at": 0.3, "kind": "version", "v": "none", "sfx": "card"}],
+     "hold": 0.3},
+    {"who": "tom", "text": "if sack is None: sack = []. That runs on every call.",
+     "say": "If sack is None, sack equals an empty list. [beat] That runs on every call.",
+     "do": [{"at": 0.2, "kind": "version", "v": "fixed", "sfx": "card"}],
+     "hold": 0.3},
+    {"who": "squire", "text": "Quest one: a shrub.",
+     "do": [{"at": "end", "kind": "print", "run": "fixed", "n": 1, "sfx": "print"}],
+     "hold": 0.4},
+    {"who": "squire", "text": "Quest two: the grail.",
+     "do": [{"at": "end", "kind": "print", "run": "fixed", "n": 2, "sfx": "print"},
+            {"at": "end+0.6", "stamp": "A FRESH SACK EVERY CALL", "ok": true, "check": "fresh", "holds": true, "sfx": "win"}],
+     "hold": 1.2},
+    {"who": "tom", "text": "A dict or a set as a default? Same trap. Use None.",
+     "say": "A dict, or a set, as a default? [beat] Same trap. Use None."},
+    {"who": "squire", "text": "Is that a bug in Python?",
+     "say": "[suspiciously] Is that a bug in Python?"},
+    {"who": "tom", "text": "No. It's in the manual. Which is worse.",
+     "say": "[smugly] No. It's in the manual. [beat] Which is worse.",
+     "hold": 0.4},
+    {"who": "tom", "text": "Dunder Quest. Learn Python on a very silly grail quest. Free, in your browser.",
+     "do": [{"at": 0, "end": true}],
+     "hold": 0.9}
+  ]
+}
