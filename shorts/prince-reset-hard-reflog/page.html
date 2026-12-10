@@ -57,7 +57,7 @@
   #cmd { padding: 12px 20px 2px; font-size: 54px; line-height: 56px; color: var(--sand-pale); }
   #cmd .caret { display: inline-block; width: 22px; height: 44px; background: var(--sand); vertical-align: -4px; margin-left: 2px; }
   #out { padding: 4px 20px; font-size: 39px; line-height: 44px; color: var(--paper); }
-  .tl { display: inline-block; transform: translateY(.24em); }
+  .tl { font-family: "DejaVu Sans Mono", monospace; font-weight: 700; font-size: .667em; }
   #out .marked { background: rgba(233, 185, 73, .35); box-shadow: 0 0 0 3px var(--sand); }
   #out .err { color: var(--crimson-light); }
 
@@ -166,7 +166,7 @@ const TILE = { torch_dark: 10, torch_a: 11, torch_b: 12 }; // on tiles.png, 34-t
 const torchAt = (name) => `${-(TILE[name] * 34 + 1) * 4}px -4px`;
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
-// VT323 draws ~ up high, where it reads as a superscript n: drop it to the middle of the line.
+// VT323 draws ~ up high and small, where it reads as a superscript n: draw it in a plain monospace, as wide as VT323 is.
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/~/g, '<span class="tl">~</span>');
 
 let TL = null, G = null, RUNS = [];

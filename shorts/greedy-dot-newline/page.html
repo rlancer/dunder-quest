@@ -87,7 +87,7 @@
   .row .wall { position: absolute; top: 14px; height: 68px; background: var(--red-light); }
   .row .nl.blocked { color: var(--cream); border-color: var(--red); }
   #result { position: absolute; left: 20px; right: 20px; top: 548px; height: 76px; background: var(--wood-dark); padding: 0 18px;
-            font-family: "VT323"; font-size: 48px; line-height: 76px; color: var(--cream); white-space: pre; display: flex; justify-content: space-between; }
+            font-family: "VT323"; font-size: 46px; line-height: 76px; color: var(--cream); white-space: pre; display: flex; justify-content: space-between; }
   #result .null { color: var(--red-light); }
   #result .yes { color: var(--green-light); }
   #legend { position: absolute; left: 20px; right: 20px; bottom: 14px; height: 40px; font-size: 26px; color: var(--ink); display: flex; gap: 30px; align-items: center; }
@@ -312,8 +312,8 @@ function render(t) {
 
   // What the real match() hands back.
   if (s.pattern) {
-    const shown = now === null ? `<span class="null">null</span>`
-      : now[0] === 0 && now[1] === wire ? `<span class="yes">[0]: the whole wire</span>` : `<span class="yes">[0]: ${esc(JSON.stringify(now[1]))}</span>`;
+    const shown = now === null ? `<span class="null">// null</span>`
+      : now[0] === 0 && now[1] === wire ? `<span class="yes">// all ${LINES.length} lines</span>` : `<span class="yes">// ${esc(JSON.stringify(now[1]))}</span>`;
     $("result").innerHTML = `<span>wire.match(/${esc(s.pattern)}/${s.flags})</span>${shown}`;
     $("result").style.visibility = "visible";
     if ($("result").scrollWidth > $("result").clientWidth + 1) throw new Error(`the result "${$("result").textContent}" doesn't fit at ${at.toFixed(2)} s`);
