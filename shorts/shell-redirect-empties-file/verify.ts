@@ -1,0 +1,123 @@
+// Holds this Short to the real shell. Everything it shows comes from
+// short.json: the kitchen's file (`files`), every command typed in the
+// terminal, what it printed, its exit status, and the files left after it with
+// every line in them (`runs`), whose sizes the page works out as wc -c would.
+// This plays the Short's commands in the order it runs them (a "restore" puts
+// the kitchen back as it started), through the real bash and GNU coreutils in
+// the C locale, in a fresh temporary folder, and fails unless:
+//
+//   - every line on screen is what bash printed, byte for byte, with the same
+//     exit status;
+//   - the files left are exactly the ones the Short shows, each holding
+//     exactly the lines it shows, and `wc -c` gives the size the page shows;
+//   - what the cast say is so: grep, cut and tr into their own input leave it
+//     at 0 bytes too (`sameTrap`), each run on a fresh copy; and the end
+//     card's commands, run on a fresh kitchen, end where the Short does.
+//
+// SAFETY: every command runs only in a folder this script has just made with
+// mkdtemp. Before each one, bash cds into it and checks it is there (and
+// under the temp folder), or exits without running anything. The folder is
+// removed at the end.
+//
+//   bun shorts/shell-redirect-empties-file/verify.ts      (render.ts runs it first)
+
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { basename, dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const short = JSON.parse(readFileSync(join(HERE, "short.json"), "utf8"));
+const PREFIX = "short-redirect-empties-";
+const TMP = realpathSync(tmpdir());
+const dir = realpathSync(mkdtempSync(join(TMP, PREFIX)));
+if (!dir.startsWith(TMP + "/") || !basename(dir).startsWith(PREFIX) || readdirSync(dir).length !== 0)
+  throw new Error(`refusing to run: ${dir} is not a fresh, empty temporary folder`);
+
+const problems: string[] = [];
+const GUARD = `cd -- "$SHORT_DIR" || exit 97; [ "$(pwd -P)" = "$SHORT_DIR" ] || exit 98; case "$PWD" in "$SHORT_TMP"/${PREFIX}*) ;; *) exit 99 ;; esac; `;
+const bash = (cmd: string) => {
+  const r = spawnSync("bash", ["--noprofile", "--norc", "-c", GUARD + cmd], {
+    cwd: dir, input: "", encoding: "utf8",
+    env: { PATH: process.env.PATH ?? "/usr/bin:/bin", LC_ALL: "C", SHORT_DIR: dir, SHORT_TMP: TMP },
+  });
+  if (r.status !== null && r.status >= 97 && r.status <= 99) throw new Error(`guard tripped (${r.status}): not in ${dir}, nothing run`);
+  return r;
+};
+// A file's bytes as the Short shows it: its lines, each ended by a newline.
+const bytesOf = (lines: string[]) => lines.map((l) => l + "\n").join("");
+const clear = () => { for (const f of readdirSync(dir)) rmSync(join(dir, f), { recursive: true, force: true }); };
+const stock = () => { clear(); for (const [name, lines] of Object.entries(short.files) as [string, string[]][]) writeFileSync(join(dir, name), bytesOf(lines)); };
+const ls = () => bash("ls -1A").stdout.split("\n").filter(Boolean);
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+// The kitchen as the Short shows it at this moment, against the real folder.
+function holds(what: string, files: Record<string, string[]>) {
+  const want = Object.keys(files).sort();
+  const got = ls();
+  if (!same(got, want)) problems.push(`${what}: ls says ${JSON.stringify(got)}, the Short shows ${JSON.stringify(want)}`);
+  for (const [name, lines] of Object.entries(files)) {
+    let real = "";
+    try { real = readFileSync(join(dir, name), "utf8"); } catch { continue; }
+    if (real !== bytesOf(lines)) problems.push(`${what}: ${name} holds ${JSON.stringify(real)}, the Short shows ${JSON.stringify(bytesOf(lines))}`);
+    const wc = bash(`wc -c ${name}`).stdout;
+    const size = Buffer.byteLength(bytesOf(lines));
+    if (wc !== `${size} ${name}\n`) problems.push(`${what}: wc -c says ${JSON.stringify(wc)}, the Short shows ${size} bytes for ${name}`);
+  }
+}
+
+console.log(`verify: ${bash("bash --version | head -n 1; sort --version | head -n 1").stdout.trim().replace(/\n/g, "; ")}, in ${dir}`);
+
+try {
+  stock();
+  holds("at the start", short.files);
+
+  let typed = "";
+  const seen = new Set<string>();
+  for (const beat of short.beats) {
+    for (const a of beat.do ?? []) {
+      if (a.kind === "restore") { stock(); holds("after the restock", short.files); }
+      if (a.kind === "type") typed = a.text;
+      if (a.kind !== "run") continue;
+      const run = short.runs[a.cmd];
+      if (a.cmd !== typed) problems.push(`runs \`${a.cmd}\` but the line typed says \`${typed}\``);
+      if (!run) { problems.push(`runs \`${a.cmd}\`, which has nothing in "runs"`); continue; }
+      if (seen.has(a.cmd)) problems.push(`runs \`${a.cmd}\` twice`);
+      seen.add(a.cmd);
+      const r = bash(a.cmd);
+      if (r.status !== run.status) problems.push(`\`${a.cmd}\` exited ${r.status}, the Short says ${run.status}`);
+      if (r.stdout && r.stderr) problems.push(`\`${a.cmd}\` wrote to both stdout and stderr; the screen's order would be a guess`);
+      const want = run.screen.map((l: string) => l + "\n").join("");
+      if (r.stdout + r.stderr !== want) problems.push(`\`${a.cmd}\`\n  bash printed: ${JSON.stringify(r.stdout + r.stderr)}\n  the Short shows: ${JSON.stringify(want)}`);
+      holds(`after \`${a.cmd}\``, run.files);
+    }
+  }
+  for (const cmd of Object.keys(short.runs)) if (!seen.has(cmd)) problems.push(`"runs" has \`${cmd}\`, which the Short never runs`);
+
+  // What the cast say is so: grep, cut and tr fall in the same trap, the file
+  // the arrow names left at 0 bytes. (GNU grep notices, and says "input file
+  // is also the output", but the shell has emptied the file by then.)
+  for (const cmd of short.sameTrap) {
+    stock();
+    bash(cmd);
+    holds(`same trap, \`${cmd}\``, { "orders.txt": [] });
+  }
+  // The end card's commands, from a fresh kitchen, end where the Short ends.
+  stock();
+  for (const cmd of short.endLines) {
+    if (!short.runs[cmd]) problems.push(`the end card shows \`${cmd}\`, which the Short never runs`);
+    const r = bash(cmd);
+    if (r.status !== 0) problems.push(`end card: \`${cmd}\` exited ${r.status}`);
+  }
+  const last = [...short.beats].flatMap((b: any) => b.do ?? []).filter((a: any) => a.kind === "run").pop();
+  holds("after the end card's commands", short.runs[last.cmd].files);
+} finally {
+  rmSync(dir, { recursive: true, force: true });
+}
+
+if (problems.length) {
+  console.error("verify: the Short would show something bash doesn't:\n" + problems.join("\n"));
+  process.exit(1);
+}
+console.log(`verify: ${Object.keys(short.runs).length} commands and ${short.sameTrap.length} more traps: output, exit status, every file's lines and wc -c match bash and GNU coreutils`);

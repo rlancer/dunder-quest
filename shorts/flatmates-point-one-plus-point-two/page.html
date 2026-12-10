@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: why 0.1 + 0.2 is not 0.3</title>
+<!--
+  One frame of the Short, drawn by `render(t)` from the timeline that
+  shorts/render.ts works out (window.TL). Clive and Jazz stand in Flat 5B
+  under the bill, over Jazz's laptop, which runs a Node REPL: every line
+  typed into it, and the answer printed under it, comes from short.json,
+  where verify.ts runs them through the real `node -i`. setup() also runs
+  each line through this browser's own JavaScript (a string quoted as the
+  REPL quotes it) and refuses to draw a frame if any answer shown differs,
+  and render(t) reports, for the stamps, whether the last answer on screen
+  is true or false by the same JavaScript. A line too long for the console
+  wraps the way a narrow terminal wraps it, at a space; render(t) throws if
+  any row or caption leaves its panel or passes x = 940.
+-->
+<style>
+  @font-face { font-family: "Pixelify"; src: url("../../games/flatmates/assets/fonts/PixelifySans.ttf"); font-weight: 400 700; }
+  @font-face { font-family: "VT323"; src: url("../../games/flatmates/assets/fonts/VT323.ttf"); }
+  :root {
+    /* games/flatmates/core/palette.gd */
+    --ink: #141219; --paper: #f5ebd6; --magnolia: #e6d6b8; --carpet: #734d38; --wood-dark: #613d29;
+    --js: #f7de1f; --code: #dbe6ff; --code-bg: rgba(26, 28, 41, .96); --code-line: #42476a;
+    --kw: #c78fff; --str: #9ee685; --num: #ffa866; --cmt: #808aa8; --call: #80c7ff;
+    --clive: #75a8fa; --jazz: #fa6b61; --red: #e04d47; --green: #75d680; --amber: #ffb34d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
+  body { position: relative; font-family: "Pixelify", sans-serif; color: var(--paper); font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
+  .layer { position: absolute; inset: 0; }
+  .pixel { image-rendering: pixelated; }
+  #bg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-50%); filter: blur(0); }
+  #shade { background: linear-gradient(180deg, rgba(14, 12, 20, .84) 0%, rgba(14, 12, 20, .7) 40%, rgba(14, 12, 20, .86) 100%); }
+
+  /* The hook: on screen from the first frame to the last. */
+  #title { position: absolute; left: 0; width: 940px; top: 40px; text-align: center; line-height: 1; text-shadow: 0 7px 0 rgba(0, 0, 0, .6); }
+  #title .small { font-family: "VT323"; font-size: 92px; line-height: 80px; color: var(--paper); letter-spacing: 4px; }
+  #title .big { font-family: "VT323"; font-size: 190px; line-height: 150px; color: var(--js); white-space: nowrap; }
+  #title .no { font-family: "VT323"; font-size: 92px; line-height: 84px; color: var(--paper); letter-spacing: 4px; }
+  #title .no b { color: var(--red); font-weight: 400; }
+  #title .no i { font-style: normal; color: var(--js); }
+
+  .panel { position: absolute; border: 5px solid #000; box-shadow: 0 10px 0 rgba(0, 0, 0, .45); }
+  .panel .head { height: 50px; line-height: 50px; padding: 0 18px; font-size: 30px; display: flex; justify-content: space-between; }
+
+  /* Flat 5B, with the flatmates in it. */
+  #flat { left: 36px; top: 372px; width: 884px; height: 340px; overflow: hidden; background: var(--magnolia); }
+  #flatbg { position: absolute; left: -100px; top: -122px; width: 1088px; height: 459px; }
+  .mate { position: absolute; width: 144px; height: 216px; background-repeat: no-repeat; background-size: 864px 216px; }
+  .mate .tag { position: absolute; left: 50%; top: -48px; transform: translateX(-50%); font-family: "VT323"; font-size: 40px;
+               padding: 0 10px; line-height: 38px; color: var(--ink); border: 3px solid #000; white-space: nowrap; }
+  .shadow { position: absolute; width: 120px; height: 16px; border-radius: 50%; background: rgba(0, 0, 0, .35); }
+  #bill { position: absolute; left: 590px; top: 26px; width: 262px; background: var(--paper); color: var(--ink);
+          border: 4px solid #000; transform: rotate(2deg); padding: 8px 16px 10px; font-family: "VT323"; font-size: 44px; line-height: 44px;
+          box-shadow: 0 6px 0 rgba(0, 0, 0, .35); }
+  #bill .h { color: #b23a35; font-size: 46px; }
+  #bill .r { display: flex; justify-content: space-between; }
+  #bill .tot { border-top: 3px solid var(--ink); margin-top: 4px; padding-top: 2px; }
+  #bill .pin { position: absolute; left: 50%; top: -10px; width: 18px; height: 18px; margin-left: -9px; background: var(--red); border: 3px solid #000; border-radius: 50%; }
+
+  /* Jazz's laptop: a Node REPL. */
+  #laptop { left: 36px; top: 736px; width: 884px; height: 626px; background: var(--code-bg); border-color: #000; }
+  #laptop .head { background: var(--code-line); color: var(--paper); }
+  #laptop .head { font-family: "VT323"; font-size: 40px; }
+  #laptop .head .tab { color: var(--js); }
+  #laptop .head .note { color: #a9b2cf; font-size: 34px; }
+  #repl { position: absolute; left: 0; top: 50px; right: 0; bottom: 0; padding: 6px 30px; overflow: hidden;
+          font-family: "VT323"; font-size: 72px; line-height: 68px; color: var(--code); white-space: pre; }
+  #repl .line { height: 68px; }
+  #repl .p { color: var(--cmt); }
+  /* VT323's < and > read as ( and ): those two are drawn in Pixelify, which draws them as arrows. */
+  #repl .ang { font-family: "Pixelify"; font-weight: 700; font-size: 64px; }
+  #repl .s { color: var(--str); }
+  #repl .n { color: var(--num); }
+  #repl .k { color: var(--kw); }
+  #repl .o { color: var(--js); }
+  #repl .out, #repl .out .n, #repl .out .k { color: var(--js); }
+  #repl .old { opacity: .55; }
+  #repl .cursor { display: inline-block; width: 32px; height: 56px; background: var(--js); vertical-align: -8px; }
+
+  /* VT323, not Pixelify: Pixelify's bold C reads as O ("EXAOT"). */
+  #stamp { position: absolute; left: 640px; top: 1010px; font-family: "VT323"; font-size: 92px; line-height: 84px; letter-spacing: 3px; padding: 2px 26px;
+           border: 10px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(245, 235, 214, .95); }
+  #stamp.weird { color: var(--red); border-color: var(--red); }
+  #stamp.good { color: #2f8a3e; border-color: #2f8a3e; }
+
+  #talk { left: 36px; top: 1404px; width: 884px; height: 182px; background: rgba(20, 18, 26, .95); }
+  #face { position: absolute; left: 12px; top: 12px; width: 148px; height: 148px; background-color: #2a2838; background-repeat: no-repeat; }
+  #name { position: absolute; left: -5px; top: -50px; height: 46px; line-height: 48px; padding: 0 16px; color: var(--ink);
+          font-family: "VT323"; font-size: 44px; border: 5px solid #000; border-bottom: none; }
+  #words { position: absolute; left: 180px; top: 10px; right: 18px; bottom: 10px; display: flex; align-items: center;
+           font-family: "Pixelify"; font-weight: 700; font-size: 48px; line-height: 54px; color: #fff; }
+  #words .w.now { color: var(--js); }
+  #words .w.code { font-family: "VT323"; font-weight: 400; font-size: 60px; color: var(--str); }
+  #words .w.code.now { color: var(--js); }
+  #words .w.later { visibility: hidden; }
+
+  #end { opacity: 0; }
+  #endbg { position: absolute; height: 1920px; top: 0; }
+  #endshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 12, 20, .55) 0%, rgba(14, 12, 20, .35) 40%, rgba(14, 12, 20, .9) 100%); }
+  #endtext { position: absolute; left: 0; width: 940px; top: 190px; text-align: center; line-height: .9; text-shadow: 0 8px 0 rgba(0, 0, 0, .6); }
+  #endtext .name { font-family: "Pixelify"; font-weight: 700; font-size: 128px; color: var(--paper); }
+  #endtext .name b { color: var(--js); }
+  #endtext .tag { font-family: "Pixelify"; font-weight: 400; font-size: 44px; line-height: 58px; margin: 36px auto 0; white-space: pre-line; width: 800px;
+                  background: rgba(20, 18, 26, .88); padding: 18px 20px; text-shadow: none; border: 4px solid #000; }
+  #endtext .url { display: inline-block; font-family: "Pixelify"; font-weight: 700; font-size: 56px; color: var(--ink); background: var(--js);
+                  padding: 14px 30px; margin-top: 40px; text-shadow: none; border: 5px solid #000; }
+</style>
+</head>
+<body>
+  <img id="bg" class="pixel" alt="">
+  <div id="shade" class="layer"></div>
+
+  <div id="title"><div class="small">WHY IS</div><div class="big">0.1 + 0.2</div><div class="no"><b>NOT</b> <i>0.3</i>?</div></div>
+
+  <div id="flat" class="panel">
+    <img id="flatbg" class="pixel" alt="">
+    <div id="bill"><div class="pin"></div><div class="h">THE BILL</div><div id="billrows"></div></div>
+    <div id="shadow-clive" class="shadow"></div><div id="shadow-jazz" class="shadow"></div>
+    <div id="mate-clive" class="mate pixel"><div class="tag">Clive</div></div>
+    <div id="mate-jazz" class="mate pixel"><div class="tag">Jazz</div></div>
+  </div>
+
+  <div id="laptop" class="panel"><div class="head"><span class="tab">jazz's laptop: node</span><span class="note">real Node, every line</span></div><div id="repl"></div></div>
+
+  <div id="talk" class="panel"><div id="name"></div><div id="face" class="pixel"></div><div id="words"></div></div>
+
+  <div id="stamp"></div>
+
+  <div id="end" class="layer">
+    <img id="endbg" class="pixel" alt="">
+    <div id="endshade"></div>
+    <div id="endtext">
+      <div class="name">Flatmates<b>.js</b></div>
+      <div class="tag"></div>
+      <div class="url"></div>
+    </div>
+  </div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LOOP = 0.4;          // the last moments fade back to the first frame, so the Short loops
+const SPRITE = 9;          // px of the frame per px of a flatmate's 16x24 sprite
+const FLOOR = 318;         // where their feet are, in the flat panel
+const MAX_LINES = 8;       // the REPL scrolls past this many rows
+const RIGHT = 940;         // nothing that matters past here: YouTube's buttons
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+
+let TL = null, TYPED = [];
+// This browser's own JavaScript, its answer written as the REPL writes it.
+const real = (code) => { const v = (0, eval)(code); return typeof v === "string" ? `'${v}'` : String(v); };
+let COLS = 0;              // characters a console row holds, measured once the font is in
+
+function setup(tl) {
+  TL = tl;
+  $("bg").src = tl.background;
+  $("flatbg").src = tl.background;
+  $("endbg").src = tl.endBackground;
+  // title.png is 480x270: show its right-hand side, the front door and the two of them.
+  $("endbg").style.left = -(1920 / 270) * 330 + "px";
+  $("end").querySelector(".tag").textContent = tl.tagline;
+  $("end").querySelector(".url").textContent = tl.url;
+  for (const [who, c] of Object.entries(tl.short.cast)) {
+    const m = $("mate-" + who);
+    m.style.backgroundImage = `url("${tl.cast[who].sprite}")`;
+    m.querySelector(".tag").style.background = c.tint;
+  }
+  TYPED = tl.actions.filter((a) => a.kind === "type").map((a) => ({ ...a, shown: a.t + a.dur + 0.15, real: real(a.code) }));
+  const wrong = TYPED.filter((a) => a.real !== a.out);
+  if (wrong.length) throw new Error("the console would show a wrong answer: " + wrong.map((a) => `${a.code} is ${a.real}, not ${a.out}`).join("; "));
+  $("billrows").innerHTML = tl.short.bill.map(([what, p]) => `<div class="r"><span>${what}</span><span>${p}</span></div>`).join("") +
+    `<div class="r tot"><span>jazz owes</span><span>${tl.short.bill.reduce((s, [, p]) => s + parseInt(p, 10), 0)}p</span></div>`;
+  return document.fonts.load('84px "VT323"').then(() => document.fonts.load('700 48px "Pixelify"')).then(() => document.fonts.ready).then(() => {
+    // How many characters fit in a console row, by the console font's own width.
+    const repl = $("repl"), probe = document.createElement("span");
+    probe.textContent = "0".repeat(40);
+    repl.appendChild(probe);
+    const cw = probe.getBoundingClientRect().width / 40;
+    repl.removeChild(probe);
+    const cs = getComputedStyle(repl);
+    COLS = Math.floor((repl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) / cw);
+    for (const a of TYPED) { a.rows = wrap("> " + a.code); if (a.out.length > COLS) throw new Error(`${a.out} is wider than the console`); }
+  }).then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
+}
+
+// A typed line, cut into rows the way a narrow terminal shows it, but at a
+// space (continuation rows indented two), so no number is split.
+// Each row is [from, to) of the line, and whether it's a continuation.
+function wrap(line) {
+  const rows = [];
+  let from = 0;
+  for (;;) {
+    const room = from ? COLS - 2 : COLS;
+    if (line.length - from <= room) { rows.push([from, line.length]); return rows; }
+    // Before a comparison if the row before it fits, else at the last space that fits.
+    const op = line.lastIndexOf(" < ", from + room);
+    const cut = op > from ? op : line.lastIndexOf(" ", from + room);
+    if (cut <= from) throw new Error(`can't wrap: ${line}`);
+    rows.push([from, cut]);
+    from = cut + 1;
+  }
+}
+
+// A line of JavaScript, coloured as the game's editor colours it.
+const esc = (x) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function colour(code) {
+  return code.replace(/('[^']*'?)|(\b\d+\b)|(\b(?:null|undefined|true|false)\b)|(={2,3}|<)|([^'\d=<a-z]+|[a-z]+)/g, (m, s, n, k, o) =>
+    s ? `<span class="s">${esc(m)}</span>` : n ? `<span class="n">${m}</span>` : k ? `<span class="k">${m}</span>` : o ? `<span class="o${m === "<" ? " ang" : ""}">${esc(m)}</span>` : esc(m));
+}
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+
+  // The REPL: every line typed so far, the answers printed so far, and the prompt.
+  const lines = [];
+  let last = null;
+  for (const a of TYPED) {
+    if (a.t > at) break;
+    const full = "> " + a.code;
+    const n = 2 + Math.floor(a.code.length * clamp((at - a.t) / a.dur));
+    const done = at >= a.shown;
+    const old = TYPED.indexOf(a) < TYPED.filter((x) => x.t <= at).length - 1 ? " old" : "";
+    a.rows.forEach(([from, to], i) => {
+      if (i > 0 && n <= from) return;
+      const typed = full.slice(from, Math.min(to, n));
+      const body = i === 0 ? `<span class="p"><span class="ang">&gt;</span> </span>${colour(typed.slice(2))}` : "  " + colour(typed);
+      const typingHere = !done && n <= to && (i === a.rows.length - 1 || n < a.rows[i + 1][0]);
+      lines.push(`<div class="line${old}">${body}${typingHere ? '<span class="cursor"></span>' : ""}</div>`);
+    });
+    if (done) { lines.push(`<div class="line out${old}">${colour(a.out)}</div>`); last = a; }
+  }
+  if (!TYPED.some((a) => a.t <= at && at < a.shown)) lines.push(`<div class="line"><span class="p"><span class="ang">&gt;</span> </span>${Math.floor(at * 2) % 2 ? "" : '<span class="cursor"></span>'}</div>`);
+  $("repl").innerHTML = lines.slice(-MAX_LINES).join("");
+
+  // Who's talking, and the words so far.
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= at) beat = b;
+  const talking = at >= beat.start && at < beat.end;
+  const cast = TL.short.cast[beat.who];
+  const face = $("face");
+  face.style.backgroundImage = `url("${TL.cast[beat.who].sprite}")`;
+  // The head: the top 16 by 16 of the sprite's first frame.
+  face.style.backgroundSize = `${96 * 9.25}px ${24 * 9.25}px`;
+  face.style.backgroundPosition = `0px -2px`;
+  $("name").textContent = cast.name;
+  $("name").style.background = cast.tint;
+  $("talk").style.borderColor = "#000";
+  let sentence = beat.sentences[0];
+  for (const s of beat.sentences) if (s.start <= at) sentence = s;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  $("words").innerHTML = "<div>" + sentence.words.map((w, i) =>
+    // A word in backticks is code (a number, a method): it's drawn in the code font.
+    `<span class="w${/`/.test(w.text) ? " code" : ""} ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${esc(w.text.replace(/`/g, ""))}</span>`).join(" ") + "</div>";
+
+  // The flatmates: whoever's talking bobs, whoever's typing points at the
+  // laptop, and Jazz jumps when he's pleased with himself.
+  for (const [who, c] of Object.entries(TL.short.cast)) {
+    let frame = 0, lift = 0;
+    const typing = TYPED.find((a) => a.who === who && a.t <= at && at < a.shown + 0.6);
+    if (typing) frame = 5;
+    if (talking && beat.who === who && !typing) { frame = Math.floor(at * 6) % 3 === 0 ? 1 : 0; lift = Math.abs(Math.sin(at * 9)) * 6; }
+    for (const a of TL.actions) {
+      if (a.kind !== "jump" || a.who !== who || a.t > at || at - a.t >= a.dur) continue;
+      const p = (at - a.t) / a.dur;
+      frame = 3; lift = Math.sin(p * Math.PI) * 64;
+    }
+    const m = $("mate-" + who), sh = $("shadow-" + who);
+    const faceLeft = who === "jazz";   // the sprites face right; Jazz turns to Clive
+    m.style.backgroundPosition = `${-frame * 16 * SPRITE}px 0px`;
+    m.style.left = c.x + "px";
+    m.style.top = FLOOR - 24 * SPRITE - lift + "px";
+    m.style.transform = faceLeft ? "scaleX(-1)" : "none";
+    m.querySelector(".tag").style.transform = `translateX(-50%)${faceLeft ? " scaleX(-1)" : ""}`;
+    sh.style.left = c.x + 12 + "px"; sh.style.top = FLOOR - 10 + "px";
+    sh.style.opacity = 1 - lift / 200;
+  }
+
+  // The stamp.
+  const st = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 1.7) stamp = a;
+  if (stamp) {
+    const p = at - stamp.t;
+    const s = p < 0.12 ? 2.2 - 1.2 * (p / 0.12) : 1;
+    const fade = p > 1.45 ? 1 - (p - 1.45) / 0.25 : 1;
+    // Beside the answer it's about: the last one printed.
+    const outs = $("repl").querySelectorAll(".line.out");
+    // Its middle on the answer's lower edge, so it tilts into the empty prompt row, never over the code above.
+    if (outs.length) { const r = outs[outs.length - 1].getBoundingClientRect(); st.style.top = r.bottom - 2 + "px"; }
+    st.textContent = stamp.text;
+    st.style.left = 900 - st.offsetWidth / 2 + "px";   // its right edge clear of YouTube's buttons
+    st.className = stamp.tone;
+    st.style.opacity = fade;
+    st.style.transform = `translate(-50%, -50%) rotate(-7deg) scale(${s})`;
+  } else st.style.opacity = 0;
+
+  // The end card, and its fade back to the first frame.
+  const endA = TL.actions.find((a) => a.kind === "end");
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.35) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  $("end").style.transform = looping ? "none" : `translateY(${(1 - e) * 60}px)`;
+
+  // Nothing leaves its panel, or reaches YouTube's buttons.
+  const inside = (el, box, pad) => {
+    const r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+    if (r.width === 0) return;
+    if (r.right > Math.min(b.right - pad, RIGHT) + 0.5 || r.left < b.left + pad - 0.5 || r.bottom > b.bottom + 0.5)
+      throw new Error(`"${el.textContent}" leaves its panel at t=${t.toFixed(2)}`);
+  };
+  for (const row of $("repl").querySelectorAll(".line")) {
+    const r = document.createRange(); r.selectNodeContents(row);
+    const w = r.getBoundingClientRect();
+    if (w.right > $("repl").getBoundingClientRect().right - 20 || w.right > RIGHT) throw new Error(`console row "${row.textContent}" is too wide at t=${t.toFixed(2)}`);
+  }
+  for (const w of $("words").querySelectorAll(".w")) inside(w, $("talk"), 10);
+  for (const el of $("title").children) {
+    const g = document.createRange(); g.selectNodeContents(el);
+    const r = g.getBoundingClientRect(); if (r.right > RIGHT || r.left < 0) throw new Error(`the title "${el.textContent}" is too wide`);
+  }
+  if (e < 1 && stamp && t - stamp.t >= 0.12) { const r = st.getBoundingClientRect(); if (r.right > RIGHT) throw new Error(`stamp "${st.textContent}" reaches YouTube's buttons`); }
+
+  // For the renderer's check: is the last answer on screen true or false, by
+  // this browser's JavaScript (and is it the answer shown)?
+  const shown = last ? last.out : null, by = last ? real(last.code) : null;
+  return { last: last && last.code, shown, lastTrue: !!last && by === "true" && shown === by, lastFalse: !!last && by === "false" && shown === by };
+}
+</script>
+</body>
+</html>

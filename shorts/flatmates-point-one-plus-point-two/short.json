@@ -1,0 +1,270 @@
+{
+  "title": "Why is 0.1 + 0.2 not 0.3 in JavaScript?",
+  "game": "flatmates",
+  "url": "dunderquest.com/flatmates",
+  "youtube": {
+    "title": "Why is 0.1 + 0.2 not 0.3 in JavaScript? #javascript",
+    "description": "In JavaScript 0.1 + 0.2 is 0.30000000000000004, so 0.1 + 0.2 === 0.3 is false. Numbers are binary floating point (IEEE 754 doubles), and 0.1 has no exact binary form, like a third in decimal. It isn't a JavaScript bug: Python and every language that uses doubles does the same. For money, count in whole pennies, which are exact: 10 + 20 === 30 is true. Divide only to show it: (30 / 100).toFixed(2) gives the string '0.30'. To compare small decimals, allow a tolerance: Math.abs(0.1 + 0.2 - 0.3) is smaller than Number.EPSILON (EPSILON is the gap at 1, so scale the tolerance for bigger numbers). #webdev\n\nWrite real JavaScript for two flatmates in a very small Croydon flat at https://dunderquest.com/flatmates/ (free, in your browser, no sign-up).",
+    "tags": [
+      "0.1 + 0.2",
+      "0.1 + 0.2 javascript",
+      "0.30000000000000004",
+      "floating point",
+      "floating point precision",
+      "javascript decimal math",
+      "Number.EPSILON",
+      "toFixed",
+      "IEEE 754",
+      "javascript money",
+      "learn javascript",
+      "javascript tips",
+      "Flatmates.js",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Flatmates.js"
+    ],
+    "video": "WCn7ZJHBK5w",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "The trap",
+      "code": [
+        "0.1 + 0.2          // 0.30000000000000004",
+        "0.1 + 0.2 === 0.3  // false"
+      ]
+    },
+    {
+      "label": "For money, count whole pennies",
+      "code": [
+        "10 + 20 === 30         // true: whole numbers are exact",
+        "(30 / 100).toFixed(2)  // '0.30', a string, for display"
+      ]
+    },
+    {
+      "label": "To compare small decimals, allow a tolerance",
+      "code": [
+        "Math.abs(0.1 + 0.2 - 0.3) < Number.EPSILON  // true",
+        "// EPSILON is the gap at 1: scale it for bigger numbers"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn JavaScript in a\nvery small Croydon flat.\nFree, in your browser.",
+  "background": "games/flatmates/assets/backgrounds/flat_far.png",
+  "endBackground": "games/flatmates/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/flatmates/assets/audio/music_flat.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/flatmates/assets/audio",
+  "sfxFiles": {
+    "run": "games/flatmates/assets/audio/pickup.wav",
+    "stamp": "games/flatmates/assets/audio/stomp.wav",
+    "buzz": "games/flatmates/assets/audio/bump.wav",
+    "win": "games/flatmates/assets/audio/goal.wav",
+    "jump": "games/flatmates/assets/audio/jump.wav",
+    "sting": "games/flatmates/assets/audio/strum.wav"
+  },
+  "sfxGain": {
+    "run": -12,
+    "stamp": -10,
+    "jump": -10
+  },
+  "cast": {
+    "clive": {
+      "name": "Clive",
+      "sprite": "games/flatmates/assets/sprites/clive.png",
+      "voice": "daniel",
+      "tint": "#75a8fa",
+      "x": 90
+    },
+    "jazz": {
+      "name": "Jazz",
+      "sprite": "games/flatmates/assets/sprites/jazz.png",
+      "voice": "callum",
+      "tint": "#fa6b61",
+      "x": 380
+    }
+  },
+  "bill": [
+    [
+      "milk",
+      "10p"
+    ],
+    [
+      "teabags",
+      "20p"
+    ]
+  ],
+  "beats": [
+    {
+      "who": "clive",
+      "text": "Jazz. The bill. `10p` for milk, `20p` for teabags.",
+      "say": "[stiffly] Jazz. The bill. Ten p for milk, twenty p for teabags."
+    },
+    {
+      "who": "jazz",
+      "text": "Easy. I'll add it up in pounds.",
+      "say": "[breezily] Easy. I'll add it up in pounds.",
+      "do": [
+        {
+          "at": "end-0.3",
+          "kind": "type",
+          "who": "jazz",
+          "code": "0.1 + 0.2",
+          "out": "0.30000000000000004",
+          "dur": 0.6,
+          "sfx": "run",
+          "sfxAt": 0.75
+        }
+      ],
+      "hold": 0.8
+    },
+    {
+      "who": "jazz",
+      "text": "Thirty p and a tiny bit. I'll owe you the tiny bit.",
+      "say": "[delighted] Thirty p and a tiny bit. I'll owe you the tiny bit."
+    },
+    {
+      "who": "clive",
+      "text": "Is it thirty p, though?",
+      "say": "[suspiciously] Is it thirty p, though?",
+      "do": [
+        {
+          "at": "end-0.3",
+          "kind": "type",
+          "who": "clive",
+          "code": "0.1 + 0.2 === 0.3",
+          "out": "false",
+          "dur": 0.7,
+          "sfx": "run",
+          "sfxAt": 0.85
+        },
+        {
+          "at": "end+0.65",
+          "stamp": "FALSE?!",
+          "ok": true,
+          "check": "lastFalse",
+          "tone": "weird",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 1.2
+    },
+    {
+      "who": "clive",
+      "text": "Numbers are binary floating point. `0.1` has no exact binary form, like a third in decimal.",
+      "say": "[sighs] Numbers are binary floating point. Point one has no exact binary form, like a third in decimal."
+    },
+    {
+      "who": "jazz",
+      "text": "So JavaScript can't count! Bill's cancelled!",
+      "say": "[gleefully] So JavaScript can't count! Bill's cancelled!",
+      "do": [
+        {
+          "at": 0.4,
+          "kind": "jump",
+          "who": "jazz",
+          "dur": 0.7,
+          "sfx": "jump"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Python does the same. Any language with doubles does.",
+      "say": "[flatly] Python does the same. Any language with doubles does."
+    },
+    {
+      "who": "clive",
+      "text": "For money, count whole pennies. Whole numbers are exact.",
+      "say": "[firmly] For money, count whole pennies. Whole numbers are exact.",
+      "do": [
+        {
+          "at": "end-0.3",
+          "kind": "type",
+          "who": "clive",
+          "code": "10 + 20 === 30",
+          "out": "true",
+          "dur": 0.6,
+          "sfx": "run",
+          "sfxAt": 0.75
+        },
+        {
+          "at": "end+0.6",
+          "stamp": "EXACT.",
+          "ok": true,
+          "check": "lastTrue",
+          "tone": "good",
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.2
+    },
+    {
+      "who": "clive",
+      "text": "Divide only to show it. `toFixed` gives you a string.",
+      "say": "Divide only to show it. To fixed gives you a string.",
+      "do": [
+        {
+          "at": 0.2,
+          "kind": "type",
+          "who": "clive",
+          "code": "(30 / 100).toFixed(2)",
+          "out": "'0.30'",
+          "dur": 0.9,
+          "sfx": "run",
+          "sfxAt": 1.05
+        }
+      ],
+      "hold": 0.6
+    },
+    {
+      "who": "jazz",
+      "text": "And if I have to compare decimals?",
+      "say": "[suspiciously] And if I have to compare decimals?"
+    },
+    {
+      "who": "clive",
+      "text": "For small numbers like these, close enough is equal.",
+      "say": "For small numbers like these, close enough is equal.",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "type",
+          "who": "clive",
+          "code": "Math.abs(0.1 + 0.2 - 0.3) < Number.EPSILON",
+          "out": "true",
+          "dur": 1.4,
+          "sfx": "run",
+          "sfxAt": 1.55
+        },
+        {
+          "at": "end+0.4",
+          "stamp": "CLOSE ENOUGH.",
+          "ok": true,
+          "check": "lastTrue",
+          "tone": "good",
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.6
+    },
+    {
+      "who": "jazz",
+      "text": "Flatmates.js. Learn JavaScript in a very small flat. Free, in your browser.",
+      "say": "Flatmates dot J S. [beat] Learn JavaScript in a very small flat. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

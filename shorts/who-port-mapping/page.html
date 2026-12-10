@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: Docker port mapping not working? -p 8080 vs -p 8080:80</title>
+<!--
+  One frame of the Short, drawn by `render(t)` from the timeline that
+  shorts/render.ts works out (window.TL). Everything the console prints and
+  everything the dock shows comes from short.json's `steps`, which verify.ts
+  runs through a real Docker daemon (the command as typed here, its stdout,
+  stderr and exit code, and after it each box, the port its server really
+  listens on and the ports `docker port` says are published), so the page
+  draws only what real Docker did. The console is the Docker host's shell.
+  The two ids `docker run -d` prints and the random host port `-p 8080` gets
+  are new every run: verify.ts writes the ones it got to out/real.js, loaded
+  below, and the page shows those. render(t) returns `served`: whether the
+  last output on the console is the tea, fetched from the host's
+  localhost:8080, the claim the stamps make.
+-->
+<style>
+  * { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
+  @font-face { font-family: "Audiowide"; src: url("../../games/who/assets/fonts/Audiowide.ttf"); }
+  @font-face { font-family: "Pixelify"; src: url("../../games/who/assets/fonts/PixelifySans.ttf"); font-weight: 400 700; }
+  @font-face { font-family: "VT323"; src: url("../../games/who/assets/fonts/VT323.ttf"); }
+  :root {
+    --ink: #12172a; --paper: #f2f0e0; --paper-dark: #d4d1bf; --navy: #1a3870; --navy-dark: #0a1733; --navy-light: #5c8cd1;
+    --amber: #f5b021; --amber-light: #ffdb73; --steel: #336e85; --steel-light: #8cd9e6; --rust: #b84d24; --rust-light: #ff8f66;
+    --green: #298052; --green-light: #7aeb99; --cream: #faf7e6; --dim: #73808f; --glass: #080f14; --glass-text: #d6ede6; --glass-dim: #6b8c8f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { position: relative; font-family: "Pixelify", sans-serif; color: var(--cream); }
+  .layer { position: absolute; inset: 0; }
+  .pixel { image-rendering: pixelated; }
+  #bg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-50%); }
+  #shade { background: linear-gradient(180deg, rgba(4, 9, 20, .74) 0%, rgba(4, 9, 20, .5) 40%, rgba(4, 9, 20, .8) 100%); }
+
+  /* The hook: on screen from the first frame to the last. */
+  #title { position: absolute; left: 0; right: 140px; top: 56px; text-align: center; font-family: "Audiowide";
+           text-shadow: 0 6px 0 rgba(0, 0, 0, .6); line-height: 1.04; }
+  #title .small { font-size: 58px; color: var(--cream); letter-spacing: 1px; }
+  #title .big { font-family: "VT323"; font-size: 172px; line-height: 140px; margin-bottom: 18px; color: var(--amber); }
+  #title .site { font-family: "Pixelify"; font-size: 28px; color: var(--amber-light); margin-top: 6px; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
+
+  .panel { position: absolute; border: 4px solid #000; box-shadow: 0 10px 0 rgba(0, 0, 0, .45); }
+  .panel .head { height: 50px; line-height: 52px; padding: 0 18px; font-size: 30px; display: flex; justify-content: space-between; }
+  .panel .head .note { font-size: 24px; }
+
+  /* The dock: the host's ports, the box, and what's published from one to the other. */
+  #dock { left: 36px; top: 380px; width: 904px; height: 400px; background: rgba(10, 23, 51, .93); overflow: hidden; }
+  #dock .head { background: var(--navy-dark); color: var(--cream); }
+  #dock .head .note { color: var(--navy-light); font-family: "VT323"; font-size: 30px; }
+  #yard { position: absolute; left: 0; top: 50px; width: 896px; height: 342px; }
+  #wires { position: absolute; left: 0; top: 0; width: 896px; height: 342px; }
+
+  .blk { position: absolute; top: 14px; width: 300px; height: 236px; }
+  .blk.host { left: 22px; }
+  .blk.tea { left: 574px; }
+  .blk .steel { position: absolute; inset: 0; border: 6px solid #05112a; }
+  .blk.host .steel { background: repeating-linear-gradient(0deg, #2b3446 0 18px, #222a39 18px 22px); }
+  .blk.tea .steel { background: repeating-linear-gradient(90deg, #2453a3 0 18px, #1a3c7a 18px 24px, #2d5fb3 24px 30px); }
+  .blk .plate { position: absolute; left: 14px; top: 12px; padding: 0 12px; background: var(--amber); color: var(--ink);
+                font-size: 32px; line-height: 42px; font-weight: 700; border: 4px solid #000; white-space: nowrap; }
+  .blk.host .plate { background: var(--paper-dark); }
+  .empty { position: absolute; left: 574px; top: 14px; width: 300px; height: 236px; border: 4px dashed rgba(92, 140, 209, .55);
+           color: var(--navy-light); font-size: 30px; display: grid; place-items: center; }
+  /* A port: a socket on the side of the host or the box facing the other. */
+  .sock { position: absolute; height: 48px; line-height: 44px; padding: 0 10px; font-family: "VT323"; font-size: 40px; white-space: nowrap;
+          border: 3px solid #000; }
+  .sock.open { background: var(--steel); color: var(--cream); }
+  .sock.live { background: var(--green); color: var(--cream); }
+  .sock.shut { background: #1a2130; color: var(--glass-dim); border-style: dashed; border-color: #4a5568; }
+  .sock.dead { background: #3a1f17; color: var(--rust-light); }
+  .sock .w { font-family: "Pixelify"; font-size: 26px; margin-left: 8px; }
+  .look { position: absolute; border: 6px solid var(--amber-light); border-radius: 6px; }
+  .tag { position: absolute; font-family: "VT323"; font-size: 38px; line-height: 40px; white-space: nowrap; padding: 0 8px; }
+  .tag.ok { color: var(--green-light); }
+  .tag.bad { color: var(--rust-light); }
+  #map { position: absolute; left: 22px; right: 22px; top: 270px; height: 58px; display: flex; gap: 14px; align-items: center;
+         font-family: "VT323"; font-size: 40px; color: var(--glass-text); border-top: 3px solid rgba(92, 140, 209, .4); padding-top: 6px; white-space: nowrap; }
+  #map .flag { background: var(--amber); color: var(--ink); padding: 0 10px; border: 3px solid #000; line-height: 40px; }
+
+  /* The console: the host's shell, and what real Docker printed. */
+  #console { left: 36px; top: 808px; width: 904px; height: 548px; background: var(--glass); }
+  #console .head { background: var(--steel); color: var(--cream); }
+  #console .head .note { color: var(--steel-light); }
+  #screen { position: absolute; left: 0; right: 0; top: 64px; bottom: 0; overflow: hidden; }
+  #lines { position: absolute; left: 20px; right: 16px; bottom: 16px; font-family: "VT323"; font-size: 42px; line-height: 44px;
+           color: var(--glass-text); white-space: pre-wrap; }
+  #lines .p { color: var(--amber); }
+  #lines .err { color: var(--rust-light); }
+  #lines .out { color: var(--green-light); }
+  #lines .id { color: var(--glass-dim); font-size: 27px; }
+  /* VT323's ">" reads as ")" at this size: it gets a clearer face. */
+  #lines .gt { font-family: "Pixelify"; font-size: 34px; font-weight: 700; }
+  /* VT323's capital O is its zero without a dot: "-qO-" would read "-q0-". */
+  #lines .oh { font-family: "Pixelify"; font-size: 36px; font-weight: 700; }
+  #lines .cur { display: inline-block; width: 20px; height: 40px; background: var(--glass-text); vertical-align: -6px; }
+
+  #stamp { position: absolute; left: 488px; top: 876px; font-family: "Pixelify"; font-weight: 700; font-size: 66px; padding: 6px 28px;
+           border: 10px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(250, 247, 230, .94); }
+  #stamp.ok { color: var(--green); border-color: var(--green); }
+  #stamp.bad { color: var(--rust); border-color: var(--rust); }
+
+  #talk { left: 36px; top: 1398px; width: 904px; height: 184px; background: rgba(10, 23, 51, .95); border-color: #000; }
+  #face { position: absolute; left: 12px; top: 12px; width: 152px; height: 152px; background: var(--navy); }
+  #face img { width: 152px; height: 152px; }
+  #name { position: absolute; left: -4px; top: -48px; height: 44px; line-height: 46px; padding: 0 14px; background: var(--amber); color: var(--ink);
+          font-size: 30px; border: 4px solid #000; border-bottom: none; }
+  #words { position: absolute; left: 184px; top: 10px; right: 16px; bottom: 10px; display: flex; align-items: center;
+           font-family: "Pixelify"; font-weight: 600; font-size: 48px; line-height: 54px; color: #fff; }
+  /* Numbers, flags and code words in the code font: Pixelify's 5 reads as S, its 2 as Z. */
+  #words .w.code { font-family: "VT323"; font-weight: 400; font-size: 58px; color: var(--steel-light); }
+  #words .w.now { color: var(--amber-light); }
+  #words .w.later { visibility: hidden; }
+
+  #end { opacity: 0; }
+  #endbg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-38%); }
+  #endshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 9, 20, .25) 0%, rgba(4, 9, 20, .55) 45%, rgba(4, 9, 20, .9) 100%); }
+  #endtext { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-family: "Audiowide";
+             text-shadow: 0 8px 0 rgba(0, 0, 0, .6); line-height: 1; }
+  #endtext .a { font-size: 176px; color: var(--amber); }
+  #endtext .b { font-size: 210px; color: var(--cream); }
+  #endtext .tag { position: static; font-family: "Pixelify"; font-size: 46px; line-height: 62px; margin: 52px auto 0; width: 820px; white-space: normal;
+                  background: rgba(10, 23, 51, .88); padding: 18px 20px; text-shadow: none; border: 4px solid #000; color: var(--cream); }
+  #endtext .url { display: inline-block; font-family: "Pixelify"; font-size: 60px; color: var(--ink); background: var(--amber);
+                  padding: 14px 34px; margin-top: 40px; text-shadow: none; border: 5px solid #000; }
+</style>
+<script src="out/real.js"></script>
+</head>
+<body>
+  <img id="bg" class="pixel" alt="">
+  <div id="shade" class="layer"></div>
+
+  <div id="title"><div class="small">DOCKER PORT</div><div class="big">-p 8080</div><div class="small">NOT WORKING?</div><div class="site"></div></div>
+
+  <div id="dock" class="panel">
+    <div class="head"><span>THE DOCK</span><span class="note">docker port tea</span></div>
+    <div id="yard"></div>
+  </div>
+
+  <div id="console" class="panel">
+    <div class="head"><span>CONSOLE · THE HOST</span><span class="note">real Docker, word for word</span></div>
+    <div id="screen"><div id="lines"></div></div>
+  </div>
+
+  <div id="talk" class="panel"><div id="name"></div><div id="face"><img class="pixel" alt=""></div><div id="words"></div></div>
+
+  <div id="stamp"></div>
+
+  <div id="end" class="layer">
+    <img id="endbg" class="pixel" alt="">
+    <div id="endshade"></div>
+    <div id="endtext">
+      <div class="a">DOCKER</div><div class="b">WHO</div>
+      <div class="tag"></div>
+      <div class="url"></div>
+    </div>
+  </div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LOOP = 0.4;          // the last moments fade back to the first frame, so the Short loops
+const OUT = 0.15;          // Enter, then the output this long after
+const TRIP = 0.45;         // a request runs along the wire for this long
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const term = (s) => esc(s).replace(/&gt;/g, '<span class="gt">&gt;</span>').replace(/O/g, '<span class="oh">O</span>');
+
+// The yard's geometry: two rows of sockets, the host's on its right edge, the box's on its left.
+const ROW = [86, 160];
+const HOST_R = 22 + 300, TEA_L = 574;
+
+let TL = null, STEPS = {}, CMDS = [], WOOF = null, LOOK = null;
+function setup(tl) {
+  TL = tl;
+  const R = window.REAL;
+  if (!R || !R.port) throw new Error("out/real.js is missing: verify.ts writes it");
+  const fill = (l) => l.replace("@port", R.port);
+  for (const s of tl.short.steps) {
+    // "@id" and "@port" are what real Docker prints new every run: show the ones verify.ts got.
+    const out = s.out.map((l) => {
+      if (l !== "@id") return fill(l);
+      if (!R[s.id]) throw new Error(`no real id for ${s.id}`);
+      return R[s.id];
+    });
+    const boxes = s.dock.boxes.map((b) => ({ ...b, ports: b.ports.map(([c, h]) => [c.replace("/tcp", ""), fill(h)]) }));
+    STEPS[s.id] = { ...s, out, ids: s.out.map((l) => l === "@id"), dock: { boxes } };
+  }
+  CMDS = tl.actions.filter((a) => a.kind === "cmd").map((a) => ({ ...a, s: STEPS[a.step], enter: a.t + a.type, printed: a.t + a.type + OUT }));
+  WOOF = tl.actions.find((a) => a.kind === "woof") ?? null;
+  LOOK = tl.actions.find((a) => a.kind === "look") ?? null;
+  $("bg").src = tl.background;
+  $("endbg").src = tl.endBackground;
+  $("title").querySelector(".site").textContent = tl.url;
+  $("end").querySelector(".tag").textContent = tl.tagline;
+  $("end").querySelector(".url").textContent = tl.url;
+  return Promise.all([
+    document.fonts.load('46px "VT323"'), document.fonts.load('700 36px "Pixelify"'), document.fonts.load('600 48px "Pixelify"'),
+    document.fonts.load('58px "Audiowide"'),
+  ]).then(() => document.fonts.ready).then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
+}
+
+// The console as it stands at `at`: every command typed so far, and what it printed.
+function consoleAt(at) {
+  const out = [];
+  let typing = false;
+  for (const c of CMDS) {
+    if (c.t > at) break;
+    const full = c.s.cmd.join("\n");
+    const n = Math.floor(full.length * clamp((at - c.t) / c.type));
+    const shown = full.slice(0, n).split("\n");
+    shown.forEach((l, i) => out.push(i === 0 ? `<span class="p">$ </span>${term(l)}` : term(l)));
+    if (at < c.enter) { out[out.length - 1] += `<span class="cur"></span>`; typing = true; break; }
+    if (at >= c.printed) {
+      c.s.out.forEach((l, i) => out.push(`<span class="${c.s.ids[i] ? "id" : "out"}">${term(l)}</span>`));
+      for (const l of c.s.err) out.push(`<span class="err">${term(l)}</span>`);
+    }
+  }
+  if (!typing) {
+    const last = CMDS.filter((c) => c.t <= at).pop();
+    if (!last || at >= last.printed) out.push(`<span class="p">$ </span>` + (Math.floor(at * 2) % 2 === 0 ? `<span class="cur"></span>` : ""));
+  }
+  return out.join("\n");
+}
+
+const lastPrinted = (at) => CMDS.filter((c) => c.printed <= at).pop() ?? null;
+
+function sock(cls, x, y, text, word, right) {
+  const pos = right ? `right:${896 - x}px` : `left:${x}px`;
+  return `<div class="sock ${cls}" data-port="${esc(text.slice(1))}" style="${pos}; top:${y}px">${esc(text)}${word ? `<span class="w">${esc(word)}</span>` : ""}</div>`;
+}
+
+function drawDock(at) {
+  const now = lastPrinted(at);
+  const dock = now ? now.s.dock : { boxes: [] };
+  const prev = now ? (CMDS[CMDS.indexOf(now) - 1]?.s.dock ?? { boxes: [] }) : null;
+  const since = now ? at - now.printed : 99;
+  let html = "", svg = "";
+  const tea = dock.boxes.find((b) => b.name === "tea");
+  const wasTea = prev && prev.boxes.find((b) => b.name === "tea");
+
+  // The host: its port 8080, and any port published to the box.
+  html += `<div class="blk host"><div class="steel"></div><div class="plate">the host</div></div>`;
+  const hostPorts = tea ? tea.ports.map(([, h]) => h) : [];
+  const rows = {};  // host port -> row
+  rows["8080"] = 0;
+  for (const h of hostPorts) if (!(h in rows)) rows[h] = 1;
+  for (const [h, r] of Object.entries(rows)) {
+    const open = hostPorts.includes(h);
+    html += sock(open ? "open" : "shut", HOST_R - 8, ROW[r], ":" + h, open ? "" : "closed", true);
+  }
+
+  // The box, with the port its server listens on and the ports published to it.
+  if (tea) {
+    const isNew = !wasTea || (now && now.s.cmd[0].startsWith("docker run") && since < 0.4);
+    const inP = isNew ? ease(since / 0.3) : 1;
+    html += `<div class="blk tea" style="opacity:${inP}"><div class="steel"></div>` +
+      `<div class="plate">tea · ${esc(tea.status)}</div></div>`;
+    const boxRows = {};
+    for (const l of tea.listen) boxRows[l] = 0;
+    for (const [c, h] of tea.ports) if (!(c in boxRows)) boxRows[c] = rows[h];
+    for (const [c, r] of Object.entries(boxRows)) {
+      const live = tea.listen.includes(c);
+      html += `<div style="opacity:${inP}">` + sock(live ? "live" : "dead", TEA_L + 8, ROW[r], ":" + c, live ? "httpd" : "nothing", false) + `</div>`;
+    }
+    // A wire for every published port, host to box.
+    for (const [c, h] of tea.ports) {
+      const y1 = ROW[rows[h]] + 24, y2 = ROW[boxRows[c]] + 24;
+      const live = tea.listen.includes(c);
+      const g = ease(since / 0.35) * inP;
+      svg += `<path d="M ${HOST_R + 30} ${y1} L ${TEA_L - 30} ${y2}" stroke="${live ? "#7aeb99" : "#8cd9e6"}" stroke-width="8" fill="none" opacity="${g}" stroke-dasharray="${live ? "none" : "16 10"}"/>`;
+    }
+    // Kit's look: a block behind the two numbers that don't meet.
+    if (LOOK && at >= LOOK.t && at < LOOK.t + 4.2) {
+      const pulse = 0.55 + 0.45 * Math.sin((at - LOOK.t) * 9);
+      for (const c of Object.keys(boxRows)) html += `<div class="look" data-look="${c}" style="opacity:${pulse}"></div>`;
+    }
+  } else {
+    html += `<div class="empty">no box</div>`;
+  }
+
+  // The request from the host's own shell: along the wire from :8080, as far as it gets.
+  const req = CMDS.find((c) => c.s.get && at >= c.enter && (c === lastPrinted(at) || at < c.printed));
+  if (req) {
+    const done = at >= req.printed, ok = req.s.code === 0;
+    const p = ease((at - req.enter) / TRIP);
+    const y = ROW[0] + 24;
+    const x0 = HOST_R + 30, x1 = ok ? TEA_L - 30 : HOST_R + 70;
+    const x = x0 + (x1 - x0) * p;
+    svg += `<circle cx="${x}" cy="${y}" r="13" fill="${done ? (ok ? "#7aeb99" : "#ff8f66") : "#ffdb73"}" stroke="#000" stroke-width="3"/>`;
+    if (done && p >= 1) {
+      const label = ok ? "✓ " + req.s.out[0] : "✗ refused";
+      html += `<div class="tag ${ok ? "ok" : "bad"}" style="left:${HOST_R + 10}px; top:${ROW[0] - 50}px">${esc(label)}</div>`;
+    }
+  }
+
+  // What the -p on the box's run command says, in words.
+  const run = CMDS.filter((c) => c.printed <= at && c.s.cmd[0].startsWith("docker run")).pop();
+  if (tea && run) {
+    const flag = /-p (\S+)/.exec(run.s.cmd.join(" "))[1];
+    const [c, h] = tea.ports[0];
+    html += `<div id="map"><span class="flag">-p ${esc(flag)}</span><span>host :${esc(h)} → box :${esc(c)}</span></div>`;
+  } else {
+    html += `<div id="map"><span style="color: var(--navy-light)">nothing published</span></div>`;
+  }
+
+
+  $("yard").innerHTML = `<svg id="wires" viewBox="0 0 896 342">${svg}</svg>` + html;
+  // Size the look's blocks to the sockets they sit behind.
+  for (const el of document.querySelectorAll("#yard .look")) {
+    const s = [...document.querySelectorAll("#yard .sock.live, #yard .sock.dead")].find((k) => k.dataset.port === el.dataset.look);
+    if (!s) continue;
+    el.style.left = s.offsetLeft - 10 + "px"; el.style.top = s.offsetTop - 10 + "px";
+    el.style.width = s.offsetWidth + 20 + "px"; el.style.height = s.offsetHeight + 20 + "px";
+  }
+}
+
+// Nothing may pass its panel's inner edge.
+function fits() {
+  const bad = [];
+  const inside = (el, box, what) => {
+    const r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+    if (r.width && (r.left < b.left - 0.5 || r.right > b.right + 0.5 || r.top < b.top - 0.5 || r.bottom > b.bottom + 0.5)) bad.push(`${what}: ${el.textContent.slice(0, 40)}`);
+  };
+  for (const el of document.querySelectorAll("#yard .plate, #yard .sock, #yard .tag, #map > span")) inside(el, $("yard"), "dock");
+  for (const el of document.querySelectorAll("#yard .plate")) inside(el, el.closest(".blk"), "plate");
+  for (const el of document.querySelectorAll("#yard .blk.host ~ .sock")) inside(el, document.querySelector("#yard .blk.host"), "host socket");
+  for (const el of document.querySelectorAll("#yard .sock.live, #yard .sock.dead")) {
+    const b = document.querySelector("#yard .blk.tea");
+    if (b) inside(el, b, "box socket");
+  }
+  // A label may not sit on a block or a socket.
+  for (const tag of document.querySelectorAll("#yard .tag")) for (const box of document.querySelectorAll("#yard .blk, #yard .sock, #pid")) {
+    const a = tag.getBoundingClientRect(), b = box.getBoundingClientRect();
+    if (a.width && b.width && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) bad.push(`label on a block: ${tag.textContent}`);
+  }
+  if ($("lines").scrollWidth > $("lines").clientWidth + 1) bad.push("console line too wide");
+  const w = $("words").firstElementChild;
+  if (w && (w.scrollWidth > $("words").clientWidth + 1 || w.offsetHeight > $("words").clientHeight + 1)) bad.push("caption too big");
+  for (const el of document.querySelectorAll("#title > div")) {
+    const r = document.createRange(); r.selectNodeContents(el);
+    const b = r.getBoundingClientRect();
+    if (b.left < 16 || b.right > 1080 - 140) bad.push(`title too wide: ${el.textContent}`);
+  }
+  if ($("title").getBoundingClientRect().bottom > $("dock").getBoundingClientRect().top) bad.push("title runs into the dock");
+  // The stamp, at rest (its first tenth of a second lands from bigger), stays left of YouTube's buttons.
+  const stp = $("stamp");
+  if (stp.style.opacity > 0 && parseFloat(stp.style.left) + stp.offsetWidth / 2 + 0.11 * stp.offsetHeight > 940) bad.push("stamp past x = 940");
+  if (bad.length) throw new Error("text off its panel: " + bad.join("; "));
+}
+
+const isCode = (w) => { const b = w.replace(/[.,!?;]+$/, ""); return /\d/.test(b) || /^-/.test(b) || b === "EXPOSE" || /^localhost/.test(b); };
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+
+  $("lines").innerHTML = consoleAt(at);
+  drawDock(at);
+
+  // Who's talking, and the words so far.
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= at) beat = b;
+  $("face").querySelector("img").src = TL.cast[beat.who].sprite;
+  $("name").textContent = TL.cast[beat.who].name;
+  let sentence = beat.sentences[0];
+  for (const s of beat.sentences) if (s.start <= at) sentence = s;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  $("words").innerHTML = "<div>" + sentence.words.map((w, i) =>
+    `<span class="w ${isCode(w.text) ? "code" : ""} ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${esc(w.text)}</span>`).join(" ") + "</div>";
+
+  // The stamp.
+  const st = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 1.9) stamp = a;
+  if (stamp) {
+    const p = (at - stamp.t);
+    const s = p < 0.12 ? 2.2 - 1.2 * (p / 0.12) : 1;
+    const fade = p > 1.65 ? 1 - (p - 1.65) / 0.25 : 1;
+    st.textContent = (stamp.ok ? "✓ " : "✗ ") + stamp.text;
+    st.className = stamp.ok ? "ok" : "bad";
+    st.style.opacity = fade;
+    st.style.transform = `translate(-50%, -50%) rotate(-6deg) scale(${s})`;
+    // A stamp sits where it hides nothing the lesson needs: over the console's empty top,
+    // or ("place": "dock") over the dock's empty lower row once the console is full.
+    st.style.left = stamp.place === "dock" ? "742px" : "488px";
+    st.style.top = stamp.place === "dock" ? "640px" : "906px";
+    st.style.fontSize = stamp.place === "dock" ? "42px" : "60px";
+  } else st.style.opacity = 0;
+
+  // The end card, and its fade back to the first frame.
+  const endA = TL.actions.find((a) => a.kind === "end");
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.35) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  $("end").style.transform = looping ? "none" : `translateY(${(1 - e) * 60}px)`;
+
+  fits();
+
+  // For the renderer's check: is the last thing real Docker printed on the
+  // console the tea, fetched from the host's localhost:8080?
+  const last = lastPrinted(at);
+  const served = !!last && last.s.get === "8080" && last.s.code === 0 && last.s.err.length === 0 && last.s.out.length === 1 && last.s.out[0] === TL.short.note;
+  return { served, last: last ? last.s.id : null };
+}
+</script>
+</body>
+</html>

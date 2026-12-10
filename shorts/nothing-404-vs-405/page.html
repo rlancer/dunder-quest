@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: 404 vs 405</title>
+<!--
+  One frame of the Short, drawn by `render(t)` from the timeline that
+  shorts/render.ts works out (window.TL), in A Game About Nothing's look: the
+  request slip on paper, the counter's answer on a monitor's dark glass,
+  Kasimir's broth counter and, while Stu explains, the Rimshot's stage.
+
+  Every slip and every response comes from short.json, which verify.ts holds
+  to a real Bun.serve server running the game's broth counter, answering real
+  fetch requests. render(t) reads back what it actually put on screen and
+  returns `notFound`, `notAllowed` and `patched` for the stamps: a stamp is
+  only true if the slip on screen is the one that was sent and the response
+  on screen says what the stamp says (a 405 with an Allow that leaves the
+  slip's method out; a 200 to the method that Allow listed, on the same path,
+  with the order changed only where the body said). It throws if any text
+  reaches past its panel's inner edge or x = 940.
+-->
+<style>
+  /* No ligatures: Pixelify draws "fi" and "fl" as one glyph that reads as "A". */
+  * { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
+  @font-face { font-family: "Righteous"; src: url("../../games/nothing/assets/fonts/Righteous.ttf"); }
+  @font-face { font-family: "Pixelify"; src: url("../../games/nothing/assets/fonts/PixelifySans.ttf"); font-weight: 400 700; }
+  @font-face { font-family: "VT323"; src: url("../../games/nothing/assets/fonts/VT323.ttf"); }
+  :root {
+    --ink: #1c1421; --paper: #f7f0db; --paper-dark: #dbd1b8; --paper-line: #a89c8c;
+    --plum: #3d2b4d; --plum-dark: #21172b; --plum-light: #856999;
+    --mustard: #e8b03a; --mustard-light: #ffd980; --teal: #218080; --teal-light: #80dbd1;
+    --brick: #b5452e; --brick-light: #f28061; --green: #33854d; --green-light: #80e094;
+    --blue: #33529e; --cream: #fcf5e3; --dim: #7a7080; --glass: #120d1a; --glass-text: #e0dbf2; --glass-dim: #807594;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { position: relative; font-family: "Pixelify", sans-serif; color: var(--cream); }
+  .layer { position: absolute; inset: 0; }
+  .pixel { image-rendering: pixelated; }
+  .bg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-50%); }
+  #shade { background: linear-gradient(180deg, rgba(13, 9, 17, .78) 0%, rgba(13, 9, 17, .45) 30%, rgba(13, 9, 17, .55) 60%, rgba(13, 9, 17, .85) 100%); }
+
+  /* The hook: on screen from the first frame to the last. */
+  #title { position: absolute; left: 36px; width: 884px; top: 84px; text-align: center; font-family: "Righteous"; text-shadow: 0 7px 0 rgba(0, 0, 0, .6); line-height: 1; }
+  #title .big { display: inline-block; white-space: nowrap; font-size: 136px; color: var(--mustard); letter-spacing: 2px; }
+  #title .big .num { font-family: "VT323"; font-size: 190px; letter-spacing: 4px; }
+  #title .big .vs { font-size: 84px; color: var(--cream); margin: 0 22px; position: relative; top: -22px; }
+  /* Every number and code word is drawn in the code font: Pixelify's 5 reads as S. */
+  .code { font-family: "VT323"; }
+  #title .small { font-size: 66px; color: var(--cream); margin-top: 6px; }
+  #title .site { font-family: "Pixelify"; font-size: 30px; color: var(--mustard-light); margin-top: 16px; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
+
+  .panel { position: absolute; left: 36px; width: 884px; border: 4px solid var(--plum-dark); box-shadow: 0 10px 0 rgba(0, 0, 0, .45); }
+  .panel .head { height: 50px; line-height: 52px; padding: 0 18px; font-size: 30px; display: flex; justify-content: space-between; color: var(--cream); }
+  .lines { padding: 12px 22px 14px; font-family: "VT323"; line-height: 60px; white-space: pre; }
+  .lines .l { height: 60px; position: relative; }
+  .lines .l span { position: relative; }
+
+  #slip { top: 392px; height: 384px; background: var(--paper); border-color: var(--paper-line); }
+  #slip .head { background: var(--brick); }
+  #slip .lines { color: var(--ink); }
+  #slip .host { color: var(--paper-line); }
+  #slip .hdr { color: var(--blue); }
+  #slip .body { color: var(--brick); }
+  #slip .l .hi { position: absolute; left: -10px; right: -10px; top: 3px; bottom: 3px; background: var(--mustard-light); }
+
+  #resp { top: 800px; height: 386px; background: var(--glass); }
+  #resp .head { background: var(--teal); }
+  #resp .lines { color: var(--glass-text); }
+  #resp .ok { color: var(--green-light); }
+  #resp .bad { color: var(--brick-light); }
+  #resp .hdr { color: var(--teal-light); }
+  #resp .wait { color: var(--glass-dim); }
+  #resp .l .hl { position: absolute; left: -10px; top: 2px; bottom: 2px; border: 4px solid var(--mustard); background: rgba(232, 176, 58, .18); }
+
+
+  #stamp { position: absolute; left: 626px; top: 578px; font-family: "Righteous"; font-size: 50px; padding: 2px 20px 6px; border: 10px solid;
+           border-radius: 16px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(252, 245, 227, .94); }
+  /* The stamp lands on the right-hand end of the Host and Content-Type rows,
+     which never change: the request line it rules on (the path, the method),
+     the body and the answer below all stay in view. */
+  #stamp .code { font-size: 72px; line-height: 44px; position: relative; top: 4px; }
+  #stamp.good { color: var(--green); border-color: var(--green); }
+  #stamp.bad { color: var(--brick); border-color: var(--brick); }
+
+  #talk { left: 36px; top: 1366px; width: 884px; height: 212px; background: rgba(33, 23, 43, .95); border-color: #000; }
+  #face { position: absolute; left: 14px; top: 16px; width: 172px; height: 172px; background: var(--plum); }
+  #face img { width: 172px; height: 172px; }
+  #name { position: absolute; left: 0; top: -46px; height: 42px; line-height: 44px; padding: 0 14px; background: var(--mustard); color: var(--ink);
+          font-size: 28px; border: 4px solid #000; border-bottom: none; white-space: nowrap; }
+  #words { position: absolute; left: 206px; top: 12px; right: 18px; bottom: 12px; display: flex; align-items: center;
+           font-family: "Righteous"; font-size: 50px; line-height: 58px; color: #fff; }
+  #words .w.now { color: var(--mustard-light); }
+  #words .w.later { visibility: hidden; }
+  #words .w.code { font-size: 64px; }
+
+  #end { opacity: 0; }
+  #endbg { position: absolute; height: 1920px; left: 50%; top: 0; transform: translateX(-38%); }
+  #endshade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13, 9, 17, .25) 0%, rgba(13, 9, 17, .6) 45%, rgba(13, 9, 17, .9) 100%); }
+  #endtext { position: absolute; left: 0; right: 0; top: 290px; text-align: center; font-family: "Righteous"; text-shadow: 0 8px 0 rgba(0, 0, 0, .6); line-height: 1; }
+  #endtext .a { font-size: 104px; color: var(--cream); }
+  #endtext .game { font-size: 196px; color: var(--mustard); margin-top: 10px; }
+  #endtext .tag { font-family: "Pixelify"; font-size: 46px; line-height: 64px; margin: 54px auto 0; width: 840px; color: var(--cream);
+                  background: rgba(33, 23, 43, .88); padding: 18px 20px; text-shadow: none; }
+  #endtext .url { display: inline-block; font-family: "Pixelify"; font-size: 60px; color: var(--ink); background: var(--mustard);
+                  padding: 14px 34px; margin-top: 40px; text-shadow: none; border: 5px solid #000; }
+</style>
+</head>
+<body>
+  <img id="bg" class="bg pixel" alt="">
+  <img id="stagebg" class="bg pixel" alt="" style="opacity:0">
+  <div id="shade" class="layer"></div>
+
+  <div id="title"><div class="big"><span class="num">404</span><span class="vs">vs</span><span class="num">405</span></div><div class="small">what's the difference?</div><div class="site"></div></div>
+
+  <div id="slip" class="panel"><div class="head"><span>REQUEST SLIP</span><span id="takes"></span></div><div class="lines" id="sliplines"></div></div>
+  <div id="resp" class="panel"><div class="head"><span>RESPONSE</span><span id="host"></span></div><div class="lines" id="resplines"></div></div>
+
+  <div id="talk" class="panel"><div id="name"></div><div id="face"><img class="pixel" alt=""></div><div id="words"></div></div>
+
+  <div id="stamp"></div>
+
+  <div id="end" class="layer">
+    <img id="endbg" class="pixel" alt="">
+    <div id="endshade"></div>
+    <div id="endtext">
+      <div class="a">A GAME ABOUT</div><div class="game">NOTHING</div>
+      <div class="tag"></div>
+      <div class="url"></div>
+    </div>
+  </div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LOOP = 0.4;             // the last moments fade back to the first frame, so the Short loops
+const FLY = 0.25;             // a card slapped on the slip
+const GLOW = 1.4;             // how long a new card stays lit
+const OVER = 0.35;            // the slip going over the counter, before the answer comes back
+const TYPE = 0.08;            // a line of the answer
+const STAMP = 1.9;            // how long a stamp stays up
+const METHODS = ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"];
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+let TL = null, SH = null, HOST = "";
+function setup(tl) {
+  TL = tl; SH = tl.short;
+  HOST = SH.host;
+  $("bg").src = tl.background;
+  $("stagebg").src = new URL("../../" + SH.stageBackground, location.href).href;
+  $("endbg").src = tl.endBackground;
+  $("title").querySelector(".site").textContent = tl.url;
+  $("end").querySelector(".tag").textContent = tl.tagline;
+  $("end").querySelector(".url").textContent = tl.url;
+  $("host").textContent = SH.place;
+  return Promise.all(["56px VT323", "190px VT323", "50px Righteous", "136px Righteous", "30px Pixelify"].map((f) => document.fonts.load(f))).then(() => document.fonts.ready).then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
+}
+
+// The slip at time `at`: its cards, with when each was last slapped down.
+function slipAt(at) {
+  const cards = SH.slip.map((c) => ({ card: c, born: -9 }));
+  let sent = null, takes = 0;
+  for (const a of TL.actions) {
+    if (a.t > at) break;
+    if (a.kind === "card") {
+      if (a.op === "add") cards.splice(a.index, 0, { card: a.card, born: a.t });
+      if (a.op === "replace") { const c = cards.find((x) => x.card === a.from); if (c) { c.card = a.card; c.born = a.t; } }
+      if (a.op === "redo") { const c = cards.find((x) => x.card === a.card); if (c) c.born = a.t; }
+    }
+    if (a.kind === "send") { sent = a; takes++; }
+  }
+  return { cards, sent, takes };
+}
+
+// A word of a caption, a stamp or a label: numbers and code words in the code font.
+const CODE = /\d|^(POST|PATCH|Allow)\b/;
+const coded = (s) => esc(s).replace(/\d+/g, (n) => `<span class="code">${n}</span>`);
+
+// The slip as the counter reads it: the request line, Host, the headers, the body.
+function slipLines(cards) {
+  const method = cards.find((c) => METHODS.includes(c.card)), path = cards.find((c) => c.card.startsWith("/"));
+  const out = [{ text: `${method ? method.card : ""} ${path ? path.card : ""} HTTP/1.1`, cls: "", born: Math.max(method ? method.born : -9, path ? path.born : -9) },
+               { text: `Host: ${HOST}`, cls: "host", born: -9 }];
+  let body = null;
+  for (const c of cards) {
+    if (c === method || c === path) continue;
+    if (c.card.startsWith("{") || c.card.startsWith("[")) body = c;
+    else out.push({ text: c.card, cls: "hdr", born: c.born });
+  }
+  if (body) out.push({ text: "", cls: "", born: -9 }, { text: body.card, cls: "body", born: body.born });
+  return out;
+}
+
+// Shrinks a panel's lines until the longest fits.
+function fit(el, base, wide) {
+  el.style.fontSize = base + "px";
+  let w = 0;
+  for (const s of el.querySelectorAll(".l > span:last-child")) w = Math.max(w, s.getBoundingClientRect().width);
+  if (w > wide) el.style.fontSize = Math.floor(base * wide / w) + "px";
+}
+
+// Throws if anything in `el` reaches past the inner edge of `panel`.
+function inside(el, panel, pad) {
+  const box = panel.getBoundingClientRect();
+  for (const s of el.querySelectorAll("span, div.big, div.small, div.site")) {
+    const r = s.getBoundingClientRect();
+    if (r.width === 0) continue;
+    if (r.left < box.left + pad - 0.5 || r.right > box.right - pad + 0.5 || r.bottom > box.bottom - pad + 0.5)
+      throw new Error(`"${s.textContent}" reaches past its panel (${Math.round(r.left)}..${Math.round(r.right)}, bottom ${Math.round(r.bottom)}; panel ${Math.round(box.left)}..${Math.round(box.right)}, bottom ${Math.round(box.bottom)})`);
+  }
+}
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+
+  // Who's talking, and where.
+  let bi = 0;
+  TL.beats.forEach((b, i) => { if (b.start <= at) bi = i; });
+  const beat = TL.beats[bi];
+  const stageOn = (i) => !!SH.beats[i].stage;
+  let stage = stageOn(bi) ? 1 : 0;
+  if (bi > 0 && stageOn(bi) !== stageOn(bi - 1)) {
+    const p = ease((at - TL.beats[bi - 1].end) / 0.4);
+    stage = stageOn(bi) ? p : 1 - p;
+  }
+  $("stagebg").style.opacity = stage;
+
+  // The request slip.
+  const { cards, sent, takes } = slipAt(at);
+  const sl = slipLines(cards);
+  $("sliplines").innerHTML = sl.map((l) => {
+    const age = at - l.born;
+    const hi = age >= 0 && age < GLOW ? `<div class="hi" style="opacity:${(1 - clamp((age - GLOW + 0.5) / 0.5)).toFixed(3)}"></div>` : "";
+    const fly = age >= 0 && age < FLY ? `transform: translateY(${(-50 * (1 - ease(age / FLY))).toFixed(1)}px) rotate(${(-3 * (1 - ease(age / FLY))).toFixed(2)}deg); opacity:${ease(age / FLY * 1.5).toFixed(3)}` : "";
+    return `<div class="l">${hi}<span class="${l.cls}" style="${fly}">${esc(l.text) || " "}</span></div>`;
+  }).join("");
+  fit($("sliplines"), 56, 830);
+  $("takes").innerHTML = `TAKES <span class="code">${takes}</span>`;
+  // The slip jolts as it goes over the counter.
+  const since = sent ? at - sent.t : 9;
+  $("slip").style.transform = since < OVER ? `translateX(${(24 * Math.sin(clamp(since / OVER) * Math.PI)).toFixed(1)}px)` : "none";
+
+  // The counter's answer, a line at a time.
+  let shown = [], done = false;
+  if (!sent) shown = [{ text: "Nothing sent yet.", cls: "wait" }];
+  else if (since < OVER) shown = [{ text: "Over the counter it goes...", cls: "wait" }];
+  else {
+    const n = Math.min(sent.response.length, Math.floor((since - OVER) / TYPE) + 1);
+    done = n === sent.response.length;
+    shown = sent.response.slice(0, n).map((text, i) => ({
+      text, cls: i === 0 ? (/^HTTP\/1\.1 2/.test(text) ? "ok" : "bad") : (text.startsWith("{") ? "" : "hdr") }));
+  }
+  let hlText = null;
+  for (const a of TL.actions) {
+    if (a.kind !== "hl" || a.t > at) continue;
+    const b = TL.beats.find((x) => x.start <= a.t && a.t <= x.end + 0.01);
+    if (b && at <= b.end + 0.3) hlText = a.line;
+  }
+  $("resplines").innerHTML = shown.map((l) => {
+    const hl = hlText && l.text.startsWith(hlText) ? `<div class="hl" style="width:calc(${l.text.length}ch + 20px)"></div>` : "";
+    return `<div class="l">${hl}<span class="${l.cls}">${esc(l.text) || " "}</span></div>`;
+  }).join("");
+  fit($("resplines"), 56, 830);
+  // The highlight box sized to its line, now the font is set.
+  for (const row of $("resplines").querySelectorAll(".l")) {
+    const box = row.querySelector(".hl");
+    if (box) box.style.width = row.querySelector("span").getBoundingClientRect().width + 20 + "px";
+  }
+
+  // What's on screen, read back off the page, for the stamps' claims.
+  const onSlip = [...$("sliplines").querySelectorAll(".l > span")].map((s) => s.textContent);
+  const onResp = [...$("resplines").querySelectorAll(".l > span")].map((s) => s.textContent);
+  const slipIsSent = !!sent && JSON.stringify(cards.map((c) => c.card)) === JSON.stringify(sent.slip) &&
+    JSON.stringify(onSlip) === JSON.stringify(slipLines(sent.slip.map((c) => ({ card: c, born: -9 }))).map((l) => l.text || " "));
+  const answered = done && slipIsSent && JSON.stringify(onResp.map((s) => s === " " ? "" : s)) === JSON.stringify(sent.response);
+  const head = onSlip[0] ? onSlip[0].split(" ") : [];
+  const sends = TL.actions.filter((a) => a.kind === "send" && a.t <= at);
+  // 404 to the slip on screen.
+  const notFound = answered && onResp[0] === "HTTP/1.1 404 Not Found";
+  // 405 to the slip on screen, with an Allow on screen that leaves its method out.
+  const allowOn = onResp.find((l) => l.startsWith("Allow: "));
+  const notAllowed = answered && onResp[0] === "HTTP/1.1 405 Method Not Allowed" && !!allowOn &&
+    !allowOn.slice(7).split(", ").includes(head[0]);
+  // 200 to a PATCH on the path that got the 405, a method its Allow listed,
+  // and the order back with the body's field changed and the rest as it was.
+  const before = sends.length >= 2 ? sends[sends.length - 2] : null;
+  const beforeAllow = before ? (before.response.find((l) => l.startsWith("Allow: ")) || "").slice(7).split(", ") : [];
+  const order = SH.data.orders[0];
+  let now = null; try { now = JSON.parse(onResp[onResp.length - 1]); } catch (e) { now = null; }
+  const sentBody = sent ? JSON.parse(sent.slip.find((c) => c.startsWith("{"))) : {};
+  const patched = answered && onResp[0] === "HTTP/1.1 200 OK" && head[0] === "PATCH" && !!before &&
+    before.response[0] === "HTTP/1.1 405 Method Not Allowed" && beforeAllow.includes("PATCH") && before.slip.includes(head[1]) &&
+    !!now && Object.keys(order).every((k) => JSON.stringify(now[k]) === JSON.stringify(k in sentBody ? sentBody[k] : order[k])) &&
+    Object.keys(sentBody).every((k) => order[k] !== sentBody[k]);
+
+  inside($("sliplines"), $("slip"), 4);
+  inside($("resplines"), $("resp"), 4);
+  inside($("title"), $("title"), 0);
+  inside($("words"), $("talk"), 4);
+  for (const el of document.querySelectorAll("#title span, .lines span, #words span")) {
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && r.right > 940.5) throw new Error(`"${el.textContent}" passes x = 940 (${Math.round(r.right)})`);
+  }
+
+  // Who's talking, and the words so far.
+  $("face").querySelector("img").src = TL.cast[beat.who].sprite;
+  $("name").textContent = TL.cast[beat.who].name + (stageOn(bi) ? " · live at the Rimshot" : "");
+  let sentence = beat.sentences[0];
+  for (const s of beat.sentences) if (s.start <= at) sentence = s;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  $("words").innerHTML = "<div>" + sentence.words.map((w, i) =>
+    `<span class="w ${CODE.test(w.text) ? "code " : ""}${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${esc(w.text)}</span>`).join(" ") + "</div>";
+
+  // The stamp.
+  const st = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < STAMP) stamp = a;
+  if (stamp) {
+    const p = at - stamp.t;
+    const s = p < 0.12 ? 2.2 - 1.2 * (p / 0.12) : 1;
+    const fade = p > STAMP - 0.25 ? 1 - (p - STAMP + 0.25) / 0.25 : 1;
+    st.innerHTML = coded(stamp.text);
+    st.className = stamp.tone;
+    st.style.opacity = fade;
+    st.style.transform = `translate(-50%, -50%) rotate(-4deg) scale(${s})`;
+  } else st.style.opacity = 0;
+
+  // The end card, and its fade back to the first frame.
+  const endA = TL.actions.find((a) => a.kind === "end");
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.35) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  $("end").style.transform = looping ? "none" : `translateY(${(1 - e) * 60}px)`;
+
+  // The stamp itself stays clear of YouTube's buttons.
+  if (stamp && parseFloat(st.style.opacity) > 0 && at - stamp.t >= 0.12) { const r = st.getBoundingClientRect(); if (r.right > 940.5) throw new Error(`the stamp passes x = 940 (${Math.round(r.right)})`); }
+  return { notFound, notAllowed, patched, onResp };
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+{
+  "title": "Python list of lists: one shrub, three squares",
+  "game": "dunder-quest",
+  "url": "dunderquest.com/dunder-quest",
+  "youtube": {
+    "title": "Python list of lists: why changing one row changes them all #python",
+    "description": "grid = [[0] * 3] * 3 doesn't make three rows. The outer * 3 repeats a reference to the same inner list, so grid[0][0] = 1 changes every row, and grid[0] is grid[1] is True. The inner [0] * 3 is fine: ints can't be changed, only replaced. Build a new row each time with a list comprehension. #learnpython\n\ngrid = [[0] * 3] * 3\ngrid[0][0] = 1\nprint(grid)   # [[1, 0, 0], [1, 0, 0], [1, 0, 0]]\n\ngrid = [[0] * 3 for _ in range(3)]\ngrid[0][0] = 1\nprint(grid)   # [[1, 0, 0], [0, 0, 0], [0, 0, 0]]\n\nLearn Python on a very silly grail quest at https://dunderquest.com/dunder-quest/ (free, in your browser, no sign-up).",
+    "tags": [
+      "python list of lists",
+      "python 2d list",
+      "python list of lists changing all rows",
+      "python list multiplication",
+      "python [[0]*3]*3",
+      "python 2d array",
+      "python list comprehension",
+      "python shallow copy",
+      "python gotcha",
+      "learn python",
+      "python tips",
+      "python for beginners",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Dunder Quest"
+    ],
+    "video": "lJZKNVZh8wY",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "The trap: one row, three times",
+      "code": [
+        "grid = [[0] * 3] * 3",
+        "grid[0][0] = 1",
+        "print(grid)  # [[1, 0, 0], [1, 0, 0], [1, 0, 0]]",
+        "print(grid[0] is grid[1])  # True"
+      ]
+    },
+    {
+      "label": "The fix: a new row each time",
+      "code": [
+        "grid = [[0] * 3 for _ in range(3)]",
+        "grid[0][0] = 1",
+        "print(grid)  # [[1, 0, 0], [0, 0, 0], [0, 0, 0]]",
+        "print(grid[0] is grid[1])  # False"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn Python on a very silly grail quest. Free, in your browser.",
+  "background": "games/dunder-quest/assets/backgrounds/castle_far.png",
+  "layers": [
+    "games/dunder-quest/assets/backgrounds/castle_mid.png",
+    "games/dunder-quest/assets/backgrounds/castle_near.png"
+  ],
+  "endBackground": "games/dunder-quest/assets/backgrounds/title_art.png",
+  "music": {
+    "file": "games/dunder-quest/assets/audio/music_castle.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/dunder-quest/assets/audio",
+  "sfxFiles": {
+    "card": "games/dunder-quest/assets/audio/pickup.wav",
+    "print": "games/dunder-quest/assets/audio/bump.wav",
+    "plant": "games/dunder-quest/assets/audio/jump.wav",
+    "stamp": "games/dunder-quest/assets/audio/stomp.wav",
+    "buzz": "games/dunder-quest/assets/audio/break.wav",
+    "win": "games/dunder-quest/assets/audio/goal.wav",
+    "sting": "games/dunder-quest/assets/audio/coconut.wav"
+  },
+  "tile": "games/dunder-quest/assets/sprites/tile_slab.png",
+  "shrub": "games/dunder-quest/assets/sprites/shrub.png",
+  "file": "map.py",
+  "code": {
+    "trap": [
+      "grid = [[0] * 3] * 3",
+      "grid[0][0] = 1",
+      "print(grid)",
+      "print(grid[0] is grid[1])"
+    ],
+    "row": [
+      "row = [0] * 3",
+      "row[0] = 1",
+      "print(row)"
+    ],
+    "fixed": [
+      "grid = [[0] * 3 for _ in range(3)]",
+      "grid[0][0] = 1",
+      "print(grid)",
+      "print(grid[0] is grid[1])"
+    ]
+  },
+  "runs": {
+    "trap": [
+      "[[1, 0, 0], [1, 0, 0], [1, 0, 0]]",
+      "True"
+    ],
+    "row": [
+      "[1, 0, 0]"
+    ],
+    "fixed": [
+      "[[1, 0, 0], [0, 0, 0], [0, 0, 0]]",
+      "False"
+    ]
+  },
+  "rows": {
+    "trap": [
+      "A",
+      "A",
+      "A"
+    ],
+    "fixed": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  "cast": {
+    "squire": {
+      "name": "The Squire",
+      "sprite": "games/dunder-quest/assets/sprites/squire.png",
+      "frame": [
+        16,
+        24
+      ],
+      "voice": "will"
+    },
+    "tom": {
+      "name": "Tom the Enchanter",
+      "sprite": "games/dunder-quest/assets/sprites/foe_3.png",
+      "frame": [
+        18,
+        28
+      ],
+      "voice": "callum"
+    }
+  },
+  "beats": [
+    {
+      "who": "squire",
+      "text": "The Knight Who Says Mi wants one shrub, in the corner of his map.",
+      "say": "[cheerfully] The Knight Who Says Mi wants one shrub, in the corner of his map."
+    },
+    {
+      "who": "squire",
+      "text": "Three rows of three. Plant it at grid[0][0].",
+      "say": "Three rows of three. [beat] Plant it at grid, zero, zero.",
+      "do": [
+        {
+          "at": "end",
+          "kind": "print",
+          "run": "trap",
+          "n": 1,
+          "sfx": "plant"
+        }
+      ],
+      "hold": 0.4
+    },
+    {
+      "who": "squire",
+      "text": "Three shrubs? I planted one!",
+      "say": "[baffled] Three shrubs?! I planted one!",
+      "do": [
+        {
+          "at": 0.2,
+          "stamp": "ONE PLANTED, THREE GREW",
+          "ok": false,
+          "check": "oneShrub",
+          "lines": [
+            "✗ ONE",
+            "PLANTED,",
+            "THREE GREW"
+          ]
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "tom",
+      "text": "That last * 3 doesn't copy the row. It repeats the same row three times.",
+      "say": "[smugly] That last times three doesn't copy the row. [beat] It repeats the same row, three times.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "mark",
+          "text": "* 3",
+          "nth": 1,
+          "dur": 6.0
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "grid[0] is grid[1]: True. One row, three names.",
+      "say": "Grid zero is grid one? [beat] True. [beat] One row, three names.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "print",
+          "run": "trap",
+          "n": 2,
+          "sfx": "print"
+        }
+      ],
+      "hold": 0.4
+    },
+    {
+      "who": "squire",
+      "text": "But [0] * 3 repeats the zero too!",
+      "say": "[suspiciously] But zero, times three, repeats the zero too!",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "mark",
+          "text": "[0] * 3",
+          "nth": 0,
+          "dur": 4.2
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "It does. But nobody changes a 0. You put a new number in its place.",
+      "say": "It does. [beat] But nobody changes a zero. You put a new number in its place.",
+      "do": [
+        {
+          "at": 0.2,
+          "kind": "version",
+          "v": "row",
+          "sfx": "card"
+        },
+        {
+          "at": "end-0.4",
+          "kind": "print",
+          "run": "row",
+          "n": 1,
+          "sfx": "print"
+        }
+      ],
+      "hold": 0.4
+    },
+    {
+      "who": "tom",
+      "text": "So make a new row for every row. A comprehension does it.",
+      "say": "So make a new row, for every row. [beat] A comprehension does it.",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "version",
+          "v": "fixed",
+          "sfx": "card"
+        },
+        {
+          "at": "end",
+          "kind": "print",
+          "run": "fixed",
+          "n": 1,
+          "sfx": "plant"
+        }
+      ],
+      "hold": 0.6
+    },
+    {
+      "who": "squire",
+      "text": "One shrub! And grid[0] is grid[1]?",
+      "say": "[delighted] One shrub! [beat] And grid zero is grid one?",
+      "do": [
+        {
+          "at": "end",
+          "kind": "print",
+          "run": "fixed",
+          "n": 2,
+          "sfx": "print"
+        },
+        {
+          "at": "end+0.6",
+          "stamp": "ONE PLANTED, ONE GREW",
+          "ok": true,
+          "check": "oneShrub",
+          "holds": true,
+          "sfx": "win",
+          "lines": [
+            "✓ ONE",
+            "PLANTED,",
+            "ONE GREW"
+          ]
+        }
+      ],
+      "hold": 1.1
+    },
+    {
+      "who": "tom",
+      "text": "False. Three rows, three lists.",
+      "say": "False. [beat] Three rows, three lists.",
+      "hold": 0.5
+    },
+    {
+      "who": "tom",
+      "text": "Dunder Quest. Learn Python on a very silly grail quest. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ],
+  "knight": {
+    "name": "the Knight Who Says Mi",
+    "sprite": "games/dunder-quest/assets/sprites/foe_1.png",
+    "frame": [
+      18,
+      28
+    ]
+  }
+}

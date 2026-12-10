@@ -1,0 +1,250 @@
+{
+  "title": "align-items vs align-content: what's the difference?",
+  "game": "grid",
+  "url": "dunderquest.com/grid",
+  "youtube": {
+    "title": "align-items vs align-content: what's the difference? #css #flexbox",
+    "description": "align-items moves each item inside its own row; align-content moves the rows. With flex-wrap: wrap, align-items: flex-start won't pack the rows at the top, because align-content starts out as normal, which stretches the rows to share the spare space. align-content: flex-start packs them. On one row (flex-wrap: nowrap), align-content does nothing, and align-items is the one that works.\n\n.larder { display: flex; flex-wrap: wrap; align-content: flex-start; }\n\nEvery room in the game is laid out by a real browser: learn CSS layout by building houses at https://dunderquest.com/grid/ (free, in your browser, no sign-up).",
+    "tags": [
+      "align-items vs align-content",
+      "align-content",
+      "align-items",
+      "align-content flex-start",
+      "flex-wrap rows spacing",
+      "flexbox rows gap",
+      "align-content not working",
+      "css flexbox",
+      "flex-wrap",
+      "learn css",
+      "web development",
+      "Grid Designs",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Grid Designs"
+    ],
+    "video": "r8boswzPAfU",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "Pack wrapped rows at the top",
+      "code": [
+        ".larder {",
+        "  display: flex;",
+        "  flex-wrap: wrap;",
+        "  align-content: flex-start;",
+        "}"
+      ]
+    },
+    {
+      "label": "One row: align-items does it",
+      "code": [
+        ".larder {",
+        "  display: flex;",
+        "  flex-wrap: nowrap;",
+        "  align-items: flex-start;",
+        "}"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn CSS layout by building houses. Free, in your browser.",
+  "background": "games/grid/assets/backgrounds/cornwall.png",
+  "endBackground": "games/grid/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/grid/assets/audio/music_cornwall.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/grid/assets/audio",
+  "cast": {
+    "hugh": {
+      "name": "Hugh Lintel",
+      "sprite": "games/grid/assets/sprites/hugh.png",
+      "voice": "george"
+    },
+    "al": {
+      "name": "Big Al",
+      "sprite": "games/grid/assets/sprites/al.png",
+      "voice": "callum"
+    },
+    "fern": {
+      "name": "Fern Pocock",
+      "sprite": "games/grid/assets/sprites/fern.png",
+      "voice": "lily"
+    }
+  },
+  "room": {
+    "name": "larder",
+    "w": 180,
+    "h": 160,
+    "css": [
+      "display: flex",
+      "flex-wrap: wrap"
+    ]
+  },
+  "item": {
+    "name": "crate",
+    "css": [
+      "width: 56px"
+    ],
+    "labels": [
+      "JAM",
+      "TEA",
+      "OIL",
+      "HAM",
+      "PEA",
+      "NUT"
+    ]
+  },
+  "beats": [
+    {
+      "who": "fern",
+      "text": "Six crates in the larder. Short ones, packed tight against the back wall.",
+      "say": "[brightly] Six crates in the larder. Short ones, packed tight against the back wall.",
+      "hold": 0.2
+    },
+    {
+      "who": "al",
+      "text": "align-items: flex-start. Job done.",
+      "say": "[confidently] Align items: flex start. [beat] Job done.",
+      "do": [
+        {
+          "at": 0.3,
+          "add": ".larder",
+          "css": "align-items: flex-start"
+        },
+        {
+          "at": "end+0.2",
+          "stamp": "NOT PACKED",
+          "ok": false,
+          "check": "packed",
+          "y": 640
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "fern",
+      "text": "They're short. But the second row's floating halfway down the room!",
+      "say": "[exasperated] They're short. But the second row's floating halfway down the room!"
+    },
+    {
+      "who": "hugh",
+      "text": "align-items moves each crate inside its own row. It can't move the rows.",
+      "say": "Align items moves each crate inside its own row. It can't move the rows."
+    },
+    {
+      "who": "hugh",
+      "text": "The rows share out the spare room. That's align-content, and it starts at normal: stretch.",
+      "say": "The rows share out the spare room. [beat] That's align content, and it starts at normal. Stretch."
+    },
+    {
+      "who": "hugh",
+      "text": "align-content: flex-start. The rows pack at the top.",
+      "say": "Align content: flex start. [beat] The rows pack at the top.",
+      "do": [
+        {
+          "at": 0.2,
+          "add": ".larder",
+          "css": "align-content: flex-start"
+        },
+        {
+          "at": "end+0.1",
+          "stamp": "PACKED",
+          "ok": true,
+          "check": "packed",
+          "y": 640,
+          "sfx": "win"
+        }
+      ],
+      "hold": 0.8
+    },
+    {
+      "who": "al",
+      "text": "So my line did nothing?",
+      "say": "[deflated] So my line did nothing?"
+    },
+    {
+      "who": "hugh",
+      "text": "Not here. Take it off. Still packed.",
+      "say": "Not here. [beat] Take it off. [beat] Still packed.",
+      "do": [
+        {
+          "at": 0.9,
+          "drop": ".larder",
+          "css": "align-items: flex-start"
+        },
+        {
+          "at": "end+0.1",
+          "stamp": "STILL PACKED",
+          "ok": true,
+          "check": "packed",
+          "y": 640
+        }
+      ],
+      "hold": 0.7
+    },
+    {
+      "who": "hugh",
+      "text": "One catch. With nowrap, align-content does nothing at all.",
+      "say": "One catch. [beat] With no wrap, align content does nothing at all.",
+      "do": [
+        {
+          "at": 1.0,
+          "swap": ".larder",
+          "css": "flex-wrap: wrap",
+          "to": "flex-wrap: nowrap"
+        },
+        {
+          "at": "end+0.1",
+          "stamp": "NO EFFECT",
+          "ok": false,
+          "check": "contentWorks",
+          "y": 640
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "hugh",
+      "text": "There, align-items is the one that works.",
+      "say": "There, align items is the one that works.",
+      "do": [
+        {
+          "at": 0.4,
+          "add": ".larder",
+          "css": "align-items: flex-start"
+        },
+        {
+          "at": "end+0.1",
+          "stamp": "SIGNED OFF",
+          "ok": true,
+          "check": "atTop",
+          "holds": true,
+          "y": 640,
+          "sfx": "win"
+        }
+      ],
+      "hold": 0.6
+    },
+    {
+      "who": "al",
+      "text": "Items move the crates. Content moves the rows.",
+      "say": "[pleased with himself] Items move the crates. Content moves the rows."
+    },
+    {
+      "who": "hugh",
+      "text": "Grid Designs. Twenty rooms, all real CSS. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

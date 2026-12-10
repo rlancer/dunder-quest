@@ -1,0 +1,412 @@
+{
+  "title": "String vs &str in Rust: which should my function take?",
+  "game": "curb",
+  "url": "dunderquest.com/curb",
+  "youtube": {
+    "title": "String vs &str in Rust: which should my function take? #rust",
+    "description": "String vs &str in Rust, in under a minute. A function that takes a String won't accept a string literal: greet(\"Gil\") fails with E0308, expected `String`, found `&str`. Sprinkling .to_string() on every call compiles, but makes a brand new String each time. Take &str instead: a literal fits, and so does a borrowed String (&String turns into &str by itself). A String owns its text; take one only when the function keeps it.\n\nThe trap:\nfn greet(name: String) {\n    println!(\"Hi, {name}.\");\n}\n\nfn main() {\n    let guest = String::from(\"Lamont\");\n    greet(\"Gil\");\n    greet(guest);\n}\nerror[E0308]: mismatched types\n\nThe fix, take &str:\nfn greet(name: &str) {\n    println!(\"Hi, {name}.\");\n}\n\nfn main() {\n    let guest = String::from(\"Lamont\");\n    greet(\"Gil\");\n    greet(&guest);\n}\n\nEvery plan in the game is real Rust, checked by the real rustc: learn Rust one petty dispute at a time at https://dunderquest.com/curb/ (free, in your browser, no sign-up). #rustlang",
+    "tags": [
+      "rust String vs &str",
+      "String vs str rust",
+      "rust &str",
+      "rust string slice",
+      "rust E0308",
+      "mismatched types expected String found &str",
+      "rust to_string",
+      "rust function parameter string",
+      "rust deref coercion",
+      "rust ownership",
+      "rust borrowing",
+      "learn rust",
+      "rust tutorial",
+      "Curb Your Oxidation",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Curb Your Oxidation"
+    ],
+    "video": "1pQ503N1CqM",
+    "published": "2026-12-10"
+  },
+  "lesson": [
+    {
+      "label": "error[E0308]: expected `String`, found `&str`",
+      "code": [
+        "fn greet(name: String) {",
+        "    println!(\"Hi, {name}.\");",
+        "}",
+        "",
+        "fn main() {",
+        "    let guest = String::from(\"Lamont\");",
+        "    greet(\"Gil\");",
+        "    greet(guest);",
+        "}"
+      ]
+    },
+    {
+      "label": "The fix: take &str (a literal and a borrowed String both fit)",
+      "code": [
+        "fn greet(name: &str) {",
+        "    println!(\"Hi, {name}.\");",
+        "}",
+        "",
+        "fn main() {",
+        "    let guest = String::from(\"Lamont\");",
+        "    greet(\"Gil\");",
+        "    greet(&guest);",
+        "}"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.15,
+  "tagline": "Learn Rust, one petty dispute at a time. Free, in your browser.",
+  "background": "games/curb/assets/backgrounds/dinner.png",
+  "endBackground": "games/curb/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/curb/assets/audio/music_scene.ogg",
+    "gain_db": -22
+  },
+  "sfx": "games/curb/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/curb/assets/audio/bump.wav",
+    "type": "games/curb/assets/audio/bump.wav",
+    "move": "games/curb/assets/audio/bump.wav",
+    "applause": "games/curb/assets/audio/goal.wav",
+    "buzz": "games/curb/assets/audio/scratch.wav",
+    "sting": "games/curb/assets/audio/sting.wav",
+    "card": "games/curb/assets/audio/bump.wav"
+  },
+  "sfxGain": {
+    "type": -16,
+    "move": -12,
+    "stamp": -12,
+    "buzz": -6,
+    "applause": -9,
+    "sting": -7,
+    "card": -14
+  },
+  "hook": {
+    "small": "RUST · ASKED EVERY DAY",
+    "big": [
+      "`String`",
+      "or `&str`?"
+    ],
+    "rest": "which one should my function take?"
+  },
+  "endCard": {
+    "name": [
+      "CURB YOUR",
+      "OXIDATION"
+    ],
+    "scenes": 10
+  },
+  "rust": {
+    "file": "greet.rs",
+    "preset": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      8
+    ],
+    "programs": {
+      "broken": {
+        "lines": [
+          "fn greet(name: String) {",
+          "    println!(\"Hi, {name}.\");",
+          "}",
+          "",
+          "fn main() {",
+          "    let guest = String::from(\"Lamont\");",
+          "    greet(\"Gil\");",
+          "    greet(guest);",
+          "}"
+        ],
+        "code": "E0308",
+        "message": "mismatched types",
+        "line": 7,
+        "shown": [
+          "error[E0308]: mismatched types",
+          "expected `String`, found `&str`"
+        ]
+      },
+      "sprinkled": {
+        "lines": [
+          "fn greet(name: String) {",
+          "    println!(\"Hi, {name}.\");",
+          "}",
+          "",
+          "fn main() {",
+          "    let guest = String::from(\"Lamont\");",
+          "    greet(\"Gil\".to_string());",
+          "    greet(guest);",
+          "}"
+        ],
+        "stdout": [
+          "Hi, Gil.",
+          "Hi, Lamont."
+        ]
+      },
+      "borrowed": {
+        "lines": [
+          "fn greet(name: &str) {",
+          "    println!(\"Hi, {name}.\");",
+          "}",
+          "",
+          "fn main() {",
+          "    let guest = String::from(\"Lamont\");",
+          "    greet(\"Gil\");",
+          "    greet(&guest);",
+          "}"
+        ],
+        "stdout": [
+          "Hi, Gil.",
+          "Hi, Lamont."
+        ]
+      }
+    }
+  },
+  "cast": {
+    "barry": {
+      "name": "Barry Danvers",
+      "sprite": "games/curb/assets/sprites/barry.png",
+      "face": "games/curb/assets/sprites/barry_face.png",
+      "voice": "eric"
+    },
+    "sharon": {
+      "name": "Sharon Greene",
+      "sprite": "games/curb/assets/sprites/sharon.png",
+      "face": "games/curb/assets/sprites/sharon_face.png",
+      "voice": "jessica"
+    },
+    "gil": {
+      "name": "Gil Greene",
+      "sprite": "games/curb/assets/sprites/gil.png",
+      "face": "games/curb/assets/sprites/gil_face.png"
+    },
+    "lamont": {
+      "name": "Lamont",
+      "sprite": "games/curb/assets/sprites/lamont.png",
+      "face": "games/curb/assets/sprites/lamont_face.png"
+    }
+  },
+  "beats": [
+    {
+      "who": "barry",
+      "text": "My greeting. `greet` takes a `String`. Very proper.",
+      "say": "[pleased with himself] My greeting. Greet takes a String. Very proper.",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "mark",
+          "line": 0
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "Gil first, by name.",
+      "say": "Gil first. By name.",
+      "do": [
+        {
+          "at": "end-0.5",
+          "kind": "type",
+          "line": 6,
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "Then Lamont. Nobody gets skipped.",
+      "say": "[magnanimous] Then Lamont. Nobody gets skipped.",
+      "do": [
+        {
+          "at": "end-0.6",
+          "kind": "type",
+          "line": 7,
+          "sfx": "type"
+        },
+        {
+          "at": "end+0.15",
+          "kind": "rehearse",
+          "line": 6
+        },
+        {
+          "at": "end+0.5",
+          "kind": "rehearse",
+          "line": 7
+        },
+        {
+          "at": "end+0.85",
+          "kind": "interrupt"
+        },
+        {
+          "at": "end+0.85",
+          "stamp": "WON'T COMPILE",
+          "ok": false,
+          "check": "compiles"
+        }
+      ],
+      "hold": 1.3
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "`E0308`! Quoted `\"Gil\"` is a `&str`. Your `greet` wants a `String`!",
+      "say": "[shouting] E, oh three oh eight! Gil in quotes is a string slice. Your greet wants a String!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "mark",
+          "line": 6
+        },
+        {
+          "at": 0.4,
+          "kind": "point"
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "Fine. `.to_string()` on everybody.",
+      "say": "[slowly, suspicious] Fine. Dot, to string... on everybody.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "close"
+        },
+        {
+          "at": "end-0.6",
+          "kind": "program",
+          "name": "sprinkled",
+          "sfx": "move"
+        },
+        {
+          "at": "end+0.3",
+          "kind": "print",
+          "line": 0
+        },
+        {
+          "at": "end+0.55",
+          "kind": "print",
+          "line": 1
+        },
+        {
+          "at": "end+0.8",
+          "stamp": "COMPILES. BUT...",
+          "ok": true,
+          "check": "runs"
+        }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "sharon",
+      "text": "A brand new `String` for every guest? Just to say hi?",
+      "say": "[exasperated] A brand new String for every guest? Just to say HI?",
+      "do": [
+        {
+          "at": 0,
+          "kind": "mark",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "who": "sharon",
+      "text": "Take a `&str`. A borrowed look. Everyone fits.",
+      "say": "[firmly] Take a string slice. A borrowed look. Everyone fits.",
+      "do": [
+        {
+          "at": "end-0.9",
+          "kind": "program",
+          "name": "borrowed",
+          "sfx": "move"
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "barry",
+      "text": "Hi, Gil. Hi, Lamont. Huh.",
+      "say": "[grudgingly] Hi, Gil. [beat] Hi, Lamont. [beat] Huh.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "print",
+          "line": 0
+        },
+        {
+          "at": "end-0.9",
+          "kind": "print",
+          "line": 1
+        },
+        {
+          "at": "end+0.1",
+          "stamp": "EVERYONE FITS",
+          "ok": true,
+          "check": "runs",
+          "holds": true
+        }
+      ],
+      "hold": 0.9
+    },
+    {
+      "who": "sharon",
+      "text": "`&guest` is a `&String`. Rust hands greet a `&str` for you.",
+      "say": "Ampersand guest is a borrowed String. Rust hands greet a string slice for you.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "mark",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "who": "sharon",
+      "text": "A `String` owns its text. Take one only if you keep it.",
+      "say": "[pointed] A String OWNS its text. Take one only if you KEEP it.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "mark",
+          "line": -1
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "So greet just looks. Doesn't keep the name. Rude, frankly.",
+      "say": "[squinting, deadpan] So greet just looks. Doesn't keep the name. [beat] Rude, frankly.",
+      "do": [
+        {
+          "at": "end+0.1",
+          "kind": "freeze",
+          "sfx": "sting",
+          "sfxAt": 0.35
+        }
+      ],
+      "hold": 1.6
+    },
+    {
+      "who": "sharon",
+      "text": "Curb Your Oxidation. Ten scenes of real Rust. Free, in your browser.",
+      "do": [
+        {
+          "at": 0,
+          "end": true,
+          "sfx": "card"
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}
