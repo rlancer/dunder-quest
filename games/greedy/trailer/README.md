@@ -14,7 +14,7 @@ bash trailer/capture.sh                  # the bot's six runs at 1920x1080 -> tr
 python tools/make_trailer.py             # -> trailer/out/, and the thumbnail to site/static/img/greedy/trailer.png
 ```
 
-`make_trailer.py` prints the YouTube chapter times (`CHAPTER m:ss ...`) for the description (`GR_CHAPTERS` in `site/build.ts`). Quicker checks: `--stills` (contact sheet, one frame per shot, plus the shot list and where each voice line sits), `--at 12.5 30` (frames at those times), `--thumb`, `--audio-only`, `--no-4k`.
+`make_trailer.py` prints the YouTube chapter times (`CHAPTER m:ss ...`) for the description (`GR_CHAPTERS` in `site/pages/greedy/page.ts`). Quicker checks: `--stills` (contact sheet, one frame per shot, plus the shot list and where each voice line sits), `--at 12.5 30` (frames at those times), `--thumb`, `--audio-only`, `--no-4k`.
 
 **The captures run one at a time.** Recording at 1920×1080 is slow here (about seven frames a second), and six copies of the game recording at once brought Rob's machine down (November 2026). So `tests/trailer_run.gd`, the bot (`tests/bot.gd`) paced for the camera, only takes its time over what the trailer cuts to: its `PAGES` (the prologue's pages) and `WANT` (each job's lines of talk, posters and lesson cards). Everything else it hurries through. To cut to something new, add it there and capture that run again (`bash trailer/capture.sh j3 job=3`).
 

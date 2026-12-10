@@ -1,0 +1,247 @@
+/* Docker Who, standalone: a container port at three in the morning.
+   The deep blue of a shipping container, hi-vis amber, sodium light, rust,
+   and the green-black glass of a console, with the game's own faces from
+   who/assets/fonts (the build copies them to static/fonts): Audiowide for
+   headings, VT323 for code, Pixelify Sans for buttons. Body text stays in
+   Atkinson Hyperlegible. */
+
+@font-face { font-family: "Audiowide"; src: url("fonts/Audiowide.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "VT323"; src: url("fonts/VT323.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Pixelify Sans"; src: url("fonts/PixelifySans.ttf") format("truetype"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --wood: #0a1326;
+  --dusk: #14305c;
+  --night: #060b17;
+  --panel: #0f1f3d;
+  --line: #34568f;
+  --gold: #f5b021;
+  --sunset: #ffdb73;
+  --parchment: #f2f0e0;
+  --paper: #e9eef7;
+  --brick: #b84d24;
+  --teal: #336e85;
+  --dim: #a5b4cc;
+  --term: #080f14;
+  --glass-text: #d6ede6;
+  --gutter: 16px;
+  --display: "Audiowide", "Eurostile", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --mono: "VT323", ui-monospace, Consolas, monospace;
+  --button: "Pixelify Sans", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body.dw { margin: 0; color: var(--paper); font: 1.0625rem/1.6 var(--body);
+  background: linear-gradient(180deg, var(--dusk) 0, var(--night) 720px) var(--night); }
+.dw img { max-width: 100%; height: auto; display: block; }
+.dw a { color: var(--gold); }
+.dw a:hover { color: var(--parchment); }
+.dw :focus-visible { outline: 3px solid var(--parchment); outline-offset: 2px; }
+.dw h1, .dw h2, .dw h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; margin: 0 0 0.5em; }
+.dw h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); letter-spacing: 0.02em; color: var(--gold); }
+.dw h3 { font-size: 1.25rem; letter-spacing: 0.02em; color: var(--parchment); }
+.dw code { font-family: var(--mono); font-size: 1.25em; line-height: 1; color: var(--parchment); }
+
+.skip { position: absolute; left: -999px; top: 8px; background: var(--gold); color: var(--wood); padding: 8px 12px; z-index: 10; }
+.skip:focus { left: 8px; }
+
+/* The bar */
+.dw-bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 10px var(--gutter);
+  background: rgba(10, 19, 38, 0.94); border-bottom: 3px solid var(--gold); backdrop-filter: blur(6px); }
+.dw-brand { font: 400 1.2rem var(--display); letter-spacing: 0.04em; color: var(--parchment) !important; text-decoration: none; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dw-bar nav { display: flex; gap: 16px; margin-left: auto; overflow-x: auto; }
+.dw-bar nav a { color: var(--dim); text-decoration: none; white-space: nowrap; font-size: 0.95rem; }
+.dw-bar nav a:hover { color: var(--paper); }
+@media (max-width: 760px) { .dw-bar nav { display: none; } .dw-bar .dw-btn { margin-left: auto; } }
+
+/* Buttons: hi-vis amber */
+.dw-btn { display: inline-block; font: 600 1.25rem var(--button); color: var(--wood) !important; background: var(--gold);
+  text-decoration: none; padding: 11px 22px; border: 2px solid var(--parchment); box-shadow: 0 4px 0 #8f5f08; }
+.dw-btn:hover { background: var(--parchment); }
+.dw-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #8f5f08; }
+.dw-btn-small { padding: 4px 14px; font-size: 1rem; box-shadow: none; white-space: nowrap; }
+.dw-more { margin-left: 18px; font: 400 1.05rem var(--display); letter-spacing: 0.03em; white-space: nowrap; }
+
+/* The hero */
+.dw-hero { max-width: 1100px; margin: 0 auto; padding: clamp(32px, 6vw, 72px) var(--gutter) 24px;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(20px, 4vw, 48px); align-items: center; }
+.dw-kicker { font: 700 0.8rem/1 var(--body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--sunset); margin: 0 0 16px; }
+.dw-hero h1 { font-size: clamp(2.6rem, 8vw, 4.6rem); letter-spacing: 0; color: var(--gold); margin-bottom: 0.3em; text-shadow: 0 4px 0 var(--night); }
+.dw-hero h1 span { color: var(--parchment); }
+.dw-lede { font-size: clamp(1.1rem, 2.2vw, 1.25rem); margin: 0 0 24px; }
+.dw-actions { margin: 0 0 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 0; }
+.dw-fine { color: var(--dim); font-size: 0.9rem; margin: 0; }
+.dw-shot { border: 3px solid var(--line); width: 100%; image-rendering: pixelated; }
+
+/* The trailer (static/trailer.js): its thumbnail until clicked, then the player */
+.dw .trailer { position: relative; display: block; margin: 20px 0 12px; aspect-ratio: 16 / 9; border: 3px solid var(--line); background: var(--night); }
+.dw .trailer img, .dw .trailer iframe { display: block; width: 100%; height: 100%; border: 0; image-rendering: pixelated; }
+.dw .trailer-play { position: absolute; left: 50%; top: 50%; width: 88px; height: 62px; transform: translate(-50%, -50%); background: var(--gold); box-shadow: 0 5px 0 var(--brick); }
+.dw .trailer-play::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-35%, -50%); border-style: solid; border-width: 14px 0 14px 24px; border-color: transparent transparent transparent var(--night); }
+.dw .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.dw .trailer:hover .trailer-play, .dw .trailer:focus-visible .trailer-play { background: var(--parchment); }
+@media (max-width: 860px) { .dw-hero { grid-template-columns: 1fr; } }
+
+/* Sections */
+.dw-section { max-width: 1100px; margin: 0 auto; padding: 44px var(--gutter); }
+.dw-section > p { max-width: 46em; }
+.dw-intro { color: var(--dim); }
+.dw-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
+@media (max-width: 860px) { .dw-pair { grid-template-columns: 1fr; } }
+
+/* The example scene: the dock, the console, the cards */
+.dw-scene { margin: 28px 0 0; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4fr); gap: 12px; }
+.dw-scene > div { min-width: 0; border: 3px solid var(--line); }
+.dw-scene h3 { font: 600 0.8rem/1 var(--button); letter-spacing: 0.08em; text-transform: uppercase; margin: 0; padding: 7px 10px; color: var(--parchment); }
+.dw-scene pre { margin: 0; padding: 10px 12px; font: 1.35rem/1.15 var(--mono); overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dw-dock { background: var(--dusk); color: var(--paper); }
+.dw-dock h3 { background: var(--teal); }
+.dw-dock ul { list-style: none; margin: 0; padding: 10px 12px; }
+.dw-dock li { margin-bottom: 8px; }
+.dw-dock li b { font: 1.5rem/1 var(--mono); color: var(--parchment); display: block; }
+.dw-dock li b::before { content: ""; display: inline-block; width: 0.55em; height: 0.5em; margin-right: 0.35em; background: #7aeb99; border: 2px solid var(--night); }
+.dw-dock li.dw-off b { color: var(--dim); }
+.dw-dock li.dw-off b::before { background: #5a6475; }
+.dw-dock li span { color: var(--sunset); font-size: 0.9rem; }
+.dw-wanted { margin: 0; padding: 8px 12px 10px; border-top: 2px solid var(--line); font-size: 0.9rem; background: rgba(0, 0, 0, 0.25); }
+.dw-wanted b { display: block; font: 600 0.75rem/1.6 var(--button); letter-spacing: 0.08em; color: var(--sunset); }
+.dw-console { background: var(--term); color: var(--glass-text); }
+.dw-console h3 { background: var(--panel); }
+.dw-table { grid-column: 1 / -1; border: 0 !important; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.dw-chip { font: 1.5rem/1 var(--mono); padding: 6px 12px 6px 14px; background: var(--parchment); border: 2px solid var(--line);
+  border-left: 5px solid var(--teal); color: var(--wood); }
+.dw-chip-on { box-shadow: 0 0 0 3px var(--gold); }
+.dw-chip-v { border-left-color: #2457b3; }
+.dw-chip-f { border-left-color: var(--gold); }
+.dw-chip-t { border-left-color: var(--teal); }
+.dw-chip-c { border-left-color: var(--brick); }
+.dw-chip-l { border-left-color: #29804f; }
+.dw-caption { color: var(--dim); font-size: 0.92rem; margin: 12px 0 0; }
+@media (max-width: 760px) { .dw-scene { grid-template-columns: 1fr; } }
+/* A console's lines: the command, what went wrong, a cached step, a note */
+.dw-p { color: var(--sunset); }
+.dw-bad { color: #ff8f66; }
+.dw-cached { color: #7aeb99; }
+.dw-note { color: #6b8c8f; }
+
+
+/* The steps */
+.dw-steps { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.dw-steps li { background: var(--panel); border: 2px solid var(--line); padding: 16px; position: relative; }
+.dw-step { display: inline-grid; place-items: center; width: 2.2em; height: 2.2em; margin-bottom: 8px;
+  background: var(--gold); color: var(--wood); font: 400 1rem var(--display); }
+.dw-steps p { margin: 0; color: var(--dim); font-size: 0.98rem; }
+@media (max-width: 960px) { .dw-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .dw-steps { grid-template-columns: 1fr; } }
+
+/* The episodes: a screenshot each, and the manual's pages */
+.dw-episodes { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 28px; }
+.dw-episode { background: var(--panel); border: 2px solid var(--line); border-top: 6px solid var(--gold); padding: 20px; min-width: 0;
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 20px; align-items: start; }
+@media (max-width: 1020px) { .dw-episode { grid-template-columns: 1fr; } }
+.dw-num { font: 700 0.75rem/1 var(--body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--sunset); margin: 0 0 8px; }
+.dw-episode h3 { margin-bottom: 4px; font-size: 1.5rem; }
+.dw-lesson { margin: 0 0 14px; color: var(--dim); }
+.dw-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 12px; }
+.dw-card { margin: 0; background: var(--parchment); color: var(--wood); border: 1px solid #b9b7aa; min-width: 0; }
+.dw-card figcaption { font: 400 1rem var(--display); letter-spacing: 0.02em; color: var(--parchment); background: var(--dusk); padding: 7px 12px; }
+.dw-card code { color: var(--wood); }
+.dw-toks { list-style: none; margin: 0; padding: 10px 12px 0; }
+.dw-toks li { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; margin-bottom: 4px; }
+.dw-toks code { font-size: 1.4rem; white-space: nowrap; }
+.dw-toks li > span { font-size: 0.9rem; }
+.dw-demo { margin: 10px 12px 0; display: grid; gap: 6px; }
+.dw-demo pre { margin: 0; padding: 8px 10px; font: 1.3rem/1.2 var(--mono); overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: #dedccd; color: var(--wood); }
+.dw-demo pre b { color: #29804f; font-weight: 400; }
+.dw-logs { background: var(--term) !important; color: var(--glass-text) !important; }
+.dw-card > p { margin: 0; padding: 10px 12px 12px; font-size: 0.92rem; line-height: 1.5; }
+
+/* The cast */
+.dw-cast { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.dw-cast li { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; background: var(--panel); border: 2px solid var(--line); padding: 12px; }
+.dw-cast img { width: 96px; height: 96px; image-rendering: pixelated; background: var(--dusk); border: 2px solid var(--line); }
+.dw-cast b { font: 400 1.1rem var(--display); letter-spacing: 0.03em; color: var(--gold); }
+.dw-cast p { margin: 4px 0 0; color: var(--dim); font-size: 0.95rem; }
+
+/* The foot */
+.dw-foot { border-top: 3px solid var(--gold); margin-top: 32px; padding: 28px var(--gutter) 40px; text-align: center; color: var(--dim); font-size: 0.95rem; background: var(--wood); }
+.dw-foot p { max-width: 60em; margin: 0 auto 8px; }
+
+/* The page's playthings (fun.ts beside this file): stars over the top that lean with
+   a mouse, a container craned in wherever you click on nothing, and the quay
+   over the footer, with its stacks, a Pruner and Pid. All decoration, and still
+   for anybody who has asked for less motion. */
+.dwf-sky { position: absolute; top: 0; left: 0; right: 0; height: 760px; z-index: -1; overflow: hidden; pointer-events: none;
+  mask-image: linear-gradient(#000 55%, transparent), linear-gradient(#000, #000); mask-repeat: no-repeat;
+  mask-position: 0 0, var(--hole, 0 0); mask-size: 100% 100%, var(--hole-size, 0 0); mask-composite: subtract; }
+.dwf-sky i { position: absolute; inset: -40px; background-size: 400px 280px;
+  translate: calc(var(--lx, 0) * var(--d)) calc(var(--ly, 0) * var(--d) * 0.6); transition: translate 0.9s ease-out; }
+.dwf-sky .is-twinkle { animation: dwf-twinkle 3.4s ease-in-out infinite alternate paused; }
+.dwf-sky.is-live .is-twinkle { animation-play-state: running; }
+@keyframes dwf-twinkle { from { opacity: 1; } to { opacity: 0.25; } }
+
+.dwf-drop { position: fixed; width: 60px; height: 54px; translate: -50% -50%; animation: dwf-drop 3s both; }
+.dwf-drop::before { content: ""; position: absolute; left: -4px; right: -4px; top: -5px; height: 4px; background: #8fa3c4; }
+.dwf-drop::after { content: ""; position: absolute; left: 29px; bottom: calc(100% + 5px); width: 2px; height: calc(var(--y) + 120px); background: #8fa3c4; }
+.dwf-shut, .dwf-open { position: absolute; inset: 0; background: var(--shut); }
+.dwf-open { background: var(--open); opacity: 0; box-shadow: 0 0 26px 8px rgba(255, 219, 115, 0.35); animation: dwf-doors 3s step-end both; }
+.dwf-id { position: absolute; left: 50%; top: calc(100% + 8px); translate: -50% 0; padding: 1px 6px; white-space: nowrap;
+  font: 400 1.15rem/1.1 var(--mono); color: #7aeb99; background: var(--term); border: 1px solid var(--line); opacity: 0; animation: dwf-doors 3s step-end both; }
+@keyframes dwf-drop {
+  0% { transform: translateY(calc(-1 * var(--y) - 100px)); animation-timing-function: cubic-bezier(0.3, 0.6, 0.5, 1); }
+  22% { transform: translateY(0); animation-timing-function: ease-out; }
+  25% { transform: translateY(-4px); animation-timing-function: ease-in; }
+  28% { transform: translateY(0); }
+  76% { transform: translateY(0); animation-timing-function: ease-in; }
+  100% { transform: translateY(calc(-1 * var(--y) - 100px)); }
+}
+@keyframes dwf-doors { 0% { opacity: 0; } 32% { opacity: 1; } 72% { opacity: 0; } }
+.dwf-drop.is-still { animation: dwf-hold 1.8s step-end both; }
+.dwf-drop.is-still::before, .dwf-drop.is-still::after { display: none; }
+.dwf-drop.is-still .dwf-open, .dwf-drop.is-still .dwf-id { animation: none; opacity: 1; }
+@keyframes dwf-hold { 100% { opacity: 0; } }
+
+.dwf-quay { position: relative; height: 124px; margin-top: 32px; overflow: hidden;
+  background: linear-gradient(#1c2638, #1c2638) bottom / 100% 10px no-repeat; }
+.dwf-quay + .dw-foot { margin-top: 0; }
+.dwf-yard { position: relative; max-width: 1100px; height: 100%; margin: 0 auto; }
+.dwf-can { position: absolute; width: 80px; height: 32px; background-repeat: no-repeat; cursor: pointer;
+  transition: bottom 0.3s cubic-bezier(0.5, 0, 1, 1), filter 0.3s; }
+.dwf-can i { position: absolute; left: 7px; top: 7px; width: 6px; height: 6px; background: #7aeb99; box-shadow: 0 0 6px #7aeb99; }
+.dwf-can em { position: absolute; left: 16px; right: 14px; top: 7px; font: normal 1rem/1 var(--mono); color: rgba(242, 240, 224, 0.85);
+  text-align: center; overflow: hidden; white-space: nowrap; text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5); }
+.dwf-can.is-exited { filter: saturate(0.25) brightness(0.7); }
+.dwf-can.is-exited i { background: #5a6475; box-shadow: none; }
+.dwf-can.is-new { animation: dwf-lower 1s ease-out; }
+.dwf-can.is-new::before { content: ""; position: absolute; left: 39px; bottom: 100%; width: 2px; height: 160px; background: #8fa3c4; }
+.dwf-can.is-pruned { transition: scale 0.4s ease-in, opacity 0.4s ease-in; scale: 1 0; opacity: 0; transform-origin: bottom; }
+@keyframes dwf-lower { from { translate: 0 -160px; } }
+
+.dwf-pruner, .dwf-pid { position: absolute; left: 0; bottom: 4px; }
+.dwf-pruner { width: 64px; height: 56px; }
+.dwf-pruner > i { position: absolute; inset: 0; background: var(--pruner) 0 0 / 192px 56px no-repeat; }
+.dwf-pruner.is-driving > i { animation: dwf-roll 0.3s steps(2) infinite; }
+.dwf-pruner.is-snip > i { animation: none; background-position: -128px 0; }
+@keyframes dwf-roll { from { background-position: 0 0; } to { background-position: -128px 0; } }
+.dwf-pid { width: 44px; height: 34px; cursor: pointer; }
+.dwf-pid > i { position: absolute; inset: 0; background: var(--pid) 0 0 / 132px 34px no-repeat; }
+.dwf-pid.is-moving > i { animation: dwf-trot 0.28s steps(2) infinite; }
+@keyframes dwf-trot { from { background-position: -44px 0; } to { background-position: -132px 0; } }
+.dwf-yard b { position: absolute; bottom: calc(100% + 6px); left: 0; padding: 2px 7px; white-space: nowrap; pointer-events: none;
+  font: 400 1.2rem/1 var(--mono); color: var(--wood); background: var(--parchment); border: 2px solid var(--wood); opacity: 0; transition: opacity 0.15s; }
+.dwf-yard b.is-on { opacity: 1; }
+.dwf-yard b.is-right { left: auto; right: 0; }
+.dwf-pruner b { left: -10px; font: 400 1rem/1.2 var(--display); background: var(--gold); letter-spacing: 0.04em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dwf-sky i { transition: none; translate: none; }
+  .dwf-sky .is-twinkle { animation: none; }
+  .dwf-can { transition: none; }
+}
+
+/* Pixelify and VT323 draw "fi" and "fl" as one glyph that reads "A"; every `font:` shorthand resets the ligatures. */
+*, *::before, *::after { font-variant-ligatures: none !important; }

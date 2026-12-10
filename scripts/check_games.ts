@@ -10,10 +10,11 @@
 //     its rows in the root AGENTS.md and README.md
 //   - its checks, games/<game>/tests/check.sh (CI's `check (<game>)`)
 //   - its quiz, site/quiz/<game>.json
-//   - its page's stylesheet, playthings and pictures (all but Dunder Quest,
-//     whose page is the site's own): site/static/<game>.css,
-//     site/static/fun/<game>.ts and site/static/img/<game>/, with the
-//     portraits its home-page cameo names and its trailer's thumbnail
+//   - its page's code, site/pages/<game>/page.ts, and (for all but Dunder
+//     Quest, whose page is the site's own) its place in GAME_PAGES in
+//     site/build.ts, its stylesheet and playthings beside the page
+//     (style.css, fun.ts), and its pictures in site/static/img/<game>/, with
+//     the portraits its home-page cameo names and its trailer's thumbnail
 // Exits 1 and says what's missing.
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -33,7 +34,7 @@ const str = (value: unknown) => typeof value === "string" && value.length > 0;
 export function shapeProblems(json: any): string[] {
   const out: string[] = [];
   const need = (ok: boolean, field: string) => ok || out.push(`"${field}" is missing or the wrong type`);
-  for (const field of ["name", "short", "lang", "page", "play", "og", "tag", "kind", "shorts"]) need(str(json[field]), field);
+  for (const field of ["name", "short", "lang", "page", "play", "og", "ogAlt", "tag", "kind", "shorts"]) need(str(json[field]), field);
   need(HEX.test(json.accent ?? ""), "accent");
   need(HEX.test(json.ink ?? ""), "ink");
   need(Array.isArray(json.unit) && json.unit.length === 2 && json.unit.every(str), "unit");
@@ -48,7 +49,7 @@ export function shapeProblems(json: any): string[] {
   need(str(json.quiz?.slug) && /^[a-z]+$/.test(json.quiz.slug) && str(json.quiz?.name), "quiz");
   need(json.home && str(json.home.more) && str(json.home.hook) && typeof json.home.cameo === "object", "home");
   const trailer = json.trailer ?? {};
-  need(typeof trailer.youtube === "string" && ["thumb", "download", "playlist", "master"].every((k) => str(trailer[k])), "trailer");
+  need(typeof trailer.youtube === "string" && ["thumb", "thumbAlt", "download", "playlist", "master"].every((k) => str(trailer[k])), "trailer");
   const cert = json.certificate ?? {};
   need(["bg", "panel", "ink", "title", "muted", "accent", "seal", "sealInk"].every((k) => HEX.test(cert[k] ?? "")), "certificate");
   return out;
@@ -58,6 +59,7 @@ export function check(): string[] {
   const folders = readdirSync(join(ROOT, "games")).filter((name) => has(`games/${name}/project.godot`)).sort();
   const agents = read("AGENTS.md");
   const readme = read("README.md");
+  const build = read("site/build.ts");
   const slugs = new Map<string, string>();
 
   for (const game of folders) {
@@ -81,10 +83,13 @@ export function check(): string[] {
     if (slugs.has(slug)) say(game, `its quiz slug "${slug}" is ${slugs.get(slug)}'s too`);
     slugs.set(slug, game);
 
+    const page = `site/pages/${game}`;
+    if (!has(`${page}/page.ts`)) say(game, `no page, ${page}/page.ts`);
     if (game === "dunder-quest") continue; // its page is the site's own
     if (json.page !== `/${game}/` || json.play !== `/${game}/play/`) say(game, `its page should be /${game}/ and its game /${game}/play/`);
-    if (!has(`site/static/${game}.css`)) say(game, `no stylesheet, site/static/${game}.css`);
-    if (!has(`site/static/fun/${game}.ts`)) say(game, `no playthings, site/static/fun/${game}.ts`);
+    if (!new RegExp(`^  "?${game}"?: \\{ build: `, "m").test(build)) say(game, "its page isn't in GAME_PAGES in site/build.ts");
+    if (!has(`${page}/style.css`)) say(game, `no stylesheet, ${page}/style.css`);
+    if (!has(`${page}/fun.ts`)) say(game, `no playthings, ${page}/fun.ts`);
     const img = `site/static/img/${game}`;
     if (!has(img)) say(game, `no pictures, ${img}/`);
     const cameo = json.home?.cameo ?? {};

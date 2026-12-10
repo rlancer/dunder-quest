@@ -6,6 +6,7 @@
   "page": "/grid/",
   "play": "/grid/play/",
   "og": "grid.png",
+  "ogAlt": "Grid Designs: a half-built glass and timber house on a muddy English hillside under rain clouds, with scaffolding and a digger.",
   "unit": ["build", "builds"],
   "accent": "#e8822a",
   "ink": "#141b24",
@@ -35,6 +36,7 @@
   "trailer": {
     "youtube": "SMZ90m7wcv4",
     "thumb": "grid/trailer.png",
+    "thumbAlt": "Grid Designs trailer thumbnail: Hugh Lintel and Big Al either side of 'Learn CSS', over a floor plan laid out by a grid with the inspector's SIGNED OFF stamp, and display: grid",
     "download": "grid_thumbnail.png",
     "playlist": "Grid Designs",
     "master": "games/grid/trailer/out/grid_trailer_4k.mp4"

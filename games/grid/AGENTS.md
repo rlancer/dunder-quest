@@ -30,7 +30,7 @@ Never teach anything that isn't real CSS: `css/css.gd` is a layout engine in GDS
 
 Draw all text through `ui/fit.gd`, as in Just One More JOIN.
 
-The /grid/ page shows every piece to camera's room as real CSS on real `div`s, so the visitor's own browser lays them out (`gdLive` in `site/build.ts`, with a switch to take the rule off); keep the page's own CSS off those boxes' size (no border, padding or margin on them).
+The /grid/ page shows every piece to camera's room as real CSS on real `div`s, so the visitor's own browser lays them out (`gdLive` in `site/pages/grid/page.ts`, with a switch to take the rule off); keep the page's own CSS off those boxes' size (no border, padding or margin on them).
 
 Act I (five builds: `display: flex` and its direction and `order`; `justify-content`; `align-items`, `gap` and `align-self`; `flex-grow`, `flex` and `flex-wrap`; grid columns, rows, `fr` and spans) is built; Act II is designed only, in its README.
 

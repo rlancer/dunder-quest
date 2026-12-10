@@ -6,6 +6,7 @@
   "page": "/shell/",
   "play": "/shell/play/",
   "og": "shell.png",
+  "ogAlt": "Yes, Shell!: a small brick sandwich shop at night under the elevated train tracks, its window lit amber, with the city across the water.",
   "unit": ["shift", "shifts"],
   "accent": "#f59e2e",
   "ink": "#12161c",
@@ -35,6 +36,7 @@
   "trailer": {
     "youtube": "",
     "thumb": "shell/trailer.png",
+    "thumbAlt": "Yes, Shell! trailer thumbnail: Shell and the Chef either side of 'Learn the shell', over a terminal line that reads cut -d, -f2 flood.csv | sort | uniq -c | sort -rn | head -n 1, and its answer, 5 fries",
     "download": "shell_thumbnail.png",
     "playlist": "Yes, Shell!",
     "master": "games/shell/trailer/out/shell_trailer_4k.mp4"

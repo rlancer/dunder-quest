@@ -8,4 +8,4 @@ The 4K master and the YouTube thumbnail are primary. Steam is deferred, so keep 
 
 ## One YouTube channel for every game
 
-[@dunderquest](https://www.youtube.com/@dunderquest). Channel art, copy and each video's upload form live on /brand/youtube/ (`buildBrandYoutube` in `site/build.ts`). Link that channel, not any other.
+[@dunderquest](https://www.youtube.com/@dunderquest). Channel art, copy and each video's upload form live on /brand/youtube/ (`buildBrandYoutube` in `site/pages/brand/youtube.ts`). Link that channel, not any other.

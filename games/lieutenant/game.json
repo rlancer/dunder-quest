@@ -5,6 +5,7 @@
   "page": "/lieutenant/",
   "play": "/lieutenant/play/",
   "og": "lieutenant.png",
+  "ogAlt": "Just One More JOIN: the name in fat cream and orange letters over a Los Angeles street at night, a rumpled detective in a raincoat and his basset hound under a street lamp.",
   "unit": ["case", "cases"],
   "accent": "#f08033",
   "ink": "#211a20",
@@ -33,6 +34,7 @@
   "trailer": {
     "youtube": "ojUvSRr5Uq8",
     "thumb": "lieutenant/trailer.png",
+    "thumbAlt": "Just One More JOIN trailer thumbnail: the Lieutenant with a finger raised and Mrs. Harrow with her arms folded, under 'Learn SQL' and SELECT name FROM guests WHERE arrived > '21:00'",
     "download": "join_thumbnail.png",
     "playlist": "Just One More JOIN",
     "master": "games/lieutenant/trailer/out/join_trailer_4k.mp4"

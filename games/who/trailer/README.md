@@ -14,7 +14,7 @@ bash trailer/capture.sh                  # the bot's six runs at 1920x1080 -> tr
 python tools/make_trailer.py             # -> trailer/out/, and the thumbnail to site/static/img/who/trailer.png
 ```
 
-`make_trailer.py` prints the YouTube chapter times (`CHAPTER m:ss ...`) for the description (`DW_CHAPTERS` in `site/build.ts`). Quicker checks: `--stills` (contact sheet, one frame per shot, plus the shot list and where each voice line sits), `--at 12.5 30` (frames at those times), `--thumb`, `--audio-only`, `--no-4k`.
+`make_trailer.py` prints the YouTube chapter times (`CHAPTER m:ss ...`) for the description (`DW_CHAPTERS` in `site/pages/who/page.ts`). Quicker checks: `--stills` (contact sheet, one frame per shot, plus the shot list and where each voice line sits), `--at 12.5 30` (frames at those times), `--thumb`, `--audio-only`, `--no-4k`.
 
 **The captures run one at a time**, as `docs/playbooks/trailer.md` asks. Recording at 1920×1080 is slow (in a cloud session, under two frames a second), so `tests/trailer_run.gd`, the bot (`tests/bot.gd`) paced for the camera, only takes its time over what the trailer cuts to: its `PAGES` (the prologue's pages) and `WANT` (each episode's lines of talk, scenes and manual pages, and any command run wrong on purpose first; after a miss it rewinds, as a player would). Everything else it hurries through. To cut to something new, add it there and capture that run again (`bash trailer/capture.sh e3 episode=3`).
 

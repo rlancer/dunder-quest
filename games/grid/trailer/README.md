@@ -14,7 +14,7 @@ bash trailer/capture.sh                  # the bot's six runs at 1920x1080 -> tr
 python tools/make_trailer.py             # -> trailer/out/, and the thumbnail to site/static/img/grid/trailer.png
 ```
 
-`make_trailer.py` prints the YouTube chapter times (`CHAPTER m:ss ...`) for the description (`GD_CHAPTERS` in `site/build.ts`). Quicker checks: `--stills` (contact sheet, one frame per shot, plus the shot list and where each voice line sits), `--at 12.5 30` (frames at those times), `--thumb`, `--audio-only`, `--no-4k`.
+`make_trailer.py` prints the YouTube chapter times (`CHAPTER m:ss ...`) for the description (`GD_CHAPTERS` in `site/pages/grid/page.ts`). Quicker checks: `--stills` (contact sheet, one frame per shot, plus the shot list and where each voice line sits), `--at 12.5 30` (frames at those times), `--thumb`, `--audio-only`, `--no-4k`.
 
 **The captures run one at a time**, as `docs/playbooks/trailer.md` asks. Recording at 1920×1080 is slow (about a fifth of real time), so `tests/trailer_run.gd`, the bot (`tests/bot.gd`) paced for the camera, only takes its time over what the trailer cuts to: its `PAGES` (the prologue's pages) and `WANT` (each build's lines of talk, pieces to camera and rooms). A room's `steps` say what goes on the card, a chip at a time: a chip toggles on or off, `SIGN` signs it off (so a wrong card can be signed off first, on purpose, for the inspector's verdict), and `OVER` holds a card that's gone over budget. Everything else it hurries through. To cut to something new, add it there and capture that run again (`bash trailer/capture.sh e3 episode=3`).
 

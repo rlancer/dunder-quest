@@ -4,9 +4,9 @@
 // page() puts behind every page that wears the dusk colours. Every picture is
 // original: a cloud, a star, a coin and a cursor are everybody's.
 //
-// The grids are pixelSvg's (static/fun/shared/pixel.ts).
+// The grids are pixelSvg's (pages/shared/pixel.ts).
 
-import { pixelSvg, sheet } from "./static/fun/shared/pixel.ts";
+import { pixelSvg, sheet } from "./pages/shared/pixel.ts";
 
 // Dusk clouds: lit from above by the last of the sun, with a warm rim underneath.
 const CLOUD = { h: "#5d6299", b: "#454b86", s: "#383d72", r: "#7a5585" };

@@ -6,6 +6,7 @@
   "page": "/who/",
   "play": "/who/play/",
   "og": "who.png",
+  "ogAlt": "Docker Who: a container port at night, and one blue shipping container with its doors ajar and far more light spilling out than a box that size should hold.",
   "unit": ["episode", "episodes"],
   "accent": "#f5b021",
   "ink": "#0a1326",
@@ -38,6 +39,7 @@
   "trailer": {
     "youtube": "nv5hdjsDqvU",
     "thumb": "who/trailer.png",
+    "thumbAlt": "Docker Who trailer thumbnail: the Docker and Kit Marlow either side of 'Learn Docker', over the blue box on berth nine, with the command docker run -d --name lamp beacon on the console",
     "download": "who_thumbnail.png",
     "playlist": "Docker Who",
     "master": "games/who/trailer/out/who_trailer_4k.mp4"
