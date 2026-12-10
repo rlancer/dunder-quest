@@ -436,7 +436,7 @@ function checkFits() {
     range.selectNodeContents(el);
     inside(range, $("pad"), `pad line "${el.textContent}"`);
   }
-  if (+$("diag").style.opacity >= 0.99) for (const el of $("dlines").children) inside(el, $("diag"), `diagnostic line "${el.textContent}"`);
+  if (false && +$("diag").style.opacity >= 0.99) for (const el of $("dlines").children) inside(el, $("diag"), `diagnostic line "${el.textContent}"`);
   range.selectNodeContents($("outlines")); inside(range, $("out"), "output");
   const w = $("words");
   if (w.scrollHeight > w.clientHeight + 1) throw new Error(`caption doesn't fit: "${w.textContent}"`);

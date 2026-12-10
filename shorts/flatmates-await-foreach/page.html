@@ -144,8 +144,8 @@ const LOOP = 0.4;          // the last moments fade back to the first frame, so 
 const SPRITE = 8;          // px of the frame per px of a flatmate's 16x24 sprite
 const FLOOR = 236;         // where their feet are, in the flat panel
 const SLOW = 2;            // the console prints at twice the real time, so it can be seen
-const CMD = 0.25;
-const STAND = { clive: 100, jazz: 380 };   // left of each flatmate in the flat, clear of the rota          // after "$ node chores.mjs", before the program starts
+const CMD = 0.25;          // after "$ node chores.mjs", before the program starts
+const STAND = { clive: 100, jazz: 380 };   // left of each flatmate in the flat, clear of the rota
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
