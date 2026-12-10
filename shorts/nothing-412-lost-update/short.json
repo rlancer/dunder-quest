@@ -162,8 +162,8 @@
     },
     {
       "who": "dana",
-      "text": "Parcel 12. Version 2. We've both read it. Vernon's on his break.",
-      "say": "[sardonic] Parcel twelve. Version two. We've both read it. [beat] Vernon's on his break.",
+      "text": "Version 2. We both read it. Vernon's on his break.",
+      "say": "[sardonic] Version two. We both read it. [beat] Vernon's on his break.",
       "do": [
         {
           "at": 0.4,
@@ -273,11 +273,12 @@
     },
     {
       "who": "stu",
-      "text": "We both got 200. My write's just gone!",
-      "say": "[outraged] We both got two hundred. My write's just gone!",
+      "stage": true,
+      "text": "Two 200s, and my write's gone. That's a lost update.",
+      "say": "[outraged] Two two-hundreds, and my write's gone! [beat] [deadpan] That's a lost update.",
       "do": [
         {
-          "at": 0.6,
+          "at": 0.5,
           "kind": "hl",
           "panel": "record",
           "line": "{"
@@ -285,15 +286,9 @@
       ]
     },
     {
-      "who": "stu",
-      "stage": true,
-      "text": "Last write wins, and nobody's told. That's a lost update.",
-      "say": "[patient] Last write wins, and nobody's told. [beat] That's a lost update."
-    },
-    {
       "who": "vernon",
-      "text": "I'm back. Tell me which version you read. If-Match.",
-      "say": "[slow, smug] I'm back. [beat] Tell me which version you read. If-Match.",
+      "text": "I'm back. Which version did you read? If-Match.",
+      "say": "[slow, smug] I'm back. [beat] Which version did you read? If-Match.",
       "do": [
         {
           "at": 0.3,
@@ -451,11 +446,11 @@
     },
     {
       "who": "dana",
-      "text": "Version 3, Stu's name. If-Match: v3. Back to me anyway.",
-      "say": "[dry] Version three, Stu's name. [beat] If-Match: v three. [icy] Back to me anyway.",
+      "text": "Version 3. If-Match: v3. Back to me anyway.",
+      "say": "[dry] Version three. If-Match: v three. [icy] Back to me anyway.",
       "do": [
         {
-          "at": 1.4,
+          "at": 0.8,
           "kind": "slip",
           "who": "dana",
           "counter": "post",
@@ -508,8 +503,8 @@
     {
       "who": "stu",
       "stage": true,
-      "text": "No If-Match: last write wins. With it: 412, read again, then decide.",
-      "say": "No If-Match: last write wins. [beat] With it: four twelve, read again, [deadpan] then decide."
+      "text": "No If-Match: last write wins. With it: 412, then read again.",
+      "say": "No If-Match: last write wins. [beat] With it: four twelve, [deadpan] then read again."
     },
     {
       "who": "stu",

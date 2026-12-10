@@ -75,6 +75,7 @@
   .row .call { position: absolute; left: 22px; top: 4px; height: 66px; font-family: "VT323"; font-size: 66px; line-height: 66px; color: var(--cream); white-space: pre; }
   .row .call .s { color: var(--gold-light); }
   .row .call .m { color: #fff; }
+  .row .call .gf { color: var(--ink); background: var(--green-light); }
   .row .ans { position: absolute; left: 22px; top: 72px; height: 66px; display: flex; align-items: center; gap: 14px; white-space: pre; }
   .row .arrow { font-family: "Franklin"; font-weight: 800; font-size: 40px; color: var(--gold-light); }
   .row .out { font-family: "VT323"; font-size: 66px; line-height: 58px; padding: 0 10px; color: var(--ink); border: 4px solid #000; background: var(--cream); }
@@ -204,7 +205,8 @@ const answer = (out) => esc(out).replace(/-/g, '<span class="left">-</span>');
 const callHtml = (expr) => {
   const m = /^(\w+)\((.*)\)$/.exec(expr);
   const args = esc(m[2]).replace(/(&quot;|")[^"]*\1/g, (s) => `<span class="s">${s}</span>`);
-  return `poster.<span class="m">${m[1]}</span>(${args})`;
+  const flagged = args.replace(/^(\/[^/]+\/)g/, '$1<span class="gf">g</span>');
+  return `poster.<span class="m">${m[1]}</span>(${flagged})`;
 };
 
 function render(t) {

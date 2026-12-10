@@ -78,6 +78,8 @@
   .k { color: var(--kw); } .c { color: var(--call); } .n { color: var(--num); } .o { color: var(--js); } .s { color: var(--str); }
   /* VT323's < and > read as ( and ): those are drawn in Pixelify, which draws them as arrows. */
   .ang { font-family: "Pixelify"; font-weight: 700; font-size: 56px; }
+  /* VT323's capital O reads as zero (Object read "0bject"): a capital O gets Libre Franklin's round one. */
+  .oh { font-family: "Franklin"; font-weight: 700; font-size: 0.8em; }
   /* The edit just made: a block behind it, never a line under it. */
   .ed { background: #6a5a12; outline: 3px solid var(--js); border-radius: 4px; }
   .cursor { display: inline-block; width: 28px; height: 54px; background: var(--js); vertical-align: -8px; }
@@ -168,6 +170,8 @@ const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 // VT323's < and > read as ( and ): those are drawn in Pixelify.
 const ang = (html) => html.replace(/&lt;|&gt;/g, (x) => `<span class="ang">${x}</span>`);
+// A capital O outside the tags, in Libre Franklin.
+const oh = (html) => html.replace(/O(?![^<]*>)/g, '<span class="oh">O</span>');
 
 let TL = null, TYPES = [], RUNS = [], REAL = {}, FIRST = null, COLS = 0;
 
@@ -291,7 +295,7 @@ function codeHtml(text, hs, he, cursor) {
       const cur = cursor && he >= a && he <= b;
       html = colour(line.slice(0, s)) + (e > s ? `<span class="ed">${colour(line.slice(s, e))}</span>` : "") + (cur ? '<span class="cursor"></span>' : "") + colour(line.slice(e));
     } else html = colour(line);
-    rows.push(`<div class="line">${html}</div>`);
+    rows.push(`<div class="line">${oh(html)}</div>`);
     at = b + 1;
   }
   return rows.join("");
@@ -303,7 +307,7 @@ function consoleHtml(prog, answered) {
   const html = [`<div class="line cmd">$ node ${esc(prog.file)}</div>`];
   if (!answered) { html.push(`<div class="line"><span class="cursor"></span></div>`); return html.join(""); }
   for (const r of outRows(prog)) {
-    if (r.err) html.push(`<div class="line err">${ang(esc(r.text)).replace(/\b(constant|read only)\b/, '<span class="mark">$1</span>')}</div>`);
+    if (r.err) html.push(`<div class="line err">${oh(ang(esc(r.text))).replace(/\b(constant|read only)\b/, '<span class="mark">$1</span>')}</div>`);
     else html.push(`<div class="line">${esc(r.text).replace(/^(\d+)$/, '<span class="mark">$1</span>')}</div>`);
   }
   return html.join("");
@@ -326,7 +330,9 @@ function render(t) {
     const steps = from.length + to.length;
     const c = Math.floor(q * steps);
     const mid = c < from.length ? from.slice(0, from.length - c) : to.slice(0, c - from.length);
-    $("code").innerHTML = codeHtml(before + mid + after, before.length, before.length + mid.length, p < n);
+    // The edit stays marked until a different program runs.
+    const later = RUNS.some((r) => r.t > typed.t && r.t <= at && r.program !== typed.program);
+    $("code").innerHTML = later ? codeHtml(before + mid + after, -1, -1, false) : codeHtml(before + mid + after, before.length, before.length + mid.length, p < n);
     if (p >= n) program = typed.program;
   } else $("code").innerHTML = codeHtml(TL.short.programs[FIRST].code.join("\n"), -1, -1, false);
 
@@ -368,7 +374,7 @@ function render(t) {
   $("words").innerHTML = "<div>" + sentence.words.map((w, i) => {
     const state = i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "");
     const m = /^`([^`]+)`(.*)$/.exec(w.text);
-    return m ? `<span class="w code ${state}">${esc(m[1])}</span><span class="w ${state}">${esc(m[2])}</span>`
+    return m ? `<span class="w code ${state}">${oh(esc(m[1]))}</span><span class="w ${state}">${esc(m[2])}</span>`
              : `<span class="w ${state}">${esc(w.text)}</span>`;
   }).join(" ") + "</div>";
 

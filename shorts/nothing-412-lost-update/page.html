@@ -60,6 +60,7 @@
   .lines { padding: 8px 22px 10px; font-family: "VT323"; line-height: 48px; white-space: pre; }
   .lines .l { height: 48px; position: relative; }
   .lines .l > span { position: relative; }
+  .lines .o { font-family: "Righteous"; font-size: .74em; letter-spacing: .04em; }
   /* A mark is a block behind the text, never a line under it. */
   .lines .l .hi { position: absolute; left: -10px; top: 2px; bottom: 2px; background: var(--mustard-light); }
 
@@ -259,7 +260,9 @@ function render(t) {
     const b = TL.beats.find((x) => x.start <= a.t && a.t <= x.end + 0.01);
     if (b && at <= b.end + 0.3) marks[a.panel] = a.line;
   }
-  const lineHtml = (text, cls, hi) => `<div class="l">${hi ? `<div class="hi"${typeof hi === "string" ? ` style="${hi}"` : ""}></div>` : ""}<span class="${cls}">${esc(text) || " "}</span></div>`;
+  // VT323's capital O reads as a zero ("200 0K"): draw it in Righteous, whose O is round.
+  const roundO = (h) => h.replace(/O/g, '<span class="o">O</span>');
+  const lineHtml = (text, cls, hi) => `<div class="l">${hi ? `<div class="hi"${typeof hi === "string" ? ` style="${hi}"` : ""}></div>` : ""}<span class="${cls}">${roundO(esc(text)) || " "}</span></div>`;
 
   // The parcel on the counter: its ETag and its body.
   $("rechead").textContent = "ON THE COUNTER · " + SH.item;

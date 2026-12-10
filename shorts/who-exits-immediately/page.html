@@ -48,11 +48,11 @@
   .panel .head .note { font-family: "VT323"; font-size: 34px; line-height: 50px; }
 
   /* The box: crate as docker ps -a and docker inspect have it. */
-  #dock { left: 36px; top: 352px; width: 904px; height: 366px; background: rgba(10, 23, 51, .93); overflow: hidden; }
+  #dock { left: 36px; top: 352px; width: 904px; height: 316px; background: rgba(10, 23, 51, .93); overflow: hidden; }
   #dock .head { background: var(--navy-dark); color: var(--cream); }
   #dock .head .note { color: var(--navy-light); }
-  #yard { position: absolute; left: 0; top: 50px; width: 896px; height: 308px; }
-  .empty { position: absolute; left: 16px; top: 20px; width: 864px; height: 268px; border: 4px dashed rgba(92, 140, 209, .55);
+  #yard { position: absolute; left: 0; top: 50px; width: 896px; height: 258px; }
+  .empty { position: absolute; left: 16px; top: 20px; width: 864px; height: 218px; border: 4px dashed rgba(92, 140, 209, .55);
            color: var(--navy-light); font-size: 36px; font-weight: 600; display: grid; place-items: center; }
   .icon { position: absolute; left: 22px; top: 18px; width: 150px; height: 104px; border: 6px solid #05112a; background:
       repeating-linear-gradient(90deg, #2453a3 0 14px, #1a3c7a 14px 19px, #2d5fb3 19px 24px); }
@@ -63,12 +63,12 @@
   .chip { font-family: "VT323"; font-size: 44px; line-height: 40px; padding: 0 12px; border: 3px solid #000; white-space: nowrap; display: inline-block; }
   .chip.up { background: var(--green); color: var(--cream); }
   .chip.exited { background: #4a5563; color: var(--cream); }
-  .pidrow { position: absolute; left: 12px; top: 150px; width: 872px; height: 146px; border: 4px solid rgba(92, 140, 209, .35); border-radius: 6px; }
+  .pidrow { position: absolute; left: 12px; top: 134px; width: 872px; height: 114px; border: 4px solid rgba(92, 140, 209, .35); border-radius: 6px; }
   .pidrow.mark { border-color: var(--amber); background: rgba(245, 176, 33, .16); }
-  .pidrow img { position: absolute; left: 10px; top: 4px; width: 128px; height: 128px; }
-  .pidrow .lab { position: absolute; left: 156px; top: 12px; font-family: "Franklin"; font-weight: 800; font-size: 34px; line-height: 44px; color: var(--navy-light); white-space: nowrap; }
+  .pidrow img { position: absolute; left: 10px; top: 2px; width: 104px; height: 104px; }
+  .pidrow .lab { position: absolute; left: 136px; top: 2px; font-family: "Franklin"; font-weight: 800; font-size: 34px; line-height: 44px; color: var(--navy-light); white-space: nowrap; }
   .pidrow .lab .c { font-family: "VT323"; font-weight: 400; font-size: 46px; color: var(--cream); }
-  .pidrow .proc { position: absolute; left: 156px; top: 66px; display: flex; gap: 16px; align-items: center; white-space: nowrap; }
+  .pidrow .proc { position: absolute; left: 136px; top: 52px; display: flex; gap: 16px; align-items: center; white-space: nowrap; }
   .proc .chip.cmd { background: var(--amber); color: var(--ink); font-size: 50px; line-height: 46px; }
   .proc .chip.cmd.off { background: #8a8f99; color: var(--ink); }
   .proc .state { font-family: "Franklin"; font-weight: 800; font-size: 36px; line-height: 46px; }
@@ -76,20 +76,20 @@
   .proc .state.dead { color: var(--rust-light); }
 
   /* The console: what real Docker printed. */
-  #console { left: 36px; top: 832px; width: 904px; height: 512px; background: var(--glass); }
+  #console { left: 36px; top: 770px; width: 904px; height: 610px; background: var(--glass); }
   #console .head { background: var(--steel); color: var(--cream); }
   #console .head .note { font-family: "Franklin"; font-weight: 600; font-size: 22px; color: var(--steel-light); }
   #console .head .note .c { font-family: "VT323"; font-size: 30px; color: var(--cream); }
   #screen { position: absolute; left: 0; right: 0; top: 54px; bottom: 0; overflow: hidden; }
-  #lines { position: absolute; left: 20px; right: 16px; bottom: 12px; font-family: "VT323"; font-size: 45px; line-height: 42px;
+  #lines { position: absolute; left: 20px; right: 16px; bottom: 12px; font-family: "VT323"; font-size: 56px; line-height: 52px;
            color: var(--glass-text); white-space: pre-wrap; }
   #lines .p { color: var(--amber); }
   #lines .err { color: var(--rust-light); }
   #lines .out { color: var(--green-light); }
-  #lines .id { color: var(--glass-dim); font-size: 27px; }
-  #lines .cur { display: inline-block; width: 20px; height: 38px; background: var(--glass-text); vertical-align: -6px; }
+  #lines .id { color: var(--glass-dim); font-size: 30px; }
+  #lines .cur { display: inline-block; width: 24px; height: 46px; background: var(--glass-text); vertical-align: -6px; }
 
-  #stamp { position: absolute; left: 488px; top: 775px; font-family: "Franklin"; font-weight: 900; font-size: 56px; line-height: 60px; padding: 2px 26px;
+  #stamp { position: absolute; left: 488px; top: 719px; font-family: "Franklin"; font-weight: 900; font-size: 56px; line-height: 60px; padding: 2px 26px;
            border: 9px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(250, 247, 230, .96); }
   #stamp.ok { color: var(--green); border-color: var(--green); }
   #stamp.bad { color: var(--rust); border-color: var(--rust); }
