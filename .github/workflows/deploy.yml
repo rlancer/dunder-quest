@@ -217,6 +217,11 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
 
+      # GitHub's API has passing outages (a 502 from its GraphQL endpoint
+      # failed PR #164's deploy after the deploy itself had worked), so the
+      # comment is tried again after 5, 15 and 45 s, as scripts/ci_checks.ts
+      # does, and fails the job only if every try fails: a link that never
+      # posts should still show.
       - name: Link the dev deploy on the PR
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         env:
@@ -224,7 +229,18 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          gh pr comment "$PR" --edit-last --create-if-none --body "Deployed \`${HEAD_SHA::7}\` to **https://dev.dunderquest.com/**. It's one dev site for every PR, so a later push to another PR replaces it."
+          body="Deployed \`${HEAD_SHA::7}\` to **https://dev.dunderquest.com/**. It's one dev site for every PR, so a later push to another PR replaces it."
+          for wait in 5 15 45 0; do
+            if gh pr comment "$PR" --edit-last --create-if-none --body "$body"; then
+              exit 0
+            fi
+            if [ "$wait" -eq 0 ]; then
+              echo "::error::Couldn't comment the dev link on PR #$PR after 4 tries."
+              exit 1
+            fi
+            echo "Commenting failed; trying again in $wait s."
+            sleep "$wait"
+          done
 
       # What a merge would deploy, built for production and not sent.
       - name: Check the build
