@@ -4,44 +4,20 @@
   "topic": "HTTP and REST",
   "tool": "http",
   "lang": "JavaScript",
-  "host": {
-    "name": "Kasimir",
-    "img": "nothing/cast_kasimir.png"
-  },
-  "blurb": "You want broth? First you answer ten questions about HTTP. Every one is a real request to a real counter. Step to the left.",
+  "host": { "name": "Kasimir", "img": "nothing/cast_kasimir.png" },
+  "blurb": "You want broth? First you answer ten questions about HTTP. Every one is a real request to a real counter. Order fast, no chit-chat.",
   "setup": "const menu = JSON.stringify([\"lentil\", \"split pea\", \"mulligatawny\"]);\nconst etag = '\"v1\"';\nconst server = Bun.serve({\n  port: 0,\n  fetch(req) {\n    const path = new URL(req.url).pathname;\n    const json = { \"Content-Type\": \"application/json\", ETag: etag };\n    if (path === \"/menu\" && req.method === \"DELETE\") {\n      const auth = req.headers.get(\"Authorization\");\n      if (!auth) return new Response(null, { status: 401, headers: { \"WWW-Authenticate\": \"Bearer\" } });\n      if (auth !== \"Bearer kasimir\") return new Response(null, { status: 403 });\n      return new Response(null, { status: 204 });\n    }\n    if (path === \"/menu\") {\n      if (req.headers.get(\"If-None-Match\") === etag) return new Response(null, { status: 304, headers: { ETag: etag } });\n      return new Response(menu, { headers: json });\n    }\n    if (path === \"/old-menu\") return new Response(null, { status: 301, headers: { Location: \"/menu\" } });\n    if (path === \"/kitchen\") return new Response(\"The pot boiled over.\", { status: 500 });\n    if (path === \"/orders\" && req.method === \"POST\") return new Response(null, { status: 303, headers: { Location: \"/receipt\" } });\n    if (path === \"/orders/7\" && req.method === \"DELETE\") return new Response(null, { status: 204 });\n    if (path === \"/receipt\") return new Response(req.method);\n    return new Response(\"Next!\", { status: 404 });\n  },\n});\nconst broth = server.url.href;",
   "ranks": [
-    {
-      "min": 0,
-      "title": "No Broth for You",
-      "line": "Next! Five episodes of A Game About Nothing, then come back to the line."
-    },
-    {
-      "min": 4,
-      "title": "Back of the Line",
-      "line": "You know a 404 when you see one. The quiet traps are in the headers."
-    },
-    {
-      "min": 7,
-      "title": "Regular at the Counter",
-      "line": "Kasimir nearly smiled. Nearly. A bowl of lentil, small."
-    },
-    {
-      "min": 10,
-      "title": "Soup of the Day",
-      "line": "Ten out of ten. Kasimir gives you bread. He has never given anyone bread."
-    }
+    { "min": 0, "title": "Next!", "line": "Step aside. Five episodes of A Game About Nothing, then come back to the line." },
+    { "min": 4, "title": "Back of the Line", "line": "You know a 404 when you see one. The quiet traps are in the headers." },
+    { "min": 7, "title": "Regular at the Counter", "line": "Kasimir nearly smiled. Nearly. A bowl of lentil, small." },
+    { "min": 10, "title": "Soup of the Day", "line": "Ten out of ten. Kasimir gives you bread. He has never given anyone bread." }
   ],
   "questions": [
     {
       "ask": "The broth counter has no lobster today. What does this print?",
       "code": "const res = await fetch(broth + \"lobster\");\nconsole.log(res.status, res.statusText);",
-      "choices": [
-        "200 OK",
-        "404 Not Found",
-        "410 Gone",
-        "500 Internal Server Error"
-      ],
+      "choices": ["200 OK", "404 Not Found", "410 Gone", "500 Internal Server Error"],
       "answer": 1,
       "why": "There's no such broth here, so it's 404 Not Found: the path names nothing. The number is for programs, the reason phrase after it is for people.",
       "run": {}
@@ -49,12 +25,7 @@
     {
       "ask": "The pot has boiled over, and the kitchen answers 500. What does this print?",
       "code": "try {\n  const res = await fetch(broth + \"kitchen\");\n  console.log(\"answered\", res.status);\n} catch (e) {\n  console.log(\"threw\", e.name);\n}",
-      "choices": [
-        "answered 500",
-        "threw Error",
-        "threw TypeError",
-        "threw HTTPError"
-      ],
+      "choices": ["answered 500", "threw Error", "threw TypeError", "threw HTTPError"],
       "answer": 0,
       "why": "fetch only throws when no answer comes back at all. A 404 or a 500 is still an answer, so check res.ok or res.status yourself.",
       "run": {}
@@ -62,11 +33,7 @@
     {
       "ask": "The counter sends the menu with Content-Type: application/json. What does this print?",
       "code": "const res = await fetch(broth + \"menu\");\nconsole.log(res.headers.get(\"CONTENT-TYPE\"));",
-      "choices": [
-        "null",
-        "undefined",
-        "application/json"
-      ],
+      "choices": ["null", "undefined", "application/json"],
       "answer": 2,
       "why": "Header names are case-insensitive in HTTP, so Content-Type, content-type and CONTENT-TYPE are one header. Their values aren't always.",
       "run": {}
@@ -74,12 +41,7 @@
     {
       "ask": "The menu has moved: the counter answers 301 Moved Permanently, with a Location of /menu. What does this print?",
       "code": "const res = await fetch(broth + \"old-menu\");\nconsole.log(res.status, res.redirected);",
-      "choices": [
-        "301 false",
-        "301 true",
-        "200 true",
-        "200 false"
-      ],
+      "choices": ["301 false", "301 true", "200 true", "200 false"],
       "answer": 2,
       "why": "fetch follows redirects by itself and hands you the last answer, so you see a 200. res.redirected and res.url tell you it took a detour.",
       "run": {}
@@ -87,12 +49,7 @@
     {
       "ask": "Lenny's token is real, but it only lets him read, and he tries to delete the menu. What does this print?",
       "code": "const res = await fetch(broth + \"menu\", {\n  method: \"DELETE\",\n  headers: { Authorization: \"Bearer lenny\" },\n});\nconsole.log(res.status, res.statusText);",
-      "choices": [
-        "401 Unauthorized",
-        "403 Forbidden",
-        "405 Method Not Allowed",
-        "404 Not Found"
-      ],
+      "choices": ["401 Unauthorized", "403 Forbidden", "405 Method Not Allowed", "404 Not Found"],
       "answer": 1,
       "why": "401 means \"I don't know who you are\": no token, or a bad one. 403 means \"I know exactly who you are, and no.\" Despite its name, 401 is about who you are.",
       "run": {}
@@ -100,11 +57,7 @@
     {
       "ask": "The counter's handler always returns the whole menu. What does this print?",
       "code": "const res = await fetch(broth + \"menu\", {\n  method: \"HEAD\",\n});\nconst text = await res.text();\nconsole.log(res.status, text.length);",
-      "choices": [
-        "200 0",
-        "200 39",
-        "405 0"
-      ],
+      "choices": ["200 0", "200 39", "405 0"],
       "answer": 0,
       "why": "HEAD asks for the headers a GET would get, and never the body. Content-Length still says how big the body would be, so you can check before you download.",
       "run": {}
@@ -112,41 +65,23 @@
     {
       "ask": "Lenny wants to send his order with a GET. What happens?",
       "code": "const res = await fetch(broth + \"orders\", {\n  method: \"GET\",\n  body: JSON.stringify({ broth: \"lentil\" }),\n});\nconsole.log(res.status);",
-      "choices": [
-        "It prints 200",
-        "It prints 400",
-        "It prints 405",
-        "fetch throws a TypeError"
-      ],
+      "choices": ["It prints 200", "It prints 400", "It prints 405", "fetch throws a TypeError"],
       "answer": 3,
       "why": "A body on a GET has no meaning in HTTP, and fetch refuses to send one: it throws before anything leaves. Data you're sending goes in a POST.",
-      "run": {
-        "out": "!TypeError"
-      }
+      "run": { "out": "!TypeError" }
     },
     {
       "ask": "Stu cancels order 7, and the counter answers 204 No Content. What happens?",
       "code": "const res = await fetch(broth + \"orders/7\", {\n  method: \"DELETE\",\n});\nconsole.log(await res.json());",
-      "choices": [
-        "It prints null",
-        "It prints {}",
-        "It throws a SyntaxError"
-      ],
+      "choices": ["It prints null", "It prints {}", "It throws a SyntaxError"],
       "answer": 2,
       "why": "204 means there's no body at all, and an empty string isn't JSON, so res.json() throws. Check the status before you parse.",
-      "run": {
-        "out": "!SyntaxError"
-      }
+      "run": { "out": "!SyntaxError" }
     },
     {
       "ask": "Stu already has the menu, and sends its ETag back. Nothing's changed, so the counter answers 304. What does this print?",
       "code": "const res = await fetch(broth + \"menu\", {\n  headers: { \"If-None-Match\": etag },\n});\nconsole.log(res.status, res.ok);",
-      "choices": [
-        "304 true",
-        "304 false",
-        "200 true",
-        "200 false"
-      ],
+      "choices": ["304 true", "304 false", "200 true", "200 false"],
       "answer": 1,
       "why": "304 Not Modified means \"the copy you have is still good\", with no body. res.ok is true only for 200 to 299, so a 304 is not ok, though nothing went wrong.",
       "run": {}
@@ -154,12 +89,7 @@
     {
       "ask": "A POST to /orders is answered 303 See Other, with a Location of /receipt, and /receipt says which method it was asked with. What does this print?",
       "code": "const res = await fetch(broth + \"orders\", {\n  method: \"POST\",\n  body: \"lentil\",\n});\nconsole.log(res.status, await res.text());",
-      "choices": [
-        "303 POST",
-        "200 POST",
-        "303 GET",
-        "200 GET"
-      ],
+      "choices": ["303 POST", "200 POST", "303 GET", "200 GET"],
       "answer": 3,
       "why": "303 says \"go and GET the answer over there\", so fetch follows it with a GET and no body. That's how a POST hands you a receipt without ordering twice. 307 would keep the POST.",
       "run": {}

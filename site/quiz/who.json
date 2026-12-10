@@ -1,0 +1,97 @@
+{
+  "game": "who",
+  "title": "The Docker quiz",
+  "topic": "Docker",
+  "tool": "docker",
+  "lang": "sh",
+  "host": { "name": "The Docker", "img": "who/cast_docker.png" },
+  "blurb": "Ten questions, a real Docker on board, and an empty dock for every one. Don't touch that lever. Or that one. Right, off we go!",
+  "ranks": [
+    { "min": 0, "title": "Lost in the Hold", "line": "The Crate's hold goes on for miles, and you've wandered off in it. Five episodes of Docker Who will bring you back." },
+    { "min": 4, "title": "Night Clerk", "line": "You can tell a running container from a stopped one. Kit started exactly there." },
+    { "min": 7, "title": "Companion", "line": "The Docker lets you steer the Crate. Mostly. Keep your hands off the build cache." },
+    { "min": 10, "title": "Last of the Uptime Lords", "line": "Ten out of ten. There are two of you now, and the Root is furious." }
+  ],
+  "questions": [
+    {
+      "ask": "How many containers does each list show?",
+      "code": "docker run busybox echo hello > /dev/null\necho $(docker ps -q | wc -l) $(docker ps -aq | wc -l)",
+      "choices": ["1 1", "0 1", "0 0", "1 0"],
+      "answer": 1,
+      "why": "A container that has finished is stopped, not gone. docker ps lists the running ones; docker ps -a lists them all, stopped ones too.",
+      "run": {}
+    },
+    {
+      "ask": "What does the last line print?",
+      "code": "docker run busybox true\ndocker run --rm busybox true\ndocker ps -aq | wc -l",
+      "choices": ["0", "1", "2"],
+      "answer": 1,
+      "why": "--rm tidies the container away the moment it stops. Without it, every finished run stays on the dock until you docker rm it.",
+      "run": {}
+    },
+    {
+      "ask": "What does the last line print?",
+      "code": "docker run busybox sh -c 'exit 3'\necho $?",
+      "choices": ["0", "1", "3", "125"],
+      "answer": 2,
+      "why": "docker run hands back the exit code of the program inside, so a script can tell when it failed. Codes 125 to 127 are Docker's own: it couldn't run it at all.",
+      "run": {}
+    },
+    {
+      "ask": "The first pid has finished its job. What does the second run do?",
+      "code": "docker run --name pid busybox true\ndocker run --name pid busybox echo woof \\\n  2> /dev/null || echo taken",
+      "choices": ["Docker refuses: the name pid is taken", "It prints woof: the first pid has stopped", "It replaces the old pid, then prints woof"],
+      "answer": 0,
+      "why": "A name belongs to a container until it's removed, running or not. docker rm pid first, or run it with --rm so the name comes free when it stops.",
+      "run": { "out": "taken" }
+    },
+    {
+      "ask": "Three containers each put a jar in the pantry, and each is removed when it stops. What does the last line print?",
+      "code": "for jar in jam honey marmalade; do\n  docker run --rm -v pantry:/p busybox \\\n    touch /p/$jar\ndone\ndocker run --rm -v pantry:/p busybox ls /p | wc -l",
+      "choices": ["0", "1", "3"],
+      "answer": 2,
+      "why": "pantry is a named volume: it lives outside every container, and --rm doesn't touch it. That's where data goes that must outlive a container.",
+      "run": {}
+    },
+    {
+      "ask": "kit has done its one job and stopped. What happens?",
+      "code": "docker run --name kit busybox true\ndocker exec kit echo hi \\\n  2> /dev/null || echo refused",
+      "choices": ["Docker refuses: kit isn't running", "Docker starts kit again, and it prints hi", "It prints hi from a fresh copy of kit"],
+      "answer": 0,
+      "why": "docker exec runs a second program inside a container that's already running. A stopped one has nothing to run it in: docker start it first.",
+      "run": { "out": "refused" }
+    },
+    {
+      "ask": "What does the last line print?",
+      "code": "mug='echo tea >> /mug; wc -l < /mug'\na=$(docker run --name kit busybox sh -c \"$mug\")\nb=$(docker start -a kit)\ndocker rm kit > /dev/null\nc=$(docker run --name kit busybox sh -c \"$mug\")\necho $a $b $c",
+      "choices": ["1 1 1", "1 2 3", "1 1 2", "1 2 1"],
+      "answer": 3,
+      "why": "Starting a stopped container again keeps its files, so the mug gets a second line. Removing it throws them away, and a new kit starts from the image. Keep what matters in a volume.",
+      "run": {}
+    },
+    {
+      "ask": "What does this print?",
+      "code": "docker run -e TEA=builder busybox echo $TEA",
+      "choices": ["It prints an empty line", "It prints builder", "It prints $TEA"],
+      "answer": 0,
+      "why": "Your own shell swaps in $TEA before Docker sees the line, and on your side TEA isn't set. To read it inside the container, quote it: sh -c 'echo $TEA'.",
+      "run": { "out": "" }
+    },
+    {
+      "ask": "What does the last line print?",
+      "code": "cat > Dockerfile <<'EOF'\nFROM busybox\nENTRYPOINT [\"echo\", \"Hello,\"]\nCMD [\"Kit\"]\nEOF\ndocker build -q -t greet . > /dev/null\ndocker run greet Pid",
+      "choices": ["Hello, Kit", "Hello, Kit Pid", "Pid", "Hello, Pid"],
+      "answer": 3,
+      "why": "ENTRYPOINT is the program and stays put; CMD is only its default arguments. Anything after the image's name replaces CMD, so Pid takes Kit's place.",
+      "run": {}
+    },
+    {
+      "ask": "menu.txt changes between the two builds. How many steps does the second build take from the cache?",
+      "code": "cat > Dockerfile <<'EOF'\nFROM busybox\nRUN echo one > /one\nCOPY menu.txt /\nRUN echo two > /two\nEOF\necho tea > menu.txt\ndocker build -q . > /dev/null\necho coffee > menu.txt\ndocker build --progress=plain . 2>&1 | grep -c CACHED",
+      "choices": ["0", "1", "2", "3"],
+      "answer": 1,
+      "why": "Docker reuses each step until the first one whose input changed. The COPY sees a new menu.txt, so it and every step after it run again. Put what changes most near the bottom.",
+      "run": {}
+    }
+  ]
+}
