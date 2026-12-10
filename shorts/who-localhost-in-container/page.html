@@ -94,7 +94,7 @@
   #lines .gt { font-family: "Pixelify"; font-size: 36px; font-weight: 700; }
   #lines .cur { display: inline-block; width: 20px; height: 40px; background: var(--glass-text); vertical-align: -6px; }
 
-  #stamp { position: absolute; left: 488px; top: 794px; font-family: "Pixelify"; font-weight: 700; font-size: 66px; padding: 6px 28px;
+  #stamp { position: absolute; left: 488px; top: 880px; font-family: "Pixelify"; font-weight: 700; font-size: 66px; padding: 6px 28px;
            border: 10px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(250, 247, 230, .94); }
   #stamp.ok { color: var(--green); border-color: var(--green); }
   #stamp.bad { color: var(--rust); border-color: var(--rust); }
@@ -271,7 +271,7 @@ function drawDock(at) {
     svg += `<g style="opacity:${o}">${arrow(kind, ease((at - rmCmd.enter) / OUT), ok)}</g>`;
     if (done) {
       const label = rmCmd.s.err.length ? (/refused/i.test(rmCmd.s.err[0]) ? "✗ refused" : "✗ bad address") : "✓ " + rmCmd.s.out[0];
-      const pos = kind === "loopL" ? "left:470px; top:94px" : kind === "half" ? "left:458px; top:96px" : "left:340px; top:136px";
+      const pos = kind === "loopL" ? "left:340px; top:176px" : "left:340px; top:136px";
       html += `<div class="tag ${ok ? "ok" : "bad"}" style="${pos}; opacity:${o}">${esc(label)}</div>`;
     }
     const lbl = kind === "loopL" ? "localhost:8080" : `${rmCmd.s.to}:8080`;
@@ -311,6 +311,11 @@ function fits() {
   };
   for (const el of document.querySelectorAll("#yard .plate, #yard .note .path, #yard .note .text, #yard .chip, #yard .tag")) inside(el, $("yard"), "dock");
   for (const el of document.querySelectorAll("#yard .note .path, #yard .note .text")) inside(el, el.closest(".note"), "note");
+  // and no label in the dock may sit on a box.
+  for (const tag of document.querySelectorAll("#yard .tag")) for (const box of document.querySelectorAll("#yard .box, #pid")) {
+    const a = tag.getBoundingClientRect(), b = box.getBoundingClientRect();
+    if (a.width && b.width && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) bad.push(`label on a box: ${tag.textContent}`);
+  }
   if ($("lines").scrollWidth > $("lines").clientWidth + 1) bad.push("console line too wide");
   const w = $("words").firstElementChild;
   if (w && (w.scrollWidth > $("words").clientWidth + 1 || w.offsetHeight > $("words").clientHeight + 1)) bad.push("caption too big");
