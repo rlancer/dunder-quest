@@ -79,7 +79,7 @@
     },
     {
       "ask": "What does this print?",
-      "code": "const wanted = /slim/g;\nconsole.log(wanted.test(\"slim\"), wanted.test(\"slim\"));",
+      "code": "const wanted = /slim/g;\nconst a = wanted.test(\"slim\");\nconst b = wanted.test(\"slim\");\nconsole.log(a, b);",
       "choices": ["true true", "false false", "false true", "true false"],
       "answer": 3,
       "why": "A /g pattern remembers where its last match ended (lastIndex, here 4), and the next test starts there, past the end of \"slim\". Leave off /g when all you want is yes or no.",

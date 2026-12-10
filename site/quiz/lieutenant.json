@@ -4,7 +4,7 @@
   "topic": "SQL",
   "tool": "sqlite",
   "lang": "SQL",
-  "host": { "name": "Lieutenant Colonna", "img": "lieutenant/trailer.png" },
+  "host": { "name": "Lieutenant Colonna", "img": "lieutenant/cast_colonna.png" },
   "blurb": "Sorry to bother you. My wife says I ask too many questions, so I wrote them down: ten, all SQL, and Doris in Records reads back exactly what the database says.",
   "setup": "CREATE TABLE guests (name TEXT, room INTEGER, arrived TEXT);\nCREATE TABLE alibis (name TEXT, place TEXT);\nCREATE TABLE calls (caller TEXT, minutes INTEGER);\nCREATE TABLE keys (room INTEGER, holder TEXT);",
   "ranks": [
@@ -73,8 +73,8 @@
     {
       "ask": "Brandt's call has no length on record. What's the average?",
       "code": "INSERT INTO calls VALUES ('Voss', 10),\n  ('Brandt', NULL), ('Sloane', 20);\nSELECT AVG(minutes) FROM calls;",
-      "choices": ["10", "NULL", "15"],
-      "answer": 2,
+      "choices": ["10", "NULL", "30", "15"],
+      "answer": 3,
       "why": "AVG, SUM and COUNT(col) skip NULLs, so this is (10 + 20) / 2. If an unknown call should count as zero, say so: AVG(COALESCE(minutes, 0)) gives 10.",
       "run": {}
     },
