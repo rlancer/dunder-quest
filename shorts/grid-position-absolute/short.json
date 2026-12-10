@@ -7,7 +7,8 @@
     "description": "An element with position: absolute is placed against its containing block: the nearest ancestor that is positioned (any position but static). If nothing above it is positioned, top: 0; right: 0 puts it in the corner of the page, not the corner of its parent. Give the parent position: relative: with no offsets it doesn't move the parent at all, it just makes it the frame the child is measured from. Relative is the usual one.\n\n.lounge { position: relative; }\n.lamp { position: absolute; top: 0; right: 0; }\n\nEvery room in the game is laid out by a real browser: learn CSS layout by building houses at https://dunderquest.com/grid/ (free, in your browser, no sign-up).",
     "tags": ["position absolute not working", "position absolute relative to parent", "position: relative", "position: absolute", "css position absolute", "absolute positioning css", "containing block", "position absolute top right corner", "css positioning", "learn css", "web development", "Grid Designs", "Dunder Quest"],
     "playlists": ["Shorts", "Grid Designs"],
-    "video": ""
+    "video": "qhR96xwhJAk",
+    "published": "2026-12-10"
   },
   "lesson": [
     {"label": "Pin a child to its parent's corner", "code": [".lounge {", "  position: relative;", "}", ".lamp {", "  position: absolute;", "  top: 0;", "  right: 0;", "}"]}
