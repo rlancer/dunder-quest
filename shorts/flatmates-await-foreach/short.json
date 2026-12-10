@@ -192,15 +192,6 @@
       "say": "[smugly] Sorted, mate. I wrote a script. It awaits every chore.",
       "do": [
         {
-          "at": 0.3,
-          "kind": "type",
-          "who": "jazz",
-          "program": "trap",
-          "dur": 1.5,
-          "sfx": "run",
-          "sfxAt": 1.5
-        },
-        {
           "at": "end+0.1",
           "kind": "run",
           "who": "jazz",
@@ -208,7 +199,7 @@
           "sfx": "run"
         },
         {
-          "at": "end+0.45",
+          "at": "end+0.5",
           "stamp": "ALL DONE FIRST?!",
           "ok": true,
           "check": "doneFirst",
@@ -216,7 +207,7 @@
           "sfx": "buzz"
         }
       ],
-      "hold": 1.6
+      "hold": 1.9
     },
     {
       "who": "clive",
@@ -253,9 +244,7 @@
           "kind": "type",
           "who": "clive",
           "program": "forof",
-          "dur": 1.3,
-          "sfx": "run",
-          "sfxAt": 1.3
+          "dur": 1.3
         },
         {
           "at": "end+0.1",
@@ -265,7 +254,7 @@
           "sfx": "run"
         },
         {
-          "at": "end+1.4",
+          "at": "end+1.75",
           "stamp": "IN ORDER",
           "ok": true,
           "check": "inOrder",
@@ -273,7 +262,7 @@
           "sfx": "win"
         }
       ],
-      "hold": 2.4
+      "hold": 2.7
     },
     {
       "who": "jazz",
@@ -290,9 +279,7 @@
           "kind": "type",
           "who": "clive",
           "program": "all",
-          "dur": 1.3,
-          "sfx": "run",
-          "sfxAt": 1.3
+          "dur": 1.3
         },
         {
           "at": "end+0.1",
@@ -302,7 +289,7 @@
           "sfx": "run"
         },
         {
-          "at": "end+0.8",
+          "at": "end+1.1",
           "stamp": "ALL AT ONCE",
           "ok": true,
           "check": "allAtOnce",
@@ -310,7 +297,7 @@
           "sfx": "win"
         }
       ],
-      "hold": 1.8
+      "hold": 2.0
     },
     {
       "who": "clive",
@@ -319,8 +306,8 @@
     },
     {
       "who": "jazz",
-      "text": "Brilliant. So who's actually doing the dishes?",
-      "say": "[innocently] Brilliant. So who's actually doing the dishes?"
+      "text": "So who's actually doing the dishes?",
+      "say": "[innocently] So who's actually doing the dishes?"
     },
     {
       "who": "clive",
@@ -332,7 +319,7 @@
           "end": true
         }
       ],
-      "hold": 0.9
+      "hold": 0.7
     }
   ]
 }

@@ -1,0 +1,347 @@
+{
+  "title": "Rust E0382: borrow of moved value",
+  "game": "curb",
+  "url": "dunderquest.com/curb",
+  "youtube": {
+    "title": "Rust E0382: borrow of moved value. How to fix it #rust",
+    "description": "Rust's E0382 in under a minute: passing a String to a function moves it, so you can't use it again afterwards. Barry hands Gil a candle, then tries to re-gift the same candle to Lamont; Sharon explains.\n\nThe error:\nfn give(gift: String) {\n    println!(\"{gift} for Gil.\");\n}\n\nfn main() {\n    let gift = String::from(\"a candle\");\n    give(gift);\n    println!(\"{gift} for Lamont.\");\n}\nerror[E0382]: borrow of moved value: `gift`\n\nFix 1, lend it: give takes a string slice and you pass a reference:\nfn give(gift: &str) {\n    give(&gift);\n\nFix 2, if you really need two, clone it (rustc's own help says so):\n    give(gift.clone());\n\nEvery plan in the game is real Rust, checked by the real rustc: learn Rust one petty dispute at a time at https://dunderquest.com/curb/ (free, in your browser, no sign-up).",
+    "tags": [
+      "rust E0382",
+      "borrow of moved value",
+      "use of moved value",
+      "rust ownership",
+      "rust move semantics",
+      "rust borrow checker",
+      "rust references",
+      "rust clone",
+      "String vs &str",
+      "learn rust",
+      "rust tutorial",
+      "rustlang",
+      "Curb Your Oxidation",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Curb Your Oxidation"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "error[E0382]",
+      "code": [
+        "fn give(gift: String) {",
+        "    println!(\"{gift} for Gil.\");",
+        "}",
+        "",
+        "fn main() {",
+        "    let gift = String::from(\"a candle\");",
+        "    give(gift);",
+        "    println!(\"{gift} for Lamont.\");",
+        "}"
+      ]
+    },
+    {
+      "label": "Fix 1: lend it",
+      "code": [
+        "fn give(gift: &str) {",
+        "    println!(\"{gift} for Gil.\");",
+        "}",
+        "",
+        "fn main() {",
+        "    let gift = String::from(\"a candle\");",
+        "    give(&gift);",
+        "    println!(\"{gift} for Lamont.\");",
+        "}"
+      ]
+    },
+    {
+      "label": "Fix 2: clone it, if you really need two",
+      "code": [
+        "    give(gift.clone());"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.15,
+  "tagline": "Learn Rust, one petty dispute at a time. Free, in your browser.",
+  "background": "games/curb/assets/backgrounds/dinner.png",
+  "endBackground": "games/curb/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/curb/assets/audio/music_scene.ogg",
+    "gain_db": -22
+  },
+  "sfx": "games/curb/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/curb/assets/audio/bump.wav",
+    "type": "games/curb/assets/audio/bump.wav",
+    "move": "games/curb/assets/audio/bump.wav",
+    "applause": "games/curb/assets/audio/goal.wav",
+    "buzz": "games/curb/assets/audio/scratch.wav",
+    "sting": "games/curb/assets/audio/sting.wav",
+    "card": "games/curb/assets/audio/bump.wav"
+  },
+  "sfxGain": {
+    "type": -16,
+    "move": -12,
+    "stamp": -12,
+    "buzz": -6,
+    "applause": -9,
+    "sting": -7,
+    "card": -14
+  },
+  "hook": {
+    "small": "RUST ERROR E0382",
+    "big": [
+      "BORROW OF",
+      "MOVED VALUE"
+    ],
+    "rest": "you gave it away, then used it again"
+  },
+  "endCard": {
+    "name": [
+      "CURB YOUR",
+      "OXIDATION"
+    ],
+    "scenes": 10
+  },
+  "rust": {
+    "file": "gift.rs",
+    "preset": [0, 1, 2, 3, 4, 8],
+    "programs": {
+      "broken": {
+        "lines": [
+          "fn give(gift: String) {",
+          "    println!(\"{gift} for Gil.\");",
+          "}",
+          "",
+          "fn main() {",
+          "    let gift = String::from(\"a candle\");",
+          "    give(gift);",
+          "    println!(\"{gift} for Lamont.\");",
+          "}"
+        ],
+        "desc": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+        "code": "E0382",
+        "message": "borrow of moved value: `gift`",
+        "diagnostic": [
+          "error[E0382]: borrow of moved value: `gift`",
+          " --> gift.rs:8:16",
+          "  |",
+          "6 |     let gift = String::from(\"a candle\");",
+          "  |         ---- move occurs because `gift` has type `String`, which does not implement the `Copy` trait",
+          "7 |     give(gift);",
+          "  |          ---- value moved here",
+          "8 |     println!(\"{gift} for Lamont.\");",
+          "  |                ^^^^ value borrowed here after move"
+        ],
+        "trimmed": [
+          "note: consider changing this parameter type in function `give` to borrow instead if owning the value isn't necessary",
+          "help: consider cloning the value if the performance cost is acceptable"
+        ]
+      },
+      "lent": {
+        "lines": [
+          "fn give(gift: &str) {",
+          "    println!(\"{gift} for Gil.\");",
+          "}",
+          "",
+          "fn main() {",
+          "    let gift = String::from(\"a candle\");",
+          "    give(&gift);",
+          "    println!(\"{gift} for Lamont.\");",
+          "}"
+        ],
+        "desc": [0, 6],
+        "stdout": [
+          "a candle for Gil.",
+          "a candle for Lamont."
+        ]
+      },
+      "cloned": {
+        "lines": [
+          "fn give(gift: String) {",
+          "    println!(\"{gift} for Gil.\");",
+          "}",
+          "",
+          "fn main() {",
+          "    let gift = String::from(\"a candle\");",
+          "    give(gift.clone());",
+          "    println!(\"{gift} for Lamont.\");",
+          "}"
+        ],
+        "desc": [6],
+        "help": 6,
+        "stdout": [
+          "a candle for Gil.",
+          "a candle for Lamont."
+        ]
+      }
+    }
+  },
+  "cast": {
+    "barry": {
+      "name": "Barry Danvers",
+      "sprite": "games/curb/assets/sprites/barry.png",
+      "face": "games/curb/assets/sprites/barry_face.png",
+      "voice": "eric"
+    },
+    "sharon": {
+      "name": "Sharon Greene",
+      "sprite": "games/curb/assets/sprites/sharon.png",
+      "face": "games/curb/assets/sprites/sharon_face.png",
+      "voice": "jessica"
+    },
+    "gil": {
+      "name": "Gil Greene",
+      "sprite": "games/curb/assets/sprites/gil.png",
+      "face": "games/curb/assets/sprites/gil_face.png"
+    },
+    "lamont": {
+      "name": "Lamont",
+      "sprite": "games/curb/assets/sprites/lamont.png",
+      "face": "games/curb/assets/sprites/lamont_face.png"
+    }
+  },
+  "beats": [
+    {
+      "who": "barry",
+      "text": "A gift for Gil. A candle. Very thoughtful.",
+      "say": "[pleased with himself] A gift for Gil. A candle. Very thoughtful.",
+      "do": [
+        { "at": "end-0.9", "kind": "type", "line": 5, "sfx": "type" }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "Give gift. Now it's Gil's candle.",
+      "say": "Give, gift. [beat] Now it's Gil's candle.",
+      "do": [
+        { "at": "end-0.5", "kind": "type", "line": 6, "sfx": "type" }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "And Lamont gets the same candle. Nobody will know.",
+      "say": "[conspiratorially] And Lamont gets... the same candle. [whispering] Nobody will know.",
+      "do": [
+        { "at": "end-0.5", "kind": "type", "line": 7, "sfx": "type" },
+        { "at": "end+0.15", "kind": "rehearse", "line": 6 },
+        { "at": "end+0.45", "kind": "rehearse", "line": 7 },
+        { "at": "end+0.45", "kind": "candle", "n": 0, "to": "gil" },
+        { "at": "end+0.85", "kind": "rehearse", "line": 8 },
+        { "at": "end+1.15", "kind": "interrupt" },
+        { "at": "end+1.15", "stamp": "WON'T COMPILE", "ok": false, "check": "compiles" }
+      ],
+      "hold": 1.4
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "You GAVE it to Gil! It moved! It's HIS candle now!",
+      "say": "[shouting] You GAVE it to Gil! It MOVED! It's HIS candle now!"
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "Here: it's a String. Not Copy.",
+      "say": "[jabbing a finger] Here: it's a String. Not Copy.",
+      "do": [
+        { "at": 0, "kind": "point", "label": 0 }
+      ]
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "Here it moves into give.",
+      "say": "Here it MOVES, into give.",
+      "do": [
+        { "at": 0, "kind": "point", "label": 1 }
+      ]
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "And here you're RE-GIFTING it!",
+      "say": "And HERE you're RE-GIFTING it!",
+      "do": [
+        { "at": 0, "kind": "point", "label": 2 }
+      ]
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "So once it's given, it's gone.",
+      "say": "[slowly, suspicious] So once it's given... it's gone.",
+      "hold": 0.4
+    },
+    {
+      "who": "sharon",
+      "text": "Rust even tells you. Borrow it instead!",
+      "say": "[exasperated] Rust even TELLS you. Borrow it instead!",
+      "do": [
+        { "at": 0, "kind": "point", "label": 3 }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "sharon",
+      "text": "Lend it. &gift, and give takes a string slice.",
+      "say": "[firmly] LEND it. Ampersand gift... and give takes a string slice.",
+      "do": [
+        { "at": 0, "kind": "close" },
+        { "at": 0, "kind": "candle", "n": 0, "to": "barry" },
+        { "at": "end-0.9", "kind": "program", "name": "lent", "sfx": "move" }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "barry",
+      "text": "A candle for Gil. A candle for Lamont.",
+      "say": "[grudgingly] A candle for Gil. [beat] A candle for Lamont.",
+      "do": [
+        { "at": 0.1, "kind": "print", "line": 0 },
+        { "at": 0.1, "kind": "candle", "n": 0, "to": "gil" },
+        { "at": "end-0.7", "kind": "print", "line": 1 },
+        { "at": "end-0.7", "kind": "candle", "n": 0, "to": "lamont" },
+        { "at": "end+0.1", "stamp": "IT COMPILES", "ok": true, "check": "runs" }
+      ],
+      "hold": 1.1
+    },
+    {
+      "who": "sharon",
+      "text": "Or if you really need two, clone it.",
+      "say": "[sweetly] Or if you really need TWO... clone it.",
+      "do": [
+        { "at": 0, "kind": "candle", "n": 0, "to": "barry" },
+        { "at": "end-0.6", "kind": "program", "name": "cloned", "sfx": "move" },
+        { "at": "end-0.6", "kind": "candle", "n": 1, "to": "barry" },
+        { "at": "end+0.1", "kind": "print", "line": 0 },
+        { "at": "end+0.1", "kind": "candle", "n": 0, "to": "gil" },
+        { "at": "end+0.45", "kind": "print", "line": 1 },
+        { "at": "end+0.45", "kind": "candle", "n": 1, "to": "lamont" },
+        { "at": "end+0.75", "stamp": "STILL COMPILES", "ok": true, "check": "runs", "holds": true }
+      ],
+      "hold": 1.4
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "Two candles? Who buys two candles?",
+      "say": "[squinting, deadpan] Two candles? [beat] Who buys TWO candles?",
+      "do": [
+        { "at": "end+0.1", "kind": "freeze", "sfx": "sting", "sfxAt": 0.35 }
+      ],
+      "hold": 1.6
+    },
+    {
+      "who": "sharon",
+      "text": "Curb Your Oxidation. Ten scenes of real Rust. Free, in your browser.",
+      "do": [
+        { "at": 0, "end": true, "sfx": "card" }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

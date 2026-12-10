@@ -141,8 +141,8 @@
   "beats": [
     {
       "who": "lt",
-      "text": "Records? Every suspect with no alibi, please. Where alibi equals NULL.",
-      "say": "Records? Every suspect with no alibi, please. Where alibi equals null.",
+      "text": "Records? Every suspect with no alibi. Where alibi equals NULL.",
+      "say": "Records? Every suspect with no alibi. Where alibi equals null.",
       "do": [
         { "at": "end+0.05", "kind": "dial", "sfx": "dial" }
       ],
@@ -157,7 +157,7 @@
         { "at": 0, "kind": "print", "set": "trap", "sfx": "teletype" },
         { "at": "end+0.15", "stamp": "0 ROWS", "ok": false, "check": "foundThem" }
       ],
-      "hold": 1.0
+      "hold": 0.8
     },
     {
       "who": "voss",
@@ -184,8 +184,8 @@
     },
     {
       "who": "lt",
-      "text": "Is unknown equal to unknown? Who knows? So NULL = NULL is NULL. Not true.",
-      "say": "Is unknown equal to unknown? Who knows? [beat] So null equals null... is null. Not true.",
+      "text": "Is unknown equal to unknown? Who knows! So NULL = NULL is NULL. Not true.",
+      "say": "Is unknown equal to unknown? Who knows! So null equals null... is null. Not true.",
       "do": [
         { "at": "end-2.6", "kind": "query", "set": "nulleq", "sfx": "page" },
         { "at": "end-1.7", "kind": "print", "set": "nulleq", "sfx": "teletype" }
@@ -194,8 +194,8 @@
     },
     {
       "who": "lt",
-      "text": "WHERE keeps a row only if its test is true. So every row goes. And != NULL? Zero rows too.",
-      "say": "Where keeps a row only if its test is true. So every row goes. [beat] And not-equals null? Zero rows too.",
+      "text": "WHERE keeps a row only if its test is true. So every row goes. != NULL? Same.",
+      "say": "Where keeps a row only if its test is true. So every row goes. Not-equals null? Same.",
       "do": [
         { "at": 0, "kind": "query", "set": "trap" },
         { "at": 0, "kind": "print", "set": "all" },

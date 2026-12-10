@@ -2,15 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Short: how to center a div</title>
+<title>Short: flex item won't shrink? min-width: 0</title>
 <!--
   One frame of the Short, drawn by `render(t)` from the timeline that
-  shorts/render.ts works out (window.TL). The barn and the rug are real
-  elements, and the declarations on the stylesheet card are the only CSS
-  they get: what the frame shows is where Chrome put the rug. The page's own
-  scaffolding (where the barn sits on the plan, the scale) never touches the
-  rug's box: the barn is positioned absolutely, which also stops the rug's
-  top margin collapsing through it, and the scale is a transform.
+  shorts/render.ts works out (window.TL). The hall, the noticeboard and the
+  door are real elements, and the declarations on the stylesheet card are the
+  CSS that decides their layout: what the frame shows is where Chrome put
+  them, the file name cut (or not) by Chrome too. The page's own scaffolding
+  (where the hall sits on the plan, the scale, the board's font and the
+  wood and cork they're painted with) never changes a declaration on the
+  card; the hall is positioned absolutely and the scale is a transform.
 -->
 <style>
   @font-face { font-family: "Josefin"; src: url("../../games/grid/assets/fonts/JosefinSans.ttf"); font-weight: 100 900; }
@@ -20,9 +21,10 @@
     --ink: #141a26; --paper: #f5f2e8; --cream: #fdf8e6; --blue: #1c3d6e; --blue-dark: #0f1f3a;
     --blue-light: #85b3e6; --blue-pale: #d1e3f5; --slate: #383f4d; --concrete: #9e9e99;
     --orange: #f58020; --orange-light: #ffbd66; --green: #338c52; --green-light: #8ce099;
-    --red: #b83830; --red-light: #fa806b; --dim: #787f8c; --rug: #e2ad48;
+    --red: #b83830; --red-light: #fa806b; --dim: #787f8c; --cork: #c99a5b; --wood: #7a4a26;
   }
-  * { box-sizing: content-box; margin: 0; padding: 0; }
+  * { box-sizing: content-box; margin: 0; padding: 0;
+      font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
   body { position: relative; font-family: "Pixelify", sans-serif; color: var(--cream); }
   .layer { position: absolute; inset: 0; }
@@ -34,7 +36,7 @@
   #title { position: absolute; left: 0; right: 0; top: 96px; text-align: center; font-family: "Josefin"; font-weight: 700;
            text-shadow: 0 6px 0 rgba(0, 0, 0, .55); line-height: .95; }
   #title .small { font-size: 68px; color: var(--cream); letter-spacing: 2px; }
-  #title .big { font-size: 132px; color: var(--orange); letter-spacing: 1px; }
+  #title .big { font-size: 112px; color: var(--orange); letter-spacing: 1px; }
   #title .site { font-family: "Pixelify"; font-size: 30px; color: var(--orange-light); margin-top: 14px; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
 
   .panel { position: absolute; border: 4px solid var(--blue-dark); box-shadow: 0 10px 0 rgba(0, 0, 0, .45); }
@@ -43,15 +45,18 @@
   #plan .head { background: var(--blue-dark); color: var(--cream); }
   #plan .head .note { color: var(--blue-light); font-size: 24px; }
   #body { position: absolute; left: 0; top: 50px; width: 1000px; height: 460px; overflow: hidden; }
-  /* Scaled by a transform, so Chrome lays the barn out at its own size. */
+  /* Scaled by a transform, so Chrome lays the hall out at its own size. */
   #stage { position: absolute; left: 0; top: 0; width: 313px; height: 144px; transform-origin: 0 0; }
-  #barn { position: absolute; background-color: var(--blue-pale);
+  #hall { position: absolute; background-color: var(--blue-pale); line-height: 100px;
           background-image: linear-gradient(var(--blue-light) .4px, transparent .4px), linear-gradient(90deg, var(--blue-light) .4px, transparent .4px);
           background-size: 10px 10px; outline: 2.4px solid var(--concrete); }
-  #rug { width: 80px; height: 40px; background: var(--rug); box-shadow: inset 0 0 0 1.2px #8a5f1c;
-         font-family: "Pixelify"; font-size: 11px; color: var(--ink); display: grid; place-items: center; }
-  #drawing { position: absolute; width: 80px; height: 40px; outline: 1.4px dashed var(--red); outline-offset: -.7px; pointer-events: none; }
-  #barnlabel { position: absolute; font-size: 9px; color: var(--blue-light); }
+  /* The board and the door: paint only, no size. */
+  #board { background: var(--cork); box-shadow: inset 0 0 0 1.4px #6e4a1c; font-family: "Pixelify"; font-size: 12px; color: var(--ink); }
+  #door { background: linear-gradient(90deg, transparent 6px, #5a3418 6px, #5a3418 7px, transparent 7px),
+                      radial-gradient(circle at 12px 54px, #f2c14e 2.6px, transparent 3px), var(--wood);
+          box-shadow: inset 0 0 0 1.4px #3b220f; }
+  #halllabel { position: absolute; font-size: 9px; color: var(--blue-light); white-space: nowrap; }
+  #wall { position: absolute; width: 0; outline: 1.2px dashed var(--red-light); }
 
   #stamp { position: absolute; left: 540px; top: 858px; font-family: "Pixelify"; font-weight: 700; font-size: 70px; padding: 8px 30px;
            border: 10px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(253, 248, 230, .92); }
@@ -60,7 +65,7 @@
 
   #sheet { left: 36px; top: 902px; width: 884px; height: 452px; background: var(--paper); border-color: #6b2620; }
   #sheet .head { background: var(--red); color: var(--cream); }
-  #code { padding: 14px 28px; font-family: "VT323"; font-size: 52px; line-height: 47px; color: var(--ink); white-space: pre; }
+  #code { padding: 14px 28px; font-family: "VT323"; font-size: 54px; line-height: 47px; color: var(--ink); white-space: pre; }
   #code .dim { color: var(--dim); }
   #code .new { color: var(--green); }
   #code .gone { color: var(--red); text-decoration: line-through; text-decoration-thickness: 4px; }
@@ -93,15 +98,15 @@
   <img id="bg" class="pixel" alt="">
   <div id="shade" class="layer"></div>
 
-  <div id="title"><div class="small">HOW TO</div><div class="big">CENTER A DIV</div><div class="site"></div></div>
+  <div id="title"><div class="small">FLEX ITEM</div><div class="big">WON'T SHRINK?</div><div class="site"></div></div>
 
   <div id="plan" class="panel">
     <div class="head"><span>THE PLAN</span><span class="note">laid out live by a real browser</span></div>
     <div id="body">
       <div id="stage">
-        <div id="barn"><div id="rug">rug</div></div>
-        <div id="drawing"></div>
-        <div id="barnlabel"></div>
+        <div id="hall"><div id="board"></div><div id="door"></div></div>
+        <div id="wall"></div>
+        <div id="halllabel"></div>
       </div>
     </div>
   </div>
@@ -125,30 +130,37 @@
 <script>
 "use strict";
 const $ = (id) => document.getElementById(id);
-const SCALE = 3.2;           // css px of the barn -> px of the frame
-const FLIP = 0.38;           // how long the rug takes to slide to where Chrome now puts it
+const SCALE = 3.2;           // css px of the hall -> px of the frame
+const HALL_X = 6, HALL_Y = 22; // where the hall's left wall sits on the plan, in its own px
 const LOOP = 0.4;            // the last moments fade back to the first frame, so the Short loops
+const EPS = 1 / 32;          // Chrome lays boxes out in 64ths of a pixel
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
 const easeIO = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
 
-let TL = null;
+let TL = null, RULES = [];
 function setup(tl) {
   TL = tl;
+  // The rules in the order the card lists them: the room, the item, the others.
+  RULES = [{ sel: "." + tl.room.name, el: "hall", css: tl.room.css },
+           { sel: "." + tl.item.name, el: "board", css: tl.item.css },
+           ...(tl.short.others ?? []).map((o) => ({ sel: "." + o.name, el: o.name, css: o.css }))];
   $("stage").style.transform = `scale(${SCALE})`;
   $("bg").src = tl.background;
   $("endbg").src = tl.endBackground;
   $("title").querySelector(".site").textContent = tl.url;
   $("end").querySelector(".tag").textContent = tl.tagline;
   $("end").querySelector(".url").textContent = tl.url;
-  $("rug").textContent = tl.item.name;
-  return document.fonts.ready.then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
+  $("board").textContent = tl.item.text;
+  return Promise.all([document.fonts.load('12px "Pixelify"'), document.fonts.load('54px "VT323"'), document.fonts.load('700 50px "Josefin"')])
+    .then(() => document.fonts.ready)
+    .then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
 }
 
-// The stylesheet as it stands at time `at`: rule -> declarations, with when
+// The stylesheet as it stands at time `at`: selector -> declarations, with when
 // each went on (and came off, for the strike-through).
 function sheetAt(at) {
-  const rules = { ["." + TL.room.name]: TL.room.css.map((c) => ({ css: c, born: -1 })), ["." + TL.item.name]: TL.item.css.map((c) => ({ css: c, born: -1 })) };
+  const rules = Object.fromEntries(RULES.map((r) => [r.sel, r.css.map((c) => ({ css: c, born: -1 }))]));
   for (const a of TL.actions) {
     if (a.t > at) break;
     const list = rules[a.rule];
@@ -170,60 +182,50 @@ function sizeAt(at) {
   return { w, h };
 }
 
-// Lays the barn out with these rules and size, and says where Chrome put the rug.
-function layout(rules, size) {
-  const barn = $("barn"), rug = $("rug");
-  barn.style.cssText = `left:0;top:0;width:${size.w}px;height:${size.h}px;` + live(rules["." + TL.room.name]);
-  rug.style.cssText = `transform:none;` + live(rules["." + TL.item.name]);
-  const b = barn.getBoundingClientRect(), r = rug.getBoundingClientRect();
-  return { x: (r.left - b.left) / SCALE, y: (r.top - b.top) / SCALE };
-}
-
 function render(t) {
   const looping = t > TL.T - LOOP;
   const at = looping ? 0 : t;
   const rules = sheetAt(at);
   const size = looping ? { w: TL.room.w, h: TL.room.h } : sizeAt(at);
 
-  // Where the rug was before each recent change, slid towards where it is now.
-  let dx = 0, dy = 0;
-  if (!looping) {
-    for (const a of TL.actions) {
-      if (a.t > at || at - a.t >= FLIP || !["add", "drop", "swap"].includes(a.kind)) continue;
-      const before = layout(sheetAt(a.t - 1e-6), size), after = layout(sheetAt(a.t), size);
-      const k = 1 - ease((at - a.t) / FLIP);
-      dx += (before.x - after.x) * k; dy += (before.y - after.y) * k;
-    }
-  }
-  const pos = layout(rules, size);
-  const bodyW = 1000 / SCALE, bodyH = 460 / SCALE;
-  const left = (bodyW - size.w) / 2, top = (bodyH - size.h) / 2 + 3;
-  $("stage").style.transform = `scale(${SCALE})`;
-  $("barn").style.left = left + "px"; $("barn").style.top = top + "px";
-  $("rug").style.transform = `translate(${dx}px, ${dy}px)`;
-  const d = $("drawing").style;
-  d.left = left + (size.w - TL.item.w) / 2 + "px"; d.top = top + (size.h - TL.item.h) / 2 + "px";
-  const bl = $("barnlabel").style;
-  bl.left = left + "px"; bl.top = top - 13 + "px";
-  $("barnlabel").textContent = "." + TL.room.name;
+  // Lay the hall out with the card's rules, at this size.
+  $("hall").style.cssText = `left:${HALL_X}px;top:${HALL_Y}px;width:${size.w}px;height:${size.h}px;` + live(rules["." + TL.room.name]);
+  for (const r of RULES.slice(1)) $(r.el).style.cssText = live(rules[r.sel]);
+  const wall = $("wall").style;
+  wall.left = HALL_X + size.w + "px"; wall.top = HALL_Y - 8 + "px"; wall.height = size.h + 16 + "px";
+  const hl = $("halllabel"), hs = hl.style;
+  hs.left = HALL_X + "px"; hs.top = HALL_Y - 13 + "px";
+  hl.textContent = `.${TL.room.name}  ${Math.round(size.w)}px wide`;
 
-  // The stylesheet card.
+  // What Chrome did.
+  const box = (id) => { const r = $(id).getBoundingClientRect(); return { l: r.left / SCALE, r: r.right / SCALE, w: r.width / SCALE }; };
+  const hall = box("hall"), board = box("board"), door = box("door");
+  const range = document.createRange(); range.selectNodeContents($("board"));
+  const textRight = range.getBoundingClientRect().right / SCALE;
+  const cs = getComputedStyle($("board"));
+  const doorW = parseFloat((TL.short.others[0].css.find((c) => c.startsWith("width:")) || "width: 0").split(":")[1]);
+  const inside = board.r <= hall.r + EPS && door.r <= hall.r + EPS;
+  const doorWhole = Math.abs(door.w - doorW) <= EPS;
+  // The words spill when the text runs past the board and the board doesn't clip it.
+  const spills = textRight > board.r + EPS && cs.overflowX === "visible";
+  const cut = cs.overflowX !== "visible" && cs.textOverflow === "ellipsis";
+
+  // The stylesheet card: a rule with one declaration fits on one line.
   const lines = [];
   const decl = (d) => {
     const cls = d.died !== undefined ? "gone" : (d.born >= 0 && at - d.born < 2.2 ? "new" : (d.born < 0 ? "dim" : ""));
-    return `  <span class="${cls}">${d.css};</span>`;
+    return `<span class="${cls}">${d.css};</span>`;
   };
-  const block = (sel, list, w, h) => {
-    const shown = list.filter((d) => d.died === undefined || at - d.died < 0.45);
-    lines.push(`${sel} {  <span class="cmt">/* ${Math.round(w)} by ${Math.round(h)} */</span>`);
-    for (const d of shown) lines.push(decl(d));
-    lines.push("}");
-  };
-  block("." + TL.room.name, rules["." + TL.room.name], size.w, size.h);
-  const itemRules = rules["." + TL.item.name].filter((d) => d.died === undefined || at - d.died < 0.45);
-  if (itemRules.length) block("." + TL.item.name, itemRules, TL.item.w, TL.item.h);
-  else lines.push(`.${TL.item.name} {  <span class="cmt">/* ${TL.item.w} by ${TL.item.h} */</span> }`);
+  for (const r of RULES) {
+    const shown = rules[r.sel].filter((d) => d.died === undefined || at - d.died < 0.45);
+    if (shown.length <= 1) lines.push(`${r.sel} { ${shown.map(decl).join("")} }`);
+    else { lines.push(`${r.sel} {`); for (const d of shown) lines.push("  " + decl(d)); lines.push("}"); }
+  }
   $("code").innerHTML = lines.join("\n");
+  // The code must stay on its card.
+  const sheet = $("sheet").getBoundingClientRect(), code = $("code");
+  const cr = document.createRange(); cr.selectNodeContents(code); const ink = cr.getBoundingClientRect();
+  if (ink.right > sheet.right - 12 || ink.bottom > sheet.bottom - 8) throw new Error(`code leaves its card at ${t}: ${JSON.stringify(ink)}`);
 
   // Who's talking, and the words so far.
   let beat = TL.beats[0];
@@ -235,6 +237,8 @@ function render(t) {
   const said = sentence.words.filter((w) => w.start <= at).length;
   $("words").innerHTML = "<div>" + sentence.words.map((w, i) =>
     `<span class="w ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${w.text}</span>`).join(" ") + "</div>";
+  const words = $("words").getBoundingClientRect(), wd = $("words").firstChild.getBoundingClientRect();
+  if (wd.top < words.top - 1 || wd.bottom > words.bottom + 1 || wd.right > words.right + 1) throw new Error(`caption leaves its panel at ${t}: "${sentence.words.map((w) => w.text).join(" ")}"`);
 
   // The inspector's stamp.
   const st = $("stamp");
@@ -258,9 +262,9 @@ function render(t) {
   $("end").style.transform = `translateY(${(1 - e) * 60}px)`;
   if (looping) $("end").style.transform = "none";
 
-  // For the renderer's check that every claim the Short makes is true. Chrome lays
-  // boxes out in 64ths of a pixel, so "in the middle" is to within two of those.
-  return { size, rug: pos, centred: Math.abs(pos.x - (size.w - TL.item.w) / 2) <= 1 / 32 && Math.abs(pos.y - (size.h - TL.item.h) / 2) <= 1 / 32 };
+  // For the renderer's check that every claim the Short makes is true.
+  return { size, hall, board, door, textRight, inside, doorWhole, spills, cut,
+           fits: inside && doorWhole && !spills && cut };
 }
 </script>
 </body>

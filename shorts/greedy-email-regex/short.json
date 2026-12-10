@@ -4,7 +4,7 @@
   "url": "dunderquest.com/greedy",
   "youtube": {
     "title": "Email validation regex: why yours is too strict #regex #javascript",
-    "description": "A strict email regex turns away real addresses: plus signs, subdomains, apostrophes and long endings like .studio are all allowed. Check loosely, just to catch typos, then send a confirmation email: the only real proof an address works.\n\nToo strict:\n/^[a-zA-Z0-9._]+@[a-zA-Z]+\\.[a-zA-Z]{2,3}$/.test(\"reg+posters@example.com\")  // false\n/^[a-zA-Z0-9._]+@[a-zA-Z]+\\.[a-zA-Z]{2,3}$/.test(\"dot@mail.example.co.uk\")  // false\n/^[a-zA-Z0-9._]+@[a-zA-Z]+\\.[a-zA-Z]{2,3}$/.test(\"o'hobson@example.studio\")  // false\n\nLoose, a typo filter:\n/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(\"reg+posters@example.com\")  // true\n/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(\"reg exley@example.com\")  // false\n/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(\"dot@example.cm\")  // true, so send a confirmation email\n\nLearn regular expressions in a comic western, where every wanted poster is a real regex: https://dunderquest.com/greedy/ (free, in your browser, no sign-up).",
+    "description": "A strict email regex turns away real addresses: plus signs, subdomains, apostrophes and long endings like .studio are all allowed. Check loosely, just to catch typos, then send a confirmation email: the only real proof an address works.\n\nToo strict:\n/^[a-zA-Z0-9._]+@[a-zA-Z]+\\.[a-zA-Z]{2,3}$/.test(\"reg+posters@example.com\")  // false\n/^[a-zA-Z0-9._]+@[a-zA-Z]+\\.[a-zA-Z]{2,3}$/.test(\"dot@mail.example.co.uk\")  // false\n/^[a-zA-Z0-9._]+@[a-zA-Z]+\\.[a-zA-Z]{2,3}$/.test(\"o'hobson@example.ie\")  // false\n/^[a-zA-Z0-9._]+@[a-zA-Z]+\\.[a-zA-Z]{2,3}$/.test(\"hobson@example.studio\")  // false\n\nLoose, a typo filter:\n/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(\"reg+posters@example.com\")  // true\n/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(\"reg exley@example.com\")  // false\n/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(\"dot@example.cm\")  // true, so send a confirmation email\n\nLearn regular expressions in a comic western, where every wanted poster is a real regex: https://dunderquest.com/greedy/ (free, in your browser, no sign-up).",
     "tags": [
       "email validation regex",
       "regex for email",
@@ -31,7 +31,7 @@
       "label": "Too strict: turns away real addresses",
       "code": [
         "/^[a-zA-Z0-9._]+@[a-zA-Z]+\\.[a-zA-Z]{2,3}$/.test(\"reg+posters@example.com\")  // false",
-        "/^[a-zA-Z0-9._]+@[a-zA-Z]+\\.[a-zA-Z]{2,3}$/.test(\"o'hobson@example.studio\")  // false"
+        "/^[a-zA-Z0-9._]+@[a-zA-Z]+\\.[a-zA-Z]{2,3}$/.test(\"hobson@example.studio\")  // false"
       ]
     },
     {
@@ -92,14 +92,15 @@
         { "text": "reg.exley@example.com", "want": "catch" },
         { "text": "reg+posters@example.com", "want": "catch" },
         { "text": "dot@mail.example.co.uk", "want": "catch" },
-        { "text": "o'hobson@example.studio", "want": "catch" },
+        { "text": "o'hobson@example.ie", "want": "catch" },
+        { "text": "hobson@example.studio", "want": "catch" },
         { "text": "dot.starr@example", "want": "free" },
         { "text": "reg exley@example.com", "want": "free" },
         { "text": "dot@example.cm", "want": "unknown" }
       ]
     }
   },
-  "shows": {},
+  "shows": {"mail":{"^":[[0,""],[0,""],[0,""],[0,""],[0,""],[0,""],[0,""],[0,""]],"^[a-zA-Z0-9._]+":[[0,"reg.exley"],[0,"reg"],[0,"dot"],[0,"o"],[0,"hobson"],[0,"dot.starr"],[0,"reg"],[0,"dot"]],"^[a-zA-Z0-9._]+@":[[0,"reg.exley@"],null,[0,"dot@"],null,[0,"hobson@"],[0,"dot.starr@"],null,[0,"dot@"]],"^[a-zA-Z0-9._]+@[a-zA-Z]+":[[0,"reg.exley@example"],null,[0,"dot@mail"],null,[0,"hobson@example"],[0,"dot.starr@example"],null,[0,"dot@example"]],"^[a-zA-Z0-9._]+@[a-zA-Z]+\\.":[[0,"reg.exley@example."],null,[0,"dot@mail."],null,[0,"hobson@example."],null,null,[0,"dot@example."]],"^[a-zA-Z0-9._]+@[a-zA-Z]+\\.[a-zA-Z]{2,3}":[[0,"reg.exley@example.com"],null,[0,"dot@mail.exa"],null,[0,"hobson@example.stu"],null,null,[0,"dot@example.cm"]],"^[a-zA-Z0-9._]+@[a-zA-Z]+\\.[a-zA-Z]{2,3}$":[[0,"reg.exley@example.com"],null,null,null,null,null,null,[0,"dot@example.cm"]],"^[^\\s@]+@[a-zA-Z]+\\.[a-zA-Z]{2,3}$":[[0,"reg.exley@example.com"],[0,"reg+posters@example.com"],null,[0,"o'hobson@example.ie"],null,null,null,[0,"dot@example.cm"]],"^[^\\s@]+@[^\\s@]+\\.[a-zA-Z]{2,3}$":[[0,"reg.exley@example.com"],[0,"reg+posters@example.com"],[0,"dot@mail.example.co.uk"],[0,"o'hobson@example.ie"],null,null,null,[0,"dot@example.cm"]],"^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$":[[0,"reg.exley@example.com"],[0,"reg+posters@example.com"],[0,"dot@mail.example.co.uk"],[0,"o'hobson@example.ie"],[0,"hobson@example.studio"],null,null,[0,"dot@example.cm"]]}},
   "beats": [
     {
       "who": "sheriff",
@@ -127,7 +128,7 @@
       "text": "Dot, those are four real addresses. Plus signs, subdomains, apostrophes, long endings. All allowed.",
       "say": "[dry, patient] Dot. Those are four real addresses. Plus signs. Subdomains. Apostrophes. Long endings. [beat] All allowed.",
       "do": [
-        { "at": 0.8, "kind": "point", "rows": [1, 2, 3], "dur": 5.0, "sfx": "tip" }
+        { "at": 0.8, "kind": "point", "rows": [1, 2, 3, 4], "dur": 5.0, "sfx": "tip" }
       ]
     },
     {
@@ -147,7 +148,7 @@
       "text": "And dot at example dot C M? A typo for com. Your poster lets it right through.",
       "say": "[sweetly] And dot at example dot C M? [beat] A typo for com. [teasing] Your poster lets it right through.",
       "do": [
-        { "at": 0.2, "kind": "point", "rows": [6], "dur": 4.5, "sfx": "tip" },
+        { "at": 0.2, "kind": "point", "rows": [7], "dur": 4.5, "sfx": "tip" },
         { "at": "end+0.1", "stamp": "NO REGEX CAN TELL", "ok": true, "check": "fooled", "sfx": "buzz" }
       ],
       "hold": 1.2

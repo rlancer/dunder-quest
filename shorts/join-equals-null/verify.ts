@@ -70,7 +70,7 @@ const kept = test.rows.filter((r) => r[1] === 1).map((r) => r[0]);
 check(same(kept, names(got.trap.rows)), "the rows the page leaves unstruck aren't the rows the WHERE keeps");
 check(kept.length === 0, "not every row is struck");
 
-// "And != NULL? Zero rows too."
+// "!= NULL? Same."
 check(ask(D.also.notEquals.join("\n")).rows.length === 0, "WHERE alibi != NULL returns rows");
 check(D.also.notEquals.join("\n") === D.queries.trap.join("\n").replace(" = NULL", " != NULL"), "the != query isn't the trap with != ");
 
