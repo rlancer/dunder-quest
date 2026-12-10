@@ -1194,6 +1194,22 @@ a.short-player::before { content: ""; position: absolute; inset: 0; background: 
 .quiz-share-label { margin: 20px 0 0; font-weight: 700; }
 .quiz-over .quiz-qs { margin-top: 36px; }
 
+/* /learn/: a tile per topic, and on a topic's page its games. */
+.learn-topics { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+.learn-topics a {
+  display: grid; gap: 4px; height: 100%; padding: 16px 18px; text-decoration: none; color: var(--parchment);
+  background: var(--night); border: 2px solid var(--line); border-left: 6px solid var(--accent); transition: border-color 0.1s ease, transform 0.08s ease;
+}
+.learn-topics a:hover, .learn-topics a:focus-visible { border-color: var(--accent); transform: translateY(-2px); color: var(--parchment); }
+.learn-topics b { font: 600 1.35rem var(--display); }
+.learn-topics span { color: var(--ash); font-size: 0.95rem; }
+.learn .kicker a { color: var(--accent); }
+.learn-games { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 24px; }
+.learn-game { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; align-items: center; }
+.learn-game img { width: 100%; height: auto; display: block; border: 2px solid var(--accent); }
+.learn-game h3 a { color: var(--accent); }
+@media (max-width: 720px) { .learn-game { grid-template-columns: 1fr; } }
+
 .quiz-cards { list-style: none; padding: 0; margin: 32px 0 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
 .quiz-card a {
   display: flex; gap: 16px; align-items: center; height: 100%; padding: 14px; text-decoration: none; color: var(--parchment);

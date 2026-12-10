@@ -11,7 +11,7 @@
  *                            style.css (static/<game>.css) and its playthings,
  *                            fun.ts (static/fun/<game>.js). Dunder Quest's is
  *                            /dunder-quest/, with its lessons and guide.
- *   pages/blog.ts, quiz.ts, shorts.ts, social.ts, legal.ts, not-found.ts
+ *   pages/blog.ts, quiz.ts, shorts.ts, learn.ts, social.ts, legal.ts, not-found.ts
  *   pages/brand/             the brand kit, the trailers and the YouTube forms
  *   pages/shared/            what the playthings share (browser code)
  *
@@ -34,6 +34,7 @@ import { buildClub, buildClubConfirm, buildClubLeave, buildFeedback, buildLeader
 import { buildBlogFeed, buildBlogIndex, buildBlogPost, checkPostLinks, loadPosts } from "./pages/blog.ts";
 import { buildPrivacy, buildTerms } from "./pages/legal.ts";
 import { allShorts, buildShorts } from "./pages/shorts.ts";
+import { buildLearnIndex, buildLearnTopic, learnTopics } from "./pages/learn.ts";
 import { allQuizzes, buildQuiz, buildQuizIndex, buildQuizScore, quizIndexPng, quizPng, quizSlug } from "./pages/quiz.ts";
 import { buildBrand, buildBrandArt, buildBrandIdentity, buildBrandLaunch } from "./pages/brand/kit.ts";
 import { buildPrince, tagPrincePage } from "./pages/prince/page.ts";
@@ -170,6 +171,8 @@ async function main(): Promise<void> {
   mkdirSync(join(statics, "img", "shorts"), { recursive: true });
   for (const short of allShorts()) copyFileSync(join(ROOT, short.background), join(statics, "img", "shorts", `${short.name}.png`));
   write(join(out, "shorts", "index.html"), buildShorts(allShorts(), "../"));
+  write(join(out, "learn", "index.html"), buildLearnIndex(posts, "../"));
+  for (const key of learnTopics()) write(join(out, "learn", key, "index.html"), buildLearnTopic(key, posts, "../../"));
   const quizzes = allQuizzes();
   mkdirSync(join(statics, "img", "og", "quiz"), { recursive: true });
   writeFileSync(join(statics, "img", "og", "quiz", "index.png"), await quizIndexPng(quizzes));
