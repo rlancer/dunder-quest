@@ -14,6 +14,8 @@
   every line is sized to fit its panel by hand, and checked in the stills.
 -->
 <style>
+  /* No ligatures: Pixelify draws "fi" and "fl" as one glyph that reads as "A". */
+  * { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; }
   @font-face { font-family: "Caprasimo"; src: url("../../games/lieutenant/assets/fonts/Caprasimo.ttf"); }
   @font-face { font-family: "Pixelify"; src: url("../../games/lieutenant/assets/fonts/PixelifySans.ttf"); font-weight: 400 700; }
   @font-face { font-family: "VT323"; src: url("../../games/lieutenant/assets/fonts/VT323.ttf"); }
