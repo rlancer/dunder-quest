@@ -216,8 +216,8 @@
     },
     {
       "who": "clive",
-      "text": "forEach doesn't wait. It starts every callback, drops the promises, and walks off.",
-      "say": "[sighs] For each doesn't wait. It starts every callback, drops the promises, and walks off."
+      "text": "forEach doesn't wait. It drops every promise and walks off.",
+      "say": "[sighs] For each doesn't wait. It drops every promise and walks off."
     },
     {
       "who": "jazz",
