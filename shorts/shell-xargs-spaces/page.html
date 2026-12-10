@@ -19,7 +19,7 @@
   Captions are Libre Franklin (Pixelify misreads B, C and G), with code words
   on a VT323 chip. No ">" or "~" anywhere in the code, so VT323 draws all of it.
 
-  The stamp gets the empty bottom of the terminal to itself, and render(t)
+  The stamp gets the gap between the terminal and the talk to itself, and render(t)
   throws if it ever overlaps any text, or if any text leaves its panel or
   passes x = 940.
 -->
@@ -96,7 +96,7 @@
   .chipw .out.good { background: var(--green); }
 
   /* The terminal: what reached the screen. */
-  #term { left: 36px; top: 724px; width: 906px; height: 640px; background: var(--term); border-color: #000; }
+  #term { left: 36px; top: 724px; width: 906px; height: 400px; background: var(--term); border-color: #000; }
   #term .head { background: var(--steel); color: var(--cream); }
   #term .head .note { color: var(--green-light); }
   #screen { position: absolute; left: 0; right: 0; top: 46px; bottom: 0; padding: 14px 18px; font-family: "VT323"; font-size: 40px; line-height: 44px; color: var(--term-text); }
@@ -106,10 +106,10 @@
   #screen .cursor { display: inline-block; width: 16px; height: 36px; background: var(--term-text); vertical-align: -5px; }
   #screen .err { background: var(--red); color: #fff; }
   #screen .quiet { color: var(--term-dim); font-family: "Franklin"; font-weight: 600; font-size: 26px; }
-  #take { position: absolute; left: 50%; top: 330px; transform: translate(-50%, -50%) rotate(-4deg); font-family: "Bebas"; font-size: 96px;
+  #take { position: absolute; left: 50%; top: 250px; transform: translate(-50%, -50%) rotate(-4deg); font-family: "Bebas"; font-size: 96px;
           color: var(--ink); background: var(--lamp); border: 6px solid #000; padding: 4px 34px 0; white-space: nowrap; opacity: 0; }
 
-  #stamp { position: absolute; left: 489px; top: 1226px; font-family: "Bebas"; font-size: 84px; line-height: 84px; padding: 10px 30px 2px;
+  #stamp { position: absolute; left: 489px; top: 1250px; font-family: "Bebas"; font-size: 84px; line-height: 84px; padding: 10px 30px 2px;
            border: 10px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(247, 242, 224, .96); }
   #stamp .mk { font-family: "Franklin"; font-weight: 900; font-size: 64px; margin-right: 14px; }
   #stamp.ok { color: var(--green); border-color: var(--green); }
@@ -200,7 +200,7 @@ function setup(tl) {
   $("endbg").src = tl.endBackground;
   $("title").querySelector(".site").textContent = tl.url;
   $("title").querySelector(".code").innerHTML = `<span class="prompt">$ </span><span class="rbad">${esc(S.takes[0].cmd)}</span>`;
-  $("pipe").querySelector(".note").innerHTML = `rm swapped for <span class="c">printf '%s\\0'</span> to see`;
+  $("pipe").querySelector(".note").textContent = "what find printed, and what xargs handed rm";
   $("end").querySelector(".tag").textContent = tl.tagline;
   $("end").querySelector(".url").textContent = tl.url;
   $("end").querySelector(".line").innerHTML = S.endLines.map((c) => `<span class="prompt">$ </span><span class="rgood">${esc(c)}</span>`).join("\n");

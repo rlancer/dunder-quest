@@ -69,6 +69,8 @@
   #chips { position: absolute; left: 18px; right: 18px; top: 70px; display: flex; gap: 10px; align-items: center; }
   .chip { height: 100px; padding: 0 12px; background: var(--paper-dark); border: 5px solid var(--wood); box-shadow: 0 6px 0 var(--wood-dark);
           font-family: "VT323"; font-size: 84px; line-height: 90px; text-align: center; color: var(--ink); white-space: pre; }
+  /* VT323's caret is a speck at the top of the cell: draw that one in Franklin. */
+  .chip.caret { font-family: "Franklin"; font-weight: 800; font-size: 76px; }
   .chip.red { background: var(--red-light); }
   .chip.green { background: var(--green-light); }
   .chip.flag { margin-left: 24px; background: var(--gold-light); }
@@ -110,7 +112,7 @@
   .cell .bar.junk { background: var(--red); }
   .cell .ch { position: absolute; left: 0; right: 0; top: 20px; height: 70px; font-family: "Franklin"; font-weight: 800; font-size: 54px; line-height: 70px; text-align: center; color: var(--ink); }
   .cell .ch.lit { background: var(--red-light); }
-  .cell .n { position: absolute; left: 0; right: 0; top: 96px; height: 44px; font-family: "VT323"; font-size: 40px; line-height: 44px; text-align: center; color: var(--ink); }
+  .cell .n { position: absolute; left: 0; right: 0; top: 96px; height: 44px; font-family: "VT323"; font-size: 36px; line-height: 44px; text-align: center; color: var(--ink); }
   .cell .n.key { background: var(--ink); color: var(--gold-light); }
 
   #talk { left: 36px; top: 1404px; width: 900px; height: 182px; background: rgba(56, 33, 20, .95); border-color: #000; }
@@ -219,7 +221,7 @@ function setup(tl) {
   const shown = CELLS.filter((c) => c.n !== null).map((c) => c.n);
   if (JSON.stringify(shown) !== JSON.stringify([...C.first, ...[...C.gap].map((c) => c.charCodeAt(0)), ...C.last])) throw new Error(`codes: ${shown}`);
   const fonts = ["84px VT323", "56px VT323", "40px VT323", "62px Rye", "80px Rye", "36px Rye", "32px Rye", "30px Rye", "28px Rye", "40px Rye", "50px Rye", "76px Rye", "176px Rye",
-                 "700 52px Franklin", "800 54px Franklin", "800 46px Franklin", "600 24px Franklin", "700 26px Franklin", "600 44px Franklin", "800 56px Franklin"].map((f) => document.fonts.load(f));
+                 "700 52px Franklin", "800 54px Franklin", "800 46px Franklin", "600 24px Franklin", "700 26px Franklin", "600 44px Franklin", "800 56px Franklin", "800 76px Franklin", "36px VT323"].map((f) => document.fonts.load(f));
   return Promise.all(fonts).then(() => document.fonts.ready).then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
 }
 const splitKey = (k) => { const i = k.lastIndexOf("/"); return [k.slice(0, i), k.slice(i + 1)]; };
@@ -279,7 +281,7 @@ function render(t) {
   // The poster.
   const pop = (born) => born >= 0 && at - born < 0.22 ? 1.4 - 0.4 * ease((at - born) / 0.22) : 1;
   $("chips").innerHTML = s.chips.map((c, i) => {
-    const cls = c === "[A-z]" ? " red" : c.startsWith("[") ? " green" : "";
+    const cls = c === "[A-z]" ? " red" : c.startsWith("[") ? " green" : c === "^" ? " caret" : "";
     return `<div class="chip${cls}" style="transform:scale(${pop(s.born[i])})">${esc(c)}</div>`;
   }).join("") + (s.flags ? `<div class="chip flag" style="transform:scale(${pop(s.flagBorn)})">${esc(s.flags)}<small>flag</small></div>` : "");
   const badge = $("badge");
@@ -362,7 +364,7 @@ function render(t) {
   }).join("");
   const note = $("codenote");
   if (probe > 0) { note.textContent = "6 NOT LETTERS"; note.className = "note gap"; note.style.opacity = probe; }
-  else if (s.cls) { note.textContent = `what ${s.cls}${s.flags ? " with " + s.flags : ""} takes`; note.className = "note"; note.style.opacity = 1; }
+  else if (s.cls) { note.textContent = `what ${s.cls} takes${s.flags ? ", " + s.flags + " flag on" : ""}`; note.className = "note"; note.style.opacity = 1; }
   else note.style.opacity = 0;
   const cin = innerOf($("codes"));
   for (const el of $("cells").querySelectorAll(".ch, .n")) inside(el, cin, "code", at);

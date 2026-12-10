@@ -138,14 +138,14 @@
       "sprite": "games/flatmates/assets/sprites/clive.png",
       "voice": "daniel",
       "tint": "#75a8fa",
-      "x": 210
+      "x": 200
     },
     "jazz": {
       "name": "Jazz",
       "sprite": "games/flatmates/assets/sprites/jazz.png",
       "voice": "callum",
       "tint": "#fa6b61",
-      "x": 370
+      "x": 330
     }
   },
   "beats": [
@@ -244,6 +244,11 @@
           "sfx": "jump"
         }
       ]
+    },
+    {
+      "who": "clive",
+      "text": "Or keep the `function`, and add `.bind(this)` on the end. Same rota.",
+      "say": "[drily] Or keep the function, and add dot bind, this, on the end. Same rota."
     },
     {
       "who": "clive",

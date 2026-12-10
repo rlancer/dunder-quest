@@ -14,7 +14,8 @@
 //     sloppy script, sees the global object and prints "undefined bins");
 //   - an arrow keeps the this of where it was written;
 //   - the description's one-line class throws the same error, its arrow
-//     (with → read as =>) and its .bind(this) both print Jazz bins, Jazz hob;
+//     (with → read as =>) and its .bind(this) both print Jazz bins, Jazz hob
+//     (Clive's "Same rota": the bound function prints what the arrow does);
 // and that every block of the /shorts/ lesson prints what its comment says.
 //
 //   bun shorts/flatmates-this-callback/verify.ts   (render.ts runs it)
