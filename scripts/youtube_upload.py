@@ -128,6 +128,21 @@ def record_video_id(form: dict, vid: str) -> None:
         print(f'Put {vid} in the "video" of {form["path"].relative_to(ROOT)} by hand.')
 
 
+def record_published(form: dict) -> None:
+    """The day a Short went public, into its short.json: the site's /shorts/ page lists it from then on."""
+    text = form["path"].read_text(encoding="utf-8")
+    if '"published"' in text:
+        return
+    vid = form["video"]
+    today = time.strftime("%Y-%m-%d")
+    if f'"video": "{vid}"' in text:
+        text = text.replace(f'"video": "{vid}"', f'"video": "{vid}",\n    "published": "{today}"', 1)
+        form["path"].write_text(text, encoding="utf-8", newline="\n")
+        print(f"Wrote \"published\": \"{today}\" into {form['path'].relative_to(ROOT)}; commit it, and /shorts/ lists it.")
+    else:
+        print(f'Put "published": "{today}" in the "youtube" block of {form["path"].relative_to(ROOT)} by hand.')
+
+
 def load_form(game: str, site: str | None) -> dict:
     if site:
         path = Path(site) / "brand" / "youtube" / "uploads.json"
@@ -323,6 +338,8 @@ def change_existing(form: dict, args) -> None:
     print(f"  visibility: {after}; seen from outside: {'yes' if publicly_visible(vid) else 'not yet'}")
     if after != "public":
         print("YouTube kept it private: switch it in YouTube Studio (Content → Visibility).")
+    elif form["kind"] == "Short":
+        record_published(form)
     print(f"Watch: https://www.youtube.com/{'shorts/' if form['kind'] == 'Short' else 'watch?v='}{vid}")
 
 
