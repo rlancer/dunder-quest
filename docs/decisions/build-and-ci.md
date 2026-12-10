@@ -21,3 +21,7 @@ Decisions made with Rob, most with when they were made and what asked for them. 
 ## The site's browser code is TypeScript too
 
 (November 2026; Rob asked why the repo had both .js and .ts and said everything should be Bun and TypeScript). `site/static/social/*.ts` and the page scripts in `site/static/*.ts` are compiled by `site/build.ts` with `Bun.build` into the built site's `static/` at the same paths with `.js` (pages and game exports still load `/static/social/play.js?game=...`); everything else in `site/static/` is copied as it is. The social layer is one ES-module build with code splitting (every file an entry, shared code in `social/chunk-*.js`), the page scripts are IIFEs. `games.ts`, `avatar.ts` and `share.ts` are shared with the Worker and the stats app. CI type-checks the browser code with `bun run typecheck` in `site/` (its own `tsconfig.json`, with the DOM libs). Write new browser code as `.ts` there; don't add `.js`.
+
+## CI tries GitHub's API again before failing on it
+
+(December 2026, after a `502 Bad Gateway` from GitHub's GraphQL endpoint failed the dev-link comment on PR #164 after its deploy had already worked, so **CI passed** failed and auto-merge waited for a re-run by hand). A call to GitHub's API in CI is tried again after 5, 15 and 45 seconds before the job fails: `scripts/ci_checks.ts` does it for 5xx answers in `github()` (`RETRY_SECONDS`), and the deploy job's "Link the dev deploy on the PR" step loops over `gh pr comment`. Not `continue-on-error`: a step that fails every try should still fail, so it's seen.
