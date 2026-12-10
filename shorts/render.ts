@@ -3,7 +3,7 @@
 // drawn by its render(t)) and the clips shorts/voice.py made.
 //
 //   NODE_PATH=$(npm root -g) bun shorts/render.ts grid-center-a-div
-//   ... --stills          a contact sheet, one frame per beat, and no video
+//   ... --stills          a contact sheet, one frame per beat and one per stamp, and no video
 //   ... --at 3.2 10       just those frames, as PNGs
 //   ... --audio-only      mix the sound again onto the last render's picture
 //
@@ -14,10 +14,24 @@
 // "end+0.5", "end-0.3" (the end of the line). The captions go word by word,
 // timed by where the voice is talking.
 //
-// Before it writes a frame it checks the Short tells the truth: at every
-// stamp, Chrome must have put the rug in the middle (or, for a stamp that says
-// it isn't, not), and a stamp with "holds" must stay true on every frame
-// until the end card. The Short fails to render if it would show a lie.
+// Before it writes a frame it checks the Short tells the truth, twice. First,
+// if the Short's folder has a verify.ts, it runs it (bun shorts/<short>/verify.ts)
+// and stops if it fails: that's where a Short runs its commands, queries or
+// code through the real thing (git, SQLite, bash, Node, rustc, a real
+// RegExp) and demands the output it shows. Second, at every stamp, the page's
+// render(t) must agree with it: a stamp's `check` (default "centred") names a
+// boolean that render(t) returns, and it must equal the stamp's `ok`; a stamp
+// with "holds" must stay true on every frame until the end card. For Grid
+// Designs that's Chrome putting the rug in the middle. The Short fails to
+// render if it would show a lie.
+//
+// Actions: add, drop, swap, resize, stamp and end are Grid Designs' (a CSS
+// declaration on a card, the room resized). Any other `do` entry is handed to
+// the page as it is, with its `t` worked out and `kind` set to its "kind" (so a
+// Short for another game can have "type", "run", "print", "move" or whatever
+// its page draws), and plays its "sfx", if it names one. The whole short.json
+// reaches the page too, as timeline.short. Effects are <sfx>/<name>.wav (or
+// .ogg), or the file a Short's "sfxFiles" maps the name to.
 //
 // Needs ffmpeg, and Playwright with its Chromium (NODE_PATH finds the global
 // install in a cloud session). Writes shorts/<short>/out/ (git-ignored).
@@ -122,11 +136,12 @@ for (const beat of short.beats) {
     if (a.swap) { actions.push({ t: at, kind: "swap", rule: a.swap, css: a.css, to: a.to }); sfx.push({ name: "card", at }); }
     if (a.resize) actions.push({ t: at, kind: "resize", w: a.resize[0], h: a.resize[1], dur: a.dur ?? 1 });
     if (a.stamp) {
-      actions.push({ t: at, kind: "stamp", text: a.stamp, ok: a.ok, holds: !!a.holds });
+      actions.push({ ...a, t: at, kind: "stamp", text: a.stamp, ok: a.ok, holds: !!a.holds, check: a.check ?? "centred" });
       sfx.push({ name: "stamp", at });
       sfx.push({ name: a.sfx ?? (a.ok ? "applause" : "buzz"), at: at + 0.05 });
     }
-    if (a.end) { actions.push({ t: at, kind: "end" }); sfx.push({ name: "sting", at }); }
+    if (a.end) { actions.push({ t: at, kind: "end" }); sfx.push({ name: a.sfx ?? "sting", at }); }
+    if (a.kind) { actions.push({ ...a, t: at, kind: a.kind }); if (a.sfx) sfx.push({ name: a.sfx, at: at + (a.sfxAt ?? 0) }); }
   }
   t = end + Math.max(GAP, beat.hold ?? 0);
 }
@@ -135,11 +150,17 @@ const T = t + LOOP_TAIL;
 const cast = Object.fromEntries(Object.entries(short.cast).map(([k, v]: any) => [k, { name: v.name, sprite: fileUrl(v.sprite) }]));
 const TL = {
   T, url: short.url, tagline: short.tagline, background: fileUrl(short.background), endBackground: fileUrl(short.endBackground ?? short.background),
-  room: short.room, item: short.item, cast, beats, actions,
+  room: short.room, item: short.item, cast, beats, actions, short,
 };
 writeFileSync(join(OUT, "timeline.json"), JSON.stringify(TL, null, 1));
 console.log(`${short.beats.length} beats, ${T.toFixed(2)} s, ${Math.ceil(T * FPS)} frames`);
 for (const b of beats) console.log(`  ${b.start.toFixed(2)}-${b.end.toFixed(2)}  ${b.who}: ${b.sentences.map((s: any) => s.words.map((w: any) => w.text).join(" ")).join(" ")}`);
+
+// The first truth check: the Short's own verify.ts, against the real thing.
+if (existsSync(join(DIR, "verify.ts"))) {
+  const v = spawnSync("bun", [join(DIR, "verify.ts")], { encoding: "utf8", stdio: "inherit", cwd: REPO });
+  if (v.status !== 0) throw new Error(`shorts/${id}/verify.ts failed: the Short would show something untrue`);
+}
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
@@ -152,11 +173,11 @@ const problems: string[] = [];
 const endAt = actions.find((a) => a.kind === "end")?.t ?? T;
 for (const a of actions.filter((a) => a.kind === "stamp")) {
   const got = await frame(a.t);
-  if (got.centred !== a.ok) problems.push(`"${a.text}" at ${a.t.toFixed(2)} s, but the rug is at ${JSON.stringify(got.rug)} in ${JSON.stringify(got.size)}`);
+  if (got[a.check] !== a.ok) problems.push(`"${a.text}" at ${a.t.toFixed(2)} s, but ${a.check} is ${got[a.check]}: ${JSON.stringify(got)}`);
   if (a.holds) {
     for (let f = Math.ceil(a.t * FPS); f / FPS < endAt; f++) {
       const g = await frame(f / FPS);
-      if (!g.centred) { problems.push(`"${a.text}" stops being true at ${(f / FPS).toFixed(2)} s: ${JSON.stringify(g)}`); break; }
+      if (g[a.check] !== a.ok) { problems.push(`"${a.text}" stops being true at ${(f / FPS).toFixed(2)} s: ${JSON.stringify(g)}`); break; }
     }
   }
 }
@@ -164,7 +185,7 @@ if (problems.length) { await browser.close(); throw new Error("The Short would s
 console.log("every stamp is true");
 
 const ats = args.includes("--at") ? args.filter((a) => /^[\d.]+$/.test(a)).map(Number) : [];
-if (args.includes("--stills")) ats.push(...beats.map((b) => b.end - 0.05), endAt + 1);
+if (args.includes("--stills")) { ats.push(...beats.map((b) => b.end - 0.05), ...actions.filter((a) => a.kind === "stamp").map((a) => a.t + 0.3), endAt + 1); ats.sort((x, y) => x - y); }
 if (ats.length) {
   const files: string[] = [];
   for (const at of ats) {
@@ -205,11 +226,16 @@ await browser.close();
 
 // The sound: the music low under the voices, the game's own effects on the
 // actions, the whole thing at YouTube's -14 LUFS.
-const sfxDir = resolve(REPO, short.sfx);
+const sfxDir = resolve(REPO, short.sfx ?? ".");
+const sfxFile = (name: string) => {
+  if (short.sfxFiles?.[name]) return resolve(REPO, short.sfxFiles[name]);
+  const wav = join(sfxDir, `${name}.wav`);
+  return existsSync(wav) ? wav : join(sfxDir, `${name}.ogg`);
+};
 const inputs: string[] = ["-stream_loop", "-1", "-i", resolve(REPO, short.music.file)];
 const parts: string[] = [`[1]atrim=0:${T},asetpts=N/SR/TB,volume=${short.music.gain_db}dB,afade=t=out:st=${T - 1.2}:d=1.2,aformat=sample_rates=48000:channel_layouts=stereo[m]`];
 const mix = ["[m]"];
-[...voices.map((v) => ({ f: v.path, at: v.at, gain: 0 })), ...sfx.map((s) => ({ f: join(sfxDir, `${s.name}.wav`), at: s.at, gain: -8 }))].forEach((c, i) => {
+[...voices.map((v) => ({ f: v.path, at: v.at, gain: 0 })), ...sfx.map((s) => ({ f: sfxFile(s.name), at: s.at, gain: short.sfxGain?.[s.name] ?? -8 }))].forEach((c, i) => {
   inputs.push("-i", c.f);
   parts.push(`[${i + 2}]aformat=sample_rates=48000:channel_layouts=stereo,volume=${c.gain}dB,adelay=${Math.round(c.at * 1000)}:all=1[a${i}]`);
   mix.push(`[a${i}]`);
