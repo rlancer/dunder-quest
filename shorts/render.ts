@@ -165,6 +165,9 @@ if (existsSync(join(DIR, "verify.ts"))) {
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
 await page.goto(pathToFileURL(join(DIR, "page.html")).href);
+// No ligatures on any Short: Pixelify and VT323 draw "fi" and "fl" as one glyph
+// that reads as "A" ("first" came out "Arst"), and code must read as typed.
+await page.addStyleTag({ content: '* { font-variant-ligatures: none !important; font-feature-settings: "liga" 0, "clig" 0, "calt" 0 !important; }' });
 await page.evaluate((tl) => (window as any).setup(tl), TL);
 const frame = (at: number) => page.evaluate((x) => (window as any).render(x), at);
 
