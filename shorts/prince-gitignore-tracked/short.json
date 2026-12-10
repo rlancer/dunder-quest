@@ -342,7 +342,7 @@
           "ok": false,
           "check": "untracked",
           "x": 480,
-          "y": 860,
+          "y": 1150,
           "size": 50,
           "tilt": -4
         },
@@ -437,7 +437,7 @@
           "check": "untracked",
           "sfx": "win",
           "x": 480,
-          "y": 860,
+          "y": 1150,
           "size": 50,
           "tilt": -3
         }

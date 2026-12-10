@@ -196,14 +196,14 @@
         },
         {
           "at": "end+1.0",
-          "stamp": "NOT 200: 201",
+          "stamp": "201 CREATED",
           "ok": true,
-          "tone": "bad",
+          "tone": "good",
           "check": "created",
-          "sfx": "buzz"
+          "sfx": "win"
         }
       ],
-      "hold": 1.2
+      "hold": 1.1
     },
     {
       "who": "lenny",
@@ -365,7 +365,7 @@
           "end": true
         }
       ],
-      "hold": 0.9
+      "hold": 0.6
     }
   ]
 }

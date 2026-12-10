@@ -117,7 +117,7 @@
         { "at": 0.35, "kind": "call", "arg": "Gibber Hobson", "sfx": "card" },
         { "at": "end+0.3", "stamp": "GIBBER WALKED FREE", "ok": false, "check": "allCaught", "sfx": "buzz" }
       ],
-      "hold": 1.5
+      "hold": 1.1
     },
     {
       "who": "sheriff",
@@ -126,7 +126,7 @@
       "do": [
         { "at": "end+0.15", "kind": "call", "arg": "Mayor Hobson", "sfx": "card" }
       ],
-      "hold": 0.9
+      "hold": 0.7
     },
     {
       "who": "kid",
@@ -171,7 +171,7 @@
         { "at": "end-0.6", "kind": "call", "prop": "lastIndex", "sfx": "card" },
         { "at": "end+0.3", "stamp": "EVERY HOBSON CAUGHT", "ok": true, "check": "allCaught", "holds": true, "sfx": "win" }
       ],
-      "hold": 1.6
+      "hold": 1.2
     },
     {
       "who": "dot",

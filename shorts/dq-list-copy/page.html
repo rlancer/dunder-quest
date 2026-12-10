@@ -94,7 +94,7 @@
   #unknown { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center;
              font-family: "VT323"; font-size: 150px; color: rgba(246, 236, 210, .3); }
 
-  #stamp { position: absolute; font-weight: 700; font-size: 58px; line-height: 62px; padding: 8px 20px; text-align: center;
+  #stamp { position: absolute; font-weight: 700; font-size: 56px; line-height: 60px; padding: 8px 16px; text-align: center;
            border: 10px solid; border-radius: 16px; white-space: pre; transform-origin: 50% 50%; background: rgba(246, 236, 210, .97); }
   #stamp.ok { color: var(--green); border-color: var(--green); }
   #stamp.bad { color: var(--red); border-color: var(--red); }
@@ -164,7 +164,7 @@ const LOOP = 0.4;            // the last moments fade back to the first frame, s
 const SAFE_RIGHT = 940;      // YouTube's buttons are to the right of this
 const ROWS = [62, 206];      // the centre of each name's row on the board
 const SACK_LEFT = 212;       // where the lists start
-const FREE_LEFT = 640;       // the stamp's corner starts here (the lists must end before it)
+const FREE_LEFT = 626;       // the stamp's corner starts here (the lists must end before it)
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -286,7 +286,7 @@ function drawBoard(model, pop, grailNew) {
   $("arrows").innerHTML = paths.join("");
   for (const s of $("board").querySelectorAll(".sack")) {
     const r = s.getBoundingClientRect();
-    if (r.right > b.left + FREE_LEFT - 12) throw new Error(`a list runs into the stamp's corner: ${s.textContent}`);
+    if (r.right > b.left + FREE_LEFT - 12) throw new Error(`a list runs into the stamp's corner: ${s.textContent} ${r.left - b.left}-${r.right - b.left}`);
   }
 }
 

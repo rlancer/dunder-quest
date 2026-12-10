@@ -105,7 +105,7 @@
   #endtext { position: absolute; left: 0; width: 940px; top: 190px; text-align: center; line-height: .9; text-shadow: 0 8px 0 rgba(0, 0, 0, .6); }
   #endtext .name { font-family: "Pixelify"; font-weight: 700; font-size: 128px; color: var(--paper); }
   #endtext .name b { color: var(--js); }
-  #endtext .tag { font-family: "Pixelify"; font-weight: 400; font-size: 44px; line-height: 58px; margin: 36px auto 0; white-space: pre-line; width: 800px;
+  #endtext .tag { font-family: "VT323"; font-weight: 400; font-size: 58px; line-height: 60px; margin: 36px auto 0; white-space: pre-line; width: 800px;
                   background: rgba(20, 18, 26, .88); padding: 18px 20px; text-shadow: none; border: 4px solid #000; }
   #endtext .url { display: inline-block; font-family: "Pixelify"; font-weight: 700; font-size: 56px; color: var(--ink); background: var(--js);
                   padding: 14px 30px; margin-top: 40px; text-shadow: none; border: 5px solid #000; }
@@ -211,6 +211,7 @@ async function setup(tl) {
   await document.fonts.load('70px "VT323"');
   await document.fonts.load('700 48px "Pixelify"');
   await document.fonts.load('400 44px "Pixelify"');
+  await document.fonts.load('58px "VT323"');
   await document.fonts.ready;
   await Promise.all([...document.images].map((i) => i.decode().catch(() => null)));
   for (const name of Object.keys(tl.short.programs)) { $("code").innerHTML = codeHtml(tl.short.programs[name].code.join("\n"), -1, -1, false); fits($("code"), "editor: " + name); }

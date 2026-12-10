@@ -261,12 +261,12 @@
           "check": "foundThem"
         }
       ],
-      "hold": 0.7
+      "hold": 0.5
     },
     {
       "who": "sloane",
-      "text": "Nothing. So we all have alibis, Lieutenant. Good night.",
-      "say": "[smugly] Nothing. So we all have alibis, Lieutenant. Good night."
+      "text": "Nothing. So we all have alibis, Lieutenant.",
+      "say": "[smugly] Nothing. So we all have alibis, Lieutenant."
     },
     {
       "who": "lt",
@@ -356,11 +356,11 @@
     },
     {
       "who": "lt",
-      "text": "So ask it another way. NOT EXISTS: is there a card with your id on it?",
-      "say": "So ask it another way. Not exists: [beat] is there a card with your I D on it?",
+      "text": "Ask it another way. NOT EXISTS: is there a card with your id on it?",
+      "say": "Ask it another way. Not exists: [beat] is there a card with your I D on it?",
       "do": [
         {
-          "at": 0.4,
+          "at": 0.3,
           "kind": "query",
           "set": "fix",
           "from": "trap",

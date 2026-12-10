@@ -124,7 +124,7 @@
   <img id="stagebg" class="bg pixel" alt="" style="opacity:0">
   <div id="shade" class="layer"></div>
 
-  <div id="title"><div class="big"><span class="num">200</span><span class="vs">vs</span><span class="num">201</span><span class="vs">vs</span><span class="num">204</span></div><div class="small">which status code?</div><div class="site"></div></div>
+  <div id="title"><div class="big"><span class="num">200</span><span class="vs">vs</span><span class="num">201</span><span class="vs">vs</span><span class="num">204</span></div><div class="small">which status code?</div></div>
 
   <div id="slip" class="panel"><div class="head"><span>REQUEST SLIP</span><span id="host"></span></div><div class="lines" id="sliplines"></div></div>
   <div id="resp" class="panel"><div class="head"><span id="resphead">RESPONSE</span><span id="bytes"></span></div><div class="lines" id="resplines"></div></div>
@@ -166,7 +166,6 @@ function setup(tl) {
   $("bg").src = tl.background;
   $("stagebg").src = new URL("../../" + SH.stageBackground, location.href).href;
   $("endbg").src = tl.endBackground;
-  $("title").querySelector(".site").textContent = tl.url;
   $("end").querySelector(".tag").textContent = tl.tagline;
   $("end").querySelector(".url").textContent = tl.url;
   $("host").textContent = SH.place;

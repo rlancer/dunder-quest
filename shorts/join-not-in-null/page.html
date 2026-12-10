@@ -267,7 +267,7 @@ function drawPrint(at) {
 }
 
 // Numbers and code in the captions go in the code font (Pixelify's 5 reads as S).
-const CODE_WORD = /_|\d|^(WHERE|NOT|IN|EXISTS|IS|NULLs?|id)\b/;
+const CODE_WORD = /_|\d|^(WHERE|NOT|IN|EXISTS|IS|NULLs?|id|Zero)\b/;
 function drawTalk(at) {
   let beat = TL.beats[0];
   for (const b of TL.beats) if (b.start <= at) beat = b;
