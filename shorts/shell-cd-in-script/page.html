@@ -130,7 +130,8 @@
   #words { position: absolute; left: 204px; top: 10px; right: 16px; bottom: 10px; display: flex; align-items: center;
            font-family: "Franklin"; font-weight: 700; font-size: 42px; line-height: 56px; color: #fff; }
   #words .c { font-size: 56px; line-height: 50px; color: var(--green-light); background: rgba(5, 8, 10, .95); padding: 0 8px; border-radius: 4px; display: inline-block; font-weight: 400; }
-  #words .c .tl { width: .9em; -webkit-mask-size: 100% 220%; }
+  /* A caption's lone "~" in Libre Franklin's own tilde, on the code chip: the pixel one is too small to read at caption size. */
+  #words .c.tlw { font-family: "Franklin"; font-weight: 800; font-size: 60px; }
   #words .w.now, #words .w.now .c { color: var(--lamp-light); }
   #words .w.later { visibility: hidden; }
 
@@ -310,6 +311,7 @@ function render(t) {
   const said = sentence.words.filter((x) => x.start <= at).length;
   const word = (x) => {
     const m = /^(.*?)([,.!?:]*)$/.exec(x);
+    if (m[1] === "~") return `<span class="c tlw">~</span>${esc(m[2])}`;
     return CODE.has(m[1]) ? `<span class="c">${code(m[1])}</span>${esc(m[2])}` : esc(x);
   };
   $("words").innerHTML = "<div>" + sentence.words.map((x, i) =>
