@@ -1,0 +1,43 @@
+{
+  "//": ["Fewest fires is the tiebreak: the game counts a try each time a line is fired.", "A star for every ticket sent in par, the fewest chips it can be done in."],
+  "name": "Yes, Shell!",
+  "short": "Yes, Shell!",
+  "lang": "Bash",
+  "page": "/shell/",
+  "play": "/shell/play/",
+  "og": "shell.png",
+  "unit": ["shift", "shifts"],
+  "accent": "#f59e2e",
+  "ink": "#12161c",
+  "tag": "#LearnBash",
+  "best": "tries",
+  "collectible": ["star", "stars"],
+  "levels": [
+    { "id": 1, "name": "Family Meal", "lesson": "Commands: ls, cat, head and wc", "max": 4 },
+    { "id": 2, "name": "The Rail", "lesson": "grep, and -v, -i and -c", "max": 4 },
+    { "id": 3, "name": "The Pass", "lesson": "The pipe: |", "max": 4 },
+    { "id": 4, "name": "Mise en Place", "lesson": "sort and uniq", "max": 4 },
+    { "id": 5, "name": "The Critic", "lesson": "cut, tr, > and a five-command line", "max": 4 }
+  ],
+  "kind": "the shell game",
+  "quiz": {
+    "slug": "shell",
+    "name": "Shell"
+  },
+  "shorts": "shell",
+  "home": {
+    "cameo": {
+      "peek": ["cast_shell.png", "cast_chef.png"]
+    },
+    "more": "Meet the kitchen",
+    "hook": "A sandwich shop that ran on shouting, and a chef who came home with a system. Every station is a command, and the pass is a pipe."
+  },
+  "trailer": {
+    "youtube": "",
+    "thumb": "shell/trailer.png",
+    "download": "shell_thumbnail.png",
+    "playlist": "Yes, Shell!",
+    "master": "games/shell/trailer/out/shell_trailer_4k.mp4"
+  },
+  "certificate": { "bg": "#1a2540", "panel": "#f2f0e6", "ink": "#12161c", "title": "#12161c", "muted": "#5f6873", "accent": "#f59e2e", "seal": "#c22c22", "sealInk": "#f2f0e6" }
+}

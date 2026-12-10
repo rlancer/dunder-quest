@@ -1,0 +1,49 @@
+{
+  "//": [
+    "Fewest tries is the tiebreak: the game counts a try per plan run past Sharon."
+  ],
+  "name": "Curb Your Oxidation",
+  "short": "Curb",
+  "lang": "Rust",
+  "page": "/curb/",
+  "play": "/curb/play/",
+  "og": "curb.png",
+  "unit": ["scene", "scenes"],
+  "accent": "#fad41c",
+  "ink": "#000000",
+  "tag": "#LearnRust",
+  "best": "tries",
+  "levels": [
+    { "id": 1, "name": "The Second Latte", "lesson": "let and mut" },
+    { "id": 2, "name": "The Sample Abuser", "lesson": "Functions" },
+    { "id": 3, "name": "The Regift", "lesson": "Ownership and moves" },
+    { "id": 4, "name": "The Lawnmower", "lesson": "Borrowing with &" },
+    { "id": 5, "name": "The Last Shrimp", "lesson": "&mut: one at a time" },
+    { "id": 6, "name": "The Mulligan", "lesson": "Structs and methods" },
+    { "id": 7, "name": "The Maybe", "lesson": "Enums, match and Option" },
+    { "id": 8, "name": "The Receipt", "lesson": "Result and ?" },
+    { "id": 9, "name": "Stop and Chat", "lesson": "Vec and for loops" },
+    { "id": 10, "name": "The Houseguest", "lesson": "Lifetimes" }
+  ],
+  "kind": "the Rust game",
+  "quiz": {
+    "slug": "rust",
+    "name": "Rust"
+  },
+  "shorts": "curb",
+  "home": {
+    "cameo": {
+      "act": "stare"
+    },
+    "more": "Meet Barry",
+    "hook": "The borrow checker is the unwritten social contract. Settle ten petty disputes on the Westside in Rust, and Sharon interrupts at the exact line rustc rejects."
+  },
+  "trailer": {
+    "youtube": "QZsFLN5z7R4",
+    "thumb": "curb/trailer.png",
+    "download": "curb_thumbnail.png",
+    "playlist": "Curb Your Oxidation",
+    "master": "games/curb/trailer/out/curb_trailer_4k.mp4"
+  },
+  "certificate": { "bg": "#fad41c", "panel": "#000000", "ink": "#ffffff", "title": "#fad41c", "muted": "#a8a8a8", "accent": "#fad41c", "seal": "#fad41c", "sealInk": "#000000" }
+}

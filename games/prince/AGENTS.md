@@ -5,6 +5,7 @@ Read the root [AGENTS.md](../../AGENTS.md) first: how to finish a change (PR, au
 | | |
 | --- | --- |
 | Folder | `games/prince/` (its own Godot project) |
+| Settings | `games/prince/game.json` (name, levels, quiz, trailer, home-page card, certificate) |
 | Teaches | Git |
 | Page | `/prince/` |
 | Game | `/prince/play/` |
@@ -21,6 +22,6 @@ Never teach anything that isn't real Git: `tests/replay.gd` runs every room's so
 
 Rob reported the Prince shifting around in December 2026: his body dropped as he jumped, a run shuddered, and a gate could shut on him; what was wrong and how it's held is in `GAME.md`, "How the Prince holds still".
 
-Its brand kit is /brand/prince/ (`buildBrandPrince`), its trailer is cut by `tools/make_trailer.py` (see `trailer/README.md`), and its launch posts (`PRINCE_LAUNCH`) never name the original game, not even on Rob's own accounts; the YouTube embed waits on `PRINCE_TRAILER_ID`.
+Its brand kit is /brand/prince/ (`buildBrandPrince`), its trailer is cut by `tools/make_trailer.py` (see `trailer/README.md`), and its launch posts (`PRINCE_LAUNCH`) never name the original game, not even on Rob's own accounts; the YouTube embed reads `trailer.youtube` in its `game.json`.
 
 Same limits as the other homages: homage names only (the Prince, Grand Vizier Rebasir, Princess Shirin), no copied sprites, rooms, levels or music, and don't name the original in anything players see. Art: `tools/paint.py` (sprites, tiles), `tools/scenery.py` and `tools/music.py` (generated), `tools/sfx.py` (synthesized), `tools/site_art.py` (the page's screenshots and social card). The prologue's voice-over is `tools/voice.py` (ElevenLabs voices through OpenRouter, the same key as the art; Rob asked for it that way, so there is no separate ElevenLabs key).

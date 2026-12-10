@@ -1,0 +1,46 @@
+{
+  "//": ["Fewest commands is the tiebreak: the game counts a try each time a line is run.", "A star for every scene done at par, in the fewest commands it can be."],
+  "name": "Docker Who",
+  "short": "Docker Who",
+  "lang": "Docker",
+  "page": "/who/",
+  "play": "/who/play/",
+  "og": "who.png",
+  "unit": ["episode", "episodes"],
+  "accent": "#f5b021",
+  "ink": "#0a1326",
+  "tag": "#LearnDocker",
+  "best": "tries",
+  "collectible": ["star", "stars"],
+  "levels": [
+    { "id": 1, "name": "The Box on Berth Nine", "lesson": "Containers: run, ps, stop, rm", "max": 4 },
+    { "id": 2, "name": "The Sealed Lighthouse", "lesson": "In and out: logs, exec, -p, -e", "max": 4 },
+    { "id": 3, "name": "The New Docker", "lesson": "Volumes: what outlives a box", "max": 4 },
+    { "id": 4, "name": "The Foundry", "lesson": "Images: FROM, COPY, RUN, CMD", "max": 4 },
+    { "id": 5, "name": "The Fleet of the Root", "lesson": "Networks: boxes that find boxes", "max": 4 }
+  ],
+  "kind": "the Docker game",
+  "quiz": {
+    "slug": "docker",
+    "name": "Docker"
+  },
+  "shorts": "who",
+  "home": {
+    "cameo": {
+      "peek": [
+        "cast_pid.png"
+      ],
+      "trundle": "cast_pruner.png"
+    },
+    "more": "Meet the Docker",
+    "hook": "A blue shipping container that's bigger than it looks, and the last of the Uptime Lords. Every command changes the dock, and when it goes wrong, rewind."
+  },
+  "trailer": {
+    "youtube": "nv5hdjsDqvU",
+    "thumb": "who/trailer.png",
+    "download": "who_thumbnail.png",
+    "playlist": "Docker Who",
+    "master": "games/who/trailer/out/who_trailer_4k.mp4"
+  },
+  "certificate": { "bg": "#0f1f3d", "panel": "#f2f0e0", "ink": "#0a1326", "title": "#14305c", "muted": "#5f6b80", "accent": "#f5b021", "seal": "#2457b3", "sealInk": "#f2f0e0" }
+}

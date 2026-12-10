@@ -29,6 +29,15 @@ test("a change to a game runs that game's check", () => {
   expect(pick(["games/grid/css/css.gd", "games/curb/README.md"], GAMES).games).toEqual(["curb", "grid"]);
 });
 
+test("a game's settings for the site run the quizzes' check, not the game's", () => {
+  expect(pick(["games/who/game.json"], GAMES)).toEqual({ games: [], desktop: false, quiz: true });
+  expect(pick(["games/dunder-quest/game.json"], GAMES)).toEqual({ games: [], desktop: false, quiz: true });
+});
+
+test("a game's notes for agents run nothing", () => {
+  expect(pick(["games/who/AGENTS.md", "games/grid/CLAUDE.md", "games/dunder-quest/AGENTS.md"], GAMES)).toEqual({ games: [], desktop: false, quiz: false });
+});
+
 test("a game's name at the start of another's doesn't count", () => {
   expect(pick(["games/whoever/x.gd"], GAMES).games).toEqual([]);
 });

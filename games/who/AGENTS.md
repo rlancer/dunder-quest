@@ -5,6 +5,7 @@ Read the root [AGENTS.md](../../AGENTS.md) first: how to finish a change (PR, au
 | | |
 | --- | --- |
 | Folder | `games/who/` (its own Godot project) |
+| Settings | `games/who/game.json` (name, levels, quiz, trailer, home-page card, certificate) |
 | Teaches | Docker and containers |
 | Page | `/who/` |
 | Game | `/who/play/` |
@@ -47,4 +48,4 @@ To run `verify_docker.ts` in a cloud session, start the daemon first (`dockerd >
 
 Its trailer is cut by `tools/make_trailer.py` from six captures of the bot (`tests/trailer_run.gd`; see `trailer/README.md`), to a generated cue (`tools/trailer_audio.py`: a baritone guitar riff, analog synths, anvils and chains, whose brief asks for none of the sounds a science-fiction television theme is known by), with the game's own voice clips laid in by the script; it was made in a cloud session (December 2026), and its masters, thumbnail and cue were sent to Rob as files to save.
 
-Its upload form is on /brand/youtube/, and the trailer is up on YouTube: `WHO_TRAILER_ID` holds its video ID, so the /who/ page and its splash card embed it. It has no brand-kit page or launch posts yet.
+Its upload form is on /brand/youtube/, and the trailer is up on YouTube: its `game.json`'s `trailer.youtube` holds its video ID, so the /who/ page and its splash card embed it. It has no brand-kit page or launch posts yet.

@@ -20,7 +20,7 @@ For anything done in a browser (LinkedIn, YouTube Studio, checking the site), us
 
 ## Where things are
 
-See [README.md](README.md) for the folders. The site is built by `site/build.ts`. Each game is its own Godot project in `games/<game>/`, with its own art and trailer tools under `tools/`, run from that game's folder.
+See [README.md](README.md) for the folders. The site is built by `site/build.ts`. Each game is its own Godot project in `games/<game>/`, with its own art and trailer tools under `tools/`, run from that game's folder, and its settings for the site in `games/<game>/game.json` (its levels, quiz, trailer ID, home-page card and certificate; `site/static/social/games.ts` imports them all). `bun scripts/check_games.ts` says if any game is missing a piece.
 
 **Before working on a game** (its folder, its page, its quiz, its Shorts or its trailer), read its own `AGENTS.md`. Claude Code loads it by itself when you work inside the game's folder (through the `CLAUDE.md` beside it), but not when you edit the game's page in `site/`, so open it then.
 

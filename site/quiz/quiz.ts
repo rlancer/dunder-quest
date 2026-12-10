@@ -112,14 +112,8 @@ export function checkQuiz(quiz: Quiz, file: string): Quiz {
   return quiz;
 }
 
-/** Each quiz's address under /quiz/: what it's about, as people search for it. */
-export const QUIZ_SLUGS: Record<GameKey, string> = {
-  "dunder-quest": "python", flatmates: "javascript", curb: "rust", prince: "git", lieutenant: "sql",
-  greedy: "regex", shell: "shell", nothing: "http", who: "docker", grid: "css",
-};
+/** Each quiz's address under /quiz/: what it's about, as people search for it (the game's game.json, `quiz.slug`). */
+export const QUIZ_SLUGS = Object.fromEntries(RELEASED.map((key) => [key, GAMES[key].quiz.slug])) as Record<GameKey, string>;
 
-/** Each quiz's subject in a word, for /quiz/'s card. */
-export const QUIZ_NAMES: Record<GameKey, string> = {
-  "dunder-quest": "Python", flatmates: "JavaScript", curb: "Rust", prince: "Git", lieutenant: "SQL",
-  greedy: "Regex", shell: "Shell", nothing: "HTTP", who: "Docker", grid: "CSS",
-};
+/** Each quiz's subject in a word, for /quiz/'s card (`quiz.name`). */
+export const QUIZ_NAMES = Object.fromEntries(RELEASED.map((key) => [key, GAMES[key].quiz.name])) as Record<GameKey, string>;

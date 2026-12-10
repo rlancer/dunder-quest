@@ -5,6 +5,7 @@ Read the root [AGENTS.md](../../AGENTS.md) first: how to finish a change (PR, au
 | | |
 | --- | --- |
 | Folder | `games/flatmates/` (its own Godot project) |
+| Settings | `games/flatmates/game.json` (name, levels, quiz, trailer, home-page card, certificate) |
 | Teaches | JavaScript |
 | Page | `/flatmates/` |
 | Game | `/flatmates/play/` |
