@@ -74,12 +74,12 @@
   #resp .l .hl { position: absolute; left: -10px; top: 2px; bottom: 2px; border: 4px solid var(--mustard); background: rgba(232, 176, 58, .18); }
 
 
-  #stamp { position: absolute; left: 540px; top: 670px; font-family: "Righteous"; font-size: 58px; padding: 4px 24px 8px; border: 10px solid;
+  #stamp { position: absolute; left: 626px; top: 578px; font-family: "Righteous"; font-size: 50px; padding: 2px 20px 6px; border: 10px solid;
            border-radius: 16px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(252, 245, 227, .94); }
-  /* The stamp lands on the right of the slip's Content-Type and body, which
-     never change: the request line it rules on (the path, the method) and the
-     answer below stay in view. */
-  #stamp .code { font-size: 84px; line-height: 50px; position: relative; top: 4px; }
+  /* The stamp lands on the right-hand end of the Host and Content-Type rows,
+     which never change: the request line it rules on (the path, the method),
+     the body and the answer below all stay in view. */
+  #stamp .code { font-size: 72px; line-height: 44px; position: relative; top: 4px; }
   #stamp.good { color: var(--green); border-color: var(--green); }
   #stamp.bad { color: var(--brick); border-color: var(--brick); }
 
@@ -325,7 +325,7 @@ function render(t) {
     st.innerHTML = coded(stamp.text);
     st.className = stamp.tone;
     st.style.opacity = fade;
-    st.style.transform = `translate(-50%, -50%) rotate(-6deg) scale(${s})`;
+    st.style.transform = `translate(-50%, -50%) rotate(-4deg) scale(${s})`;
   } else st.style.opacity = 0;
 
   // The end card, and its fade back to the first frame.
