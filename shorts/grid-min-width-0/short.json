@@ -7,7 +7,8 @@
     "description": "A flex item with flex: 1 won't go narrower than its longest word, because its min-width is auto: it squashes its neighbours and pokes out of the container. Give it min-width: 0, and overflow: hidden with text-overflow: ellipsis to cut the text with dots.\n\n.board { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }\n\nEvery room in the game is laid out by a real browser: learn CSS layout by building houses at https://dunderquest.com/grid/ (free, in your browser, no sign-up).",
     "tags": ["flex item won't shrink", "min-width: 0", "flexbox overflow", "flex: 1 overflow", "flex item overflowing container", "text-overflow ellipsis", "css flexbox", "min-width auto", "learn css", "web development", "Grid Designs", "Dunder Quest"],
     "playlists": ["Shorts", "Grid Designs"],
-    "video": ""
+    "video": "o4Fq1-mDrEQ",
+    "published": "2026-12-10"
   },
   "lesson": [
     {"label": "The fix", "code": [".hall {", "  display: flex;", "}", ".board {", "  flex: 1;", "  min-width: 0;", "  overflow: hidden;", "  text-overflow: ellipsis;", "}"]}
