@@ -45,8 +45,8 @@
   #title { position: absolute; left: 0; width: 940px; top: 46px; text-align: center; font-family: "Rye"; line-height: 1.04;
            text-shadow: 0 6px 0 rgba(0, 0, 0, .6); }
   #title > div { display: inline-block; }
-  #title .small { font-size: 80px; color: var(--cream); }
-  #title .big { font-size: 104px; color: var(--gold-light); }
+  #title .small { font-size: 76px; color: var(--cream); white-space: nowrap; }
+  #title .big { font-size: 90px; color: var(--gold-light); white-space: nowrap; }
   #title .site { font-family: "Pixelify"; font-size: 30px; color: var(--gold); margin-top: 4px; }
 
   .panel { position: absolute; border: 5px solid var(--wood-dark); box-shadow: 0 10px 0 rgba(0, 0, 0, .5); }
@@ -90,6 +90,9 @@
             font-family: "VT323"; font-size: 46px; line-height: 76px; color: var(--cream); white-space: pre; display: flex; justify-content: space-between; }
   #result .null { color: var(--red-light); }
   #result .yes { color: var(--green-light); }
+  #probe { position: absolute; left: 20px; right: 20px; top: 400px; height: 70px; border: 4px dashed var(--red); background: rgba(230, 87, 61, .12); padding: 0 16px;
+           font-family: "VT323"; font-size: 44px; line-height: 62px; color: var(--ink); white-space: pre; display: flex; justify-content: space-between; }
+  #probe .got { color: var(--red); }
   #legend { position: absolute; left: 20px; right: 20px; bottom: 14px; height: 40px; font-size: 26px; color: var(--ink); display: flex; gap: 30px; align-items: center; }
   #legend .sw { display: inline-block; width: 44px; height: 28px; background: var(--match); vertical-align: -5px; margin-right: 10px; }
   #legend .nlk { display: inline-block; font-family: "VT323"; font-size: 30px; line-height: 26px; padding: 0 4px; border: 3px solid var(--dim); color: var(--dim); margin-right: 10px; }
@@ -137,6 +140,7 @@
   <div id="wire" class="panel">
     <div class="head"><span class="label"></span><span class="note">lit by a real RegExp</span></div>
     <div id="rows"></div>
+    <div id="probe"></div>
     <div id="result"></div>
     <div id="legend"><span><i class="sw"></i>the poster takes</span><span><i class="nlk">\n</i>a line break</span></div>
   </div>
@@ -188,13 +192,13 @@ function setup(tl) {
   LINES = S.wire.text.split("\n").map((s) => { const l = { s, o }; o += s.length + 1; return l; });
   // Every match the page will ever show, held to Chromium's own RegExp as well.
   for (const [key, want] of Object.entries(S.shows)) check(key, want);
-  const fonts = ["66px VT323", "100px VT323", "46px VT323", "40px Rye", "80px Rye", "104px Rye", "42px Pixelify", "600 42px Pixelify", "700 48px Pixelify"].map((f) => document.fonts.load(f));
+  const fonts = ["66px VT323", "100px VT323", "46px VT323", "40px Rye", "76px Rye", "90px Rye", "42px Pixelify", "600 42px Pixelify", "700 48px Pixelify"].map((f) => document.fonts.load(f));
   return Promise.all(fonts).then(() => document.fonts.ready).then(() => {
     const probe = document.createElement("span");
     probe.style.cssText = "position:absolute;visibility:hidden;font-family:VT323;font-size:66px;white-space:pre";
     probe.textContent = "x".repeat(40); document.body.appendChild(probe);
     CW = probe.getBoundingClientRect().width / 40; probe.remove();
-    for (const el of $("title").children) { const r = el.getBoundingClientRect(); if (r.width && (r.left < 0 || r.right > 940)) throw new Error(`title "${el.textContent}" runs ${r.left.toFixed(0)}..${r.right.toFixed(0)}`); }
+    for (const el of $("title").children) { const r = el.getBoundingClientRect(); if (r.width && (r.left < 0 || r.right > 940 || r.bottom > 312)) throw new Error(`title "${el.textContent}" runs ${r.left.toFixed(0)}..${r.right.toFixed(0)} x ..${r.bottom.toFixed(0)}`); }
     return Promise.all([...document.images].map((i) => i.decode().catch(() => null)));
   });
 }
@@ -286,7 +290,12 @@ function render(t) {
     const env = Math.min(1, clamp((run.dur - p) / 0.35));
     const reach = ra + (rb - ra) * easeIO(p / 1.1);
     runHtml = { a: ra, b: reach, blocked: p >= 1.1 ? rb : null, env };
-  }
+    // What .* alone hands back: the real match, to the end of line 1.
+    const pp = st.chips.slice(0, st.chips.indexOf("*") + 1).join("");
+    $("probe").innerHTML = `<span>wire.match(/${esc(pp)}/${st.flags})</span><span class="got">// ${esc(JSON.stringify(f[1]))}</span>`;
+    $("probe").style.opacity = p < 1.1 ? 0 : Math.min(env, clamp((p - 1.1) / 0.2));
+    if ($("probe").scrollWidth > $("probe").clientWidth + 1) throw new Error(`the probe "${$("probe").textContent}" doesn't fit`);
+  } else $("probe").style.opacity = 0;
 
   // The wire.
   const bandOn = (l, x0, x1) => { const s0 = Math.max(x0, l.o), s1 = Math.min(x1, l.o + l.s.length); return s1 > s0 ? [s0 - l.o, s1 - l.o] : null; };

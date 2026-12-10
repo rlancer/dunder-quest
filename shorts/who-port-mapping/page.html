@@ -39,7 +39,7 @@
   #title { position: absolute; left: 0; right: 140px; top: 56px; text-align: center; font-family: "Audiowide";
            text-shadow: 0 6px 0 rgba(0, 0, 0, .6); line-height: 1.04; }
   #title .small { font-size: 58px; color: var(--cream); letter-spacing: 1px; }
-  #title .big { font-family: "VT323"; font-size: 178px; line-height: 150px; color: var(--amber); }
+  #title .big { font-family: "VT323"; font-size: 172px; line-height: 140px; margin-bottom: 18px; color: var(--amber); }
   #title .site { font-family: "Pixelify"; font-size: 28px; color: var(--amber-light); margin-top: 6px; text-shadow: 0 3px 0 rgba(0, 0, 0, .6); }
 
   .panel { position: absolute; border: 4px solid #000; box-shadow: 0 10px 0 rgba(0, 0, 0, .45); }
@@ -79,22 +79,22 @@
   #map { position: absolute; left: 22px; right: 22px; top: 270px; height: 58px; display: flex; gap: 14px; align-items: center;
          font-family: "VT323"; font-size: 40px; color: var(--glass-text); border-top: 3px solid rgba(92, 140, 209, .4); padding-top: 6px; white-space: nowrap; }
   #map .flag { background: var(--amber); color: var(--ink); padding: 0 10px; border: 3px solid #000; line-height: 40px; }
-  #pid { position: absolute; left: 372px; top: 132px; width: 150px; height: 150px; }
-  #pid img { width: 100%; height: 100%; }
 
   /* The console: the host's shell, and what real Docker printed. */
   #console { left: 36px; top: 808px; width: 904px; height: 548px; background: var(--glass); }
   #console .head { background: var(--steel); color: var(--cream); }
   #console .head .note { color: var(--steel-light); }
   #screen { position: absolute; left: 0; right: 0; top: 64px; bottom: 0; overflow: hidden; }
-  #lines { position: absolute; left: 20px; right: 16px; bottom: 16px; font-family: "VT323"; font-size: 46px; line-height: 46px;
+  #lines { position: absolute; left: 20px; right: 16px; bottom: 16px; font-family: "VT323"; font-size: 42px; line-height: 44px;
            color: var(--glass-text); white-space: pre-wrap; }
   #lines .p { color: var(--amber); }
   #lines .err { color: var(--rust-light); }
   #lines .out { color: var(--green-light); }
   #lines .id { color: var(--glass-dim); font-size: 27px; }
   /* VT323's ">" reads as ")" at this size: it gets a clearer face. */
-  #lines .gt { font-family: "Pixelify"; font-size: 36px; font-weight: 700; }
+  #lines .gt { font-family: "Pixelify"; font-size: 34px; font-weight: 700; }
+  /* VT323's capital O is its zero without a dot: "-qO-" would read "-q0-". */
+  #lines .oh { font-family: "Pixelify"; font-size: 36px; font-weight: 700; }
   #lines .cur { display: inline-block; width: 20px; height: 40px; background: var(--glass-text); vertical-align: -6px; }
 
   #stamp { position: absolute; left: 488px; top: 876px; font-family: "Pixelify"; font-weight: 700; font-size: 66px; padding: 6px 28px;
@@ -167,7 +167,7 @@ const TRIP = 0.45;         // a request runs along the wire for this long
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const term = (s) => esc(s).replace(/&gt;/g, '<span class="gt">&gt;</span>');
+const term = (s) => esc(s).replace(/&gt;/g, '<span class="gt">&gt;</span>').replace(/O/g, '<span class="oh">O</span>');
 
 // The yard's geometry: two rows of sockets, the host's on its right edge, the box's on its left.
 const ROW = [86, 160];
@@ -274,7 +274,7 @@ function drawDock(at) {
       svg += `<path d="M ${HOST_R + 30} ${y1} L ${TEA_L - 30} ${y2}" stroke="${live ? "#7aeb99" : "#8cd9e6"}" stroke-width="8" fill="none" opacity="${g}" stroke-dasharray="${live ? "none" : "16 10"}"/>`;
     }
     // Kit's look: a block behind the two numbers that don't meet.
-    if (LOOK && at >= LOOK.t && at < LOOK.t + 3.4) {
+    if (LOOK && at >= LOOK.t && at < LOOK.t + 4.2) {
       const pulse = 0.55 + 0.45 * Math.sin((at - LOOK.t) * 9);
       for (const c of Object.keys(boxRows)) html += `<div class="look" data-look="${c}" style="opacity:${pulse}"></div>`;
     }
@@ -293,7 +293,7 @@ function drawDock(at) {
     svg += `<circle cx="${x}" cy="${y}" r="13" fill="${done ? (ok ? "#7aeb99" : "#ff8f66") : "#ffdb73"}" stroke="#000" stroke-width="3"/>`;
     if (done && p >= 1) {
       const label = ok ? "✓ " + req.s.out[0] : "✗ refused";
-      html += `<div class="tag ${ok ? "ok" : "bad"}" style="left:${HOST_R + 52}px; top:${ROW[0] - 50}px">${esc(label)}</div>`;
+      html += `<div class="tag ${ok ? "ok" : "bad"}" style="left:${HOST_R + 10}px; top:${ROW[0] - 50}px">${esc(label)}</div>`;
     }
   }
 
@@ -307,10 +307,6 @@ function drawDock(at) {
     html += `<div id="map"><span style="color: var(--navy-light)">nothing published</span></div>`;
   }
 
-  if (WOOF && at >= WOOF.t) {
-    const p = at - WOOF.t;
-    html += `<div id="pid" style="opacity:${ease(p / 0.2)}; transform: translateY(${(1 - ease(p / 0.25)) * 60}px)"><img class="pixel" alt="" src="${TL.cast.pid.sprite}"></div>`;
-  }
 
   $("yard").innerHTML = `<svg id="wires" viewBox="0 0 896 342">${svg}</svg>` + html;
   // Size the look's blocks to the sockets they sit behind.
@@ -350,6 +346,7 @@ function fits() {
     if (b.left < 16 || b.right > 1080 - 140) bad.push(`title too wide: ${el.textContent}`);
   }
   if ($("title").getBoundingClientRect().bottom > $("dock").getBoundingClientRect().top) bad.push("title runs into the dock");
+  if ($("stamp").style.opacity > 0 && $("stamp").getBoundingClientRect().right > 940) bad.push("stamp past x = 940");
   if (bad.length) throw new Error("text off its panel: " + bad.join("; "));
 }
 
@@ -385,6 +382,11 @@ function render(t) {
     st.className = stamp.ok ? "ok" : "bad";
     st.style.opacity = fade;
     st.style.transform = `translate(-50%, -50%) rotate(-6deg) scale(${s})`;
+    // A stamp sits where it hides nothing the lesson needs: over the console's empty top,
+    // or ("place": "dock") over the dock's empty lower row once the console is full.
+    st.style.left = stamp.place === "dock" ? "742px" : "488px";
+    st.style.top = stamp.place === "dock" ? "640px" : "906px";
+    st.style.fontSize = stamp.place === "dock" ? "42px" : "60px";
   } else st.style.opacity = 0;
 
   // The end card, and its fade back to the first frame.

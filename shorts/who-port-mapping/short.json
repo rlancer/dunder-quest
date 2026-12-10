@@ -409,7 +409,8 @@
           "ok": true,
           "check": "served",
           "holds": true,
-          "sfx": "win_scene"
+          "sfx": "win_scene",
+          "place": "dock"
         }
       ],
       "hold": 0.9

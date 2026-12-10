@@ -91,11 +91,11 @@
     ],
     "labels": [
       "JAM",
-      "OATS",
-      "PEAS",
-      "RICE",
       "TEA",
-      "SALT"
+      "OIL",
+      "HAM",
+      "FIG",
+      "NUT"
     ]
   },
   "beats": [
@@ -188,8 +188,8 @@
     },
     {
       "who": "hugh",
-      "text": "One catch. On one row, with nowrap, align-content does nothing at all.",
-      "say": "One catch. [beat] On one row, with no wrap, align content does nothing at all.",
+      "text": "One catch. With nowrap, align-content does nothing at all.",
+      "say": "One catch. [beat] With no wrap, align content does nothing at all.",
       "do": [
         {
           "at": 1.0,

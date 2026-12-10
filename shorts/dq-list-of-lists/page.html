@@ -74,25 +74,25 @@
   #out .cursor { display: inline-block; width: 0.5em; height: 0.8em; background: var(--cream); vertical-align: -0.1em; }
 
   /* The knight's map: drawn from the console's grid. */
-  #map { left: 36px; width: 884px; height: 300px; background: rgba(29, 24, 56, .95); border-color: #000; }
+  #map { left: 36px; width: 884px; height: 340px; background: rgba(29, 24, 56, .95); border-color: #000; }
   #map .head { background: #0b0918; color: var(--gold); }
   #map .head .note { color: var(--dim); font-size: 24px; }
   #board { position: absolute; left: 18px; top: 66px; }
-  .row { position: absolute; left: 0; height: 72px; display: flex; align-items: center; }
-  .row .lab { width: 150px; font-family: "VT323"; font-size: 50px; color: var(--cream); }
-  .row .sq { position: relative; width: 66px; height: 66px; margin-right: 8px; background-size: 66px 66px; image-rendering: pixelated; opacity: .95; }
-  .row .sq img { position: absolute; left: 1px; top: -4px; width: 64px; height: 56px; image-rendering: pixelated; }
+  .row { position: absolute; left: 0; height: 86px; white-space: nowrap; display: flex; align-items: center; }
+  .row .lab { width: 158px; font-family: "VT323"; font-size: 50px; color: var(--cream); }
+  .row .sq { position: relative; width: 80px; height: 80px; margin-right: 8px; background-size: 80px 80px; image-rendering: pixelated; opacity: .95; }
+  .row .sq img { position: absolute; left: 0; top: -6px; width: 80px; height: 70px; image-rendering: pixelated; }
   .row .sq.dim { opacity: .45; }
   .row .tag { margin-left: 16px; font-family: "VT323"; font-size: 50px; padding: 0 12px; height: 56px; line-height: 58px; border-radius: 6px; color: var(--ink); }
-  #knight { position: absolute; left: 640px; top: 58px; width: 144px; height: 224px; image-rendering: pixelated; background-repeat: no-repeat; }
-  #kname { position: absolute; left: 560px; width: 300px; top: 250px; text-align: center; font-size: 22px; color: var(--dim); }
+  #knight { position: absolute; left: 650px; top: 60px; width: 144px; height: 224px; image-rendering: pixelated; background-repeat: no-repeat; }
+  #kname { position: absolute; left: 572px; width: 300px; top: 292px; text-align: center; font-size: 22px; color: var(--dim); }
 
   #stamp { position: absolute; left: 478px; top: 590px; font-weight: 700; font-size: 54px; padding: 8px 24px;
            border: 10px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(246, 236, 210, .95); }
   #stamp.ok { color: var(--green); border-color: var(--green); }
   #stamp.bad { color: var(--red); border-color: var(--red); }
 
-  #talk { left: 36px; top: 1316px; width: 884px; height: 196px; background: rgba(21, 18, 42, .95); border-color: #000; }
+  #talk { left: 36px; top: 1366px; width: 884px; height: 196px; background: rgba(21, 18, 42, .95); border-color: #000; }
   #face { position: absolute; left: 12px; top: 12px; width: 172px; height: 172px; background: #3a3358; overflow: hidden; }
   #sprite { position: absolute; image-rendering: pixelated; background-repeat: no-repeat; }
   #name { position: absolute; left: 0; top: -44px; height: 40px; line-height: 42px; padding: 0 14px; background: var(--gold); color: var(--ink);
@@ -298,7 +298,7 @@ function render(t) {
     const label = isGrid ? `grid[${y}]` : "row";
     const squares = row.map((c) => `<div class="sq${grid ? "" : " dim"}" style="background-image:url('${imgs.tile.src}')">${c === 1 ? `<img src="${imgs.shrub.src}" style="transform: translateY(${(1 - pop) * -40}px); opacity:${pop}">` : ""}</div>`).join("");
     const tag = names ? `<div class="tag" style="background:${TAG_COLOURS[names[y]]}">row ${names[y]}</div>` : "";
-    return `<div class="row" style="top:${y * 74 + (isGrid ? 0 : 74)}px"><div class="lab">${label}</div>${squares}${tag}</div>`;
+    return `<div class="row" style="top:${y * 88 + (isGrid ? 0 : 88)}px"><div class="lab">${label}</div>${squares}${tag}</div>`;
   }).join("");
   const shrubs = grid ? grid.flat().filter((c) => c === 1).length : 0;
   const planted = code.filter((l) => /\]\s*=\s*1$/.test(l)).length;
@@ -362,6 +362,9 @@ function render(t) {
   for (const el of $("code").children) inside(textWidth(el).width ? { getBoundingClientRect: () => textWidth(el), textContent: el.textContent } : el, $("scroll"), "a code line");
   for (const el of $("out").children) inside({ getBoundingClientRect: () => textWidth(el), textContent: el.textContent }, $("console"), "a console line");
   for (const el of $("board").querySelectorAll(".row")) inside({ getBoundingClientRect: () => { const r = el.getBoundingClientRect(); const last = el.lastElementChild.getBoundingClientRect(); return { left: r.left, top: r.top, right: last.right, bottom: r.bottom, width: 1 }; }, textContent: el.textContent }, $("map"), "a map row");
+  inside({ getBoundingClientRect: () => textWidth($("kname")), textContent: $("kname").textContent }, $("map"), "the knight's name");
+  if ($("map").getBoundingClientRect().bottom + 8 > $("name").getBoundingClientRect().top) throw new Error("the map runs into the talk panel");
+  if ($("talk").getBoundingClientRect().bottom > 1920 - 330) throw new Error("the talk panel is in YouTube's bottom strip");
   for (const el of document.querySelectorAll("#title .t, #endtext > div")) {
     const r = el.getBoundingClientRect();
     if (r.width && (r.left < 16 || r.right > SAFE_RIGHT)) throw new Error(`the heading passes the safe area: ${el.textContent} ${r.left}-${r.right}`);

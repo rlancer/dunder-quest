@@ -181,7 +181,7 @@
           "kind": "mark",
           "text": "* 3",
           "nth": 1,
-          "dur": 5.2
+          "dur": 6.0
         }
       ]
     },
@@ -210,7 +210,7 @@
           "kind": "mark",
           "text": "[0] * 3",
           "nth": 0,
-          "dur": 2.6
+          "dur": 4.2
         }
       ]
     },
@@ -282,13 +282,8 @@
     {
       "who": "tom",
       "text": "False. Three rows, three lists.",
-      "say": "False. [beat] Three rows, three lists."
-    },
-    {
-      "who": "squire",
-      "text": "He'll want another shrub now, won't he?",
-      "say": "[groans] He'll want another shrub now, won't he?",
-      "hold": 0.4
+      "say": "False. [beat] Three rows, three lists.",
+      "hold": 0.5
     },
     {
       "who": "tom",

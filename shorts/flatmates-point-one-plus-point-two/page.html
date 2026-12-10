@@ -80,7 +80,8 @@
   #repl .old { opacity: .55; }
   #repl .cursor { display: inline-block; width: 32px; height: 56px; background: var(--js); vertical-align: -8px; }
 
-  #stamp { position: absolute; left: 640px; top: 1010px; font-family: "Pixelify"; font-weight: 700; font-size: 66px; padding: 4px 28px;
+  /* VT323, not Pixelify: Pixelify's bold C reads as O ("EXAOT"). */
+  #stamp { position: absolute; left: 640px; top: 1010px; font-family: "VT323"; font-size: 92px; line-height: 84px; letter-spacing: 3px; padding: 2px 26px;
            border: 10px solid; border-radius: 14px; white-space: nowrap; transform-origin: 50% 50%; background: rgba(245, 235, 214, .95); }
   #stamp.weird { color: var(--red); border-color: var(--red); }
   #stamp.good { color: #2f8a3e; border-color: #2f8a3e; }
