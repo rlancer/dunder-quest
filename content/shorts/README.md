@@ -21,12 +21,12 @@ Every Short goes through these steps, in this order. Rob asked for a process in 
 4. **Voices**, then **stills**, then **render** (the commands are under "Making one"). The renderer fails if a stamp on screen isn't what the browser did: fix the Short, never the check.
 5. **Send Rob the render** (`out/<short>.mp4`) as a file, since agents can't hear: he listens when he can, and a fix goes up as a new upload. It's no longer a gate: Rob decided on 10 December 2026 that Shorts go straight up public.
 6. **Dry run**: `scripts/youtube_upload.py <short> --dry-run` checks the render is vertical and three minutes or less and holds the `youtube` block to step 3 (link, hashtag, playlists, title length, tags). Fix whatever it lists.
-7. **Upload**: `scripts/youtube_upload.py <short>`. A Short goes up **public** by default, into its playlists; the script checks from outside that it's public, and writes its video ID and the day into `short.json` (`video` and `published`). `--private` uploads it private instead, and `--publish` makes it public later (that's how the first ten went up).
+7. **Upload**: `scripts/youtube_upload.py <short>`. A Short goes up **public** by default (or drip-scheduled with `--publish-at YYYY-MM-DDTHH:MM:SSZ`, 1–2/day instead of dumping dozens at once), into its playlists; the script checks from outside that a public upload is visible, and writes its video ID and the day into `short.json` (`video` and `published`). `--private` uploads it private instead, and `--publish` makes it public later (or records `published` once a scheduled upload has gone live).
 8. **Watch it on a phone**, in the YouTube app: the captions and code clear of YouTube's buttons, the sound, the loop back to the start. If something's wrong, fix it and upload again, and delete the old one in Studio.
 9. (Was: publish with `--publish` once Rob had listened. Since 10 December 2026 the upload is public, so there's nothing to do here.)
-10. **In YouTube Studio, by hand** (the API can't do these): set the Short's **related video** to the game's trailer, so a viewer is one tap from the game; and **pin a comment** that asks the question the Short sets up ("Flex or grid?"), which is where the argument goes.
+10. **In YouTube Studio, by hand** (the API can't do these): set the Short's **related video** to the game's trailer, so a viewer is one tap from the game; **pin a comment** that asks the question the Short sets up ("Flex or grid?"), which is where the argument goes; and upload `out/<short>.srt` under Subtitles if rendered locally. See [docs/playbooks/shorts-marketing.md](../../docs/playbooks/shorts-marketing.md) for the prioritized queue and cross-posting workflow.
 11. **Record it**: a row in "Shorts so far" below, in a PR with `short.json`. The site's pages of Shorts update by themselves from `short.json` (`site/pages/shorts.ts`): every Short with a `video` and a `published` date is on its topic's page, /shorts/<topic>/ (`buildShortsTopic`), ordered by skill level (`beginner` → `intermediate` → `advanced`) with level badges and filters, its lesson, the code, every line that's said and a link to its game; /shorts/ (`buildShorts`) shows each topic's newest four as cards, linking on to the topic's page; and the game's own page links to it (Grid Designs' does through `gameShortLinks`; add that call to another game's page builder with its first Short).
-12. **Two days later, note the numbers** in its `short.json`, as `"numbers": {"on": "YYYY-MM-DD", "views": 0, "viewedPct": 0, "avgSeconds": 0}`: the day you read them, views, the percentage who viewed rather than swiped away, and the average view duration in seconds (YouTube Studio, Analytics). Only figures read off Studio, never guessed; leave out a figure you couldn't read. `bun scripts/status.ts` lists the Shorts that are due them, and every Short's numbers so far, most viewed first; `bun scripts/check_games.ts` checks their shape. What works goes into "The strategy".
+12. **Two days later, note the numbers** in its `short.json`, as `"numbers": {"on": "YYYY-MM-DD", "views": 0, "viewedPct": 0, "avgSeconds": 0}`: run `mise exec -- python scripts/youtube_stats.py --write` to populate `on` and live `views` without overwriting `viewedPct` or `avgSeconds`, then read `viewedPct` (percentage who viewed rather than swiped away) and `avgSeconds` (average view duration in seconds) from YouTube Studio Analytics. Only figures read off Studio or the API, never guessed; leave out a figure you couldn't read. `bun scripts/status.ts` lists the Shorts that are due them, and every Short's numbers so far, most viewed first; `bun scripts/check_games.ts` checks their shape. What works goes into "The strategy" and [the Shorts marketing playbook](../../docs/playbooks/shorts-marketing.md).
 
 To change a title, description or tags after it's up, edit `short.json` and run `scripts/youtube_upload.py <short> --update`.
 
@@ -64,7 +64,7 @@ A Short is a folder:
 - `page.html` draws one frame (`render(t)`) at 1080×1920. Everything is timed by `render.ts` from the voice clips, so editing a line and running `voice.py` again re-times the whole Short. Keep the bottom 330 px and the right-hand 140 px clear of anything that matters: that's where YouTube puts the title, the channel and the buttons.
 - `verify.ts` (optional, and every Short since the first has one) runs everything the Short shows through the real thing (git, SQLite, bash and coreutils, Node, rustc, a real `Bun.serve` and `fetch`, Docker, Python, JavaScript's `RegExp`) and fails unless the output is what `short.json` shows. `render.ts` runs it first, so a Short can't render with an answer the real tool wouldn't give. A stamp's `check` names the boolean the page's `render(t)` returns for what the stamp claims.
 - `voice/` holds the clips, named for the speaker and the words as the games name theirs. They're kept in git, since regenerating gives a different reading.
-- `out/` is git-ignored: the render, its picture, the timeline and stills.
+- `out/` is git-ignored: the render, its picture, the timeline, its `.srt` caption file (`out/<short>.srt`) and stills.
 
 The sound is the game's own: its music for that place, low under the voices, and its effects on the actions (a chip, the eraser, the stamp, the applause, the buzzer, the sting), mixed to YouTube's -14 LUFS. The voices are sped up by the Short's `tempo` (1.08 here) and their long pauses closed up, because a Short moves faster than a game.
 
@@ -133,16 +133,17 @@ A Short's upload form is the `youtube` block of its `short.json` (step 3 above).
 `scripts/youtube_upload.py` (Python from mise, run from the repo root; the credentials are on Rob's machine, or a cloud session's `DQ_YT_TOKEN_JSON` as `docs/decisions/shorts.md` describes) does steps 6, 7 and 9, and sets the rest of `UPLOAD_SETTINGS` (English, not made for kids, no altered or synthetic content), with Education as the category:
 
 ```sh
-mise exec -- python scripts/youtube_upload.py grid-center-a-div --dry-run   # check, sign in to nothing
-mise exec -- python scripts/youtube_upload.py grid-center-a-div             # upload, public
-mise exec -- python scripts/youtube_upload.py grid-center-a-div --private   # upload, private
-mise exec -- python scripts/youtube_upload.py grid-center-a-div --publish   # make a private one public
-mise exec -- python scripts/youtube_upload.py grid-center-a-div --update    # send an edited form
+mise exec -- python scripts/youtube_upload.py grid-center-a-div --dry-run                             # check, sign in to nothing
+mise exec -- python scripts/youtube_upload.py grid-center-a-div                                       # upload, public
+mise exec -- python scripts/youtube_upload.py grid-center-a-div --publish-at 2026-12-20T15:00:00Z    # drip-schedule (private until UTC time)
+mise exec -- python scripts/youtube_upload.py grid-center-a-div --private                             # upload, private
+mise exec -- python scripts/youtube_upload.py grid-center-a-div --publish                             # make a private one public
+mise exec -- python scripts/youtube_upload.py grid-center-a-div --update                              # send an edited form
 ```
 
 Each one that changes something asks first (`--yes` doesn't). The first Short went up this way and was made public through the API on 9 December 2026, with no audit needed (see `docs/playbooks/youtube-upload.md`). If the script can't be run, upload in Rob's Chrome the way `docs/playbooks/youtube-upload.md` describes for trailers (a Short is under 10 MB, so it goes up in one piece), typing the same form.
 
-Not done yet: the brand kit's YouTube page (/brand/youtube/) lists a "Vertical Short" as coming, but doesn't have a form for Shorts (the form lives in `short.json` instead). A caption track uploaded with each Short would give YouTube's search the words as well as the burned-in captions, but it needs the `youtube.force-ssl` scope, so a new sign-in. The site lists the public Shorts at /shorts/ (step 11).
+Not done yet: the brand kit's YouTube page (/brand/youtube/) lists a "Vertical Short" as coming, but doesn't have a form for Shorts (the form lives in `short.json` instead). `render.ts` now writes `out/<short>.srt` alongside every render so caption tracks can be uploaded in YouTube Studio for YouTube Search SEO; uploading them through the API still needs the `youtube.force-ssl` scope (so a new sign-in). The site lists the public Shorts at /shorts/ (step 11). For live view tracking and distribution beyond YouTube, see [docs/playbooks/shorts-marketing.md](../../docs/playbooks/shorts-marketing.md).
 
 ## Shorts so far
 

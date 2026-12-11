@@ -71,6 +71,7 @@ Each file is a list of decisions made with Rob, with when and why. Read the one 
 - [Uploading a trailer to YouTube](docs/playbooks/youtube-upload.md): through the YouTube Data API, or in Rob's Chrome.
 - [Drafting a LinkedIn post with a video](docs/playbooks/linkedin.md): never press Post without Rob.
 - [Making a Short](content/shorts/README.md).
+- [Marketing and distributing Shorts](docs/playbooks/shorts-marketing.md): live analytics, Step 10 funnel fixes, cross-posting and launch pitches.
 
 ## Why it's a learning game
 
