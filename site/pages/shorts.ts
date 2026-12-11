@@ -3,7 +3,7 @@
 
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { gamePage } from "../static/social/bar.ts";
+import { PLAYGROUND_TOPICS, gamePage } from "../static/social/bar.ts";
 import { GAMES, type GameKey } from "../static/social/games.ts";
 import { longDate } from "../../deploy/src/post.ts";
 import { CHANNEL, Json, ROOT, SITE_PAGE, SITE_URL, esc, page, read } from "../lib.ts";
@@ -97,7 +97,12 @@ export function gameShortLinks(key: GameKey, prefix: string): string {
 export function shortsSection(key: GameKey, prefix: string, cls: string, who: string): string {
   const links = gameShortLinks(key, prefix);
   if (!links) return "";
-  const text = `<p>${esc(who)} in YouTube Shorts too: one thing people search for, the trap first and then the fix, in under a minute. ${links}. Each is on <a href="${prefix}shorts/${GAMES[key].topic}/">our page of ${esc(TOPICS[GAMES[key].topic as TopicKey].name)} Shorts</a> with the code it teaches and every word that's said.</p>`;
+  const topicKey = GAMES[key].topic as TopicKey;
+  const topicName = TOPICS[topicKey].name;
+  const hub = PLAYGROUND_TOPICS.has(topicKey)
+    ? ` See them alongside a live ${esc(topicName)} playground and quiz on <a href="${prefix}learn/${topicKey}/">Learn ${esc(topicName)}</a>.`
+    : ` Everything else on ${esc(topicName)}, quiz included, is on <a href="${prefix}learn/${topicKey}/">Learn ${esc(topicName)}</a>.`;
+  const text = `<p>${esc(who)} in YouTube Shorts too: one thing people search for, the trap first and then the fix, in under a minute. ${links}. Each is on <a href="${prefix}shorts/${topicKey}/">our page of ${esc(topicName)} Shorts</a> with the code it teaches and every word that's said.${hub}</p>`;
   const head = cls === "section"
     ? `<p class="kicker">Shorts</p>\n  <h2 id="shorts-h">One-minute lessons</h2>`
     : `<h2>One-minute lessons</h2>`;
@@ -141,7 +146,7 @@ export function buildShorts(shorts: Short[], prefix: string): string {
 </section>
 ${topics}`;
   return page("Shorts", body, prefix, {
-    description: SHORTS_DESC, path: "shorts/", ...SITE_PAGE, head: forward,
+    description: SHORTS_DESC, path: "shorts/", active: "shorts/", ...SITE_PAGE, head: forward,
     fullTitle: "Shorts: one-minute programming lessons · Dunder Quest",
   });
 }
@@ -178,17 +183,20 @@ export function buildShortsTopic(key: TopicKey, all: Short[], prefix: string): s
   }));
   const ld = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": videos }).replace(/</g, "\\u003c")}</script>`;
   const name = TOPICS[key].name;
+  const jump = shortTopics(all).map((t) =>
+    `<a href="${prefix}shorts/${t}/"${t === key ? ' aria-current="page"' : ""}>${esc(TOPICS[t].word)}</a>`).join("");
   const body = `
 <section class="section page-head shorts" style="--accent:${GAMES[shorts[0].game].accent}">
   <p class="kicker"><a href="${prefix}shorts/">Shorts</a></p>
   <h1>${esc(topicTitle(key))} in a minute</h1>
-  <p class="lede">${shorts.length === 1 ? "One lesson" : `${shorts.length} lessons`} on ${esc(name)}, each one thing people search for: the trap first, then the fix, shown working, with the code it teaches and every word that's said. Everything else on ${esc(name)}, the game and the quiz included, is on <a href="${prefix}learn/${key}/">Learn ${esc(name)}</a>.</p>
+  <p class="lede">${shorts.length === 1 ? "One lesson" : `${shorts.length} lessons`} on ${esc(name)}, each one thing people search for: the trap first, then the fix, shown working, with the code it teaches and every word that's said. Everything else on ${esc(name)}${PLAYGROUND_TOPICS.has(key) ? ", the live playground, the game and the quiz" : ", the game and the quiz"} included, is on <a href="${prefix}learn/${key}/">Learn ${esc(name)}</a>.</p>
+  <nav class="shorts-jump" aria-label="Topics">${jump}</nav>
   <ul class="shorts-list">${items}
   </ul>
 </section>`;
   return page(`${topicTitle(key)} Shorts`, body, prefix, {
     description: `One-minute ${name} lessons from the Dunder Quest games: the trap first, then the fix, shown working, with the code and every word that's said.`,
-    path: `shorts/${key}/`, ...SITE_PAGE, head: ld,
+    path: `shorts/${key}/`, active: "shorts/", ...SITE_PAGE, head: ld,
     fullTitle: `${topicTitle(key)} in a minute: Shorts · Dunder Quest`,
     scripts: `<script src="${prefix}static/trailer.js"></script>`,
   });

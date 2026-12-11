@@ -311,8 +311,8 @@ ${shortsSection("flatmates", prefix, "section", "Clive and Jazz teach")}
 
 <section class="section fm-family" aria-labelledby="family-h">
   <p class="kicker">a ${WORDMARK} game</p>
-  <h2 id="family-h">Prefer Python?</h2>
-  <p class="lede">Flatmates.js is the second Dunder Quest game. The first, <a href="${prefix}${QUEST_PAGE}">Dunder Quest</a>, teaches Python on a quest for the Grail: slice a list to lay a bridge, loop a lift up a cave wall, and duel the Bridgekeeper. The third, <a href="${prefix}curb/">Curb Your Oxidation</a>, teaches Rust on the Westside of LA, and the fifth, <a href="${prefix}prince/">Prince of Versions</a>, teaches Git with a dagger that turns back time.</p>
+  <h2 id="family-h">More JavaScript, and the rest of the games</h2>
+  <p class="lede">Try JavaScript live in our browser REPL, take the quiz, or watch the one-minute lessons on <a href="${prefix}learn/javascript/">Learn JavaScript</a>. Flatmates.js is one of ten free <a href="${prefix}">Dunder Quest games</a> teaching Python, JavaScript, Rust, Git, SQL, regex, bash, HTTP, Docker and CSS — see every topic on <a href="${prefix}learn/">Learn by topic</a>.</p>
   <p class="fine">Flatmates.js is an homage to a certain Croydon flat-share sitcom. The names and jokes are winks, not the show's own characters or lines, and it isn't affiliated with or endorsed by anyone who made it.</p>
 </section>`;
   return fmPage(body, prefix);

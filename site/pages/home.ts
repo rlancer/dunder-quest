@@ -5,11 +5,29 @@ import { gameIcon, gamePage } from "../static/social/bar.ts";
 import { clubJoinHtml } from "../static/social/club_button.ts";
 import { GAMES, RELEASED, isNew, type GameKey } from "../static/social/games.ts";
 import { quizWord } from "../../content/quiz/quiz.ts";
+import { TOPICS, type TopicKey } from "../../content/topics.ts";
+import { playground } from "../../content/try/try.ts";
 import { type Post } from "../../deploy/src/post.ts";
-import { CHANNEL, CURB, FLATMATES, LIEUTENANT, PRINCE, QUEST, QUEST_PAGE, SITE_PAGE, WORDMARK, esc, page, resumePanel, topic, trailerPlayer } from "../lib.ts";
+import { CHANNEL, CURB, FLATMATES, LIEUTENANT, PRINCE, QUEST, QUEST_PAGE, SITE_PAGE, SITE_URL, WORDMARK, esc, page, resumePanel, topic, trailerPlayer } from "../lib.ts";
 import { postCard } from "./blog.ts";
+import { learnTopics } from "./learn.ts";
 import { allShorts, shortUrl } from "./shorts.ts";
 import { allQuizzes, quizSlug } from "./quiz.ts";
+
+/** Track and play-style tags for the home page's game catalog filter. */
+type Track = "web" | "backend" | "systems";
+const GAME_META: Record<GameKey, { track: Track; style: string }> = {
+  "dunder-quest": { track: "backend", style: "Platformer" },
+  flatmates: { track: "web", style: "Platformer" },
+  curb: { track: "systems", style: "Puzzle" },
+  prince: { track: "systems", style: "Platformer" },
+  lieutenant: { track: "backend", style: "Puzzle · No typing" },
+  greedy: { track: "systems", style: "Puzzle · No typing" },
+  shell: { track: "backend", style: "Puzzle · No typing" },
+  nothing: { track: "web", style: "Puzzle · No typing" },
+  who: { track: "backend", style: "Puzzle · No typing" },
+  grid: { track: "web", style: "Puzzle · No typing" },
+};
 
 /** "Rust in Curb Your Oxidation, Python in Dunder Quest ... and CSS in Grid Designs", for the descriptions search engines show. */
 export function topicsInGames(order: GameKey[]): string {
@@ -106,6 +124,12 @@ export function buildSplash(posts: Post[], prefix = ""): string {
   const quizzes = allQuizzes();
   const chips = quizzes.map((quiz) =>
     `<li><a href="${prefix}quiz/${quizSlug(quiz)}/" style="--accent:${GAMES[quiz.game].accent}">${esc(quizWord(quiz))}</a></li>`).join("");
+  const topics = learnTopics();
+  const playgrounds = topics.filter((key) => Boolean(playground(key)));
+  const tryChips = playgrounds.map((key) => {
+    const game = RELEASED.find((g) => GAMES[g].topic === key)!;
+    return `<li><a href="${prefix}learn/${key}/#try" style="--accent:${GAMES[game].accent}">${esc(TOPICS[key].word)}</a></li>`;
+  }).join("");
   const shorts = allShorts();
   // The newest four, one a game, so the band shows four subjects.
   const picked = shorts.filter((s, i) => shorts.findIndex((t) => t.game === s.game) === i).slice(0, 4);
@@ -119,21 +143,43 @@ export function buildSplash(posts: Post[], prefix = ""): string {
   const cast = cameoLanes(home, img);
   const def = GAMES[latest];
   const lessons = def.levels.map((level) => `<li>${esc(level.lesson)}</li>`).join("");
+  const filter = [
+    ["all", "All games"],
+    ["web", "Web (JS, CSS, HTTP)"],
+    ["backend", "Backend & data (Python, SQL, Bash, Docker)"],
+    ["systems", "Tools & systems (Git, Regex, Rust)"],
+  ].map(([value, label], i) =>
+    `<label><input type="radio" name="track" value="${value}"${i ? "" : " checked"}><span>${label}</span></label>`).join("");
   const cards = rest.map((key) => {
     const game = GAMES[key];
+    const meta = GAME_META[key];
     const about = gamePage(key, prefix);
     return `
-    <li class="game" id="game-${key}" style="--accent:${game.accent}">
+    <li class="game" id="game-${key}" data-track="${meta.track}" style="--accent:${game.accent}">
       <a class="game-art" href="${about}"><img src="${prefix}static/img/og/${game.og}" alt="${esc(home[key].alt)}" width="1200" height="630" loading="lazy"></a>
       <div class="game-copy">
         <p class="game-kick"><span class="kicker">Learn ${esc(topic(key))}</span>${isNew(key) ? '<span class="new">New</span>' : ""}<span class="game-count">${count(key)}</span></p>
         <h3><a href="${about}">${esc(game.name)}</a></h3>
+        <p class="game-meta"><span>${esc(meta.style)}</span><span class="dq-card-prog" data-dq-card="${key}" hidden></span></p>
         <p>${home[key].hook}</p>
-        <div class="cta"><a class="btn btn-small" href="${prefix}${game.play.slice(1)}">Play<span class="sr"> ${esc(game.name)}</span></a><a class="game-more" href="${about}">${home[key].more} →</a>${
+        <div class="cta"><a class="btn btn-small" href="${prefix}${game.play.slice(1)}">Play<span class="sr"> ${esc(game.name)}</span></a><a class="game-more" href="${about}">${home[key].more} →</a><a class="game-more" href="${prefix}learn/${game.topic}/">Topic hub →</a>${
   home[key].trailer ? `<a class="game-more" href="https://www.youtube.com/watch?v=${home[key].trailer}">Trailer<span class="sr"> for ${esc(game.name)}</span> →</a>` : ""}</div>
       </div>
     </li>`;
   }).join("");
+
+  const ld = `<script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Dunder Quest",
+    url: SITE_URL,
+    description: `Free pixel-art games, playgrounds, quizzes and one-minute lessons that teach real programming: ${topicsInGames(RELEASED)}.`,
+    potentialAction: {
+      "@type": "SearchAction",
+      target: `${SITE_URL}search/?q={search_term_string}`,
+      "query-input": "required name=search_term_string",
+    },
+  }).replace(/</g, "\\u003c")}</script>`;
 
   const body = `
 <section class="home-hero">
@@ -142,11 +188,14 @@ export function buildSplash(posts: Post[], prefix = ""): string {
     <h1>${WORDMARK}</h1>
     <p class="tag">Learn real programming, a few minutes at a time. Free, in your browser.</p>
     <ul class="doors">
+      <li><a href="${prefix}learn/"><span class="door-kick">${topics.length} topics · ${playgrounds.length} playgrounds</span><b>Learn by topic</b><span>The game, a live playground, quiz and Shorts together.</span></a></li>
       <li><a href="${prefix}quiz/"><span class="door-kick">${quizzes.length} quizzes</span><b>Test yourself</b><span>Ten questions, three minutes, then share your score.</span></a></li>
       <li><a href="${prefix}shorts/"><span class="door-kick">${shorts.length} lessons</span><b>Learn in a minute</b><span>The trap first, then the fix, shown working.</span></a></li>
       <li><a href="#games"><span class="door-kick">${RELEASED.length} games</span><b>Play to learn</b><span>One skill each, start to finish, with a story.</span></a></li>
     </ul>
     ${resumePanel("any", "btn btn-small")}
+    <p class="chips-label" id="try-h">Try code live in your browser</p>
+    <ul class="chips chips-try" aria-labelledby="try-h">${tryChips}</ul>
     <p class="chips-label" id="chips-h">Take a quiz on</p>
     <ul class="chips" aria-labelledby="chips-h">${chips}</ul>
   </div>
@@ -167,20 +216,21 @@ ${cast.top}
   <p class="lede">Short videos, each about one thing people search for, acted by the characters of our games: the trap first, then the fix, shown working. Every one has its code and every word that's said on <a href="${prefix}shorts/">our page of lessons</a>.</p>
   <ul class="shorts-home">${shortCards}
   </ul>
-  <div class="cta"><a class="btn btn-small" href="${prefix}shorts/">Every lesson</a><a class="btn btn-small btn-ghost" href="${prefix}quiz/">Every quiz</a></div>
+  <div class="cta"><a class="btn btn-small" href="${prefix}shorts/">Every lesson</a><a class="btn btn-small btn-ghost" href="${prefix}learn/">Learn by topic</a><a class="btn btn-small btn-ghost" href="${prefix}quiz/">Every quiz</a></div>
 </section>
 
-<section class="latest" style="--accent:${def.accent}" aria-labelledby="latest-h">
+<section class="latest" id="games" style="--accent:${def.accent}" aria-labelledby="latest-h">
   <div class="latest-in">
     <div class="latest-copy">
-      <p class="game-kick"><span class="new">Just out</span><span class="kicker">Learn ${esc(topic(latest))}</span></p>
+      <p class="game-kick"><span class="new">Just out</span><span class="kicker">Learn ${esc(topic(latest))}</span><span class="dq-card-prog" data-dq-card="${latest}" hidden></span></p>
       <h2 id="latest-h">${esc(def.name)}</h2>
       <p class="lede">${home[latest].hook}</p>
-      <p class="latest-count">${count(latest)}, in this order:</p>
+      <p class="latest-count">${count(latest)} · ${esc(GAME_META[latest].style)}, in this order:</p>
       <ol class="latest-lessons">${lessons}</ol>
       <div class="cta">
         <a class="btn" href="${prefix}${def.play.slice(1)}">Play ${esc(def.name)}</a>
         <a class="btn btn-ghost" href="${gamePage(latest, prefix)}">${home[latest].more}</a>
+        <a class="btn btn-ghost" href="${prefix}learn/${def.topic}/">Try ${esc(TOPICS[def.topic as TopicKey].word)} live</a>
       </div>
     </div>
     <div class="latest-media">
@@ -190,10 +240,11 @@ ${cast.top}
   ${cast.band}
 </section>
 
-<section class="section" id="games" aria-labelledby="games-h">
+<section class="section games-catalog" id="catalog" aria-labelledby="games-h">
   <p class="kicker">Every game</p>
   <h2 id="games-h">One game, one skill, start to finish</h2>
   <p class="lede">Each one teaches a single thing from the first step, with a cast and a story of its own. They're free, they run in your browser, and you never have to sign up to play.</p>
+  <form class="post-filter games-filter" aria-label="Filter games by track">${filter}</form>
   <ul class="games">${cards}
   </ul>
   <p class="count"><b>${RELEASED.length}</b> games · <b>${levels}</b> levels · every snippet checked against the real thing, from Python and rustc to git, SQLite, bash, Docker and Chrome. Trailers are on <a href="${CHANNEL}">youtube.com/@dunderquest</a>.</p>
@@ -233,8 +284,9 @@ ${cast.parade}
   // belong to Dunder Quest's page.
   const old = `<script>if (/^#(download|trailer)$/.test(location.hash)) location.replace("${prefix}${QUEST_PAGE}" + location.hash);</script>`;
   return page("", body, prefix, {
-    description: `Free pixel-art games that teach real programming: ${topicsInGames(RELEASED)}. Play them in your browser.`,
-    path: "", ...SITE_PAGE, fullTitle: "Dunder Quest · Games that teach programming",
+    description: `Free pixel-art games, live playgrounds, quizzes and one-minute lessons that teach real programming: ${topicsInGames(RELEASED)}. Play them in your browser.`,
+    path: "", ...SITE_PAGE, fullTitle: "Dunder Quest · Games, playgrounds and quizzes that teach programming",
+    head: ld,
     scripts: `${old}\n<script src="${prefix}static/trailer.js"></script>\n<script src="${prefix}static/cameo.js" defer></script>`, social: true,
   });
 }

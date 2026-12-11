@@ -67,7 +67,7 @@ ${body}
 <footer class="foot">
   <p>Dunder Quest: free pixel-art games that teach real programming, in your browser.</p>
   <p class="foot-games">${[...RELEASED].reverse().map((g) => `<a href="${GAMES[g].page}">${esc(GAMES[g].name)}</a>`).join(" · ")}</p>
-  <p><a href="/">All games</a> · <a href="/leaderboards/">Leaderboards</a> · <a href="/me/">Your progress</a> · <a href="/blog/">Blog</a> · <a href="/club/">Dunder Club</a> · <a href="/feedback/">Feedback</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
+  <p><a href="/">All games</a> · <a href="/learn/">Learn by topic</a> · <a href="/search/">Search</a> · <a href="/leaderboards/">Leaderboards</a> · <a href="/me/">Your progress</a> · <a href="/blog/">Blog</a> · <a href="/shorts/">Shorts</a> · <a href="/quiz/">Quizzes</a> · <a href="/club/">Dunder Club</a> · <a href="/about/">About</a> · <a href="/teachers/">For teachers</a> · <a href="/feedback/">Feedback</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
 </footer>
 ${menuScript("/")}
 <script type="module" src="/static/social/site.js"></script>
@@ -198,7 +198,9 @@ export async function profilePage(env: Env, url: URL, id: string): Promise<Respo
   }).join("");
   const rank = board?.me?.rank;
   const title = `${p.name} on Dunder Quest`;
-  const description = `${p.name} has ${p.xp.toLocaleString("en-US")} XP: ${p.levels} of ${total} levels cleared${p.completed ? ` and ${p.completed} ${p.completed === 1 ? "game" : "games"} finished` : ""} in free games that teach Rust, Python, JavaScript, Git and SQL.`;
+  const langs = RELEASED.map((g) => GAMES[g].lang);
+  const langList = `${langs.slice(0, -1).join(", ")} and ${langs[langs.length - 1]}`;
+  const description = `${p.name} has ${p.xp.toLocaleString("en-US")} XP: ${p.levels} of ${total} levels cleared${p.completed ? ` and ${p.completed} ${p.completed === 1 ? "game" : "games"} finished` : ""} in free games that teach ${langList}.`;
   const body = `
 <section class="section dq-profile">
   <p class="kicker">Player${rank ? ` · #${rank} overall` : ""}</p>

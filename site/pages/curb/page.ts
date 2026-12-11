@@ -328,8 +328,8 @@ ${trailer}${shortsSection("curb", prefix, "section", "Barry and Sharon teach")}
 
 <section class="section cy-family" aria-labelledby="family-h">
   <p class="kicker">a ${WORDMARK} game</p>
-  <h2 id="family-h">Prefer Python, JavaScript, or Git?</h2>
-  <p class="lede">Curb Your Oxidation is the third Dunder Quest game. <a href="${prefix}${QUEST_PAGE}">Dunder Quest</a> teaches Python on a quest for the Grail, <a href="${prefix}flatmates/">Flatmates.js</a> teaches JavaScript in a very small Croydon flat, and <a href="${prefix}prince/">Prince of Versions</a> teaches Git with a dagger that turns back time.</p>
+  <h2 id="family-h">More Rust, and the rest of the games</h2>
+  <p class="lede">Compile Rust live in your browser, take the ten-question Rust quiz, or watch the one-minute lessons on <a href="${prefix}learn/rust/">Learn Rust</a>. Curb Your Oxidation is one of ten free <a href="${prefix}">Dunder Quest games</a> teaching Python, JavaScript, Rust, Git, SQL, regex, bash, HTTP, Docker and CSS — see every topic on <a href="${prefix}learn/">Learn by topic</a>.</p>
   <p class="fine">Curb Your Oxidation is an homage to a certain LA cringe-comedy series. The names, lines and music are original, not the show's own, and it isn't affiliated with or endorsed by anyone who made it.</p>
 </section>`;
   return curbPage(body, prefix);

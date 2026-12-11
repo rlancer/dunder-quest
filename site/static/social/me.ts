@@ -4,7 +4,7 @@
 
 import { avatarSvg } from "./avatar.ts";
 import { clubButton } from "./club.ts";
-import { GAMES, ORDER, bestLine } from "./games.ts";
+import { GAMES, ORDER, RELEASED, bestLine } from "./games.ts";
 import {
   api, deleteAccount, googleButton, me, rename, signOut, token, useKey,
   type Certificate, type MeData, type Player, type Shot,
@@ -154,11 +154,12 @@ async function render(message = ""): Promise<void> {
   }
   const status = h("p.dq-status", { role: "status" }, message);
   if (!data) {
+    const latest = GAMES[RELEASED[RELEASED.length - 1]];
     root.replaceChildren(
       status,
       section("Not playing yet",
         h("p", {}, "You don't have a player on this browser yet. One is made for you, with a silly name, the first time you clear a level in any game. Nothing to sign up for."),
-        h("div.dq-actions", {}, h("a.btn", { href: "/curb/play/" }, "Play Curb Your Oxidation"), h("a.btn.btn-ghost", { href: "/" }, "All games"))),
+        h("div.dq-actions", {}, h("a.btn", { href: latest.play }, `Play ${latest.name}`), h("a.btn.btn-ghost", { href: "/learn/" }, "Learn by topic"), h("a.btn.btn-ghost", { href: "/" }, "All games"))),
       section("Already playing somewhere else?", signInBlock(null, status), keyBlock(status, false)),
     );
     return;

@@ -28,10 +28,13 @@ import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, rmSync, write
 import { join, resolve } from "node:path";
 import { SKY_ART } from "./sky.ts";
 import { QUESTIONS } from "../content/quiz/quiz.ts";
-import { type GameKey } from "./static/social/games.ts";
-import { CURB, FLATMATES, GREEDY, GRID, LIEUTENANT, NOTHING, PRINCE, QUEST, QUEST_PAGE, ROOT, SHELL, SITE, WHO, read, write } from "./lib.ts";
+import { GAMES, RELEASED, type GameKey } from "./static/social/games.ts";
+import { CURB, FLATMATES, GREEDY, GRID, LIEUTENANT, NOTHING, PRINCE, QUEST, QUEST_PAGE, ROOT, SHELL, SITE, SITE_URL, WHO, read, write } from "./lib.ts";
 import { FONTS, IMAGES, SHOTS, STAGES, buildGuide, buildHome, buildLesson, buildLessonsIndex, tagPlayPage } from "./pages/dunder-quest/page.ts";
 import { CAMEO_SCENES, CAMEO_SHEETS, buildSplash } from "./pages/home.ts";
+import { buildAbout } from "./pages/about.ts";
+import { buildSearch, buildSearchIndex } from "./pages/search.ts";
+import { buildTeachers } from "./pages/teachers.ts";
 import { buildClub, buildClubConfirm, buildClubLeave, buildFeedback, buildLeaderboards, buildMe } from "./pages/social.ts";
 import { buildBlogFeed, buildBlogIndex, buildBlogPost, checkPostLinks, loadPosts } from "./pages/blog.ts";
 import { buildPrivacy, buildTerms } from "./pages/legal.ts";
@@ -210,6 +213,11 @@ async function main(): Promise<void> {
     }
   }
   write(join(out, "feedback", "index.html"), buildFeedback("../"));
+  write(join(out, "about", "index.html"), buildAbout("../"));
+  write(join(out, "teachers", "index.html"), buildTeachers("../"));
+  const searchEntries = buildSearchIndex(posts, bank);
+  write(join(statics, "search-index.json"), JSON.stringify(searchEntries));
+  write(join(out, "search", "index.html"), buildSearch(searchEntries.length, "../"));
   write(join(out, "club", "index.html"), buildClub("../"));
   write(join(out, "club", "confirm", "index.html"), buildClubConfirm("../../"));
   write(join(out, "club", "leave", "index.html"), buildClubLeave("../../"));
@@ -218,6 +226,32 @@ async function main(): Promise<void> {
   write(join(out, "blog", "feed.xml"), buildBlogFeed(posts));
   checkPostLinks(posts, out);
   write(join(out, "404.html"), build404("/"));
+  const sitemapPaths = [
+    "",
+    "learn/",
+    ...learnTopics().map((key) => `learn/${key}/`),
+    "quiz/",
+    ...quizzes.map((q) => `quiz/${quizSlug(q)}/`),
+    "shorts/",
+    ...shortTopics(allShorts()).map((key) => `shorts/${key}/`),
+    ...RELEASED.flatMap((key) => [GAMES[key].page.slice(1), GAMES[key].play.slice(1)]),
+    "lessons/",
+    ...STAGES.map((stage) => `lessons/${stage.slug}/`),
+    "guide/",
+    "leaderboards/",
+    "blog/",
+    ...posts.map((post) => `blog/${post.slug}/`),
+    "about/",
+    "teachers/",
+    "search/",
+    "club/",
+    "feedback/",
+    "privacy/",
+    "terms/",
+  ];
+  const xmlEsc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  write(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="utf-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPaths.map((p) => `  <url><loc>${xmlEsc(`${SITE_URL}${p}`)}</loc></url>`).join("\n")}\n</urlset>\n`);
+  write(join(out, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /club/confirm/\nDisallow: /club/leave/\nDisallow: /brand/\n\nSitemap: ${SITE_URL}sitemap.xml\n`);
   write(join(out, "_redirects"), Object.entries(OLD_SLUGS).map(([old, slug]) =>
     `/lessons/${old}/ /lessons/${slug}/ 301\n/lessons/${old} /lessons/${slug}/ 301\n`).join(""));
   console.log(`site built into ${out}`);

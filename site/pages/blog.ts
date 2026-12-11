@@ -107,7 +107,17 @@ export function buildBlogPost(post: Post, posts: Post[], prefix: string): string
   const hero = game ? `
   <a class="post-hero" href="${gamePage(post.game as GameKey, prefix)}"><img src="${prefix}static/img/og/${game.og}" alt="${esc(GAMES[post.game as GameKey].ogAlt)}" width="1200" height="630"></a>` : "";
   const play = game ? `
-  <div class="cta post-play"><a class="btn" href="${prefix}${game.play.slice(1)}">Play ${esc(game.name)}</a><a class="btn btn-ghost" href="${gamePage(post.game as GameKey, prefix)}">${GAMES[post.game as GameKey].home.more}</a></div>` : "";
+  <div class="cta post-play"><a class="btn" href="${prefix}${game.play.slice(1)}">Play ${esc(game.name)}</a><a class="btn btn-ghost" href="${gamePage(post.game as GameKey, prefix)}">${GAMES[post.game as GameKey].home.more}</a><a class="btn btn-ghost" href="${prefix}learn/${game.topic}/">Learn ${esc(game.lang)} hub</a></div>` : "";
+  const ld = `<script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.summary,
+    datePublished: post.date,
+    url: `${SITE_URL}blog/${post.slug}/`,
+    image: `${SITE_URL}static/img/og/${game ? game.og : "home.png"}`,
+    publisher: { "@type": "Organization", name: "Dunder Quest", url: SITE_URL },
+  }).replace(/</g, "\\u003c")}</script>`;
   const beside = (p: Post | undefined, label: string, cls: string) => (p
     ? `<a class="${cls}" href="${postUrl(p, prefix)}"><span>${label}</span><b>${esc(p.title)}</b></a>` : "<span></span>");
   const url = (href: string) => (href.startsWith("/") ? prefix + href.slice(1) : href);
@@ -137,7 +147,7 @@ ${renderHtml(post.body, { url })}
   <p class="post-all"><a href="${prefix}blog/">Every post</a></p>
 </section>`;
   return page(post.title, body, prefix, {
-    description: post.summary, path: `blog/${post.slug}/`, ...SITE_PAGE, active: "blog/", social: true, head: feedLink(prefix),
+    description: post.summary, path: `blog/${post.slug}/`, ...SITE_PAGE, active: "blog/", social: true, head: `${feedLink(prefix)}\n${ld}`,
     fullTitle: `${post.title} · Dunder Quest blog`,
     ...(game ? { image: game.og, imageAlt: GAMES[post.game as GameKey].ogAlt } : {}),
   });
