@@ -1,6 +1,7 @@
 {
   "title": "cd in a bash script doesn't change your directory: why, and source",
   "game": "shell",
+  "level": "intermediate",
   "url": "dunderquest.com/shell",
   "youtube": {
     "title": "cd in a bash script doesn't change directory? Here's why #bash",

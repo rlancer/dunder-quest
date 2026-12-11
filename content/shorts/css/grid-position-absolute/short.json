@@ -1,6 +1,7 @@
 {
   "title": "position: absolute not working? The parent needs position: relative",
   "game": "grid",
+  "level": "beginner",
   "url": "dunderquest.com/grid",
   "youtube": {
     "title": "position: absolute not working? Add position: relative #css",

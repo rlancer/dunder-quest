@@ -1,6 +1,7 @@
 {
   "title": "git pull: your local changes would be overwritten? Use git stash",
   "game": "prince",
+  "level": "intermediate",
   "url": "dunderquest.com/prince",
   "youtube": {
     "title": "git pull: local changes would be overwritten? Use git stash #git",

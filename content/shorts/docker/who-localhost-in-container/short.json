@@ -1,6 +1,7 @@
 {
   "title": "localhost doesn't work between Docker containers?",
   "game": "who",
+  "level": "advanced",
   "url": "dunderquest.com/who",
   "youtube": {
     "title": "localhost doesn't work between Docker containers? #docker",

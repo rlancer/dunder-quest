@@ -1,6 +1,7 @@
 {
   "title": "await inside forEach doesn't wait",
   "game": "flatmates",
+  "level": "intermediate",
   "url": "dunderquest.com/flatmates",
   "youtube": {
     "title": "Why doesn't await work in forEach? #javascript",

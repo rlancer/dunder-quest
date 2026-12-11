@@ -1,6 +1,7 @@
 {
   "title": "var vs let in a loop: why it prints 3, 3, 3",
   "game": "flatmates",
+  "level": "intermediate",
   "url": "dunderquest.com/flatmates",
   "youtube": {
     "title": "JavaScript var vs let in a loop: why it prints 3 3 3 #javascript",

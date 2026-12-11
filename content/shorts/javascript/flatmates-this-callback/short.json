@@ -1,6 +1,7 @@
 {
   "title": "Why is this undefined in a callback?",
   "game": "flatmates",
+  "level": "advanced",
   "url": "dunderquest.com/flatmates",
   "youtube": {
     "title": "JavaScript: why is this undefined in a callback? #javascript",

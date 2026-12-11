@@ -1,6 +1,7 @@
 {
   "title": "Regex: why does . match everything? Escape the dot",
   "game": "greedy",
+  "level": "beginner",
   "url": "dunderquest.com/greedy",
   "youtube": {
     "title": "Regex: why does . match everything? Escape the dot #regex #javascript",

@@ -1,6 +1,7 @@
 {
   "title": "width: 100vw makes a horizontal scrollbar? Use 100%",
   "game": "grid",
+  "level": "intermediate",
   "url": "dunderquest.com/grid",
   "youtube": {
     "title": "100vw causes a horizontal scrollbar? Use 100% #css",

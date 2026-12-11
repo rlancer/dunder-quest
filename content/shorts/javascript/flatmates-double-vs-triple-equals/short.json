@@ -1,6 +1,7 @@
 {
   "title": "== vs === in JavaScript",
   "game": "flatmates",
+  "level": "beginner",
   "url": "dunderquest.com/flatmates",
   "youtube": {
     "title": "== vs === in JavaScript: why \"\" == 0 is true #javascript",

@@ -12,7 +12,7 @@ import { TOPICS, type TopicKey, topicTitle } from "../../content/topics.ts";
 import { SITE_PAGE, SITE_URL, esc, page } from "../lib.ts";
 import { postCard, postTopics } from "./blog.ts";
 import { allQuizzes, quizCards } from "./quiz.ts";
-import { allShorts, shortUrl } from "./shorts.ts";
+import { allShorts, shortCard, shortLevelFilter, sortShortsByLevel } from "./shorts.ts";
 import { playground } from "../../content/try/try.ts";
 import { playgroundSection } from "./try.ts";
 
@@ -31,7 +31,7 @@ function gather(key: TopicKey, posts: Post[]) {
     games,
     quiz: allQuizzes().filter((quiz) => quiz.key === key),
     play: playground(key),
-    shorts: allShorts().filter((s) => s.topic === key),
+    shorts: sortShortsByLevel(allShorts().filter((s) => s.topic === key)),
     posts: posts.filter((post) => postTopics(post).includes(key)),
   };
 }
@@ -99,10 +99,7 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
       </div>
     </li>`;
   };
-  const shorts = all.shorts.map((s) => `
-    <li style="--accent:${GAMES[s.game].accent}"><a href="${shortUrl(s, prefix)}">
-      <img src="${prefix}static/img/shorts/${s.name}.png" alt="" width="480" height="270" loading="lazy">
-      <span class="kicker">${esc(GAMES[s.game].name)}</span><b>${esc(s.title)}</b></a></li>`).join("");
+  const shorts = all.shorts.map((s) => shortCard(s, prefix)).join("");
   const section = (id: string, kicker: string, heading: string, inner: string) => `
 <section class="section" id="learn-${id}" aria-labelledby="learn-${id}-h">
   <p class="kicker">${kicker}</p>
@@ -149,8 +146,12 @@ ${all.quiz.length ? section("quiz", "The quiz", "How good are you, really?", `
   <ul class="quiz-cards">${quizCards(all.quiz, prefix)}
   </ul>`) : ""}
 ${shorts ? section("shorts", "Shorts", "One-minute lessons", `
-  <ul class="shorts-home">${shorts}
-  </ul>
+  <p class="lede">Ordered from fundamentals to deep cuts. Pick a skill level or jump straight into any lesson.</p>
+  <div class="shorts-filter-wrap">
+    ${shortLevelFilter(all.shorts)}
+    <ul class="shorts-home">${shorts}
+    </ul>
+  </div>
   <div class="cta"><a class="btn btn-small btn-ghost" href="${prefix}shorts/${key}/">All ${all.shorts.length} ${esc(TOPICS[key].word)} Shorts with code →</a></div>`) : ""}
 ${pythonLessons}
 ${all.posts.length ? section("posts", "The blog", "What we've written about it", `

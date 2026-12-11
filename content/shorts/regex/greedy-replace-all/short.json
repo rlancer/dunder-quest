@@ -1,6 +1,7 @@
 {
   "title": "JavaScript replace only replaces the first one? Use the g flag",
   "game": "greedy",
+  "level": "intermediate",
   "url": "dunderquest.com/greedy",
   "youtube": {
     "title": "JavaScript replace only replaces the first one? Use the g flag #regex",

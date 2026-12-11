@@ -1,6 +1,7 @@
 {
   "title": "SQL BETWEEN dates missing the last day",
   "game": "lieutenant",
+  "level": "intermediate",
   "url": "dunderquest.com/lieutenant",
   "youtube": {
     "title": "SQL BETWEEN dates missing the last day? #sql",

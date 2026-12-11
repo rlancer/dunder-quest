@@ -1,6 +1,7 @@
 {
   "title": "SQL NOT IN returns no rows?",
   "game": "lieutenant",
+  "level": "advanced",
   "url": "dunderquest.com/lieutenant",
   "youtube": {
     "title": "SQL NOT IN returns no rows? Blame the NULL #sql",

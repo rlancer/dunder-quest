@@ -1,6 +1,7 @@
 {
   "title": "Git: discard changes to one file with git restore",
   "game": "prince",
+  "level": "beginner",
   "url": "dunderquest.com/prince",
   "youtube": {
     "title": "Git: discard changes to one file (git restore) #git",

@@ -1,6 +1,7 @@
 {
   "title": "Python is vs ==: the same number that isn't",
   "game": "dunder-quest",
+  "level": "intermediate",
   "url": "dunderquest.com/dunder-quest",
   "youtube": {
     "title": "Python is vs ==: why 257 is 257 can be False #python",

@@ -1,6 +1,7 @@
 {
   "title": "301 vs 308: why does my POST turn into a GET?",
   "game": "nothing",
+  "level": "advanced",
   "url": "dunderquest.com/nothing",
   "youtube": {
     "title": "301 vs 308 redirect: why does my POST turn into a GET? #http #api",

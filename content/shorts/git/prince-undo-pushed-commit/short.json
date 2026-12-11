@@ -1,6 +1,7 @@
 {
   "title": "How to undo a commit you already pushed",
   "game": "prince",
+  "level": "intermediate",
   "url": "dunderquest.com/prince",
   "youtube": {
     "title": "How to undo a pushed commit in Git (revert, not reset) #git",

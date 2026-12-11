@@ -1,6 +1,7 @@
 {
   "title": "Docker container data lost after rm? Keep it in a volume",
   "game": "who",
+  "level": "intermediate",
   "url": "dunderquest.com/who",
   "youtube": {
     "title": "Docker container data lost after rm? Keep it in a volume #docker",

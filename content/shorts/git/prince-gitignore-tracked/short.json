@@ -1,6 +1,7 @@
 {
   "title": ".gitignore not working? Untrack the file with git rm --cached",
   "game": "prince",
+  "level": "intermediate",
   "url": "dunderquest.com/prince",
   "youtube": {
     "title": ".gitignore not working? Untrack the file with git rm --cached #git",

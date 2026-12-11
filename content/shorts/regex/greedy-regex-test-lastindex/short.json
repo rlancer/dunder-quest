@@ -1,6 +1,7 @@
 {
   "title": "Regex test() true then false? It's the g flag",
   "game": "greedy",
+  "level": "advanced",
   "url": "dunderquest.com/greedy",
   "youtube": {
     "title": "Regex test() true then false? It's the g flag #javascript #regex",

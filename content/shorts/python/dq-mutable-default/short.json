@@ -1,6 +1,7 @@
 {
   "title": "Python's mutable default argument: the sack that never empties",
   "game": "dunder-quest",
+  "level": "intermediate",
   "url": "dunderquest.com/dunder-quest",
   "youtube": {
     "title": "Python mutable default argument: why your list keeps old items #python",

@@ -1,6 +1,7 @@
 {
   "title": "Docker port mapping not working? -p 8080 vs -p 8080:80",
   "game": "who",
+  "level": "beginner",
   "url": "dunderquest.com/who",
   "youtube": {
     "title": "Docker port mapping not working? -p 8080 vs -p 8080:80 #docker",

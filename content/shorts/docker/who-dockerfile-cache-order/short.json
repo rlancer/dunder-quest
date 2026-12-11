@@ -1,6 +1,7 @@
 {
   "title": "Why does Docker rebuild everything? Order your Dockerfile for the cache",
   "game": "who",
+  "level": "intermediate",
   "url": "dunderquest.com/who",
   "youtube": {
     "title": "Why does Docker rebuild everything? Dockerfile cache order #docker",

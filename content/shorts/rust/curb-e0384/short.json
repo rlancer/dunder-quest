@@ -1,6 +1,7 @@
 {
   "title": "Rust E0384: cannot assign twice to immutable variable",
   "game": "curb",
+  "level": "beginner",
   "url": "dunderquest.com/curb",
   "youtube": {
     "title": "Rust E0384: cannot assign twice to immutable variable #rust",

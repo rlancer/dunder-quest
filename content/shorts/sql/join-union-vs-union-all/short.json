@@ -1,6 +1,7 @@
 {
   "title": "SQL UNION vs UNION ALL",
   "game": "lieutenant",
+  "level": "intermediate",
   "url": "dunderquest.com/lieutenant",
   "youtube": {
     "title": "SQL UNION vs UNION ALL: why rows disappear #sql",

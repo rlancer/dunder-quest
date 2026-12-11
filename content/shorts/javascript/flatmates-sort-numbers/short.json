@@ -1,6 +1,7 @@
 {
   "title": "Why does JavaScript sort numbers wrong?",
   "game": "flatmates",
+  "level": "intermediate",
   "url": "dunderquest.com/flatmates",
   "youtube": {
     "title": "Why does JavaScript sort numbers wrong? [1, 10, 2].sort() #javascript",

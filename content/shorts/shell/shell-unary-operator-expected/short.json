@@ -1,6 +1,7 @@
 {
   "title": "bash: [: =: unary operator expected: why, and the fix",
   "game": "shell",
+  "level": "intermediate",
   "url": "dunderquest.com/shell",
   "youtube": {
     "title": "bash: unary operator expected? Quote your variable #bash #linux",

@@ -1,6 +1,7 @@
 {
   "title": "SQL COUNT(*) vs COUNT(column)",
   "game": "lieutenant",
+  "level": "intermediate",
   "url": "dunderquest.com/lieutenant",
   "youtube": {
     "title": "SQL COUNT(*) vs COUNT(column): why your count is wrong #sql",

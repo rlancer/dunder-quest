@@ -8,10 +8,11 @@ import { GAMES, type GameKey } from "../static/social/games.ts";
 import { longDate } from "../../deploy/src/post.ts";
 import { CHANNEL, Json, ROOT, SITE_PAGE, SITE_URL, esc, page, read } from "../lib.ts";
 import { TOPICS, type TopicKey, isTopic, topicTitle } from "../../content/topics.ts";
+import { LEVEL_DESCRIPTIONS, LEVEL_LABELS, LEVEL_ORDER, SHORT_LEVELS, type ShortLevel, isShortLevel } from "../../content/shorts/levels.ts";
 
 /** A YouTube Short, from its content/shorts/<topic>/<name>/short.json (content/shorts/README.md). `game` is whose cast acts it. */
 export type Short = {
-  name: string; topic: TopicKey; game: GameKey; title: string; lesson: string; video: string; published: string; background: string;
+  name: string; topic: TopicKey; game: GameKey; level: ShortLevel; title: string; lesson: string; video: string; published: string; background: string;
   code: { label: string; code: string[] }[]; script: { who: string; text: string }[];
 };
 
@@ -42,6 +43,7 @@ export function loadShorts(): Short[] {
     const yt = data.youtube ?? {};
     if (!yt.video || !yt.published) continue;
     if (!(data.game in GAMES)) throw new Error(`${where}: "game" ${data.game} isn't in games.ts`);
+    if (!isShortLevel(data.level)) throw new Error(`${where}: "level" must be one of ${SHORT_LEVELS.join(", ")}`);
     if (!/^\d{4}-\d\d-\d\d$/.test(yt.published)) throw new Error(`${where}: "published" should be a date, YYYY-MM-DD`);
     if (!data.lesson?.length) throw new Error(`${where}: a public Short needs a "lesson", the code it teaches, for /shorts/`);
     // A CSS Short's lesson may show only declarations its beats put on screen, where the renderer checked them in Chrome.
@@ -65,7 +67,7 @@ export function loadShorts(): Short[] {
       }
     }
     shorts.push({
-      name, topic, game: data.game, video: yt.video, published: yt.published, background: data.background,
+      name, topic, game: data.game, level: data.level, video: yt.video, published: yt.published, background: data.background,
       title: yt.title.replace(/\s*#\w+/g, "").trim(),
       lesson: yt.description.split("\n\n")[0],
       code: data.lesson,
@@ -114,12 +116,37 @@ export function shortsSection(key: GameKey, prefix: string, cls: string, who: st
 `;
 }
 
-/** A Short as a card: its poster and title, linking to its lesson. `id` puts its name on the card, so an old /shorts/#<name> link still lands. */
-function shortCard(s: Short, prefix: string, id = false): string {
+/** Sort Shorts from basics to deep cuts (`beginner` -> `intermediate` -> `advanced`), then earliest-published and name within each tier. */
+export function sortShortsByLevel(shorts: Short[]): Short[] {
+  return [...shorts].sort((a, b) =>
+    LEVEL_ORDER[a.level] - LEVEL_ORDER[b.level] || a.published.localeCompare(b.published) || a.name.localeCompare(b.name));
+}
+
+/** Skill-level badge for a Short card or lesson entry. */
+export function levelBadge(level: ShortLevel): string {
+  return `<span class="short-level short-level-${level}">${LEVEL_LABELS[level]}</span>`;
+}
+
+/** Pure-CSS radio filter chips by skill level (`All`, `Beginner`, `Intermediate`, `Advanced` with counts), shared by /shorts/<topic>/ and /learn/<topic>/. */
+export function shortLevelFilter(shorts: Short[]): string {
+  const counts = Object.fromEntries(SHORT_LEVELS.map((lvl) => [lvl, shorts.filter((s) => s.level === lvl).length])) as Record<ShortLevel, number>;
+  const levels = SHORT_LEVELS.filter((lvl) => counts[lvl] > 0);
+  if (levels.length <= 1) return "";
+  const options: [string, string][] = [
+    ["all", `All (${shorts.length})`],
+    ...levels.map((lvl): [string, string] => [lvl, `${LEVEL_LABELS[lvl]} (${counts[lvl]})`]),
+  ];
+  const inputs = options.map(([value, label], i) =>
+    `<label data-filter-level="${value}"><input type="radio" name="level" value="${value}"${i ? "" : " checked"}><span>${esc(label)}</span></label>`).join("");
+  return `<form class="post-filter shorts-filter" aria-label="Filter lessons by skill level">${inputs}</form>`;
+}
+
+/** A Short as a card: its poster, game, level badge and title, linking to its lesson. `id` puts its name on the card, so an old /shorts/#<name> link still lands. */
+export function shortCard(s: Short, prefix: string, id = false): string {
   return `
-    <li${id ? ` id="${s.name}"` : ""} style="--accent:${GAMES[s.game].accent}"><a href="${shortUrl(s, prefix)}">
+    <li${id ? ` id="${s.name}"` : ""} data-level="${s.level}" style="--accent:${GAMES[s.game].accent}"><a href="${shortUrl(s, prefix)}">
       <img src="${prefix}static/img/shorts/${s.name}.png" alt="" width="480" height="270" loading="lazy">
-      <span class="kicker">${esc(GAMES[s.game].name)}</span><b>${esc(s.title)}</b></a></li>`;
+      <span class="short-card-meta"><span class="kicker">${esc(GAMES[s.game].name)}</span>${levelBadge(s.level)}</span><b>${esc(s.title)}</b></a></li>`;
 }
 
 /** /shorts/: each topic's newest few Shorts as cards, and a link to all of them. Old links to /shorts/#<name> are sent on to the Short's topic page. */
@@ -151,10 +178,10 @@ ${topics}`;
   });
 }
 
-/** /shorts/<topic>/: a topic's public Shorts as mini lessons, so the lessons can be found from search and the site, not only on YouTube. */
+/** /shorts/<topic>/: a topic's public Shorts as mini lessons ordered by skill level, so learners progress from basics to deep cuts. */
 export function buildShortsTopic(key: TopicKey, all: Short[], prefix: string): string {
-  const shorts = all.filter((s) => s.topic === key);
-  const items = shorts.map((s) => {
+  const shorts = sortShortsByLevel(all.filter((s) => s.topic === key));
+  const shortItem = (s: Short) => {
     const game = GAMES[s.game];
     const code = s.code.map((block) =>
       `<figure class="code"><figcaption>${esc(block.label)}</figcaption><pre><code>${esc(block.code.join("\n"))}</code></pre></figure>`).join("");
@@ -165,14 +192,27 @@ export function buildShortsTopic(key: TopicKey, all: Short[], prefix: string): s
         <img src="${prefix}static/img/shorts/${s.name}.png" alt="" loading="lazy"><span class="short-hook" aria-hidden="true">${esc(s.title)}</span>
         <span class="trailer-play" aria-hidden="true"></span><span class="sr">Play the Short: ${esc(s.title)}</span></a>
       <div class="short-copy">
-        <p class="post-kick"><a class="post-kind short-game" href="${gamePage(s.game, prefix)}">${esc(game.name)}</a><time datetime="${s.published}">${longDate(s.published)}</time></p>
-        <h2><a href="#${s.name}">${esc(s.title)}</a></h2>
+        <p class="post-kick"><a class="post-kind short-game" href="${gamePage(s.game, prefix)}">${esc(game.name)}</a>${levelBadge(s.level)}<time datetime="${s.published}">${longDate(s.published)}</time></p>
+        <h3><a href="#${s.name}">${esc(s.title)}</a></h3>
         <p class="short-lesson">${esc(s.lesson)}</p>
         ${code}
         <details class="short-said"><summary>Transcript</summary><ol class="short-script">${script}</ol></details>
         <div class="cta"><a class="btn" href="${prefix}${game.play.slice(1)}">Play ${esc(game.name)}</a><a class="btn btn-ghost" href="${gamePage(s.game, prefix)}">${esc(GAMES[s.game].home.more)}</a></div>
       </div>
     </li>`;
+  };
+  const groups = SHORT_LEVELS.map((lvl) => {
+    const group = shorts.filter((s) => s.level === lvl);
+    if (!group.length) return "";
+    return `
+  <div class="shorts-group shorts-group-${lvl}" data-level="${lvl}">
+    <div class="shorts-tier-head">
+      <h2 id="tier-${lvl}">${levelBadge(lvl)}<span>${esc(LEVEL_DESCRIPTIONS[lvl])}</span></h2>
+      <span class="shorts-tier-count">${group.length} ${group.length === 1 ? "lesson" : "lessons"}</span>
+    </div>
+    <ul class="shorts-list">${group.map(shortItem).join("")}
+    </ul>
+  </div>`;
   }).join("");
   // What search engines read: each Short as a video, with its words.
   const videos = shorts.map((s) => ({
@@ -186,13 +226,13 @@ export function buildShortsTopic(key: TopicKey, all: Short[], prefix: string): s
   const jump = shortTopics(all).map((t) =>
     `<a href="${prefix}shorts/${t}/"${t === key ? ' aria-current="page"' : ""}>${esc(TOPICS[t].word)}</a>`).join("");
   const body = `
-<section class="section page-head shorts" style="--accent:${GAMES[shorts[0].game].accent}">
+<section class="section page-head shorts shorts-filter-wrap" style="--accent:${GAMES[shorts[0].game].accent}">
   <p class="kicker"><a href="${prefix}shorts/">Shorts</a></p>
   <h1>${esc(topicTitle(key))} in a minute</h1>
-  <p class="lede">${shorts.length === 1 ? "One lesson" : `${shorts.length} lessons`} on ${esc(name)}, each one thing people search for: the trap first, then the fix, shown working, with the code it teaches and every word that's said. Everything else on ${esc(name)}${PLAYGROUND_TOPICS.has(key) ? ", the live playground, the game and the quiz" : ", the game and the quiz"} included, is on <a href="${prefix}learn/${key}/">Learn ${esc(name)}</a>.</p>
+  <p class="lede">${shorts.length === 1 ? "One lesson" : `${shorts.length} lessons`} on ${esc(name)}, ordered from beginner basics to advanced edge cases: each one thing people search for, the trap first and then the fix, shown working, with the code it teaches and every word that's said. Everything else on ${esc(name)}${PLAYGROUND_TOPICS.has(key) ? ", the live playground, the game and the quiz" : ", the game and the quiz"} included, is on <a href="${prefix}learn/${key}/">Learn ${esc(name)}</a>.</p>
   <nav class="shorts-jump" aria-label="Topics">${jump}</nav>
-  <ul class="shorts-list">${items}
-  </ul>
+  ${shortLevelFilter(shorts)}
+  ${groups}
 </section>`;
   return page(`${topicTitle(key)} Shorts`, body, prefix, {
     description: `One-minute ${name} lessons from the Dunder Quest games: the trap first, then the fix, shown working, with the code and every word that's said.`,

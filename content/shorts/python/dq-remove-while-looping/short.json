@@ -1,6 +1,7 @@
 {
   "title": "Python: removing from a list while looping skips one",
   "game": "dunder-quest",
+  "level": "intermediate",
   "url": "dunderquest.com/dunder-quest",
   "youtube": {
     "title": "Python remove from list while iterating: why it skips items #python",

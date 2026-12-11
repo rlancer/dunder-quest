@@ -1,6 +1,7 @@
 {
   "title": "Docker container exits immediately? Its command finished",
   "game": "who",
+  "level": "beginner",
   "url": "dunderquest.com/who",
   "youtube": {
     "title": "Docker container exits immediately? Here's why #docker",

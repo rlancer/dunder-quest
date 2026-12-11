@@ -1,6 +1,7 @@
 {
   "title": "Python: -7 // 2 gives -4, not -3",
   "game": "dunder-quest",
+  "level": "advanced",
   "url": "dunderquest.com/dunder-quest",
   "youtube": {
     "title": "Python: why is -7 // 2 equal to -4? #python",

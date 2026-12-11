@@ -1,6 +1,7 @@
 {
   "title": "Regex matching too much? Greedy .* vs lazy .*?",
   "game": "greedy",
+  "level": "intermediate",
   "url": "dunderquest.com/greedy",
   "youtube": {
     "title": "Regex matching too much? Greedy .* vs lazy .*? #regex #javascript",

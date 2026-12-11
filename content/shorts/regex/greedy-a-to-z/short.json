@@ -1,6 +1,7 @@
 {
   "title": "Regex [A-z] matches more than letters: use [A-Za-z]",
   "game": "greedy",
+  "level": "beginner",
   "url": "dunderquest.com/greedy",
   "youtube": {
     "title": "Regex letters only: why [A-z] is wrong, use [A-Za-z] #regex",
