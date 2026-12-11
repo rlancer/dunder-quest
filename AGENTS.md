@@ -57,6 +57,7 @@ Each file is a list of decisions made with Rob, with when and why. Read the one 
 - [The social layer](docs/decisions/social-layer.md): no sign-up, ever; the three places with fixed names; feedback to a private inbox.
 - [The Dunder Club and the blog](docs/decisions/club-and-blog.md): the email list, its newsletter is the blog, everything on the blog is true, no blooper reels.
 - [Quizzes](docs/decisions/quizzes.md): one per topic at /quiz/, every answer run in the real tool.
+- [Playgrounds](docs/decisions/playgrounds.md): a place to try code on a topic's page, only where the real engine runs (the browser, SQLite in WebAssembly, the Rust Playground).
 - [YouTube Shorts](docs/decisions/shorts.md): quick lessons that market the games, public by default; the steps are in [content/shorts/README.md](content/shorts/README.md).
 - [Trailers and the YouTube channel](docs/decisions/youtube.md): YouTube-first, one channel.
 - [Licence](docs/decisions/licence.md): the code is MIT, the games' content isn't.

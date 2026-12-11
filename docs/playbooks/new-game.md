@@ -21,4 +21,5 @@ Every place a new game has to be wired in, so nothing is left out. Work through 
 
 - [ ] **Its trailer**: see [making a trailer](trailer.md). Its upload form comes from `trailer` in its `game.json` and `UPLOAD_COPY` in `site/pages/brand/youtube.ts`; [upload it](youtube-upload.md), then put the video ID in `trailer.youtube`.
 - [ ] **A news post** on the blog (`content/blog/YYYY-MM-DD-<game>.md`, `kind: news`, `game: <game>`), which is also what goes to the Dunder Club ([club and blog](../decisions/club-and-blog.md)).
+- [ ] **Its topic's playground**, if the topic is new and the real thing can run in a web page: `content/try/<topic>.json` ([playgrounds](../decisions/playgrounds.md)).
 - [ ] **Shorts**: in `content/shorts/<topic>/`, each named with the `shorts` prefix in its `game.json`; see [content/shorts/README.md](../../content/shorts/README.md).

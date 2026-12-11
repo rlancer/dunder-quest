@@ -1228,6 +1228,89 @@ a.short-player::before { content: ""; position: absolute; inset: 0; background: 
 .learn-game h3 a { color: var(--accent); }
 @media (max-width: 720px) { .learn-game { grid-template-columns: 1fr; } }
 
+/* The playground on a topic's page (site/pages/try.ts, built by static/try.ts).
+   Without the script only .try-static shows. --accent is the game's. */
+.try [hidden] { display: none !important; }
+.try .kicker { color: var(--accent); }
+.try-intro { max-width: var(--measure); }
+.try-picks { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 10px; }
+.try-pick {
+  font: 0.95rem/1.2 var(--mono); color: var(--parchment); background: var(--night); cursor: pointer;
+  border: 2px solid var(--line); padding: 8px 12px; min-height: 40px;
+}
+.try-pick:hover, .try-pick:focus-visible { border-color: var(--accent); }
+.try-pick[aria-pressed="true"] { border-color: var(--accent); background: var(--dusk-2); color: var(--accent); }
+.try-short { margin: 0 0 12px; color: var(--ash); }
+.try-short a { color: var(--accent); }
+.try-static, .try-code, .try-field, .try-log, .try-marked, .try-out, .try-tables pre {
+  font: 0.95rem/1.5 var(--mono); color: var(--parchment); background: var(--night); border: 2px solid var(--line); tab-size: 4;
+}
+.try-static { padding: 14px 16px; overflow-x: auto; white-space: pre; }
+.try-code {
+  display: block; width: 100%; padding: 12px 14px; resize: vertical; white-space: pre; overflow-wrap: normal; overflow-x: auto;
+}
+.try-code:focus, .try-field:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+@media (max-width: 760px) { .try-code, .try-field, .try-prompt { font-size: 16px; } } /* under 16px, a phone zooms in on a tap */
+.try-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 12px 0; }
+.try-bar .btn { cursor: pointer; }
+.try-bar .btn:disabled { opacity: 0.6; cursor: progress; }
+.try-note { color: var(--ash); font-size: 0.92rem; margin: 6px 0; }
+.try-label { margin: 12px 0 6px; color: var(--ash); font: 1.15rem var(--label); letter-spacing: 0.5px; }
+.try-sum { color: var(--ash); margin: 8px 0; }
+.try-err { color: var(--zap); }
+pre.try-err, .try-out.try-err { color: var(--zap); }
+.try-out { margin: 0; padding: 0; border: 0; background: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+.try-results .try-out, .try-replaced .try-out { padding: 12px 14px; border: 2px solid var(--line); background: var(--night); }
+.try-results .try-out { white-space: pre; overflow-wrap: normal; overflow-x: auto; } /* rustc's diagrams line up only unwrapped */
+.try-in { color: var(--ash); }
+.try-val { color: var(--parchment); }
+.try-print { color: var(--moss); }
+
+/* The JavaScript REPL: the log, then the line being typed. */
+.try-repl { border: 2px solid var(--line); background: var(--night); }
+.try-log { border: 0; max-height: 360px; overflow-y: auto; padding: 10px 14px 0; }
+.try-log:empty { display: none; }
+.try-log .try-out { padding: 1px 0; }
+.try-input { display: flex; align-items: flex-start; gap: 8px; padding: 6px 14px 10px; }
+.try-prompt { font: 0.95rem/1.5 var(--mono); color: var(--accent); padding-top: 2px; }
+.try-line { border: 0; padding: 2px 0; resize: none; background: transparent; }
+.try-line:focus { outline: none; }
+.try-repl:focus-within { border-color: var(--accent); }
+
+/* Regex: the pattern between its slashes, the text, the matches marked. */
+.try-pattern { display: flex; align-items: center; gap: 4px; margin-bottom: 10px; }
+.try-slash { font: 1.4rem var(--mono); color: var(--accent); }
+.try-field { padding: 8px 10px; min-width: 0; }
+.try-pattern .try-field:not(.try-flags) { flex: 1; }
+.try-flags { width: 5.5em; flex: none; }
+.try-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 10px; }
+.try-row .try-label { margin: 0; }
+.try-row .try-field { flex: 1 1 220px; }
+.try-marked { margin: 4px 0 0; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.try-marked mark { background: var(--accent); color: var(--night); border-radius: 2px; }
+.try-marked mark.try-empty { display: inline-block; width: 2px; height: 1.1em; vertical-align: text-bottom; }
+.try-matches { margin: 10px 0 0; padding-left: 1.6em; font: 0.92rem/1.6 var(--mono); color: var(--ash); }
+.try-matches code { color: var(--parchment); }
+
+/* CSS: the boxes on the left, the plan on the right, which can be dragged narrower. */
+.try-css { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.try-css .try-label:first-child { margin-top: 0; }
+.try-plan { resize: horizontal; overflow: hidden; width: 100%; max-width: 100%; min-width: 160px; border: 2px solid var(--accent); background: #fff; }
+.try-frame { display: block; width: 100%; height: 340px; border: 0; background: #fff; }
+@media (max-width: 760px) { .try-css { grid-template-columns: 1fr; } }
+
+/* SQL: the tables behind a toggle, and a table per statement. */
+.try-tables { margin-bottom: 12px; }
+.try-tables summary { cursor: pointer; color: var(--accent); font-weight: 700; }
+.try-tables pre { margin: 8px 0 0; padding: 12px 14px; max-height: 280px; overflow: auto; }
+.try-result + .try-result { margin-top: 16px; }
+.try-scroll { overflow-x: auto; max-height: 420px; }
+.try-table { border-collapse: collapse; font: 0.92rem/1.4 var(--mono); background: var(--night); min-width: 50%; }
+.try-table th, .try-table td { border: 1px solid var(--line); padding: 5px 10px; text-align: left; white-space: nowrap; }
+.try-table th { color: var(--accent); background: var(--dusk-2); position: sticky; top: 0; }
+.try-table td.try-num { text-align: right; }
+.try-null { color: var(--ash); font-style: italic; }
+
 .quiz-cards { list-style: none; padding: 0; margin: 32px 0 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
 .quiz-card a {
   display: flex; gap: 16px; align-items: center; height: 100%; padding: 14px; text-decoration: none; color: var(--parchment);

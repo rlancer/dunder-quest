@@ -1,0 +1,58 @@
+{
+  "kind": "regex",
+  "game": "greedy",
+  "heading": "Try a regular expression",
+  "intro": "Your browser's own JavaScript RegExp, the one Backslash Ridge's posters are checked against: write a pattern and its flags, and every match lights up in the text as you type, with its groups. Give it a replacement to see what replace makes of the text.",
+  "examples": [
+    {
+      "title": "Greedy .*",
+      "short": "greedy-lazy-regex",
+      "pattern": "\".*\"",
+      "flags": "g",
+      "text": "The Lazy Kid said \"howdy\" and then \"so long\"."
+    },
+    {
+      "title": "Lazy .*?",
+      "short": "greedy-lazy-regex",
+      "pattern": "\".*?\"",
+      "flags": "g",
+      "text": "The Lazy Kid said \"howdy\" and then \"so long\"."
+    },
+    {
+      "title": "Escape the dot",
+      "short": "greedy-escape-the-dot",
+      "pattern": "\\d+\\.\\d+",
+      "flags": "g",
+      "text": "Beans cost 3.50 a can, or 3x50 for the lot."
+    },
+    {
+      "title": "^ on every line",
+      "short": "greedy-multiline-anchors",
+      "pattern": "^\\w+ Hobson",
+      "flags": "gm",
+      "text": "Gibber Hobson\nDot Starr\nSheriff Reg Exley\nMayor Hobson"
+    },
+    {
+      "title": "[A-z] isn't letters",
+      "short": "greedy-a-to-z",
+      "pattern": "[A-z]+",
+      "flags": "g",
+      "text": "Wanted: Big_Backtrack [alive]"
+    },
+    {
+      "title": "Replace them all",
+      "short": "greedy-replace-all",
+      "pattern": "Hobson",
+      "flags": "g",
+      "text": "Hobson, Hobson and Hobson, attorneys at law",
+      "replace": "Exley"
+    },
+    {
+      "title": "Named groups",
+      "pattern": "(?<hour>\\d\\d):(?<minute>\\d\\d)",
+      "flags": "g",
+      "text": "The stage leaves at 09:15 and is back by 17:40.",
+      "replace": "$<minute> past $<hour>"
+    }
+  ]
+}

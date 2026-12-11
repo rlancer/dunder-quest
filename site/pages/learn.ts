@@ -12,6 +12,8 @@ import { SITE_PAGE, esc, page } from "../lib.ts";
 import { postCard, postTopics } from "./blog.ts";
 import { allQuizzes, quizCards } from "./quiz.ts";
 import { allShorts, shortUrl } from "./shorts.ts";
+import { playground } from "../../content/try/try.ts";
+import { playgroundSection } from "./try.ts";
 
 export const LEARN_DESC = "Learn Python, JavaScript, Rust, Git, SQL, regular expressions, the Unix shell, HTTP and REST, Docker or CSS layout: each topic's games, quiz, one-minute lessons and blog posts in one place.";
 
@@ -27,6 +29,7 @@ function gather(key: TopicKey, posts: Post[]) {
   return {
     games,
     quiz: allQuizzes().filter((quiz) => quiz.key === key),
+    play: playground(key),
     shorts: allShorts().filter((s) => s.topic === key),
     posts: posts.filter((post) => postTopics(post).includes(key)),
   };
@@ -39,7 +42,7 @@ export function buildLearnIndex(posts: Post[], prefix: string): string {
   const items = learnTopics().map((key) => {
     const all = gather(key, posts);
     const accent = GAMES[all.games[0]].accent;
-    const has = [all.games.map((g) => esc(GAMES[g].name)).join(", "), all.quiz.length ? "a quiz" : "",
+    const has = [all.games.map((g) => esc(GAMES[g].name)).join(", "), all.play ? "a playground" : "", all.quiz.length ? "a quiz" : "",
       all.shorts.length ? count(all.shorts.length, "Short", "Shorts") : "", all.posts.length ? count(all.posts.length, "post", "posts") : ""].filter(Boolean);
     return `
     <li style="--accent:${accent}"><a href="${prefix}learn/${key}/"><b>${esc(topicTitle(key))}</b><span>${has.join(" · ")}</span></a></li>`;
@@ -48,7 +51,7 @@ export function buildLearnIndex(posts: Post[], prefix: string): string {
 <section class="section page-head">
   <p class="kicker">Learn</p>
   <h1>Pick what you want to learn</h1>
-  <p class="lede">Everything on the site, by what it teaches: the game, the quiz, the one-minute lessons and what we've written about it. All of it free, and nothing to sign up for.</p>
+  <p class="lede">Everything on the site, by what it teaches: the game, the quiz, the one-minute lessons and what we've written about it, and for some, a playground to try it in. All of it free, and nothing to sign up for.</p>
   <ul class="learn-topics">${items}
   </ul>
 </section>`;
@@ -88,11 +91,12 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
 <section class="section page-head learn" style="--accent:${accent}">
   <p class="kicker"><a href="${prefix}learn/">Learn</a></p>
   <h1>Learn ${esc(TOPICS[key].name)}</h1>
-  <p class="lede">Everything on the site that teaches ${esc(TOPICS[key].name)}, free and with nothing to sign up for: ${all.games.length === 1 ? "a game" : `${all.games.length} games`}${all.quiz.length ? ", a ten-question quiz" : ""}${all.shorts.length ? `, ${count(all.shorts.length, "one-minute lesson", "one-minute lessons")}` : ""}${all.posts.length ? ` and ${count(all.posts.length, "post", "posts")} from the blog` : ""}.</p>
+  <p class="lede">Everything on the site that teaches ${esc(TOPICS[key].name)}, free and with nothing to sign up for: ${all.games.length === 1 ? "a game" : `${all.games.length} games`}${all.play ? ", a playground to try it in" : ""}${all.quiz.length ? ", a ten-question quiz" : ""}${all.shorts.length ? `, ${count(all.shorts.length, "one-minute lesson", "one-minute lessons")}` : ""}${all.posts.length ? ` and ${count(all.posts.length, "post", "posts")} from the blog` : ""}.</p>
 </section>
 ${section("games", all.games.length === 1 ? "The game" : "The games", "Play it", `
   <ul class="learn-games">${all.games.map(gameCard).join("")}
   </ul>`)}
+${all.play ? playgroundSection(all.play, prefix) : ""}
 ${all.quiz.length ? section("quiz", "The quiz", "How good are you, really?", `
   <ul class="quiz-cards">${quizCards(all.quiz, prefix)}
   </ul>`) : ""}
@@ -106,6 +110,6 @@ ${all.posts.length ? section("posts", "The blog", "What we've written about it",
     description: `Learn ${TOPICS[key].name} with ${all.games.map((g) => GAMES[g].name).join(" and ")}, a free game in your browser, plus a quiz, one-minute lessons and blog posts.`,
     path: `learn/${key}/`, ...SITE_PAGE, image: GAMES[all.games[0]].og, imageAlt: GAMES[all.games[0]].ogAlt,
     fullTitle: `Learn ${title}: a free game, a quiz and one-minute lessons · Dunder Quest`,
-    scripts: `<script src="${prefix}static/quiz.js" defer></script>`,
+    scripts: `<script src="${prefix}static/quiz.js" defer></script>${all.play ? `\n<script src="${prefix}static/try.js" defer></script>` : ""}`,
   });
 }

@@ -1,0 +1,38 @@
+{
+  "kind": "rust",
+  "game": "curb",
+  "heading": "Write some Rust",
+  "intro": "Press Run and your program is compiled by the real rustc and run, on the Rust Playground (play.rust-lang.org), the Rust project's own free service: so Run sends your code there. When the borrow checker says no, you get its full error, code and all.",
+  "examples": [
+    {
+      "title": "Hello",
+      "code": "fn main() {\n    let guests = [\"Barry\", \"Gil\", \"Sharon\"];\n    for (seat, name) in guests.iter().enumerate() {\n        println!(\"Seat {}: {}\", seat + 1, name);\n    }\n}"
+    },
+    {
+      "title": "E0382: moved",
+      "short": "curb-e0382",
+      "errors": [
+        "E0382"
+      ],
+      "code": "fn main() {\n    let sandwich = String::from(\"the last pastrami\");\n    let gils = sandwich;\n    println!(\"Barry eats {}\", sandwich);\n    println!(\"Gil has {}\", gils);\n}"
+    },
+    {
+      "title": "Borrow instead",
+      "short": "curb-e0382",
+      "code": "fn main() {\n    let sandwich = String::from(\"the last pastrami\");\n    let gils = &sandwich;\n    println!(\"Barry eats {}\", sandwich);\n    println!(\"Gil eyes {}\", gils);\n}"
+    },
+    {
+      "title": "E0502: borrowed",
+      "short": "curb-e0502",
+      "errors": [
+        "E0502"
+      ],
+      "code": "fn main() {\n    let mut queue = vec![String::from(\"Carol\"), String::from(\"Lamont\")];\n    let first = &queue[0];\n    queue.push(String::from(\"Barry\"));\n    println!(\"{} is first\", first);\n}"
+    },
+    {
+      "title": "String or &str",
+      "short": "curb-string-vs-str",
+      "code": "fn greet(name: &str) -> String {\n    format!(\"Lovely to see you, {}. Shoes off, please\", name)\n}\n\nfn main() {\n    let owned = String::from(\"Ted\");\n    println!(\"{}\", greet(&owned));\n    println!(\"{}\", greet(\"Carol\"));\n}"
+    }
+  ]
+}
