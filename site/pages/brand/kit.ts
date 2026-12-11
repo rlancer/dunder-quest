@@ -49,18 +49,23 @@ export const ART: Art[] = [
   ["shots/tour_amber_scroll.png", "Lore scroll", "A lesson card", 480, 270, 1],
 ];
 // The channel's own fields, in YouTube Studio under Customization.
-export const CHANNEL_DESCRIPTION = `Free pixel-art games that teach you to code, playable in your browser.
+export const CHANNEL_DESCRIPTION = `Free pixel-art coding games, live browser playgrounds, quizzes and 1-minute lessons.
 
-Dunder Quest teaches Python on a silly quest for the Grail. Flatmates.js teaches JavaScript in a tiny Croydon flat, where your flatmate runs the to-do list you write. Curb Your Oxidation teaches Rust on the Westside, where the borrow checker is the unwritten social contract. Prince of Versions teaches Git with a dagger that turns back time, but only to a commit. Just One More JOIN teaches SQL to a rumpled detective who needs the query that proves it. The Good, the Bad and the Greedy teaches regular expressions in a frontier town where everybody is named Hobson and the law is the wanted poster. Yes, Shell! teaches the command line in a sandwich shop's kitchen, where every station is a command and the pass is a pipe. A Game About Nothing teaches HTTP and REST APIs at five counters in New York, where every errand is a request. Docker Who teaches Docker and containers in a blue shipping container that's bigger on the inside, where every command changes the dock.
+10 browser games, verified against real tools: Dunder Quest (Python), Flatmates.js (JavaScript), Curb Your Oxidation (Rust), Prince of Versions (Git), Just One More JOIN (SQL), The Good, the Bad and the Greedy (regex), Yes, Shell! (Unix shell), A Game About Nothing (HTTP/REST), Docker Who (Docker) and Grid Designs (CSS layout). Plus 6 live browser playgrounds (Python, JS, Rust, SQL, regex, CSS), 10 quizzes and 80 one-minute Shorts.
 
-Opus 5.5 built every game here: the code, the sprites, the websites, and the trailers, cut from code with no video editor. Image and music models made the backdrops and soundtracks. I prompt and playtest.
+Claude built the games, site, Shorts and trailers from code with no video editor; image, music and voice models made the art, soundtracks and dialogue. I prompt and playtest.
 
-Why learning games? I'm dyslexic, and I failed my spelling tests until my dad wrote me a spelling game in BASIC. After that I got 100 on every one. My kids are 5 and 2. Maybe some day these games are theirs.
+Why learning games? I'm dyslexic, and I failed spelling tests until my dad wrote me a spelling game in BASIC. After that I got 100 on every one. My kids are 5 and 2. Maybe some day these games are theirs.
 
 Play free, no signup: ${SITE_URL}`;
-export const CHANNEL_KEYWORDS = '"learn python" "learn javascript" "coding game" "educational game" "pixel art" '
-  + '"indie game" godot "programming for beginners" "dunder quest" flatmates.js "learn rust" "curb your oxidation" "learn git" "prince of versions" "learn sql" "just one more join" "learn regex" "regular expressions" "learn bash" "command line" "yes shell" "learn http" "rest api" "a game about nothing" "learn docker" "docker who"';
+export const CHANNEL_KEYWORDS = '"learn python" "learn javascript" "learn rust" "learn git" "learn sql" "learn regex" '
+  + '"learn bash" "learn http" "learn docker" "learn css" flexbox "css grid" "coding game" "pixel art" godot '
+  + '"dunder quest" flatmates.js "curb your oxidation" "prince of versions" "just one more join" '
+  + '"the good the bad and the greedy" "yes shell" "a game about nothing" "docker who" "grid designs" '
+  + '"coding playground" "coding shorts" "one minute coding"';
 export const CHANNEL_LINKS = [
+  ["Try Live Playgrounds", `${SITE_URL}learn/`],
+  ["1-Minute Coding Lessons", `${SITE_URL}shorts/`],
   ["Play Dunder Quest", `${SITE_URL}play/`],
   ["Play Flatmates.js", `${SITE_URL}flatmates/play/`],
   ["Play Curb Your Oxidation", `${SITE_URL}curb/play/`],
@@ -70,6 +75,7 @@ export const CHANNEL_LINKS = [
   ["Play Yes, Shell!", `${SITE_URL}shell/play/`],
   ["Play A Game About Nothing", `${SITE_URL}nothing/play/`],
   ["Play Docker Who", `${SITE_URL}who/play/`],
+  ["Play Grid Designs", `${SITE_URL}grid/play/`],
   ["Source on GitHub", REPO],
 ];
 // [file, name, size YouTube asks for, where it goes, alt]

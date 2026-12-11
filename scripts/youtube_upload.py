@@ -7,6 +7,7 @@ through the YouTube Data API v3, from a terminal: the video, its thumbnail
     mise exec -- python scripts/youtube_upload.py grid-center-a-div --dry-run
     mise exec -- python scripts/youtube_upload.py grid-center-a-div      # public
     mise exec -- python scripts/youtube_upload.py grid-center-a-div --private
+    mise exec -- python scripts/youtube_upload.py grid-center-a-div --publish-at 2026-12-20T15:00:00Z
     mise exec -- python scripts/youtube_upload.py grid-center-a-div --publish
     mise exec -- python scripts/youtube_upload.py grid-center-a-div --update
 
@@ -25,11 +26,13 @@ its own. --video and --thumbnail point elsewhere.
 
 A Short is held to the checklist in content/shorts/README.md before anything is
 sent (the link to its game in the description, a hashtag, the Shorts
-playlist...), goes up public (Rob, 10 December 2026: Shorts are public by
-default), and its video ID and the day it went public are written back into
-its short.json. --private uploads it private instead, --publish makes one
-that's up public later, and --update sends an edited title, description and
-tags to a video that's already up (a trailer's too).
+playlist...), goes up public (Rob, 10 December 2026: Shorts are public by default), or
+drip-scheduled with --publish-at YYYY-MM-DDTHH:MM:SSZ (uploaded private with
+status.publishAt so future Shorts go live 1-2/day instead of all at once), and
+its video ID and the day it went public are written back into its short.json.
+--private uploads it private instead, --publish makes one that's up public
+later, and --update sends an edited title, description and tags to a video
+that's already up (a trailer's too).
 
 Credentials live outside the repo, in ~/.config/dunder-quest/ (or
 $DQ_YOUTUBE_DIR):
@@ -53,11 +56,13 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -76,6 +81,24 @@ CATEGORIES = {CATEGORY_GAMING: "Gaming", CATEGORY_EDUCATION: "Education"}
 SHORTS_PLAYLIST = "Shorts"
 LANGUAGE = "en"
 TRAILERS_PLAYLIST = "Trailers"
+PUBLISH_AT_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+
+
+def parse_publish_at(raw: str, now: datetime | None = None) -> str:
+    """Validate a UTC ISO-8601 timestamp (YYYY-MM-DDTHH:MM:SSZ) for YouTube scheduled publishing."""
+    if not PUBLISH_AT_RE.match(raw):
+        sys.exit(
+            f"Invalid --publish-at {raw!r}: expected UTC timestamp YYYY-MM-DDTHH:MM:SSZ "
+            "(for example 2026-12-20T15:00:00Z)."
+        )
+    try:
+        when = datetime.strptime(raw, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except ValueError as err:
+        sys.exit(f"Invalid --publish-at {raw!r}: {err}")
+    current = now or datetime.now(timezone.utc)
+    if when <= current:
+        sys.exit(f"--publish-at {raw!r} must be in the future (UTC).")
+    return raw
 
 
 def load_short(name: str) -> dict | None:
@@ -362,6 +385,8 @@ def main() -> None:
                     help="the upload's visibility (default: public, for a Short and a trailer)")
     ap.add_argument("--private", action="store_true",
                     help="upload private, to make public later with --publish (same as --privacy private)")
+    ap.add_argument("--publish-at", metavar="YYYY-MM-DDTHH:MM:SSZ",
+                    help="schedule upload to go public at this UTC time (uploads private with status.publishAt)")
     ap.add_argument("--dry-run", action="store_true", help="show the form and check the files; upload nothing")
     ap.add_argument("--publish", action="store_true", help="make the video that's already up public; upload nothing")
     ap.add_argument("--update", action="store_true",
@@ -372,6 +397,15 @@ def main() -> None:
     form = load_short(args.name) or load_form(args.name, args.site)
     short = form["kind"] == "Short"
     privacy = "private" if args.private else (args.privacy or "public")
+    publish_at = parse_publish_at(args.publish_at) if args.publish_at else None
+    if publish_at:
+        if args.publish:
+            sys.exit("--publish and --publish-at cannot be used together (--publish makes an existing video public right away).")
+        if args.update:
+            sys.exit("--update only updates title, description, tags and category; drop --publish-at.")
+        if args.privacy and args.privacy != "private":
+            sys.exit("--publish-at requires private visibility (YouTube publishes from private at publishAt); omit --privacy or pass --private.")
+        privacy = "private"
     if short:
         problems = check_short(form)
         if problems:
@@ -412,7 +446,8 @@ def main() -> None:
     print(f"  Video:       {video} ({video.stat().st_size / 1e6:.1f} MB; {describe(info)})")
     print(f"  Thumbnail:   {thumb or 'none (YouTube picks a frame)'}")
     print(f"  Playlists:   {', '.join(form['playlists'])}")
-    print(f"  Visibility:  {privacy}; {CATEGORIES.get(form['category'], form['category'])}; English; "
+    vis_label = f"{privacy} (scheduled for {publish_at})" if publish_at else privacy
+    print(f"  Visibility:  {vis_label}; {CATEGORIES.get(form['category'], form['category'])}; English; "
           "not made for kids; no altered or synthetic content")
     if form["video"]:
         print(f"\nNote: it already has a video ID: {form['video']}. Uploading again makes a second copy.")
@@ -420,14 +455,18 @@ def main() -> None:
         return
 
     yt = youtube()
-    if not args.yes and input(f"Upload it to {CHANNEL} as {privacy}? Type yes: ").strip().lower() != "yes":
+    confirm_vis = f"private, scheduled for {publish_at}" if publish_at else privacy
+    if not args.yes and input(f"Upload it to {CHANNEL} as {confirm_vis}? Type yes: ").strip().lower() != "yes":
         sys.exit("Nothing uploaded.")
 
+    status_body: dict = {
+        "privacyStatus": privacy, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False,
+    }
+    if publish_at:
+        status_body["publishAt"] = publish_at
     body = {
         "snippet": snippet(form),
-        "status": {
-            "privacyStatus": privacy, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False,
-        },
+        "status": status_body,
     }
     print("Uploading the video")
     vid = upload(yt, video, body)
@@ -459,6 +498,8 @@ def main() -> None:
     print(f"  processing: {item.get('processingDetails', {}).get('processingStatus', 'unknown')}")
     print(f"  upload:     {status.get('uploadStatus')}")
     print(f"  visibility: {status.get('privacyStatus')}")
+    if status.get("publishAt"):
+        print(f"  scheduled:  {status['publishAt']}")
     if privacy != "private" and status.get("privacyStatus") == "private":
         print("\nYouTube locked it to private: the API project hasn't passed YouTube's audit, so videos it "
               "uploads stay private. Switch it to Public in YouTube Studio (Content → Visibility), or have "
@@ -475,7 +516,11 @@ def main() -> None:
         record_published(form)
     print(f"\nWatch: https://www.youtube.com/{'shorts/' + vid if short else 'watch?v=' + vid}")
     print(f"Next: {form['next'].format(vid=vid)}")
-    if short and privacy == "private":
+    if publish_at:
+        target = form["path"].relative_to(ROOT) if form.get("path") else f"games/{form['name']}/game.json"
+        print(f"Scheduled to go public at {publish_at}. Once it is live on YouTube, record \"published\": \"{publish_at[:10]}\" "
+              f"in {target} (or run scripts/youtube_upload.py {form['name']} --publish).")
+    elif short and privacy == "private":
         print(f"Then watch it on a phone, and make it public: scripts/youtube_upload.py {form['name']} --publish")
 
 

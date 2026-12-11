@@ -34,7 +34,8 @@
 // .ogg), or the file a Short's "sfxFiles" maps the name to.
 //
 // Needs ffmpeg, and Playwright with its Chromium (NODE_PATH finds the global
-// install in a cloud session). Writes content/shorts/<topic>/<short>/out/ (git-ignored).
+// install in a cloud session). Writes content/shorts/<topic>/<short>/out/
+// (git-ignored), including out/<short>.srt from the computed caption timeline.
 
 import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -42,6 +43,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
+import { buildSrt } from "./srt.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(HERE, "..", "..");
@@ -106,11 +108,11 @@ function captions(text: string, start: number, talk: [number, number][]) {
   const weight = (w: string) => w.replace(/[^\w]/g, "").length + 1.5;
   const total = sentences.flat().reduce((s, w) => s + weight(w), 0);
   let done = 0;
-  const out = sentences.map((words) => ({
-    words: words.map((w) => { const at = start + toClip((done / total) * spoken); done += weight(w); return { text: w, start: at }; }),
-    start: 0, end: 0,
-  }));
-  out.forEach((s, i) => { s.start = s.words[0].start; s.end = i + 1 < out.length ? out[i + 1].start : start + toClip(spoken); });
+  const out = sentences.map((words) => {
+    const w = words.map((word) => { const at = start + toClip((done / total) * spoken); done += weight(word); return { text: word, start: at }; });
+    return { words: w, start: w[0]?.start ?? start, end: 0 };
+  });
+  out.forEach((s, i) => { s.end = i + 1 < out.length ? out[i + 1].start : start + toClip(spoken); });
   return out;
 }
 
@@ -155,7 +157,9 @@ const TL = {
   room: short.room, item: short.item, cast, beats, actions, short,
 };
 writeFileSync(join(OUT, "timeline.json"), JSON.stringify(TL, null, 1));
-console.log(`${short.beats.length} beats, ${T.toFixed(2)} s, ${Math.ceil(T * FPS)} frames`);
+const srt = join(OUT, `${id}.srt`);
+writeFileSync(srt, buildSrt(beats));
+console.log(`${short.beats.length} beats, ${T.toFixed(2)} s, ${Math.ceil(T * FPS)} frames (${relative(REPO, srt)})`);
 for (const b of beats) console.log(`  ${b.start.toFixed(2)}-${b.end.toFixed(2)}  ${b.who}: ${b.sentences.map((s: any) => s.words.map((w: any) => w.text).join(" ")).join(" ")}`);
 
 // The first truth check: the Short's own verify.ts, against the real thing.
