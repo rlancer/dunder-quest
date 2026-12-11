@@ -78,9 +78,12 @@ const GAME_PAGES: Record<Exclude<GameKey, "dunder-quest">, { build: (prefix: str
   grid: { build: buildGrid, tag: tagGridPage },
 };
 
+/** What Pyodide loads to start Python with its standard library, from the `pyodide` package. */
+const PYODIDE_FILES = ["pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"];
+
 async function buildScripts(statics: string): Promise<void> {
-  // The SQL playground bundles SQLite's WebAssembly package (site/package.json).
-  if (!existsSync(join(SITE, "node_modules", "@sqlite.org", "sqlite-wasm"))) {
+  // The SQL and Python playgrounds use SQLite's and Pyodide's packages (site/package.json).
+  if (!existsSync(join(SITE, "node_modules", "@sqlite.org", "sqlite-wasm")) || !existsSync(join(SITE, "node_modules", "pyodide"))) {
     const installed = Bun.spawnSync(["bun", "install", "--frozen-lockfile"], { cwd: SITE, stdout: "inherit", stderr: "inherit" });
     if (!installed.success) throw new Error("Couldn't install the site's packages: run `bun install` in site/");
   }
@@ -99,9 +102,9 @@ async function buildScripts(statics: string): Promise<void> {
     })),
     // The playgrounds' workers (static/try.ts starts them): the JavaScript and
     // regex one a classic worker, which a REPL needs for importScripts; the
-    // SQLite one a module worker, as the WebAssembly package is a module.
+    // SQLite and Python ones module workers, as their WebAssembly packages are modules.
     Bun.build({ entrypoints: [join(dir, "worker", "js.ts")], outdir: join(statics, "worker"), target: "browser", format: "iife", naming: "[name].[ext]" }),
-    Bun.build({ entrypoints: [join(dir, "worker", "sqlite.ts")], outdir: join(statics, "worker"), target: "browser", format: "esm", naming: "[name].[ext]" }),
+    Bun.build({ entrypoints: [join(dir, "worker", "sqlite.ts"), join(dir, "worker", "python.ts")], outdir: join(statics, "worker"), target: "browser", format: "esm", naming: "[name].[ext]" }),
   ];
   for (const result of await Promise.all(builds)) {
     if (!result.success) throw new AggregateError(result.logs, "Couldn't compile the browser code in site/static");
@@ -132,6 +135,10 @@ async function main(): Promise<void> {
   // SQLite compiled to WebAssembly, for the SQL playground's worker (static/worker/sqlite.ts).
   mkdirSync(join(statics, "vendor"), { recursive: true });
   copyFileSync(join(SITE, "node_modules", "@sqlite.org", "sqlite-wasm", "dist", "sqlite3.wasm"), join(statics, "vendor", "sqlite3.wasm"));
+  // CPython compiled to WebAssembly (Pyodide), for the Python playground's worker (static/worker/python.ts):
+  // only what loading it and the standard library need, so nothing is fetched from anywhere else.
+  mkdirSync(join(statics, "vendor", "pyodide"), { recursive: true });
+  for (const file of PYODIDE_FILES) copyFileSync(join(SITE, "node_modules", "pyodide", file), join(statics, "vendor", "pyodide", file));
   copyFileSync(join(SITE, "favicon.ico"), join(out, "favicon.ico")); // painted by tools/make_og.py
   for (const [name, src] of Object.entries(IMAGES)) copyFileSync(join(QUEST, src), join(statics, "img", name));
   mkdirSync(join(statics, "img", "cameo"), { recursive: true }); // the home page's characters

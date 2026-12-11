@@ -1,0 +1,109 @@
+{
+  "kind": "python",
+  "game": "dunder-quest",
+  "heading": "Type some Python",
+  "intro": "Real Python, the CPython interpreter compiled to WebAssembly (Pyodide), running in your browser: type a line and press Enter, as at Python's own >>> prompt. It loads the first time you run something, about 13 MB, once. Pick an example to have it typed for you, then change it.",
+  "examples": [
+    {
+      "title": "Floor division",
+      "short": "dq-floor-division-negative",
+      "code": [
+        "debt = -7",
+        "debt // 2",
+        "debt % 2",
+        "int(debt / 2)",
+        "divmod(debt, 2)"
+      ]
+    },
+    {
+      "title": "round(2.5)",
+      "short": "dq-round-half-even",
+      "code": [
+        "round(0.5), round(1.5), round(2.5)",
+        "round(2.675, 2)",
+        "from decimal import Decimal, ROUND_HALF_UP",
+        "Decimal('2.5').quantize(Decimal('1'), rounding=ROUND_HALF_UP)"
+      ]
+    },
+    {
+      "title": "is and ==",
+      "short": "dq-is-vs-equals",
+      "code": [
+        "a = 257",
+        "b = 257",
+        "a == b",
+        "a is b",
+        "a = [1, 2]",
+        "b = [1, 2]",
+        "a == b",
+        "a is b"
+      ]
+    },
+    {
+      "title": "A copied list",
+      "short": "dq-list-copy",
+      "code": [
+        "pack = ['rope', 'torch']",
+        "spare = pack",
+        "spare.append('grail')",
+        "pack",
+        "spare = pack.copy()",
+        "spare.append('shrub')",
+        "pack, spare"
+      ]
+    },
+    {
+      "title": "A list of lists",
+      "short": "dq-list-of-lists",
+      "code": [
+        "grid = [[0] * 3] * 3",
+        "grid[0][0] = 1",
+        "grid",
+        "grid[0] is grid[1]",
+        "grid = [[0] * 3 for _ in range(3)]",
+        "grid[0][0] = 1",
+        "grid"
+      ]
+    },
+    {
+      "title": "A mutable default",
+      "short": "dq-mutable-default",
+      "code": [
+        "def pack(item, sack=[]):\n    sack.append(item)\n    return sack",
+        "pack('shrub')",
+        "pack('grail')",
+        "pack.__defaults__"
+      ]
+    },
+    {
+      "title": "Removing while looping",
+      "short": "dq-remove-while-looping",
+      "code": [
+        "bridge = ['shrub', 'knight', 'knight', 'grail']",
+        "for x in bridge:\n    if x == 'knight':\n        bridge.remove(x)",
+        "bridge",
+        "[x for x in ['shrub', 'knight', 'knight', 'grail'] if x != 'knight']"
+      ]
+    },
+    {
+      "title": "if not 0",
+      "short": "dq-if-not-zero",
+      "code": [
+        "gold = 0",
+        "not gold",
+        "gold is None",
+        "bool(0), bool(''), bool([]), bool(None)"
+      ]
+    },
+    {
+      "title": "A traceback",
+      "code": [
+        "knights = {'Mi': 3}",
+        "knights['Ni']"
+      ],
+      "throws": [
+        "KeyError"
+      ]
+    }
+  ]
+}

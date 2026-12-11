@@ -4,6 +4,7 @@
 // content/topics.json; a topic without a file has no playground.
 // docs/decisions/playgrounds.md says why only these, and how each one runs:
 //
+//   python      a REPL: CPython compiled to WebAssembly (Pyodide), Python's own console, in a worker
 //   javascript  a REPL in your browser's own JavaScript engine, in a worker
 //   regex       the browser's RegExp: the matches, their groups, a replace
 //   css         the browser lays out the HTML and CSS in a sandboxed frame
@@ -23,7 +24,7 @@ import { type TopicKey, isTopic } from "../topics.ts";
 export const TRY_DIR = dirname(Bun.fileURLToPath(import.meta.url));
 const ROOT = join(TRY_DIR, "..", "..");
 
-export const KINDS = ["javascript", "regex", "css", "sqlite", "rust"] as const;
+export const KINDS = ["python", "javascript", "regex", "css", "sqlite", "rust"] as const;
 export type Kind = (typeof KINDS)[number];
 
 /** The edition the Rust playground asks for: the one Curb Your Oxidation, its quiz and its Shorts are checked with. */
@@ -34,9 +35,9 @@ export type Example = {
   title: string;
   /** A Short that teaches the same thing (its folder's name), linked beside the playground when it's picked. */
   short?: string;
-  /** javascript: what's typed into the REPL, one entry per input. Else the code put in the editor. */
+  /** python, javascript: what's typed into the REPL, one entry per input (a block's lines in one). Else the code put in the editor. */
   code?: string | string[];
-  /** javascript: the errors its inputs throw, by name, in order ("TypeError"), if any do. */
+  /** python, javascript: the errors its inputs raise or throw, by name, in order ("KeyError", "TypeError"), if any do. */
   throws?: string[];
   /** rust: the error codes rustc rejects it with, in order ("E0382"), if it doesn't compile. */
   errors?: string[];
@@ -77,12 +78,12 @@ function load(file: string): Playground {
   for (const ex of play.examples) {
     const what = `${where}, "${ex.title}"`;
     if (ex.short && !existsSync(join(ROOT, "content", "shorts", key, ex.short, "short.json"))) throw new Error(`${what}: no Short content/shorts/${key}/${ex.short}`);
-    if (play.kind === "javascript" && !Array.isArray(ex.code)) throw new Error(`${what}: a REPL's code is a list of inputs`);
+    if ((play.kind === "javascript" || play.kind === "python") && !Array.isArray(ex.code)) throw new Error(`${what}: a REPL's code is a list of inputs`);
     if (play.kind === "regex" && (ex.pattern === undefined || ex.text === undefined)) throw new Error(`${what}: needs a pattern and a text`);
     if (play.kind === "css" && (typeof ex.code !== "string" || typeof ex.html !== "string")) throw new Error(`${what}: needs its CSS (code) and its html`);
     if ((play.kind === "sqlite" || play.kind === "rust") && typeof ex.code !== "string") throw new Error(`${what}: needs its code`);
     if (ex.errors && play.kind !== "rust") throw new Error(`${what}: only a Rust example has errors`);
-    if (ex.throws && play.kind !== "javascript") throw new Error(`${what}: only a JavaScript example throws`);
+    if (ex.throws && play.kind !== "javascript" && play.kind !== "python") throw new Error(`${what}: only a REPL's example throws`);
   }
   return play;
 }

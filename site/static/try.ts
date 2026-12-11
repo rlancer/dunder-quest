@@ -2,6 +2,7 @@
 // site/pages/try.ts from content/try/<topic>.json). Without the script the
 // section shows its first example's code; this builds the playground:
 //
+//   python      a REPL: CPython compiled to WebAssembly (Pyodide), Python's own console, in a module worker (static/worker/python.ts)
 //   javascript  a REPL: each line runs in the browser's own JavaScript, in a worker (static/worker/js.ts)
 //   regex       pattern, flags and text; the matches light up as you type (the same worker)
 //   css         the CSS and the HTML, laid out by the browser in a sandboxed frame as you type
@@ -173,6 +174,112 @@ function javascript(root: HTMLElement, data: Data, statics: string, pick: (i: nu
     load(i) {
       fresh();
       for (const line of data.examples[i].code as string[]) run(line);
+    },
+  };
+}
+
+// The Python REPL ---------------------------------------------------------
+
+/** Python's console, in a worker: each line goes to code.InteractiveConsole, and "..." means it waits for more. */
+function python(root: HTMLElement, data: Data, statics: string, pick: (i: number) => void): { load(i: number): void } {
+  const log = el("div", { class: "try-log" });
+  log.setAttribute("role", "log");
+  log.setAttribute("aria-label", "What Python printed");
+  const input = editor("Python to run: Enter sends the line, as at Python's prompt", "", 1);
+  input.placeholder = "Type some Python and press Enter";
+  input.classList.add("try-line");
+  const prompt = el("span", { class: "try-prompt" }, ">>>");
+  prompt.setAttribute("aria-hidden", "true");
+  const runBtn = el("button", { type: "button", class: "btn btn-small" }, "Run");
+  const clearBtn = el("button", { type: "button", class: "btn btn-small btn-ghost" }, "Start again");
+  const note = el("span", { class: "try-note" }, "Python loads the first time you run something. Nothing is sent anywhere.");
+  root.append(el("div", { class: "try-repl" }, log, el("div", { class: "try-input" }, prompt, input)), el("div", { class: "try-bar" }, runBtn, clearBtn, note));
+
+  const write = (text: string, cls: string) => {
+    log.append(el("pre", { class: `try-out ${cls}` }, text));
+    log.scrollTop = log.scrollHeight;
+  };
+  const engine = new Engine(() => new Worker(`${statics}worker/python.js`, { type: "module" }), 10000, (text, level) => write(text, level === "err" ? "try-err" : "try-val"));
+  let started: Promise<boolean> | null = null;
+  let more = false;
+  let indent = "";
+  const history: string[] = [];
+  let back = 0;
+  let busy = Promise.resolve();
+
+  const start = () => (started ??= (async () => {
+    note.textContent = "Loading Python, about 13 MB the first time...";
+    const r = await engine.ask({ start: true }, 120000);
+    if (r.version) { note.textContent = `${r.version}, in your browser. Nothing is sent anywhere.`; return true; }
+    note.textContent = r.error ?? `${r.stopped} Python didn't load: try again.`;
+    started = null;
+    return false;
+  })());
+  const setPrompt = (waiting: boolean) => { more = waiting; prompt.textContent = waiting ? "..." : ">>>"; };
+  const stopped = (why: string) => {
+    write(`${why} An endless loop? Python has started again, so the names you made are gone.`, "try-err");
+    started = null;
+    setPrompt(false);
+  };
+  /** One line, as typed at the prompt. */
+  const send = (line: string) => {
+    busy = busy.then(async () => {
+      // Decided here, once the lines before it are answered: a blank line ends a block, and at ">>>" does nothing.
+      if (!more && !line.trim()) return;
+      write(`${more ? "..." : ">>>"} ${line}`, "try-in");
+      if (!(await start())) return;
+      const r = await engine.ask({ push: line });
+      if (r.stopped) stopped(r.stopped);
+      else if (r.error) write(r.error, "try-err");
+      else setPrompt(r.more);
+    });
+    return busy;
+  };
+  /** A whole input, an example's: its lines, and the empty line that ends a block. */
+  const sendInput = (code: string) => {
+    busy = busy.then(async () => {
+      const lines = code.split("\n");
+      write(lines.map((l, i) => `${i ? "..." : ">>>"} ${l}`).join("\n") + (lines.length > 1 ? "\n..." : ""), "try-in");
+      if (!(await start())) return;
+      const r = await engine.ask({ input: code });
+      if (r.stopped) stopped(r.stopped);
+      else if (r.error) write(r.error, "try-err");
+      else setPrompt(r.more);
+    });
+    return busy;
+  };
+  const submit = () => {
+    const lines = input.value.replace(/\n+$/, "").split("\n");
+    if (input.value.trim()) { history.push(input.value.replace(/\n+$/, "")); back = 0; }
+    // The next line starts indented like this one, and one step more after a colon, as editors do: Python itself doesn't.
+    const last = lines[lines.length - 1];
+    indent = last.trim() === "" ? "" : (last.match(/^\s*/)![0] + (/:\s*$/.test(last) ? "    " : ""));
+    setCode(input, "");
+    input.rows = 1;
+    for (const line of lines) send(line);
+    busy.then(() => { if (more && !input.value) setCode(input, indent); });
+  };
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      submit();
+    } else if (e.key === "ArrowUp" && !input.value.slice(0, input.selectionStart).includes("\n") && history.length) {
+      e.preventDefault();
+      back = Math.min(back + 1, history.length);
+      setCode(input, history[history.length - back]);
+    } else if (e.key === "ArrowDown" && back > 0 && !input.value.slice(input.selectionEnd).includes("\n")) {
+      e.preventDefault();
+      back--;
+      setCode(input, back ? history[history.length - back] : "");
+    }
+  });
+  runBtn.addEventListener("click", () => { submit(); input.focus(); });
+  const fresh = () => { engine.stop(); started = null; setPrompt(false); log.replaceChildren(); busy = Promise.resolve(); };
+  clearBtn.addEventListener("click", () => { fresh(); pick(-1); input.focus(); });
+  return {
+    load(i) {
+      fresh();
+      for (const code of data.examples[i].code as string[]) sendInput(code);
     },
   };
 }
@@ -434,14 +541,14 @@ function wire(root: HTMLElement): void {
     short.hidden = !s;
     if (s) { shortLink.href = s.url; shortLink.textContent = s.title; }
   };
-  const tools = { javascript: () => javascript(box, data, statics, pick), regex: () => regex(box, data, statics), css: () => css(box, data),
+  const tools = { python: () => python(box, data, statics, pick), javascript: () => javascript(box, data, statics, pick), regex: () => regex(box, data, statics), css: () => css(box, data),
     sqlite: () => sqlite(box, data, statics), rust: () => rust(box, data) } as Record<string, () => { load(i: number): void }>;
   const tool = tools[kind]?.();
   if (!tool) return;
   for (const b of buttons) b.hidden = false;
   buttons.forEach((b, i) => b.addEventListener("click", () => { pick(i); tool.load(i); }));
-  // The REPL waits to be asked: typing an example for everyone who visits would start a worker for nothing.
-  if (kind === "javascript") pick(-1);
+  // A REPL waits to be asked: typing an example for everyone who visits would start a worker (and for Python, download it) for nothing.
+  if (kind === "javascript" || kind === "python") pick(-1);
   else { pick(0); tool.load(0); }
 }
 
