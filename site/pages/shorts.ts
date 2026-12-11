@@ -164,8 +164,7 @@ export function buildShortsTopic(key: TopicKey, all: Short[], prefix: string): s
         <h2><a href="#${s.name}">${esc(s.title)}</a></h2>
         <p class="short-lesson">${esc(s.lesson)}</p>
         ${code}
-        <h3>What's said</h3>
-        <ol class="short-script">${script}</ol>
+        <details class="short-said"><summary>Transcript</summary><ol class="short-script">${script}</ol></details>
         <div class="cta"><a class="btn" href="${prefix}${game.play.slice(1)}">Play ${esc(game.name)}</a><a class="btn btn-ghost" href="${gamePage(s.game, prefix)}">${esc(GAMES[s.game].home.more)}</a></div>
       </div>
     </li>`;
