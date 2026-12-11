@@ -245,26 +245,14 @@ ${shortsSection("dunder-quest", prefix, "section", "The squire and Tom the Encha
   <p class="count"><b>${totalS}</b> lore scrolls · <b>${totalQ}</b> trial questions · every snippet checked against real Python</p>
 </section>
 
-<section class="section" aria-labelledby="fm-h">
-  <p class="kicker">The second game</p>
-  <h2 id="fm-h">Flatmates.js teaches JavaScript</h2>
-  <a class="next-game" href="${prefix}flatmates/">
-    <img src="${prefix}static/img/og/flatmates.png" alt="Flatmates.js: two flatmates by their front door on a Croydon tower block landing at dusk" width="1200" height="630" loading="lazy">
-    <span><b>Two flatmates. Two points of view. One of them runs your JavaScript.</b>
-    Swap between Clive and Jazz across six stops in Croydon, from calling a method to awaiting two promises, and script the one you aren't playing.
-    <span class="next-go">Meet the flatmates →</span></span>
-  </a>
-</section>
-
-<section class="section" aria-labelledby="cy-h">
-  <p class="kicker">The third game</p>
-  <h2 id="cy-h">Curb Your Oxidation teaches Rust</h2>
-  <a class="next-game next-curb" href="${prefix}curb/">
-    <img src="${prefix}static/img/og/curb.png" alt="Curb Your Oxidation: a black title card, the name in yellow serif, over a palm-lined Westside street at sunset" width="1200" height="630" loading="lazy">
-    <span><b>The borrow checker is the unwritten social contract.</b>
-    Ten petty disputes on the Westside, from a second latte to a houseguest who won't leave, each settled by a Rust program, from <code>let mut</code> to lifetimes.
-    <span class="next-go">Meet Barry →</span></span>
-  </a>
+<section class="section" aria-labelledby="py-hub-h">
+  <p class="kicker">More Python, and more games</p>
+  <h2 id="py-hub-h">Keep going on Dunder Quest</h2>
+  <p class="lede">Try Python live in your browser, take the ten-question Python quiz, or watch the one-minute lessons on <a href="${prefix}learn/python/">Learn Python</a>. Dunder Quest is also the first of ten free games teaching Python, JavaScript, Rust, Git, SQL, regular expressions, the Unix shell, HTTP, Docker and CSS.</p>
+  <div class="cta">
+    <a class="btn" href="${prefix}learn/python/">Learn Python hub &amp; playground</a>
+    <a class="btn btn-ghost" href="${prefix}">All games →</a>
+  </div>
 </section>
 ${downloadsSection(prefix)}
 `;

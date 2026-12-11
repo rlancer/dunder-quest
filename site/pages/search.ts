@@ -1,0 +1,172 @@
+// Site-wide instant search: /search/ and static/search-index.json.
+// Searches every topic, game (including all level lessons), quiz, public Short,
+// Python stage lesson and blog post in the browser, with no backend needed.
+
+import { gamePage } from "../static/social/bar.ts";
+import { GAMES, RELEASED } from "../static/social/games.ts";
+import { TOPICS, type TopicKey, topicTitle } from "../../content/topics.ts";
+import { playground } from "../../content/try/try.ts";
+import { KINDS, type Post } from "../../deploy/src/post.ts";
+import { SITE_PAGE, esc, page, topic } from "../lib.ts";
+import { STAGES } from "./dunder-quest/page.ts";
+import { learnTopics } from "./learn.ts";
+import { allQuizzes, quizSlug } from "./quiz.ts";
+import { allShorts, shortUrl } from "./shorts.ts";
+
+export type SearchKind = "topic" | "game" | "short" | "quiz" | "lesson" | "blog";
+
+export type SearchEntry = {
+  kind: SearchKind;
+  title: string;
+  url: string;
+  sub: string;
+  meta: string;
+  accent: string;
+  terms: string;
+};
+
+/** Build the static search index written to static/search-index.json. */
+export function buildSearchIndex(posts: Post[], bank: Record<string, { topic: string; scrolls: { title: string }[] }>): SearchEntry[] {
+  const entries: SearchEntry[] = [];
+
+  for (const key of learnTopics()) {
+    const games = RELEASED.filter((g) => GAMES[g].topic === key);
+    const play = playground(key);
+    const accent = GAMES[games[0]].accent;
+    const extras = [
+      games.map((g) => GAMES[g].name).join(", "),
+      play ? "live playground" : "",
+      "quiz",
+    ].filter(Boolean).join(" · ");
+    entries.push({
+      kind: "topic",
+      title: `Learn ${TOPICS[key].name}`,
+      url: `/learn/${key}/`,
+      sub: `Topic hub: ${extras}.`,
+      meta: play ? "Topic · Live playground" : "Topic",
+      accent,
+      terms: [
+        key, TOPICS[key].name, TOPICS[key].word, topicTitle(key),
+        play ? "playground repl try live sandbox editor" : "",
+        ...games.map((g) => `${GAMES[g].name} ${GAMES[g].levels.map((l) => l.lesson).join(" ")}`),
+      ].join(" "),
+    });
+  }
+
+  for (const key of [...RELEASED].reverse()) {
+    const g = GAMES[key];
+    const levelText = g.levels.map((l) => `${l.name} ${l.lesson}`).join(" ");
+    entries.push({
+      kind: "game",
+      title: g.name,
+      url: gamePage(key, "/"),
+      sub: g.home.hook,
+      meta: `Game · ${g.lang} · ${g.levels.length} ${g.unit[1]}`,
+      accent: g.accent,
+      terms: `${key} ${g.lang} ${g.topic} ${topic(key)} ${g.kind} ${levelText}`,
+    });
+  }
+
+  for (const quiz of allQuizzes()) {
+    const g = GAMES[quiz.game];
+    entries.push({
+      kind: "quiz",
+      title: quiz.title,
+      url: `/quiz/${quizSlug(quiz)}/`,
+      sub: `10 questions on ${quiz.topic}, asked by ${quiz.host.name} from ${g.name}.`,
+      meta: `Quiz · ${TOPICS[quiz.key as TopicKey]?.word ?? quiz.topic}`,
+      accent: g.accent,
+      terms: `${quiz.key} ${quiz.topic} ${g.name} ${quiz.host.name} quiz test questions`,
+    });
+  }
+
+  for (const s of allShorts()) {
+    const g = GAMES[s.game];
+    const codeText = s.code.map((b) => `${b.label} ${b.code.join(" ")}`).join(" ");
+    entries.push({
+      kind: "short",
+      title: s.title,
+      url: shortUrl(s, "/"),
+      sub: s.lesson,
+      meta: `1-min lesson · ${TOPICS[s.topic].word}`,
+      accent: g.accent,
+      terms: `${s.name} ${s.topic} ${TOPICS[s.topic].name} ${g.name} ${codeText}`,
+    });
+  }
+
+  for (const stage of STAGES) {
+    const lesson = bank[String(stage.id)];
+    const scrolls = lesson?.scrolls.map((s) => s.title).join(", ") ?? "";
+    entries.push({
+      kind: "lesson",
+      title: `${lesson?.topic ?? stage.name} (${stage.name})`,
+      url: `/lessons/${stage.slug}/`,
+      sub: `Dunder Quest stage ${stage.id}: ${scrolls}.`,
+      meta: "Python lesson",
+      accent: GAMES["dunder-quest"].accent,
+      terms: `python dunder quest stage ${stage.id} ${stage.name} ${stage.puzzle_title} ${lesson?.topic ?? ""} ${scrolls}`,
+    });
+  }
+
+  for (const post of posts) {
+    const g = post.game ? GAMES[post.game as keyof typeof GAMES] : null;
+    entries.push({
+      kind: "blog",
+      title: post.title,
+      url: `/blog/${post.slug}/`,
+      sub: post.summary,
+      meta: `Blog · ${KINDS[post.kind]}`,
+      accent: g?.accent ?? "#f2b544",
+      terms: `${post.slug} ${post.kind} ${post.game ?? ""} ${(post.topics ?? []).join(" ")}`,
+    });
+  }
+
+  return entries;
+}
+
+const EXAMPLES = ["LEFT JOIN", "center a div", "git revert", "borrow checker", "Dockerfile", "regex", "python", "playground"];
+
+export function buildSearch(totalEntries: number, prefix: string): string {
+  const filters = [
+    ["all", "Everything"],
+    ["topic", "Topics"],
+    ["game", "Games"],
+    ["short", "1-min lessons"],
+    ["quiz", "Quizzes"],
+    ["lesson", "Python lessons"],
+    ["blog", "Blog"],
+  ].map(([value, label], i) =>
+    `<label><input type="radio" name="kind" value="${value}"${i ? "" : " checked"}><span>${label}</span></label>`).join("");
+  const picks = EXAMPLES.map((q) => `<button type="button" class="search-pick" data-q="${esc(q)}">${esc(q)}</button>`).join("");
+  const body = `
+<section class="section page-head search-page">
+  <p class="kicker">Search</p>
+  <h1>Find a topic, lesson or game</h1>
+  <p class="lede">Search across all ${totalEntries} topics, games, level concepts, one-minute lessons, quizzes and blog posts. Everything runs right in your browser.</p>
+  <form class="search-form" id="dq-search-form" role="search">
+    <label class="sr" for="dq-search-q">Search Dunder Quest</label>
+    <input id="dq-search-q" name="q" type="search" placeholder="Try LEFT JOIN, flex-wrap, git revert, lifetimes, Dockerfile…" autocomplete="off" autofocus>
+    <button type="submit" class="btn btn-small">Search</button>
+  </form>
+  <div class="search-picks" aria-label="Example searches"><span>Try:</span>${picks}</div>
+  <form class="post-filter search-filter" id="dq-search-filter" aria-label="Filter by kind">${filters}</form>
+  <p class="search-status fine" id="dq-search-status" role="status"></p>
+  <ul class="search-results" id="dq-search-results"></ul>
+  <noscript>
+    <p class="lede">Search needs JavaScript. You can still browse every corner of the site directly:</p>
+    <ul class="chips">
+      <li><a href="${prefix}learn/">Learn by topic</a></li>
+      <li><a href="${prefix}#games">All games</a></li>
+      <li><a href="${prefix}shorts/">One-minute lessons</a></li>
+      <li><a href="${prefix}quiz/">Quizzes</a></li>
+      <li><a href="${prefix}blog/">Blog</a></li>
+    </ul>
+  </noscript>
+</section>`;
+  return page("Search", body, prefix, {
+    description: "Search across every Dunder Quest topic, game, live playground, quiz, one-minute lesson and blog post.",
+    path: "search/", active: "search/", ...SITE_PAGE, social: true,
+    fullTitle: "Search · Dunder Quest",
+    scripts: `<script src="${prefix}static/search.js" defer></script>`,
+  });
+}

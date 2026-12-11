@@ -1,8 +1,13 @@
-// The bar's Games menu (site/static/social/bar.ts). It's a <details>, so it
-// opens and shuts on its own; this shuts it the other ways people expect:
-// Escape, a click anywhere else, and tabbing out of it.
+// The bar's dropdown menus (site/static/social/bar.ts). Each is a <details>, so
+// it opens and shuts on its own; this shuts it on Escape, a click outside,
+// tabbing out, or opening a sibling menu.
 
-for (const menu of document.querySelectorAll<HTMLDetailsElement>("details.menu")) {
+const menus = [...document.querySelectorAll<HTMLDetailsElement>("details.menu")];
+for (const menu of menus) {
+  menu.addEventListener("toggle", () => {
+    if (!menu.open) return;
+    for (const other of menus) if (other !== menu) other.open = false;
+  });
   document.addEventListener("click", (event) => {
     if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
   });

@@ -1,8 +1,9 @@
 // The quizzes at /quiz/: the index, each quiz, a page for every score, and
 // their preview cards (content/quiz/ has the questions).
 
-import { gamePage } from "../static/social/bar.ts";
+import { PLAYGROUND_TOPICS, gamePage } from "../static/social/bar.ts";
 import { GAMES, type GameKey } from "../static/social/games.ts";
+import { type TopicKey } from "../../content/topics.ts";
 import { Pixels } from "../../deploy/src/png.ts";
 import { THEMES } from "../../deploy/src/cards.ts";
 import { QUESTIONS, type Quiz, loadQuizzes, quizWord, rankFor } from "../../content/quiz/quiz.ts";
@@ -125,7 +126,7 @@ export function buildQuizIndex(quizzes: Quiz[], prefix: string): string {
   <p class="fine">No sign-up, and nothing you answer leaves your browser: your best score is kept on this device only.</p>
 </section>`;
   return page("Quizzes", body, prefix, {
-    description: QUIZ_DESC, path: "quiz/", ...SITE_PAGE, social: true, image: "quiz/index.png",
+    description: QUIZ_DESC, path: "quiz/", active: "quiz/", ...SITE_PAGE, social: true, image: "quiz/index.png",
     imageAlt: "Dunder Quest quizzes: how good are you, really? Python, JavaScript, Rust, Git, SQL, regex, the shell, HTTP, Docker and CSS.",
     fullTitle: "Programming quizzes: Python, JavaScript, Rust, Git, SQL and more · Dunder Quest",
     scripts: `<script src="${prefix}static/quiz.js" defer></script>`,
@@ -137,12 +138,13 @@ export function buildQuiz(quiz: Quiz, quizzes: Quiz[], prefix: string): string {
   const slug = quizSlug(quiz);
   const ranks = JSON.stringify(quiz.ranks.map((r) => ({ min: r.min, title: r.title, line: r.line })));
   const others = quizzes.filter((q) => q !== quiz);
+  const hasPlay = PLAYGROUND_TOPICS.has(quiz.key as TopicKey);
   const body = `
 <section class="section quiz" id="quiz" style="--accent:${game.accent}" data-quiz="${slug}" data-title="${esc(quiz.title)}" data-ranks="${esc(ranks)}">
   <div class="quiz-head">
     <img class="quiz-host" src="${prefix}static/img/${quiz.host.img}" alt="${esc(quiz.host.name)}">
     <div class="quiz-intro">
-      <p class="kicker">Quiz · ${esc(quizTopic(quiz))} · from <a href="${gamePage(quiz.game, prefix)}">${esc(game.name)}</a></p>
+      <p class="kicker">Quiz · <a href="${prefix}learn/${slug}/">${esc(quizTopic(quiz))}</a> · from <a href="${gamePage(quiz.game, prefix)}">${esc(game.name)}</a></p>
       <h1>${esc(quiz.title)}</h1>
       <p class="quiz-blurb"><b>${esc(quiz.host.name)}:</b> “${esc(quiz.blurb)}”</p>
       <p class="fine">${quiz.questions.length} questions, about three minutes. Every answer was checked by running the code in ${QUIZ_TOOL[quiz.tool]}.</p>
@@ -162,7 +164,7 @@ export function buildQuiz(quiz: Quiz, quizzes: Quiz[], prefix: string): string {
       <p class="kicker">Learn ${esc(topic(quiz.game))} properly</p>
       <h2 id="quiz-learn-h">Play ${esc(game.name)}</h2>
       <p>${GAMES[quiz.game].home.hook}</p>
-      <div class="cta"><a class="btn" href="${prefix}${game.play.slice(1)}">Play ${esc(game.name)}</a><a class="btn btn-ghost" href="${gamePage(quiz.game, prefix)}">${esc(GAMES[quiz.game].home.more)}</a></div>
+      <div class="cta"><a class="btn" href="${prefix}${game.play.slice(1)}">Play ${esc(game.name)}</a><a class="btn btn-ghost" href="${prefix}learn/${slug}/">${hasPlay ? "Playground &amp; lessons" : "Topic hub &amp; Shorts"}</a><a class="btn btn-ghost" href="${gamePage(quiz.game, prefix)}">${esc(GAMES[quiz.game].home.more)}</a></div>
     </div>
   </div>
   <h2>More quizzes</h2>
@@ -171,7 +173,7 @@ export function buildQuiz(quiz: Quiz, quizzes: Quiz[], prefix: string): string {
 </section>`;
   return page(quiz.title, body, prefix, {
     description: `${quiz.questions.length} questions on ${quizTopic(quiz)}, asked by ${quiz.host.name} from ${game.name}. Mostly the traps that catch people out, and every answer checked in ${QUIZ_TOOL[quiz.tool]}. How many can you get?`,
-    path: `quiz/${slug}/`, ...SITE_PAGE, social: true, image: `quiz/${slug}.png`,
+    path: `quiz/${slug}/`, active: "quiz/", ...SITE_PAGE, social: true, image: `quiz/${slug}.png`,
     imageAlt: `${quiz.title}: ${quiz.questions.length} questions from ${game.name}. How many can you get?`,
     fullTitle: `${quiz.title}: ${quiz.questions.length} questions on ${quizTopic(quiz)} · Dunder Quest`,
     scripts: `<script src="${prefix}static/quiz.js" defer></script>`,

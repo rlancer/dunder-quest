@@ -98,14 +98,29 @@ function render(el: HTMLElement, data: MeData, rank: { rank: number; players: nu
   el.hidden = false;
 }
 
+function renderCards(data: MeData): void {
+  const badges = document.querySelectorAll<HTMLElement>("[data-dq-card]");
+  for (const el of badges) {
+    const key = el.dataset.dqCard as GameKey;
+    const def = GAMES[key];
+    const s = data.saves[key];
+    if (!def || !s?.count) continue;
+    el.textContent = s.complete ? "✓ Finished" : `${s.count}/${s.total} ${def.unit[1]}`;
+    if (s.complete) el.classList.add("dq-card-done");
+    el.hidden = false;
+  }
+}
+
 const panels = document.querySelectorAll<HTMLElement>("[data-dq-resume]");
-if (panels.length && token()) {
-  styles();
-  Promise.all([me(), api<Board>("GET", "/api/leaderboard?game=all&limit=1").catch(() => null)]).then(([data, board]) => {
+const cards = document.querySelectorAll<HTMLElement>("[data-dq-card]");
+if ((panels.length || cards.length) && token()) {
+  if (panels.length) styles();
+  Promise.all([me(), panels.length ? api<Board>("GET", "/api/leaderboard?game=all&limit=1").catch(() => null) : Promise.resolve(null)]).then(([data, board]) => {
     if (!data) return;
     // A rank cheers you on near the top; near the bottom it's just discouraging.
     const good = board?.me && (board.me.rank <= 10 || board.me.rank <= board.players / 2);
     const rank = good ? { rank: board!.me!.rank, players: board.players } : null;
     for (const el of panels) render(el, data, rank);
+    if (cards.length) renderCards(data);
   }).catch(() => {});
 }
