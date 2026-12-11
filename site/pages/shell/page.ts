@@ -9,7 +9,7 @@ import { quizLink } from "../quiz.ts";
 
 export const YS_THUMB_ALT = GAMES.shell.trailer.thumbAlt;
 export const YS_TRAILER_FACTS = [
-  ["Length", "70 seconds"],
+  ["Length", "73 seconds"],
   ["Music", "An original cue for a scrappy rock band and a kitchen's pots and pans, 120 BPM; every cut lands on a beat"],
   ["Voices", "The game's own: every line in it is voiced, and the trailer uses eleven of them"],
   ["Loudness", "−14 LUFS, YouTube's target"],

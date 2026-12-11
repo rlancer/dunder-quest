@@ -1,0 +1,164 @@
+{
+  "title": "Regex split() keeping the separators?",
+  "game": "greedy",
+  "level": "advanced",
+  "url": "dunderquest.com/greedy",
+  "youtube": {
+    "title": "Regex split() keeping separators? Drop the () #regex #js",
+    "description": "In JavaScript, String.split() with a capturing group (...) keeps every matched separator inside the result array. So \"Mayor,Gibber;Dot\".split(/(,|;)/) returns 5 items instead of 3, with \",\" and \";\" sitting right between the names. Make the group non-capturing with (?:...), or use a character class /[,;]/ when splitting on single characters.\n\nconst list = \"Mayor,Gibber;Dot\";\nlist.split(/(,|;)/)    // [\"Mayor\",\",\",\"Gibber\",\";\",\"Dot\"] (5)\nlist.split(/(?:,|;)/)  // [\"Mayor\",\"Gibber\",\"Dot\"] (3)\nlist.split(/[,;]/)     // [\"Mayor\",\"Gibber\",\"Dot\"] (3)\n\nLearn regular expressions in a comic western, where every wanted poster is a real regex: https://dunderquest.com/greedy/ (free, in your browser, no sign-up).",
+    "tags": [
+      "regex split keeps separator",
+      "javascript split regex capturing group",
+      "string split regex",
+      "non capturing group regex",
+      "regex non capturing group",
+      "js split multiple delimiters",
+      "split regex includes delimiter",
+      "regular expressions",
+      "javascript regex",
+      "learn regex",
+      "regex tutorial",
+      "The Good, the Bad and the Greedy",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "The Good, the Bad and the Greedy"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "Capturing group () keeps the separators",
+      "code": [
+        "\"Mayor,Gibber;Dot\".split(/(,|;)/)",
+        "// [\"Mayor\", \",\", \"Gibber\", \";\", \"Dot\"]"
+      ]
+    },
+    {
+      "label": "Non-capturing (?:...) drops them",
+      "code": [
+        "\"Mayor,Gibber;Dot\".split(/(?:,|;)/)",
+        "// [\"Mayor\", \"Gibber\", \"Dot\"]"
+      ]
+    },
+    {
+      "label": "Or a character class for single chars",
+      "code": [
+        "\"Mayor,Gibber;Dot\".split(/[,;]/)"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn regular expressions in a comic western. Free, in your browser.",
+  "background": "games/greedy/assets/backgrounds/street.png",
+  "endBackground": "games/greedy/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/greedy/assets/audio/music_town.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/greedy/assets/audio",
+  "sfxFiles": {
+    "card": "games/greedy/assets/audio/chip.wav",
+    "erase": "games/greedy/assets/audio/erase.wav",
+    "stamp": "games/greedy/assets/audio/draw.wav",
+    "buzz": "games/greedy/assets/audio/buzz.wav",
+    "win": "games/greedy/assets/audio/win.wav",
+    "sting": "games/greedy/assets/audio/sting.wav",
+    "shot": "games/greedy/assets/audio/shot.wav"
+  },
+  "cast": {
+    "sheriff": {
+      "name": "Sheriff Exley",
+      "sprite": "games/greedy/assets/sprites/sheriff.png",
+      "voice": "brian"
+    },
+    "kid": {
+      "name": "The Lazy Kid",
+      "sprite": "games/greedy/assets/sprites/kid.png",
+      "voice": "roger"
+    },
+    "dot": {
+      "name": "Dot Starr",
+      "sprite": "games/greedy/assets/sprites/dot.png",
+      "voice": "laura"
+    }
+  },
+  "input": "Mayor,Gibber;Dot",
+  "want": ["Mayor", "Gibber", "Dot"],
+  "patterns": {
+    "trap": "(,|;)",
+    "fix": "(?:,|;)",
+    "alt": "[,;]"
+  },
+  "results": {
+    "trap": ["Mayor", ",", "Gibber", ";", "Dot"],
+    "fix": ["Mayor", "Gibber", "Dot"],
+    "alt": ["Mayor", "Gibber", "Dot"]
+  },
+  "codeWords": ["split()", "()", "(,|;)", "(?:,|;)", "[,;]", "3", "5", "?:"],
+  "beats": [
+    {
+      "who": "sheriff",
+      "text": "Three names on that wire: comma or semicolon. Split it clean.",
+      "say": "[firm, unhurried] Three names on that wire: comma or semicolon. [beat] Split it clean."
+    },
+    {
+      "who": "kid",
+      "text": "Easy. split() on (,|;).",
+      "say": "[lazily] Easy. Split on comma or semicolon in parentheses.",
+      "do": [
+        { "at": 0.25, "kind": "run", "set": "trap", "sfx": "card" },
+        { "at": "end+0.2", "stamp": "5 ITEMS, NOT 3", "ok": false, "check": "cleanNames", "sfx": "buzz" }
+      ],
+      "hold": 1.1
+    },
+    {
+      "who": "kid",
+      "text": "Wait — 5 items? The comma and semicolon made the wanted list!",
+      "say": "[baffled] Wait, five items? [beat] The comma and semicolon made the wanted list!"
+    },
+    {
+      "who": "dot",
+      "text": "You put () around them. In JavaScript, a capturing group inside split() splices every separator right into the array.",
+      "say": "[amused, knowing] You put parentheses around them. [beat] In JavaScript, a capturing group inside split splices every separator right into the array.",
+      "do": [
+        { "at": 0.2, "kind": "spot", "mode": "seps", "sfx": "card" }
+      ],
+      "hold": 0.4
+    },
+    {
+      "who": "sheriff",
+      "text": "Make the group non-capturing: add ?: right after the opening bracket.",
+      "say": "[firm] Make the group non-capturing. [beat] Add question mark colon right after the opening bracket.",
+      "do": [
+        { "at": "end-0.4", "kind": "run", "set": "fix", "sfx": "erase" },
+        { "at": "end+0.25", "stamp": "3 NAMES, CLEAN", "ok": true, "holds": true, "check": "cleanNames", "sfx": "win" }
+      ],
+      "hold": 1.1
+    },
+    {
+      "who": "dot",
+      "text": "Now (?:,|;) splits without keeping them. 3 names.",
+      "say": "[brightly] Now non-capturing comma or semicolon splits without keeping them. [beat] Three names."
+    },
+    {
+      "who": "sheriff",
+      "text": "And for single-character separators, skip the group altogether: [,;].",
+      "say": "[dry, approving] And for single-character separators, skip the group altogether: [beat] square brackets, comma, semicolon.",
+      "do": [
+        { "at": "end-0.6", "kind": "run", "set": "alt", "sfx": "card" }
+      ],
+      "hold": 0.7
+    },
+    {
+      "who": "sheriff",
+      "text": "The Good, the Bad and the Greedy. Regular expressions, the western way. Free, in your browser.",
+      "do": [
+        { "at": 0, "end": true, "sfx": "shot" }
+      ],
+      "hold": 0.6
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "title": "position: sticky not working? Use overflow: clip",
+  "game": "grid",
+  "level": "advanced",
+  "url": "dunderquest.com/grid",
+  "youtube": {
+    "title": "position: sticky not working? Use overflow: clip #css",
+    "description": "position: sticky stops sticking the moment any ancestor has overflow: hidden, because hidden turns that ancestor into a scroll container. Swap overflow: hidden for overflow: clip: it still trims overflowing content cleanly without creating a scroll container, so your sticky header sticks to the page again.\n\n.house {\n  overflow: clip;\n}\n.banner {\n  position: sticky;\n  top: 0;\n}\n\nEvery room in the game is laid out by a real browser: learn CSS layout by building houses at https://dunderquest.com/grid/ (free, in your browser, no sign-up).",
+    "tags": [
+      "position sticky not working",
+      "position sticky overflow hidden",
+      "css overflow clip",
+      "overflow clip vs overflow hidden",
+      "sticky header not sticking",
+      "css position sticky fix",
+      "css sticky ancestor overflow",
+      "learn css",
+      "css layout",
+      "web development",
+      "Grid Designs",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Grid Designs"
+    ],
+    "video": ""
+  },
+  "lesson": [
+    {
+      "label": "Clip without breaking sticky",
+      "code": [
+        ".house {",
+        "  overflow: clip;",
+        "}",
+        ".banner {",
+        "  position: sticky;",
+        "  top: 0;",
+        "}"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.08,
+  "tagline": "Learn CSS layout by building houses. Free, in your browser.",
+  "background": "games/grid/assets/backgrounds/devon.png",
+  "endBackground": "games/grid/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/grid/assets/audio/music_devon.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/grid/assets/audio",
+  "cast": {
+    "hugh": {
+      "name": "Hugh Lintel",
+      "sprite": "games/grid/assets/sprites/hugh.png",
+      "voice": "george"
+    },
+    "al": {
+      "name": "Big Al",
+      "sprite": "games/grid/assets/sprites/al.png",
+      "voice": "callum"
+    },
+    "hattie": {
+      "name": "Hattie Fairweather",
+      "sprite": "games/grid/assets/sprites/hattie.png",
+      "voice": "matilda"
+    },
+    "tom": {
+      "name": "Tom Fairweather",
+      "sprite": "games/grid/assets/sprites/tom.png",
+      "voice": "will"
+    }
+  },
+  "page": {
+    "w": 276,
+    "h": 124
+  },
+  "room": {
+    "name": "house",
+    "w": 220,
+    "css": [
+      "overflow: hidden"
+    ]
+  },
+  "item": {
+    "name": "banner",
+    "css": [
+      "position: sticky",
+      "top: 0"
+    ]
+  },
+  "beats": [
+    {
+      "who": "hattie",
+      "text": "Our banner is sticky, top: 0. So why does it scroll away?",
+      "say": "[puzzled] Our banner is sticky, top zero. [beat] So why does it scroll away?",
+      "do": [
+        { "at": 0.4, "kind": "scroll", "to": 64, "dur": 1.4 }
+      ],
+      "hold": 0.2
+    },
+    {
+      "who": "tom",
+      "text": "Gone! Right off the top of the screen!",
+      "say": "[exasperated] Gone! Right off the top of the screen!",
+      "do": [
+        { "at": "end+0.1", "stamp": "SCROLLED AWAY", "ok": false, "check": "stuck" }
+      ],
+      "hold": 1.0
+    },
+    {
+      "who": "al",
+      "text": "I put overflow: hidden on the house to trim that overhang.",
+      "say": "[defensively] I put overflow hidden on the house to trim that overhang.",
+      "do": [
+        { "at": 0.3, "kind": "mark", "rule": ".house", "css": "overflow: hidden", "dur": 4.2 }
+      ]
+    },
+    {
+      "who": "hugh",
+      "text": "And overflow: hidden turns the house into a scroll container. Sticky only sticks inside its nearest scroll box.",
+      "say": "And overflow hidden turns the house into a scroll container. [beat] Sticky only sticks inside its nearest scroll box.",
+      "do": [
+        { "at": 0.2, "kind": "scroll", "to": 0, "dur": 0.6 }
+      ]
+    },
+    {
+      "who": "hugh",
+      "text": "Swap hidden for overflow: clip. Same clean trim, no scroll container.",
+      "say": "Swap hidden for overflow clip. [beat] Same clean trim, no scroll container.",
+      "do": [
+        { "at": 0.5, "swap": ".house", "css": "overflow: hidden", "to": "overflow: clip" },
+        { "at": "end-0.4", "kind": "scroll", "to": 64, "dur": 1.4 },
+        { "at": "end+1.0", "stamp": "STICKS AT 0px", "ok": true, "holds": true, "check": "stuck", "sfx": "win" }
+      ],
+      "hold": 1.6
+    },
+    {
+      "who": "al",
+      "text": "Still trimmed, and the banner never budges.",
+      "say": "[impressed] Still trimmed, and the banner never budges.",
+      "do": [
+        { "at": 0.3, "kind": "scroll", "to": 100, "dur": 1.2 }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "hugh",
+      "text": "Grid Designs. Twenty rooms, all real CSS. Free, in your browser.",
+      "do": [
+        { "at": 0, "end": true }
+      ],
+      "hold": 0.9
+    }
+  ]
+}
