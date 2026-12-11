@@ -6,15 +6,27 @@ How we read the live `@dunderquest` numbers, fix the bottlenecks keeping develop
 
 ---
 
+## Next priorities checklist
+
+Work these in order (starting from the 11 December 2026 baseline):
+
+1. [ ] **Unblock our #1 Short (`shell-count-duplicates`, 310 views):** locate or rebuild the `Yes, Shell!` trailer (`games/shell/trailer/README.md`), upload it to `@dunderquest` with Rob's approval, and set `trailer.youtube` in `games/shell/game.json` so `shell-count-duplicates` has a Related Video target.
+2. [ ] **YouTube Studio funnel pass:** paste the updated Description, Keywords and 13 Channel Links (`/learn/` as Link #1) from `/brand/youtube/` into Studio -> Customization; complete Step 10 (Related Video + pinned debate comment) on the **Top 10 Shorts** in Section 3; and record `viewedPct` and `avgSeconds` from Studio Analytics for those Top 10.
+3. [ ] **Capture Day-2 numbers (from 2026-12-12):** run `mise exec -- python scripts/youtube_stats.py --write` once the Dec 10 batch hits 2 days old, add Studio `viewedPct`/`avgSeconds`, and commit via PR. Revisit the 70 burst-throttled Shorts around 2026-12-17 before deciding whether to re-drip top unseeded ones 1–2/day via `--publish-at`.
+4. [ ] **Cross-posting & launch outreach (with Rob's approval):** draft 1–2/day LinkedIn native-video posts from the Top 10 `out/<short>.mp4` renders with clickable `/learn/<topic>/#try` links (`docs/playbooks/linkedin.md`); schedule the updated Show HN post (Tue–Thu ~8:30 AM US Eastern) and submit the 6 developer newsletter pitches in Section 5; verify `sitemap.xml` and `/learn/` + `/shorts/` indexing in Google Search Console.
+5. [ ] **Fill thin Shorts tiers (dripped, not dumped):** target the gaps reported by `bun scripts/status.ts` — the 4 single-Short **Advanced** tiers (SQL, Regex, Docker, CSS) and the 7 two-Short **Beginner** tiers — rendering `out/<short>.srt` captions and scheduling uploads 1–2/day via `scripts/youtube_upload.py --publish-at`.
+
+---
+
 ## 1. Live baseline and the four bottlenecks (11 December 2026)
 
 From `mise exec -- python scripts/youtube_stats.py` against `@dunderquest`:
 
 - **Channel:** 4 subscribers, 89 public videos (80 Shorts, 9 trailers), 949 reported channel views (`channels.list`).
-- **Shorts (80 fetched):** **898 total views**, 20 likes, 1 comment (`dq-mutable-default`). Mean 11.2 views, median 1.0, range 0–309.
-  - **70 / 80 Shorts (87.5%) are stuck below 10 views**, including **38 Shorts (47.5%) at 0 views**.
-  - **Upload-burst effect:** 1 Short went public on 2026-12-09 (`grid-center-a-div`, 52 views) and **79 Shorts went public on 2026-12-10**. Literally the **10 Batch-1 Shorts** (1 per topic: Dec 9 + first 9 on Dec 10) received Shorts-feed seeding (37–309 views each, **836 / 898 = 93.1%** of all Short views). All 70 Shorts in Batches 2–8 sit at 0–7 views.
-- **Trailers (9 fetched):** **87 total views**, 3 likes, 1 comment (`BGxekAJEUNA`, Prince of Versions, 20 views). `Yes, Shell!` has no uploaded trailer yet (`trailer.youtube: ""`), even though its `shell-count-duplicates` Short has **309 views (34.4% of all Short views)**.
+- **Shorts (80 fetched):** **902 total views**, 20 likes, 1 comment (`dq-mutable-default`). Mean 11.3 views, median 1.0, range 0–310.
+  - **70 / 80 Shorts (87.5%) are stuck below 10 views**, including **39 Shorts (48.8%) at 0 views**.
+  - **Upload-burst effect:** 1 Short went public on 2026-12-09 (`grid-center-a-div`, 52 views) and **79 Shorts went public on 2026-12-10**. Literally the **10 Batch-1 Shorts** (1 per topic: Dec 9 + first 9 on Dec 10) received Shorts-feed seeding (37–310 views each, **839 / 902 = 93.0%** of all Short views). All 70 Shorts in Batches 2–8 sit at 0–7 views.
+- **Trailers (9 fetched):** **87 total views**, 3 likes, 1 comment (`BGxekAJEUNA`, Prince of Versions, 20 views). `Yes, Shell!` has no uploaded trailer yet (`trailer.youtube: ""`), even though its `shell-count-duplicates` Short has **310 views (34.4% of all Short views)**.
 
 Four distribution bottlenecks and what fixes each:
 
@@ -81,7 +93,7 @@ Because YouTube disables clickable links in Shorts descriptions and comments on 
 
 ### Do these two channel-wide steps first
 
-1. **Upload the `Yes, Shell!` trailer (`games/shell/trailer/README.md`)** and put its video ID in `games/shell/game.json` (`trailer.youtube`). Right now `shell-count-duplicates` is our #1 Short (**309 views** — 34.4% of all Short views), and `Yes, Shell!` is the only game without a trailer on the channel to link as its Related Video.
+1. **Upload the `Yes, Shell!` trailer (`games/shell/trailer/README.md`)** and put its video ID in `games/shell/game.json` (`trailer.youtube`). Right now `shell-count-duplicates` is our #1 Short (**310 views** — 34.4% of all Short views), and `Yes, Shell!` is the only game without a trailer on the channel to link as its Related Video.
 2. **Refresh `@dunderquest` channel details in YouTube Studio -> Customization** using the updated copy on `/brand/youtube/` (`site/pages/brand/kit.ts`):
    - Updated **Description** (under 1,000 chars, covering all 10 games including Grid Designs, 6 live playgrounds, and 80 Shorts).
    - Updated **Keywords** (under 500 chars, including CSS/flexbox/grid/playgrounds/Shorts).
@@ -93,12 +105,12 @@ Work down this list in **YouTube Studio -> Content -> Shorts** (requires Rob's a
 
 | # | Short (live views) | Topic / Level | Related Video (Game trailer) | Ready-to-pin debate comment |
 | ---: | --- | --- | --- | --- |
-| 1 | [`shell-count-duplicates`](https://www.youtube.com/shorts/Dk6JRtoIeSg) (309 views, 5 likes) | Shell · Beginner | **Upload `Yes, Shell!` trailer first** (until then, temporarily link `BGxekAJEUNA` or wait for `Yes, Shell!` upload) | Do you reach for `sort \| uniq -c \| sort -rn`, or `awk '{c[$0]++}'` for huge files? Try all 5 shifts of Yes, Shell! free in your browser (search `dunderquest.com/shell`). |
+| 1 | [`shell-count-duplicates`](https://www.youtube.com/shorts/Dk6JRtoIeSg) (310 views, 5 likes) | Shell · Beginner | **Upload `Yes, Shell!` trailer first** (until then, temporarily link `BGxekAJEUNA` or wait for `Yes, Shell!` upload) | Do you reach for `sort \| uniq -c \| sort -rn`, or `awk '{c[$0]++}'` for huge files? Try all 5 shifts of Yes, Shell! free in your browser (search `dunderquest.com/shell`). |
 | 2 | [`prince-undo-pushed-commit`](https://www.youtube.com/shorts/rWwNfnH6U-Q) (80 views, 1 like) | Git · Intermediate | `Prince of Versions` (`BGxekAJEUNA`) | Shared `main`: strict `git revert` only, or `push --force-with-lease` on a feature branch? Tap the Related Video for Prince of Versions — every torch in the palace is a real Git commit. |
 | 3 | [`join-left-join-where`](https://www.youtube.com/shorts/OdbdKE-rVoI) (66 views, 2 likes) | SQL · Intermediate | `Just One More JOIN` (`ojUvSRr5Uq8`) | Which bites teams more often in code review: filtering a `LEFT JOIN` in `WHERE` instead of `ON`, or forgetting `IS NULL`? Run SQLite right in your browser at `dunderquest.com/learn/sql`. |
 | 4 | [`who-docker-volume`](https://www.youtube.com/shorts/U1X-EIeqO5g) (66 views, 1 like) | Docker · Intermediate | `Docker Who` (`nv5hdjsDqvU`) | Named volumes (`-v notes:/notes`) or bind mounts (`-v ./notes:/notes`) for local dev? Tap the Related Video for Docker Who — every command runs against real Docker rules. |
 | 5 | [`flatmates-double-vs-triple-equals`](https://www.youtube.com/shorts/uMvaP3IxOcQ) (64 views, 1 like) | JavaScript · Beginner | `Flatmates.js` (`EJ2w4MgKSpU`) | Always `===` everywhere, or is `x == null` (catching `null` and `undefined`) the one exception you allow? Try it live in your browser at `dunderquest.com/learn/javascript`. |
-| 6 | [`dq-mutable-default`](https://www.youtube.com/shorts/vOJLiHop4yo) (56 views, 2 likes, 1 comment) | Python · Intermediate | `Dunder Quest` (`7a-I7FzQdD8`) | Should `def f(x=[]):` stay a Python feature for memoization, or be a linter error by default? Try it in CPython in your browser at `dunderquest.com/learn/python`. |
+| 6 | [`dq-mutable-default`](https://www.youtube.com/shorts/vOJLiHop4yo) (58 views, 2 likes, 1 comment) | Python · Intermediate | `Dunder Quest` (`7a-I7FzQdD8`) | Should `def f(x=[]):` stay a Python feature for memoization, or be a linter error by default? Try it in CPython in your browser at `dunderquest.com/learn/python`. |
 | 7 | [`greedy-lazy-regex`](https://www.youtube.com/shorts/3Z8zMAkkC3s) (55 views, 2 likes) | Regex · Intermediate | `The Good, the Bad and the Greedy` (`zsXZ5G07tcc`) | Team lazy quantifier `.*?` or negated character class `[^"]*`? Test both live at `dunderquest.com/learn/regex` or play The Good, the Bad and the Greedy via the Related Video. |
 | 8 | [`grid-center-a-div`](https://www.youtube.com/shorts/vWdi4rjFjX8) (52 views, 3 likes) | CSS · Beginner | `Grid Designs` (`SMZ90m7wcv4`) | Two lines either way: `display: flex; justify-content: center; align-items: center` or `display: grid; place-items: center` — which one do you type first? Try CSS live at `dunderquest.com/learn/css`. |
 | 9 | [`curb-e0502`](https://www.youtube.com/shorts/X0ufgXqC8Hs) (51 views) | Rust · Intermediate | `Curb Your Oxidation` (`QZsFLN5z7R4`) | Reorder the borrow so it finishes first, or `.to_string()` / `.clone()` and move on? All 10 scenes in Curb Your Oxidation compile with real `rustc` — test `E0502` live at `dunderquest.com/learn/rust`. |
