@@ -1,6 +1,7 @@
 {
   "title": "Python: round(2.5) gives 2, not 3",
   "game": "dunder-quest",
+  "level": "advanced",
   "url": "dunderquest.com/dunder-quest",
   "youtube": {
     "title": "Python round(2.5) gives 2? Banker's rounding #python",

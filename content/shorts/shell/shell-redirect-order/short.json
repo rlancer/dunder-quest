@@ -1,6 +1,7 @@
 {
   "title": "Bash 2>&1 not working? The order of redirects matters",
   "game": "shell",
+  "level": "advanced",
   "url": "dunderquest.com/shell",
   "youtube": {
     "title": "Bash stderr still on screen? Redirect order matters #bash #linux",

@@ -1,6 +1,7 @@
 {
   "title": "Flexbox: push one item to the right with margin-left: auto",
   "game": "grid",
+  "level": "intermediate",
   "url": "dunderquest.com/grid",
   "youtube": {
     "title": "Flexbox: push one item to the right? margin-left: auto #css #flexbox",

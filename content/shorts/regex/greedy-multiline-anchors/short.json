@@ -1,6 +1,7 @@
 {
   "title": "Regex ^ and $ not matching each line? Use the m flag",
   "game": "greedy",
+  "level": "intermediate",
   "url": "dunderquest.com/greedy",
   "youtube": {
     "title": "Regex ^ and $ not matching each line? Use the m flag #regex",

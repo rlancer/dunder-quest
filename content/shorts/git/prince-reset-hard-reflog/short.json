@@ -1,6 +1,7 @@
 {
   "title": "Undo git reset --hard: get your commits back with git reflog",
   "game": "prince",
+  "level": "advanced",
   "url": "dunderquest.com/prince",
   "youtube": {
     "title": "Undo git reset --hard? Get your commits back with git reflog #git",

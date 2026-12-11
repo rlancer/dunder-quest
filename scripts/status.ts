@@ -12,6 +12,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { GAMES, ORDER, type GameKey } from "../site/static/social/games.ts";
 import { TOPICS, type TopicKey } from "../content/topics.ts";
+import { LEVEL_LABELS, SHORT_LEVELS, type ShortLevel, isShortLevel } from "../content/shorts/levels.ts";
 
 const ROOT = join(dirname(Bun.fileURLToPath(import.meta.url)), "..");
 const SHORTS = join(ROOT, "content", "shorts");
@@ -19,7 +20,7 @@ const SHORTS = join(ROOT, "content", "shorts");
 export const NUMBERS_AFTER_DAYS = 2;
 
 export type ShortStatus = {
-  name: string; game: GameKey; title: string; video: string; published: string;
+  name: string; topic: TopicKey; game: GameKey; level: ShortLevel | ""; title: string; video: string; published: string;
   numbers?: { on: string; views: number; viewedPct?: number; avgSeconds?: number };
 };
 
@@ -31,7 +32,16 @@ export function loadShortStatus(): ShortStatus[] {
       const file = join(SHORTS, topic, name, "short.json");
       if (!existsSync(file)) continue;
       const json = JSON.parse(readFileSync(file, "utf8"));
-      all.push({ name, game: json.game, title: json.title, video: json.youtube?.video ?? "", published: json.youtube?.published ?? "", numbers: json.numbers });
+      all.push({
+        name,
+        topic: topic as TopicKey,
+        game: json.game,
+        level: isShortLevel(json.level) ? json.level : "",
+        title: json.title,
+        video: json.youtube?.video ?? "",
+        published: json.youtube?.published ?? "",
+        numbers: json.numbers,
+      });
     }
   }
   return all.sort((a, b) => (a.name < b.name ? -1 : 1));
@@ -42,6 +52,73 @@ const days = (from: string, to: string) => Math.round((Date.parse(to) - Date.par
 /** The public Shorts whose first numbers are due (public NUMBERS_AFTER_DAYS or more) and not in their short.json yet. */
 export function dueNumbers(shorts: ShortStatus[], today: string): ShortStatus[] {
   return shorts.filter((s) => s.video && s.published && !s.numbers && days(s.published, today) >= NUMBERS_AFTER_DAYS);
+}
+
+/** Topic x skill level coverage matrix for all Shorts, highlighting thin tiers. */
+export function shortsMatrix(shorts: ShortStatus[]): string[] {
+  const out = [
+    "",
+    "## Shorts by topic and skill level",
+    "",
+    "Public Shorts across all topics (with total made in parentheses when any are unpublished).",
+    "",
+    "| Topic | Beginner | Intermediate | Advanced | Total | Gaps (≤1 tier / ≤2 beginner) |",
+    "| --- | ---: | ---: | ---: | ---: | --- |",
+  ];
+  const totals: Record<ShortLevel | "total", { pub: number; made: number }> = {
+    beginner: { pub: 0, made: 0 },
+    intermediate: { pub: 0, made: 0 },
+    advanced: { pub: 0, made: 0 },
+    total: { pub: 0, made: 0 },
+  };
+  const empty: string[] = [];
+  const thin: string[] = [];
+  const lightBeginner: string[] = [];
+
+  const cell = (pub: number, made: number) => (made === pub ? String(pub) : `${pub} (${made})`);
+
+  for (const topic of Object.keys(TOPICS) as TopicKey[]) {
+    const mine = shorts.filter((s) => s.topic === topic);
+    const label = TOPICS[topic].word;
+    const counts = Object.fromEntries(SHORT_LEVELS.map((lvl) => {
+      const atLevel = mine.filter((s) => s.level === lvl);
+      const pub = atLevel.filter((s) => s.video && s.published).length;
+      const made = atLevel.length;
+      totals[lvl].pub += pub;
+      totals[lvl].made += made;
+      return [lvl, { pub, made }];
+    })) as Record<ShortLevel, { pub: number; made: number }>;
+    const totalPub = mine.filter((s) => s.video && s.published).length;
+    const totalMade = mine.length;
+    totals.total.pub += totalPub;
+    totals.total.made += totalMade;
+
+    const gaps: string[] = [];
+    for (const lvl of SHORT_LEVELS) {
+      const n = counts[lvl].pub;
+      if (n === 0) {
+        gaps.push(`No ${LEVEL_LABELS[lvl]}`);
+        empty.push(`${label} ${LEVEL_LABELS[lvl]}`);
+      } else if (n === 1) {
+        gaps.push(`${LEVEL_LABELS[lvl]} (1)`);
+        thin.push(`${label} ${LEVEL_LABELS[lvl]} (1)`);
+      }
+    }
+    if (counts.beginner.pub === 2) {
+      gaps.push("Beginner (2)");
+      lightBeginner.push(`${label} (2)`);
+    }
+    out.push(`| ${label} | ${cell(counts.beginner.pub, counts.beginner.made)} | ${cell(counts.intermediate.pub, counts.intermediate.made)} | ${cell(counts.advanced.pub, counts.advanced.made)} | ${cell(totalPub, totalMade)} | ${gaps.join(", ") || "—"} |`);
+  }
+  out.push(`| **Total** | **${cell(totals.beginner.pub, totals.beginner.made)}** | **${cell(totals.intermediate.pub, totals.intermediate.made)}** | **${cell(totals.advanced.pub, totals.advanced.made)}** | **${cell(totals.total.pub, totals.total.made)}** | |`);
+  const notes: string[] = [];
+  if (empty.length) notes.push(`- **Empty (0 Shorts):** ${empty.join(", ")}`);
+  if (thin.length) notes.push(`- **Thin tiers (1 Short):** ${thin.join(", ")}`);
+  if (lightBeginner.length) notes.push(`- **Light beginner tiers (2 Shorts):** ${lightBeginner.join(", ")}`);
+  const untagged = shorts.filter((s) => !s.level);
+  if (untagged.length) notes.push(`- **Missing level:** ${untagged.map((s) => `\`${s.name}\``).join(", ")}`);
+  if (notes.length) out.push("", ...notes);
+  return out;
 }
 
 export function status(today: string): string {
@@ -58,6 +135,8 @@ export function status(today: string): string {
     const trailer = g.trailer.youtube ? `[${g.trailer.youtube}](https://www.youtube.com/watch?v=${g.trailer.youtube})` : "none yet";
     out.push(`| [${g.name}](https://dunderquest.com${g.page}) | ${TOPICS[g.topic as TopicKey].name} | ${g.levels.length} | ${quizSize(key)} questions | ${trailer} | ${mine.filter((s) => s.video && s.published).length} / ${mine.length} |`);
   }
+
+  out.push(...shortsMatrix(shorts));
 
   const due = dueNumbers(shorts, today);
   out.push("", "## Shorts due their numbers", "", `Public ${NUMBERS_AFTER_DAYS} days or more, with no \`numbers\` in their short.json yet (content/shorts/README.md, step 12).`, "");

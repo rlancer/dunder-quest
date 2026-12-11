@@ -1,6 +1,7 @@
 {
   "title": "412 Precondition Failed: the lost update and If-Match",
   "game": "nothing",
+  "level": "advanced",
   "url": "dunderquest.com/nothing",
   "youtube": {
     "title": "412 Precondition Failed? The lost update and If-Match #http #api",

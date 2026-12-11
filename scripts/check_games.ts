@@ -18,14 +18,15 @@
 //     the portraits its home-page cameo names and its trailer's thumbnail
 // And every Short is in content/shorts/<topic>/<short>/, under the topic it
 // teaches, with a name that starts with the "shorts" prefix of the game whose
-// cast acts it (its short.json's "game"),
-// and its "numbers" (content/shorts/README.md) in shape if it has them.
+// cast acts it (its short.json's "game"), a "level" ("beginner", "intermediate",
+// or "advanced"), and its "numbers" (content/shorts/README.md) in shape if it has them.
 // Exits 1 and says what's missing.
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { GAMES, ORDER, RELEASED } from "../site/static/social/games.ts";
 import { isTopic } from "../content/topics.ts";
+import { SHORT_LEVELS, isShortLevel } from "../content/shorts/levels.ts";
 
 const ROOT = join(dirname(Bun.fileURLToPath(import.meta.url)), "..");
 const problems: string[] = [];
@@ -127,6 +128,7 @@ export function check(): string[] {
       if (!(json.game in GAMES)) { say(topic, `${where}/short.json: "game" ${json.game} isn't a game's key`); continue; }
       const prefix = (GAMES as any)[json.game].shorts;
       if (!name.startsWith(`${prefix}-`)) say(topic, `${where}: a ${json.game} Short's name starts with "${prefix}-"`);
+      if (!isShortLevel(json.level)) say(topic, `${where}/short.json: "level" must be one of ${SHORT_LEVELS.join(", ")}`);
       for (const problem of numbersProblems(json.numbers)) say(topic, `${where}/short.json: "numbers" ${problem}`);
     }
   }

@@ -1,6 +1,7 @@
 {
   "title": "Rust E0597: borrowed value does not live long enough",
   "game": "curb",
+  "level": "advanced",
   "url": "dunderquest.com/curb",
   "youtube": {
     "title": "Rust E0597: borrowed value does not live long enough #rust",

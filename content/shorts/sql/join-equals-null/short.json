@@ -1,6 +1,7 @@
 {
   "title": "SQL WHERE = NULL returns nothing?",
   "game": "lieutenant",
+  "level": "beginner",
   "url": "dunderquest.com/lieutenant",
   "youtube": {
     "title": "SQL WHERE = NULL returns nothing? Use IS NULL #sql #learntocode",

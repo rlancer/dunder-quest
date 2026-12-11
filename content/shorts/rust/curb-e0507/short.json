@@ -1,6 +1,7 @@
 {
   "title": "Rust E0507: cannot move out of index of Vec<String>",
   "game": "curb",
+  "level": "intermediate",
   "url": "dunderquest.com/curb",
   "youtube": {
     "title": "Rust E0507: cannot move out of index of Vec‹String› #rust",

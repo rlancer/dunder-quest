@@ -1,6 +1,7 @@
 {
   "title": "CMD vs ENTRYPOINT in a Dockerfile: what's the difference?",
   "game": "who",
+  "level": "intermediate",
   "url": "dunderquest.com/who",
   "youtube": {
     "title": "CMD vs ENTRYPOINT in a Dockerfile: what's the difference? #docker",

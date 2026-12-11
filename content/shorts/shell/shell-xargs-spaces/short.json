@@ -1,6 +1,7 @@
 {
   "title": "xargs and file names with spaces: find -print0 | xargs -0",
   "game": "shell",
+  "level": "advanced",
   "url": "dunderquest.com/shell",
   "youtube": {
     "title": "xargs and file names with spaces: find -print0 | xargs -0 #bash",

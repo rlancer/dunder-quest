@@ -1,6 +1,7 @@
 {
   "title": "z-index not working? It's the stacking context",
   "game": "grid",
+  "level": "advanced",
   "url": "dunderquest.com/grid",
   "youtube": {
     "title": "z-index not working? It's the stacking context #css",

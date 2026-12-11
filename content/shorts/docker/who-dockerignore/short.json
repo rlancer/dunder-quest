@@ -1,6 +1,7 @@
 {
   "title": "COPY . . copied my secrets: add a .dockerignore",
   "game": "who",
+  "level": "intermediate",
   "url": "dunderquest.com/who",
   "youtube": {
     "title": "Docker image contains your .env? Add a .dockerignore #docker",

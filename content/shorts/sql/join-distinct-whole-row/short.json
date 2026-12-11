@@ -1,6 +1,7 @@
 {
   "title": "SQL DISTINCT applies to the whole row",
   "game": "lieutenant",
+  "level": "beginner",
   "url": "dunderquest.com/lieutenant",
   "youtube": {
     "title": "SQL DISTINCT not working? It applies to the whole row #sql",

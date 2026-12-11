@@ -1,6 +1,7 @@
 {
   "title": "Committed to the wrong branch? Move it",
   "game": "prince",
+  "level": "intermediate",
   "url": "dunderquest.com/prince",
   "youtube": {
     "title": "Committed to the wrong branch? Move it with git cherry-pick #git",

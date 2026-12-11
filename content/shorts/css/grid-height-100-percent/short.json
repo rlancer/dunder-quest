@@ -1,6 +1,7 @@
 {
   "title": "height: 100% not working? The parent's height is auto",
   "game": "grid",
+  "level": "intermediate",
   "url": "dunderquest.com/grid",
   "youtube": {
     "title": "CSS height: 100% not working? Look at the parent #css",

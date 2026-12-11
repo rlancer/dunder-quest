@@ -5,6 +5,7 @@
 import { gamePage } from "../static/social/bar.ts";
 import { GAMES, RELEASED } from "../static/social/games.ts";
 import { TOPICS, type TopicKey, topicTitle } from "../../content/topics.ts";
+import { LEVEL_LABELS } from "../../content/shorts/levels.ts";
 import { playground } from "../../content/try/try.ts";
 import { KINDS, type Post } from "../../deploy/src/post.ts";
 import { SITE_PAGE, esc, page, topic } from "../lib.ts";
@@ -88,9 +89,9 @@ export function buildSearchIndex(posts: Post[], bank: Record<string, { topic: st
       title: s.title,
       url: shortUrl(s, "/"),
       sub: s.lesson,
-      meta: `1-min lesson · ${TOPICS[s.topic].word}`,
+      meta: `1-min lesson · ${TOPICS[s.topic].word} · ${LEVEL_LABELS[s.level]}`,
       accent: g.accent,
-      terms: `${s.name} ${s.topic} ${TOPICS[s.topic].name} ${g.name} ${codeText}`,
+      terms: `${s.name} ${s.topic} ${TOPICS[s.topic].name} ${s.level} ${g.name} ${codeText}`,
     });
   }
 

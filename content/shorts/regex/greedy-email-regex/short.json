@@ -1,6 +1,7 @@
 {
   "title": "Regex to validate an email, and why not to write a strict one",
   "game": "greedy",
+  "level": "intermediate",
   "url": "dunderquest.com/greedy",
   "youtube": {
     "title": "Email validation regex: why yours is too strict #regex #javascript",

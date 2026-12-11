@@ -1,6 +1,7 @@
 {
   "title": "Rust E0106: missing lifetime specifier. How to fix it",
   "game": "curb",
+  "level": "advanced",
   "url": "dunderquest.com/curb",
   "youtube": {
     "title": "Rust E0106: missing lifetime specifier. How to fix it #rust",

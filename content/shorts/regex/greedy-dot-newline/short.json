@@ -1,6 +1,7 @@
 {
   "title": "Regex dot doesn't match newline? Use the s flag",
   "game": "greedy",
+  "level": "intermediate",
   "url": "dunderquest.com/greedy",
   "youtube": {
     "title": "Regex dot doesn't match newline? Use the s flag #regex #javascript",

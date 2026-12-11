@@ -1,6 +1,7 @@
 {
   "title": "How to count duplicate lines (sort | uniq -c | sort -rn)",
   "game": "shell",
+  "level": "beginner",
   "url": "dunderquest.com/shell",
   "youtube": {
     "title": "How to count duplicate lines in Linux (sort | uniq -c) #linux #bash",

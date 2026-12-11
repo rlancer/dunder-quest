@@ -1,6 +1,7 @@
 {
   "title": "Fix your last Git commit: git commit --amend",
   "game": "prince",
+  "level": "beginner",
   "url": "dunderquest.com/prince",
   "youtube": {
     "title": "Git: change your last commit message (git commit --amend) #git",

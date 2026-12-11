@@ -1,6 +1,7 @@
 {
   "title": "Bash variable with spaces: why you must quote \"$var\"",
   "game": "shell",
+  "level": "beginner",
   "url": "dunderquest.com/shell",
   "youtube": {
     "title": "Bash variable with spaces? Quote it: \"$f\" not $f #bash #linux",
