@@ -16,6 +16,7 @@ const scriptJson = (value: unknown) => JSON.stringify(value).replace(/</g, "\\u0
 function firstCode(play: Playground): string {
   const ex = play.examples[0];
   if (play.kind === "javascript") return (ex.code as string[]).map((l) => `> ${l}`).join("\n");
+  if (play.kind === "python") return (ex.code as string[]).map((l) => l.split("\n").map((line, i) => `${i ? "..." : ">>>"} ${line}`).join("\n")).join("\n");
   if (play.kind === "regex") return `/${ex.pattern}/${ex.flags ?? ""}\n\n${ex.text}`;
   if (play.kind === "css") return `${ex.code}\n\n${ex.html}`;
   return ex.code as string;

@@ -7,6 +7,11 @@
 //     bun content/try/verify.ts             every playground; skips a tool that isn't here
 //     bun content/try/verify.ts --require   fails instead of skipping (CI)
 //
+//   python      the page's own Python (the Pyodide the site serves, under
+//               Bun), its console fed as the page feeds it
+//               (site/static/try/python.ts), and then python3 here the same
+//               way: in both, it may raise only the exceptions its `throws`
+//               names, in order, and must leave no block open
 //   javascript  node -i, one session per example, each input a line, as
 //               the page's REPL takes them: it may throw only the errors
 //               its `throws` names, in order (and the page's REPL runs in
@@ -28,6 +33,7 @@ import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { run as runSql, type Db, type Sqlite } from "../../site/static/try/sql.ts";
+import { CONSOLE, feed, raised } from "../../site/static/try/python.ts";
 import { type Example, type Kind, type Playground, RUST_EDITION, TRY_DIR, allPlaygrounds, sqlSetup } from "./try.ts";
 
 const REQUIRE = process.argv.includes("--require");
@@ -53,6 +59,63 @@ function findChrome(): string | null {
 
 /** Each example's problems, or none. */
 type Check = (ex: Example, play: Playground) => Promise<string[]>;
+
+type Pyodide = {
+  version: string;
+  runPython(code: string, options?: { globals?: unknown }): unknown;
+  globals: { get(name: string): () => { get(name: string): { push(line: string): boolean } } };
+  setStdout(o: { batched(s: string): void }): void;
+  setStderr(o: { batched(s: string): void }): void;
+};
+let pyodide: Pyodide | null = null;
+
+async function loadPyodide(): Promise<Pyodide> {
+  if (pyodide) return pyodide;
+  const dir = join(ROOT, "site", "node_modules", "pyodide");
+  if (!existsSync(dir)) {
+    const installed = await sh(["bun", "install", "--frozen-lockfile"], { cwd: join(ROOT, "site") });
+    if (installed.code !== 0) throw new Error(`couldn't install the site's packages: ${installed.err}`);
+  }
+  const mod = await import(join(dir, "pyodide.mjs"));
+  return (pyodide = await mod.loadPyodide({ indexURL: dir + "/" }) as Pyodide);
+}
+
+/** The same feed as the page's, in Python, for the python3 on this machine. */
+const NATIVE = String.raw`import code, json, sys
+inputs = json.loads(sys.argv[1])
+console = code.InteractiveConsole({"__name__": "__main__", "__doc__": None})
+more = False
+for text in inputs:
+    for line in text.rstrip("\n").split("\n"):
+        more = console.push(line)
+    if more and "\n" in text:
+        more = console.push("")
+print("OPEN" if more else "CLOSED")`;
+
+const python: Check = async (ex) => {
+  const inputs = ex.code as string[];
+  const want = ex.throws ?? [];
+  const problems: string[] = [];
+  const py = await loadPyodide();
+  let err = "";
+  py.setStdout({ batched: () => {} });
+  py.setStderr({ batched: (s) => { err += s + "\n"; } });
+  const ns = py.globals.get("dict")();
+  py.runPython(CONSOLE, { globals: ns });
+  const console = ns.get("console");
+  let open = false;
+  for (const input of inputs) open = feed(input, (line) => Boolean(console.push(line)));
+  if (open) problems.push("Pyodide's console still waits for more at the end");
+  const threw = raised(err);
+  if (JSON.stringify(threw) !== JSON.stringify(want)) problems.push(`Pyodide raised ${JSON.stringify(threw)}, the file says ${JSON.stringify(want)}:\n${err}`);
+  const r = await sh(["python3", "-c", NATIVE, JSON.stringify(inputs)], { env: { PYTHONWARNINGS: "ignore" } });
+  const nativeThrew = raised(r.err);
+  // What the console echoed comes first; the feed's verdict is the last line.
+  const verdict = r.out.trim().split("\n").pop();
+  if (verdict !== "CLOSED") problems.push(`python3's console ${verdict === "OPEN" ? "still waits for more at the end" : `failed: ${r.err}`}`);
+  if (JSON.stringify(nativeThrew) !== JSON.stringify(want)) problems.push(`python3 raised ${JSON.stringify(nativeThrew)}, the file says ${JSON.stringify(want)}:\n${r.err}`);
+  return problems;
+};
 
 const javascript: Check = async (ex) => {
   const inputs = ex.code as string[];
@@ -161,9 +224,10 @@ const rust: Check = async (ex) => {
   }
 };
 
-const CHECKS: Record<Kind, Check> = { javascript, regex, css, sqlite, rust };
+const CHECKS: Record<Kind, Check> = { python, javascript, regex, css, sqlite, rust };
 /** What each kind needs on this machine (null: Bun has it). */
 const NEEDS: Record<Kind, () => Promise<boolean>> = {
+  python: () => have(["python3", "--version"]),
   javascript: () => have(["node", "--version"]),
   regex: () => have(["node", "--version"]),
   css: async () => findChrome() !== null,
@@ -188,6 +252,7 @@ for (const play of allPlaygrounds()) {
   }
 }
 if (wasm) console.log(`(SQLite ${wasm.version}, the WebAssembly build the page runs)`);
+if (pyodide) console.log(`(Pyodide ${pyodide.version}, the Python the page runs)`);
 if (skipped.length) console.log(`skipped, its tool isn't here: ${skipped.join(", ")}`);
 if (problems.length) {
   console.error(`\n${problems.length} problem${problems.length === 1 ? "" : "s"}:\n${problems.map((p) => `  - ${p}`).join("\n")}`);
