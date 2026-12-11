@@ -1,0 +1,41 @@
+{
+  "kind": "css",
+  "game": "grid",
+  "heading": "Lay out a room in CSS",
+  "intro": "Your browser lays it out, live: change the CSS or the HTML and the plan redraws as you type. Drag the plan's corner to make it narrower or wider and see what the layout does.",
+  "examples": [
+    {
+      "title": "Centre the sofa",
+      "short": "grid-center-a-div",
+      "html": "<div class=\"room\">\n  <div class=\"sofa\">Sofa</div>\n</div>",
+      "code": ".room {\n  display: grid;\n  place-items: center;\n  height: 220px;\n  border: 3px dashed #8a6;\n}\n\n.sofa {\n  padding: 16px 32px;\n  background: #c96;\n}"
+    },
+    {
+      "title": "Push one to the right",
+      "short": "grid-margin-left-auto",
+      "html": "<div class=\"wall\">\n  <div>Shelf</div>\n  <div>Lamp</div>\n  <div class=\"door\">Door</div>\n</div>",
+      "code": ".wall {\n  display: flex;\n  gap: 8px;\n  padding: 8px;\n  border: 3px dashed #8a6;\n}\n\n.wall > div {\n  padding: 12px;\n  background: #9bd;\n}\n\n.door {\n  margin-left: auto;\n}"
+    },
+    {
+      "title": "Columns in fr",
+      "html": "<div class=\"plan\">\n  <div>Pantry</div>\n  <div>Kitchen</div>\n  <div>Snug</div>\n</div>",
+      "code": ".plan {\n  display: grid;\n  grid-template-columns: 1fr 2fr 1fr;\n  gap: 8px;\n  height: 160px;\n}\n\n.plan > div {\n  padding: 12px;\n  background: #dc8;\n}"
+    },
+    {
+      "title": "Wrap onto a new row",
+      "html": "<div class=\"yard\">\n  <div>Pallet 1</div>\n  <div>Pallet 2</div>\n  <div>Pallet 3</div>\n  <div>Pallet 4</div>\n  <div>Pallet 5</div>\n</div>",
+      "code": ".yard {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.yard > div {\n  flex: 1 1 120px;\n  padding: 12px;\n  background: #b9c;\n}"
+    },
+    {
+      "title": "Name the areas",
+      "html": "<div class=\"house\">\n  <div class=\"hall\">Hall</div>\n  <div class=\"lounge\">Lounge</div>\n  <div class=\"kitchen\">Kitchen</div>\n</div>",
+      "code": ".house {\n  display: grid;\n  grid-template-columns: 1fr 2fr;\n  grid-template-areas:\n    \"hall lounge\"\n    \"hall kitchen\";\n  gap: 8px;\n  height: 200px;\n}\n\n.house > div {\n  padding: 12px;\n  background: #9c9;\n}\n\n.hall { grid-area: hall; }\n.lounge { grid-area: lounge; }\n.kitchen { grid-area: kitchen; }"
+    },
+    {
+      "title": "position: absolute",
+      "short": "grid-position-absolute",
+      "html": "<div class=\"room\">\n  Living room\n  <div class=\"plant\">Plant</div>\n</div>",
+      "code": ".room {\n  position: relative;\n  height: 180px;\n  padding: 12px;\n  border: 3px dashed #8a6;\n}\n\n.plant {\n  position: absolute;\n  right: 12px;\n  bottom: 12px;\n  padding: 8px;\n  background: #7b7;\n}"
+    }
+  ]
+}

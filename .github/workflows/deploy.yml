@@ -178,6 +178,13 @@ jobs:
         working-directory: site
         run: bun install --frozen-lockfile && bun run typecheck
 
+      # The playgrounds on the topic pages (content/try/*.json): every example
+      # run in the real tool, node, RegExp, Chrome, the page's own SQLite
+      # (bundled by the step above) and rustc, and every claim one makes (that
+      # it throws, or the error code rustc stops it with) held to it.
+      - name: Check the playgrounds' examples against the real tools
+        run: bun content/try/verify.ts --require
+
       # What Godot made of each game last time, kept under the game's git
       # tree, so a game that hasn't changed isn't exported again
       # (scripts/export_web.sh says why that's sound). The key changes when

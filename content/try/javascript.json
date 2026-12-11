@@ -1,0 +1,39 @@
+{
+  "kind": "javascript",
+  "game": "flatmates",
+  "heading": "Type some JavaScript",
+  "intro": "A console like Node's, running in your own browser's JavaScript engine: type a line and press Enter, and it shows the answer. Pick an example to have it typed for you, then change it and see what happens.",
+  "examples": [
+    {
+      "title": "0.1 + 0.2",
+      "short": "flatmates-point-one-plus-point-two",
+      "code": ["0.1 + 0.2", "0.1 + 0.2 === 0.3", "(0.1 + 0.2).toFixed(2)", "Math.abs(0.1 + 0.2 - 0.3) < Number.EPSILON"]
+    },
+    {
+      "title": "Sorting numbers",
+      "short": "flatmates-sort-numbers",
+      "code": ["const bills = [10, 9, 1, 100]", "bills.sort()", "bills.sort((a, b) => a - b)"]
+    },
+    {
+      "title": "map(parseInt)",
+      "short": "flatmates-map-parseint",
+      "code": ["['1', '2', '3'].map(parseInt)", "parseInt('2', 1)", "['1', '2', '3'].map(Number)"]
+    },
+    {
+      "title": "== and ===",
+      "short": "flatmates-double-vs-triple-equals",
+      "code": ["0 == ''", "0 === ''", "null == undefined", "null === undefined", "'1' == 1"]
+    },
+    {
+      "title": "A const object",
+      "short": "flatmates-const-object",
+      "code": ["const rota = { bins: 'Clive' }", "rota.bins = 'Jazz'", "rota", "rota = { bins: 'Big Ron' }"],
+      "throws": ["TypeError"]
+    },
+    {
+      "title": "var and let in a loop",
+      "short": "flatmates-var-let-loop",
+      "code": ["for (var i = 0; i < 3; i++) setTimeout(() => console.log('var', i))", "for (let j = 0; j < 3; j++) setTimeout(() => console.log('let', j))"]
+    }
+  ]
+}

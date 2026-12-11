@@ -1,0 +1,37 @@
+{
+  "kind": "sqlite",
+  "game": "lieutenant",
+  "case": "gala",
+  "heading": "Run some SQL",
+  "intro": "Real SQLite, compiled to WebAssembly and running in your browser, loaded with the Lieutenant's first case: the gala's guest book and the coat-check stubs. Write a query and press Run (or Ctrl+Enter); Reset puts the tables back as they were.",
+  "examples": [
+    {
+      "title": "Who sat at table 2",
+      "code": "SELECT name, arrived\nFROM guests\nWHERE table_no = 2\nORDER BY arrived;"
+    },
+    {
+      "title": "Join the coats",
+      "code": "SELECT g.name, g.arrived, c.checked_at, c.item\nFROM guests AS g\nJOIN coat_check AS c ON c.name = g.name\nORDER BY c.checked_at;"
+    },
+    {
+      "title": "Who checked no coat",
+      "short": "join-left-join-where",
+      "code": "SELECT g.name\nFROM guests AS g\nLEFT JOIN coat_check AS c ON c.name = g.name\nWHERE c.ticket IS NULL;"
+    },
+    {
+      "title": "Tables of three or more",
+      "short": "join-where-vs-having",
+      "code": "SELECT table_no, COUNT(*) AS guests\nFROM guests\nGROUP BY table_no\nHAVING COUNT(*) >= 3;"
+    },
+    {
+      "title": "= NULL",
+      "short": "join-equals-null",
+      "code": "SELECT NULL = NULL, NULL IS NULL, 1 = NULL;"
+    },
+    {
+      "title": "NOT IN and a NULL",
+      "short": "join-not-in-null",
+      "code": "SELECT name FROM guests\nWHERE table_no NOT IN (1, 2);\n\nSELECT name FROM guests\nWHERE table_no NOT IN (1, 2, NULL);"
+    }
+  ]
+}
