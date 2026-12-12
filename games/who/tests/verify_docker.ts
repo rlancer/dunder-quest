@@ -124,8 +124,19 @@ class Daemon {
 
   async up(base: Uint8Array, contexts: Record<string, string>): Promise<void> {
     await sh(["docker", "rm", "-f", this.name]);
-    const made = await sh(["docker", "run", "-d", "--privileged", "--name", this.name, DIND,
-      "dockerd", "--host=unix:///var/run/docker.sock", "--host=tcp://0.0.0.0:2375", "--tls=false"]);
+    // IPv4 only, so a busy port has one answer. Where the machine has IPv6
+    // (GitHub's runners do), Docker publishes a port twice, on 0.0.0.0 and on
+    // [::], and when it's taken the error names whichever of the two binds
+    // failed first: "Bind for 0.0.0.0:8080" on most runs, "Bind for :::8080"
+    // on some, which failed CI. Where there's no IPv6 at all (a cloud
+    // session) it only ever binds 0.0.0.0, and says so 600 times out of 600.
+    // The game prints that one, so IPv6 is switched off inside the daemon's
+    // own container before it starts (the container is privileged, so it can
+    // set its own network namespace's sysctls; where there's no IPv6 there's
+    // nothing to switch off), and ipv4Only() below proves it took.
+    const made = await sh(["docker", "run", "-d", "--privileged", "--name", this.name, DIND, "sh", "-c",
+      "if [ -d /proc/sys/net/ipv6 ]; then sysctl -w net.ipv6.conf.all.disable_ipv6=1 net.ipv6.conf.default.disable_ipv6=1 >&2 || exit 1; fi; " +
+      'exec dockerd-entrypoint.sh dockerd --host=unix:///var/run/docker.sock --host=tcp://0.0.0.0:2375 --tls=false']);
     if (made.code !== 0) throw new Error(`can't start ${DIND}: ${made.err}`);
     for (let i = 0; i < 120; i++) {
       this.ip = (await sh(["docker", "inspect", "-f", "{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}", this.name])).out.trim();
@@ -137,11 +148,23 @@ class Daemon {
     }
     const loaded = await sh(["docker", "exec", "-i", this.name, "docker", "load"], base);
     if (loaded.code !== 0) throw new Error(`can't load ${BASE}: ${loaded.err}`);
+    await this.ipv4Only();
     for (const [name, dir] of Object.entries(contexts)) {
       const built = await this.build(name, dir);
       if (built.code !== 0) throw new Error(`can't build the image ${name}: ${built.err}`);
     }
     await this.api("POST", "/build/prune?all=true");
+  }
+
+  /** Publishes a port and fails unless Docker bound it on 0.0.0.0 alone:
+   * with a [::] bind as well, a busy port's error could name either. */
+  async ipv4Only(): Promise<void> {
+    const ran = await this.docker(["run", "-d", "--name", "ipv4-only", "-p", "8080:80", BASE, "sleep", "60"]);
+    const port = await this.docker(["port", "ipv4-only"]);
+    await this.docker(["rm", "-f", "ipv4-only"]);
+    if (ran.code !== 0 || port.out.trim() !== "80/tcp -> 0.0.0.0:8080") {
+      throw new Error(`the daemon must publish ports on IPv4 only, so a busy port's error is always "Bind for 0.0.0.0:...", as the game's; it published ${JSON.stringify(port.out.trim() || ran.err.trim())}`);
+    }
   }
 
   async down(): Promise<void> {
@@ -286,10 +309,6 @@ function settle(text: string[], names: Map<string, string>): string[] {
     // error either way from one run to the next (it failed CI on main and on
     // PRs alike); the game prints the "failed to solve" one.
     out = out.replace(/failed to run Build function: (no build stage in current context)/, "failed to solve: $1");
-    // A published port is bound twice, for IPv4 and for IPv6, and when it's
-    // taken Docker names whichever bind it tried first: "0.0.0.0:8080" on most
-    // runs, ":::8080" on some (it failed CI that way). The game prints the first.
-    out = out.replace(/Bind for :::(\d+) failed: port is already allocated/, "Bind for 0.0.0.0:$1 failed: port is already allocated");
     for (const [real, game] of names) out = out.replace(new RegExp(`\\b${real}\\b`, "g"), game);
     return out;
   });
