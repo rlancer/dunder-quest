@@ -6,6 +6,9 @@
 //   ... --stills          a contact sheet, one frame per beat and one per stamp, and no video
 //   ... --at 3.2 10       just those frames, as PNGs
 //   ... --audio-only      mix the sound again onto the last render's picture
+//   ... --workers 2       parallel Chromium capture pages (default: min(4, max(2, CPUs)))
+//   ... --png             capture lossless PNG frames instead of fast JPEG-95
+//   ... --no-dedup        disable consecutive identical-DOM frame skipping
 //
 // It times everything to the voices: each beat starts when the last one ends,
 // lasts as long as its line (with the pauses inside it closed up a little,
@@ -38,9 +41,10 @@
 // Writes content/shorts/<topic>/<short>/out/
 // (git-ignored), including out/<short>.srt from the computed caption timeline.
 
-import { spawn, spawnSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, linkSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpus, tmpdir } from "node:os";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
@@ -169,13 +173,19 @@ if (existsSync(join(DIR, "verify.ts"))) {
   if (v.status !== 0) throw new Error(`${relative(REPO, DIR)}/verify.ts failed: the Short would show something untrue`);
 }
 
+const NO_LIGATURES_CSS = '* { font-variant-ligatures: none !important; font-feature-settings: "liga" 0, "clig" 0, "calt" 0 !important; }';
+async function openShortPage(b: Awaited<ReturnType<typeof chromium.launch>>) {
+  const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+  await p.goto(pathToFileURL(join(DIR, "page.html")).href);
+  // No ligatures on any Short: Pixelify and VT323 draw "fi" and "fl" as one glyph
+  // that reads as "A" ("first" came out "Arst"), and code must read as typed.
+  await p.addStyleTag({ content: NO_LIGATURES_CSS });
+  await p.evaluate((tl) => (window as any).setup(tl), TL);
+  return p;
+}
+
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
-await page.goto(pathToFileURL(join(DIR, "page.html")).href);
-// No ligatures on any Short: Pixelify and VT323 draw "fi" and "fl" as one glyph
-// that reads as "A" ("first" came out "Arst"), and code must read as typed.
-await page.addStyleTag({ content: '* { font-variant-ligatures: none !important; font-feature-settings: "liga" 0, "clig" 0, "calt" 0 !important; }' });
-await page.evaluate((tl) => (window as any).setup(tl), TL);
+const page = await openShortPage(browser);
 const frame = (at: number) => page.evaluate((x) => (window as any).render(x), at);
 
 // The truth check.
@@ -216,21 +226,66 @@ if (ats.length) {
   process.exit(0);
 }
 
-// The picture: every frame as a PNG, straight into ffmpeg (or, with
-// --audio-only, the last render's picture again).
+// The picture: capture frames in parallel across Chromium pages using direct CDP
+// JPEG-95 (or --png for lossless), deduplicating consecutive identical DOM frames
+// via hardlinks, then encode one clean H.264 pass (or reuse picture.mp4 with --audio-only).
 const silent = join(OUT, "picture.mp4");
 if (!args.includes("--audio-only")) {
-  const enc = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "png", "-i", "-",
-    "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p", "-r", String(FPS), silent], { stdio: ["pipe", "inherit", "inherit"] });
+  const t0 = Date.now();
+  const usePng = args.includes("--png");
+  const noDedup = args.includes("--no-dedup");
+  const workersIdx = args.indexOf("--workers");
+  const defaultWorkers = Math.min(4, Math.max(2, cpus().length));
+  const workers = workersIdx >= 0 && args[workersIdx + 1] ? Math.max(1, parseInt(args[workersIdx + 1], 10) || 1) : defaultWorkers;
   const frames = Math.ceil(T * FPS);
-  for (let f = 0; f < frames; f++) {
-    await frame(f / FPS);
-    const png = await page.screenshot({ type: "png" });
-    if (!enc.stdin.write(png)) await new Promise((r) => enc.stdin.once("drain", r));
-    if (f % 150 === 0) console.log(`frame ${f}/${frames}`);
+  const ext = usePng ? "png" : "jpg";
+  const canDedup = !noDedup && await page.evaluate(() =>
+    !document.querySelector("canvas") &&
+    !document.documentElement.innerHTML.includes("transition:") &&
+    !document.documentElement.innerHTML.includes("@keyframes")
+  );
+  const frameDir = mkdtempSync(join(tmpdir(), `dq-short-${id}-`));
+  try {
+    const chunkSize = Math.ceil(frames / workers);
+    let captured = 0;
+    let deduped = 0;
+    await Promise.all(Array.from({ length: workers }, async (_, w) => {
+      const start = w * chunkSize;
+      const end = Math.min(frames, start + chunkSize);
+      if (start >= end) return;
+      const p = w === 0 ? page : await openShortPage(browser);
+      const cdp = await p.context().newCDPSession(p);
+      let prevHtml: string | null = null;
+      let prevPath: string | null = null;
+      for (let f = start; f < end; f++) {
+        const dest = join(frameDir, `frame_${String(f).padStart(5, "0")}.${ext}`);
+        const html = await p.evaluate(({ x, check }) => {
+          (window as any).render(x);
+          return check ? document.body.outerHTML : null;
+        }, { x: f / FPS, check: canDedup });
+        if (canDedup && html !== null && html === prevHtml && prevPath) {
+          linkSync(prevPath, dest);
+          deduped++;
+        } else {
+          const { data } = await cdp.send("Page.captureScreenshot", usePng ? { format: "png" } : { format: "jpeg", quality: 95 });
+          writeFileSync(dest, Buffer.from(data, "base64"));
+          prevHtml = html;
+          prevPath = dest;
+          captured++;
+        }
+        if ((f - start) % 200 === 0) console.log(`worker ${w}: frame ${f}/${end}`);
+      }
+      await cdp.detach();
+      if (w !== 0) await p.close();
+    }));
+    const capSec = ((Date.now() - t0) / 1000).toFixed(1);
+    const pct = Math.round((deduped / frames) * 100);
+    console.log(`captured ${captured}/${frames} frames (${pct}% deduped, ${workers} workers, ${ext}) in ${capSec}s`);
+    run("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", join(frameDir, `frame_%05d.${ext}`),
+      "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-pix_fmt", "yuv420p", "-r", String(FPS), silent]);
+  } finally {
+    rmSync(frameDir, { recursive: true, force: true });
   }
-  enc.stdin.end();
-  await new Promise((r) => enc.on("close", r));
 }
 await browser.close();
 
