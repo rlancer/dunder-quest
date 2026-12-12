@@ -15,5 +15,6 @@ Decisions made with Rob, most with when they were made and what asked for them. 
 (12 December 2026; Rob reviewed `curb-rewrite-python-index` and noted we aren't just a game company anymore — Dunder Quest is a place to learn real code — and asked to drop the bulky bottom dialog/portrait box in favor of sleek floating captions). New Shorts:
 - **End with a generic learning-hub CTA + Like & Subscribe**: point viewers to `dunderquest.com` (playgrounds, quizzes, interactive lessons, free with no sign-up) and explicitly invite them to **Like & Subscribe** for more one-minute coding lessons, rather than pitching only one game's scene count.
 - **Float word-by-word captions cleanly over the scene** (bold outlined text over a subtle bottom scrim, no heavy bottom dialog box or duplicate character portrait), giving the reclaimed ~200 px back to larger artwork and larger, easier-to-read code panels.
+- **Fill the full 1080×1920 vertical frame** with a pre-blurred scene-synced ambient backdrop (and only non-essential decorative branding in the bottom mobile overlay zone) so there is zero dead black space on desktop, previews, or cross-posts while critical code and captions stay clear of YouTube's mobile buttons.
 
 
