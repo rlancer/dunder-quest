@@ -1,0 +1,345 @@
+{
+  "title": "We rewrote JS in Rust... why is JS faster?!",
+  "game": "curb",
+  "level": "beginner",
+  "url": "dunderquest.com",
+  "youtube": {
+    "title": "We rewrote JS in Rust... why is JS faster?! #rust #javascript",
+    "description": "Everyone says \"rewrite it in Rust\" for speed — until JavaScript beats their Rust benchmark by 5x. Barry runs an unoptimized debug build against Node.js and loses; Sharon yells about default debug mode (opt-level = 0, no inlining, integer overflow checks on every addition) and flips on -O / --release so Rust crushes both.\n\n(YouTube won't take angle brackets, so below ‹ stands for the less-than sign.)\n\nJavaScript (node bench.js):\nconst nums = Array(1000).fill(3);\nlet sum = 0;\nfor (let r = 0; r ‹ 50_000; r++)\n  for (let i = 0; i ‹ 1000; i++) sum += nums[i];\nconsole.log(sum);\n// 150000000\n\nRust (bench.rs):\nlet nums = vec![3u64; 1000];\nlet mut sum = 0u64;\nfor _ in 0..50_000 {\n  for i in 0..1000 { sum += nums[i]; }\n}\nprintln!(\"{sum}\");\n// 150000000\n\nDebug build (slow — opt-level = 0 + overflow checks):\nrustc bench.rs && ./bench\n# or: cargo run\n\nFix (optimized release build — opt-level = 3):\nrustc -O bench.rs && ./bench\n# or: cargo run --release\n\nLike and subscribe for more 1-minute coding lessons! Try live playgrounds, quizzes, and interactive lessons free (no sign-up) at https://dunderquest.com/",
+    "tags": [
+      "rewrite it in rust",
+      "rust vs javascript",
+      "why is rust slow",
+      "rust debug vs release",
+      "cargo run release",
+      "rustc -O",
+      "rust benchmark",
+      "rust overflow checks",
+      "javascript faster than rust",
+      "learn rust",
+      "rustlang",
+      "Curb Your Oxidation",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Curb Your Oxidation"
+    ],
+    "video": "MOLWc4i1Q-E",
+    "published": ""
+  },
+  "lesson": [
+    {
+      "label": "JavaScript (node bench.js)",
+      "code": [
+        "const nums = Array(1000).fill(3);",
+        "let sum = 0;",
+        "for (let r = 0; r < 50_000; r++)",
+        "  for (let i = 0; i < 1000; i++) sum += nums[i];",
+        "console.log(sum); // 150000000"
+      ]
+    },
+    {
+      "label": "Rust debug build (slow: opt-level = 0 + overflow checks)",
+      "code": [
+        "// rustc bench.rs && ./bench   (or: cargo run)",
+        "let nums = vec![3u64; 1000];",
+        "let mut sum = 0u64;",
+        "for _ in 0..50_000 {",
+        "  for i in 0..1000 { sum += nums[i]; }",
+        "}",
+        "println!(\"{sum}\"); // 150000000"
+      ]
+    },
+    {
+      "label": "Fix: compile with -O / --release",
+      "code": [
+        "rustc -O bench.rs && ./bench",
+        "# or in a Cargo project:",
+        "cargo run --release"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.18,
+  "tagline": "Learn real code, free in your browser.",
+  "background": "content/shorts/rust/curb-rewrite-js-debug-release/art/office_bg.jpg",
+  "endBackground": "games/curb/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/curb/assets/audio/music_title.ogg",
+    "gain_db": -22
+  },
+  "sfx": "games/curb/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/curb/assets/audio/bump.wav",
+    "type": "games/curb/assets/audio/bump.wav",
+    "move": "games/curb/assets/audio/bump.wav",
+    "applause": "games/curb/assets/audio/goal.wav",
+    "buzz": "games/curb/assets/audio/scratch.wav",
+    "sting": "games/curb/assets/audio/sting.wav",
+    "card": "games/curb/assets/audio/bump.wav",
+    "cut": "games/curb/assets/audio/break.wav"
+  },
+  "sfxGain": {
+    "type": -16,
+    "move": -12,
+    "stamp": -11,
+    "buzz": -6,
+    "applause": -9,
+    "sting": -6,
+    "card": -14,
+    "cut": -10
+  },
+  "hook": {
+    "small": "REWRITING JS IN RUST · EP. 2",
+    "big": [
+      "WHY IS JS",
+      "FASTER?!"
+    ],
+    "rest": "rustc bench.rs  vs  rustc -O  (--release)"
+  },
+  "endCard": {
+    "eyebrow": "ONE-MINUTE CODING LESSONS",
+    "name": [
+      "DUNDER",
+      "QUEST"
+    ],
+    "sub": "Live playgrounds · quizzes · interactive lessons · no sign-up"
+  },
+  "js": {
+    "file": "bench.js",
+    "cmd": "node bench.js",
+    "lines": [
+      "const nums = Array(1000).fill(3);",
+      "let sum = 0;",
+      "for (let r = 0; r < 50_000; r++)",
+      "  for (let i = 0; i < 1000; i++) sum += nums[i];",
+      "console.log(sum);"
+    ],
+    "stdout": "150000000"
+  },
+  "rust": {
+    "file": "bench.rs",
+    "head": "fn main() {",
+    "tail": "}",
+    "debugCmd": "rustc bench.rs && ./bench",
+    "releaseCmd": "rustc -O bench.rs && ./bench",
+    "cargoDebug": "cargo run",
+    "cargoRelease": "cargo run --release",
+    "lines": [
+      "  let nums = vec![3u64; 1000];",
+      "  let mut sum = 0u64;",
+      "  for _ in 0..50_000 {",
+      "    for i in 0..1000 { sum += nums[i]; }",
+      "  }",
+      "  println!(\"{sum}\");"
+    ],
+    "stdout": "150000000"
+  },
+  "debugChecks": [
+    {
+      "flag": "opt-level = 0",
+      "title": "NO LLVM OPTIMIZATIONS",
+      "detail": "Zero inlining, zero loop unrolling, zero SIMD."
+    },
+    {
+      "flag": "overflow-checks = true",
+      "title": "OVERFLOW CHECK EVERY +",
+      "detail": "Checks integer overflow on all 50,000,000 additions."
+    },
+    {
+      "flag": "bounds + iterators",
+      "title": "UNINLINED RANGE & BOUNDS",
+      "detail": "Calls Range::next() & checks nums[i] every single step."
+    }
+  ],
+  "cast": {
+    "barry": {
+      "name": "Barry Danvers",
+      "sprite": "games/curb/assets/sprites/barry.png",
+      "face": "games/curb/assets/sprites/barry_face.png",
+      "voice": "eric"
+    },
+    "sharon": {
+      "name": "Sharon Greene",
+      "sprite": "games/curb/assets/sprites/sharon.png",
+      "face": "games/curb/assets/sprites/sharon_face.png",
+      "voice": "jessica"
+    }
+  },
+  "beats": [
+    {
+      "who": "barry",
+      "text": "Fifty million loop additions in JavaScript. Way too slow! I'm rewriting it in Rust.",
+      "say": "[smugly] Fifty million loop additions in JavaScript. Way too slow! I'm rewriting it... in Rust.",
+      "do": [
+        {
+          "at": 0.15,
+          "kind": "jsRun",
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "Same loop in Rust. Compile it, run it... wait. JavaScript BEAT Rust?!",
+      "say": "[confident] Same loop in Rust. Compile it, run it... [confused] wait. JavaScript BEAT Rust?!",
+      "do": [
+        {
+          "at": 0.15,
+          "kind": "rustReveal",
+          "sfx": "type"
+        },
+        {
+          "at": 1.35,
+          "kind": "runDebug",
+          "sfx": "move"
+        },
+        {
+          "at": "end+0.15",
+          "kind": "interrupt"
+        },
+        {
+          "at": "end+0.15",
+          "stamp": "JS WINS?!",
+          "ok": false,
+          "check": "rustFaster"
+        }
+      ],
+      "hold": 0.85
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "You benchmarked a DEBUG build, Barry! You didn't pass dash O!",
+      "say": "[shouting] You benchmarked a DEBUG build, Barry! You didn't pass dash O!",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "cutaway",
+          "scene": "snail",
+          "sfx": "cut"
+        },
+        {
+          "at": 0.25,
+          "kind": "point",
+          "idx": 0
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "It's Rust! Shouldn't it just be fast out of the box?!",
+      "say": "[indignant] It's Rust! Shouldn't it just be fast out of the box?!",
+      "hold": 0.2
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "Default rustc turns off ALL optimizations! Zero inlining, plus overflow checks on every add!",
+      "say": "[exasperated] Default rustc turns off ALL optimizations! Zero inlining, plus overflow checks on every single add!",
+      "do": [
+        {
+          "at": 0.15,
+          "kind": "point",
+          "idx": 1
+        }
+      ]
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "V8 was JIT-compiling your JavaScript while Rust was jogging with a ship anchor!",
+      "say": "[firmly] V8 was JIT-compiling your JavaScript while Rust was jogging with a ship anchor!",
+      "do": [
+        {
+          "at": 0.15,
+          "kind": "point",
+          "idx": 2
+        },
+        {
+          "at": 0.45,
+          "kind": "flagPulse"
+        }
+      ],
+      "hold": 0.2
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "So I spent all morning rewriting it... in training-wheels mode?",
+      "say": "[slowly, deadpan] So I spent all morning rewriting it... in training-wheels mode?",
+      "do": [
+        {
+          "at": 0.0,
+          "kind": "cutaway",
+          "scene": "office"
+        }
+      ],
+      "hold": 0.25
+    },
+    {
+      "who": "sharon",
+      "text": "Add dash O, or cargo run dash-dash release. Same code. Watch real Rust fly!",
+      "say": "[firmly, upbeat] Add dash O, or cargo run dash-dash release. Same code. Watch real Rust fly!",
+      "do": [
+        {
+          "at": 0.0,
+          "kind": "close"
+        },
+        {
+          "at": 0.35,
+          "kind": "releaseFlag",
+          "sfx": "move"
+        },
+        {
+          "at": "end-0.45",
+          "kind": "runRelease"
+        },
+        {
+          "at": "end+0.05",
+          "stamp": "RUST CRUSHES IT",
+          "ok": true,
+          "check": "rustFaster",
+          "holds": true
+        }
+      ],
+      "hold": 0.85
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "One flag. Over fifty times faster. I knew Rust was blazingly fast.",
+      "say": "[squinting, smugly] One flag. Over fifty times faster. [beat] I knew Rust was blazingly fast.",
+      "do": [
+        {
+          "at": 0.05,
+          "kind": "cutaway",
+          "scene": "rocket",
+          "sfx": "cut"
+        },
+        {
+          "at": "end+0.05",
+          "kind": "freeze",
+          "sfx": "sting",
+          "sfxAt": 0.25
+        }
+      ],
+      "hold": 1.45
+    },
+    {
+      "who": "sharon",
+      "text": "Like and subscribe for more one-minute coding lessons. Learn free at dunderquest.com.",
+      "say": "[warmly, upbeat] Like and subscribe for more one-minute coding lessons! Learn free at dunderquest dot com.",
+      "do": [
+        {
+          "at": 0,
+          "end": true,
+          "sfx": "card"
+        }
+      ],
+      "hold": 0.75
+    }
+  ]
+}
