@@ -15,127 +15,139 @@
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0a0d; }
   body { position: relative; font-family: "Franklin", sans-serif; color: var(--paper); }
   .layer { position: absolute; inset: 0; }
-  .pixel { image-rendering: pixelated; }
 
-  /* Top Curb title card: visible from frame 0. */
-  #hook { position: absolute; left: 0; right: 0; top: 0; height: 368px; background: #000; text-align: center; }
-  #hook .small { position: absolute; left: 36px; right: 36px; top: 38px; font-weight: 800; font-size: 34px; letter-spacing: 6px; color: #fff; }
-  #hook .big { position: absolute; left: 24px; right: 24px; top: 88px; font-weight: 900; font-size: 92px; line-height: 92px; color: var(--yellow); letter-spacing: -1px; }
-  #hook .rest { position: absolute; left: 36px; right: 36px; top: 294px; font-family: var(--mono); font-weight: 700; font-size: 27px; color: #f7f0db; }
+  /* Top title card: visible from frame 0. */
+  #hook { position: absolute; left: 0; right: 0; top: 0; height: 344px; background: #000; text-align: center; }
+  #hook .small { position: absolute; left: 36px; right: 36px; top: 30px; font-weight: 800; font-size: 34px; letter-spacing: 6px; color: #fff; }
+  #hook .big { position: absolute; left: 24px; right: 24px; top: 76px; font-weight: 900; font-size: 92px; line-height: 92px; color: var(--yellow); letter-spacing: -1px; }
+  #hook .rest { position: absolute; left: 36px; right: 36px; top: 278px; font-family: var(--mono); font-weight: 700; font-size: 27px; color: #f7f0db; }
   #hook .rest .err { color: var(--red-light); }
 
-  /* Main scene strip: Westside Cafe + custom generated cutaways. */
-  #strip { position: absolute; left: 36px; top: 378px; width: 1008px; height: 410px; overflow: hidden; border: 4px solid #000; background: #1c1614; }
-  #world { position: absolute; inset: 0; transform-origin: 260px 330px; }
+  /* Expanded scene strip (reclaimed space from removing the bottom dialog box). */
+  #strip { position: absolute; left: 36px; top: 354px; width: 1008px; height: 520px; overflow: hidden; border: 4px solid #000; background: #1c1614; }
+  #world { position: absolute; inset: 0; transform-origin: 340px 380px; }
   #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 72%; }
-  .actor { position: absolute; width: 132px; height: 264px; background-repeat: no-repeat; background-size: 792px 264px; image-rendering: pixelated; }
+  .actor { position: absolute; width: 148px; height: 296px; background-repeat: no-repeat; background-size: 888px 296px; image-rendering: pixelated; }
   #sepia { position: absolute; inset: 0; background: rgba(199, 158, 107, .38); mix-blend-mode: multiply; opacity: 0; }
-  #place { position: absolute; left: 14px; top: 12px; padding: 5px 14px; background: rgba(0, 0, 0, .78); border: 2px solid var(--yellow);
+  #place { position: absolute; left: 14px; top: 14px; padding: 6px 14px; background: rgba(0, 0, 0, .78); border: 2px solid var(--yellow);
            font-weight: 800; font-size: 22px; letter-spacing: 2px; color: var(--yellow); text-transform: uppercase; }
 
   /* Generated art cutaways inside #strip. */
   .cut { position: absolute; inset: 0; opacity: 0; overflow: hidden; background: #0e0c10; }
   .cut img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: center center; }
-  #cut-utf8 .alarm { position: absolute; inset: 0; box-shadow: inset 0 0 90px rgba(219, 61, 51, .85); opacity: 0; }
+  #cut-utf8 img { object-position: center 44%; }
+  #cut-utf8 .alarm { position: absolute; inset: 0; box-shadow: inset 0 0 100px rgba(219, 61, 51, .85); opacity: 0; }
   #cut-utf8 .badge { position: absolute; left: 16px; top: 14px; padding: 6px 14px; background: var(--red); color: #fff;
                      font-weight: 900; font-size: 24px; letter-spacing: 2px; border: 3px solid #000; }
-  #cut-contraption img { object-position: center 86%; }
+  #cut-contraption { background: #141317; }
+  #cut-contraption img { height: 416px; object-position: center 94%; }
   #cut-contraption .badge { position: absolute; right: 126px; top: 16px; padding: 8px 18px; background: var(--yellow); color: #000;
                             font-family: var(--mono); font-weight: 700; font-size: 28px; border: 4px solid #000; box-shadow: 0 6px 0 rgba(0,0,0,.6); }
-  #closeup { position: absolute; left: 26px; top: 44px; width: 320px; height: 320px; border: 6px solid var(--yellow);
-             box-shadow: 0 12px 0 rgba(0, 0, 0, .6); background-size: 1280px 320px; image-rendering: pixelated; opacity: 0; }
+  #closeup { position: absolute; left: 26px; top: 34px; width: 292px; height: 292px; border: 6px solid var(--yellow);
+             box-shadow: 0 12px 0 rgba(0, 0, 0, .6); background-size: 1168px 292px; image-rendering: pixelated; opacity: 0; }
 
-  /* Shared panel chrome: all content strictly x <= 940. */
+  /* Sleek floating word-by-word captions across the lower edge of #strip (no bulky box or duplicate portrait). */
+  #scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 170px;
+           background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.68) 45%, rgba(0,0,0,.92) 100%); pointer-events: none; }
+  #subs { position: absolute; left: 22px; right: 120px; bottom: 16px; text-align: center; pointer-events: none; }
+  #sub-who { display: inline-block; margin-bottom: 6px; padding: 2px 12px; font-weight: 900; font-size: 18px; letter-spacing: 2px;
+             text-transform: uppercase; border-radius: 4px; border: 2px solid #000; }
+  #sub-who.barry { background: var(--yellow); color: #000; }
+  #sub-who.sharon { background: var(--red); color: #fff; }
+  #sub-words { font-weight: 900; font-size: 46px; line-height: 52px; color: #fff;
+               -webkit-text-stroke: 8px #000; paint-order: stroke fill;
+               text-shadow: 0 4px 10px rgba(0,0,0,.9); }
+  #sub-words .w.now { color: var(--yellow); }
+  #sub-words .w.later { visibility: hidden; }
+
+  /* Expanded code & proof stage (strictly x <= 940 and y <= 1582, clear of YouTube buttons). */
   .panel { position: absolute; border: 4px solid #000; box-shadow: 0 10px 0 rgba(0, 0, 0, .5); overflow: hidden; }
-  .head { height: 42px; line-height: 42px; padding: 0 16px; font-weight: 800; font-size: 22px; letter-spacing: 2px;
+  .head { height: 46px; line-height: 46px; padding: 0 18px; font-weight: 800; font-size: 24px; letter-spacing: 2px;
           display: flex; justify-content: space-between; align-items: center; }
 
-  /* Python card (works in 2 lines). */
-  #pycard { left: 36px; top: 804px; width: 904px; height: 158px; background: #141c2c; }
+  /* Python card. */
+  #pycard { left: 36px; top: 890px; width: 904px; height: 184px; background: #141c2c; }
   #pycard .head { background: #23385e; color: #ffd95e; }
-  #pycard .pill { background: #1c7c37; color: #fff; padding: 2px 12px; font-family: var(--mono); font-size: 20px; font-weight: 700; letter-spacing: 0; border-radius: 4px; }
-  #pybody { position: relative; padding: 12px 20px; font-family: var(--mono); font-size: 31px; line-height: 44px; color: #eef4ff; display: flex; justify-content: space-between; align-items: center; }
+  #pycard .pill { background: #1c7c37; color: #fff; padding: 3px 14px; font-family: var(--mono); font-size: 22px; font-weight: 700; letter-spacing: 0; border-radius: 4px; }
+  #pybody { position: relative; padding: 16px 22px; font-family: var(--mono); font-size: 35px; line-height: 50px; color: #eef4ff; display: flex; justify-content: space-between; align-items: center; }
   #pycode { white-space: pre; }
   #pyout { text-align: right; opacity: 0; transform: translateY(6px); }
-  #pyout .out-lbl { font-family: "Franklin", sans-serif; font-size: 18px; font-weight: 800; letter-spacing: 2px; color: #8be296; }
-  #pyout .out-val { font-family: var(--mono); font-size: 38px; font-weight: 700; color: var(--green); }
+  #pyout .out-lbl { font-family: "Franklin", sans-serif; font-size: 20px; font-weight: 800; letter-spacing: 2px; color: #8be296; }
+  #pyout .out-val { font-family: var(--mono); font-size: 46px; font-weight: 700; color: var(--green); }
   .py-str { color: #9be894; } .py-fn { color: #7ac6ff; } .py-num { color: #ffb852; }
 
-  /* Barry's yellow legal pad for Rust. */
-  #pad { left: 36px; top: 974px; width: 904px; height: 274px; background: var(--pad); }
+  /* Barry's yellow legal pad for Rust (bigger code & line height). */
+  #pad { left: 36px; top: 1088px; width: 904px; height: 344px; background: var(--pad); }
   #pad .head { background: #000; color: var(--yellow); }
-  #pad .head .file { font-family: var(--mono); font-weight: 700; font-size: 22px; letter-spacing: 0; color: var(--paper); }
-  #lines { position: absolute; left: 0; top: 42px; right: 0; bottom: 0;
-           background-image: repeating-linear-gradient(180deg, transparent 0 53px, var(--pad-rule) 53px 55px); background-position: 0 8px; }
-  #margin { position: absolute; left: 68px; top: 0; bottom: 0; width: 3px; background: var(--pad-margin); }
-  .gut { position: absolute; left: 0; width: 54px; text-align: right; font-family: var(--mono); font-size: 26px; line-height: 54px; color: #637c9e; font-weight: 700; }
-  .ln { position: absolute; left: 84px; right: 12px; height: 54px; font-family: var(--mono); font-size: 29px; font-weight: 700; line-height: 54px; color: var(--pad-ink); white-space: pre; }
+  #pad .head .file { font-family: var(--mono); font-weight: 700; font-size: 24px; letter-spacing: 0; color: var(--paper); }
+  #lines { position: absolute; left: 0; top: 46px; right: 0; bottom: 0;
+           background-image: repeating-linear-gradient(180deg, transparent 0 65px, var(--pad-rule) 65px 67px); background-position: 0 14px; }
+  #margin { position: absolute; left: 72px; top: 0; bottom: 0; width: 3px; background: var(--pad-margin); }
+  .gut { position: absolute; left: 0; width: 58px; text-align: right; font-family: var(--mono); font-size: 28px; line-height: 66px; color: #637c9e; font-weight: 700; }
+  .ln { position: absolute; left: 88px; right: 12px; height: 66px; font-family: var(--mono); font-size: 31px; font-weight: 700; line-height: 66px; color: var(--pad-ink); white-space: pre; }
   .ln.dim { color: #7e785c; }
-  .bar { position: absolute; left: 71px; right: 0; height: 54px; }
+  .bar { position: absolute; left: 75px; right: 0; height: 66px; }
   .tok-kw { color: var(--kw); } .tok-str { color: var(--str); } .tok-num { color: var(--num); } .tok-call { color: var(--call); } .tok-mac { color: var(--mac); }
-  .cursor { display: inline-block; width: 16px; height: 30px; background: var(--pad-ink); vertical-align: -5px; margin-left: 2px; }
+  .cursor { display: inline-block; width: 18px; height: 34px; background: var(--pad-ink); vertical-align: -5px; margin-left: 2px; }
 
   /* Rust stdout drawer. */
-  #out { left: 36px; top: 1260px; width: 904px; height: 102px; background: #0e0c10; }
-  #out .head { height: 34px; line-height: 34px; font-size: 20px; background: #1d1a22; color: #b7b1c6; }
-  #outlines { padding: 8px 20px; font-family: var(--mono); font-size: 36px; font-weight: 700; line-height: 44px; color: var(--green); white-space: pre; }
+  #out { left: 36px; top: 1446px; width: 904px; height: 132px; background: #0e0c10; }
+  #out .head { height: 38px; line-height: 38px; font-size: 21px; background: #1d1a22; color: #b7b1c6; }
+  #outlines { padding: 14px 22px; font-family: var(--mono); font-size: 46px; font-weight: 700; line-height: 54px; color: var(--green); white-space: pre; }
 
-  /* Sharon's rustc diagnostic + UTF-8 byte explorer (covers code stage during interrupt). */
-  #diag { left: 36px; top: 804px; width: 904px; height: 558px; background: #0e090c; border-color: var(--red); opacity: 0; }
+  /* Sharon's rustc diagnostic + big UTF-8 byte explorer. */
+  #diag { left: 36px; top: 890px; width: 904px; height: 688px; background: #0e090c; border-color: var(--red); opacity: 0; }
   #diag .head { background: var(--red); color: #fff; }
-  #dlines { padding: 12px 18px 6px; font-family: var(--mono); font-size: 18px; line-height: 26px; }
-  #dlines div { white-space: pre-wrap; position: relative; padding: 1px 4px; }
-  #dlines .hdr { color: var(--red-light); font-weight: 700; font-size: 20px; margin-bottom: 4px; }
+  #dlines { padding: 18px 20px 8px; font-family: var(--mono); font-size: 19px; line-height: 30px; }
+  #dlines div { white-space: pre-wrap; position: relative; padding: 1px 6px; }
+  #dlines .hdr { color: var(--red-light); font-weight: 700; font-size: 21px; margin-bottom: 6px; }
   #dlines .g { color: var(--pool); } #dlines .c { color: #fff; } #dlines .p { color: #ff6b61; font-weight: 700; } #dlines .s { color: var(--pool); }
   #dlines .hot { background: rgba(250, 212, 28, .24); border-left: 5px solid var(--yellow); }
 
   /* Verified UTF-8 byte cards inside #diag. */
-  #utf8box { position: absolute; left: 16px; right: 16px; bottom: 14px; height: 214px; background: #171219; border: 3px solid var(--yellow);
-             padding: 12px 16px; opacity: 0; transform: translateY(18px); }
-  #utf8box .utitle { font-weight: 900; font-size: 22px; letter-spacing: 2px; color: var(--yellow); margin-bottom: 10px;
+  #utf8box { position: absolute; left: 18px; right: 18px; bottom: 18px; height: 268px; background: #171219; border: 4px solid var(--yellow);
+             padding: 16px 18px; opacity: 0; transform: translateY(18px); }
+  #utf8box .utitle { font-weight: 900; font-size: 25px; letter-spacing: 2px; color: var(--yellow); margin-bottom: 14px;
                      display: flex; justify-content: space-between; align-items: center; }
-  #utf8box .utitle .ustat { font-family: var(--mono); font-size: 20px; color: #ff8278; letter-spacing: 0; }
-  #ugrid { display: flex; gap: 12px; align-items: stretch; }
-  .utile { flex: 1; background: #231d29; border: 3px solid #4d435a; padding: 8px 10px; text-align: center; }
-  .utile.multi { flex: 1.7; background: #2d1419; border-color: var(--red); }
-  .utile .uch { font-family: var(--mono); font-size: 38px; font-weight: 700; color: #fff; line-height: 44px; }
+  #utf8box .utitle .ustat { font-family: var(--mono); font-size: 22px; color: #ff8278; letter-spacing: 0; }
+  #ugrid { display: flex; gap: 14px; align-items: stretch; }
+  .utile { flex: 1; background: #231d29; border: 3px solid #4d435a; padding: 12px 10px; text-align: center; }
+  .utile.multi { flex: 1.75; background: #2d1419; border-color: var(--red); }
+  .utile .uch { font-family: var(--mono); font-size: 48px; font-weight: 700; color: #fff; line-height: 54px; }
   .utile.multi .uch { color: var(--yellow); }
-  .utile .ubytes { display: flex; gap: 6px; justify-content: center; margin-top: 8px; }
-  .utile .ub { font-family: var(--mono); font-size: 22px; font-weight: 700; padding: 4px 10px; background: #0f0d13; color: var(--pool); border: 2px solid #3c5d70; }
+  .utile .ubytes { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+  .utile .ub { font-family: var(--mono); font-size: 25px; font-weight: 700; padding: 6px 12px; background: #0f0d13; color: var(--pool); border: 2px solid #3c5d70; }
   .utile.multi .ub { background: #4a1216; color: #fff; border-color: var(--red); }
-  .utile.multi.pulse { box-shadow: 0 0 24px rgba(219, 61, 51, .9); background: #3f141b; }
-  .utile .ucap { margin-top: 6px; font-size: 16px; font-weight: 800; letter-spacing: 1px; color: #b7aec4; }
+  .utile.multi.pulse { box-shadow: 0 0 28px rgba(219, 61, 51, .95); background: #3f141b; }
+  .utile .ucap { margin-top: 10px; font-size: 18px; font-weight: 800; letter-spacing: 1px; color: #b7aec4; }
   .utile.multi .ucap { color: #ff8278; }
 
   #flash { background: #fff; opacity: 0; pointer-events: none; }
 
-  /* Captions: strictly above y = 1590 (bottom 330px safe zone). */
-  #talk { left: 36px; top: 1412px; width: 904px; height: 172px; background: rgba(0, 0, 0, .95); border-color: #000; overflow: visible; }
-  #face { position: absolute; left: 10px; top: 10px; width: 144px; height: 144px; background-size: 576px 144px; image-rendering: pixelated; outline: 3px solid var(--paper); }
-  #name { position: absolute; left: -4px; top: -46px; height: 42px; line-height: 42px; padding: 0 16px; background: var(--yellow); color: #000;
-          font-weight: 900; font-size: 26px; letter-spacing: 1px; border: 4px solid #000; border-bottom: none; }
-  #words { position: absolute; left: 172px; top: 8px; right: 16px; bottom: 8px; display: flex; align-items: center;
-           font-weight: 800; font-size: 44px; line-height: 50px; color: #fff; }
-  #words .w.now { color: var(--yellow); }
-  #words .w.later { visibility: hidden; }
-  #words .chip { font-family: var(--mono); font-size: 40px; padding: 0 6px; background: rgba(250, 212, 28, .16); border-radius: 4px; }
-
-  /* Stamps sit inside #strip, never over code or captions. */
-  #stamp { position: absolute; left: 488px; top: 580px; font-weight: 900; font-size: 70px; padding: 8px 32px 10px; background: #000;
+  /* Stamps sit in upper-middle of #strip, clear of captions and code. */
+  #stamp { position: absolute; left: 488px; top: 530px; font-weight: 900; font-size: 72px; padding: 8px 34px 10px; background: #000;
            border: 8px solid; white-space: nowrap; transform-origin: 50% 50%; opacity: 0; letter-spacing: 1px; }
   #stamp.ok { color: var(--yellow); border-color: var(--yellow); }
   #stamp.bad { color: #fff; border-color: var(--red); background: var(--red); }
 
   #freeze { opacity: 0; background: rgba(242, 230, 204, .12); box-shadow: inset 0 0 0 26px rgba(0, 0, 0, .28), inset 0 0 160px rgba(60, 30, 0, .45); pointer-events: none; }
 
-  /* End card. */
-  #end { opacity: 0; background: #000; text-align: center; }
-  #end .name { position: absolute; left: 0; right: 0; top: 320px; font-weight: 900; font-size: 156px; line-height: 148px; color: var(--yellow); letter-spacing: -2px; }
-  #end .rule { position: absolute; left: 220px; right: 220px; top: 646px; height: 6px; background: var(--yellow); }
-  #end .tag { position: absolute; left: 100px; right: 100px; top: 696px; font-weight: 600; font-size: 48px; line-height: 62px; color: #fff; }
-  #end .url { position: absolute; left: 0; right: 0; top: 900px; }
-  #end .url span { display: inline-block; font-weight: 900; font-size: 62px; color: #000; background: var(--yellow); padding: 12px 36px 16px; }
-  #end .barry { position: absolute; left: 392px; top: 1064px; width: 296px; height: 296px; background-size: 1184px 296px; image-rendering: pixelated; background-position: -592px 0; }
+  /* Generic Dunder Quest learning-hub + Like & Subscribe end card (kept above bottom 330px safe zone). */
+  #end { opacity: 0; background: #08070a; text-align: center; }
+  #end .eyebrow { position: absolute; left: 0; right: 0; top: 240px; }
+  #end .eyebrow span { display: inline-block; padding: 8px 24px; border: 3px solid var(--yellow); color: var(--yellow);
+                       font-weight: 900; font-size: 28px; letter-spacing: 4px; }
+  #end .name { position: absolute; left: 0; right: 0; top: 332px; font-weight: 900; font-size: 162px; line-height: 152px; color: var(--yellow); letter-spacing: -2px; }
+  #end .rule { position: absolute; left: 220px; right: 220px; top: 668px; height: 6px; background: var(--yellow); }
+  #end .tag { position: absolute; left: 90px; right: 90px; top: 716px; font-weight: 700; font-size: 48px; line-height: 60px; color: #fff; }
+  #end .cta-row { position: absolute; left: 0; right: 0; top: 874px; display: flex; justify-content: center; gap: 28px; }
+  #end .cta-btn { display: inline-flex; align-items: center; gap: 16px; padding: 20px 38px; border-radius: 14px; font-weight: 900; font-size: 44px; letter-spacing: 1px; border: 4px solid #000; box-shadow: 0 8px 0 rgba(0,0,0,.6); }
+  #end .cta-like { background: #fff; color: #000; }
+  #end .cta-sub { background: #e62117; color: #fff; }
+  #end .cta-btn svg { width: 44px; height: 44px; flex-shrink: 0; }
+  #end .url { position: absolute; left: 0; right: 0; top: 1054px; }
+  #end .url span { display: inline-block; font-weight: 900; font-size: 62px; color: #000; background: var(--yellow); padding: 14px 40px 18px; border-radius: 6px; }
+  #end .sub { position: absolute; left: 80px; right: 80px; top: 1200px; font-weight: 600; font-size: 32px; line-height: 44px; color: #c7c1d6; }
 </style>
 </head>
 <body>
@@ -162,6 +174,8 @@
     </div>
 
     <div id="closeup"></div>
+    <div id="scrim"></div>
+    <div id="subs"><div id="sub-who"></div><div id="sub-words"></div></div>
   </div>
 
   <div id="pycard" class="panel">
@@ -180,23 +194,36 @@
     </div>
   </div>
 
-  <div id="talk" class="panel"><div id="name"></div><div id="face"></div><div id="words"></div></div>
-
   <div id="stamp"></div>
   <div id="flash" class="layer"></div>
   <div id="freeze" class="layer"></div>
 
   <div id="end" class="layer">
-    <div class="name"></div><div class="rule"></div><div class="tag"></div><div class="url"><span></span></div><div class="barry"></div>
+    <div class="eyebrow"><span></span></div>
+    <div class="name"></div>
+    <div class="rule"></div>
+    <div class="tag"></div>
+    <div class="cta-row">
+      <div class="cta-btn cta-like">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h4V9H2v11zm20-10c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L13.17 1 7.59 6.59C7.22 6.95 7 7.45 7 8v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-1z"/></svg>
+        <span>LIKE</span>
+      </div>
+      <div class="cta-btn cta-sub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+        <span>SUBSCRIBE</span>
+      </div>
+    </div>
+    <div class="url"><span></span></div>
+    <div class="sub"></div>
   </div>
 
 <script>
 "use strict";
 const $ = (id) => document.getElementById(id);
 const LOOP = 0.4;
-const LH = 54;
-const PAD_TOP = 8;
-const FLOOR = 398;
+const LH = 66;
+const PAD_TOP = 14;
+const FLOOR = 492;
 const SPOTS = { barry: 340, sharon: 650 };
 const OFF = { sharon: 1160 };
 const clamp = (x) => Math.max(0, Math.min(1, x));
@@ -247,15 +274,16 @@ function setup(tl) {
   $("bg").src = tl.background;
   for (const who of ["barry", "sharon"]) $("a-" + who).style.backgroundImage = `url("${up(SHORT.cast[who].sprite)}")`;
   $("closeup").style.backgroundImage = `url("${up(SHORT.cast.barry.face)}")`;
-  $("end").querySelector(".barry").style.backgroundImage = `url("${up(SHORT.cast.barry.face)}")`;
   $("pad").querySelector(".file").textContent = RUST.file;
   $("pycode").innerHTML = highlightPy(SHORT.python.lines);
   $("pyout").querySelector(".out-val").textContent = SHORT.python.stdout.join("");
+
+  $("end").querySelector(".eyebrow span").textContent = SHORT.endCard.eyebrow || "ONE-MINUTE CODING LESSONS";
   $("end").querySelector(".name").innerHTML = SHORT.endCard.name.map(esc).join("<br>");
   $("end").querySelector(".tag").textContent = tl.tagline;
   $("end").querySelector(".url span").textContent = tl.url;
+  $("end").querySelector(".sub").textContent = SHORT.endCard.sub || "";
 
-  // Build legal pad slots (4 lines: fn main, 2 body lines, closing brace).
   const lines = $("lines");
   const n = RUST.programs.broken.lines.length + 2;
   for (let i = 0; i < n; i++) {
@@ -272,7 +300,6 @@ function setup(tl) {
     lines.appendChild(ln);
   }
 
-  // Build verified UTF-8 byte tiles.
   $("ugrid").innerHTML = SHORT.utf8.bytes.map((b, i) => `
     <div class="utile ${b.multi ? "multi" : ""}" id="ut${i}">
       <div class="uch">'${esc(b.char)}'</div>
@@ -395,7 +422,6 @@ function drawDiag(s, at) {
     return `<div class="${hot.includes(i) ? "hot" : ""}">${html}</div>`;
   }).join("");
 
-  // Show UTF-8 byte explorer when cutaway === "utf8" (or after it started until closed).
   const showUtf8 = open && s.cutaway === "utf8";
   const uk = showUtf8 ? ease((at - s.cutawayAt) / 0.25) : 0;
   $("utf8box").style.opacity = uk;
@@ -415,9 +441,9 @@ function drawOut(s, at) {
 
 function place(who, x, frame, facing) {
   const el = $("a-" + who);
-  el.style.left = x - 66 + "px";
-  el.style.top = FLOOR - 264 + "px";
-  el.style.backgroundPosition = `${-frame * 132}px 0`;
+  el.style.left = x - 74 + "px";
+  el.style.top = FLOOR - 296 + "px";
+  el.style.backgroundPosition = `${-frame * 148}px 0`;
   el.style.transform = facing < 0 ? "scaleX(-1)" : "none";
 }
 
@@ -428,13 +454,11 @@ function drawStrip(s, at, beat, talking) {
   const mood = beat ? (SHORT.beats[TL.beats.indexOf(beat)].mood || "talk") : "talk";
   const flap = Math.floor(t * 6) % 2 === 0;
 
-  // Barry and Sharon in the Westside Cafe.
-  const bf = s.interruptAt !== null && t >= s.interruptAt ? 1 : 1;
   let bfr = 0;
   if (frozen || (speaker === "barry" && mood === "squint")) bfr = 4;
   else if (speaker === "barry" && talking) bfr = flap ? 3 : 0;
   else if (s.interruptAt !== null && t - s.interruptAt < 0.6) bfr = 5;
-  place("barry", SPOTS.barry, bfr, bf);
+  place("barry", SPOTS.barry, bfr, 1);
 
   let sx = OFF.sharon, sfr = 0;
   if (s.interruptAt !== null) {
@@ -448,7 +472,6 @@ function drawStrip(s, at, beat, talking) {
   $("sepia").style.opacity = sep;
   $("bg").style.filter = sep > 0 ? `sepia(${0.6 * sep})` : "none";
 
-  // Generated art cutaways.
   const utf8On = s.cutaway === "utf8";
   const utf8El = $("cut-utf8");
   utf8El.style.opacity = utf8On ? ease((at - s.cutawayAt) / 0.22) : 0;
@@ -467,20 +490,12 @@ function drawStrip(s, at, beat, talking) {
     conEl.querySelector("img").style.transform = `scale(${z})`;
   }
 
-  // Freeze frame close-up of Barry squinting over the contraption.
   const fz = s.freezeAt !== null && at >= s.freezeAt ? ease((at - s.freezeAt) / 0.18) : 0;
   $("world").style.transform = `scale(${1 + 0.14 * fz})`;
   const cu = $("closeup");
   cu.style.opacity = fz;
-  cu.style.backgroundPosition = `${-2 * 320}px 0`;
+  cu.style.backgroundPosition = `${-2 * 292}px 0`;
   cu.style.transform = `translateX(${(1 - fz) * -60}px)`;
-}
-
-function formatWord(w) {
-  if (/^(UTF-8|E0277|word\[0\]|Some)$/.test(w.replace(/[.,!?]+$/, ""))) {
-    return `<span class="chip">${esc(w)}</span>`;
-  }
-  return esc(w);
 }
 
 function render(t) {
@@ -496,7 +511,6 @@ function render(t) {
   const talking = at >= beat.start && at < beat.end;
   const frozen = s.freezeAt !== null && at >= s.freezeAt;
 
-  // Python card output pop-in.
   const pyK = s.pyRunAt !== null ? ease((at - s.pyRunAt) / 0.3) : 0;
   $("pyout").style.opacity = pyK;
   $("pyout").style.transform = `translateY(${(1 - pyK) * 8}px)`;
@@ -506,18 +520,16 @@ function render(t) {
   drawDiag(s, at);
   const outShown = drawOut(s, at);
 
-  const cast = SHORT.cast[beat.who];
-  const mood = SHORT.beats[TL.beats.indexOf(beat)].mood || "talk";
-  const flap = Math.floor(at * 6) % 2 === 0;
-  let ff = 0;
-  if (frozen || mood === "squint") ff = 2;
-  else if (talking) ff = mood === "yell" ? (flap ? 3 : 1) : (flap ? 1 : 0);
-  const face = $("face");
-  face.style.backgroundImage = `url("${up(cast.face)}")`;
-  face.style.backgroundPosition = `${-ff * 144}px 0`;
-  $("name").textContent = cast.name.toUpperCase();
-  $("words").innerHTML = "<div>" + sentence.words.map((w, i) =>
-    `<span class="w ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${formatWord(w.text)}</span>`).join(" ") + "</div>";
+  // Floating sleek captions (hidden on end card).
+  const endA = TL.actions.find((a) => a.kind === "end");
+  const isEnd = !!(endA && t >= endA.t && !looping);
+  const whoEl = $("sub-who");
+  whoEl.textContent = beat.who === "barry" ? "BARRY" : "SHARON";
+  whoEl.className = beat.who;
+  $("sub-words").innerHTML = sentence.words.map((w, i) =>
+    `<span class="w ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${esc(w.text)}</span>`).join(" ");
+  $("subs").style.opacity = isEnd ? 0 : 1;
+  $("scrim").style.opacity = isEnd ? 0 : 1;
 
   $("flash").style.opacity = s.interruptAt !== null ? 0.55 * (1 - clamp((at - s.interruptAt) / 0.28)) : 0;
 
@@ -535,21 +547,20 @@ function render(t) {
 
   $("freeze").style.opacity = frozen ? 1 : 0;
 
-  const endA = TL.actions.find((a) => a.kind === "end");
   let e = endA && t >= endA.t ? ease((t - endA.t) / 0.3) : 0;
   if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
   $("end").style.opacity = e;
+  if (endA && t >= endA.t && !looping) {
+    const pop = ease((t - endA.t - 0.15) / 0.28);
+    $("end").querySelector(".cta-row").style.transform = `scale(${0.86 + 0.14 * pop})`;
+  }
 
-  // Layout overflow guard: catch clipped text before rendering video.
+  // Overflow guard.
   if (e < 0.5) {
     for (const el of document.querySelectorAll(".ln")) {
       if (el.dataset.text && el.scrollWidth > el.clientWidth + 2) {
         throw new Error(`Pad line overflow at t=${at.toFixed(2)}: ${el.dataset.text}`);
       }
-    }
-    const wEl = $("words");
-    if (wEl.scrollHeight > wEl.clientHeight + 4) {
-      throw new Error(`Caption overflow at t=${at.toFixed(2)}: ${wEl.innerText}`);
     }
   }
 
