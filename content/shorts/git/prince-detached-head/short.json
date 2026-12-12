@@ -29,6 +29,7 @@
     "video": "IEDclG6n7N8",
     "published": "2026-12-10"
   },
+  "numbers": {"on": "2026-12-12", "views": 1},
   "lesson": [
     {
       "label": "The trap: a commit on a detached HEAD belongs to no branch",

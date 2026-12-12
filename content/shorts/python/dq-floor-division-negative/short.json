@@ -29,6 +29,7 @@
     "video": "-8Wzi3UFryE",
     "published": "2026-12-10"
   },
+  "numbers": {"on": "2026-12-12", "views": 4},
   "lesson": [
     {
       "label": "The trap: // rounds down, toward minus infinity",

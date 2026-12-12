@@ -27,6 +27,7 @@
     "video": "a52ZOf0u120",
     "published": "2026-12-10"
   },
+  "numbers": {"on": "2026-12-12", "views": 0},
   "lesson": [
     {
       "label": "The trap: sort() compares as strings",

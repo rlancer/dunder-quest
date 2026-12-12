@@ -28,6 +28,7 @@
     "video": "MO7J7L0llp0",
     "published": "2026-12-10"
   },
+  "numbers": {"on": "2026-12-12", "views": 0},
   "lesson": [
     {
       "label": "The trap: a plain function in forEach gets no this",

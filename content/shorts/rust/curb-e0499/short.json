@@ -30,6 +30,7 @@
     "video": "B8LQ_j-sgCA",
     "published": "2026-12-10"
   },
+  "numbers": {"on": "2026-12-12", "views": 0},
   "lesson": [
     {
       "label": "error[E0499]: cannot borrow as mutable more than once at a time",

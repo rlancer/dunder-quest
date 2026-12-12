@@ -29,6 +29,7 @@
     "video": "ohnt43rm9Vk",
     "published": "2026-12-10"
   },
+  "numbers": {"on": "2026-12-12", "views": 1},
   "lesson": [
     {
       "label": "The script (made executable with chmod +x go.sh)",

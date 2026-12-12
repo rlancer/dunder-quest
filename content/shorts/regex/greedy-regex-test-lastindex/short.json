@@ -29,6 +29,7 @@
     "video": "L5zNvt-bfKU",
     "published": "2026-12-10"
   },
+  "numbers": {"on": "2026-12-12", "views": 2},
   "lesson": [
     {
       "label": "With g, test() starts where the last match ended",

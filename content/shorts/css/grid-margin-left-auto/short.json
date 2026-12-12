@@ -11,6 +11,7 @@
     "video": "WVwSxQqdzyg",
     "published": "2026-12-10"
   },
+  "numbers": {"on": "2026-12-12", "views": 4},
   "lesson": [
     {"label": "Push one item to the end", "code": [".kitchen {", "  display: flex;", "}", ".door {", "  margin-left: auto;", "}"]}
   ],

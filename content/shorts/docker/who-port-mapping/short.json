@@ -28,6 +28,7 @@
     "video": "eveh3wtXstQ",
     "published": "2026-12-10"
   },
+  "numbers": {"on": "2026-12-12", "views": 4},
   "lesson": [
     {
       "label": "-p 8080 publishes the box's 8080",
