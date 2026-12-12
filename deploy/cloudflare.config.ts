@@ -46,11 +46,9 @@ export default defineConfig(({ mode }) => {
         TURNSTILE_SITE_KEY: { type: "text", value: TURNSTILE_SITE_KEY },
         WRITE_LIMITER: bindings.rateLimit({ namespace: dev ? "4302" : "4301", simple: { limit: 20, period: 60 } }),
       },
-      // The old host stays attached so a redirect rule on robertlancer.com
-      // has something to answer for it, and old links keep working.
       domains: dev
         ? ["dev.dunderquest.com"]
-        : ["dunderquest.com", "www.dunderquest.com", "ember-trail.robertlancer.com"],
+        : ["dunderquest.com", "www.dunderquest.com"],
     },
   };
 });
