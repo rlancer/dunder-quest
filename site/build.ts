@@ -38,7 +38,7 @@ import { buildTeachers } from "./pages/teachers.ts";
 import { buildClub, buildClubConfirm, buildClubLeave, buildFeedback, buildLeaderboards, buildMe } from "./pages/social.ts";
 import { buildBlogFeed, buildBlogIndex, buildBlogPost, checkPostLinks, loadPosts } from "./pages/blog.ts";
 import { buildPrivacy, buildTerms } from "./pages/legal.ts";
-import { allShorts, buildShorts, buildShortsTopic, shortTopics } from "./pages/shorts.ts";
+import { allShorts, buildShorts, buildShortsTopic, initLiveShorts, shortTopics } from "./pages/shorts.ts";
 import { buildLearnIndex, buildLearnTopic, learnTopics } from "./pages/learn.ts";
 import { allQuizzes, buildQuiz, buildQuizIndex, buildQuizScore, quizIndexPng, quizPng, quizSlug } from "./pages/quiz.ts";
 import { buildBrand, buildBrandArt, buildBrandIdentity, buildBrandLaunch } from "./pages/brand/kit.ts";
@@ -169,6 +169,7 @@ async function main(): Promise<void> {
     copyFileSync(join(game, "icon.svg"), join(statics, "img", folder, "icon.svg"));
   }
 
+  await initLiveShorts();
   const posts = loadPosts();
   write(join(out, "index.html"), buildSplash(posts, ""));
   write(join(out, QUEST_PAGE, "index.html"), buildHome(bank, "../"));

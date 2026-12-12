@@ -31,8 +31,176 @@ export function shortFolders(): { topic: string; name: string }[] {
   return all.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
 }
 
-/** Every Short that's public on YouTube, newest first: one with a video ID and the date it went public (`youtube.published`, which `--publish` writes). */
-export function loadShorts(): Short[] {
+export const DEFAULT_EXUVIA_SHORTS_STATS_URL =
+  "https://exuvia.34-139-208-120.sslip.io/api/data/projects/dunder-quest-ops/nodes/youtube_stats";
+
+const DATE_RE = /^\d{4}-\d\d-\d\d$/;
+const LIVE_FETCH_TIMEOUT_MS = 6000;
+
+export type ExuviaVideoStatus = {
+  date: string;
+  privacyStatus: string;
+  publishedDate: string;
+  scheduledDate: string;
+};
+
+const isoDate = (value: unknown): string => {
+  if (typeof value !== "string") return "";
+  const day = value.slice(0, 10);
+  return DATE_RE.test(day) ? day : "";
+};
+
+/** Parse Exuvia's NodeOutput JSON (`{columns, rows}`) from `youtube_stats`, keeping the newest snapshot per video_id. */
+export function parseExuviaYoutubeStats(payload: unknown): Map<string, ExuviaVideoStatus> {
+  const out = new Map<string, ExuviaVideoStatus>();
+  if (!payload || typeof payload !== "object") return out;
+  const cols = (payload as { columns?: { name?: string }[] }).columns;
+  const rows = (payload as { rows?: unknown[][] }).rows;
+  if (!Array.isArray(cols) || !Array.isArray(rows)) return out;
+  const colIndex = (name: string) => cols.findIndex((c) => c?.name === name);
+  const iDate = colIndex("date");
+  const iVid = colIndex("video_id");
+  const iPriv = colIndex("privacy_status");
+  const iPub = colIndex("yt_published_at");
+  const iSched = colIndex("scheduled_publish_at");
+  if (iVid < 0 || iPriv < 0) return out;
+
+  for (const row of rows) {
+    if (!Array.isArray(row)) continue;
+    const vid = typeof row[iVid] === "string" ? row[iVid].trim() : "";
+    if (!vid) continue;
+    const date = iDate >= 0 ? isoDate(row[iDate]) : "";
+    const prev = out.get(vid);
+    if (prev && prev.date && date && date < prev.date) continue;
+    const privacyStatus = typeof row[iPriv] === "string" ? row[iPriv].trim().toLowerCase() : "";
+    const ytPub = iPub >= 0 ? isoDate(row[iPub]) : "";
+    const sched = iSched >= 0 ? isoDate(row[iSched]) : "";
+    out.set(vid, {
+      date,
+      privacyStatus,
+      publishedDate: ytPub || sched || date,
+      scheduledDate: sched,
+    });
+  }
+  return out;
+}
+
+/** Shorts with a committed `youtube.video` ID but no hardcoded `youtube.published` date in `short.json`. */
+export function pendingShortVideoIds(): string[] {
+  const ids: string[] = [];
+  for (const { topic, name } of shortFolders()) {
+    const file = join(SHORTS, topic, name, "short.json");
+    if (!existsSync(file)) continue;
+    const data = JSON.parse(read(file));
+    const yt = data.youtube ?? {};
+    if (yt.video && !yt.published) ids.push(String(yt.video).trim());
+  }
+  return ids;
+}
+
+export type LiveShortsOptions = {
+  exuviaKey?: string;
+  exuviaUrl?: string;
+  skipLive?: boolean;
+  today?: string;
+  fetchFn?: typeof fetch;
+};
+
+async function fetchExuviaStatuses(
+  exuviaUrl: string,
+  exuviaKey: string,
+  today: string,
+  fetchFn: typeof fetch,
+): Promise<Map<string, ExuviaVideoStatus>> {
+  const headers = { Authorization: `Bearer ${exuviaKey}`, Accept: "application/json" };
+  const weekAgo = new Date(Date.parse(`${today}T00:00:00Z`) - 7 * 86_400_000).toISOString().slice(0, 10);
+  const sep = exuviaUrl.includes("?") ? "&" : "?";
+  const recentUrl = `${exuviaUrl}${sep}limit=5000&partitions=${encodeURIComponent(`${weekAgo}..`)}`;
+  try {
+    const res = await fetchFn(recentUrl, { headers, signal: AbortSignal.timeout(LIVE_FETCH_TIMEOUT_MS) });
+    if (res.ok) {
+      const json = await res.json();
+      const parsed = parseExuviaYoutubeStats(json);
+      if (parsed.size > 0) return parsed;
+    }
+    // Fallback if no snapshots fell in the last 7 days (e.g. hub paused): fetch the latest window without a partition filter.
+    const fallbackRes = await fetchFn(`${exuviaUrl}${sep}limit=5000`, {
+      headers,
+      signal: AbortSignal.timeout(LIVE_FETCH_TIMEOUT_MS),
+    });
+    if (!fallbackRes.ok) return new Map();
+    const fallbackJson = (await fallbackRes.json()) as { total?: number; limit?: number; rows?: unknown[][] };
+    if (typeof fallbackJson.total === "number" && fallbackJson.total > 5000) {
+      const tailOffset = Math.max(0, fallbackJson.total - 5000);
+      const tailRes = await fetchFn(`${exuviaUrl}${sep}limit=5000&offset=${tailOffset}`, {
+        headers,
+        signal: AbortSignal.timeout(LIVE_FETCH_TIMEOUT_MS),
+      });
+      if (tailRes.ok) return parseExuviaYoutubeStats(await tailRes.json());
+    }
+    return parseExuviaYoutubeStats(fallbackJson);
+  } catch {
+    return new Map();
+  }
+}
+
+async function isPublicOnOembed(vid: string, fetchFn: typeof fetch): Promise<boolean> {
+  const target = `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/shorts/${vid}`)}`;
+  try {
+    const res = await fetchFn(target, { signal: AbortSignal.timeout(LIVE_FETCH_TIMEOUT_MS) });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+/** Resolve live `YYYY-MM-DD` publish dates for Shorts with a video ID and no hardcoded `youtube.published`.
+ * Reads Exuvia's read-only Data API (`EXUVIA_DATA_API_KEY`) first, then verifies any remaining non-unlisted
+ * videos via YouTube's public oEmbed endpoint (which also catches Shorts that went live after the morning snapshot).
+ * Always degrades cleanly to an empty map offline or when `SKIP_LIVE_SHORTS=1`. */
+export async function resolveLiveShorts(videoIds: string[], opts: LiveShortsOptions = {}): Promise<Map<string, string>> {
+  const live = new Map<string, string>();
+  const skip = opts.skipLive ?? /^(1|true|yes)$/i.test(process.env.SKIP_LIVE_SHORTS ?? "");
+  if (skip || videoIds.length === 0) return live;
+
+  const fetchFn = opts.fetchFn ?? fetch;
+  const today = opts.today ?? new Date().toISOString().slice(0, 10);
+  const exuviaKey = (opts.exuviaKey ?? process.env.EXUVIA_DATA_API_KEY ?? "").trim();
+  const exuviaUrl = (opts.exuviaUrl ?? process.env.EXUVIA_SHORTS_STATS_URL ?? DEFAULT_EXUVIA_SHORTS_STATS_URL).trim();
+
+  const exuviaMap = exuviaKey ? await fetchExuviaStatuses(exuviaUrl, exuviaKey, today, fetchFn) : new Map<string, ExuviaVideoStatus>();
+
+  const needOembed: string[] = [];
+  for (const vid of videoIds) {
+    const st = exuviaMap.get(vid);
+    if (st?.privacyStatus === "public") {
+      live.set(vid, st.publishedDate || today);
+    } else if (st?.privacyStatus === "unlisted") {
+      // Never promote an explicitly unlisted video to public via oEmbed.
+      continue;
+    } else {
+      needOembed.push(vid);
+    }
+  }
+
+  if (needOembed.length > 0) {
+    const checks = await Promise.all(
+      needOembed.map(async (vid) => ({ vid, ok: await isPublicOnOembed(vid, fetchFn) })),
+    );
+    for (const { vid, ok } of checks) {
+      if (!ok) continue;
+      const st = exuviaMap.get(vid);
+      const schedDate = st?.scheduledDate && st.scheduledDate <= today ? st.scheduledDate : "";
+      live.set(vid, schedDate || today);
+    }
+  }
+
+  return live;
+}
+
+/** Every Short that's public on YouTube, newest first: one with a video ID and either a hardcoded `youtube.published` date
+ * in `short.json` or a live public date resolved from Exuvia / YouTube (`livePublished`, keyed by video ID). */
+export function loadShorts(livePublished?: ReadonlyMap<string, string>): Short[] {
   const shorts: Short[] = [];
   for (const { topic, name } of shortFolders()) {
     const file = join(SHORTS, topic, name, "short.json");
@@ -41,10 +209,12 @@ export function loadShorts(): Short[] {
     const where = `content/shorts/${topic}/${name}/short.json`;
     if (!isTopic(topic)) throw new Error(`${where}: ${topic} isn't a topic in content/topics.json`);
     const yt = data.youtube ?? {};
-    if (!yt.video || !yt.published) continue;
+    const video = typeof yt.video === "string" ? yt.video.trim() : "";
+    const published = (typeof yt.published === "string" && yt.published.trim()) || (video ? livePublished?.get(video) ?? "" : "");
+    if (!video || !published) continue;
     if (!(data.game in GAMES)) throw new Error(`${where}: "game" ${data.game} isn't in games.ts`);
     if (!isShortLevel(data.level)) throw new Error(`${where}: "level" must be one of ${SHORT_LEVELS.join(", ")}`);
-    if (!/^\d{4}-\d\d-\d\d$/.test(yt.published)) throw new Error(`${where}: "published" should be a date, YYYY-MM-DD`);
+    if (!DATE_RE.test(published)) throw new Error(`${where}: "published" should be a date, YYYY-MM-DD`);
     if (!data.lesson?.length) throw new Error(`${where}: a public Short needs a "lesson", the code it teaches, for /shorts/`);
     // A CSS Short's lesson may show only declarations its beats put on screen, where the renderer checked them in Chrome.
     if (data.room) {
@@ -67,7 +237,7 @@ export function loadShorts(): Short[] {
       }
     }
     shorts.push({
-      name, topic, game: data.game, level: data.level, video: yt.video, published: yt.published, background: data.background,
+      name, topic, game: data.game, level: data.level, video, published, background: data.background,
       title: yt.title.replace(/\s*#\w+/g, "").trim(),
       lesson: yt.description.split("\n\n")[0],
       code: data.lesson,
@@ -78,6 +248,17 @@ export function loadShorts(): Short[] {
 }
 export let shortsRead: Short[] | undefined;
 export const allShorts = (): Short[] => (shortsRead ??= loadShorts());
+
+/** Populate `allShorts()` with live public Shorts resolved from Exuvia Data API / YouTube oEmbed before building pages. */
+export async function initLiveShorts(opts: LiveShortsOptions = {}): Promise<Short[]> {
+  const pending = pendingShortVideoIds();
+  const live = await resolveLiveShorts(pending, opts);
+  shortsRead = loadShorts(live);
+  if (live.size > 0) {
+    console.log(`live Shorts: +${live.size} newly public from Exuvia/YouTube (${shortsRead.length} total)`);
+  }
+  return shortsRead;
+}
 
 /** Where a Short's lesson is on the site: its topic's page, at its own anchor. */
 export const shortUrl = (s: Short, prefix: string) => `${prefix}shorts/${s.topic}/#${s.name}`;

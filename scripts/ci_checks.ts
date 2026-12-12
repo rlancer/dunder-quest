@@ -117,7 +117,18 @@ async function changedFiles(pr: string): Promise<string[]> {
   }
 }
 
+export function pickForEvent(eventName: string, files: string[] | "all", games: string[]): Picked {
+  if (eventName === "schedule" || eventName === "workflow_dispatch") {
+    return { games: [], desktop: false, quiz: false };
+  }
+  return pick(files, games);
+}
+
 async function picked(): Promise<Picked> {
+  const eventName = process.env.EVENT_NAME ?? "";
+  if (eventName === "schedule" || eventName === "workflow_dispatch") {
+    return pickForEvent(eventName, "all", gamesWithChecks());
+  }
   const pr = process.env.PR ?? "";
   return pick(pr ? await changedFiles(pr) : "all", gamesWithChecks());
 }
