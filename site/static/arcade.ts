@@ -17,7 +17,7 @@
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 /** Where a click counts as empty: the page between things, never text, a control or a picture. */
-const EMPTY = "html, body, main, .section, .home-hero, .home-pitch, .latest, .latest-in, .games, .posts, .wall, .foot, .page-head";
+const EMPTY = "html, body, main, .section, .home-open, .topic-grid, .home-hero, .home-pitch, .latest, .latest-in, .games, .posts, .wall, .foot, .page-head";
 
 let coins = Number(sessionStorage.getItem("dq-coins")) || 0;
 

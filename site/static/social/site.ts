@@ -73,5 +73,5 @@ if (feedbackRoot) {
   });
 }
 if (document.getElementById("dq-boards") || document.getElementById("dq-mini-board")) import("./boards.ts");
-if (document.querySelector("[data-dq-resume]")) import("./resume.ts");
+if (document.querySelector("[data-dq-resume], [data-dq-card]")) import("./resume.ts");
 if (document.querySelector("[data-dq-club], #dq-club-confirm, #dq-club-leave")) import("./club.ts");

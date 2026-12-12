@@ -124,12 +124,13 @@ details.menu { border: 0; padding: 0; }
 }
 .menu-quick a:hover, .menu-quick a:focus-visible, .menu-quick a[aria-current] { border-color: var(--gold); color: var(--gold); }
 .menu-games { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px; }
-.menu-topics { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
-.menu-games a { display: flex; align-items: center; gap: 12px; padding: 8px 10px; text-decoration: none; color: var(--parchment); font: 600 1.02rem/1.25 var(--display); }
-.menu-games a:hover, .menu-games a:focus-visible { background: var(--dusk); color: var(--gold); }
+.menu-topics { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.menu-games a { display: flex; align-items: center; gap: 12px; padding: 8px 10px; text-decoration: none; color: var(--ash); font: 400 0.88rem/1.3 var(--body); }
+.menu-games a:hover, .menu-games a:focus-visible { background: var(--dusk); color: var(--parchment); }
+.menu-games a:hover b, .menu-games a:focus-visible b { color: var(--gold); }
 .menu-games img { width: 32px; height: 32px; flex: none; }
 .menu-topics img { width: 28px; height: 28px; }
-.menu-games b { display: block; margin-bottom: 3px; font: 400 1.15rem/1 var(--label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ember); }
+.menu-games b { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; font: 600 1.05rem/1.15 var(--display); color: var(--parchment); }
 .menu-new, .new {
   display: inline-block; padding: 2px 6px 1px; background: var(--moss); color: var(--night);
   font: 400 1.05rem/1 var(--label); font-style: normal; letter-spacing: 0.06em; text-transform: uppercase;
@@ -142,12 +143,16 @@ details.menu { border: 0; padding: 0; }
 @media (max-width: 760px) {
   /* On a phone the bar wraps to two rows; sticky, it would eat the screen. */
   .bar { position: relative; flex-wrap: wrap; gap: 8px 16px; }
-  .bar nav { order: 3; width: 100%; margin: 0; gap: 4px 20px; }
+  .bar nav { order: 3; width: 100%; margin: 0; gap: 4px 16px; }
   .bar nav > a, .menu > summary { padding: 6px 0; }
   .bar .btn-small { margin-left: auto; }
   .menu-panel { left: var(--gutter); right: var(--gutter); width: auto; max-height: calc(100vh - 120px); }
   .menu-games a { padding: 6px 8px; }
   .menu-games img { width: 28px; height: 28px; }
+}
+@media (max-width: 440px) {
+  .bar nav { gap: 4px 12px; }
+  .bar nav > a, .menu > summary { font-size: 1.2rem; }
 }
 
 /* Buttons: the game's gold-bordered menu buttons */
@@ -442,10 +447,10 @@ tbody th { font-weight: 700; color: var(--parchment); }
 main:has(> .scene-foot:last-child) + .foot { background: var(--night); padding-top: 28px; }
 .foot img { vertical-align: -1px; width: 12px; height: 12px; }
 .foot p { margin: 0 0 8px; }
-/* The way into the brand kit: a REPL line, like the home page's. */
-.foot .help { font: 1.3rem var(--label); color: var(--ash); text-decoration: none; letter-spacing: 0.02em; }
+.foot-row { margin: 0 0 6px; font-size: 0.92rem; line-height: 1.6; }
+.foot-row b { color: var(--parchment); font-weight: 700; margin-right: 4px; }
+.foot .help { color: var(--ash); }
 .foot .help:hover, .foot .help:focus-visible { color: var(--gold); }
-.foot .help:hover::after { content: "▌"; color: var(--gold); animation: blink 1.1s steps(1) infinite; }
 /* Back to the top, as an arcade asks whether you'd like another go (static/arcade.ts counts it down). */
 .continue { display: inline-block; margin-top: 14px; color: var(--ember); text-decoration: none; font: 2rem/1 var(--label); letter-spacing: 0.08em; }
 .continue b { font-weight: 400; color: var(--gold); }
@@ -703,19 +708,88 @@ input, textarea, [contenteditable] { cursor: text; }
 .next-curb:hover { border-color: #fad41c; }
 .next-curb .next-go { color: #fad41c; }
 
-/* The home page: the name and the Dunder Club's invitation share the top,
-   then the newest game with its trailer, then every other game as a card. */
-.home-hero {
-  max-width: 1100px; margin: 0 auto; padding: 44px var(--gutter) 24px;
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 430px); gap: 36px 56px; align-items: center;
+/* The home page: "What do you want to learn?" opens straight into the 10-topic
+   picker, followed by starter guidance, how-it-works cards and a compact club strip. */
+.home-open {
+  max-width: 1100px; margin: 0 auto; padding: 36px var(--gutter) 16px; scroll-margin-top: 64px;
 }
-.home-hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.3rem); color: #ffe08a; text-shadow: 0 4px 0 #8a3b12; margin-bottom: 0.25em; }
-.home-hero .tag { max-width: 24ch; margin-bottom: 1.1em; }
-/* A returning player's "Welcome back", between the doors and the subjects. */
-.home-hero .dq-resume { margin: 0 0 24px; }
-.chips-label { margin: 0 0 10px; font: 1.4rem/1 var(--label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ember); }
+.home-eyebrow {
+  margin: 0 0 8px; font: 1.3rem/1 var(--label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--moss);
+}
+.home-open h1 {
+  font-size: clamp(2.1rem, 4.8vw, 3.3rem); color: #ffe08a; text-shadow: 0 4px 0 #8a3b12; margin-bottom: 0.25em;
+}
+.home-sub { max-width: 58ch; font-size: 1.08rem; color: var(--ash); margin: 0 0 22px; }
+.home-open .dq-resume { margin: 0 0 22px; }
+
+/* The 10-topic picker grid shared by / and /learn/. */
+.topic-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px;
+}
+.topic-card { min-width: 0; }
+.topic-card a {
+  display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 14px 14px 12px;
+  background: var(--night); border: 2px solid var(--line); border-top: 4px solid var(--accent, var(--gold));
+  text-decoration: none; color: var(--parchment);
+  transition: border-color 0.12s ease, transform 0.1s ease, background-color 0.12s ease;
+}
+.topic-card a:hover, .topic-card a:focus-visible {
+  border-color: var(--accent, var(--gold)); background: #1c1938; transform: translateY(-2px); color: var(--parchment);
+}
+.topic-card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 2px; }
+.topic-card-top img { width: 34px; height: 34px; flex: none; }
+.topic-pill {
+  margin-left: auto; padding: 2px 6px 1px; background: rgba(140, 200, 255, 0.14); border: 1px solid #8cc8ff;
+  color: #8cc8ff; font: 400 1rem/1 var(--label); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
+}
+.topic-card b { font: 600 1.32rem/1.1 var(--display); color: var(--parchment); }
+.topic-card a:hover b, .topic-card a:focus-visible b { color: var(--accent, var(--gold)); }
+.topic-tag { color: var(--ash); font-size: 0.88rem; line-height: 1.38; }
+.topic-go { margin-top: auto; padding-top: 6px; font: 1.18rem/1 var(--label); letter-spacing: 0.03em; color: var(--accent, var(--gold)); }
+.topic-card .dq-card-prog { margin-left: auto; }
+@media (max-width: 960px) { .topic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+@media (max-width: 400px) { .topic-grid { grid-template-columns: 1fr; } }
+
+/* Guided "Not sure where to start?" helper and inline search under the topic grid. */
+.home-guide-bar {
+  margin-top: 18px; padding: 16px 18px; background: rgba(21, 18, 42, 0.82); border: 2px solid var(--line);
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px 28px; align-items: center;
+}
+.starter-label { margin: 0 0 8px; font: 1.25rem/1 var(--label); text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold); }
+.starter-paths ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 0.94rem; color: var(--ash); }
+.starter-paths b { color: var(--parchment); font-weight: 700; }
+.home-search { display: flex; gap: 8px; align-items: stretch; }
+.home-search input {
+  flex: 1; min-width: 0; padding: 9px 12px; background: var(--dusk); color: var(--parchment);
+  border: 2px solid var(--line); font: 0.95rem/1.3 var(--body);
+}
+.home-search input:focus { border-color: var(--gold); outline: none; }
+.home-search input::placeholder { color: var(--ash); }
+.home-search button { cursor: pointer; }
+@media (max-width: 820px) { .home-guide-bar { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .home-search input { font-size: 16px; } }
+
+/* How every topic works: three crisp cards. */
+.how-steps {
+  list-style: none; margin: 22px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+}
+.how-steps li { display: flex; flex-direction: column; padding: 18px 20px; background: var(--night); border: 2px solid var(--line); }
+.how-num {
+  display: inline-grid; place-items: center; width: 28px; height: 28px; margin-bottom: 10px;
+  background: var(--gold); color: var(--night); font: 600 1.2rem/1 var(--display);
+}
+.how-steps h3 { font-size: 1.25rem; margin-bottom: 6px; color: var(--parchment); }
+.how-steps p { font-size: 0.95rem; line-height: 1.5; color: var(--ash); margin: 0 0 14px; }
+.how-steps a { margin-top: auto; font: 1.28rem/1 var(--label); letter-spacing: 0.03em; color: var(--gold); text-decoration: none; }
+.how-steps a:hover, .how-steps a:focus-visible { text-decoration: underline; }
+.home-proof { margin: 18px 0 0; }
+@media (max-width: 780px) { .how-steps { grid-template-columns: 1fr; } }
+
+/* Topic chips (used on /learn/<topic>/ "Pick another topic" and /search/ noscript). */
 .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.chips-try { margin-bottom: 18px; }
 .chips a {
   display: block; padding: 7px 12px 5px; background: var(--night); border: 2px solid var(--line); border-bottom-width: 4px;
   color: var(--parchment); text-decoration: none; font: 600 1rem/1 var(--display);
@@ -723,19 +797,7 @@ input, textarea, [contenteditable] { cursor: text; }
 }
 .chips a:hover, .chips a:focus-visible { border-color: var(--accent, var(--gold)); color: var(--accent, var(--gold)); transform: translateY(-1px); }
 
-/* The four ways in, under the name: topics/playgrounds, quizzes, Shorts, games. */
-.doors { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.doors a {
-  display: grid; gap: 2px; align-content: start; height: 100%; padding: 12px 14px; text-decoration: none; color: var(--ash);
-  background: var(--night); border: 2px solid var(--line); border-bottom-width: 4px; font-size: 0.92rem; line-height: 1.35;
-  transition: border-color 0.1s ease, transform 0.08s ease;
-}
-.doors a:hover, .doors a:focus-visible { border-color: var(--gold); transform: translateY(-2px); color: var(--ash); }
-.doors b { font: 600 1.2rem/1.15 var(--display); color: var(--parchment); }
-.door-kick { font: 1.15rem/1 var(--label); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ember); }
-@media (max-width: 560px) { .doors { grid-template-columns: 1fr; } }
-
-/* The latest Shorts, on the home page. */
+/* Shorts card grids (used on /shorts/ and /learn/<topic>/). */
 .shorts-home { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px; }
 .shorts-home a {
   display: grid; gap: 6px; align-content: start; height: 100%; padding: 0 0 14px; text-decoration: none; color: var(--parchment);
@@ -751,42 +813,13 @@ input, textarea, [contenteditable] { cursor: text; }
 .shorts-home b { font: 600 1.1rem/1.25 var(--display); overflow-wrap: anywhere; }
 .shorts-home li { min-width: 0; }
 
-/* The Dunder Club's invitation: a gold-edged membership card. */
-.club-card {
-  position: relative; padding: 26px 26px 22px; background: var(--night);
-  border: 2px solid var(--gold); box-shadow: 0 0 0 4px var(--night), 0 0 0 6px #9a5f12, 0 22px 44px rgba(0, 0, 0, 0.4);
-}
-.club-card h2 { font-size: clamp(1.6rem, 3vw, 2rem); color: #ffe08a; margin-bottom: 0.4em; padding-right: 56px; }
-.club-card > p { margin-bottom: 0.9em; }
-.club-stamp {
-  position: absolute; top: 14px; right: 14px; transform: rotate(8deg); padding: 6px 10px 4px;
-  border: 2px solid var(--moss); color: var(--moss); font: 1.5rem/1 var(--label); letter-spacing: 0.1em; text-transform: uppercase;
-}
-.club-slots { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; }
-.club-slots img { width: 44px; height: 44px; flex: none; opacity: 0.85; }
-.club-next {
-  display: grid; place-items: center; width: 44px; height: 44px; flex: none;
-  border: 2px dashed var(--gold); color: var(--gold); font: 600 1.5rem/1 var(--display);
-  animation: club-next 1.6s ease-in-out infinite;
-}
-@keyframes club-next { 50% { background: rgba(242, 181, 68, 0.22); } }
-.club-next-label { margin-left: 4px; font: 1.2rem/1.05 var(--label); letter-spacing: 0.04em; color: var(--gold); }
+/* The Dunder Club strip at the foot of pages. */
 .club-end {
   display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px 48px; align-items: center;
   padding: 28px; background: var(--night); border: 2px solid var(--gold);
 }
 .club-end h2, .club-end .lede { margin-bottom: 0.4em; }
-@media (max-width: 900px) {
-  /* One column, and the invitation comes straight after the name, ahead of the subjects. */
-  .home-hero { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding-top: 32px; }
-  .home-pitch { display: contents; }
-  .home-hero .tag { max-width: none; }
-  .club-card { order: 1; margin: 10px 6px 32px; }
-  .chips-label, .chips { order: 2; }
-  .doors { order: 0; }
-  .club-end { grid-template-columns: 1fr; }
-}
-@media (max-width: 420px) { .club-slots img:nth-child(-n+2) { display: none; } .club-card { padding: 22px 18px 18px; } }
+@media (max-width: 900px) { .club-end { grid-template-columns: 1fr; } }
 
 /* The newest game, across the page in its own colour. */
 .latest { position: relative; background: var(--night); border-top: 3px solid var(--accent, var(--gold)); border-bottom: 3px solid var(--accent, var(--gold)); }
@@ -832,7 +865,7 @@ input, textarea, [contenteditable] { cursor: text; }
 .scene-foot { margin: 24px 0 -80px; }
 
 .lane { position: absolute; left: 0; height: 64px; overflow: hidden; pointer-events: none; container-type: inline-size; }
-.lane-top { bottom: 0; width: 50%; } /* only under the name: never under the club's card */
+.lane-top { bottom: 0; width: 100%; }
 .lane-band { bottom: 0; width: 100%; }
 .cm { position: absolute; left: 0; bottom: 0; width: var(--w); height: var(--h); }
 .cm i, .cm-barry { position: absolute; inset: 0; background: var(--sheet) 0 0 / auto 100% no-repeat; image-rendering: pixelated; }
@@ -1267,19 +1300,25 @@ a.short-player::before { content: ""; position: absolute; inset: 0; background: 
 .quiz-share-label { margin: 20px 0 0; font-weight: 700; }
 .quiz-over .quiz-qs { margin-top: 36px; }
 
-/* /learn/: a tile per topic, and on a topic's page its games. */
-.learn-topics { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; }
-.learn-topics a {
-  display: grid; gap: 4px; height: 100%; padding: 16px 18px; text-decoration: none; color: var(--parchment);
-  background: var(--night); border: 2px solid var(--line); border-left: 6px solid var(--accent); transition: border-color 0.1s ease, transform 0.08s ease;
+/* /learn/ and /learn/<topic>/: guided starter paths and game curriculum. */
+.learn-search-hint { margin-top: 18px; }
+.learn-paths {
+  list-style: none; margin: 24px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px;
 }
-.learn-topics a:hover, .learn-topics a:focus-visible { border-color: var(--accent); transform: translateY(-2px); color: var(--parchment); }
-.learn-topics b { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 600 1.35rem var(--display); }
-.learn-try-tag {
-  padding: 2px 6px 1px; background: #8cc8ff; color: var(--night);
-  font: 400 1.05rem/1 var(--label); font-style: normal; letter-spacing: 0.05em; text-transform: uppercase;
+.learn-path {
+  display: flex; flex-direction: column; gap: 6px; padding: 18px;
+  background: var(--night); border: 2px solid var(--line);
 }
-.learn-topics span { color: var(--ash); font-size: 0.95rem; }
+.learn-path-main { border-color: var(--accent, var(--gold)); box-shadow: 0 0 0 1px var(--accent, var(--gold)); }
+.learn-path-kick { font: 1.2rem/1 var(--label); text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent, var(--gold)); }
+.learn-path b { font: 600 1.25rem/1.2 var(--display); color: var(--parchment); }
+.learn-path p { margin: 0 0 10px; font-size: 0.94rem; line-height: 1.45; color: var(--ash); }
+.learn-path-act { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding-top: 4px; }
+.learn-path-link { font: 1.3rem/1 var(--label); letter-spacing: 0.03em; color: var(--gold); text-decoration: none; }
+.learn-path-link:hover, .learn-path-link:focus-visible { text-decoration: underline; }
+.learn-curriculum { margin: 10px 0 0; padding: 0 0 0 1.3em; color: var(--ash); font: 0.88rem/1.55 var(--mono); }
+.learn-curriculum li::marker { color: var(--accent, var(--gold)); }
 .learn .kicker a { color: var(--accent); }
 .learn-games { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 24px; }
 .learn-game { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; align-items: center; }

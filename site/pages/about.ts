@@ -32,7 +32,7 @@ export function buildAbout(prefix: string): string {
 
   <h2>How it started</h2>
   <p>Rob, who makes Dunder Quest, is dyslexic and used to fail his spelling tests until his dad wrote him a spelling game in BASIC. After that, he got 100 on every one. Dunder Quest is built on that same belief: when an idea is wrapped in a game you actually want to play, it sticks.</p>
-  <p>It began with one Python platformer, <a href="${prefix}dunder-quest/">Dunder Quest</a>, and grew into ${RELEASED.length} free browser games teaching ${esc(topicList())}, each with a cast, a world and a play style of its own — plus <a href="${prefix}learn/">topic hubs</a> with live playgrounds, <a href="${prefix}quiz/">ten-question quizzes</a> and <a href="${prefix}shorts/">one-minute video lessons</a>.</p>
+  <p>It began with one Python platformer, <a href="${prefix}dunder-quest/">Dunder Quest</a> (named after Python's <code>__dunder__</code> double-underscore methods), and grew into ${RELEASED.length} free browser games teaching ${esc(topicList())}, each with a cast, a world and a play style of its own — plus <a href="${prefix}learn/">topic hubs</a> with live playgrounds, <a href="${prefix}quiz/">ten-question quizzes</a> and <a href="${prefix}shorts/">one-minute video lessons</a>.</p>
 
   <h2>Never teach anything that isn't real</h2>
   <p>Every snippet across the games, playgrounds, quizzes and Shorts is checked automatically against the real thing: Python (and CPython in WebAssembly), Node, <code>rustc</code>, <code>git</code>, SQLite, JavaScript's <code>RegExp</code>, <code>bash</code>, real HTTP <code>fetch</code>, a real Docker daemon and headless Chrome. If a game has to simplify a rule for gameplay, it says so right on screen.</p>

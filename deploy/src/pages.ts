@@ -59,15 +59,15 @@ function shell(origin: string, meta: Meta, body: string, data: Record<string, st
 <header class="bar">
   <a class="brand" href="/"><img src="/static/img/squire.png" alt="" width="16" height="24"><span class="wordmark"><span class="sr">Dunder Quest</span><span aria-hidden="true"><i>__</i>dunder_<wbr>quest<i>__</i></span></span></a>
   <nav aria-label="Site">${siteNav("/")}</nav>
-  <a class="btn btn-small" href="/#games">Play</a>
 </header>
 <main id="main">
 ${body}
 </main>
 <footer class="foot">
-  <p>Dunder Quest: free pixel-art games that teach real programming, in your browser.</p>
-  <p class="foot-games">${[...RELEASED].reverse().map((g) => `<a href="${GAMES[g].page}">${esc(GAMES[g].name)}</a>`).join(" · ")}</p>
-  <p><a href="/">All games</a> · <a href="/learn/">Learn by topic</a> · <a href="/search/">Search</a> · <a href="/leaderboards/">Leaderboards</a> · <a href="/me/">Your progress</a> · <a href="/blog/">Blog</a> · <a href="/shorts/">Shorts</a> · <a href="/quiz/">Quizzes</a> · <a href="/club/">Dunder Club</a> · <a href="/about/">About</a> · <a href="/teachers/">For teachers</a> · <a href="/feedback/">Feedback</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
+  <p>Dunder Quest — Free games, playgrounds, quizzes and one-minute lessons for learning real code.</p>
+  <p class="foot-row"><b>Learn:</b> <a href="/learn/">Topics</a> · <a href="/quiz/">Quizzes</a> · <a href="/shorts/">Shorts</a> · <a href="/search/">Search</a></p>
+  <p class="foot-row"><b>Community:</b> <a href="/club/">Dunder Club</a> · <a href="/leaderboards/">Leaderboards</a> · <a href="/me/">Your progress</a> · <a href="/blog/">Blog</a></p>
+  <p class="foot-row"><b>Info:</b> <a href="/about/">About</a> · <a href="/teachers/">For teachers</a> · <a href="/feedback/">Feedback</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
 </footer>
 ${menuScript("/")}
 <script type="module" src="/static/social/site.js"></script>
