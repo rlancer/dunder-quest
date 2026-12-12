@@ -1,6 +1,6 @@
 # Dunder Quest admin
 
-The admin area at `dunderquest.com/admin`: anonymous play stats from the game, the feedback inbox, the Dunder Club's newsletter, and the dev notes (debug shortcuts, the save file, test scenes, builds). Only the owner can open it. The brand kit (logo, colors, trailer and social cards) is public, at `dunderquest.com/brand/`.
+The admin area at `dunderquest.com/admin`: anonymous play stats from the game, the feedback inbox, the Dunder Club's newsletter, and the dev notes (debug shortcuts, the save file, test scenes, builds). Only the owner can open it. The brand kit (logo, colors, trailer and social cards) is public, at `dunderquest.com/brand/`. The ops Exuvia hub sits at `exuvia.dunderquest.com` behind the same Cloudflare Access login.
 
 - **Game side:** `common/telemetry.gd` queues events (stage start, clear, quit, deaths, scrolls read, duel answers and hints) and posts them in batches to `/api/events`. A player is a random install id and nothing else. Players can switch stats off on the title screen. Only exported release builds report; editor and debug runs stay quiet unless `EMBER_TELEMETRY_URL` is set.
 - **Server side:** one Cloudflare Worker, built with TanStack Start (Router, Query, Table, Charts) and backed by D1.
@@ -69,7 +69,7 @@ To send real events from the game to it, run Godot with `EMBER_TELEMETRY_URL=htt
    - **Google:** create an OAuth client in Google Cloud Console.
    - For both, the callback URL is `https://<team>.cloudflareaccess.com/cdn-cgi/access/callback`.
    - One-time PIN (a code sent by email) is on by default and needs no setup, if you'd rather skip OAuth.
-5. **Protect the admin area.** In Access → Applications, add a self-hosted application with these destinations: `dunderquest.com/admin`, `stats.dunderquest.com` and `stats.ember-trail.robertlancer.com`:
+5. **Protect the admin area.** In Access → Applications, add a self-hosted application with these destinations: `dunderquest.com/admin`, `stats.dunderquest.com`, `stats.ember-trail.robertlancer.com` and `exuvia.dunderquest.com`:
    - Policy action: **Allow**.
    - Include: **Emails** `robert.lancer@gmail.com`.
    - Copy the application's **Audience (AUD) tag** for step 7.
@@ -82,6 +82,13 @@ To send real events from the game to it, run Godot with `EMBER_TELEMETRY_URL=htt
 9. Push to `main`. CI applies the migrations and deploys.
 
 To let someone else view the stats, add their email both to the Access policy and to `ALLOWED_EMAILS`.
+
+## Exuvia hub (`exuvia.dunderquest.com`)
+
+The Dunder Quest Exuvia hub (`dunder-quest-ops`, view `/?app=shorts_ops`) runs on GCP (`dunder-quest-exuvia` / `exuvia-hub`, `us-east1-b`, `/opt/exuvia`) behind the `dunder-quest-exuvia` Cloudflare Tunnel. Public ports 80 and 443 are disabled (`allow-exuvia-web`), so traffic only reaches the hub through Cloudflare.
+
+- **Browser sign-in:** `exuvia.dunderquest.com` is a destination on the same `Dunder Quest admin` Cloudflare Access application (`single-phase-capital-web-pages.cloudflareaccess.com`), with origin-side JWT verification enabled on the tunnel's catch-all ingress rule. The hub runs with `EXUVIA_AUTH=headers`, `EXUVIA_AUTH_USER_HEADER=Cf-Access-Authenticated-User-Email`, `EXUVIA_AUTH_EMAIL_HEADER=Cf-Access-Authenticated-User-Email`, `EXUVIA_ADMINS=robert.lancer@gmail.com`, and `EXUVIA_HOME_URL=https://dunderquest.com/admin/`.
+- **CLI, MCP and Data API:** A sibling Bypass Access application (`Dunder Quest Exuvia API bypass`) lets `/healthz`, `/mcp`, `/p/*/mcp`, `/api/guide`, `/p/*/api/guide`, `/api/tools/*`, `/p/*/api/tools/*` and `/api/data/*` through without browser login so `uvx exuvia@latest tool --url https://exuvia.dunderquest.com/p/dunder-quest-ops`, MCP clients and Data API keys work. Internal Caddy (`/opt/exuvia/Caddyfile`) strips `Cf-Access-Authenticated-User-Email` and `Cf-Access-Jwt-Assertion` on those paths before proxying to `hub:7420`, so callers there must present `EXUVIA_API_TOKEN`, an `exv_...` agent token or a data key.
 
 ## Limits worth knowing
 
