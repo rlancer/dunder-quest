@@ -9,8 +9,10 @@ import TOPIC_FILE from "./topics.json";
 export type Topic = {
   /** The subject as a sentence names it: "regular expressions", "the Unix shell". */
   name: string;
-  /** The subject in a word, for /quiz/'s card and the home page's quiz links: "Regex". */
+  /** The subject in a word, for /quiz/'s card and compact navigation labels: "Regex". */
   word: string;
+  /** A short plain-English summary of what you learn: "SELECT, JOINs, GROUP BY & NULLs". */
+  tagline: string;
 };
 
 export type TopicKey = keyof typeof TOPIC_FILE;

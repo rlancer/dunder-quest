@@ -1,12 +1,12 @@
 {
-  "python": { "name": "Python", "word": "Python" },
-  "javascript": { "name": "JavaScript", "word": "JavaScript" },
-  "rust": { "name": "Rust", "word": "Rust" },
-  "git": { "name": "Git", "word": "Git" },
-  "sql": { "name": "SQL", "word": "SQL" },
-  "regex": { "name": "regular expressions", "word": "Regex" },
-  "shell": { "name": "the Unix shell", "word": "Shell" },
-  "http": { "name": "HTTP and REST", "word": "HTTP" },
-  "docker": { "name": "Docker", "word": "Docker" },
-  "css": { "name": "CSS layout", "word": "CSS" }
+  "python": { "name": "Python", "word": "Python", "tagline": "Lists, dicts, loops & functions" },
+  "javascript": { "name": "JavaScript", "word": "JavaScript", "tagline": "Variables, DOM, callbacks & async" },
+  "rust": { "name": "Rust", "word": "Rust", "tagline": "Ownership, borrowing & lifetimes" },
+  "git": { "name": "Git", "word": "Git", "tagline": "Commits, reset, revert & branching" },
+  "sql": { "name": "SQL", "word": "SQL", "tagline": "SELECT, JOINs, GROUP BY & NULLs" },
+  "regex": { "name": "regular expressions", "word": "Regex", "tagline": "Patterns, anchors, groups & flags" },
+  "shell": { "name": "the Unix shell", "word": "Shell", "tagline": "Pipes, grep, sort & scripts" },
+  "http": { "name": "HTTP and REST", "word": "HTTP", "tagline": "GET, POST, status codes & REST" },
+  "docker": { "name": "Docker", "word": "Docker", "tagline": "Containers, volumes & Dockerfiles" },
+  "css": { "name": "CSS layout", "word": "CSS", "tagline": "Flexbox, Grid & responsive layout" }
 }

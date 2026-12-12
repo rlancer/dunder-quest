@@ -4,7 +4,7 @@
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { gamePage, menuScript, siteNav } from "./static/social/bar.ts";
+import { menuScript, siteNav } from "./static/social/bar.ts";
 import { skyHtml } from "./sky.ts";
 import { GAMES, ORDER, RELEASED, type GameKey } from "./static/social/games.ts";
 
@@ -78,11 +78,11 @@ export const WORDMARK = '<span class="wordmark"><span class="sr">Dunder Quest</s
 // The site root is a splash of every game; Dunder Quest's own page is
 // `dunder-quest/`, and its pages' logo goes there.
 export const QUEST_PAGE = "dunder-quest/";
-export const NAV: [string, string][] = [["lessons/", "Lessons"], ["guide/", "How to play"], [`${QUEST_PAGE}#download`, "Download"], ["", "All games"]];
-/** The site-wide bar: a Games menu, Leaderboards and the Dunder Club (static/social/bar.ts), which the Worker's pages share. */
+export const NAV: [string, string][] = [["lessons/", "Lessons"], ["guide/", "How to play"], [`${QUEST_PAGE}#download`, "Download"], ["", "All topics"]];
+/** The site-wide bar: a Topics menu, Quizzes, Shorts, Blog and Search (static/social/bar.ts), which the Worker's pages share. */
 export const HOME_NAV = "site";
-/** A page that belongs to the whole site, not to one game: the site-wide bar, and a Play button that goes to the list of games. */
-export const SITE_PAGE = { nav: HOME_NAV, brand: "", play: "#games" } as const;
+/** A page that belongs to the whole site, not to one game: the site-wide bar with no competing Play button. */
+export const SITE_PAGE = { nav: HOME_NAV, brand: "", play: "" } as const;
 
 /** What each game teaches, where the name in games.ts (`lang`) isn't how a sentence would put it. */
 export const TOPICS: Partial<Record<GameKey, string>> = { greedy: "regex", shell: "the shell" };
@@ -154,10 +154,15 @@ export function page(title: string, body: string, prefix: string, {
     const current = active && active === href ? ' aria-current="page"' : "";
     return `<a href="${prefix}${href}"${current}>${label}</a>`;
   }).join("");
-  // The footer names every game, newest first, so a new one needs no edit here.
-  const games = [...RELEASED].reverse().map((key) => `<a href="${gamePage(key, prefix)}">${esc(GAMES[key].name)}</a>`).join(" · ");
-  const quest = site ? "" : ` · <a href="${prefix}play/">Play Dunder Quest</a> · <a href="${prefix}lessons/">Lessons</a> · <a href="${prefix}guide/">How to play</a>`;
+  const playBtn = play ? `\n  <a class="btn btn-small" href="${prefix}${play}">Play</a>` : "";
   const current = (href: string) => (path === href ? ' aria-current="page"' : "");
+  const footHtml = site
+    ? `<p><img src="${prefix}static/img/tin.png" alt="" width="12" height="12"> ${foot || "Dunder Quest — Free games, playgrounds, quizzes and one-minute lessons for learning real code."}</p>
+  <p class="foot-row"><b>Learn:</b> <a href="${prefix}learn/"${current("learn/")}>Topics</a> · <a href="${prefix}quiz/"${current("quiz/")}>Quizzes</a> · <a href="${prefix}shorts/"${current("shorts/")}>Shorts</a> · <a href="${prefix}search/"${current("search/")}>Search</a></p>
+  <p class="foot-row"><b>Community:</b> <a href="${prefix}club/"${current("club/")}>Dunder Club</a> · <a href="${prefix}leaderboards/"${current("leaderboards/")}>Leaderboards</a> · <a href="${prefix}me/"${current("me/")}>Your progress</a> · <a href="${prefix}blog/"${current("blog/")}>Blog</a> · <a href="${CHANNEL}">YouTube</a></p>
+  <p class="foot-row"><b>Info:</b> <a href="${prefix}about/"${current("about/")}>About</a> · <a href="${prefix}teachers/"${current("teachers/")}>For teachers</a> · <a href="${prefix}feedback/"${current("feedback/")}>Feedback</a> · <a href="${REPO}">GitHub</a> · <a href="${prefix}privacy/"${current("privacy/")}>Privacy</a> · <a href="${prefix}terms/"${current("terms/")}>Terms</a> · <a class="help" href="${prefix}brand/" title="The brand kit">Brand kit</a></p>`
+    : `<p><img src="${prefix}static/img/tin.png" alt="" width="12" height="12"> ${foot || "Dunder Quest. A squire's quest for the Grail, and six lessons of Python on the way."}</p>
+  <p class="foot-row"><a href="${prefix}play/">Play Dunder Quest</a> · <a href="${prefix}lessons/">Lessons</a> · <a href="${prefix}guide/">How to play</a> · <a href="${prefix}learn/python/">Learn Python</a> · <a href="${prefix}">All topics</a> · <a href="${prefix}about/">About</a> · <a href="${prefix}privacy/">Privacy</a> · <a href="${prefix}terms/">Terms</a></p>`;
   fullTitle = fullTitle || (!title ? "Dunder Quest" : `${title} · Dunder Quest`);
   const desc = description || "Dunder Quest is a pixel-art platformer that teaches Python. Play it in your browser or download it.";
   return `<!doctype html>
@@ -179,18 +184,13 @@ ${SKY}
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <a class="brand" href="${prefix}${brand}"><img src="${prefix}static/img/squire.png" alt="" width="16" height="24">${WORDMARK}</a>
-  <nav aria-label="Site">${links}</nav>
-  <a class="btn btn-small" href="${prefix}${play}">Play</a>
+  <nav aria-label="Site">${links}</nav>${playBtn}
 </header>
 <main id="main">
 ${body}
 </main>
 <footer class="foot">
-  <p><img src="${prefix}static/img/tin.png" alt="" width="12" height="12"> ${foot || (site ? `Dunder Quest. Pixel-art games that teach ${topicList()}.` : "Dunder Quest. A squire's quest for the Grail, and six lessons of Python on the way.")}</p>
-  <p class="fine">Python is named after Monty Python, so the quest is a Holy Grail homage. Python programmers call names like <code>__init__</code> “dunders”, short for <b>d</b>ouble <b>under</b>score. Say <code>__quest__</code> out loud and you get the name.</p>
-  <p class="foot-games">${games}</p>
-  <p><a href="${prefix}">All games</a>${quest} · <a href="${prefix}learn/"${current("learn/")}>Learn by topic</a> · <a href="${prefix}search/"${current("search/")}>Search</a> · <a href="${prefix}leaderboards/"${current("leaderboards/")}>Leaderboards</a> · <a href="${prefix}me/"${current("me/")}>Your progress</a> · <a href="${prefix}blog/"${current("blog/")}>Blog</a> · <a href="${prefix}shorts/"${current("shorts/")}>Shorts</a> · <a href="${prefix}quiz/"${current("quiz/")}>Quizzes</a> · <a href="${prefix}club/"${current("club/")}>Dunder Club</a> · <a href="${prefix}about/"${current("about/")}>About</a> · <a href="${prefix}teachers/"${current("teachers/")}>For teachers</a> · <a href="${prefix}feedback/"${current("feedback/")}>Feedback</a> · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}">Source on GitHub</a> · <a href="${prefix}privacy/"${current("privacy/")}>Privacy</a> · <a href="${prefix}terms/"${current("terms/")}>Terms</a></p>
-  <p><a class="help" href="${prefix}brand/" title="The brand kit">&gt;&gt;&gt; help(dunder_quest)</a></p>
+  ${footHtml}
   <p><a class="continue" href="#main"><span aria-hidden="true">CONTINUE? <b>9</b></span><span class="sr">Back to the top</span></a></p>
 </footer>
 ${site ? menuScript(prefix) + "\n" : ""}<script src="${prefix}static/arcade.js" defer></script>
