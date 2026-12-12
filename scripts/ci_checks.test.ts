@@ -1,6 +1,6 @@
 // bun test scripts
 import { expect, test } from "bun:test";
-import { gamesWithChecks, pick, verdict } from "./ci_checks.ts";
+import { gamesWithChecks, pick, pickForEvent, verdict } from "./ci_checks.ts";
 
 const GAMES = ["curb", "grid", "who"];
 
@@ -13,6 +13,12 @@ test("every game with a check.sh is found", () => {
 
 test("a push runs everything", () => {
   expect(pick("all", GAMES)).toEqual({ games: GAMES, desktop: true, quiz: true });
+  expect(pickForEvent("push", "all", GAMES)).toEqual({ games: GAMES, desktop: true, quiz: true });
+});
+
+test("scheduled and manual site rebuilds skip game, desktop and quiz checks", () => {
+  expect(pickForEvent("schedule", "all", GAMES)).toEqual({ games: [], desktop: false, quiz: false });
+  expect(pickForEvent("workflow_dispatch", "all", GAMES)).toEqual({ games: [], desktop: false, quiz: false });
 });
 
 test("a change to the site runs no game's check", () => {

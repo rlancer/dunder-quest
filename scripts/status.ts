@@ -14,6 +14,8 @@ import { GAMES, ORDER, type GameKey } from "../site/static/social/games.ts";
 import { TOPICS, type TopicKey } from "../content/topics.ts";
 import { LEVEL_LABELS, SHORT_LEVELS, type ShortLevel, isShortLevel } from "../content/shorts/levels.ts";
 
+import { resolveLiveShorts } from "../site/pages/shorts.ts";
+
 const ROOT = join(dirname(Bun.fileURLToPath(import.meta.url)), "..");
 const SHORTS = join(ROOT, "content", "shorts");
 /** How long after a Short goes public its first numbers are read (content/shorts/README.md, step 12). */
@@ -24,22 +26,24 @@ export type ShortStatus = {
   numbers?: { on: string; views: number; viewedPct?: number; avgSeconds?: number };
 };
 
-/** Every Short, by name: what its short.json says about where it is on YouTube. */
-export function loadShortStatus(): ShortStatus[] {
+/** Every Short, by name: what its short.json says about where it is on YouTube (optionally overlaid with live YouTube/Exuvia publish dates). */
+export function loadShortStatus(livePublished?: ReadonlyMap<string, string>): ShortStatus[] {
   const all: ShortStatus[] = [];
   for (const topic of readdirSync(SHORTS, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)) {
     for (const name of readdirSync(join(SHORTS, topic))) {
       const file = join(SHORTS, topic, name, "short.json");
       if (!existsSync(file)) continue;
       const json = JSON.parse(readFileSync(file, "utf8"));
+      const video = json.youtube?.video ?? "";
+      const published = json.youtube?.published || (video ? livePublished?.get(video) ?? "" : "");
       all.push({
         name,
         topic: topic as TopicKey,
         game: json.game,
         level: isShortLevel(json.level) ? json.level : "",
         title: json.title,
-        video: json.youtube?.video ?? "",
-        published: json.youtube?.published ?? "",
+        video,
+        published,
         numbers: json.numbers,
       });
     }
@@ -121,13 +125,13 @@ export function shortsMatrix(shorts: ShortStatus[]): string[] {
   return out;
 }
 
-export function status(today: string): string {
-  const shorts = loadShortStatus();
+export function status(today: string, livePublished?: ReadonlyMap<string, string>): string {
+  const shorts = loadShortStatus(livePublished);
   const quizSize = (game: GameKey) => {
     const file = join(ROOT, "content", "quiz", `${GAMES[game].topic}.json`);
     return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")).questions.length : 0;
   };
-  const out: string[] = [`# Where everything stands, ${today}`, "", "From `bun scripts/status.ts`.", "", "## Games", ""];
+  const out: string[] = [`# Where everything stands, ${today}`, "", "From `bun scripts/status.ts` (pass `--live` to overlay live YouTube/Exuvia publish status).", "", "## Games", ""];
   out.push("| Game | Teaches | Levels | Quiz | Trailer | Shorts public / made |", "| --- | --- | --- | --- | --- | --- |");
   for (const key of ORDER) {
     const g = GAMES[key];
@@ -139,12 +143,12 @@ export function status(today: string): string {
   out.push(...shortsMatrix(shorts));
 
   const due = dueNumbers(shorts, today);
-  out.push("", "## Shorts due their numbers", "", `Public ${NUMBERS_AFTER_DAYS} days or more, with no \`numbers\` in their short.json yet (content/shorts/README.md, step 12).`, "");
+  out.push("", "## Shorts due their numbers", "", `Public ${NUMBERS_AFTER_DAYS} days or more, with no \`numbers\` in their short.json yet (live stats are tracked daily in Exuvia; optional local snapshot per content/shorts/README.md, step 12).`, "");
   out.push(...(due.length ? due.map((s) => `- \`${s.name}\` (${GAMES[s.game]?.name ?? s.game}), public since ${s.published}`) : ["None."]));
 
   const unpublished = shorts.filter((s) => !s.video || !s.published);
-  out.push("", "## Shorts not public yet", "");
-  out.push(...(unpublished.length ? unpublished.map((s) => `- \`${s.name}\` (${GAMES[s.game]?.name ?? s.game}): ${s.video ? `uploaded as ${s.video}, not public` : "not uploaded"}`) : ["None."]));
+  out.push("", "## Shorts not marked public in short.json yet", "");
+  out.push(...(unpublished.length ? unpublished.map((s) => `- \`${s.name}\` (${GAMES[s.game]?.name ?? s.game}): ${s.video ? `uploaded as ${s.video} (live go-live status tracked in YouTube/Exuvia)` : "not uploaded"}`) : ["None."]));
 
   const counted = shorts.filter((s) => s.numbers).sort((a, b) => b.numbers!.views - a.numbers!.views);
   out.push("", "## Shorts' numbers, most viewed first", "");
@@ -162,5 +166,10 @@ if (import.meta.main) {
   const at = process.argv.indexOf("--today");
   const today = at > 0 ? process.argv[at + 1] : new Date().toISOString().slice(0, 10);
   if (!/^\d{4}-\d\d-\d\d$/.test(today ?? "")) throw new Error("--today takes a date, YYYY-MM-DD");
-  process.stdout.write(status(today));
+  let live: Map<string, string> | undefined;
+  if (process.argv.includes("--live")) {
+    const pending = loadShortStatus().filter((s) => s.video && !s.published).map((s) => s.video);
+    live = await resolveLiveShorts(pending, { today });
+  }
+  process.stdout.write(status(today, live));
 }

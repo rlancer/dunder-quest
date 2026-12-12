@@ -6,6 +6,11 @@ on:
       - main
       - dev
   pull_request:
+  schedule:
+    # Daily rebuild right after the 14:00 UTC Shorts drip window so
+    # dunderquest.com/shorts/ and /learn/ pick up newly public Shorts automatically.
+    - cron: "15 14 * * *"
+  workflow_dispatch:
 
 concurrency:
   group: deploy-${{ github.ref }}
@@ -48,6 +53,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
+          EVENT_NAME: ${{ github.event_name }}
         run: bun scripts/ci_checks.ts | tee -a "$GITHUB_OUTPUT"
 
   # One game's check (games/<game>/tests/check.sh, whose first lines say
@@ -185,6 +191,9 @@ jobs:
       - name: Check the playgrounds' examples against the real tools
         run: bun content/try/verify.ts --require
 
+      - name: Test live Shorts resolution
+        run: bun test site/pages/shorts.test.ts
+
       # What Godot made of each game last time, kept under the game's git
       # tree, so a game that hasn't changed isn't exported again
       # (scripts/export_web.sh says why that's sound). The key changes when
@@ -204,6 +213,7 @@ jobs:
         run: bash scripts/export_web.sh
         env:
           EXPORT_CACHE: ${{ github.workspace }}/build/export-cache
+          EXUVIA_DATA_API_KEY: ${{ secrets.EXUVIA_DATA_API_KEY }}
 
       # Installed and run with Bun, no npm. `cf` and `wrangler` run without
       # --bun, on the runner's Node: Wrangler refuses to load
@@ -281,7 +291,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
       - name: Deploy production
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
         working-directory: deploy
         run: bunx --no-install cf deploy --mode production
         env:
@@ -296,6 +306,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
+          EVENT_NAME: ${{ github.event_name }}
         run: bun scripts/ci_checks.ts | tee -a "$GITHUB_OUTPUT"
 
       - name: Cache the desktop export templates
