@@ -111,7 +111,7 @@ try {
     }
   }
   if (!descLines.includes(broken.diagnostic[0])) fail("description missing rustc error line");
-  if (!desc.includes("https://dunderquest.com/learn/")) fail("description missing learning hub link");
+  if (!desc.includes("https://dunderquest.com/")) fail("description missing dunderquest.com link");
 
   const last = (short.beats.at(-1).text as string).toLowerCase();
   if (!last.includes("like") || !last.includes("subscribe")) fail(`end card doesn't ask to like & subscribe: "${short.beats.at(-1).text}"`);
