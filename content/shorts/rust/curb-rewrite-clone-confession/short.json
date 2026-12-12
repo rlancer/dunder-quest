@@ -1,0 +1,342 @@
+{
+  "title": "I beat the Rust borrow checker on my first try",
+  "game": "curb",
+  "level": "beginner",
+  "url": "dunderquest.com",
+  "youtube": {
+    "title": "I beat the Rust borrow checker on my first try #rust #coding",
+    "description": "Every Rust beginner thinks they beat the borrow checker on their first try — by slapping .clone() on every line to silence E0382. Barry allocates 4 heap copies of the same String just to print it; Sharon swaps String for a borrowed &str slice so Rust prints the exact same output with 0 extra copies.\n\nBarry's version (compiles, but 4 heap allocations = 3 wasted copies):\nfn serve(item: String) {\n  println!(\"Order: {item}\");\n}\nfn main() {\n  let dish = String::from(\"salmon\");\n  serve(dish.clone());\n  serve(dish.clone());\n  println!(\"Paid: {}\", dish.clone());\n}\n\nFix: borrow &str instead of cloning (1 heap allocation = 0 extra copies):\nfn serve(item: &str) {\n  println!(\"Order: {item}\");\n}\nfn main() {\n  let dish = String::from(\"salmon\");\n  serve(&dish);\n  serve(&dish);\n  println!(\"Paid: {dish}\");\n}\n\nBoth print:\nOrder: salmon\nOrder: salmon\nPaid: salmon\n\nLike and subscribe for more 1-minute coding lessons! Try live playgrounds, quizzes, and interactive lessons free (no sign-up) at https://dunderquest.com/",
+    "tags": [
+      "rewrite it in rust",
+      "rust borrow checker",
+      "rust clone",
+      "rust clone vs borrow",
+      "rust E0382",
+      "rust String vs str",
+      "rust borrowing",
+      "rust heap allocation",
+      "learn rust",
+      "rust beginner mistakes",
+      "rustlang",
+      "Curb Your Oxidation",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Curb Your Oxidation"
+    ],
+    "video": "T1l4Bmp_KO4",
+    "published": ""
+  },
+  "lesson": [
+    {
+      "label": "Trap: .clone() everywhere (4 heap allocs, 3 extra copies)",
+      "code": [
+        "fn serve(item: String) {",
+        "  println!(\"Order: {item}\");",
+        "}",
+        "fn main() {",
+        "  let dish = String::from(\"salmon\");",
+        "  serve(dish.clone());",
+        "  serve(dish.clone());",
+        "  println!(\"Paid: {}\", dish.clone());",
+        "}"
+      ]
+    },
+    {
+      "label": "Fix: borrow &str (1 heap alloc, 0 extra copies)",
+      "code": [
+        "fn serve(item: &str) {",
+        "  println!(\"Order: {item}\");",
+        "}",
+        "fn main() {",
+        "  let dish = String::from(\"salmon\");",
+        "  serve(&dish);",
+        "  serve(&dish);",
+        "  println!(\"Paid: {dish}\");",
+        "}"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.18,
+  "tagline": "Learn real code, free in your browser.",
+  "background": "content/shorts/rust/curb-rewrite-clone-confession/art/bistro_bg.jpg",
+  "endBackground": "games/curb/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/curb/assets/audio/music_title.ogg",
+    "gain_db": -22
+  },
+  "sfx": "games/curb/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/curb/assets/audio/bump.wav",
+    "type": "games/curb/assets/audio/bump.wav",
+    "move": "games/curb/assets/audio/bump.wav",
+    "applause": "games/curb/assets/audio/goal.wav",
+    "buzz": "games/curb/assets/audio/scratch.wav",
+    "sting": "games/curb/assets/audio/sting.wav",
+    "card": "games/curb/assets/audio/bump.wav",
+    "cut": "games/curb/assets/audio/break.wav"
+  },
+  "sfxGain": {
+    "type": -16,
+    "move": -12,
+    "stamp": -11,
+    "buzz": -6,
+    "applause": -9,
+    "sting": -6,
+    "card": -14,
+    "cut": -10
+  },
+  "hook": {
+    "small": "REWRITING EVERYTHING IN RUST · EP. 3",
+    "big": [
+      "I BEAT THE",
+      "BORROW CHECKER!"
+    ],
+    "rest": ".clone()  vs  &str  (4 heap allocs → 1)"
+  },
+  "endCard": {
+    "eyebrow": "ONE-MINUTE CODING LESSONS",
+    "name": [
+      "DUNDER",
+      "QUEST"
+    ],
+    "sub": "Live playgrounds · quizzes · interactive lessons · no sign-up"
+  },
+  "rust": {
+    "file": "order.rs",
+    "stdout": [
+      "Order: salmon",
+      "Order: salmon",
+      "Paid: salmon"
+    ],
+    "programs": {
+      "clones": {
+        "lines": [
+          "fn serve(item: String) {",
+          "  println!(\"Order: {item}\");",
+          "}",
+          "fn main() {",
+          "  let dish = String::from(\"salmon\");",
+          "  serve(dish.clone());",
+          "  serve(dish.clone());",
+          "  println!(\"Paid: {}\", dish.clone());",
+          "}"
+        ],
+        "allocs": 4,
+        "extraCopies": 3
+      },
+      "moved": {
+        "lines": [
+          "fn serve(item: String) {",
+          "  println!(\"Order: {item}\");",
+          "}",
+          "fn main() {",
+          "  let dish = String::from(\"salmon\");",
+          "  serve(dish);",
+          "  serve(dish);",
+          "}"
+        ],
+        "code": "E0382",
+        "header": "error[E0382]: use of moved value: `dish`"
+      },
+      "borrow": {
+        "lines": [
+          "fn serve(item: &str) {",
+          "  println!(\"Order: {item}\");",
+          "}",
+          "fn main() {",
+          "  let dish = String::from(\"salmon\");",
+          "  serve(&dish);",
+          "  serve(&dish);",
+          "  println!(\"Paid: {dish}\");",
+          "}"
+        ],
+        "allocs": 1,
+        "extraCopies": 0
+      }
+    }
+  },
+  "cast": {
+    "barry": {
+      "name": "Barry Danvers",
+      "sprite": "games/curb/assets/sprites/barry.png",
+      "face": "games/curb/assets/sprites/barry_face.png",
+      "voice": "eric"
+    },
+    "sharon": {
+      "name": "Sharon Greene",
+      "sprite": "games/curb/assets/sprites/sharon.png",
+      "face": "games/curb/assets/sprites/sharon_face.png",
+      "voice": "jessica"
+    }
+  },
+  "beats": [
+    {
+      "who": "barry",
+      "text": "Zero compiler errors! First try! Everyone says the Rust borrow checker is hard. Please.",
+      "say": "[smugly] Zero compiler errors! First try! Everyone says the Rust borrow checker is hard. [scoffs] Please.",
+      "do": [
+        {
+          "at": 0.15,
+          "kind": "reveal",
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "Make a salmon order, serve it twice, print the receipt. Compiles clean!",
+      "say": "[confident] Make a salmon order, serve it twice, print the receipt. Compiles clean!",
+      "do": [
+        {
+          "at": 0.2,
+          "kind": "runClones",
+          "sfx": "move"
+        },
+        {
+          "at": "end+0.15",
+          "kind": "interrupt"
+        },
+        {
+          "at": "end+0.15",
+          "stamp": "3 EXTRA COPIES!",
+          "ok": false,
+          "check": "zeroExtraCopies"
+        }
+      ],
+      "hold": 0.85
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "BARRY! You slapped dot clone on EVERY SINGLE LINE!",
+      "say": "[shouting] BARRY! You slapped dot clone on EVERY SINGLE LINE!",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "cutaway",
+          "scene": "copier",
+          "sfx": "cut"
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "Without dot clone, rustc yelled E0382! Moved value! So I solved it!",
+      "say": "[indignant] Without dot clone, rustc yelled E-zero-three-eight-two! Moved value! So I solved it!",
+      "do": [
+        {
+          "at": 0.15,
+          "kind": "point",
+          "idx": 0
+        }
+      ],
+      "hold": 0.2
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "You didn't beat the borrow checker — you bribed it! Every clone allocates new heap memory!",
+      "say": "[exasperated] You didn't beat the borrow checker — you bribed it! Every clone allocates brand-new heap memory!",
+      "do": [
+        {
+          "at": 0.15,
+          "kind": "point",
+          "idx": 1
+        }
+      ]
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "You're photocopying a salmon menu three times just to read it!",
+      "say": "[firmly] You're photocopying a salmon menu three times just to read it!",
+      "do": [
+        {
+          "at": 0.25,
+          "kind": "cardPulse"
+        }
+      ],
+      "hold": 0.2
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "Okay, genius. How do I read it without moving it?",
+      "say": "[slowly, deadpan] Okay, genius. How do I read it... without moving it?",
+      "do": [
+        {
+          "at": 0.0,
+          "kind": "cutaway",
+          "scene": "bistro"
+        }
+      ],
+      "hold": 0.25
+    },
+    {
+      "who": "sharon",
+      "text": "Borrow a string slice — ampersand str! Pass ampersand dish. Same output, zero copies!",
+      "say": "[firmly, upbeat] Borrow a string slice — ampersand str! Pass ampersand dish. Same output, zero copies!",
+      "do": [
+        {
+          "at": 0.0,
+          "kind": "close"
+        },
+        {
+          "at": 0.3,
+          "kind": "applyFix",
+          "sfx": "move"
+        },
+        {
+          "at": "end-0.45",
+          "kind": "runBorrow"
+        },
+        {
+          "at": "end+0.05",
+          "stamp": "ZERO COPIES!",
+          "ok": true,
+          "check": "zeroExtraCopies",
+          "holds": true
+        }
+      ],
+      "hold": 0.85
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "One ampersand, zero copies. Still counts as first try.",
+      "say": "[squinting, deadpan] One ampersand, zero copies. [beat] Still counts as first try.",
+      "do": [
+        {
+          "at": 0.05,
+          "kind": "cutaway",
+          "scene": "borrow",
+          "sfx": "cut"
+        },
+        {
+          "at": "end+0.05",
+          "kind": "freeze",
+          "sfx": "sting",
+          "sfxAt": 0.25
+        }
+      ],
+      "hold": 1.45
+    },
+    {
+      "who": "sharon",
+      "text": "Like and subscribe for more one-minute coding lessons. Learn free at dunderquest.com.",
+      "say": "[warmly, upbeat] Like and subscribe for more one-minute coding lessons! Learn free at dunderquest dot com.",
+      "do": [
+        {
+          "at": 0,
+          "end": true,
+          "sfx": "card"
+        }
+      ],
+      "hold": 0.75
+    }
+  ]
+}
