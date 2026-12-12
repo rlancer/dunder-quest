@@ -9,7 +9,7 @@
 //   and static doesn't; the nearest positioned ancestor wins over one further
 //   up; and the frame is the lounge's padding box (inside a border), which
 //   is why the lamp sits flush in the corner.
-// Run with NODE_PATH=$(npm root -g) bun content/shorts/<topic>/<short>/verify.ts (render.ts does).
+// Run with bun content/shorts/<topic>/<short>/verify.ts (render.ts does).
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium } from "playwright";

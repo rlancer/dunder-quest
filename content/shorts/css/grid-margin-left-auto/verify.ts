@@ -6,7 +6,7 @@
 //   the last item puts it on the far wall and leaves the others packed at the
 //   start, at every width the Short shows; and in a grid, justify-self: end
 //   does move an item (Hugh's "In a grid, it works").
-// Run with NODE_PATH=$(npm root -g) bun content/shorts/<topic>/<short>/verify.ts (render.ts does).
+// Run with bun content/shorts/<topic>/<short>/verify.ts (render.ts does).
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium } from "playwright";

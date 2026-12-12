@@ -14,7 +14,7 @@
 //   and opacity below 1, a transform, or isolation: isolate on the loft, with
 //   no z-index, each make it a stacking context again and the lamp goes back
 //   under the hall.
-// Run with NODE_PATH=$(npm root -g) bun content/shorts/<topic>/<short>/verify.ts (render.ts does).
+// Run with bun content/shorts/<topic>/<short>/verify.ts (render.ts does).
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium } from "playwright";
