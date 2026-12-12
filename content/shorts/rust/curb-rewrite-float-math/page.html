@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: Rewrote JS in Rust to escape 0.1 + 0.2... still false?!</title>
+<style>
+  @font-face { font-family: "Franklin"; src: url("../../../../games/curb/assets/fonts/LibreFranklin.ttf"); font-weight: 100 900; }
+  :root {
+    --yellow: #fad41c; --ink: #121014; --paper: #f7f0db; --pad: #fcf29e; --pad-rule: #8cb3db; --pad-margin: #e05c57; --pad-ink: #1b2048;
+    --red: #db3d33; --red-light: #ff8278; --pool: #64c2e6; --green: #5ad469; --amber: #ffb852;
+    --kw: #8f298f; --str: #166b27; --num: #b8520f; --call: #184ea8; --mac: #b8331f;
+    --mono: "DejaVu Sans Mono", "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0a0d; }
+  body { position: relative; font-family: "Franklin", sans-serif; color: var(--paper); }
+  .layer { position: absolute; inset: 0; }
+
+  /* Full-bleed 9:16 ambient backdrop (pre-blurred in art/amb_*.jpg). */
+  #ambient { position: absolute; inset: 0; overflow: hidden; background: #0b0a0d; }
+  .amb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  #amb-restaurant { opacity: 1; }
+  #amb-wash { position: absolute; inset: 0;
+              background: linear-gradient(180deg,
+                rgba(0,0,0,0.92) 0%,
+                rgba(0,0,0,0.88) 17%,
+                rgba(10,8,12,0.28) 24%,
+                rgba(10,8,12,0.42) 82%,
+                rgba(6,5,8,0.86) 100%); }
+
+  /* Top title card: bold black-to-transparent Curb header, visible from frame 0. */
+  #hook { position: absolute; left: 0; right: 0; top: 0; height: 338px; text-align: center; }
+  #hook .small { position: absolute; left: 36px; right: 36px; top: 26px; font-weight: 800; font-size: 34px; letter-spacing: 6px; color: #fff; }
+  #hook .big { position: absolute; left: 20px; right: 20px; top: 72px; font-weight: 900; font-size: 90px; line-height: 90px; color: var(--yellow); letter-spacing: -1px;
+               text-shadow: 0 6px 0 rgba(0,0,0,.8); }
+  #hook .rest { position: absolute; left: 36px; right: 36px; top: 274px; font-family: var(--mono); font-weight: 700; font-size: 28px; color: #f7f0db; }
+  #hook .rest .bad { color: var(--red-light); }
+  #hook .rest .good { color: var(--green); }
+
+  /* Cinematic 558px scene strip. */
+  #strip { position: absolute; left: 32px; top: 346px; width: 1016px; height: 558px; overflow: hidden;
+           border: 4px solid #000; box-shadow: 0 12px 28px rgba(0, 0, 0, .65); background: #1c1614; }
+  #world { position: absolute; inset: 0; transform-origin: 340px 410px; }
+  #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 68%; }
+  .actor { position: absolute; width: 154px; height: 308px; background-repeat: no-repeat; background-size: 924px 308px; image-rendering: pixelated; }
+  #sepia { position: absolute; inset: 0; background: rgba(199, 158, 107, .35); mix-blend-mode: multiply; opacity: 0; }
+  #place { position: absolute; left: 14px; top: 14px; padding: 6px 14px; background: rgba(0, 0, 0, .78); border: 2px solid var(--yellow);
+           font-weight: 800; font-size: 22px; letter-spacing: 2px; color: var(--yellow); text-transform: uppercase; }
+
+  /* Generated art cutaways inside #strip. */
+  .cut { position: absolute; inset: 0; opacity: 0; overflow: hidden; background: #0e0c10; }
+  .cut img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: center center; }
+  #cut-ieee img { object-position: center 45%; }
+  #cut-ieee .alarm { position: absolute; inset: 0; box-shadow: inset 0 0 110px rgba(219, 61, 51, .85); opacity: 0; }
+  #cut-ieee .badge { position: absolute; left: 16px; top: 14px; padding: 6px 16px; background: var(--red); color: #fff;
+                     font-family: var(--mono); font-weight: 700; font-size: 24px; border: 3px solid #000; }
+  #cut-cents img { object-position: center 48%; }
+  #cut-cents .badge { position: absolute; right: 126px; top: 16px; padding: 8px 18px; background: var(--green); color: #000;
+                      font-family: var(--mono); font-weight: 700; font-size: 26px; border: 4px solid #000; box-shadow: 0 6px 0 rgba(0,0,0,.6); }
+  #closeup { position: absolute; left: 26px; top: 34px; width: 290px; height: 290px; border: 6px solid var(--yellow);
+             box-shadow: 0 12px 0 rgba(0, 0, 0, .6); background-size: 1160px 290px; image-rendering: pixelated; opacity: 0; }
+
+  /* Sleek floating word-by-word captions across the lower edge of #strip. */
+  #scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 180px;
+           background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.72) 45%, rgba(0,0,0,.94) 100%); pointer-events: none; }
+  #subs { position: absolute; left: 22px; right: 120px; bottom: 16px; text-align: center; pointer-events: none; }
+  #sub-who { display: inline-block; margin-bottom: 6px; padding: 2px 12px; font-weight: 900; font-size: 18px; letter-spacing: 2px;
+             text-transform: uppercase; border-radius: 4px; border: 2px solid #000; }
+  #sub-who.barry { background: var(--yellow); color: #000; }
+  #sub-who.sharon { background: var(--red); color: #fff; }
+  #sub-words { font-weight: 900; font-size: 44px; line-height: 50px; color: #fff;
+               -webkit-text-stroke: 8px #000; paint-order: stroke fill;
+               text-shadow: 0 4px 10px rgba(0,0,0,.9); }
+  #sub-words .w.now { color: var(--yellow); }
+  #sub-words .w.later { visibility: hidden; }
+
+  /* Expanded code & output stage (y=922 to y=1646, clear of YouTube buttons & mobile bottom overlay). */
+  .panel { position: absolute; border: 4px solid #000; box-shadow: 0 12px 24px rgba(0, 0, 0, .6); overflow: hidden; }
+  .head { height: 44px; line-height: 44px; padding: 0 18px; font-weight: 800; font-size: 22px; letter-spacing: 1.5px;
+          display: flex; justify-content: space-between; align-items: center; }
+
+  /* JavaScript panel. */
+  #jscard { left: 32px; top: 922px; width: 912px; height: 212px; background: rgba(20, 26, 40, .97); }
+  #jscard .head { background: #2c3550; color: var(--yellow); }
+  #jscard .pill { background: #e6b800; color: #000; padding: 2px 12px; font-family: var(--mono); font-size: 20px; font-weight: 700; letter-spacing: 0; border-radius: 4px; }
+  #jsbody { padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+  #jscode { font-family: var(--mono); font-size: 23px; line-height: 38px; color: #eef4ff; white-space: pre; }
+  #jsout { text-align: right; opacity: 0; transform: translateY(6px); padding: 10px 14px;
+           background: rgba(34, 14, 18, .92); border: 3px solid var(--red); border-radius: 6px; min-width: 318px; }
+  #jsout .out-lbl { font-family: "Franklin", sans-serif; font-size: 16px; font-weight: 900; letter-spacing: 2px; color: var(--red-light); }
+  #jsout .out-num { font-family: var(--mono); font-size: 23px; font-weight: 700; color: #fff; line-height: 32px; }
+  #jsout .out-num .tail { color: var(--red-light); background: rgba(219, 61, 51, .35); padding: 0 4px; border-radius: 3px; }
+  #jsout .out-bool { font-family: var(--mono); font-size: 30px; font-weight: 700; color: var(--red-light); line-height: 34px; }
+  .js-fn { color: #7ac6ff; } .js-num { color: #ffb852; }
+
+  /* Barry's yellow legal pad for Rust. */
+  #pad { left: 32px; top: 1148px; width: 912px; height: 294px; background: var(--pad); }
+  #pad .head { background: #000; color: var(--yellow); }
+  #pad .head .pill { font-family: var(--mono); font-weight: 700; font-size: 21px; letter-spacing: 0; padding: 2px 12px; border-radius: 4px;
+                     background: #2b262f; color: var(--paper); }
+  #pad .head .pill.bad { background: var(--red); color: #fff; }
+  #pad .head .pill.good { background: #1c8539; color: #fff; }
+  #lines { position: absolute; left: 0; top: 44px; right: 0; bottom: 0;
+           background-image: repeating-linear-gradient(180deg, transparent 0 46px, var(--pad-rule) 46px 47px); background-position: 0 10px; }
+  #margin { position: absolute; left: 62px; top: 0; bottom: 0; width: 3px; background: var(--pad-margin); }
+  .gut { position: absolute; left: 0; width: 50px; text-align: right; font-family: var(--mono); font-size: 24px; line-height: 47px; color: #637c9e; font-weight: 700; }
+  .bar { position: absolute; left: 65px; right: 0; height: 47px; }
+  .ln { position: absolute; left: 78px; right: 12px; height: 47px; font-family: var(--mono); font-size: 25px; font-weight: 700; line-height: 47px; color: var(--pad-ink); white-space: pre; }
+  .ln.dim { color: #7e785c; }
+  .tok-kw { color: var(--kw); } .tok-str { color: var(--str); } .tok-num { color: var(--num); } .tok-mac { color: var(--mac); } .tok-ty { color: #0e5a7a; }
+
+  /* Rust stdout drawer (shows real printed float or exact $0.30). */
+  #out { left: 32px; top: 1456px; width: 912px; height: 190px; background: rgba(14, 12, 18, .97); }
+  #out .head { height: 40px; line-height: 40px; font-size: 20px; background: #1d1a24; color: #d8d2e6; }
+  #out .head .sub { font-family: var(--mono); font-size: 19px; color: var(--pool); letter-spacing: 0; }
+  #outbox { padding: 16px 22px; display: flex; justify-content: space-between; align-items: center; }
+  #out-val { font-family: var(--mono); font-size: 40px; font-weight: 700; color: #fff; line-height: 52px; }
+  #out-val .tail { color: #fff; background: var(--red); padding: 2px 8px; border-radius: 4px; }
+  #out-val.good { color: var(--green); font-size: 52px; }
+  #out-bool { font-family: var(--mono); font-size: 46px; font-weight: 700; padding: 10px 26px; border: 4px solid #3c344d; background: #181420; color: #8c849f; }
+  #out-bool.bad { background: #361216; border-color: var(--red); color: var(--red-light); }
+  #out-bool.good { background: #102b18; border-color: var(--green); color: var(--green); }
+
+  /* Sharon's IEEE 754 Binary Breakdown Overlay (covers full code stage y=922..1646). */
+  #diag { left: 32px; top: 922px; width: 912px; height: 724px; background: #0e090c; border-color: var(--red); opacity: 0; }
+  #diag .head { height: 48px; line-height: 48px; font-size: 24px; background: var(--red); color: #fff; }
+  #dbody { padding: 16px 20px 10px; display: flex; flex-direction: column; gap: 14px; }
+  .dcard { background: #19121a; border: 3px solid #3c2a3a; border-left: 8px solid #5a3c55; padding: 14px 18px; }
+  .dcard.hot { background: #2a131a; border-color: var(--yellow); border-left-color: var(--yellow); box-shadow: 0 0 22px rgba(250, 212, 28, .22); }
+  .dtitle { font-weight: 900; font-size: 25px; letter-spacing: 1px; color: var(--yellow); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+  .dtitle .dtag { font-family: var(--mono); font-size: 19px; padding: 2px 10px; background: #361419; color: var(--red-light); border: 2px solid var(--red); }
+  .ddet { font-size: 22px; font-weight: 600; color: #e4ddf2; line-height: 29px; }
+  .dbin { font-family: var(--mono); font-size: 21px; font-weight: 700; color: var(--pool); background: #0a0709; padding: 8px 12px; border: 2px solid #2b3e4f; margin-top: 8px; }
+
+  /* Exact verified IEEE 754 64-bit hex comparison box. */
+  #bitbox { position: absolute; left: 20px; right: 20px; bottom: 20px; height: 226px; background: #151018; border: 4px solid var(--yellow);
+            padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; }
+  #bitbox.pulse { box-shadow: 0 0 32px rgba(219, 61, 51, .85); border-color: var(--red); }
+  .btitle { display: flex; justify-content: space-between; align-items: center; font-weight: 900; font-size: 23px; letter-spacing: 1.5px; color: var(--yellow); }
+  .btitle .bdiff { font-family: var(--mono); font-size: 20px; padding: 3px 12px; background: var(--red); color: #fff; }
+  .bitrow { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 24px; font-weight: 700;
+            background: #0c090f; padding: 10px 14px; border: 2px solid #352b40; }
+  .bitrow .bl { color: #dcd4ea; }
+  .bitrow .bh { color: var(--pool); letter-spacing: 1px; }
+  .bitrow .bh .ulp-bad { background: var(--red); color: #fff; padding: 1px 6px; border-radius: 3px; }
+  .bitrow .bh .ulp-ok { background: #1c8539; color: #fff; padding: 1px 6px; border-radius: 3px; }
+  .bfoot { font-family: var(--mono); font-size: 21px; font-weight: 700; color: var(--green); text-align: center; }
+
+  /* Decorative brand strip in the bottom safe zone. */
+  #footer { position: absolute; left: 32px; width: 912px; top: 1680px; padding: 16px 24px;
+            background: rgba(0, 0, 0, .58); border: 2px solid rgba(250, 212, 28, .35); border-radius: 10px;
+            display: flex; justify-content: space-between; align-items: center; }
+  #footer .f-brand { font-weight: 900; font-size: 24px; letter-spacing: 3px; color: var(--yellow); }
+  #footer .f-tag { font-family: var(--mono); font-weight: 700; font-size: 20px; color: rgba(247, 240, 219, .82); }
+
+  #flash { background: #fff; opacity: 0; pointer-events: none; }
+
+  /* Stamps sit cleanly over the chalkboard above Barry & Sharon's heads. */
+  #stamp { position: absolute; left: 488px; top: 458px; font-weight: 900; font-size: 62px; padding: 8px 26px 10px; background: #000;
+           border: 8px solid; white-space: nowrap; transform-origin: 50% 50%; opacity: 0; letter-spacing: 1px; }
+  #stamp.ok { color: var(--yellow); border-color: var(--yellow); }
+  #stamp.bad { color: #fff; border-color: var(--red); background: var(--red); }
+
+  #freeze { opacity: 0; background: rgba(242, 230, 204, .12); box-shadow: inset 0 0 0 26px rgba(0, 0, 0, .28), inset 0 0 160px rgba(60, 30, 0, .45); pointer-events: none; }
+
+  /* Full-bleed Dunder Quest learning-hub + Like & Subscribe end card. */
+  #end { opacity: 0; background: #08070a; text-align: center; overflow: hidden; }
+  #end .end-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.65; }
+  #end .end-vig { position: absolute; inset: 0; background: radial-gradient(circle at 50% 42%, rgba(0,0,0,.25) 0%, rgba(0,0,0,.88) 82%); }
+  #end .eyebrow { position: absolute; left: 0; right: 0; top: 220px; }
+  #end .eyebrow span { display: inline-block; padding: 8px 24px; border: 3px solid var(--yellow); background: rgba(0,0,0,.6); color: var(--yellow);
+                       font-weight: 900; font-size: 28px; letter-spacing: 4px; }
+  #end .name { position: absolute; left: 0; right: 0; top: 312px; font-weight: 900; font-size: 164px; line-height: 154px; color: var(--yellow); letter-spacing: -2px;
+               text-shadow: 0 10px 0 rgba(0,0,0,.75); }
+  #end .rule { position: absolute; left: 220px; right: 220px; top: 650px; height: 6px; background: var(--yellow); }
+  #end .tag { position: absolute; left: 90px; right: 90px; top: 698px; font-weight: 700; font-size: 48px; line-height: 60px; color: #fff; }
+  #end .cta-row { position: absolute; left: 0; right: 0; top: 854px; display: flex; justify-content: center; gap: 28px; }
+  #end .cta-btn { display: inline-flex; align-items: center; gap: 16px; padding: 20px 38px; border-radius: 14px; font-weight: 900; font-size: 44px; letter-spacing: 1px; border: 4px solid #000; box-shadow: 0 8px 0 rgba(0,0,0,.6); }
+  #end .cta-like { background: #fff; color: #000; }
+  #end .cta-sub { background: #e62117; color: #fff; }
+  #end .cta-btn svg { width: 44px; height: 44px; flex-shrink: 0; }
+  #end .url { position: absolute; left: 0; right: 0; top: 1034px; }
+  #end .url span { display: inline-block; font-weight: 900; font-size: 64px; color: #000; background: var(--yellow); padding: 14px 44px 18px; border-radius: 8px;
+                   box-shadow: 0 10px 0 rgba(0,0,0,.6); }
+  #end .sub { position: absolute; left: 80px; right: 80px; top: 1184px; font-weight: 600; font-size: 32px; line-height: 44px; color: #ded8eb; }
+  #end .barry { position: absolute; left: 410px; top: 1300px; width: 260px; height: 260px; background-size: 1040px 260px; image-rendering: pixelated;
+                background-position: -520px 0; border: 5px solid var(--yellow); box-shadow: 0 12px 24px rgba(0,0,0,.7); }
+</style>
+</head>
+<body>
+  <div id="ambient">
+    <img id="amb-restaurant" class="amb-img" src="art/amb_restaurant.jpg" alt="">
+    <img id="amb-ieee" class="amb-img" src="art/amb_ieee.jpg" alt="">
+    <img id="amb-cents" class="amb-img" src="art/amb_cents.jpg" alt="">
+    <div id="amb-wash"></div>
+  </div>
+
+  <div id="hook"><div class="small"></div><div class="big"></div><div class="rest"></div></div>
+
+  <div id="strip">
+    <div id="world">
+      <img id="bg" alt="">
+      <div id="a-barry" class="actor"></div>
+      <div id="a-sharon" class="actor"></div>
+      <div id="sepia"></div>
+    </div>
+    <div id="place">Westside Bistro</div>
+
+    <div id="cut-ieee" class="cut">
+      <img src="art/ieee_machine.jpg" alt="">
+      <div class="alarm"></div>
+      <div class="badge">IEEE 754 · +1 BIT DRIFT</div>
+    </div>
+
+    <div id="cut-cents" class="cut">
+      <img src="art/cents_scale.jpg" alt="">
+      <div class="badge">10 + 20 = 30 CENTS</div>
+    </div>
+
+    <div id="closeup"></div>
+    <div id="scrim"></div>
+    <div id="subs"><div id="sub-who"></div><div id="sub-words"></div></div>
+  </div>
+
+  <div id="jscard" class="panel">
+    <div class="head"><span>JAVASCRIPT · IEEE 754 FLOAT</span><span class="pill">node bill.js</span></div>
+    <div id="jsbody">
+      <div id="jscode"></div>
+      <div id="jsout">
+        <div class="out-lbl">NODE.JS OUTPUT</div>
+        <div class="out-num" id="js-num"></div>
+        <div class="out-bool" id="js-bool"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pad" class="panel">
+    <div class="head"><span id="pad-title">BARRY'S RUST REWRITE</span><span class="pill" id="pad-pill">bill.rs</span></div>
+    <div id="lines"><div id="margin"></div></div>
+  </div>
+
+  <div id="out" class="panel">
+    <div class="head"><span>WHAT RUST PRINTS</span><span class="sub" id="out-mode">rustc --edition 2021</span></div>
+    <div id="outbox">
+      <div id="out-val">—</div>
+      <div id="out-bool">READY</div>
+    </div>
+  </div>
+
+  <div id="diag" class="panel">
+    <div class="head"><span>SHARON, FOR RUSTC</span><span>WHY RUST ALSO SAYS FALSE</span></div>
+    <div id="dbody">
+      <div class="dcard" id="dc0">
+        <div class="dtitle"><span>SAME HARDWARE FLOAT STANDARD</span><span class="dtag">IEEE 754 f64</span></div>
+        <div class="ddet">JavaScript <code>Number</code> and Rust <code>f64</code> both use 64-bit binary floating point. Switching languages doesn't change base-2 math.</div>
+      </div>
+      <div class="dcard" id="dc1">
+        <div class="dtitle"><span>0.1 REPEATS FOREVER IN BINARY</span><span class="dtag">BASE 2</span></div>
+        <div class="ddet">Just like 1/3 = 0.3333... in base-10, 1/10 never terminates in binary:</div>
+        <div class="dbin">0.1 (base 2) = 0.000110011001100110011...</div>
+      </div>
+    </div>
+    <div id="bitbox">
+      <div class="btitle"><span>REAL f64 BITS FROM RUSTC</span><span class="bdiff">+1 ULP DRIFT</span></div>
+      <div class="bitrow"><span class="bl">0.1_f64 + 0.2_f64</span><span class="bh" id="hex-sum"></span></div>
+      <div class="bitrow"><span class="bl">0.3_f64</span><span class="bh" id="hex-tgt"></span></div>
+      <div class="bfoot">FIX: STORE WHOLE CENTS AS i64 → 10 + 20 == 30 (EXACT)</div>
+    </div>
+  </div>
+
+  <div id="footer">
+    <span class="f-brand">DUNDER QUEST</span>
+    <span class="f-tag" id="footer-tag">REAL NODE · REAL RUSTC</span>
+  </div>
+
+  <div id="stamp"></div>
+  <div id="flash" class="layer"></div>
+  <div id="freeze" class="layer"></div>
+
+  <div id="end" class="layer">
+    <img class="end-bg" src="art/amb_restaurant.jpg" alt="">
+    <div class="end-vig"></div>
+    <div class="eyebrow"><span></span></div>
+    <div class="name"></div>
+    <div class="rule"></div>
+    <div class="tag"></div>
+    <div class="cta-row">
+      <div class="cta-btn cta-like">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h4V9H2v11zm20-10c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L13.17 1 7.59 6.59C7.22 6.95 7 7.45 7 8v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-1z"/></svg>
+        <span>LIKE</span>
+      </div>
+      <div class="cta-btn cta-sub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+        <span>SUBSCRIBE</span>
+      </div>
+    </div>
+    <div class="url"><span></span></div>
+    <div class="sub"></div>
+    <div class="barry"></div>
+  </div>
+
+<script src="out/real.js"></script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LOOP = 0.4;
+const LH = 47;
+const PAD_TOP = 10;
+const FLOOR = 528;
+const SPOTS = { barry: 340, sharon: 650 };
+const OFF = { sharon: 1160 };
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const up = (p) => "../../../../" + p;
+
+let TL = null, RUST = null, SHORT = null, R = null;
+
+function highlightJs(lines) {
+  return lines.map((line) => {
+    const re = /(\b(?:console|log)\b)|(\b\d+(?:\.\d+)?\b)/g;
+    let out = "", last = 0, m;
+    while ((m = re.exec(line))) {
+      out += esc(line.slice(last, m.index));
+      const cls = m[1] ? "js-fn" : "js-num";
+      out += `<span class="${cls}">${esc(m[0])}</span>`;
+      last = m.index + m[0].length;
+    }
+    return out + esc(line.slice(last));
+  }).join("\n");
+}
+
+function highlightRust(code) {
+  const re = /("(?:[^"\\]|\\.)*")|(\b(?:let|fn)\b)|(\b\w+!)|(\b(?:i64|f64)\b)|(\b\d+(?:\.\d+)?(?:_f64)?\b)/g;
+  let out = "", last = 0, m;
+  while ((m = re.exec(code))) {
+    out += esc(code.slice(last, m.index));
+    const cls = m[1] ? "str" : m[2] ? "kw" : m[3] ? "mac" : m[4] ? "ty" : "num";
+    out += `<span class="tok-${cls}">${esc(m[0])}</span>`;
+    last = m.index + m[0].length;
+  }
+  return out + esc(code.slice(last));
+}
+
+function formatFloatTail(s) {
+  return esc(s.slice(0, -1)) + `<span class="tail">${esc(s.slice(-1))}</span>`;
+}
+
+function setup(tl) {
+  if (!window.REAL) throw new Error("out/real.js is missing: verify.ts writes it");
+  R = window.REAL;
+  TL = tl; SHORT = tl.short; RUST = SHORT.rust;
+
+  $("hook").querySelector(".small").textContent = SHORT.hook.small;
+  $("hook").querySelector(".big").innerHTML = SHORT.hook.big.map(esc).join("<br>");
+  $("hook").querySelector(".rest").innerHTML =
+    `<span class="bad">f64 (IEEE 754)</span>  vs  <span class="good">i64 cents</span>`;
+
+  $("bg").src = tl.background;
+  for (const who of ["barry", "sharon"]) $("a-" + who).style.backgroundImage = `url("${up(SHORT.cast[who].sprite)}")`;
+  $("closeup").style.backgroundImage = `url("${up(SHORT.cast.barry.face)}")`;
+  $("end").querySelector(".barry").style.backgroundImage = `url("${up(SHORT.cast.barry.face)}")`;
+
+  $("jscode").innerHTML = highlightJs(SHORT.js.lines);
+  $("js-num").innerHTML = formatFloatTail(R.jsOut[0]);
+  $("js-bool").textContent = R.jsOut[1];
+  $("footer-tag").textContent = `REAL NODE ${R.nodeVersion} · REAL ${R.rustcVersion.toUpperCase()}`;
+
+  $("hex-sum").innerHTML = `${esc(R.sumHex.slice(0, -1))}<span class="ulp-bad">${esc(R.sumHex.slice(-1))}</span>`;
+  $("hex-tgt").innerHTML = `${esc(R.targetHex.slice(0, -1))}<span class="ulp-ok">${esc(R.targetHex.slice(-1))}</span>`;
+
+  $("end").querySelector(".eyebrow span").textContent = SHORT.endCard.eyebrow || "ONE-MINUTE CODING LESSONS";
+  $("end").querySelector(".name").innerHTML = SHORT.endCard.name.map(esc).join("<br>");
+  $("end").querySelector(".tag").textContent = tl.tagline;
+  $("end").querySelector(".url span").textContent = tl.url;
+  $("end").querySelector(".sub").textContent = SHORT.endCard.sub || "";
+
+  const linesEl = $("lines");
+  const totalLines = RUST.programs.float.lines.length + 2;
+  for (let i = 0; i < totalLines; i++) {
+    const g = document.createElement("div");
+    g.className = "gut"; g.style.top = PAD_TOP + i * LH + "px"; g.textContent = i + 1;
+    linesEl.appendChild(g);
+    const bar = document.createElement("div");
+    bar.className = "bar"; bar.id = "bar" + i; bar.style.top = PAD_TOP + i * LH + "px";
+    linesEl.appendChild(bar);
+    const ln = document.createElement("div");
+    ln.className = "ln" + (i === 0 || i === totalLines - 1 ? " dim" : "");
+    ln.id = "ln" + i; ln.style.top = PAD_TOP + i * LH + "px";
+    linesEl.appendChild(ln);
+  }
+
+  return document.fonts.ready.then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
+}
+
+function stateAt(at) {
+  const s = {
+    jsRunAt: null, rustRevealAt: null, runFloatAt: null, interruptAt: null, diagAt: null,
+    pointIdx: null, bitPulseAt: null, closedAt: null, applyCentsAt: null, runCentsAt: null,
+    cutaway: "restaurant", cutawayAt: -1, freezeAt: null
+  };
+  for (const a of TL.actions) {
+    if (a.t > at) break;
+    if (a.kind === "jsRun") s.jsRunAt = a.t;
+    if (a.kind === "rustReveal") s.rustRevealAt = a.t;
+    if (a.kind === "runFloat") s.runFloatAt = a.t;
+    if (a.kind === "interrupt") { s.interruptAt = a.t; s.diagAt = a.t + 0.95; }
+    if (a.kind === "point") s.pointIdx = a.idx;
+    if (a.kind === "bitPulse") s.bitPulseAt = a.t;
+    if (a.kind === "cutaway") { s.cutaway = a.scene; s.cutawayAt = a.t; }
+    if (a.kind === "close") s.closedAt = a.t;
+    if (a.kind === "applyCents") s.applyCentsAt = a.t;
+    if (a.kind === "runCents") s.runCentsAt = a.t;
+    if (a.kind === "freeze") s.freezeAt = a.t;
+  }
+  return s;
+}
+
+function drawPadAndOut(s, at) {
+  const isCents = s.applyCentsAt !== null;
+  const prog = isCents ? RUST.programs.cents : RUST.programs.float;
+  const allLines = [RUST.head, ...prog.lines, RUST.tail];
+
+  const pill = $("pad-pill");
+  if (isCents) {
+    $("pad-title").textContent = "SHARON'S FIX · WHOLE CENTS (i64)";
+    pill.textContent = "i64 CENTS";
+    pill.className = "pill good";
+  } else if (s.runFloatAt !== null) {
+    $("pad-title").textContent = "BARRY'S RUST REWRITE (f64)";
+    pill.textContent = "STILL IEEE 754";
+    pill.className = "pill bad";
+  } else {
+    $("pad-title").textContent = "BARRY'S RUST REWRITE";
+    pill.textContent = "bill.rs";
+    pill.className = "pill";
+  }
+
+  const revK = s.rustRevealAt !== null ? ease((at - s.rustRevealAt) / 0.5) : 0;
+  allLines.forEach((text, i) => {
+    const el = $("ln" + i);
+    const bar = $("bar" + i);
+    const isEdge = i === 0 || i === allLines.length - 1;
+    el.innerHTML = isEdge ? esc(text) : highlightRust(text);
+    el.dataset.text = text;
+    if (s.rustRevealAt === null) {
+      el.style.opacity = isEdge ? 0.6 : 0;
+    } else {
+      const thresh = isEdge ? 0 : (i / allLines.length) * 0.65;
+      el.style.opacity = clamp((revK - thresh) / 0.35);
+    }
+    if (isCents && !isEdge) bar.style.background = "rgba(90, 212, 105, .24)";
+    else if (!isCents && s.runFloatAt !== null && i === 3) bar.style.background = "rgba(219, 61, 51, .22)";
+    else bar.style.background = "transparent";
+  });
+
+  const valEl = $("out-val");
+  const boolEl = $("out-bool");
+  if (s.runCentsAt !== null) {
+    $("out-mode").textContent = "i64 integer math · exact";
+    valEl.className = "good";
+    valEl.textContent = R.centsOut[0];
+    boolEl.className = "good";
+    boolEl.textContent = R.centsOut[1];
+  } else if (s.runFloatAt !== null) {
+    $("out-mode").textContent = "f64 float math · +1 ULP drift";
+    valEl.className = "";
+    valEl.innerHTML = formatFloatTail(R.floatOut[0]);
+    boolEl.className = "bad";
+    boolEl.textContent = R.floatOut[1];
+  } else {
+    $("out-mode").textContent = "rustc --edition 2021";
+    valEl.className = "";
+    valEl.textContent = "—";
+    boolEl.className = "";
+    boolEl.textContent = "READY";
+  }
+}
+
+function drawDiag(s, at) {
+  const open = s.diagAt !== null && at >= s.diagAt && (s.closedAt === null || at < s.closedAt + 0.25);
+  let a = 0;
+  if (open) a = s.closedAt !== null ? 1 - clamp((at - s.closedAt) / 0.25) : ease((at - s.diagAt) / 0.22);
+  const el = $("diag");
+  el.style.opacity = a;
+  el.style.transform = `translateY(${(1 - a) * 32}px) scale(${0.97 + 0.03 * a})`;
+  $("dc0").classList.toggle("hot", s.pointIdx === 0);
+  $("dc1").classList.toggle("hot", s.pointIdx === 1);
+  const pulse = s.bitPulseAt !== null && at >= s.bitPulseAt && Math.floor((at - s.bitPulseAt) * 5) % 2 === 0;
+  $("bitbox").classList.toggle("pulse", pulse);
+}
+
+function place(who, x, frame, facing) {
+  const el = $("a-" + who);
+  el.style.left = x - 77 + "px";
+  el.style.top = FLOOR - 308 + "px";
+  el.style.backgroundPosition = `${-frame * 154}px 0`;
+  el.style.transform = facing < 0 ? "scaleX(-1)" : "none";
+}
+
+function drawStrip(s, at, beat, talking) {
+  const frozen = s.freezeAt !== null && at >= s.freezeAt;
+  const t = frozen ? s.freezeAt : at;
+  const speaker = beat ? beat.who : null;
+  const mood = beat ? (SHORT.beats[TL.beats.indexOf(beat)].mood || "talk") : "talk";
+  const flap = Math.floor(t * 6) % 2 === 0;
+
+  let bfr = 0;
+  if (frozen || (speaker === "barry" && mood === "squint")) bfr = 4;
+  else if (speaker === "barry" && talking) bfr = flap ? 3 : 0;
+  else if (s.interruptAt !== null && t - s.interruptAt < 0.6) bfr = 5;
+  place("barry", SPOTS.barry, bfr, 1);
+
+  let sx = OFF.sharon, sfr = 0;
+  if (s.interruptAt !== null) {
+    const k = ease((t - s.interruptAt) / 0.28);
+    sx = OFF.sharon + (SPOTS.sharon - OFF.sharon) * k;
+    sfr = speaker === "sharon" && talking ? (mood === "yell" ? (flap ? 5 : 3) : (flap ? 3 : 0)) : (t - s.interruptAt < 0.8 ? 5 : 0);
+  }
+  place("sharon", sx, sfr, -1);
+
+  const sep = s.runFloatAt !== null ? (s.closedAt === null ? clamp((t - s.runFloatAt) / 0.2) : 1 - clamp((t - s.closedAt) / 0.3)) : 0;
+  $("sepia").style.opacity = sep * 0.65;
+
+  const ieeeOn = s.cutaway === "ieee";
+  const ieeeK = ieeeOn ? ease((at - s.cutawayAt) / 0.22) : 0;
+  const ieeeEl = $("cut-ieee");
+  ieeeEl.style.opacity = ieeeK;
+  $("amb-ieee").style.opacity = ieeeK;
+  if (ieeeOn) {
+    const z = 1 + 0.08 * clamp((at - s.cutawayAt) / 10.0);
+    ieeeEl.querySelector("img").style.transform = `scale(${z})`;
+    const pulse = 0.25 + 0.38 * (0.5 + 0.5 * Math.sin((at - s.cutawayAt) * 11));
+    ieeeEl.querySelector(".alarm").style.opacity = pulse;
+  }
+
+  const centsOn = s.cutaway === "cents";
+  const centsK = centsOn ? ease((at - s.cutawayAt) / 0.2) : 0;
+  const centsEl = $("cut-cents");
+  centsEl.style.opacity = centsK;
+  $("amb-cents").style.opacity = centsK;
+  if (centsOn) {
+    const z = 1 + 0.09 * clamp((t - s.cutawayAt) / 3.5);
+    centsEl.querySelector("img").style.transform = `scale(${z})`;
+  }
+
+  const fz = s.freezeAt !== null && at >= s.freezeAt ? ease((at - s.freezeAt) / 0.18) : 0;
+  $("world").style.transform = `scale(${1 + 0.12 * fz})`;
+  const cu = $("closeup");
+  cu.style.opacity = fz;
+  cu.style.backgroundPosition = `${-2 * 290}px 0`;
+  cu.style.transform = `translateX(${(1 - fz) * -60}px)`;
+}
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+  const s = stateAt(at);
+
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= at) beat = b;
+  let sentence = beat.sentences[0];
+  for (const x of beat.sentences) if (x.start <= at) sentence = x;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  const talking = at >= beat.start && at < beat.end;
+  const frozen = s.freezeAt !== null && at >= s.freezeAt;
+
+  const jsK = s.jsRunAt !== null ? ease((at - s.jsRunAt) / 0.3) : 0;
+  $("jsout").style.opacity = jsK;
+  $("jsout").style.transform = `translateY(${(1 - jsK) * 8}px)`;
+
+  drawStrip(s, at, beat, talking && !frozen);
+  drawPadAndOut(s, at);
+  drawDiag(s, at);
+
+  const endA = TL.actions.find((a) => a.kind === "end");
+  const isEnd = !!(endA && t >= endA.t && !looping);
+  const whoEl = $("sub-who");
+  whoEl.textContent = beat.who === "barry" ? "BARRY" : "SHARON";
+  whoEl.className = beat.who;
+  $("sub-words").innerHTML = sentence.words.map((w, i) =>
+    `<span class="w ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${esc(w.text)}</span>`).join(" ");
+  $("subs").style.opacity = isEnd ? 0 : 1;
+  $("scrim").style.opacity = isEnd ? 0 : 1;
+
+  $("flash").style.opacity = s.interruptAt !== null ? 0.55 * (1 - clamp((at - s.interruptAt) / 0.28)) : 0;
+
+  const st = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 1.5) stamp = a;
+  if (stamp) {
+    const p = at - stamp.t;
+    const sc = p < 0.1 ? 1.85 - 0.85 * (p / 0.1) : 1;
+    st.textContent = (stamp.ok ? "✓ " : "✗ ") + stamp.text;
+    st.className = stamp.ok ? "ok" : "bad";
+    st.style.opacity = p > 1.25 ? 1 - (p - 1.25) / 0.25 : 1;
+    st.style.transform = `translate(-50%, -50%) rotate(${stamp.ok ? -4 : 4}deg) scale(${sc})`;
+  } else st.style.opacity = 0;
+
+  $("freeze").style.opacity = frozen ? 1 : 0;
+
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.3) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  if (endA && t >= endA.t && !looping) {
+    const pop = ease((t - endA.t - 0.15) / 0.28);
+    $("end").querySelector(".cta-row").style.transform = `scale(${0.86 + 0.14 * pop})`;
+  }
+
+  // Overflow guard: ensure no code line breaks out of its container.
+  if (e < 0.5) {
+    for (const el of document.querySelectorAll(".ln")) {
+      if (el.dataset.text && el.scrollWidth > el.clientWidth + 2) {
+        throw new Error(`Pad line overflow at t=${at.toFixed(2)}: ${el.dataset.text}`);
+      }
+    }
+  }
+
+  // Truth check for stamps: backed by real rustc outputs in out/real.js.
+  const exactMatch = s.runCentsAt !== null
+    ? (R.centsOut[0] === "$0.30" && R.centsOut[1] === "true")
+    : (s.runFloatAt !== null ? (R.floatOut[1] === "true") : null);
+
+  return {
+    mode: s.runCentsAt !== null ? "cents" : (s.runFloatAt !== null ? "float" : "idle"),
+    exactMatch
+  };
+}
+</script>
+</body>
+</html>
