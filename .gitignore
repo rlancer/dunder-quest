@@ -29,9 +29,10 @@ node_modules/
 deploy/.cloudflare/
 .playwright-mcp/
 
-# Local agent tooling, except the preview server config
+# Local agent tooling, except the preview server and shared MCP settings
 .claude/*
 !.claude/launch.json
+!.claude/settings.json
 .grok/
 
 # YouTube Shorts renders (content/shorts/README.md)
