@@ -110,18 +110,18 @@ BLACK = (0, 0, 0)
 
 CUE = "cue_shell"
 BEAT = 0.5
-## Cue time of the sparse opening, and of the band's entry.
-CUE_SPARSE = 1.99
-CUE_BAND = 9.99
-## Trailer time the band comes in: the sparse bars, one and a half times.
+## Cue time of the sparse opening, and of the band's entry (120 BPM, beats at 0.05 + k/2).
+CUE_SPARSE = 0.05
+CUE_BAND = 8.05
+## Trailer time the band comes in: the sparse bars, one and a half times (lead = 4.0 s).
 BAND = 12.0
 ## Where the cue's tag has rung out, in cue time.
-CUE_END = 63.3
-## Trailer times of the cue's landmarks.
-STOP = 44.5      # the band is gone (its last chord dies by 45)
-BUILD = 52.5     # a quiet build starts
-BACK = 56.5      # the full band again
-LAST_HIT = 61.5
+CUE_END = 64.15
+## Trailer times of the cue's landmarks (cue time + 3.95 s).
+STOP = 44.0      # the band is gone (last hit at 44.0, ticks from 44.5)
+BUILD = 52.0     # a quiet build starts
+BACK = 60.0      # the full band again
+LAST_HIT = 64.0
 ## How long the end card runs, with the tag and the last word under it.
 END_HOLD = 9.0
 
@@ -357,21 +357,21 @@ def edit() -> list[Shot]:
     # The pipe, then a couple of banners on the beat, up to the stop.
     write = mark("s3", "write 3b")
     sent = mark("s3", "sent 3b")
-    length = bar(21.75) - bar(20)
-    add(bar(20), bar(21.75), cap="s3", src=write + 10, speed=(sent + 40 - write - 10) / (length * FPS), label="the pipe")
+    length = bar(21.5) - bar(20)
+    add(bar(20), bar(21.5), cap="s3", src=write + 10, speed=(sent + 40 - write - 10) / (length * FPS), label="the pipe")
     for k, (cap, ticket) in enumerate(RUN):
-        at = bar(21.75) + k * BEAT
+        at = bar(21.5) + k * BEAT
         add(at, at + BEAT, cap=cap, src=mark(cap, f"sent {ticket}") + 30, label=f"sent {ticket}",
             fx=[flash_fx(at, 3, 0.45)])
     # The cue stops dead. The ticket machine doesn't.
-    add(STOP, bar(24.25), cap="s5", src=said("s5", "The machine!") - 2, label="the machine",
+    add(STOP, bar(24), cap="s5", src=said("s5", "The machine!") - 2, label="the machine",
         fx=[shake_fx(STOP + 0.1, 2.5, 0.6)])
-    add(bar(24.25), BUILD, cap="s5", src=said("s5", "Twelve tickets") - 2, label="twelve tickets")
+    add(bar(24), BUILD, cap="s5", src=said("s5", "Twelve tickets") - 2, label="twelve tickets")
     # The critic's question, through the build.
-    add(BUILD, bar(27.25), cap="s5", src=said("s5", "One question, Chef") - 2, label="one question")
+    add(BUILD, bar(28.25), cap="s5", src=said("s5", "One question, Chef") - 2, label="one question")
     # Her ticket, held on the empty line until the first chip.
     brief = mark("s5", "brief 5d") + 4
-    add(bar(27.25), BACK, cap="s5", src=brief, speed=(mark("s5", "write 5d") + 4 - brief) / ((BACK - bar(27.25)) * FPS),
+    add(bar(28.25), BACK, cap="s5", src=brief, speed=(mark("s5", "write 5d") + 4 - brief) / ((BACK - bar(28.25)) * FPS),
         label="the critic's ticket")
     # The five-command line on the band's return.
     write = mark("s5", "write 5d")
@@ -449,7 +449,7 @@ def voices() -> list[Line]:
              "called beef.", tight=0.15),
         Line(bar(19.5) + 0.25, "chef", "Yes, Shell."),
         Line(STOP + 0.15, "awk", "The machine! The to-go machine! It won't stop printing!"),
-        Line(bar(24.25) + 0.15, "shell", "Twelve tickets and climbing. Don't read them, Chef. Build a line.", tight=0.15),
+        Line(bar(24) + 0.15, "shell", "Twelve tickets and climbing. Don't read them, Chef. Build a line.", tight=0.15),
         Line(BUILD + 0.6, "root", "One question, Chef, and I'll have the answer on one line.", tight=0.15),
         Line(LAST_HIT + 0.9, "root", "Fries. Five stations, not one raised voice, and the answer is fries.", tight=0.2),
         Line(LAST_HIT + 7.0, "awk", "...Yes, Shell."),
@@ -527,7 +527,7 @@ def cues() -> list[tuple[Path, float, float]]:
         (AUDIO / "bell.wav", LAST_HIT + 6.6, 0.4),
     ]
     for k in range(len(RUN)):
-        out.append((GAME_AUDIO / "win.wav", bar(21.75) + k * BEAT, 0.5))
+        out.append((GAME_AUDIO / "win.wav", bar(21.5) + k * BEAT, 0.5))
     return out
 
 

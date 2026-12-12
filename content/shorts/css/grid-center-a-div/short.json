@@ -11,6 +11,7 @@
     "video": "vWdi4rjFjX8",
     "published": "2026-12-09"
   },
+  "numbers": {"on": "2026-12-11", "views": 52},
   "lesson": [
     {"label": "With flexbox", "code": [".barn {", "  display: flex;", "  justify-content: center;", "  align-items: center;", "}"]},
     {"label": "With grid", "code": [".barn {", "  display: grid;", "  place-items: center;", "}"]}
