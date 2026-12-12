@@ -129,10 +129,10 @@ Next 5 once Top 10 are done (`11–15`, 3–7 views each): `prince-commit-amend`
 
 Every Short's `out/<short>.mp4` (1080×1920 vertical, 30 fps H.264/AAC, -14 LUFS, 38–55 s) is already sized for LinkedIn, TikTok, Instagram Reels, X, and Bluesky — with the bottom 330 px and right 140 px kept clear of key visuals so platform overlays don't cover code or captions.
 
-To re-render any Short locally (generating fresh `out/<short>.mp4` and `out/<short>.srt`):
+To re-render any Short locally (generating fresh `out/<short>.mp4` and `out/<short>.srt`; Playwright is installed with Bun, see [Making one](../../content/shorts/README.md#making-one)):
 
 ```sh
-NODE_PATH=$(npm root -g) bun content/shorts/render.ts <short>
+bun content/shorts/render.ts <short>
 ```
 
 ### Cadence & routing rule

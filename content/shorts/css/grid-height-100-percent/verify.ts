@@ -15,7 +15,7 @@
 //   with the min-height: 120px, and no height on the bookcase, makes it 120px
 //   (align-items computes to normal, which stretches), and with the height:
 //   100% left on, it stays at 36px, so the 100% has to go.
-// Run with NODE_PATH=$(npm root -g) bun content/shorts/<topic>/<short>/verify.ts (render.ts does).
+// Run with bun content/shorts/<topic>/<short>/verify.ts (render.ts does).
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium } from "playwright";

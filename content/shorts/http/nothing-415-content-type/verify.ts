@@ -36,7 +36,7 @@
  * must send and get what its lines say; the lesson's lines must be what came
  * back.
  *
- *     NODE_PATH=$(npm root -g) bun content/shorts/http/nothing-415-content-type/verify.ts      (from the repo root)
+ *     bun content/shorts/http/nothing-415-content-type/verify.ts      (from the repo root)
  */
 
 import { readFileSync } from "node:fs";

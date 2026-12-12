@@ -25,7 +25,7 @@ export const SHORTS = join(ROOT, "content", "shorts");
 export function shortFolders(): { topic: string; name: string }[] {
   const all: { topic: string; name: string }[] = [];
   for (const topic of readdirSync(SHORTS)) {
-    if (!statSync(join(SHORTS, topic)).isDirectory()) continue;
+    if (topic === "node_modules" || !statSync(join(SHORTS, topic)).isDirectory()) continue;
     for (const name of readdirSync(join(SHORTS, topic))) all.push({ topic, name });
   }
   return all.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));

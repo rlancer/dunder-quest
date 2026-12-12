@@ -17,7 +17,7 @@ The admin area at `dunderquest.com/admin`: anonymous play stats from the game, t
 - `cf deploy` made those databases by name, so their ids aren't in `wrangler.jsonc`, only the placeholders `SOCIAL_DB_ID` and `SOCIAL_DB_DEV_ID`. CI's "Deploy stats" step looks the ids up with `wrangler d1 list --json`, swaps them in and builds again before `wrangler deploy`. So the API token needs to be able to list D1 databases (D1: Edit covers it).
 - Tiles for new items, this week, open bugs and the average rating; New / Done / Spam / All tabs; game and kind filters; and on each card the context (the level the player was up to), the page, the player (linked to their public profile), the browser, a Reply link when they left an email, and Mark done / Spam. The nav shows how many are new on the live site.
 - Spam older than 30 days is deleted whenever the page loads. A database with no `feedback` table yet (a fresh local one) shows a note instead.
-- Locally, the placeholders are empty local databases. To try the page with data, make the table in one (`npx wrangler d1 execute dunderquest-social --local --command "..."`, with the `feedback` and `players` schema from `deploy/src/db.ts`).
+- Locally, the placeholders are empty local databases. To try the page with data, make the table in one (`bunx wrangler d1 execute dunderquest-social --local --command "..."`, with the `feedback` and `players` schema from `deploy/src/db.ts`).
 
 ## Dunder Club
 
@@ -61,7 +61,7 @@ To send real events from the game to it, run Godot with `EMBER_TELEMETRY_URL=htt
 
 ## One-time setup
 
-1. **Create the database.** Run `npx wrangler d1 create ember-trail-stats` and paste the printed `database_id` into `wrangler.jsonc`. CI skips the stats deploy until this is done.
+1. **Create the database.** Run `bunx wrangler d1 create ember-trail-stats` and paste the printed `database_id` into `wrangler.jsonc`. CI skips the stats deploy until this is done.
 2. **Check the API token.** The `CLOUDFLARE_API_TOKEN` secret used by CI needs **D1: Edit** on top of the Workers permissions it already has.
 3. **Turn on Zero Trust** in the Cloudflare dashboard and pick a team name. That gives you a team domain such as `yourteam.cloudflareaccess.com`. The free plan covers up to 50 users.
 4. **Add a login method** under Zero Trust → Settings → Authentication:

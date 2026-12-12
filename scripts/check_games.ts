@@ -118,7 +118,8 @@ export function check(): string[] {
   }
 
   const shorts = "content/shorts";
-  for (const topic of readdirSync(join(ROOT, shorts), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)) {
+  // node_modules/ is Playwright, installed with Bun for the renderer (content/shorts/package.json).
+  for (const topic of readdirSync(join(ROOT, shorts), { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== "node_modules").map((d) => d.name)) {
     if (!isTopic(topic)) { say(topic, `${shorts}/${topic}/ isn't a topic in content/topics.json`); continue; }
     for (const name of readdirSync(join(ROOT, shorts, topic))) {
       const where = `${shorts}/${topic}/${name}`;

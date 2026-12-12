@@ -2,7 +2,7 @@
 // content/shorts/<topic>/<short>/short.json (the script), content/shorts/<topic>/<short>/page.html (one frame,
 // drawn by its render(t)) and the clips content/shorts/voice.py made.
 //
-//   NODE_PATH=$(npm root -g) bun content/shorts/render.ts grid-center-a-div
+//   bun content/shorts/render.ts grid-center-a-div
 //   ... --stills          a contact sheet, one frame per beat and one per stamp, and no video
 //   ... --at 3.2 10       just those frames, as PNGs
 //   ... --audio-only      mix the sound again onto the last render's picture
@@ -33,8 +33,9 @@
 // reaches the page too, as timeline.short. Effects are <sfx>/<name>.wav (or
 // .ogg), or the file a Short's "sfxFiles" maps the name to.
 //
-// Needs ffmpeg, and Playwright with its Chromium (NODE_PATH finds the global
-// install in a cloud session). Writes content/shorts/<topic>/<short>/out/
+// Needs ffmpeg, and Playwright with its Chromium, installed with Bun: once,
+// `bun install && bunx --bun playwright install chromium` in content/shorts/.
+// Writes content/shorts/<topic>/<short>/out/
 // (git-ignored), including out/<short>.srt from the computed caption timeline.
 
 import { spawn, spawnSync } from "node:child_process";

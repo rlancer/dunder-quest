@@ -24,7 +24,7 @@
 // Short's scale) to out/site_<n>.png and writes the numbers to out/real.js,
 // which page.html loads: the Short shows these pictures, and its stamps check
 // these numbers, so what's on screen is what real Chrome did.
-// Run with NODE_PATH=$(npm root -g) bun content/shorts/<topic>/<short>/verify.ts (render.ts does).
+// Run with bun content/shorts/<topic>/<short>/verify.ts (render.ts does).
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";

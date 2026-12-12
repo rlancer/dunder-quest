@@ -176,7 +176,7 @@ jobs:
       # by site/build.ts with Bun.build; this fails the build on a type error.
       - name: Type-check the site's browser code
         working-directory: site
-        run: bun install --frozen-lockfile && bun run typecheck
+        run: bun install --frozen-lockfile && bun --bun run typecheck
 
       # The playgrounds on the topic pages (content/try/*.json): every example
       # run in the real tool, node, RegExp, Chrome, the page's own SQLite
@@ -205,6 +205,9 @@ jobs:
         env:
           EXPORT_CACHE: ${{ github.workspace }}/build/export-cache
 
+      # Installed and run with Bun, no npm. `cf` and `wrangler` run without
+      # --bun, on the runner's Node: Wrangler refuses to load
+      # cloudflare.config.ts under Bun (docs/decisions/build-and-ci.md).
       - name: Install the deploy CLI
         working-directory: deploy
         run: bun install --frozen-lockfile
@@ -223,7 +226,7 @@ jobs:
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         working-directory: deploy
         run: |
-          npx --no-install cf deploy --mode dev --message "PR #$PR at ${HEAD_SHA::7}"
+          bunx --no-install cf deploy --mode dev --message "PR #$PR at ${HEAD_SHA::7}"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -259,7 +262,7 @@ jobs:
       - name: Check the build
         if: github.event_name == 'pull_request'
         working-directory: deploy
-        run: npx --no-install cf deploy --mode ${{ github.base_ref == 'main' && 'production' || 'dev' }} --dry-run
+        run: bunx --no-install cf deploy --mode ${{ github.base_ref == 'main' && 'production' || 'dev' }} --dry-run
 
       # A push deploys only once every game's check has passed. They run
       # beside this job (the check jobs above), so by now they're usually done.
@@ -272,7 +275,7 @@ jobs:
       - name: Deploy dev
         if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
         working-directory: deploy
-        run: npx --no-install cf deploy --mode dev
+        run: bunx --no-install cf deploy --mode dev
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -280,7 +283,7 @@ jobs:
       - name: Deploy production
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         working-directory: deploy
-        run: npx --no-install cf deploy --mode production
+        run: bunx --no-install cf deploy --mode production
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -315,7 +318,7 @@ jobs:
 
       - name: Check the stats app
         working-directory: stats
-        run: bun run typecheck && bun run build
+        run: bun --bun run typecheck && bun --bun run build
 
       - name: Publish desktop downloads
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -342,12 +345,12 @@ jobs:
             echo "::notice::Stats not deployed: set database_id in stats/wrangler.jsonc (see stats/README.md)."
             exit 0
           fi
-          npx --no-install wrangler d1 migrations apply ember-trail-stats --remote
+          bunx --no-install wrangler d1 migrations apply ember-trail-stats --remote
           # The Feedback page reads the site Worker's social databases, which
           # `cf deploy` made by name, so their ids aren't in wrangler.jsonc.
           # Look them up, put them in place of the placeholders, and build
           # again: the Vite plugin bakes the config into dist at build time.
-          dbs=$(npx --no-install wrangler d1 list --json)
+          dbs=$(bunx --no-install wrangler d1 list --json)
           live=$(jq -r '.[] | select(.name == "dunderquest-social") | .uuid' <<<"$dbs")
           dev=$(jq -r '.[] | select(.name == "dunderquest-social-dev") | .uuid' <<<"$dbs")
           if [ -z "$live" ] || [ -z "$dev" ]; then
@@ -355,8 +358,8 @@ jobs:
             exit 1
           fi
           sed -i "s/\"SOCIAL_DB_ID\"/\"$live\"/; s/\"SOCIAL_DB_DEV_ID\"/\"$dev\"/" wrangler.jsonc
-          bun run build
-          npx --no-install wrangler deploy
+          bun --bun run build
+          bunx --no-install wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

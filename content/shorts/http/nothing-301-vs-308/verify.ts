@@ -35,7 +35,7 @@
  * through all three fetches, and the description's two lines and the
  * lesson's lines must be what came back.
  *
- *     NODE_PATH=$(npm root -g) bun content/shorts/http/nothing-301-vs-308/verify.ts      (from the repo root)
+ *     bun content/shorts/http/nothing-301-vs-308/verify.ts      (from the repo root)
  */
 
 import { readFileSync } from "node:fs";

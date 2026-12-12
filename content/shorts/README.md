@@ -48,12 +48,13 @@ The first queue (one per game) was all made on 10 December 2026, the second, thi
 
 ## Making one
 
-Run from the repo root. Python is plain `python3` in a cloud session (or `mise exec -- python`); the renderer runs on Bun with Playwright's Chromium, which a cloud session has installed globally (hence `NODE_PATH`).
+Run from the repo root. Python is plain `python3` in a cloud session (or `mise exec -- python`); the renderer runs on Bun with Playwright and its Chromium, installed once with Bun (no Node or npm needed).
 
 ```sh
+(cd content/shorts && bun install && bunx --bun playwright install chromium)          # once: Playwright, pinned in content/shorts/package.json, and its Chromium
 python3 content/shorts/voice.py grid-center-a-div                                       # the voices -> content/shorts/<topic>/<short>/voice/ (OpenRouter, key in .env)
-NODE_PATH=$(npm root -g) bun content/shorts/render.ts grid-center-a-div --stills        # check: a contact sheet, a frame at the end of every line
-NODE_PATH=$(npm root -g) bun content/shorts/render.ts grid-center-a-div                 # -> content/shorts/<topic>/<short>/out/<short>.mp4 (about two minutes)
+bun content/shorts/render.ts grid-center-a-div --stills        # check: a contact sheet, a frame at the end of every line
+bun content/shorts/render.ts grid-center-a-div                 # -> content/shorts/<topic>/<short>/out/<short>.mp4 (about two minutes)
 ```
 
 `--at 3.2 11.9` renders just those frames; `--audio-only` mixes the sound again onto the last render's picture.

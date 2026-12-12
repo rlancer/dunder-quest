@@ -6,7 +6,7 @@
 //   first, and with it on, align-items: flex-start changes nothing; with
 //   flex-wrap: nowrap, align-content: flex-start changes nothing at all, and
 //   align-items: flex-start puts the items at the top.
-// Run with NODE_PATH=$(npm root -g) bun content/shorts/<topic>/<short>/verify.ts (render.ts does).
+// Run with bun content/shorts/<topic>/<short>/verify.ts (render.ts does).
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium } from "playwright";
