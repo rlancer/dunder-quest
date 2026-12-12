@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: We rewrote JS in Rust... why is JS faster?!</title>
+<style>
+  @font-face { font-family: "Franklin"; src: url("../../../../games/curb/assets/fonts/LibreFranklin.ttf"); font-weight: 100 900; }
+  :root {
+    --yellow: #fad41c; --ink: #121014; --paper: #f7f0db; --pad: #fcf29e; --pad-rule: #8cb3db; --pad-margin: #e05c57; --pad-ink: #1b2048;
+    --red: #db3d33; --red-light: #ff8278; --pool: #64c2e6; --green: #5ad469; --amber: #ffb852;
+    --kw: #8f298f; --str: #166b27; --num: #b8520f; --call: #184ea8; --mac: #b8331f;
+    --mono: "DejaVu Sans Mono", "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0a0d; }
+  body { position: relative; font-family: "Franklin", sans-serif; color: var(--paper); }
+  .layer { position: absolute; inset: 0; }
+
+  /* Full-bleed 9:16 ambient backdrop (pre-blurred in art/amb_*.jpg for fast crisp rendering). */
+  #ambient { position: absolute; inset: 0; overflow: hidden; background: #0b0a0d; }
+  .amb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  #amb-office { opacity: 1; }
+  #amb-wash { position: absolute; inset: 0;
+              background: linear-gradient(180deg,
+                rgba(0,0,0,0.92) 0%,
+                rgba(0,0,0,0.88) 17%,
+                rgba(10,8,12,0.28) 24%,
+                rgba(10,8,12,0.42) 82%,
+                rgba(6,5,8,0.86) 100%); }
+
+  /* Top title card: bold black-to-transparent Curb header, visible from frame 0. */
+  #hook { position: absolute; left: 0; right: 0; top: 0; height: 338px; text-align: center; }
+  #hook .small { position: absolute; left: 36px; right: 36px; top: 26px; font-weight: 800; font-size: 34px; letter-spacing: 6px; color: #fff; }
+  #hook .big { position: absolute; left: 24px; right: 24px; top: 72px; font-weight: 900; font-size: 98px; line-height: 94px; color: var(--yellow); letter-spacing: -1px;
+               text-shadow: 0 6px 0 rgba(0,0,0,.8); }
+  #hook .rest { position: absolute; left: 36px; right: 36px; top: 274px; font-family: var(--mono); font-weight: 700; font-size: 28px; color: #f7f0db; }
+  #hook .rest .bad { color: var(--red-light); }
+  #hook .rest .good { color: var(--green); }
+
+  /* Cinematic 558px scene strip. */
+  #strip { position: absolute; left: 32px; top: 346px; width: 1016px; height: 558px; overflow: hidden;
+           border: 4px solid #000; box-shadow: 0 12px 28px rgba(0, 0, 0, .65); background: #1c1614; }
+  #world { position: absolute; inset: 0; transform-origin: 340px 410px; }
+  #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 68%; }
+  .actor { position: absolute; width: 154px; height: 308px; background-repeat: no-repeat; background-size: 924px 308px; image-rendering: pixelated; }
+  #sepia { position: absolute; inset: 0; background: rgba(199, 158, 107, .35); mix-blend-mode: multiply; opacity: 0; }
+  #place { position: absolute; left: 14px; top: 14px; padding: 6px 14px; background: rgba(0, 0, 0, .78); border: 2px solid var(--yellow);
+           font-weight: 800; font-size: 22px; letter-spacing: 2px; color: var(--yellow); text-transform: uppercase; }
+
+  /* Generated art cutaways inside #strip. */
+  .cut { position: absolute; inset: 0; opacity: 0; overflow: hidden; background: #0e0c10; }
+  .cut img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: center center; }
+  #cut-snail img { object-position: center 42%; }
+  #cut-snail .alarm { position: absolute; inset: 0; box-shadow: inset 0 0 110px rgba(219, 61, 51, .85); opacity: 0; }
+  #cut-snail .badge { position: absolute; left: 16px; top: 14px; padding: 6px 16px; background: var(--red); color: #fff;
+                      font-family: var(--mono); font-weight: 700; font-size: 24px; border: 3px solid #000; }
+  #cut-rocket img { object-position: center 50%; }
+  #cut-rocket .badge { position: absolute; right: 126px; top: 16px; padding: 8px 18px; background: var(--green); color: #000;
+                       font-family: var(--mono); font-weight: 700; font-size: 26px; border: 4px solid #000; box-shadow: 0 6px 0 rgba(0,0,0,.6); }
+  #closeup { position: absolute; left: 26px; top: 34px; width: 290px; height: 290px; border: 6px solid var(--yellow);
+             box-shadow: 0 12px 0 rgba(0, 0, 0, .6); background-size: 1160px 290px; image-rendering: pixelated; opacity: 0; }
+
+  /* Sleek floating word-by-word captions across the lower edge of #strip. */
+  #scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 180px;
+           background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.72) 45%, rgba(0,0,0,.94) 100%); pointer-events: none; }
+  #subs { position: absolute; left: 22px; right: 120px; bottom: 16px; text-align: center; pointer-events: none; }
+  #sub-who { display: inline-block; margin-bottom: 6px; padding: 2px 12px; font-weight: 900; font-size: 18px; letter-spacing: 2px;
+             text-transform: uppercase; border-radius: 4px; border: 2px solid #000; }
+  #sub-who.barry { background: var(--yellow); color: #000; }
+  #sub-who.sharon { background: var(--red); color: #fff; }
+  #sub-words { font-weight: 900; font-size: 44px; line-height: 50px; color: #fff;
+               -webkit-text-stroke: 8px #000; paint-order: stroke fill;
+               text-shadow: 0 4px 10px rgba(0,0,0,.9); }
+  #sub-words .w.now { color: var(--yellow); }
+  #sub-words .w.later { visibility: hidden; }
+
+  /* Expanded code & benchmark stage (y=922 to y=1646, clear of YouTube buttons & mobile bottom overlay). */
+  .panel { position: absolute; border: 4px solid #000; box-shadow: 0 12px 24px rgba(0, 0, 0, .6); overflow: hidden; }
+  .head { height: 42px; line-height: 42px; padding: 0 16px; font-weight: 800; font-size: 22px; letter-spacing: 1.5px;
+          display: flex; justify-content: space-between; align-items: center; }
+
+  /* JavaScript panel. */
+  #jscard { left: 32px; top: 922px; width: 912px; height: 214px; background: rgba(20, 26, 40, .97); }
+  #jscard .head { background: #2c3550; color: var(--yellow); }
+  #jscard .pill { background: #e6b800; color: #000; padding: 2px 12px; font-family: var(--mono); font-size: 20px; font-weight: 700; letter-spacing: 0; border-radius: 4px; }
+  #jsbody { position: relative; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  #jscode { font-family: var(--mono); font-size: 22px; line-height: 29px; color: #eef4ff; white-space: pre; }
+  #jsout { text-align: right; opacity: 0; transform: translateY(6px); min-width: 170px; padding: 10px 14px;
+           background: rgba(10, 14, 22, .85); border: 3px solid var(--amber); border-radius: 6px; }
+  #jsout .out-lbl { font-family: "Franklin", sans-serif; font-size: 16px; font-weight: 900; letter-spacing: 2px; color: var(--amber); }
+  #jsout .out-val { font-family: var(--mono); font-size: 38px; font-weight: 700; color: #fff; line-height: 44px; }
+  #jsout .out-sum { font-family: var(--mono); font-size: 16px; color: #9be894; }
+  .js-kw { color: #c792ea; } .js-fn { color: #7ac6ff; } .js-num { color: #ffb852; }
+
+  /* Barry's yellow legal pad for Rust + live compile command strip. */
+  #pad { left: 32px; top: 1148px; width: 912px; height: 300px; background: var(--pad); }
+  #pad .head { background: #000; color: var(--yellow); }
+  #pad .head .cmd { font-family: var(--mono); font-weight: 700; font-size: 21px; letter-spacing: 0; padding: 2px 12px; border-radius: 4px;
+                    background: #2b262f; color: var(--paper); }
+  #pad .head .cmd.dbg { background: var(--red); color: #fff; }
+  #pad .head .cmd.rel { background: #1c8539; color: #fff; }
+  #lines { position: absolute; left: 0; top: 42px; right: 0; bottom: 0;
+           background-image: repeating-linear-gradient(180deg, transparent 0 30px, var(--pad-rule) 30px 31px); background-position: 0 8px; }
+  #margin { position: absolute; left: 62px; top: 0; bottom: 0; width: 3px; background: var(--pad-margin); }
+  .gut { position: absolute; left: 0; width: 50px; text-align: right; font-family: var(--mono); font-size: 21px; line-height: 31px; color: #637c9e; font-weight: 700; }
+  .ln { position: absolute; left: 76px; right: 14px; height: 31px; font-family: var(--mono); font-size: 24px; font-weight: 700; line-height: 31px; color: var(--pad-ink); white-space: pre; }
+  .ln.dim { color: #7e785c; }
+  .tok-kw { color: var(--kw); } .tok-str { color: var(--str); } .tok-num { color: var(--num); } .tok-call { color: var(--call); } .tok-mac { color: var(--mac); }
+  #flag-pill { position: absolute; right: 16px; bottom: 14px; padding: 8px 18px; font-family: var(--mono); font-weight: 700; font-size: 24px;
+               border: 4px solid #000; box-shadow: 0 6px 0 rgba(0,0,0,.45); opacity: 0; transform: scale(0.9); }
+  #flag-pill.dbg { background: var(--red); color: #fff; }
+  #flag-pill.rel { background: #1c8539; color: #fff; }
+
+  /* Live Benchmark Race Bars panel (real Node vs real rustc debug vs real rustc -O). */
+  #bench { left: 32px; top: 1460px; width: 912px; height: 186px; background: rgba(14, 12, 18, .97); }
+  #bench .head { height: 38px; line-height: 38px; font-size: 20px; background: #1d1a24; color: #d8d2e6; }
+  #bench .head .sub { font-family: var(--mono); font-size: 18px; color: #8fe89a; letter-spacing: 0; }
+  #brows { padding: 10px 16px 8px; display: flex; flex-direction: column; gap: 10px; }
+  .brow { display: flex; align-items: center; gap: 12px; height: 36px; opacity: 0.28; }
+  .brow.on { opacity: 1; }
+  .blbl { width: 176px; font-family: var(--mono); font-size: 20px; font-weight: 700; color: #f7f0db; white-space: nowrap; }
+  .btrack { flex: 1; height: 30px; background: #221e2b; border: 2px solid #3c354c; position: relative; overflow: hidden; }
+  .bfill { height: 100%; width: 0%; }
+  #fill-js { background: linear-gradient(90deg, #e0a526, #fad41c); }
+  #fill-dbg { background: linear-gradient(90deg, #c22b23, #ff5d52); }
+  #fill-rel { background: linear-gradient(90deg, #22a84a, #63ed79); }
+  .bval { width: 268px; text-align: right; font-family: var(--mono); font-size: 20px; font-weight: 700; white-space: nowrap; }
+  #val-js { color: var(--yellow); }
+  #val-dbg { color: var(--red-light); }
+  #val-rel { color: var(--green); }
+
+  /* Sharon's Debug Mode Breakdown Overlay (covers full code stage y=922..1646). */
+  #diag { left: 32px; top: 922px; width: 912px; height: 724px; background: #0e090c; border-color: var(--red); opacity: 0; }
+  #diag .head { height: 48px; line-height: 48px; font-size: 24px; background: var(--red); color: #fff; }
+  #dlist { padding: 16px 20px 10px; display: flex; flex-direction: column; gap: 12px; }
+  .ditem { background: #19121a; border: 3px solid #3c2a3a; border-left: 8px solid #5a3c55; padding: 14px 18px; }
+  .ditem.hot { background: #2a131a; border-color: var(--yellow); border-left-color: var(--yellow); box-shadow: 0 0 22px rgba(250, 212, 28, .22); }
+  .dtop { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .dtitle { font-weight: 900; font-size: 26px; letter-spacing: 1px; color: #fff; }
+  .ditem.hot .dtitle { color: var(--yellow); }
+  .dflag { font-family: var(--mono); font-size: 21px; font-weight: 700; padding: 3px 12px; background: #361419; color: var(--red-light); border: 2px solid var(--red); }
+  .ddet { font-size: 23px; font-weight: 600; color: #dcd4e8; line-height: 30px; }
+
+  /* Debug vs Release comparison cards inside #diag. */
+  #flagbox { position: absolute; left: 20px; right: 20px; bottom: 20px; height: 220px; display: flex; gap: 16px; }
+  .fcard { flex: 1; padding: 16px 18px; border: 4px solid; display: flex; flex-direction: column; justify-content: space-between; }
+  .fcard.bad { background: #251014; border-color: var(--red); }
+  .fcard.good { background: #102416; border-color: var(--green); }
+  .fcard.pulse { box-shadow: 0 0 32px rgba(90, 212, 105, .85); transform: scale(1.02); }
+  .ftag { font-weight: 900; font-size: 22px; letter-spacing: 2px; }
+  .fcard.bad .ftag { color: var(--red-light); }
+  .fcard.good .ftag { color: var(--green); }
+  .fcmd { font-family: var(--mono); font-size: 23px; font-weight: 700; color: #fff; background: rgba(0,0,0,.45); padding: 8px 12px; border-radius: 4px; }
+  .fsub { font-family: var(--mono); font-size: 20px; color: #d5cee3; }
+  .fstat { font-family: var(--mono); font-size: 25px; font-weight: 700; white-space: nowrap; }
+  .fcard.bad .fstat { color: var(--red-light); }
+  .fcard.good .fstat { color: var(--yellow); }
+
+  /* Decorative brand strip in the bottom safe zone. */
+  #footer { position: absolute; left: 32px; width: 912px; top: 1680px; padding: 16px 24px;
+            background: rgba(0, 0, 0, .58); border: 2px solid rgba(250, 212, 28, .35); border-radius: 10px;
+            display: flex; justify-content: space-between; align-items: center; }
+  #footer .f-brand { font-weight: 900; font-size: 24px; letter-spacing: 3px; color: var(--yellow); }
+  #footer .f-tag { font-family: var(--mono); font-weight: 700; font-size: 20px; color: rgba(247, 240, 219, .82); }
+
+  #flash { background: #fff; opacity: 0; pointer-events: none; }
+
+  /* Stamps sit cleanly above Barry & Sharon's heads in #strip, clear of captions and code. */
+  #stamp { position: absolute; left: 488px; top: 458px; font-weight: 900; font-size: 62px; padding: 8px 26px 10px; background: #000;
+           border: 8px solid; white-space: nowrap; transform-origin: 50% 50%; opacity: 0; letter-spacing: 1px; }
+  #stamp.ok { color: var(--yellow); border-color: var(--yellow); }
+  #stamp.bad { color: #fff; border-color: var(--red); background: var(--red); }
+
+  #freeze { opacity: 0; background: rgba(242, 230, 204, .12); box-shadow: inset 0 0 0 26px rgba(0, 0, 0, .28), inset 0 0 160px rgba(60, 30, 0, .45); pointer-events: none; }
+
+  /* Full-bleed Dunder Quest learning-hub + Like & Subscribe end card. */
+  #end { opacity: 0; background: #08070a; text-align: center; overflow: hidden; }
+  #end .end-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.65; }
+  #end .end-vig { position: absolute; inset: 0; background: radial-gradient(circle at 50% 42%, rgba(0,0,0,.25) 0%, rgba(0,0,0,.88) 82%); }
+  #end .eyebrow { position: absolute; left: 0; right: 0; top: 220px; }
+  #end .eyebrow span { display: inline-block; padding: 8px 24px; border: 3px solid var(--yellow); background: rgba(0,0,0,.6); color: var(--yellow);
+                       font-weight: 900; font-size: 28px; letter-spacing: 4px; }
+  #end .name { position: absolute; left: 0; right: 0; top: 312px; font-weight: 900; font-size: 164px; line-height: 154px; color: var(--yellow); letter-spacing: -2px;
+               text-shadow: 0 10px 0 rgba(0,0,0,.75); }
+  #end .rule { position: absolute; left: 220px; right: 220px; top: 650px; height: 6px; background: var(--yellow); }
+  #end .tag { position: absolute; left: 90px; right: 90px; top: 698px; font-weight: 700; font-size: 48px; line-height: 60px; color: #fff; }
+  #end .cta-row { position: absolute; left: 0; right: 0; top: 854px; display: flex; justify-content: center; gap: 28px; }
+  #end .cta-btn { display: inline-flex; align-items: center; gap: 16px; padding: 20px 38px; border-radius: 14px; font-weight: 900; font-size: 44px; letter-spacing: 1px; border: 4px solid #000; box-shadow: 0 8px 0 rgba(0,0,0,.6); }
+  #end .cta-like { background: #fff; color: #000; }
+  #end .cta-sub { background: #e62117; color: #fff; }
+  #end .cta-btn svg { width: 44px; height: 44px; flex-shrink: 0; }
+  #end .url { position: absolute; left: 0; right: 0; top: 1034px; }
+  #end .url span { display: inline-block; font-weight: 900; font-size: 64px; color: #000; background: var(--yellow); padding: 14px 44px 18px; border-radius: 8px;
+                   box-shadow: 0 10px 0 rgba(0,0,0,.6); }
+  #end .sub { position: absolute; left: 80px; right: 80px; top: 1184px; font-weight: 600; font-size: 32px; line-height: 44px; color: #ded8eb; }
+  #end .barry { position: absolute; left: 410px; top: 1300px; width: 260px; height: 260px; background-size: 1040px 260px; image-rendering: pixelated;
+                background-position: -520px 0; border: 5px solid var(--yellow); box-shadow: 0 12px 24px rgba(0,0,0,.7); }
+</style>
+</head>
+<body>
+  <div id="ambient">
+    <img id="amb-office" class="amb-img" src="art/amb_office.jpg" alt="">
+    <img id="amb-snail" class="amb-img" src="art/amb_snail.jpg" alt="">
+    <img id="amb-rocket" class="amb-img" src="art/amb_rocket.jpg" alt="">
+    <div id="amb-wash"></div>
+  </div>
+
+  <div id="hook"><div class="small"></div><div class="big"></div><div class="rest"></div></div>
+
+  <div id="strip">
+    <div id="world">
+      <img id="bg" alt="">
+      <div id="a-barry" class="actor"></div>
+      <div id="a-sharon" class="actor"></div>
+      <div id="sepia"></div>
+    </div>
+    <div id="place">Westside Studio</div>
+
+    <div id="cut-snail" class="cut">
+      <img src="art/snail_rust.jpg" alt="">
+      <div class="alarm"></div>
+      <div class="badge">DEBUG BUILD · OPT-LEVEL 0</div>
+    </div>
+
+    <div id="cut-rocket" class="cut">
+      <img src="art/rocket_rust.jpg" alt="">
+      <div class="badge" id="rocket-badge">RELEASE · -O</div>
+    </div>
+
+    <div id="closeup"></div>
+    <div id="scrim"></div>
+    <div id="subs"><div id="sub-who"></div><div id="sub-words"></div></div>
+  </div>
+
+  <div id="jscard" class="panel">
+    <div class="head"><span>JAVASCRIPT ORIGINAL · 50M ADDS</span><span class="pill">node bench.js</span></div>
+    <div id="jsbody">
+      <div id="jscode"></div>
+      <div id="jsout">
+        <div class="out-lbl">NODE.JS</div>
+        <div class="out-val" id="js-ms"></div>
+        <div class="out-sum" id="js-sum"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pad" class="panel">
+    <div class="head"><span id="pad-title">BARRY'S RUST REWRITE</span><span class="cmd" id="pad-cmd">$ rustc bench.rs</span></div>
+    <div id="lines"><div id="margin"></div></div>
+    <div id="flag-pill"></div>
+  </div>
+
+  <div id="bench" class="panel">
+    <div class="head"><span>REAL BENCHMARK · MEDIAN OF 5 RUNS</span><span class="sub" id="bench-out">sum = 150000000</span></div>
+    <div id="brows">
+      <div class="brow" id="row-js">
+        <div class="blbl">node bench.js</div>
+        <div class="btrack"><div class="bfill" id="fill-js"></div></div>
+        <div class="bval" id="val-js">—</div>
+      </div>
+      <div class="brow" id="row-dbg">
+        <div class="blbl">rustc (debug)</div>
+        <div class="btrack"><div class="bfill" id="fill-dbg"></div></div>
+        <div class="bval" id="val-dbg">—</div>
+      </div>
+      <div class="brow" id="row-rel">
+        <div class="blbl">rustc -O</div>
+        <div class="btrack"><div class="bfill" id="fill-rel"></div></div>
+        <div class="bval" id="val-rel">—</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="diag" class="panel">
+    <div class="head"><span>SHARON, FOR RUSTC</span><span>WHY DEBUG IS SLOW</span></div>
+    <div id="dlist"></div>
+    <div id="flagbox">
+      <div class="fcard bad" id="card-dbg">
+        <div class="ftag">DEFAULT · DEBUG MODE</div>
+        <div class="fcmd">$ rustc bench.rs</div>
+        <div class="fsub">or: cargo run</div>
+        <div class="fstat" id="card-dbg-ms"></div>
+      </div>
+      <div class="fcard good" id="card-rel">
+        <div class="ftag">OPTIMIZED · RELEASE</div>
+        <div class="fcmd">$ rustc -O bench.rs</div>
+        <div class="fsub">or: cargo run --release</div>
+        <div class="fstat" id="card-rel-ms"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer">
+    <span class="f-brand">DUNDER QUEST</span>
+    <span class="f-tag" id="footer-tag">REAL NODE · REAL RUSTC</span>
+  </div>
+
+  <div id="stamp"></div>
+  <div id="flash" class="layer"></div>
+  <div id="freeze" class="layer"></div>
+
+  <div id="end" class="layer">
+    <img class="end-bg" src="art/amb_office.jpg" alt="">
+    <div class="end-vig"></div>
+    <div class="eyebrow"><span></span></div>
+    <div class="name"></div>
+    <div class="rule"></div>
+    <div class="tag"></div>
+    <div class="cta-row">
+      <div class="cta-btn cta-like">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h4V9H2v11zm20-10c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L13.17 1 7.59 6.59C7.22 6.95 7 7.45 7 8v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-1z"/></svg>
+        <span>LIKE</span>
+      </div>
+      <div class="cta-btn cta-sub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+        <span>SUBSCRIBE</span>
+      </div>
+    </div>
+    <div class="url"><span></span></div>
+    <div class="sub"></div>
+    <div class="barry"></div>
+  </div>
+
+<script src="out/real.js"></script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LOOP = 0.4;
+const LH = 31;
+const PAD_TOP = 8;
+const FLOOR = 528;
+const SPOTS = { barry: 340, sharon: 650 };
+const OFF = { sharon: 1160 };
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const up = (p) => "../../../../" + p;
+
+let TL = null, RUST = null, SHORT = null, R = null;
+
+function highlightJs(lines) {
+  return lines.map((line) => {
+    const re = /(\b(?:const|let|for)\b)|(\b(?:Array|console|log|fill)\b)|(\b\d[\d_]*\b)/g;
+    let out = "", last = 0, m;
+    while ((m = re.exec(line))) {
+      out += esc(line.slice(last, m.index));
+      const cls = m[1] ? "js-kw" : m[2] ? "js-fn" : "js-num";
+      out += `<span class="${cls}">${esc(m[0])}</span>`;
+      last = m.index + m[0].length;
+    }
+    return out + esc(line.slice(last));
+  }).join("\n");
+}
+
+function highlightRust(code) {
+  const re = /("(?:[^"\\]|\\.)*")|(\b(?:let|mut|fn|for|in)\b)|(\b\w+!)|(\b\d[\d_]*(?:u64)?\b)/g;
+  let out = "", last = 0, m;
+  while ((m = re.exec(code))) {
+    out += esc(code.slice(last, m.index));
+    const cls = m[1] ? "str" : m[2] ? "kw" : m[3] ? "mac" : "num";
+    out += `<span class="tok-${cls}">${esc(m[0])}</span>`;
+    last = m.index + m[0].length;
+  }
+  return out + esc(code.slice(last));
+}
+
+function setup(tl) {
+  if (!window.REAL) throw new Error("out/real.js is missing: verify.ts writes it");
+  R = window.REAL;
+  TL = tl; SHORT = tl.short; RUST = SHORT.rust;
+
+  $("hook").querySelector(".small").textContent = SHORT.hook.small;
+  $("hook").querySelector(".big").innerHTML = SHORT.hook.big.map(esc).join("<br>");
+  $("hook").querySelector(".rest").innerHTML =
+    `<span class="bad">rustc bench.rs</span>  vs  <span class="good">rustc -O</span>  (--release)`;
+
+  $("bg").src = tl.background;
+  for (const who of ["barry", "sharon"]) $("a-" + who).style.backgroundImage = `url("${up(SHORT.cast[who].sprite)}")`;
+  $("closeup").style.backgroundImage = `url("${up(SHORT.cast.barry.face)}")`;
+  $("end").querySelector(".barry").style.backgroundImage = `url("${up(SHORT.cast.barry.face)}")`;
+
+  $("jscode").innerHTML = highlightJs(SHORT.js.lines);
+  $("js-ms").textContent = `${R.nodeMs} ms`;
+  $("js-sum").textContent = `sum = ${R.stdout}`;
+  $("bench-out").textContent = `sum = ${R.stdout} (both)`;
+  $("footer-tag").textContent = `REAL NODE ${R.nodeVersion} · REAL ${R.rustcVersion.toUpperCase()}`;
+  $("rocket-badge").textContent = `${R.releaseVsDebugRatio}x FASTER · -O`;
+  $("card-dbg-ms").textContent = `${R.rustDebugMs} ms · ${R.debugSlowerRatio}x SLOWER`;
+  $("card-rel-ms").textContent = `opt-level = 3 · FAST!`;
+
+  $("end").querySelector(".eyebrow span").textContent = SHORT.endCard.eyebrow || "ONE-MINUTE CODING LESSONS";
+  $("end").querySelector(".name").innerHTML = SHORT.endCard.name.map(esc).join("<br>");
+  $("end").querySelector(".tag").textContent = tl.tagline;
+  $("end").querySelector(".url span").textContent = tl.url;
+  $("end").querySelector(".sub").textContent = SHORT.endCard.sub || "";
+
+  const allRust = [RUST.head, ...RUST.lines, RUST.tail];
+  const linesEl = $("lines");
+  allRust.forEach((text, i) => {
+    const g = document.createElement("div");
+    g.className = "gut"; g.style.top = PAD_TOP + i * LH + "px"; g.textContent = i + 1;
+    linesEl.appendChild(g);
+    const ln = document.createElement("div");
+    ln.className = "ln" + (i === 0 || i === allRust.length - 1 ? " dim" : "");
+    ln.id = "ln" + i;
+    ln.style.top = PAD_TOP + i * LH + "px";
+    ln.innerHTML = (i === 0 || i === allRust.length - 1) ? esc(text) : highlightRust(text);
+    ln.dataset.text = text;
+    linesEl.appendChild(ln);
+  });
+
+  $("dlist").innerHTML = SHORT.debugChecks.map((item, i) => `
+    <div class="ditem" id="di${i}">
+      <div class="dtop"><span class="dtitle">${esc(item.title)}</span><span class="dflag">${esc(item.flag)}</span></div>
+      <div class="ddet">${esc(item.detail)}</div>
+    </div>
+  `).join("");
+
+  return document.fonts.ready.then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
+}
+
+function stateAt(at) {
+  const s = {
+    jsRunAt: null, rustRevealAt: null, debugRunAt: null, interruptAt: null, diagAt: null,
+    pointIdx: null, flagPulseAt: null, closedAt: null, releaseFlagAt: null, releaseRunAt: null,
+    cutaway: "office", cutawayAt: -1, freezeAt: null
+  };
+  for (const a of TL.actions) {
+    if (a.t > at) break;
+    if (a.kind === "jsRun") s.jsRunAt = a.t;
+    if (a.kind === "rustReveal") s.rustRevealAt = a.t;
+    if (a.kind === "runDebug") s.debugRunAt = a.t;
+    if (a.kind === "interrupt") { s.interruptAt = a.t; s.diagAt = a.t + 0.95; }
+    if (a.kind === "point") s.pointIdx = a.idx;
+    if (a.kind === "flagPulse") s.flagPulseAt = a.t;
+    if (a.kind === "cutaway") { s.cutaway = a.scene; s.cutawayAt = a.t; }
+    if (a.kind === "close") s.closedAt = a.t;
+    if (a.kind === "releaseFlag") s.releaseFlagAt = a.t;
+    if (a.kind === "runRelease") s.releaseRunAt = a.t;
+    if (a.kind === "freeze") s.freezeAt = a.t;
+  }
+  return s;
+}
+
+function drawPadAndBench(s, at) {
+  const revK = s.rustRevealAt !== null ? ease((at - s.rustRevealAt) / 0.5) : 0;
+  const allLen = RUST.lines.length + 2;
+  for (let i = 0; i < allLen; i++) {
+    const el = $("ln" + i);
+    const thresh = i === 0 || i === allLen - 1 ? 0 : (i / allLen) * 0.7;
+    el.style.opacity = s.rustRevealAt !== null ? clamp((revK - thresh) / 0.3) : (i === 0 || i === allLen - 1 ? 0.65 : 0);
+  }
+
+  const cmdEl = $("pad-cmd");
+  const pill = $("flag-pill");
+  if (s.releaseFlagAt !== null) {
+    $("pad-title").textContent = "SAME RUST CODE · RELEASE MODE";
+    cmdEl.textContent = "$ rustc -O bench.rs";
+    cmdEl.className = "cmd rel";
+    const pk = ease((at - s.releaseFlagAt) / 0.25);
+    pill.textContent = "cargo run --release";
+    pill.className = "rel";
+    pill.style.opacity = pk;
+    pill.style.transform = `scale(${0.88 + 0.12 * pk})`;
+  } else if (s.debugRunAt !== null) {
+    $("pad-title").textContent = "BARRY'S RUST REWRITE (DEBUG)";
+    cmdEl.textContent = "$ rustc bench.rs";
+    cmdEl.className = "cmd dbg";
+    const pk = ease((at - s.debugRunAt) / 0.25);
+    pill.textContent = "DEBUG · NO -O";
+    pill.className = "dbg";
+    pill.style.opacity = pk;
+    pill.style.transform = `scale(${0.88 + 0.12 * pk})`;
+  } else {
+    $("pad-title").textContent = "BARRY'S RUST REWRITE";
+    cmdEl.textContent = "bench.rs";
+    cmdEl.className = "cmd";
+    pill.style.opacity = 0;
+  }
+
+  // Proportional real benchmark race bars (scaled to real rustDebugMs = 96% width).
+  const maxMs = Math.max(R.rustDebugMs, R.nodeMs, R.rustReleaseMs);
+  const pct = (ms) => Math.max(2.5, (ms / maxMs) * 96);
+
+  // Row 1: Node.js
+  const jsOn = s.jsRunAt !== null;
+  $("row-js").classList.toggle("on", jsOn);
+  const jsK = jsOn ? ease((at - s.jsRunAt) / 0.45) : 0;
+  $("fill-js").style.width = (pct(R.nodeMs) * jsK).toFixed(1) + "%";
+  $("val-js").textContent = jsOn ? `${Math.round(R.nodeMs * jsK)} ms` : "—";
+
+  // Row 2: Rust Debug
+  const dbgOn = s.debugRunAt !== null;
+  $("row-dbg").classList.toggle("on", dbgOn);
+  const dbgK = dbgOn ? ease((at - s.debugRunAt) / 0.85) : 0;
+  $("fill-dbg").style.width = (pct(R.rustDebugMs) * dbgK).toFixed(1) + "%";
+  $("val-dbg").textContent = dbgOn
+    ? (dbgK > 0.95 ? `${R.rustDebugMs} ms · ${R.debugSlowerRatio}x SLOWER` : `${Math.round(R.rustDebugMs * dbgK)} ms`)
+    : "—";
+
+  // Row 3: Rust Release (-O)
+  const relOn = s.releaseRunAt !== null;
+  $("row-rel").classList.toggle("on", relOn);
+  const relK = relOn ? ease((at - s.releaseRunAt) / 0.22) : 0;
+  $("fill-rel").style.width = (pct(R.rustReleaseMs) * relK).toFixed(1) + "%";
+  $("val-rel").textContent = relOn
+    ? (relK > 0.9 ? `${R.rustReleaseMs} ms · ${R.releaseVsNodeRatio}x FASTER!` : `${Math.max(1, Math.round(R.rustReleaseMs * relK))} ms`)
+    : "—";
+}
+
+function drawDiag(s, at) {
+  const open = s.diagAt !== null && at >= s.diagAt && (s.closedAt === null || at < s.closedAt + 0.25);
+  let a = 0;
+  if (open) a = s.closedAt !== null ? 1 - clamp((at - s.closedAt) / 0.25) : ease((at - s.diagAt) / 0.22);
+  const el = $("diag");
+  el.style.opacity = a;
+  el.style.transform = `translateY(${(1 - a) * 32}px) scale(${0.97 + 0.03 * a})`;
+  for (let i = 0; i < SHORT.debugChecks.length; i++) {
+    const item = $("di" + i);
+    if (item) item.classList.toggle("hot", s.pointIdx === i);
+  }
+  const pulse = s.flagPulseAt !== null && at >= s.flagPulseAt && Math.floor((at - s.flagPulseAt) * 5) % 2 === 0;
+  $("card-rel").classList.toggle("pulse", pulse);
+}
+
+function place(who, x, frame, facing) {
+  const el = $("a-" + who);
+  el.style.left = x - 77 + "px";
+  el.style.top = FLOOR - 308 + "px";
+  el.style.backgroundPosition = `${-frame * 154}px 0`;
+  el.style.transform = facing < 0 ? "scaleX(-1)" : "none";
+}
+
+function drawStrip(s, at, beat, talking) {
+  const frozen = s.freezeAt !== null && at >= s.freezeAt;
+  const t = frozen ? s.freezeAt : at;
+  const speaker = beat ? beat.who : null;
+  const mood = beat ? (SHORT.beats[TL.beats.indexOf(beat)].mood || "talk") : "talk";
+  const flap = Math.floor(t * 6) % 2 === 0;
+
+  let bfr = 0;
+  if (frozen || (speaker === "barry" && mood === "squint")) bfr = 4;
+  else if (speaker === "barry" && talking) bfr = flap ? 3 : 0;
+  else if (s.interruptAt !== null && t - s.interruptAt < 0.6) bfr = 5;
+  place("barry", SPOTS.barry, bfr, 1);
+
+  let sx = OFF.sharon, sfr = 0;
+  if (s.interruptAt !== null) {
+    const k = ease((t - s.interruptAt) / 0.28);
+    sx = OFF.sharon + (SPOTS.sharon - OFF.sharon) * k;
+    sfr = speaker === "sharon" && talking ? (mood === "yell" ? (flap ? 5 : 3) : (flap ? 3 : 0)) : (t - s.interruptAt < 0.8 ? 5 : 0);
+  }
+  place("sharon", sx, sfr, -1);
+
+  const sep = s.debugRunAt !== null ? (s.closedAt === null ? clamp((t - s.debugRunAt) / 0.2) : 1 - clamp((t - s.closedAt) / 0.3)) : 0;
+  $("sepia").style.opacity = sep * 0.7;
+
+  const snailOn = s.cutaway === "snail";
+  const snailK = snailOn ? ease((at - s.cutawayAt) / 0.22) : 0;
+  const snailEl = $("cut-snail");
+  snailEl.style.opacity = snailK;
+  $("amb-snail").style.opacity = snailK;
+  if (snailOn) {
+    const z = 1 + 0.08 * clamp((at - s.cutawayAt) / 9.0);
+    snailEl.querySelector("img").style.transform = `scale(${z})`;
+    const pulse = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin((at - s.cutawayAt) * 10));
+    snailEl.querySelector(".alarm").style.opacity = pulse;
+  }
+
+  const rocketOn = s.cutaway === "rocket";
+  const rocketK = rocketOn ? ease((at - s.cutawayAt) / 0.2) : 0;
+  const rocketEl = $("cut-rocket");
+  rocketEl.style.opacity = rocketK;
+  $("amb-rocket").style.opacity = rocketK;
+  if (rocketOn) {
+    const z = 1 + 0.1 * clamp((t - s.cutawayAt) / 3.5);
+    rocketEl.querySelector("img").style.transform = `scale(${z})`;
+  }
+
+  const fz = s.freezeAt !== null && at >= s.freezeAt ? ease((at - s.freezeAt) / 0.18) : 0;
+  $("world").style.transform = `scale(${1 + 0.12 * fz})`;
+  const cu = $("closeup");
+  cu.style.opacity = fz;
+  cu.style.backgroundPosition = `${-2 * 290}px 0`;
+  cu.style.transform = `translateX(${(1 - fz) * -60}px)`;
+}
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+  const s = stateAt(at);
+
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= at) beat = b;
+  let sentence = beat.sentences[0];
+  for (const x of beat.sentences) if (x.start <= at) sentence = x;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  const talking = at >= beat.start && at < beat.end;
+  const frozen = s.freezeAt !== null && at >= s.freezeAt;
+
+  const jsK = s.jsRunAt !== null ? ease((at - s.jsRunAt) / 0.3) : 0;
+  $("jsout").style.opacity = jsK;
+  $("jsout").style.transform = `translateY(${(1 - jsK) * 8}px)`;
+
+  drawStrip(s, at, beat, talking && !frozen);
+  drawPadAndBench(s, at);
+  drawDiag(s, at);
+
+  const endA = TL.actions.find((a) => a.kind === "end");
+  const isEnd = !!(endA && t >= endA.t && !looping);
+  const whoEl = $("sub-who");
+  whoEl.textContent = beat.who === "barry" ? "BARRY" : "SHARON";
+  whoEl.className = beat.who;
+  $("sub-words").innerHTML = sentence.words.map((w, i) =>
+    `<span class="w ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${esc(w.text)}</span>`).join(" ");
+  $("subs").style.opacity = isEnd ? 0 : 1;
+  $("scrim").style.opacity = isEnd ? 0 : 1;
+
+  $("flash").style.opacity = s.interruptAt !== null ? 0.55 * (1 - clamp((at - s.interruptAt) / 0.28)) : 0;
+
+  const st = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 1.5) stamp = a;
+  if (stamp) {
+    const p = at - stamp.t;
+    const sc = p < 0.1 ? 1.85 - 0.85 * (p / 0.1) : 1;
+    st.textContent = (stamp.ok ? "✓ " : "✗ ") + stamp.text;
+    st.className = stamp.ok ? "ok" : "bad";
+    st.style.opacity = p > 1.25 ? 1 - (p - 1.25) / 0.25 : 1;
+    st.style.transform = `translate(-50%, -50%) rotate(${stamp.ok ? -4 : 4}deg) scale(${sc})`;
+  } else st.style.opacity = 0;
+
+  $("freeze").style.opacity = frozen ? 1 : 0;
+
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.3) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  if (endA && t >= endA.t && !looping) {
+    const pop = ease((t - endA.t - 0.15) / 0.28);
+    $("end").querySelector(".cta-row").style.transform = `scale(${0.86 + 0.14 * pop})`;
+  }
+
+  // Overflow guard: ensure no code line ever breaks out of its container.
+  if (e < 0.5) {
+    for (const el of document.querySelectorAll(".ln")) {
+      if (el.dataset.text && el.scrollWidth > el.clientWidth + 2) {
+        throw new Error(`Pad line overflow at t=${at.toFixed(2)}: ${el.dataset.text}`);
+      }
+    }
+  }
+
+  // Truth check for stamps: real measured timings from out/real.js.
+  const rustFaster = s.releaseRunAt !== null
+    ? (R.rustReleaseMs < R.nodeMs && R.rustReleaseMs < R.rustDebugMs)
+    : (s.debugRunAt !== null ? (R.rustDebugMs < R.nodeMs) : null);
+
+  return {
+    mode: s.releaseRunAt !== null ? "release" : (s.debugRunAt !== null ? "debug" : "none"),
+    nodeMs: R.nodeMs,
+    rustDebugMs: R.rustDebugMs,
+    rustReleaseMs: R.rustReleaseMs,
+    rustFaster
+  };
+}
+</script>
+</body>
+</html>
