@@ -1,0 +1,326 @@
+{
+  "title": "Rewrote JS in Rust to escape 0.1 + 0.2... still false?!",
+  "game": "curb",
+  "level": "beginner",
+  "url": "dunderquest.com",
+  "youtube": {
+    "title": "Rewrote JS in Rust to escape 0.1 + 0.2... still false?! #rust #js",
+    "description": "Barry rewrites billing from JavaScript to Rust to escape 0.1 + 0.2 === 0.3 being false — and Rust prints the exact same 0.30000000000000004 and false! Sharon explains IEEE 754 binary floating-point and fixes it by storing money as whole cents in i64.\n\nJavaScript (bill.js):\nconsole.log(0.1 + 0.2);\nconsole.log(0.1 + 0.2 === 0.3);\n// 0.30000000000000004\n// false\n\nRust f64 (still IEEE 754 — still false!):\nlet total = 0.1_f64 + 0.2_f64;\nprintln!(\"{total}\");\nprintln!(\"{}\", total == 0.3_f64);\n// 0.30000000000000004\n// false\n\nFix: store whole cents as i64:\nlet total: i64 = 10 + 20;\nprintln!(\"${}.{:02}\", total / 100, total % 100);\nprintln!(\"{}\", total == 30);\n// $0.30\n// true\n\nLike and subscribe for more 1-minute coding lessons! Try live playgrounds, quizzes, and interactive lessons free (no sign-up) at https://dunderquest.com/",
+    "tags": [
+      "rewrite it in rust",
+      "0.1 + 0.2",
+      "rust floating point",
+      "ieee 754",
+      "rust vs javascript",
+      "rust f64",
+      "rust money cents i64",
+      "why is 0.1 + 0.2 not 0.3",
+      "floating point bug",
+      "learn rust",
+      "rustlang",
+      "Curb Your Oxidation",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Curb Your Oxidation"
+    ],
+    "video": "nGLwjtOcPic",
+    "published": ""
+  },
+  "lesson": [
+    {
+      "label": "JavaScript (IEEE 754 float)",
+      "code": [
+        "console.log(0.1 + 0.2);        // 0.30000000000000004",
+        "console.log(0.1 + 0.2 === 0.3); // false"
+      ]
+    },
+    {
+      "label": "Rust f64 (same IEEE 754 float!)",
+      "code": [
+        "let total = 0.1_f64 + 0.2_f64;",
+        "println!(\"{total}\");             // 0.30000000000000004",
+        "println!(\"{}\", total == 0.3_f64); // false"
+      ]
+    },
+    {
+      "label": "Fix: store whole cents as i64",
+      "code": [
+        "let total: i64 = 10 + 20;",
+        "println!(\"${}.{:02}\", total / 100, total % 100); // $0.30",
+        "println!(\"{}\", total == 30);                     // true"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.18,
+  "tagline": "Learn real code, free in your browser.",
+  "background": "content/shorts/rust/curb-rewrite-float-math/art/restaurant_bg.jpg",
+  "endBackground": "games/curb/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/curb/assets/audio/music_title.ogg",
+    "gain_db": -22
+  },
+  "sfx": "games/curb/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/curb/assets/audio/bump.wav",
+    "type": "games/curb/assets/audio/bump.wav",
+    "move": "games/curb/assets/audio/bump.wav",
+    "applause": "games/curb/assets/audio/goal.wav",
+    "buzz": "games/curb/assets/audio/scratch.wav",
+    "sting": "games/curb/assets/audio/sting.wav",
+    "card": "games/curb/assets/audio/bump.wav",
+    "cut": "games/curb/assets/audio/break.wav"
+  },
+  "sfxGain": {
+    "type": -16,
+    "move": -12,
+    "stamp": -11,
+    "buzz": -6,
+    "applause": -9,
+    "sting": -6,
+    "card": -14,
+    "cut": -10
+  },
+  "hook": {
+    "small": "REWRITING JS IN RUST · EP. 4",
+    "big": [
+      "0.1 + 0.2 == 0.3",
+      "STILL FALSE?!"
+    ],
+    "rest": "f64 (IEEE 754)  vs  i64 cents"
+  },
+  "endCard": {
+    "eyebrow": "ONE-MINUTE CODING LESSONS",
+    "name": [
+      "DUNDER",
+      "QUEST"
+    ],
+    "sub": "Live playgrounds · quizzes · interactive lessons · no sign-up"
+  },
+  "js": {
+    "file": "bill.js",
+    "lines": [
+      "console.log(0.1 + 0.2);",
+      "console.log(0.1 + 0.2 === 0.3);"
+    ],
+    "stdout": [
+      "0.30000000000000004",
+      "false"
+    ]
+  },
+  "rust": {
+    "file": "bill.rs",
+    "head": "fn main() {",
+    "tail": "}",
+    "programs": {
+      "float": {
+        "lines": [
+          "  let total = 0.1_f64 + 0.2_f64;",
+          "  println!(\"{total}\");",
+          "  println!(\"{}\", total == 0.3_f64);"
+        ],
+        "stdout": [
+          "0.30000000000000004",
+          "false"
+        ]
+      },
+      "cents": {
+        "lines": [
+          "  let total: i64 = 10 + 20;",
+          "  println!(\"${}.{:02}\", total / 100, total % 100);",
+          "  println!(\"{}\", total == 30);"
+        ],
+        "stdout": [
+          "$0.30",
+          "true"
+        ]
+      }
+    }
+  },
+  "cast": {
+    "barry": {
+      "name": "Barry Danvers",
+      "sprite": "games/curb/assets/sprites/barry.png",
+      "face": "games/curb/assets/sprites/barry_face.png",
+      "voice": "eric"
+    },
+    "sharon": {
+      "name": "Sharon Greene",
+      "sprite": "games/curb/assets/sprites/sharon.png",
+      "face": "games/curb/assets/sprites/sharon_face.png",
+      "voice": "jessica"
+    }
+  },
+  "beats": [
+    {
+      "who": "barry",
+      "text": "Zero point one plus zero point two is false in JavaScript?! Garbage. I'm rewriting it in Rust.",
+      "say": "[smugly] Zero point one plus zero point two is false in JavaScript?! Garbage. I'm rewriting it... in Rust.",
+      "do": [
+        {
+          "at": 0.15,
+          "kind": "jsRun",
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "Same sum in Rust. Zero point one plus zero point two... wait. STILL FALSE?!",
+      "say": "[confident] Same sum in Rust. Zero point one plus zero point two... [confused] wait. STILL FALSE?!",
+      "do": [
+        {
+          "at": 0.15,
+          "kind": "rustReveal",
+          "sfx": "type"
+        },
+        {
+          "at": 1.45,
+          "kind": "runFloat",
+          "sfx": "move"
+        },
+        {
+          "at": "end+0.15",
+          "kind": "interrupt"
+        },
+        {
+          "at": "end+0.15",
+          "stamp": "STILL FALSE?!",
+          "ok": false,
+          "check": "exactMatch"
+        }
+      ],
+      "hold": 0.85
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "That's not a JavaScript bug, Barry! That's IEEE 754 binary math!",
+      "say": "[shouting] That's not a JavaScript bug, Barry! That's I-triple-E seven-five-four binary math!",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "cutaway",
+          "scene": "ieee",
+          "sfx": "cut"
+        },
+        {
+          "at": 0.25,
+          "kind": "point",
+          "idx": 0
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "I switched to a real systems language! Why is there a four at the end?!",
+      "say": "[indignant] I switched to a real systems language! Why is there a FOUR at the end?!",
+      "hold": 0.2
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "In binary, zero point one repeats forever! Both JS and Rust f64 have to round it!",
+      "say": "[exasperated] In binary, zero point one repeats forever! Both JS and Rust f-sixty-four have to round it!",
+      "do": [
+        {
+          "at": 0.15,
+          "kind": "point",
+          "idx": 1
+        }
+      ]
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "Add them up and the last bit drifts by one! Point three... four!",
+      "say": "[firmly] Add them up and the last bit drifts by one! Point three... four!",
+      "do": [
+        {
+          "at": 0.2,
+          "kind": "bitPulse"
+        }
+      ],
+      "hold": 0.2
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "So how do banks charge thirty cents without losing a trillionth of a penny?",
+      "say": "[slowly, deadpan] So how do banks charge thirty cents... without losing a trillionth of a penny?",
+      "do": [
+        {
+          "at": 0.0,
+          "kind": "cutaway",
+          "scene": "restaurant"
+        }
+      ],
+      "hold": 0.25
+    },
+    {
+      "who": "sharon",
+      "text": "Never use floats for money! Store cents as i64. Ten plus twenty is thirty — exact!",
+      "say": "[firmly, upbeat] Never use floats for money! Store cents as i-sixty-four. Ten plus twenty is thirty — exact!",
+      "do": [
+        {
+          "at": 0.0,
+          "kind": "close"
+        },
+        {
+          "at": 0.3,
+          "kind": "applyCents",
+          "sfx": "move"
+        },
+        {
+          "at": "end-0.45",
+          "kind": "runCents"
+        },
+        {
+          "at": "end+0.05",
+          "stamp": "EXACT $0.30",
+          "ok": true,
+          "check": "exactMatch",
+          "holds": true
+        }
+      ],
+      "hold": 0.85
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "I rewrote the whole app in Rust... just to add ten plus twenty.",
+      "say": "[squinting, deadpan] I rewrote the whole app in Rust... [beat] just to add ten plus twenty.",
+      "do": [
+        {
+          "at": 0.05,
+          "kind": "cutaway",
+          "scene": "cents",
+          "sfx": "cut"
+        },
+        {
+          "at": "end+0.05",
+          "kind": "freeze",
+          "sfx": "sting",
+          "sfxAt": 0.25
+        }
+      ],
+      "hold": 1.45
+    },
+    {
+      "who": "sharon",
+      "text": "Like and subscribe for more one-minute coding lessons. Learn free at dunderquest.com.",
+      "say": "[warmly, upbeat] Like and subscribe for more one-minute coding lessons! Learn free at dunderquest dot com.",
+      "do": [
+        {
+          "at": 0,
+          "end": true,
+          "sfx": "card"
+        }
+      ],
+      "hold": 0.75
+    }
+  ]
+}
