@@ -2,10 +2,10 @@
   "title": "Rewriting 2 lines of Python in Rust (E0277)",
   "game": "curb",
   "level": "beginner",
-  "url": "dunderquest.com/curb",
+  "url": "dunderquest.com/learn",
   "youtube": {
     "title": "Rewriting 2 lines of Python in Rust (E0277) #rust #python",
-    "description": "Everyone is rewriting everything in Rust — until they try word[0] on a UTF-8 string. Barry rewrites 2 lines of Python in Rust and hits E0277; Sharon explains why Rust refuses to slice a multi-byte character in half.\n\nPython (works, 7 chars):\nword = \"café\"\nprint(word[0])\n# c\n\nRust (rejected):\nlet word = \"café\";\nprintln!(\"{}\", word[0]);\nerror[E0277]: the type `str` cannot be indexed by `{integer}`\n\nFix (walk UTF-8 characters, 19 chars):\nlet word = \"café\";\nprintln!(\"{:?}\", word.chars().next());\n// Some('c')\n\nEvery plan in the game is real Rust, checked by the real rustc: learn Rust one petty dispute at a time at https://dunderquest.com/curb/ (free, in your browser, no sign-up).",
+    "description": "Everyone is rewriting everything in Rust — until they try word[0] on a UTF-8 string. Barry rewrites 2 lines of Python in Rust and hits E0277; Sharon explains why Rust refuses to slice a multi-byte character in half.\n\nPython (works, 7 chars):\nword = \"café\"\nprint(word[0])\n# c\n\nRust (rejected):\nlet word = \"café\";\nprintln!(\"{}\", word[0]);\nerror[E0277]: the type `str` cannot be indexed by `{integer}`\n\nFix (walk UTF-8 characters, 19 chars):\nlet word = \"café\";\nprintln!(\"{:?}\", word.chars().next());\n// Some('c')\n\nLike and subscribe for more 1-minute coding lessons! Try live playgrounds, quizzes, and interactive lessons free (no sign-up) at https://dunderquest.com/learn/",
     "tags": [
       "rewrite it in rust",
       "rust string indexing",
@@ -52,7 +52,7 @@
   ],
   "fps": 30,
   "tempo": 1.18,
-  "tagline": "Learn Rust, one petty dispute at a time. Free, in your browser.",
+  "tagline": "Learn real code, free in your browser.",
   "background": "content/shorts/rust/curb-rewrite-python-index/art/cafe_bg.jpg",
   "endBackground": "games/curb/assets/backgrounds/title.png",
   "music": {
@@ -89,11 +89,12 @@
     "rest": "error[E0277]: `str` cannot be indexed by `{integer}`"
   },
   "endCard": {
+    "eyebrow": "ONE-MINUTE CODING LESSONS",
     "name": [
-      "CURB YOUR",
-      "OXIDATION"
+      "DUNDER",
+      "QUEST"
     ],
-    "scenes": 10
+    "sub": "Live playgrounds · quizzes · interactive lessons · no sign-up"
   },
   "python": {
     "file": "menu.py",
@@ -326,7 +327,8 @@
     },
     {
       "who": "sharon",
-      "text": "Curb Your Oxidation. Ten scenes of real Rust. Free, in your browser.",
+      "text": "Like and subscribe for more one-minute coding lessons. Learn free at dunderquest.com.",
+      "say": "[warmly, upbeat] Like and subscribe for more one-minute coding lessons! Learn free at dunderquest dot com.",
       "do": [
         {
           "at": 0,

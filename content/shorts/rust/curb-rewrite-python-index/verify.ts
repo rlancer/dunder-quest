@@ -111,13 +111,10 @@ try {
     }
   }
   if (!descLines.includes(broken.diagnostic[0])) fail("description missing rustc error line");
-  if (!desc.includes("https://dunderquest.com/curb/")) fail("description missing game link");
+  if (!desc.includes("https://dunderquest.com/learn/")) fail("description missing learning hub link");
 
-  const scenes = JSON.parse(readFileSync("games/curb/data/scenes.json", "utf8")).scenes.length;
-  if (scenes !== short.endCard.scenes) fail(`game has ${scenes} scenes, endCard says ${short.endCard.scenes}`);
-  const last = short.beats.at(-1).text as string;
-  const words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
-  if (!last.toLowerCase().includes(`${words[scenes]} scenes`)) fail(`end card doesn't say ${words[scenes]} scenes: "${last}"`);
+  const last = (short.beats.at(-1).text as string).toLowerCase();
+  if (!last.includes("like") || !last.includes("subscribe")) fail(`end card doesn't ask to like & subscribe: "${short.beats.at(-1).text}"`);
 } finally {
   rmSync(work, { recursive: true, force: true });
 }
