@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -40,10 +41,11 @@ def short_folder(name: str) -> Path:
         raise SystemExit(f"no Short called {name} under content/shorts/<topic>/")
     return found[0]
 MODEL = "elevenlabs/eleven-v4"
+ELEVEN_MODEL = "eleven_v4"
 LOUDNESS = -16.0
 
 
-def api() -> tuple[str, str]:
+def load_env() -> dict[str, str]:
     values: dict[str, str] = {}
     env = REPO / ".env"
     if env.exists():
@@ -51,10 +53,35 @@ def api() -> tuple[str, str]:
             if "=" in line and not line.strip().startswith("#"):
                 name, _, value = line.partition("=")
                 values[name.strip()] = value.strip().strip("\"'")
-    key = values.get("OPENROUTER_API_KEY", "")
-    if not key:
-        raise SystemExit("OPENROUTER_API_KEY is missing from .env")
-    return values.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/"), key
+    for k in ("OPENROUTER_API_KEY", "OPENROUTER_BASE_URL", "ELEVEN_RAW_API_KEY", "ELEVENLABS_API_KEY"):
+        if not values.get(k) and os.environ.get(k):
+            values[k] = os.environ[k]
+    return values
+
+
+def api() -> tuple[str, str, str, dict[str, str]]:
+    """Return (provider, base_url, key, voice_map)."""
+    values = load_env()
+    or_key = values.get("OPENROUTER_API_KEY", "")
+    if or_key:
+        return "openrouter", values.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/"), or_key, {}
+    el_key = values.get("ELEVEN_RAW_API_KEY") or values.get("ELEVENLABS_API_KEY", "")
+    if not el_key:
+        raise SystemExit("OPENROUTER_API_KEY or ELEVEN_RAW_API_KEY/ELEVENLABS_API_KEY is missing from .env and environment")
+    req = urllib.request.Request("https://api.elevenlabs.io/v1/voices", headers={"xi-api-key": el_key})
+    voice_map: dict[str, str] = {}
+    try:
+        with urllib.request.urlopen(req, timeout=30) as response:
+            for v in json.loads(response.read().decode("utf-8")).get("voices", []):
+                vid = v.get("voice_id", "")
+                name = v.get("name", "")
+                if vid and name:
+                    voice_map[name.lower()] = vid
+                    voice_map[name.split(" - ")[0].strip().lower()] = vid
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", "replace").replace(el_key, "[REDACTED]")
+        raise RuntimeError(f"ElevenLabs voices HTTP {exc.code}: {detail[:300]}") from None
+    return "elevenlabs", "https://api.elevenlabs.io/v1", el_key, voice_map
 
 
 def spoken(beat: dict) -> str:
@@ -69,10 +96,24 @@ def clip_name(beat: dict) -> str:
     return f"{beat['who']}_{hashlib.md5((beat['who'] + '|' + said).encode('utf-8')).hexdigest()[:10]}"
 
 
-def speak(url: str, key: str, text: str, voice: str) -> bytes:
-    body = json.dumps({"model": MODEL, "input": text, "voice": voice, "response_format": "mp3"}).encode("utf-8")
-    request = urllib.request.Request(f"{url}/audio/speech", data=body, method="POST", headers={
-        "Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+def speak(provider: str, url: str, key: str, voice_map: dict[str, str], text: str, voice: str) -> bytes:
+    if provider == "elevenlabs":
+        vid = voice_map.get(voice.lower(), voice)
+        body = json.dumps({"text": text, "model_id": ELEVEN_MODEL}).encode("utf-8")
+        request = urllib.request.Request(
+            f"{url}/text-to-speech/{vid}?output_format=mp3_44100_128",
+            data=body,
+            method="POST",
+            headers={"xi-api-key": key, "Content-Type": "application/json"},
+        )
+    else:
+        body = json.dumps({"model": MODEL, "input": text, "voice": voice, "response_format": "mp3"}).encode("utf-8")
+        request = urllib.request.Request(
+            f"{url}/audio/speech",
+            data=body,
+            method="POST",
+            headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+        )
     try:
         with urllib.request.urlopen(request, timeout=180) as response:
             audio = response.read()
@@ -108,13 +149,13 @@ def main() -> None:
     redo = "--redo" in sys.argv
     beats = [b for b in short["beats"] if not b.get("clip")]
     todo = [b for b in beats if redo or not (out / f"{clip_name(b)}.ogg").exists()]
-    url, key = api() if todo else ("", "")
+    provider, url, key, voice_map = api() if todo else ("", "", "", {})
 
     def one(beat: dict) -> bool:
         name = clip_name(beat)
         try:
             raw = out / f"{name}.mp3"
-            raw.write_bytes(speak(url, key, spoken(beat), short["cast"][beat["who"]]["voice"]))
+            raw.write_bytes(speak(provider, url, key, voice_map, spoken(beat), short["cast"][beat["who"]]["voice"]))
             to_ogg(raw, out / f"{name}.ogg")
             raw.unlink()
             print(f"SPOKE {name}: {spoken(beat)}", flush=True)
@@ -123,7 +164,8 @@ def main() -> None:
             print(f"VOICE fail {name}: {str(exc).replace(key, '[REDACTED]')}", flush=True)
             return False
 
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    workers = 2 if provider == "elevenlabs" else 4
+    with ThreadPoolExecutor(max_workers=workers) as pool:
         failed = sum(0 if ok else 1 for ok in pool.map(one, todo))
     if "--prune" in sys.argv:
         keep = {f"{clip_name(b)}.ogg" for b in beats}
