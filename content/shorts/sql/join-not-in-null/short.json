@@ -29,6 +29,7 @@
     "video": "gKm-2CUmoXI",
     "published": "2026-12-10"
   },
+  "numbers": {"on": "2026-12-12", "views": 0},
   "lesson": [
     {
       "label": "Returns nothing: one suspect_id is NULL",

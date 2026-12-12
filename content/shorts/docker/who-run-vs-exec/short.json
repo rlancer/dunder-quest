@@ -28,6 +28,7 @@
     "video": "FkTc5OVgXVs",
     "published": "2026-12-10"
   },
+  "numbers": {"on": "2026-12-12", "views": 1},
   "lesson": [
     {
       "label": "docker run: a new container every time",

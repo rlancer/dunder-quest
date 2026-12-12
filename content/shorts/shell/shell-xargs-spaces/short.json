@@ -29,6 +29,7 @@
     "video": "2aqs9C16P3A",
     "published": "2026-12-10"
   },
+  "numbers": {"on": "2026-12-12", "views": 0},
   "lesson": [
     {
       "label": "Not this: xargs splits old menu.txt at the space, so rm gets ./old and menu.txt",

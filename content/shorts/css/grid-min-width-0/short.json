@@ -11,6 +11,7 @@
     "video": "o4Fq1-mDrEQ",
     "published": "2026-12-10"
   },
+  "numbers": {"on": "2026-12-12", "views": 4},
   "lesson": [
     {"label": "The fix", "code": [".hall {", "  display: flex;", "}", ".board {", "  flex: 1;", "  min-width: 0;", "  overflow: hidden;", "  text-overflow: ellipsis;", "}"]}
   ],

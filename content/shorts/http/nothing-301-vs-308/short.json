@@ -29,6 +29,7 @@
     "video": "6WCweW3BRQ8",
     "published": "2026-12-10"
   },
+  "numbers": {"on": "2026-12-12", "views": 2},
   "lesson": [
     {
       "label": "301: fetch sends the POST again as a GET",

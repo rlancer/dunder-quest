@@ -29,6 +29,7 @@
     "video": "4Oep9UOfVRs",
     "published": "2026-12-10"
   },
+  "numbers": {"on": "2026-12-12", "views": 6},
   "lesson": [
     {
       "label": "Not this: .gitignore alone (the file is already tracked)",

@@ -29,6 +29,7 @@
     "video": "kBnYBN4F1SI",
     "published": "2026-12-10"
   },
+  "numbers": {"on": "2026-12-12", "views": 0},
   "lesson": [
     {
       "label": "The trap: if not catches 0 as well as None",
