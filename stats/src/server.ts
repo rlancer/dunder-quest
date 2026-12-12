@@ -8,9 +8,8 @@ const ASSET_PREFIX = "/admin/assets/";
 
 // The game reports to /api/events without signing in. Everything else is the
 // admin area at dunderquest.com/admin, which only an allowed
-// Access viewer may load. The stats hosts are kept for the game's endpoint and
-// send anything else on to /admin. stats.ember-trail.robertlancer.com stays
-// up for builds that shipped before the rename.
+// Access viewer may load. stats.dunderquest.com is kept for the game's
+// endpoint and sends anything else on to /admin.
 export default {
   async fetch(request: Request): Promise<Response> {
     const url = new URL(request.url);
