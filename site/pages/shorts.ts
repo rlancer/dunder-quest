@@ -32,7 +32,7 @@ export function shortFolders(): { topic: string; name: string }[] {
 }
 
 export const DEFAULT_EXUVIA_SHORTS_STATS_URL =
-  "https://exuvia.34-139-208-120.sslip.io/api/data/projects/dunder-quest-ops/nodes/youtube_stats";
+  "https://exuvia.dunderquest.com/api/data/projects/dunder-quest-ops/nodes/youtube_stats";
 
 const DATE_RE = /^\d{4}-\d\d-\d\d$/;
 const LIVE_FETCH_TIMEOUT_MS = 6000;
