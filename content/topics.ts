@@ -13,11 +13,13 @@ export type Topic = {
   word: string;
   /** A short plain-English summary of what you learn: "SELECT, JOINs, GROUP BY & NULLs". */
   tagline: string;
+  /** Accent colour for topics that do not have a game yet (games provide their own accent). */
+  accent?: string;
 };
 
 export type TopicKey = keyof typeof TOPIC_FILE;
 
-/** Every topic, in the order its first game came out. */
+/** Every topic: topics with a game first in release order, then topics without a game yet. */
 export const TOPICS = TOPIC_FILE as Record<TopicKey, Topic>;
 
 export const isTopic = (key: string): key is TopicKey => Object.hasOwn(TOPICS, key);

@@ -4,7 +4,7 @@
 // that discuss it (docs/decisions/content-by-topic.md). Nothing here is
 // written by hand: a new game, Short or post shows up by itself.
 
-import { PLAYGROUND_TOPICS, gamePage, topicIcon } from "../static/social/bar.ts";
+import { PLAYGROUND_TOPICS, gamePage, orderedTopics, topicIcon } from "../static/social/bar.ts";
 import { clubJoinHtml } from "../static/social/club_button.ts";
 import { GAMES, RELEASED, type GameKey } from "../static/social/games.ts";
 import { type Post } from "../../deploy/src/post.ts";
@@ -16,12 +16,22 @@ import { allShorts, shortCard, shortLevelFilter, sortShortsByLevel } from "./sho
 import { playground } from "../../content/try/try.ts";
 import { playgroundSection } from "./try.ts";
 
-export const LEARN_DESC = "Learn Python, JavaScript, Rust, Git, SQL, regular expressions, the Unix shell, HTTP and REST, Docker or CSS layout: each topic's game, live playground, quiz and one-minute lessons in one place.";
+const joinTopicNames = (keys: TopicKey[]) => {
+  const names = keys.map((key) => TOPICS[key].name);
+  return names.length > 1 ? `${names.slice(0, -1).join(", ")} or ${names[names.length - 1]}` : (names[0] ?? "");
+};
 
-/** The topics with a game, in the order their first game came out. */
+export const LEARN_DESC = `Learn ${joinTopicNames(orderedTopics())}: each topic's game, live playground, quiz and one-minute lessons in one place.`;
+
+/** Every topic in display order: those with a released game first, then topics without a game yet. */
 export function learnTopics(): TopicKey[] {
-  return (Object.keys(TOPICS) as TopicKey[]).filter((key) => RELEASED.some((game) => GAMES[game].topic === key))
-    .sort((a, b) => RELEASED.findIndex((g) => GAMES[g].topic === a) - RELEASED.findIndex((g) => GAMES[g].topic === b));
+  return orderedTopics();
+}
+
+/** Accent colour for a topic: its primary game's accent, or the topic's own fallback accent. */
+export function topicAccent(key: TopicKey): string {
+  const game = RELEASED.find((g) => GAMES[g].topic === key);
+  return (game ? GAMES[game].accent : TOPICS[key].accent) ?? "#f2b544";
 }
 
 /** Everything that teaches a topic. */
@@ -38,23 +48,29 @@ function gather(key: TopicKey, posts: Post[]) {
 
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
-/** The 10-topic picker cards shared by `/` and `/learn/`. */
+/** The topic picker cards shared by `/` and `/learn/`. */
 export function topicGridHtml(prefix: string): string {
+  const quizzes = allQuizzes();
+  const shorts = allShorts();
   return learnTopics().map((key) => {
-    const game = RELEASED.find((g) => GAMES[g].topic === key)!;
-    const def = GAMES[game];
+    const game = RELEASED.find((g) => GAMES[g].topic === key);
+    const accent = topicAccent(key);
     const hasPlay = Boolean(playground(key));
+    const hasContent = Boolean(game) || hasPlay || quizzes.some((q) => q.key === key) || shorts.some((s) => s.topic === key);
+    const pill = hasPlay
+      ? '<span class="topic-pill">Live editor</span>'
+      : (!hasContent ? '<span class="topic-pill">Coming soon</span>' : "");
     return `
-    <li class="topic-card" style="--accent:${def.accent}">
+    <li class="topic-card" style="--accent:${accent}">
       <a href="${prefix}learn/${key}/">
         <span class="topic-card-top">
           <img src="${topicIcon(key, prefix)}" alt="" width="36" height="36">
-          ${hasPlay ? '<span class="topic-pill">Live editor</span>' : ""}
-          <span class="dq-card-prog" data-dq-card="${game}" hidden></span>
+          ${pill}
+          ${game ? `<span class="dq-card-prog" data-dq-card="${game}" hidden></span>` : ""}
         </span>
         <b>${esc(TOPICS[key].word)}</b>
         <span class="topic-tag">${esc(TOPICS[key].tagline)}</span>
-        <span class="topic-go" aria-hidden="true">Start learning →</span>
+        <span class="topic-go" aria-hidden="true">${hasContent ? "Start learning →" : "Explore topic →"}</span>
       </a>
     </li>`;
   }).join("");
@@ -63,6 +79,7 @@ export function topicGridHtml(prefix: string): string {
 /** /learn/: every topic, matching the home page's opening picker. */
 export function buildLearnIndex(_posts: Post[], prefix: string): string {
   const topics = learnTopics();
+  const playCount = topics.filter((key) => Boolean(playground(key))).length;
   for (const key of topics) {
     const hasPlay = Boolean(playground(key));
     if (hasPlay !== PLAYGROUND_TOPICS.has(key)) {
@@ -73,7 +90,7 @@ export function buildLearnIndex(_posts: Post[], prefix: string): string {
 <section class="section page-head">
   <p class="kicker">Topics</p>
   <h1>What do you want to learn?</h1>
-  <p class="lede">Pick a subject to start with a free pixel-art game, a 3-minute quiz, one-minute lessons — and for six topics, a live code playground right in your browser.</p>
+  <p class="lede">Pick a subject to start with a free pixel-art game, a 3-minute quiz, one-minute lessons — and for ${playCount} topics, a live code playground right in your browser.</p>
   <ul class="topic-grid">${topicGridHtml(prefix)}
   </ul>
   <p class="fine learn-search-hint">Looking for a specific concept like <code>LEFT JOIN</code>, <code>flex-wrap</code> or <code>git revert</code>? <a href="${prefix}search/">Search the whole site →</a></p>
@@ -91,7 +108,7 @@ export function buildLearnIndex(_posts: Post[], prefix: string): string {
 </section>`;
   return page("Topics", body, prefix, {
     description: LEARN_DESC, path: "learn/", active: "learn/", ...SITE_PAGE, social: true,
-    fullTitle: "Learn to code by topic: Python, JavaScript, Rust, Git, SQL and more · Dunder Quest",
+    fullTitle: "Learn to code by topic: Python, JavaScript, Rust, Git, SQL, MCP and more · Dunder Quest",
   });
 }
 
@@ -99,12 +116,12 @@ export function buildLearnIndex(_posts: Post[], prefix: string): string {
 export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): string {
   const all = gather(key, posts);
   const title = topicTitle(key);
-  const lead = GAMES[all.games[0]];
-  const accent = lead.accent;
+  const lead = all.games.length ? GAMES[all.games[0]] : null;
+  const accent = topicAccent(key);
   const word = TOPICS[key].word;
 
-  const paths = [
-    `<li class="learn-path learn-path-main">
+  const pathItems = [
+    lead ? `<li class="learn-path learn-path-main">
       <span class="learn-path-kick">Start from scratch</span>
       <b>Play ${esc(lead.name)}</b>
       <p>${lead.levels.length} ${esc(lead.unit[1])} · Learn ${esc(TOPICS[key].name)} step by step in your browser.</p>
@@ -112,26 +129,39 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
         <a class="btn btn-small" href="${prefix}${lead.play.slice(1)}">Play now</a>
         <a class="learn-path-link" href="${gamePage(all.games[0], prefix)}">About the game →</a>
       </div>
-    </li>`,
-    all.play ? `<li class="learn-path">
+    </li>` : "",
+    all.play ? `<li class="learn-path${lead ? "" : " learn-path-main"}">
       <span class="learn-path-kick">Experiment with code</span>
       <b>Live ${esc(word)} playground</b>
       <p>Run real ${esc(word)} right on this page with zero setup.</p>
       <div class="learn-path-act"><a class="learn-path-link" href="#try">Jump to playground ↓</a></div>
     </li>` : "",
-    all.quiz.length ? `<li class="learn-path">
+    all.quiz.length ? `<li class="learn-path${!lead && !all.play ? " learn-path-main" : ""}">
       <span class="learn-path-kick">Test what you know</span>
       <b>Take the 3-minute quiz</b>
       <p>10 real-tool-verified questions with instant explanations.</p>
       <div class="learn-path-act"><a class="learn-path-link" href="${prefix}quiz/${key}/">Start quiz →</a></div>
     </li>` : "",
-    all.shorts.length ? `<li class="learn-path">
+    all.shorts.length ? `<li class="learn-path${!lead && !all.play && !all.quiz.length ? " learn-path-main" : ""}">
       <span class="learn-path-kick">Only have a minute?</span>
       <b>${count(all.shorts.length, "one-minute lesson", "one-minute lessons")}</b>
       <p>Beginner to advanced: the trap first, then the fix, with copyable code.</p>
       <div class="learn-path-act"><a class="learn-path-link" href="#learn-shorts">Browse lessons ↓</a></div>
     </li>` : "",
-  ].filter(Boolean).join("");
+  ].filter(Boolean);
+
+  if (!pathItems.length) {
+    pathItems.push(`<li class="learn-path learn-path-main">
+      <span class="learn-path-kick">Coming soon</span>
+      <b>First ${esc(word)} lessons are on the way</b>
+      <p>We're building out ${esc(TOPICS[key].name)} — covering ${esc(TOPICS[key].tagline.toLowerCase())}, verified against the real tools just like every other topic on Dunder Quest.</p>
+      <div class="learn-path-act">
+        <a class="btn btn-small" href="#learn-topic-club-h">Get notified</a>
+        <a class="learn-path-link" href="${prefix}feedback/">Suggest what to cover →</a>
+      </div>
+    </li>`);
+  }
+  const paths = pathItems.join("");
 
   const gameCard = (game: GameKey) => {
     const def = GAMES[game];
@@ -154,18 +184,20 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
   <h2 id="learn-${id}-h">${heading}</h2>${inner}
 </section>`;
   const otherTopics = learnTopics().filter((other) => other !== key).map((other) => {
-    const g = RELEASED.find((id) => GAMES[id].topic === other)!;
-    return `<li><a href="${prefix}learn/${other}/" style="--accent:${GAMES[g].accent}">${esc(TOPICS[other].word)}</a></li>`;
+    return `<li><a href="${prefix}learn/${other}/" style="--accent:${topicAccent(other)}">${esc(TOPICS[other].word)}</a></li>`;
   }).join("");
   const pythonLessons = key === "python" ? section("lessons", "Written lessons", "Read all six Python stages", `
   <p class="lede">Every lore scroll, stage puzzle and guardian trial from Dunder Quest is also readable on the site, from lists and dictionaries to functions and comprehensions.</p>
   <div class="cta"><a class="btn btn-small" href="${prefix}lessons/">Read the six Python lessons</a><a class="btn btn-small btn-ghost" href="${prefix}guide/">How to play Dunder Quest</a></div>`) : "";
+  const ldDesc = all.games.length
+    ? `Learn ${TOPICS[key].name} with ${all.games.map((g) => GAMES[g].name).join(" and ")}, free in your browser.`
+    : `Learn ${TOPICS[key].name}: ${TOPICS[key].tagline} — free in your browser on Dunder Quest.`;
   const ld = `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
     "@type": "LearningResource",
     name: `Learn ${TOPICS[key].name}`,
     url: `${SITE_URL}learn/${key}/`,
-    description: `Learn ${TOPICS[key].name} with ${all.games.map((g) => GAMES[g].name).join(" and ")}, free in your browser.`,
+    description: ldDesc,
     isAccessibleForFree: true,
     inLanguage: "en",
     educationalUse: "practice",
@@ -179,9 +211,9 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
   <ul class="learn-paths">${paths}</ul>
 </section>
 ${all.play ? playgroundSection(all.play, prefix) : ""}
-${section("games", all.games.length === 1 ? "The game" : "The games", "What you'll build and learn", `
+${all.games.length ? section("games", all.games.length === 1 ? "The game" : "The games", "What you'll build and learn", `
   <ul class="learn-games">${all.games.map(gameCard).join("")}
-  </ul>`)}
+  </ul>`) : ""}
 ${shorts ? section("shorts", "Shorts", "One-minute lessons", `
   <p class="lede">Ordered from fundamentals to deep cuts. Pick a skill level or jump straight into any lesson.</p>
   <div class="shorts-filter-wrap">
@@ -209,11 +241,17 @@ ${all.posts.length ? section("posts", "From the blog", "Behind the scenes", `
     <div class="club-end-join">${clubJoinHtml(`${prefix}club/`, `learn-${key}`)}</div>
   </div>
 </section>`;
+  const pageDesc = all.games.length
+    ? `Learn ${TOPICS[key].name} with ${all.games.map((g) => GAMES[g].name).join(" and ")}, a free game in your browser, plus a quiz and one-minute lessons.`
+    : `Learn ${TOPICS[key].name} (${TOPICS[key].tagline}) on Dunder Quest — free in your browser, no sign-up.`;
+  const pageTitle = all.games.length
+    ? `Learn ${title}: a free game, quiz and one-minute lessons · Dunder Quest`
+    : `Learn ${title} · Dunder Quest`;
   return page(`Learn ${title}`, body, prefix, {
-    description: `Learn ${TOPICS[key].name} with ${all.games.map((g) => GAMES[g].name).join(" and ")}, a free game in your browser, plus a quiz and one-minute lessons.`,
+    description: pageDesc,
     path: `learn/${key}/`, active: "learn/", ...SITE_PAGE, social: true, head: ld,
-    image: lead.og, imageAlt: lead.ogAlt,
-    fullTitle: `Learn ${title}: a free game, quiz and one-minute lessons · Dunder Quest`,
+    ...(lead ? { image: lead.og, imageAlt: lead.ogAlt } : {}),
+    fullTitle: pageTitle,
     scripts: all.play ? `<script src="${prefix}static/try.js" defer></script>` : "",
   });
 }

@@ -137,13 +137,13 @@ ${cast.top}
     <li>
       <span class="how-num" aria-hidden="true">1</span>
       <h3>Play a short game</h3>
-      <p>Every topic has a free pixel-art browser game that teaches it from start to finish, with a certificate when you finish.</p>
+      <p>${RELEASED.length} free pixel-art browser games teach core subjects from start to finish, with a certificate when you finish.</p>
       <a href="${prefix}learn/">Browse all ${topics.length} topics →</a>
     </li>
     <li>
       <span class="how-num" aria-hidden="true">2</span>
       <h3>Run code &amp; test yourself</h3>
-      <p>${playgrounds.length} topics include a live browser playground, and all ${quizzes.length} have a 3-minute quiz with instant explanations.</p>
+      <p>${playgrounds.length} topics include a live browser playground, and ${quizzes.length} have a 3-minute quiz with instant explanations.</p>
       <a href="${prefix}quiz/">Take a quiz →</a>
     </li>
     <li>
