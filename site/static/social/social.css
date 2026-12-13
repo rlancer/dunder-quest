@@ -21,7 +21,7 @@
   --dq-green: var(--emerald, #4fd693);
   --dq-red: var(--crimson, #ff7a7a);
   --dq-font: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --dq-display: "Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --dq-display: var(--display, "Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, sans-serif);
 }
 
 /* Keep ligatures off for consistent rendering across headings and code. */

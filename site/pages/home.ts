@@ -2,7 +2,7 @@
 // topic picker, with starter guidance, how-it-works overview, a compact
 // Dunder Club strip, and the castle/gorge cameos in the gaps.
 
-import { gameIcon, gamePage } from "../static/social/bar.ts";
+import { gameIcon, gamePage, vibeBarHtml } from "../static/social/bar.ts";
 import { clubJoinHtml } from "../static/social/club_button.ts";
 import { GAMES, RELEASED, type GameKey, isNew } from "../static/social/games.ts";
 import { playground } from "../../content/try/try.ts";
@@ -131,6 +131,7 @@ export function buildSplash(_posts: Post[], prefix = ""): string {
 
   const body = `
 <section class="home-open" id="games" aria-labelledby="home-h">
+  ${vibeBarHtml()}
   <div class="home-hero-grid">
     <div class="home-hero-copy">
       <p class="home-eyebrow">Free · In your browser · No&nbsp;sign&#8209;up</p>

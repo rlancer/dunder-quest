@@ -4,7 +4,7 @@
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { menuScript, siteNav } from "./static/social/bar.ts";
+import { menuScript, siteNav, themeBootScript, themePickerHtml } from "./static/social/bar.ts";
 import { skyHtml } from "./sky.ts";
 import { GAMES, ORDER, RELEASED, type GameKey } from "./static/social/games.ts";
 
@@ -117,7 +117,7 @@ export function headTags(title: string, description: string, path: string | null
     `<meta name="twitter:description" content="${esc(description)}">`,
     `<meta name="twitter:image" content="${SITE_URL}static/img/og/${image}">`,
     `<meta name="twitter:image:alt" content="${esc(alt)}">`,
-    '<meta name="theme-color" content="#f6f2e9">',
+    '<meta name="theme-color" content="#fff9ec">',
   ];
   if (CF_ANALYTICS_TOKEN) {
     tags.push(`<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${CF_ANALYTICS_TOKEN}"}'></script>`);
@@ -142,17 +142,14 @@ export type PageOptions = {
   head?: string;
 };
 
-/** Kept exported for compatibility with any caller; the reimagined theme uses clean Studio Paper instead of a fixed sky overlay. */
+/** Kept exported for compatibility with any caller; the reimagined themes use clean playful surfaces instead of a fixed sky overlay. */
 export const SKY = skyHtml();
 
-/** Inline boot script that restores the user's chosen light/dark studio theme before first paint. */
-export const THEME_BOOT = '<script>(function(){try{var t=localStorage.getItem("dq-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}})();</script>';
+/** Inline boot script that restores the user's chosen visual theme before first paint. */
+export const THEME_BOOT = themeBootScript();
 
-/** Accessible sun/moon button in the top bar for toggling Studio Paper / Carbon Studio. */
-export const THEME_TOGGLE = '<button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark Carbon Studio theme" title="Switch theme">'
-  + '<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
-  + '<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
-  + "</button>";
+/** Visual 5-theme picker dropdown in the top bar. */
+export const THEME_TOGGLE = themePickerHtml();
 
 export function page(title: string, body: string, prefix: string, {
   active = "", description = "", scripts = "", path = null, image = "home.png", imageAlt = HOME_ALT,
@@ -224,7 +221,7 @@ ${headTags(fullTitle, desc, path, image, imageAlt)}
 <link rel="icon" href="${prefix}static/img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800${fonts}&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Fredoka:wght@500;600;700&family=Space+Grotesk:wght@600;700${fonts}&display=swap" rel="stylesheet">
 ${THEME_BOOT}
 <link rel="stylesheet" href="${prefix}static/style.css">${social ? "\n" + SOCIAL_CSS : ""}${head ? "\n" + head : ""}
 </head>

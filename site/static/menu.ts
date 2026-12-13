@@ -1,9 +1,7 @@
-// The bar's dropdown menus (site/static/social/bar.ts), the Studio Paper /
-// Carbon Dark theme switch, and the home page's horizontal arcade rail.
-// Menus are native <details> elements so they work with zero JS; this closes
-// them on Escape, outside clicks, focus-out, or opening a sibling menu.
+// The bar's dropdown menus (site/static/social/bar.ts), the 5-theme visual
+// picker + inline vibe switcher, and the home page's horizontal arcade rail.
 
-const menus = [...document.querySelectorAll<HTMLDetailsElement>("details.menu")];
+const menus = [...document.querySelectorAll<HTMLDetailsElement>("details.menu, details.theme-picker")];
 for (const menu of menus) {
   menu.addEventListener("toggle", () => {
     if (!menu.open) return;
@@ -23,23 +21,49 @@ for (const menu of menus) {
   });
 }
 
-// Studio Paper (light) / Carbon Studio (dark) theme toggle.
-const toggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
-if (toggle) {
-  const root = document.documentElement;
-  const sync = () => {
-    const dark = root.dataset.theme === "dark";
-    toggle.setAttribute("aria-pressed", String(dark));
-    toggle.setAttribute("aria-label", dark ? "Switch to light Studio Paper theme" : "Switch to dark Carbon Studio theme");
-    toggle.title = dark ? "Switch to light mode" : "Switch to dark mode";
-  };
-  sync();
-  toggle.addEventListener("click", () => {
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
+// 5-theme visual picker (Pocket Arcade, Saturday Morning, Tinker Lab, Dunder Press, Midnight Arcade).
+const VALID_THEMES = new Set(["cartridge", "sunburst", "blueprint", "paper", "cabinet"]);
+const themeButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-set-theme]")];
+const themePicker = document.querySelector<HTMLDetailsElement>("details.theme-picker");
+const themeLabel = themePicker?.querySelector<HTMLElement>("[data-theme-label]");
+const themeDots = themePicker ? [...themePicker.querySelectorAll<HTMLElement>("summary .theme-dots i")] : [];
+const themeColorMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+
+function currentTheme(): string {
+  const raw = document.documentElement.dataset.theme || "cartridge";
+  if (raw === "dark") return "cabinet";
+  if (raw === "light") return "paper";
+  return VALID_THEMES.has(raw) ? raw : "cartridge";
+}
+
+function applyTheme(id: string, save = true): void {
+  const next = VALID_THEMES.has(id) ? id : "cartridge";
+  document.documentElement.dataset.theme = next;
+  if (save) {
     try { localStorage.setItem("dq-theme", next); } catch { /* private mode */ }
-    sync();
-  });
+  }
+  let activeBtn: HTMLButtonElement | undefined;
+  for (const btn of themeButtons) {
+    const match = btn.dataset.setTheme === next;
+    btn.setAttribute("aria-pressed", String(match));
+    if (match && !activeBtn) activeBtn = btn;
+  }
+  if (activeBtn) {
+    if (themeLabel && activeBtn.dataset.themeName) themeLabel.textContent = activeBtn.dataset.themeName;
+    const cols = (activeBtn.dataset.themeColors || "").split(",");
+    themeDots.forEach((dot, i) => { if (cols[i]) dot.style.background = cols[i]; });
+    if (themeColorMeta && cols[0]) themeColorMeta.content = cols[0];
+  }
+}
+
+if (themeButtons.length) {
+  applyTheme(currentTheme(), false);
+  for (const btn of themeButtons) {
+    btn.addEventListener("click", () => {
+      applyTheme(btn.dataset.setTheme || "cartridge", true);
+      if (themePicker?.open) themePicker.open = false;
+    });
+  }
 }
 
 // Smooth arrow controls for the home page's "Playable Worlds" gallery rail.

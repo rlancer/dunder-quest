@@ -4,7 +4,7 @@
 // borrow the site's stylesheet and bar, so they look like the rest of it.
 
 import { GAMES, ORDER, RELEASED, bestLine, formatTime, summarize } from "../../site/static/social/games.ts";
-import { menuScript, siteNav } from "../../site/static/social/bar.ts";
+import { menuScript, siteNav, themeBootScript, themePickerHtml } from "../../site/static/social/bar.ts";
 import { avatarSvg } from "../../site/static/social/avatar.ts";
 import { icon, linkedInCertUrl, shareButtons } from "../../site/static/social/share.ts";
 import { certJson, certsOf, leaderboard, publicPlayer, savesOf } from "./api";
@@ -46,12 +46,12 @@ function shell(origin: string, meta: Meta, body: string, data: Record<string, st
 <meta name="twitter:description" content="${esc(meta.description)}">
 <meta name="twitter:image" content="${esc(meta.image)}">
 <meta name="twitter:image:alt" content="${esc(meta.imageAlt)}">
-<meta name="theme-color" content="#f6f2e9">
+<meta name="theme-color" content="#fff9ec">
 <link rel="icon" href="/static/img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
-<script>(function(){try{var t=localStorage.getItem("dq-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Fredoka:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+${themeBootScript()}
 <link rel="stylesheet" href="/static/style.css">
 <link rel="stylesheet" href="/static/social/social.css">
 </head>
@@ -60,7 +60,7 @@ function shell(origin: string, meta: Meta, body: string, data: Record<string, st
 <header class="bar">
   <a class="brand" href="/"><span class="brand-badge"><img src="/static/img/squire.png" alt="" width="16" height="24"></span><span class="wordmark"><span class="sr">Dunder Quest</span><span aria-hidden="true"><i>__</i>dunder_<wbr>quest<i>__</i></span></span></a>
   <nav aria-label="Site">${siteNav("/")}</nav>
-  <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark Carbon Studio theme" title="Switch theme"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+  ${themePickerHtml()}
 </header>
 <main id="main">
 ${body}
