@@ -148,6 +148,46 @@ def check_short(form: dict) -> list[str]:
     return problems
 
 
+def load_video(name: str) -> dict | None:
+    # A long-form lesson video's folder is content/videos/<topic>/<name>/.
+    found = sorted((ROOT / "content" / "videos").glob(f"*/{name}/video.json"))
+    if not found:
+        return None
+    path = found[0]
+    data = json.loads(path.read_text(encoding="utf-8"))
+    yt = data.get("youtube")
+    if not yt:
+        sys.exit(f"{path} has no \"youtube\" block (title, description, tags, playlists) to upload it with.")
+    for key in ("title", "description", "tags", "playlists"):
+        if not yt.get(key):
+            sys.exit(f"{path}: its \"youtube\" block has no {key!r}.")
+    thumb = f"site/static/img/{data['thumbnail']}" if data.get("thumbnail") else None
+    return {
+        "kind": "Video", "name": name, "title": yt["title"], "description": yt["description"],
+        "tags": yt["tags"], "playlists": yt["playlists"], "video": yt.get("video", ""),
+        "master": f"{path.parent.relative_to(ROOT).as_posix()}/out/{name}.mp4", "thumbnail": thumb, "path": path,
+        "category": str(yt.get("category", CATEGORY_EDUCATION)), "url": data.get("url", "dunderquest.com"),
+        "next": "commit {vid} and its published date in video.json so /learn/<topic>/ embeds it.",
+    }
+
+
+def check_video(form: dict) -> list[str]:
+    problems = []
+    if "https://dunderquest.com/" not in form["description"]:
+        problems.append("The description should link https://dunderquest.com/ so viewers can follow the lessons.")
+    if "0:00" not in form["description"]:
+        problems.append("Include YouTube chapter timestamps starting at 0:00 in the description.")
+    if any(c in form["title"] + form["description"] for c in "<>"):
+        problems.append("The title or description has a < or >, which YouTube refuses (invalidDescription).")
+    if not 5 <= len(form["tags"]) <= 15:
+        problems.append(f"{len(form['tags'])} tags: give 5 to 15 search terms.")
+    if sum(len(t) + (2 if " " in t else 0) for t in form["tags"]) + len(form["tags"]) > 500:
+        problems.append("The tags are over YouTube's 500 characters.")
+    if not form["thumbnail"]:
+        problems.append("video.json needs a custom 1920x1080 PNG thumbnail under site/static/img/.")
+    return problems
+
+
 def record_video_id(form: dict, vid: str) -> None:
     text = form["path"].read_text(encoding="utf-8")
     if '"video": ""' in text:
@@ -158,16 +198,20 @@ def record_video_id(form: dict, vid: str) -> None:
 
 
 def record_published(form: dict) -> None:
-    """The day a Short went public, into its short.json: the site lists it from then on, on /shorts/ and its topic's page."""
+    """Record the day a Short or long-form Video went public into its metadata JSON."""
     text = form["path"].read_text(encoding="utf-8")
-    if '"published"' in text:
-        return
     vid = form["video"]
     today = time.strftime("%Y-%m-%d")
+    if '"published": ""' in text:
+        form["path"].write_text(text.replace('"published": ""', f'"published": "{today}"', 1), encoding="utf-8", newline="\n")
+        print(f'Wrote "published": "{today}" into {form["path"].relative_to(ROOT)}.')
+        return
+    if '"published"' in text:
+        return
     if f'"video": "{vid}"' in text:
         text = text.replace(f'"video": "{vid}"', f'"video": "{vid}",\n    "published": "{today}"', 1)
         form["path"].write_text(text, encoding="utf-8", newline="\n")
-        print(f"Wrote \"published\": \"{today}\" into {form['path'].relative_to(ROOT)}; commit it, and /shorts/ and its topic's page list it.")
+        print(f'Wrote "published": "{today}" into {form["path"].relative_to(ROOT)}.')
     else:
         print(f'Put "published": "{today}" in the "youtube" block of {form["path"].relative_to(ROOT)} by hand.')
 
@@ -367,7 +411,7 @@ def change_existing(form: dict, args) -> None:
     print(f"  visibility: {after}; seen from outside: {'yes' if publicly_visible(vid) else 'not yet'}")
     if after != "public":
         print("YouTube kept it private: switch it in YouTube Studio (Content → Visibility).")
-    elif form["kind"] == "Short":
+    elif form["kind"] in ("Short", "Video"):
         record_published(form)
     print(f"Watch: https://www.youtube.com/{'shorts/' if form['kind'] == 'Short' else 'watch?v='}{vid}")
 
@@ -375,14 +419,14 @@ def change_existing(form: dict, args) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("name", help="a game's folder under games/ (its trailer), e.g. who, "
-                    "or a Short's under content/shorts/<topic>/, e.g. grid-center-a-div")
+                    "a Short under content/shorts/<topic>/, or a Video under content/videos/<topic>/")
     ap.add_argument("--site", help="a site already built with bun site/build.ts")
     ap.add_argument("--video", help="the video file (default: a trailer's 4K master named on "
-                    "/brand/youtube/, a Short's render in its out/)")
-    ap.add_argument("--thumbnail", help="the thumbnail PNG (default: a trailer's beside its master; "
+                    "/brand/youtube/, a Short's or Video's render in its out/)")
+    ap.add_argument("--thumbnail", help="the thumbnail PNG (default: a trailer's or Video's PNG; "
                     "a Short has none)")
     ap.add_argument("--privacy", choices=["public", "unlisted", "private"],
-                    help="the upload's visibility (default: public, for a Short and a trailer)")
+                    help="the upload's visibility (default: public)")
     ap.add_argument("--private", action="store_true",
                     help="upload private, to make public later with --publish (same as --privacy private)")
     ap.add_argument("--publish-at", metavar="YYYY-MM-DDTHH:MM:SSZ",
@@ -394,8 +438,9 @@ def main() -> None:
     ap.add_argument("--yes", action="store_true", help="don't ask before changing anything on YouTube")
     args = ap.parse_args()
 
-    form = load_short(args.name) or load_form(args.name, args.site)
+    form = load_short(args.name) or load_video(args.name) or load_form(args.name, args.site)
     short = form["kind"] == "Short"
+    long_video = form["kind"] == "Video"
     privacy = "private" if args.private else (args.privacy or "public")
     publish_at = parse_publish_at(args.publish_at) if args.publish_at else None
     if publish_at:
@@ -410,6 +455,10 @@ def main() -> None:
         problems = check_short(form)
         if problems:
             sys.exit("The Short isn't ready (content/shorts/README.md has the checklist):\n  - " + "\n  - ".join(problems))
+    if long_video:
+        problems = check_video(form)
+        if problems:
+            sys.exit("The Video isn't ready:\n  - " + "\n  - ".join(problems))
     if args.publish or args.update:
         if not form["video"]:
             sys.exit(f"{form['name']} has no video ID yet: upload it first.")
@@ -422,7 +471,14 @@ def main() -> None:
     thumb = Path(args.thumbnail) if args.thumbnail else (ROOT / form["thumbnail"] if form["thumbnail"] else None)
     for f in (video, thumb):
         if f and not f.is_file():
-            hint = f" (render it: bun content/shorts/render.ts {args.name})" if short and f == video else ""
+            if short and f == video:
+                hint = f" (render it: bun content/shorts/render.ts {args.name})"
+            elif long_video and f == video:
+                hint = f" (render it: bun content/videos/render.ts {args.name})"
+            elif long_video and f == thumb:
+                hint = f" (render it: bun content/videos/render.ts {args.name} --thumb)"
+            else:
+                hint = ""
             sys.exit(f"Missing {f}{hint}")
     if thumb and thumb.stat().st_size > 2 * 1024 * 1024:
         sys.exit(f"{thumb} is over YouTube's 2 MB thumbnail limit")
@@ -434,6 +490,11 @@ def main() -> None:
             sys.exit(f"{video} is {describe(info)}: a Short must be vertical (or square) for YouTube to make it one.")
         if info["duration"] > 180:
             sys.exit(f"{video} is {info['duration']:.0f} s: YouTube makes a video a Short only if it's three minutes or less.")
+    if long_video:
+        if not info:
+            sys.exit("ffprobe is needed to check a long-form video is landscape.")
+        if info["width"] <= info["height"]:
+            sys.exit(f"{video} is {describe(info)}: a long-form video lesson must be landscape (16:9).")
     if len(form["title"]) > 100:
         sys.exit(f"The title is {len(form['title'])} characters; YouTube allows 100.")
     if len(form["description"].encode("utf-8")) > 5000:
@@ -471,7 +532,7 @@ def main() -> None:
     print("Uploading the video")
     vid = upload(yt, video, body)
     print(f"  video ID {vid}")
-    if short:
+    if short or long_video:
         record_video_id(form, vid)
 
     if thumb:
@@ -504,7 +565,7 @@ def main() -> None:
         print("\nYouTube locked it to private: the API project hasn't passed YouTube's audit, so videos it "
               "uploads stay private. Switch it to Public in YouTube Studio (Content → Visibility), or have "
               "the project audited.")
-    if short and status.get("privacyStatus") == "public":
+    if (short or long_video) and status.get("privacyStatus") == "public":
         form["video"] = vid
         seen = False
         for _ in range(6):  # oEmbed can take a moment to see a new video

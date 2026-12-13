@@ -35,5 +35,7 @@ deploy/.cloudflare/
 !.claude/settings.json
 .grok/
 
-# YouTube Shorts renders (content/shorts/README.md)
+# YouTube Shorts & Video Lessons renders (content/shorts/README.md)
 content/shorts/*/*/out/
+content/videos/*/*/out/
+

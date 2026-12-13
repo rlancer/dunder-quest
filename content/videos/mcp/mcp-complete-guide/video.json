@@ -1,0 +1,454 @@
+{
+  "series": "The Switchboard",
+  "title": "Model Context Protocol (MCP) Explained — Build a Real Server in 5 Minutes",
+  "summary": "A complete visual walkthrough of MCP (2026-07-28 spec & TypeScript SDK v2): Host-Client-Server architecture, Tools vs. Resources vs. Prompts, stdio vs. Streamable HTTP, and zero-socket testing.",
+  "level": "beginner",
+  "duration": "4.5 min",
+  "durationIso": "PT4M29S",
+  "thumbnail": "videos/mcp-complete-guide.png",
+  "thumbnailAlt": "Toby tangled in patch cables while Bea holds up a single glowing cyan MCP plug and ORBIT-9 hovers overhead — Learn MCP in 5 Minutes",
+  "url": "dunderquest.com/learn/mcp",
+  "fps": 30,
+  "tempo": 1.07,
+  "art": {
+    "intro": "content/videos/mcp/mcp-complete-guide/art/intro.jpg",
+    "primitives": "content/videos/mcp/mcp-complete-guide/art/primitives.jpg",
+    "transports": "content/videos/mcp/mcp-complete-guide/art/transports.jpg",
+    "victory": "content/videos/mcp/mcp-complete-guide/art/victory.jpg"
+  },
+  "music": {
+    "file": "games/who/assets/audio/music_crate.ogg",
+    "gain_db": -25
+  },
+  "sfxFiles": {
+    "card": "games/who/assets/audio/card.wav",
+    "ok": "games/who/assets/audio/ok.wav",
+    "buzz": "games/who/assets/audio/buzz.wav",
+    "win": "games/who/assets/audio/win.wav",
+    "run": "games/who/assets/audio/run.wav",
+    "tick": "games/who/assets/audio/tick.wav"
+  },
+  "sfxGain": {
+    "card": -15,
+    "ok": -12,
+    "buzz": -10,
+    "win": -11,
+    "run": -14,
+    "tick": -17
+  },
+  "cast": {
+    "toby": { "name": "Toby", "voice": "charlie" },
+    "bea": { "name": "Bea", "voice": "bella" },
+    "orbit": { "name": "ORBIT-9", "voice": "river" }
+  },
+  "chapters": [
+    { "at": "0:00", "title": "Why MCP exists (the M x N cable problem)" },
+    { "at": "0:30", "title": "Host, Client, Server & JSON-RPC 2.0" },
+    { "at": "1:10", "title": "Tools, Resources, and Prompts" },
+    { "at": "1:47", "title": "Build a real tool in TypeScript SDK v2" },
+    { "at": "2:37", "title": "Resources, URI templates & Prompts" },
+    { "at": "3:04", "title": "Transports: stdio vs. Streamable HTTP" },
+    { "at": "3:45", "title": "Zero-socket testing & what to learn next" }
+  ],
+  "youtube": {
+    "title": "Model Context Protocol (MCP) Explained — Build a Real Server in 5 Minutes",
+    "description": "Learn the Model Context Protocol (MCP) from scratch with Toby, Bea, and ORBIT-9 at The Switchboard. Covers the real 2026-07-28 MCP specification and TypeScript SDK v2 (@modelcontextprotocol/server & @modelcontextprotocol/client) — every wire message and code snippet verified.\n\nChapters:\n0:00 Why MCP exists (the M x N cable problem)\n0:30 Host, Client, Server & JSON-RPC 2.0\n1:10 Tools, Resources, and Prompts\n1:47 Build a real tool in TypeScript SDK v2\n2:37 Resources, URI templates & Prompts\n3:04 Transports: stdio vs. Streamable HTTP\n3:45 Zero-socket testing & what to learn next\n\nContinue with all 12 free written MCP lessons and interactive quick checks (no sign-up): https://dunderquest.com/learn/mcp/\n\nLike and subscribe for more practical coding lessons! #mcp #modelcontextprotocol #aiagents #typescript",
+    "tags": [
+      "mcp",
+      "model context protocol",
+      "mcp tutorial",
+      "mcp server tutorial",
+      "model context protocol explained",
+      "typescript mcp sdk",
+      "ai agents",
+      "json rpc",
+      "streamable http",
+      "stdio transport",
+      "The Switchboard",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Model Context Protocol",
+      "Lessons"
+    ],
+    "video": "B7CVqVTaZXU",
+    "published": "2026-12-13"
+  },
+  "snippets": {
+    "wireCall": {
+      "file": "jsonrpc-2.0.json",
+      "lang": "JSON-RPC 2.0",
+      "lines": [
+        "{",
+        "  \"jsonrpc\": \"2.0\",",
+        "  \"id\": 7,",
+        "  \"method\": \"tools/call\",",
+        "  \"params\": {",
+        "    \"name\": \"get_weather\",",
+        "    \"arguments\": { \"city\": \"Portland\" }",
+        "  }",
+        "}"
+      ]
+    },
+    "toolServer": {
+      "file": "server.ts",
+      "lang": "TypeScript SDK v2",
+      "lines": [
+        "import { McpServer } from \"@modelcontextprotocol/server\";",
+        "import * as z from \"zod/v4\";",
+        "",
+        "export function createServer() {",
+        "  const server = new McpServer({ name: \"switchboard\", version: \"1.0.0\" });",
+        "",
+        "  server.registerTool(\"get_weather\", {",
+        "    description: \"Fetch live weather for a city\",",
+        "    inputSchema: { city: z.string() },",
+        "    outputSchema: { tempC: z.number(), sky: z.string() },",
+        "  }, async ({ city }) => {",
+        "    const row = await lookupWeather(city);",
+        "    if (!row) {",
+        "      return { isError: true, content: [{ type: \"text\", text: `Unknown city: ${city}` }] };",
+        "    }",
+        "    return {",
+        "      content: [{ type: \"text\", text: `${city}: ${row.tempC}C, ${row.sky}` }],",
+        "      structuredContent: row,",
+        "    };",
+        "  });",
+        "  return server;",
+        "}"
+      ]
+    },
+    "resourcePrompt": {
+      "file": "resources-and-prompts.ts",
+      "lang": "TypeScript SDK v2",
+      "lines": [
+        "import { ResourceTemplate } from \"@modelcontextprotocol/server\";",
+        "",
+        "// Read-only context by URI template (application-controlled)",
+        "server.registerResource(",
+        "  \"line-status\",",
+        "  new ResourceTemplate(\"switchboard://lines/{lineId}\", { list: undefined }),",
+        "  { mimeType: \"application/json\" },",
+        "  async (uri, { lineId }) => ({",
+        "    contents: [{",
+        "      uri: uri.href,",
+        "      mimeType: \"application/json\",",
+        "      text: JSON.stringify({ lineId, status: \"online\" }),",
+        "    }],",
+        "  }),",
+        ");",
+        "",
+        "// Reusable workflow template (user-controlled)",
+        "server.registerPrompt(\"incident-triage\", {",
+        "  argsSchema: { lineId: z.string() },",
+        "}, ({ lineId }) => ({",
+        "  messages: [{",
+        "    role: \"user\",",
+        "    content: { type: \"text\", text: `Inspect switchboard://lines/${lineId}.` },",
+        "  }],",
+        "}));"
+      ]
+    },
+    "transports": {
+      "file": "transports.ts",
+      "lang": "TypeScript SDK v2",
+      "lines": [
+        "// 1. Local subprocess (stdio): stdout is JSON-RPC ONLY!",
+        "import { serveStdio } from \"@modelcontextprotocol/server/stdio\";",
+        "console.error(\"Switchboard MCP ready\"); // stderr is safe for logs",
+        "await serveStdio(createServer);",
+        "",
+        "// 2. Remote server (Streamable HTTP, stateless per request):",
+        "import { createMcpHandler } from \"@modelcontextprotocol/server\";",
+        "const handler = createMcpHandler(({ authInfo }) => createServer(authInfo));",
+        "export default { fetch: (req: Request) => handler.fetch(req) };"
+      ]
+    },
+    "testing": {
+      "file": "server.test.ts",
+      "lang": "TypeScript SDK v2",
+      "lines": [
+        "import { Client, StreamableHTTPClientTransport } from \"@modelcontextprotocol/client\";",
+        "",
+        "// Zero open sockets: inject handler.fetch directly into the transport",
+        "const transport = new StreamableHTTPClientTransport(",
+        "  new URL(\"http://test.local/mcp\"),",
+        "  { fetch: (url, init) => handler.fetch(new Request(url, init)) },",
+        ");",
+        "const client = new Client({ name: \"test-runner\", version: \"1.0.0\" });",
+        "await client.connect(transport);",
+        "",
+        "const res = await client.callTool({ name: \"get_weather\", arguments: { city: \"Portland\" } });",
+        "expect(res.structuredContent).toEqual({ tempC: 14, sky: \"rain\" });",
+        "await client.close();"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "who": "toby",
+      "chapter": "Why MCP exists (the M x N cable problem)",
+      "text": "Bea, help! Every time we add one AI assistant or one internal tool, I have to write ten brand-new glue scripts!",
+      "say": "[stressed] Bea, help! Every time we add one A I assistant or one internal tool, I have to write ten brand-new glue scripts!",
+      "hold": 0.35,
+      "do": [
+        { "at": 0, "kind": "hero", "art": "intro", "kicker": "CHAPTER 1 · THE PROBLEM", "title": "Why MCP Exists", "sub": "Replacing M × N brittle glue scripts with one open standard", "sfx": "card" }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "Stop pulling cables, Toby. Five AI hosts times ten tools means fifty fragile integrations to keep alive.",
+      "say": "[calm, amused] Stop pulling cables, Toby. Five A I hosts times ten tools means fifty fragile integrations to keep alive.",
+      "hold": 0.35,
+      "do": [
+        { "at": 0.2, "kind": "diagram", "art": "intro", "diagram": "mxn", "stage": "spaghetti", "sfx": "buzz" }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "The Model Context Protocol turns that mess into one standard plug. Build each server once, and any MCP host can talk to it.",
+      "say": "[warm, clear] The Model Context Protocol turns that mess into one standard plug. Build each server once, and any M C P host can talk to it.",
+      "hold": 0.45,
+      "do": [
+        { "at": 0.2, "kind": "diagram", "art": "intro", "diagram": "mxn", "stage": "clean", "sfx": "ok" }
+      ]
+    },
+    {
+      "who": "orbit",
+      "text": "Confirmed. Five hosts plus ten servers equals fifteen plugs instead of fifty custom adapters.",
+      "say": "[calm, crisp] Confirmed. Five hosts plus ten servers equals fifteen plugs instead of fifty custom adapters.",
+      "hold": 0.45,
+      "do": []
+    },
+    {
+      "who": "bea",
+      "chapter": "Host, Client, Server & JSON-RPC 2.0",
+      "text": "Let's trace the three roles in every MCP setup: the Host, the Client, and the Server.",
+      "say": "[clear] Let's trace the three roles in every M C P setup: the Host, the Client, and the Server.",
+      "hold": 0.3,
+      "do": [
+        { "at": 0, "kind": "diagram", "art": "intro", "diagram": "arch", "stage": "roles", "sfx": "card" }
+      ]
+    },
+    {
+      "who": "orbit",
+      "text": "I am the Host — the AI application the user talks to. Inside me lives an MCP Client, one per connected Server.",
+      "say": "[calm] I am the Host — the A I application the user talks to. Inside me lives an M C P Client, one per connected Server.",
+      "hold": 0.35,
+      "do": [
+        { "at": 0.2, "kind": "diagram", "art": "intro", "diagram": "arch", "stage": "flow", "sfx": "tick" }
+      ]
+    },
+    {
+      "who": "toby",
+      "text": "And what actually travels across the wire between the Client and my Server?",
+      "say": "[curious] And what actually travels across the wire between the Client and my Server?",
+      "hold": 0.25,
+      "do": [
+        { "at": 0, "kind": "split", "art": "intro", "snippet": "wireCall", "focus": [1, 8], "badge": "JSON-RPC 2.0 REQUEST", "note": "Every MCP message is plain JSON-RPC 2.0: a method name, params, and an id for matching replies.", "sfx": "card" }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "Plain JSON-RPC 2.0. Every request carries a version, an id, a method like tools slash call, and structured params.",
+      "say": "[warm, precise] Plain JSON R P C two point zero. Every request carries a version, an I D, a method like tools slash call, and structured params.",
+      "hold": 0.35,
+      "do": [
+        { "at": 0.3, "kind": "split", "art": "intro", "snippet": "wireCall", "focus": [2, 6], "badge": "STATELESS & EXPLICIT", "note": "In the 2026-07-28 spec, requests carry per-request _meta and discover capabilities via server/discover — no fragile connection state.", "sfx": "ok" }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "And in the 2026-07-28 spec, servers don't even rely on brittle session handshakes — clients call server slash discover and pass context per request.",
+      "say": "[clear] And in the 2026-07-28 spec, servers don't even rely on brittle session handshakes — clients call server slash discover and pass context per request.",
+      "hold": 0.45,
+      "do": []
+    },
+    {
+      "who": "toby",
+      "chapter": "Tools, Resources, and Prompts",
+      "text": "Okay, I see three whole bays on the Switchboard console. Why aren't everything just Tools?",
+      "say": "[curious] Okay, I see three whole bays on the Switchboard console. Why isn't everything just Tools?",
+      "hold": 0.3,
+      "do": [
+        { "at": 0, "kind": "hero", "art": "primitives", "kicker": "CHAPTER 3 · THE THREE PRIMITIVES", "title": "Tools, Resources & Prompts", "sub": "Each primitive exists because a different actor controls it", "sfx": "card" }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "Because each primitive has a different owner. That ownership boundary is what keeps your system safe and predictable.",
+      "say": "[firm, warm] Because each primitive has a different owner. That ownership boundary is what keeps your system safe and predictable.",
+      "hold": 0.3,
+      "do": [
+        { "at": 0.1, "kind": "diagram", "art": "primitives", "diagram": "primitives", "stage": "all", "sfx": "card" }
+      ]
+    },
+    {
+      "who": "orbit",
+      "text": "Tools are model-controlled. I decide when to invoke a tool like get_weather or create_ticket to perform an action.",
+      "say": "[calm] Tools are model-controlled. I decide when to invoke a tool like get weather or create ticket to perform an action.",
+      "hold": 0.3,
+      "do": [
+        { "at": 0.1, "kind": "diagram", "art": "primitives", "diagram": "primitives", "stage": "tools", "sfx": "tick" }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "Resources are application-controlled. The Host fetches read-only data by URI — like files, schemas, or live logs — to ground the model's context.",
+      "say": "[clear] Resources are application-controlled. The Host fetches read-only data by U R I — like files, schemas, or live logs — to ground the model's context.",
+      "hold": 0.3,
+      "do": [
+        { "at": 0.1, "kind": "diagram", "art": "primitives", "diagram": "primitives", "stage": "resources", "sfx": "tick" }
+      ]
+    },
+    {
+      "who": "toby",
+      "text": "And Prompts are user-controlled! Slash commands and workflow templates that a human picks on purpose.",
+      "say": "[excited] And Prompts are user-controlled! Slash commands and workflow templates that a human picks on purpose.",
+      "hold": 0.4,
+      "do": [
+        { "at": 0.1, "kind": "diagram", "art": "primitives", "diagram": "primitives", "stage": "prompts", "sfx": "ok" }
+      ]
+    },
+    {
+      "who": "toby",
+      "chapter": "Build a real tool in TypeScript SDK v2",
+      "text": "Alright, let's build a real MCP server using TypeScript SDK v2. Where do we start?",
+      "say": "[eager] Alright, let's build a real M C P server using TypeScript S D K v2. Where do we start?",
+      "hold": 0.25,
+      "do": [
+        { "at": 0, "kind": "split", "art": "primitives", "snippet": "toolServer", "focus": [0, 5], "badge": "@modelcontextprotocol/server", "note": "SDK v2 splits server and client packages and uses Zod v4 schemas directly.", "sfx": "card" }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "Import McpServer from @modelcontextprotocol/server and wrap construction in a createServer factory so every request gets a clean instance.",
+      "say": "[clear] Import M C P Server from at model context protocol slash server, and wrap construction in a create Server factory so every request gets a clean instance.",
+      "hold": 0.3,
+      "do": [
+        { "at": 0.2, "kind": "split", "art": "primitives", "snippet": "toolServer", "focus": [6, 10], "badge": "INPUT & OUTPUT SCHEMAS", "note": "Declare both inputSchema and outputSchema so the SDK validates arguments AND return shapes at runtime.", "sfx": "tick" }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "Next, call registerTool with a clear description, an inputSchema, and an outputSchema. Returning structuredContent alongside text lets clients parse typed JSON without regexes.",
+      "say": "[clear] Next, call register Tool with a clear description, an input Schema, and an output Schema. Returning structured Content alongside text lets clients parse typed JSON without regexes.",
+      "hold": 0.35,
+      "do": [
+        { "at": 0.2, "kind": "split", "art": "primitives", "snippet": "toolServer", "focus": [16, 19], "badge": "STRUCTURED CONTENT", "note": "structuredContent must satisfy outputSchema; the text block keeps legacy clients readable too.", "sfx": "ok" }
+      ]
+    },
+    {
+      "who": "orbit",
+      "text": "Wait — what happens if I pass a city that does not exist? Should the server throw a JSON-RPC protocol error?",
+      "say": "[curious, calm] Wait — what happens if I pass a city that does not exist? Should the server throw a JSON R P C protocol error?",
+      "hold": 0.3,
+      "do": [
+        { "at": 0.1, "kind": "split", "art": "primitives", "snippet": "toolServer", "focus": [12, 15], "badge": "CRITICAL GOTCHA: isError: true", "badgeKind": "warn", "note": "Return { isError: true, content: [...] } for business/domain failures so the model sees the reason and self-corrects!", "sfx": "buzz" }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "No! Protocol errors like minus 32602 mean the request itself was malformed. For a domain failure like an unknown city, return isError true so ORBIT-9 reads the message and recovers.",
+      "say": "[firm, encouraging] No! Protocol errors like minus 32602 mean the request itself was malformed. For a domain failure like an unknown city, return is Error true so ORBIT 9 reads the message and recovers.",
+      "hold": 0.45,
+      "do": []
+    },
+    {
+      "who": "bea",
+      "chapter": "Resources, URI templates & Prompts",
+      "text": "Now let's expose read-only live status without making the model guess parameters. That's registerResource with a URI template.",
+      "say": "[clear] Now let's expose read-only live status without making the model guess parameters. That's register Resource with a U R I template.",
+      "hold": 0.3,
+      "do": [
+        { "at": 0, "kind": "split", "art": "primitives", "snippet": "resourcePrompt", "focus": [2, 14], "badge": "URI TEMPLATES (RFC 6570)", "note": "ResourceTemplate extracts {lineId} automatically and returns typed contents with mimeType.", "sfx": "card" }
+      ]
+    },
+    {
+      "who": "toby",
+      "text": "So any client can read switchboard://lines/42 and get clean JSON back, with zero side effects!",
+      "say": "[excited] So any client can read switchboard colon slash slash lines slash 42 and get clean JSON back, with zero side effects!",
+      "hold": 0.3,
+      "do": [
+        { "at": 0.1, "kind": "split", "art": "primitives", "snippet": "resourcePrompt", "focus": [16, 24], "badge": "USER-CONTROLLED PROMPTS", "note": "registerPrompt exposes slash-command workflows that point the model straight at your resources.", "sfx": "ok" }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "Right below it, registerPrompt packages a repeatable workflow like incident triage, handing the user a one-click prompt that references that exact resource URI.",
+      "say": "[warm] Right below it, register Prompt packages a repeatable workflow like incident triage, handing the user a one-click prompt that references that exact resource U R I.",
+      "hold": 0.45,
+      "do": []
+    },
+    {
+      "who": "toby",
+      "chapter": "Transports: stdio vs. Streamable HTTP",
+      "text": "Awesome! Now how do I actually wire this server up — locally on a laptop versus deployed in the cloud?",
+      "say": "[eager] Awesome! Now how do I actually wire this server up — locally on a laptop versus deployed in the cloud?",
+      "hold": 0.3,
+      "do": [
+        { "at": 0, "kind": "hero", "art": "transports", "kicker": "CHAPTER 6 · TRANSPORTS", "title": "stdio vs. Streamable HTTP", "sub": "Same McpServer code — swap only the transport layer", "sfx": "card" }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "MCP gives you two standard transports, and your server logic stays identical on both.",
+      "say": "[clear] M C P gives you two standard transports, and your server logic stays identical on both.",
+      "hold": 0.25,
+      "do": [
+        { "at": 0.1, "kind": "split", "art": "transports", "snippet": "transports", "focus": [0, 3], "badge": "STDIO: STDOUT IS JSON-RPC ONLY", "badgeKind": "warn", "note": "One stray console.log() breaks JSON.parse on the client! Always log to stderr with console.error().", "sfx": "run" }
+      ]
+    },
+    {
+      "who": "orbit",
+      "text": "On local stdio, the Host spawns your server as a subprocess. Rule number one: never call console dot log. Standard out is strictly JSON-RPC; send all logs to standard error.",
+      "say": "[calm, emphatic] On local standard I O, the Host spawns your server as a subprocess. Rule number one: never call console dot log. Standard out is strictly JSON R P C; send all logs to standard error.",
+      "hold": 0.35,
+      "do": [
+        { "at": 0.15, "kind": "split", "art": "transports", "snippet": "transports", "focus": [5, 8], "badge": "STREAMABLE HTTP + OAUTH 2.1", "note": "createMcpHandler serves /mcp statelessly on Node, Bun, Deno, or Workers — scoped per request with authInfo.", "sfx": "ok" }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "For remote or multi-user servers, use Streamable HTTP with createMcpHandler. It handles Web Standard Requests statelessly and pairs with OAuth 2.1 and RFC 9728 metadata discovery.",
+      "say": "[clear] For remote or multi-user servers, use Streamable H T T P with create M C P Handler. It handles Web Standard Requests statelessly and pairs with OAuth two point one and R F C 9728 metadata discovery.",
+      "hold": 0.45,
+      "do": []
+    },
+    {
+      "who": "toby",
+      "chapter": "Zero-socket testing & what to learn next",
+      "text": "Last question: do I have to spin up a real port and kill zombie processes just to unit test my MCP server?",
+      "say": "[curious] Last question: do I have to spin up a real port and kill zombie processes just to unit test my M C P server?",
+      "hold": 0.3,
+      "do": [
+        { "at": 0, "kind": "split", "art": "victory", "snippet": "testing", "focus": [0, 8], "badge": "ZERO-SOCKET INTEGRATION TESTS", "note": "Pass handler.fetch directly into StreamableHTTPClientTransport — full protocol round-trip in milliseconds!", "sfx": "card" }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "Not in SDK v2! Pass handler dot fetch straight into StreamableHTTPClientTransport. Your real Client talks to your real Server in-process with zero open sockets.",
+      "say": "[bright, proud] Not in S D K v2! Pass handler dot fetch straight into Streamable H T T P Client Transport. Your real Client talks to your real Server in-process with zero open sockets.",
+      "hold": 0.3,
+      "do": [
+        { "at": 0.2, "kind": "split", "art": "victory", "snippet": "testing", "focus": [10, 12], "badge": "ALL CHECKS GREEN", "note": "Assert structuredContent, test isError: true branches, then call client.close() cleanly.", "sfx": "win" }
+      ]
+    },
+    {
+      "who": "orbit",
+      "text": "All circuits green. Zero custom glue scripts detected. Twelve deeper topics — including caching, subscriptions, multi round-trip requests, and the Tasks extension — are waiting online.",
+      "say": "[warm, calm] All circuits green. Zero custom glue scripts detected. Twelve deeper topics — including caching, subscriptions, multi round-trip requests, and the Tasks extension — are waiting online.",
+      "hold": 0.35,
+      "do": [
+        { "at": 0.1, "kind": "outro", "art": "victory", "sfx": "win" }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "Read all twelve interactive MCP lessons free with no sign-up at dunderquest.com/learn/mcp — and hit Like and Subscribe for the next episode from The Switchboard!",
+      "say": "[warm, inviting] Read all twelve interactive M C P lessons free with no sign-up at dunder quest dot com slash learn slash M C P — and hit Like and Subscribe for the next episode from The Switchboard!",
+      "hold": 0.6,
+      "do": []
+    }
+  ]
+}
