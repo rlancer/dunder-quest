@@ -156,7 +156,7 @@ for (const beat of short.beats) {
 }
 actions.sort((a, b) => a.t - b.t);
 const T = t + LOOP_TAIL;
-const cast = Object.fromEntries(Object.entries(short.cast).map(([k, v]: any) => [k, { name: v.name, sprite: fileUrl(v.sprite) }]));
+const cast = Object.fromEntries(Object.entries(short.cast).map(([k, v]: any) => [k, { name: v.name, sprite: v.sprite ? fileUrl(v.sprite) : "" }]));
 const TL = {
   T, url: short.url, tagline: short.tagline, background: fileUrl(short.background), endBackground: fileUrl(short.endBackground ?? short.background),
   room: short.room, item: short.item, cast, beats, actions, short,
