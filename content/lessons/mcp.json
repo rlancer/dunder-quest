@@ -1,7 +1,7 @@
 {
   "topic": "mcp",
-  "intro": "Six step-by-step lessons covering the real Model Context Protocol: the JSON-RPC wire format, tools and error handling, resources and URI templates, prompts, stdio and Streamable HTTP transports, and stateless multi round-trip security.",
-  "specNote": "Every wire message and TypeScript example follows the 2026-07-28 MCP specification and TypeScript SDK v2 (@modelcontextprotocol/server).",
+  "intro": "Twelve step-by-step lessons covering the full Model Context Protocol: JSON-RPC foundations, tools and structured outputs, resources and prompts, stdio and Streamable HTTP transports, clients, caching and live subscriptions, MRTR, long-running tasks, OAuth 2.1, and in-process testing.",
+  "specNote": "Every wire message and TypeScript example follows the 2026-07-28 MCP specification and TypeScript SDK v2 (@modelcontextprotocol/server & @modelcontextprotocol/client).",
   "lessons": [
     {
       "slug": "protocol-basics",
@@ -629,6 +629,359 @@
       ]
     },
     {
+      "slug": "structured-outputs",
+      "level": "intermediate",
+      "title": "Structured tool outputs & rich content",
+      "summary": "Validating typed JSON returns with outputSchema and structuredContent, plus image, audio, and resource_link blocks.",
+      "intro": "Plain text works for humans and models, but downstream code often needs reliable typed JSON. MCP lets a tool advertise an outputSchema and return validated structuredContent alongside backwards-compatible text or rich media blocks.",
+      "cards": [
+        {
+          "id": "output-schema",
+          "kicker": "TypeScript SDK",
+          "title": "Validate tool returns with outputSchema and structuredContent",
+          "lang": "TypeScript",
+          "code": [
+            "import { McpServer } from '@modelcontextprotocol/server';",
+            "import * as z from 'zod/v4';",
+            "",
+            "const server = new McpServer({ name: 'catalog', version: '1.0.0' });",
+            "",
+            "server.registerTool(",
+            "  'product-details',",
+            "  {",
+            "    description: 'Look up one product by exact name',",
+            "    inputSchema: z.object({ name: z.string() }),",
+            "    outputSchema: z.object({ name: z.string(), price: z.number() })",
+            "  },",
+            "  async ({ name }) => {",
+            "    const output = { name, price: 24 };",
+            "    return {",
+            "      content: [{ type: 'text', text: JSON.stringify(output) }],",
+            "      structuredContent: output",
+            "    };",
+            "  }",
+            ");"
+          ],
+          "insight": "The SDK validates structuredContent against outputSchema at runtime before the response leaves your server and advertises the derived JSON Schema in tools/list. If you omit content on a typed outputSchema tool, the SDK automatically serializes structuredContent as a fallback text block for older clients."
+        },
+        {
+          "id": "structured-wire",
+          "kicker": "Wire format",
+          "title": "Both content and structuredContent travel together",
+          "lang": "JSON",
+          "code": [
+            "{",
+            "  \"jsonrpc\": \"2.0\",",
+            "  \"id\": 5,",
+            "  \"result\": {",
+            "    \"resultType\": \"complete\",",
+            "    \"content\": [",
+            "      { \"type\": \"text\", \"text\": \"{\\\"name\\\":\\\"Travel mug\\\",\\\"price\\\":24}\" }",
+            "    ],",
+            "    \"structuredContent\": { \"name\": \"Travel mug\", \"price\": 24 },",
+            "    \"isError\": false",
+            "  }",
+            "}"
+          ],
+          "insight": "Returning both lets an agent read the text block while deterministic UI or workflow code consumes structuredContent without brittle regex parsing. Results with isError: true or resultType: \"input_required\" are exempt from outputSchema."
+        },
+        {
+          "id": "rich-content-blocks",
+          "kicker": "Content types",
+          "title": "Mixing image, audio, embedded resource, and resource_link blocks",
+          "lang": "JSON",
+          "code": [
+            "{",
+            "  \"jsonrpc\": \"2.0\",",
+            "  \"id\": 6,",
+            "  \"result\": {",
+            "    \"resultType\": \"complete\",",
+            "    \"content\": [",
+            "      { \"type\": \"image\", \"data\": \"iVBORw0KGgo=\", \"mimeType\": \"image/png\" },",
+            "      { \"type\": \"resource_link\", \"uri\": \"catalog://products/travel-mug\", \"name\": \"Travel mug\" }",
+            "    ]",
+            "  }",
+            "}"
+          ],
+          "insight": "Tools are not limited to text. One content array can combine base64 image or audio blocks, inline embedded resources, or lightweight resource_link pointers that let the client fetch full bytes only if needed."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "When you register a tool with outputSchema in TypeScript SDK v2, what happens if your handler returns a structuredContent object that violates a Zod constraint like .min(0)?",
+          "options": [
+            "Nothing — outputSchema is documentation-only and never checked at runtime",
+            "The SDK validates structuredContent at runtime before the response leaves your server",
+            "The client silently casts negative numbers to zero",
+            "The server converts the tool into a static resource"
+          ],
+          "answer": 1,
+          "hint": "Does the SDK enforce outputSchema only at TypeScript compile time, or also at runtime?",
+          "explanation": "TypeScript SDK v2 always validates structuredContent against outputSchema at runtime (including constraints like .min(), .email(), or .refine()) before sending the reply."
+        },
+        {
+          "prompt": "If a tool defines an outputSchema and your handler returns { content: [{ type: 'text', text: 'Not found' }], isError: true } without structuredContent, is that valid?",
+          "options": [
+            "No — every result including errors must include structuredContent",
+            "Yes — results with isError: true and input_required results are exempt from outputSchema",
+            "Only if you also return HTTP 500",
+            "Only on the stdio transport"
+          ],
+          "answer": 1,
+          "hint": "Think about what happens when a tool fails before it has a valid output object.",
+          "explanation": "Tool execution errors (isError: true) and input_required responses are explicitly exempt from outputSchema validation."
+        },
+        {
+          "prompt": "What is the difference between a resource block and a resource_link block inside a tool's content array?",
+          "options": [
+            "resource_link embeds the entire file in base64 while resource sends only a URL",
+            "resource embeds the resource's contents inline, while resource_link points to a URI without sending its bytes",
+            "resource_link only works for PNG images",
+            "There is no difference; they are aliases"
+          ],
+          "answer": 1,
+          "hint": "Think about avoiding huge payloads when returning a list of search hits.",
+          "explanation": "A resource block embeds contents directly in the tool response, whereas resource_link references the resource by uri so the client can choose whether to read it."
+        }
+      ]
+    },
+    {
+      "slug": "building-clients",
+      "level": "intermediate",
+      "title": "Building MCP clients",
+      "summary": "Connecting with @modelcontextprotocol/client over stdio or Streamable HTTP, discovering tools, calling them, and cleaning up.",
+      "intro": "Every AI host — an IDE, CLI agent, or custom backend — talks to MCP servers through a Client. In TypeScript SDK v2, @modelcontextprotocol/client ships as its own package and pairs one Client with whichever transport fits your deployment.",
+      "cards": [
+        {
+          "id": "client-stdio",
+          "kicker": "TypeScript SDK",
+          "title": "Launching a local server with StdioClientTransport",
+          "lang": "TypeScript",
+          "code": [
+            "import { Client } from '@modelcontextprotocol/client';",
+            "import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';",
+            "",
+            "const client = new Client({ name: 'cli-host', version: '1.0.0' });",
+            "const transport = new StdioClientTransport({",
+            "  command: 'npx',",
+            "  args: ['tsx', 'src/index.ts']",
+            "});",
+            "",
+            "await client.connect(transport);"
+          ],
+          "insight": "StdioClientTransport spawns the server subprocess for you and owns its lifetime until you call await client.close(). Never pre-launch a stdio server manually in another terminal — the client launches it so it controls stdin and stdout.",
+          "warning": "Always call await client.close() when finished; otherwise the live child process keeps your script from exiting."
+        },
+        {
+          "id": "client-http",
+          "kicker": "TypeScript SDK",
+          "title": "Connecting to a remote server with StreamableHTTPClientTransport",
+          "lang": "TypeScript",
+          "code": [
+            "import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';",
+            "",
+            "const client = new Client(",
+            "  { name: 'web-agent', version: '1.0.0' },",
+            "  { versionNegotiation: { mode: 'auto' } }",
+            ");",
+            "const transport = new StreamableHTTPClientTransport(new URL('https://api.example.com/mcp'));",
+            "",
+            "await client.connect(transport);"
+          ],
+          "insight": "Swapping from local stdio to a remote Streamable HTTP endpoint only changes the transport — every client.listTools(), callTool(), readResource(), and getPrompt() call stays identical. Setting versionNegotiation: { mode: 'auto' } lets the client negotiate the newest revision the server supports."
+        },
+        {
+          "id": "client-call-and-handle",
+          "kicker": "TypeScript SDK",
+          "title": "Listing tools, calling them, and distinguishing isError from throws",
+          "lang": "TypeScript",
+          "code": [
+            "const { tools } = await client.listTools();",
+            "const result = await client.callTool({ name: 'get-alerts', arguments: { state: 'CA' } });",
+            "",
+            "if (result.isError) {",
+            "  console.error('Tool failed (pass back to LLM):', result.content);",
+            "} else {",
+            "  for (const block of result.content) {",
+            "    if (block.type === 'text') console.log(block.text);",
+            "  }",
+            "}",
+            "await client.close();"
+          ],
+          "insight": "Notice the two failure modes on the client side: invalid tool arguments or handler failures resolve cleanly with result.isError === true (so your agent loop feeds the text back to the LLM), whereas calling an unregistered tool name is a protocol error and rejects the callTool() promise."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Why does a Node or Bun script using StdioClientTransport hang instead of exiting after calling listTools()?",
+          "options": [
+            "listTools() opens an infinite retry loop by default",
+            "The client still owns the running server subprocess until you call await client.close()",
+            "StdioClientTransport disables process.exit()",
+            "stdout buffers never flush in Node"
+          ],
+          "answer": 1,
+          "hint": "Who started the child server process, and who owns its lifetime?",
+          "explanation": "StdioClientTransport spawns the server as a child process and keeps its stdio pipes open until await client.close() shuts the transport down."
+        },
+        {
+          "prompt": "In TypeScript SDK v2, what happens when a client calls client.callTool({ name: 'nonexistent', arguments: {} })?",
+          "options": [
+            "It resolves with { content: [], isError: false }",
+            "It automatically creates the tool on the server",
+            "It rejects with a protocol error (-32602), unlike recoverable handler errors which resolve with isError: true",
+            "It falls back to resources/read"
+          ],
+          "answer": 2,
+          "hint": "Recall the boundary between protocol errors and tool execution errors.",
+          "explanation": "Calling a tool name the server never registered is a protocol error (-32602) that throws out of await callTool(), whereas input validation or handler errors resolve with isError: true."
+        },
+        {
+          "prompt": "When switching a client from a local stdio server to a remote Streamable HTTP server, what part of your client code changes?",
+          "options": [
+            "You replace the transport (StdioClientTransport to StreamableHTTPClientTransport); listTools/callTool stay the same",
+            "You must rewrite every tool call to use raw SQL",
+            "You must switch from @modelcontextprotocol/client to @modelcontextprotocol/server",
+            "Remote servers do not support listTools()"
+          ],
+          "answer": 0,
+          "hint": "MCP separates protocol methods from transport bindings.",
+          "explanation": "Protocol semantics are identical across transports. Swapping the transport object is all it takes to move between local stdio and remote Streamable HTTP."
+        }
+      ]
+    },
+    {
+      "slug": "caching-and-subscriptions",
+      "level": "intermediate",
+      "title": "Caching, pagination & live subscriptions",
+      "summary": "Cursor pagination with nextCursor, ttlMs and cacheScope freshness hints, and subscriptions/listen streams.",
+      "intro": "Production MCP servers can expose hundreds of resources and tools that evolve over time. MCP 2026-07-28 gives clients opaque cursor pagination, explicit caching hints, and a single opt-in subscriptions/listen stream for live change notifications.",
+      "cards": [
+        {
+          "id": "cursor-pagination",
+          "kicker": "Wire format",
+          "title": "Opaque cursor pagination with nextCursor",
+          "lang": "JSON",
+          "code": [
+            "{",
+            "  \"jsonrpc\": \"2.0\",",
+            "  \"id\": \"page-1\",",
+            "  \"result\": {",
+            "    \"resultType\": \"complete\",",
+            "    \"resources\": [",
+            "      { \"uri\": \"docs://guide/1\", \"name\": \"Intro\" }",
+            "    ],",
+            "    \"nextCursor\": \"eyJwYWdlIjoyfQ==\",",
+            "    \"ttlMs\": 300000,",
+            "    \"cacheScope\": \"public\"",
+            "  }",
+            "}"
+          ],
+          "insight": "MCP uses opaque string cursors rather than page numbers — the server picks the page size and clients must never assume a fixed count. To fetch the next page, the client passes params: { cursor: \"eyJwYWdlIjoyfQ==\" }."
+        },
+        {
+          "id": "caching-hints",
+          "kicker": "Caching",
+          "title": "ttlMs and cacheScope on complete results",
+          "lang": "JSON",
+          "code": [
+            "{",
+            "  \"jsonrpc\": \"2.0\",",
+            "  \"id\": \"read-1\",",
+            "  \"result\": {",
+            "    \"resultType\": \"complete\",",
+            "    \"contents\": [",
+            "      { \"uri\": \"config://user\", \"mimeType\": \"text/plain\", \"text\": \"theme=dark\" }",
+            "    ],",
+            "    \"ttlMs\": 60000,",
+            "    \"cacheScope\": \"private\"",
+            "  }",
+            "}"
+          ],
+          "insight": "Servers include ttlMs (>= 0 ms, where 0 means immediately stale) and cacheScope (\"public\" or \"private\") on complete results from server/discover, tools/list, prompts/list, resources/list, resources/templates/list, and resources/read. Cache keys include the method and parameters (like uri or cursor).",
+          "warning": "Interim input_required replies and retried MRTR requests carrying inputResponses or requestState MUST NEVER be cached."
+        },
+        {
+          "id": "subscriptions-listen",
+          "kicker": "Wire format",
+          "title": "Opting into live updates with subscriptions/listen",
+          "lang": "JSON",
+          "code": [
+            "{",
+            "  \"jsonrpc\": \"2.0\",",
+            "  \"id\": 10,",
+            "  \"method\": \"subscriptions/listen\",",
+            "  \"params\": {",
+            "    \"notifications\": {",
+            "      \"toolsListChanged\": true,",
+            "      \"resourceSubscriptions\": [\"file:///project/config.json\"]",
+            "    }",
+            "  }",
+            "}"
+          ],
+          "insight": "subscriptions/listen replaces both the legacy resources/subscribe RPC and the old HTTP GET stream. Clients opt into exactly the event types they want, and the server MUST send notifications/subscriptions/acknowledged (with io.modelcontextprotocol/subscriptionId in _meta) before emitting any change notifications."
+        },
+        {
+          "id": "subscription-ack",
+          "kicker": "Wire format",
+          "title": "Acknowledging a subscription before emitting events",
+          "lang": "JSON",
+          "code": [
+            "{",
+            "  \"jsonrpc\": \"2.0\",",
+            "  \"method\": \"notifications/subscriptions/acknowledged\",",
+            "  \"params\": {",
+            "    \"_meta\": { \"io.modelcontextprotocol/subscriptionId\": 10 },",
+            "    \"notifications\": {",
+            "      \"toolsListChanged\": true,",
+            "      \"resourceSubscriptions\": [\"file:///project/config.json\"]",
+            "    }",
+            "  }",
+            "}"
+          ],
+          "insight": "The acknowledged notifications object reports the subset the server actually supports (unsupported types are omitted). Every subsequent change notification carries that same subscriptionId in _meta so clients can correlate streams even over shared stdio."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "A server returns ttlMs: 0 on a resources/read response. How should a compliant MCP client treat that result?",
+          "options": [
+            "Cache it forever because 0 means no expiration",
+            "Treat it as immediately stale and re-fetch when needed",
+            "Treat it as a JSON-RPC protocol error",
+            "Retry the request with a new cursor"
+          ],
+          "answer": 1,
+          "hint": "ttlMs works like HTTP Cache-Control: max-age in milliseconds.",
+          "explanation": "ttlMs: 0 (and any negative value, which clients treat as 0) means the response is immediately stale and should not be served from cache."
+        },
+        {
+          "prompt": "Which message MUST a server send first on a new subscriptions/listen stream before sending any list_changed or updated notifications?",
+          "options": [
+            "server/discover",
+            "notifications/subscriptions/acknowledged carrying io.modelcontextprotocol/subscriptionId",
+            "tools/list",
+            "HTTP 202 Accepted with no body"
+          ],
+          "answer": 1,
+          "hint": "How does the client learn which subscription filters the server actually agreed to honor?",
+          "explanation": "The spec requires notifications/subscriptions/acknowledged with io.modelcontextprotocol/subscriptionId as the very first message for that subscription."
+        },
+        {
+          "prompt": "Why MUST clients never cache the response of an MRTR retry that carried inputResponses or requestState?",
+          "options": [
+            "Because JSON-RPC ids cannot be hashed",
+            "Because the result depended on interactive user inputs that are not part of the normal cache key",
+            "Because MRTR only works over stdio",
+            "Because cacheScope only applies to prompts"
+          ],
+          "answer": 1,
+          "hint": "Think about what would happen if another caller triggered the same method and args with different user answers.",
+          "explanation": "MRTR results depend on per-call interactive responses outside the standard method+parameters cache key, so the spec forbids caching them."
+        }
+      ]
+    },
+    {
       "slug": "mrtr-and-security",
       "level": "advanced",
       "title": "Multi round-trip requests & security",
@@ -759,6 +1112,322 @@
           "answer": 2,
           "hint": "Think about how stateless HTTP servers carry context across two separate requests.",
           "explanation": "MRTR encodes the server's question in result.inputRequests plus an opaque requestState token; the client collects the user's answer and sends a fresh tools/call with inputResponses and requestState."
+        }
+      ]
+    },
+    {
+      "slug": "tasks-extension",
+      "level": "advanced",
+      "title": "Long-running tasks (io.modelcontextprotocol/tasks)",
+      "summary": "Handling slow work without holding connections open using resultType: task, tasks/get, tasks/update, and tasks/cancel.",
+      "intro": "Some tool calls — running a test suite, indexing a repository, or querying a slow warehouse — take longer than a single HTTP request should wait. MCP 2026-07-28 formalizes long-running work in the io.modelcontextprotocol/tasks extension.",
+      "cards": [
+        {
+          "id": "task-handle-reply",
+          "kicker": "Wire format",
+          "title": "Returning a task handle from tools/call",
+          "lang": "JSON",
+          "code": [
+            "{",
+            "  \"jsonrpc\": \"2.0\",",
+            "  \"id\": 12,",
+            "  \"result\": {",
+            "    \"resultType\": \"task\",",
+            "    \"taskId\": \"550e8400-e29b-41d4-a716-446655440000\",",
+            "    \"status\": \"working\",",
+            "    \"statusMessage\": \"Indexing 142 files\",",
+            "    \"ttlMs\": 300000,",
+            "    \"pollIntervalMs\": 2000",
+            "  }",
+            "}"
+          ],
+          "insight": "When both client and server negotiate the io.modelcontextprotocol/tasks extension in capabilities.extensions, a slow tools/call can immediately return resultType: \"task\" with a server-minted UUID handle, TTL, and suggested poll interval — keeping HTTP requests short and load-balancer friendly."
+        },
+        {
+          "id": "tasks-get-poll",
+          "kicker": "Wire format",
+          "title": "Polling status and reading the final result with tasks/get",
+          "lang": "JSON",
+          "code": [
+            "{",
+            "  \"jsonrpc\": \"2.0\",",
+            "  \"id\": 13,",
+            "  \"method\": \"tasks/get\",",
+            "  \"params\": {",
+            "    \"taskId\": \"550e8400-e29b-41d4-a716-446655440000\"",
+            "  }",
+            "}"
+          ],
+          "insight": "The client polls tasks/get with the handle to read status, statusMessage, any pending inputRequests while status is input_required, and the final result once completed. Calling tasks/get with an unknown or expired taskId returns -32602."
+        },
+        {
+          "id": "tasks-update-cancel",
+          "kicker": "Protocol",
+          "title": "Answering mid-task prompts (tasks/update) and cooperative cancellation (tasks/cancel)",
+          "lang": "JSON",
+          "code": [
+            "{",
+            "  \"jsonrpc\": \"2.0\",",
+            "  \"id\": 14,",
+            "  \"method\": \"tasks/update\",",
+            "  \"params\": {",
+            "    \"taskId\": \"550e8400-e29b-41d4-a716-446655440000\",",
+            "    \"inputResponses\": {",
+            "      \"form-1\": { \"action\": \"accept\", \"content\": { \"env\": \"staging\" } }",
+            "    }",
+            "  }",
+            "}"
+          ],
+          "insight": "If a running task pauses in input_required, the client submits answers via tasks/update (each input request gets a fresh key that is never reused once answered). Calling tasks/cancel requests cooperative cancellation, while an already-finished task stays in its terminal state.",
+          "warning": "Never return resultType: \"task\" to a client that did not advertise the io.modelcontextprotocol/tasks extension — check capabilities first."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "When may a server answer tools/call with resultType: 'task' and a taskId handle?",
+          "options": [
+            "Always, even if the client does not support tasks",
+            "Only when the client advertises the io.modelcontextprotocol/tasks extension capability",
+            "Only on the stdio transport",
+            "Only after the client calls resources/read"
+          ],
+          "answer": 1,
+          "hint": "Tasks moved into the official MCP extensions framework in 2026-07-28.",
+          "explanation": "Tasks live in the io.modelcontextprotocol/tasks extension. Servers only return task handles to clients that declare the extension, and refuse tasks/* calls from clients without it."
+        },
+        {
+          "prompt": "A background task transitions to status: 'input_required' with an outstanding elicitation form. Which RPC delivers the user's answer?",
+          "options": [
+            "tasks/get",
+            "tasks/update",
+            "notifications/cancelled",
+            "prompts/get"
+          ],
+          "answer": 1,
+          "hint": "tasks/get only reads status; which method sends inputResponses to a paused task?",
+          "explanation": "tasks/update sends inputResponses for outstanding inputRequests on a task waiting in input_required."
+        },
+        {
+          "prompt": "What happens if a client calls tasks/get for a taskId that never existed or has passed its ttlMs?",
+          "options": [
+            "The server starts a brand-new task automatically",
+            "The server returns status: 'working' forever",
+            "The server refuses the request with JSON-RPC error -32602",
+            "The server closes the HTTP server"
+          ],
+          "answer": 2,
+          "hint": "Think about how MCP signals invalid parameters like unknown URIs or expired task handles.",
+          "explanation": "An unknown or expired task handle is rejected with JSON-RPC error code -32602 (Invalid params)."
+        }
+      ]
+    },
+    {
+      "slug": "oauth-and-authorization",
+      "level": "advanced",
+      "title": "OAuth 2.1, CIMD & per-caller auth",
+      "summary": "Protected Resource Metadata (RFC 9728), Client ID Metadata Documents replacing DCR, RFC 9207 iss checks, and authInfo scoping.",
+      "intro": "Remote Streamable HTTP servers act as OAuth 2.1 resource servers so users can safely authorize AI clients without pasting raw API keys into chat. MCP 2026-07-28 hardens discovery, registration, and issuer binding.",
+      "cards": [
+        {
+          "id": "http-vs-stdio-auth",
+          "kicker": "Architecture",
+          "title": "OAuth is for HTTP; stdio uses environment variables",
+          "lang": "HTTP",
+          "code": [
+            "HTTP/1.1 401 Unauthorized",
+            "WWW-Authenticate: Bearer resource_metadata=\"https://mcp.example.com/.well-known/oauth-protected-resource\", scope=\"docs:read\""
+          ],
+          "insight": "The MCP authorization spec applies to HTTP-based transports. Local stdio servers should NOT implement OAuth flows — they read credentials from their process environment. On HTTP, an unauthorized request returns 401 with a WWW-Authenticate resource_metadata URL (RFC 9728)."
+        },
+        {
+          "id": "protected-resource-metadata",
+          "kicker": "Discovery",
+          "title": "Advertising authorization servers via RFC 9728",
+          "lang": "JSON",
+          "code": [
+            "{",
+            "  \"resource\": \"https://mcp.example.com/mcp\",",
+            "  \"authorization_servers\": [\"https://auth.example.com\"],",
+            "  \"scopes_supported\": [\"docs:read\", \"tickets:write\"]",
+            "}"
+          ],
+          "insight": "MCP servers MUST publish OAuth 2.0 Protected Resource Metadata (RFC 9728) listing authorization_servers. Clients discover the authorization server's endpoints via RFC 8414 or OpenID Connect Discovery, bind tokens to the server with RFC 8707 resource indicators, and validate the RFC 9207 iss parameter to block mix-up attacks."
+        },
+        {
+          "id": "cimd-and-scoping",
+          "kicker": "TypeScript SDK",
+          "title": "CIMD replaces DCR, and per-request authInfo scopes every tool",
+          "lang": "TypeScript",
+          "code": [
+            "import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';",
+            "import * as z from 'zod/v4';",
+            "",
+            "export const handler = createMcpHandler(({ authInfo }) => {",
+            "  const scopes = new Set(authInfo?.scopes ?? []);",
+            "  const server = new McpServer({ name: 'tickets', version: '1.0.0' });",
+            "",
+            "  if (scopes.has('tickets:write')) {",
+            "    server.registerTool(",
+            "      'create-ticket',",
+            "      { description: 'Create a support ticket', inputSchema: z.object({ title: z.string() }) },",
+            "      async ({ title }) => ({ content: [{ type: 'text', text: `Created: ${title}` }] })",
+            "    );",
+            "  }",
+            "  return server;",
+            "});"
+          ],
+          "insight": "MCP 2026-07-28 deprecates Dynamic Client Registration (DCR) in favor of Client ID Metadata Documents (CIMD) and binds credentials to the issuer that minted them. Inside createMcpHandler, register only the tools the caller's verified authInfo scopes allow — tools/list is explicitly permitted to vary by per-request credentials."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "According to the MCP 2026-07-28 authorization spec, how should a local stdio MCP server obtain API credentials?",
+          "options": [
+            "By running a full OAuth 2.1 browser redirect flow inside stdin/stdout",
+            "From its process environment variables — stdio transports should not implement the HTTP OAuth spec",
+            "By publishing /.well-known/oauth-protected-resource on port 80",
+            "By asking the LLM to guess the token"
+          ],
+          "answer": 1,
+          "hint": "Remember which transport has HTTP 401 headers and well-known URLs, and which one is a local subprocess.",
+          "explanation": "The spec explicitly states that HTTP transports should conform to MCP OAuth 2.1, while stdio transports should retrieve credentials from the environment instead."
+        },
+        {
+          "prompt": "Why does MCP 2026-07-28 require clients to validate the RFC 9207 iss parameter before redeeming an OAuth authorization code?",
+          "options": [
+            "To compress access tokens",
+            "To prevent authorization-server mix-up attacks when multiple authorization servers exist",
+            "To enable Dynamic Client Registration on localhost",
+            "To bypass the Origin header check"
+          ],
+          "answer": 1,
+          "hint": "What happens if an attacker tricks a client into sending an auth code to the wrong authorization server?",
+          "explanation": "Validating the RFC 9207 iss parameter ensures the authorization response actually came from the expected issuer, closing authorization-server mix-up vulnerabilities."
+        },
+        {
+          "prompt": "What registration mechanism is the modern standard in MCP 2026-07-28, formally deprecating Dynamic Client Registration (DCR)?",
+          "options": [
+            "Client ID Metadata Documents (CIMD)",
+            "HTTP Basic Auth with shared passwords",
+            "Hardcoding client secrets in tools/list",
+            "Unauthenticated GET streams"
+          ],
+          "answer": 0,
+          "hint": "Look at the metadata-document acronym introduced for OAuth clients.",
+          "explanation": "MCP 2026-07-28 shifts to OAuth Client ID Metadata Documents (CIMD) and formally deprecates Dynamic Client Registration (DCR)."
+        }
+      ]
+    },
+    {
+      "slug": "testing-and-debugging",
+      "level": "advanced",
+      "title": "Testing & debugging MCP servers",
+      "summary": "Driving createMcpHandler in-process with a real Client (zero sockets), asserting structuredContent and isError, and using MCP Inspector.",
+      "intro": "You should never have to boot an LLM just to verify your MCP server works. TypeScript SDK v2 lets a real Client talk straight to your production createMcpHandler in-process — no open ports, no flaky sleeps, and no mock transports.",
+      "cards": [
+        {
+          "id": "in-process-handler-test",
+          "kicker": "TypeScript SDK",
+          "title": "Wire a real Client directly to handler.fetch with zero sockets",
+          "lang": "TypeScript",
+          "code": [
+            "import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';",
+            "import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';",
+            "import * as z from 'zod/v4';",
+            "",
+            "const handler = createMcpHandler(() => {",
+            "  const server = new McpServer({ name: 'pricing', version: '1.0.0' });",
+            "  server.registerTool(",
+            "    'apply-discount',",
+            "    {",
+            "      description: 'Apply a discount percentage',",
+            "      inputSchema: z.object({ price: z.number(), percent: z.number().min(0).max(100) }),",
+            "      outputSchema: z.object({ total: z.number() })",
+            "    },",
+            "    async ({ price, percent }) => {",
+            "      if (price < 0) return { content: [{ type: 'text', text: 'price must be >= 0' }], isError: true };",
+            "      const total = price * (1 - percent / 100);",
+            "      return { content: [{ type: 'text', text: `$${total}` }], structuredContent: { total } };",
+            "    }",
+            "  );",
+            "  return server;",
+            "});",
+            "",
+            "const transport = new StreamableHTTPClientTransport(new URL('http://test.local/mcp'), {",
+            "  fetch: (url, init) => handler.fetch(new Request(url, init))",
+            "});"
+          ],
+          "insight": "Passing handler.fetch as the transport's fetch option exercises the exact Streamable HTTP request/response pipeline you deploy — headers, JSON-RPC framing, and schema validation included — without binding a TCP port."
+        },
+        {
+          "id": "assert-happy-and-error",
+          "kicker": "TypeScript SDK",
+          "title": "Assert both structuredContent and isError paths, then tear down cleanly",
+          "lang": "TypeScript",
+          "code": [
+            "import assert from 'node:assert/strict';",
+            "import { Client } from '@modelcontextprotocol/client';",
+            "",
+            "async function runChecks(client: Client, handler: { close: () => Promise<void> }) {",
+            "  const ok = await client.callTool({ name: 'apply-discount', arguments: { price: 80, percent: 25 } });",
+            "  assert.deepStrictEqual(ok.structuredContent, { total: 60 });",
+            "",
+            "  const bad = await client.callTool({ name: 'apply-discount', arguments: { price: -5, percent: 25 } });",
+            "  assert.equal(bad.isError, true);",
+            "",
+            "  await client.close();",
+            "  await handler.close();",
+            "}"
+          ],
+          "insight": "Test three things for every tool: valid arguments returning expected structuredContent, out-of-range or rejected arguments resolving with isError: true (nothing to catch!), and clean teardown closing the client first and the handler second."
+        },
+        {
+          "id": "mcp-inspector",
+          "kicker": "Debugging",
+          "title": "Interactive debugging with the official MCP Inspector",
+          "lang": "Shell",
+          "code": [
+            "npx @modelcontextprotocol/inspector npx tsx src/index.ts"
+          ],
+          "insight": "For manual exploration, the MCP Inspector launches your stdio server (or connects to your Streamable HTTP URL) in a local web UI where you can inspect raw JSON-RPC traffic, run tools with form inputs, read resources, and spot stray stdout logs immediately."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "How does passing fetch: (url, init) => handler.fetch(new Request(url, init)) to StreamableHTTPClientTransport improve MCP server tests?",
+          "options": [
+            "It skips JSON-RPC validation so tests pass even when schemas are broken",
+            "It exercises the real client and createMcpHandler pipeline in-process with no open ports or sockets",
+            "It requires a live production domain to run",
+            "It disables outputSchema checks"
+          ],
+          "answer": 1,
+          "hint": "Think about testing the exact HTTP handler you deploy without binding a local network port.",
+          "explanation": "Injecting handler.fetch runs the real StreamableHTTPClientTransport and createMcpHandler end-to-end in memory — fast, deterministic, and port-free."
+        },
+        {
+          "prompt": "When testing a tool handler that returns { content: [...], isError: true }, should your test wrap await client.callTool(...) in expect(...).rejects?",
+          "options": [
+            "Yes — every isError: true throws an unhandled exception",
+            "No — isError: true resolves as a normal result object so you assert result.isError === true",
+            "Only when outputSchema is defined",
+            "Only on Bun, not Node"
+          ],
+          "answer": 1,
+          "hint": "Remember which errors reject the promise (protocol errors like unknown tool) vs resolve with isError: true.",
+          "explanation": "Tool execution errors and inputSchema validation failures resolve normally with result.isError === true, mirroring how a real client hands them back to the LLM."
+        },
+        {
+          "prompt": "In your test suite's teardown (afterEach), in what order should you close an in-process MCP client and handler?",
+          "options": [
+            "Never close either; let the test runner kill the process",
+            "Close the client first, then close the handler",
+            "Delete node_modules after each test",
+            "Close the handler first while the client is mid-request"
+          ],
+          "answer": 1,
+          "hint": "Shut down the caller cleanly before closing the server serving it.",
+          "explanation": "Always await client.close() first so active connections/streams end cleanly, then await handler.close()."
         }
       ]
     }
