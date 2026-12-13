@@ -1,0 +1,309 @@
+{
+  "title": "Quick weekend rewrite in Rust — Hour 4 (E0716)",
+  "game": "curb",
+  "level": "intermediate",
+  "url": "dunderquest.com",
+  "youtube": {
+    "title": "Quick weekend rewrite in Rust — Hour 4 (E0716) #rust #coding",
+    "description": "Hour 4 of a \"quick weekend rewrite in Rust\" — and two lines hit error[E0716]: temporary value dropped while borrowed. Barry chains String::from(\"latte\").as_str() on one line and the temporary String dies at the semicolon; Sharon binds it to a let variable so it lives long enough to borrow.\n\nBroken (rejected with E0716):\nlet drink = String::from(\"latte\").as_str();\nprintln!(\"Order: {drink}\");\nerror[E0716]: temporary value dropped while borrowed\n\nFix (bind the owner first):\nlet owned = String::from(\"latte\");\nlet drink = owned.as_str();\nprintln!(\"Order: {drink}\");\n// Order: latte\n\n(Or if you don't need a String at all, just keep the string slice: let drink = \"latte\";)\n\nLike and subscribe for more 1-minute coding lessons! Try live playgrounds, quizzes, and interactive lessons free (no sign-up) at https://dunderquest.com/",
+    "tags": [
+      "rewrite it in rust",
+      "rust E0716",
+      "temporary value dropped while borrowed",
+      "rust lifetimes",
+      "rust borrow checker",
+      "rust as_str",
+      "rust weekend rewrite",
+      "rust temporary value",
+      "rust let binding",
+      "learn rust",
+      "rustlang",
+      "Curb Your Oxidation",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Curb Your Oxidation"
+    ],
+    "video": "tK3syCdV5KU",
+    "published": ""
+  },
+  "lesson": [
+    {
+      "label": "Broken: error[E0716] temporary dropped at semicolon",
+      "code": [
+        "let drink = String::from(\"latte\").as_str();",
+        "println!(\"Order: {drink}\");"
+      ]
+    },
+    {
+      "label": "Fix: bind the owning String with let",
+      "code": [
+        "let owned = String::from(\"latte\");",
+        "let drink = owned.as_str();",
+        "println!(\"Order: {drink}\"); // Order: latte"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.18,
+  "tagline": "Learn real code, free in your browser.",
+  "background": "content/shorts/rust/curb-rewrite-e0716/art/midnight_office.jpg",
+  "endBackground": "games/curb/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/curb/assets/audio/music_title.ogg",
+    "gain_db": -22
+  },
+  "sfx": "games/curb/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/curb/assets/audio/bump.wav",
+    "type": "games/curb/assets/audio/bump.wav",
+    "move": "games/curb/assets/audio/bump.wav",
+    "applause": "games/curb/assets/audio/goal.wav",
+    "buzz": "games/curb/assets/audio/scratch.wav",
+    "sting": "games/curb/assets/audio/sting.wav",
+    "card": "games/curb/assets/audio/bump.wav",
+    "cut": "games/curb/assets/audio/break.wav"
+  },
+  "sfxGain": {
+    "type": -16,
+    "move": -12,
+    "stamp": -11,
+    "buzz": -6,
+    "applause": -9,
+    "sting": -6,
+    "card": -14,
+    "cut": -10
+  },
+  "hook": {
+    "small": "WEEKEND RUST REWRITE · HOUR 4",
+    "big": [
+      "TEMPORARY VALUE",
+      "DROPPED?!"
+    ],
+    "rest": "error[E0716]: dropped while borrowed"
+  },
+  "endCard": {
+    "eyebrow": "ONE-MINUTE CODING LESSONS",
+    "name": [
+      "DUNDER",
+      "QUEST"
+    ],
+    "sub": "Live playgrounds · quizzes · interactive lessons · no sign-up"
+  },
+  "rust": {
+    "file": "latte.rs",
+    "head": "fn main() {",
+    "tail": "}",
+    "programs": {
+      "broken": {
+        "lines": [
+          "  let drink = String::from(\"latte\").as_str();",
+          "  println!(\"Order: {drink}\");"
+        ],
+        "code": "E0716",
+        "message": "temporary value dropped while borrowed",
+        "diagnostic": [
+          "error[E0716]: temporary value dropped while borrowed",
+          " --> latte.rs:2:15",
+          "  |",
+          "2 |   let drink = String::from(\"latte\").as_str();",
+          "  |               ^^^^^^^^^^^^^^^^^^^^^         - temporary value is freed at the end of this statement",
+          "  |               |",
+          "  |               creates a temporary value which is freed while still in use",
+          "3 |   println!(\"Order: {drink}\");",
+          "  |                     ----- borrow later used here"
+        ]
+      },
+      "fixed": {
+        "lines": [
+          "  let owned = String::from(\"latte\");",
+          "  let drink = owned.as_str();",
+          "  println!(\"Order: {drink}\");"
+        ],
+        "stdout": [
+          "Order: latte"
+        ]
+      }
+    }
+  },
+  "cast": {
+    "barry": {
+      "name": "Barry Danvers",
+      "sprite": "games/curb/assets/sprites/barry.png",
+      "face": "games/curb/assets/sprites/barry_face.png",
+      "voice": "eric"
+    },
+    "sharon": {
+      "name": "Sharon Greene",
+      "sprite": "games/curb/assets/sprites/sharon.png",
+      "face": "games/curb/assets/sprites/sharon_face.png",
+      "voice": "jessica"
+    }
+  },
+  "beats": [
+    {
+      "who": "barry",
+      "text": "Quick weekend rewrite in Rust. Hour four! Two lines left and I can finally sleep.",
+      "say": "[tired, smugly] Quick weekend rewrite in Rust. Hour four! Two lines left and I can finally sleep.",
+      "do": [
+        {
+          "at": 0.15,
+          "kind": "reveal",
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "Make a latte string, call dot as_str, print it. Wait... temporary value dropped?!",
+      "say": "[confident] Make a latte string, call dot as-stir, print it. [confused] Wait... temporary value dropped?!",
+      "do": [
+        {
+          "at": 0.25,
+          "kind": "rehearse",
+          "sfx": "move"
+        },
+        {
+          "at": "end+0.15",
+          "kind": "interrupt"
+        },
+        {
+          "at": "end+0.15",
+          "stamp": "E0716 · DROPPED!",
+          "ok": false,
+          "check": "compiles"
+        }
+      ],
+      "hold": 0.85
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "Nothing OWNS that String, Barry! It dies right at the semicolon!",
+      "say": "[shouting] Nothing OWNS that String, Barry! It dies right at the semicolon!",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "cutaway",
+          "scene": "vanish",
+          "sfx": "cut"
+        },
+        {
+          "at": 0.2,
+          "kind": "point",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "It's on the SAME LINE! Where did my latte go?!",
+      "say": "[indignant] It's on the SAME LINE! Where did my latte go?!",
+      "hold": 0.2
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "You made a temporary String, borrowed a slice, then tossed the cup in the trash!",
+      "say": "[exasperated] You made a temporary String, borrowed a slice, then tossed the cup in the trash!",
+      "do": [
+        {
+          "at": 0.15,
+          "kind": "point",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "Drink would be a dangling pointer! Rust won't let you sip from thin air!",
+      "say": "[firmly] Drink would be a dangling pointer! Rust won't let you sip from thin air!",
+      "do": [
+        {
+          "at": 0.2,
+          "kind": "lifePulse"
+        }
+      ],
+      "hold": 0.2
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "So at two A.M., I have to hire a babysitter for my string?",
+      "say": "[slowly, deadpan] So at two A.M., I have to hire a babysitter... for my string?",
+      "do": [
+        {
+          "at": 0.0,
+          "kind": "cutaway",
+          "scene": "midnight"
+        }
+      ],
+      "hold": 0.25
+    },
+    {
+      "who": "sharon",
+      "text": "Bind it with let first! Let owned stay alive, then borrow owned dot as_str!",
+      "say": "[firmly, upbeat] Bind it with let first! Let owned stay alive, then borrow owned dot as-stir!",
+      "do": [
+        {
+          "at": 0.0,
+          "kind": "close"
+        },
+        {
+          "at": 0.3,
+          "kind": "applyFix",
+          "sfx": "move"
+        },
+        {
+          "at": "end-0.45",
+          "kind": "print"
+        },
+        {
+          "at": "end+0.05",
+          "stamp": "IT COMPILES!",
+          "ok": true,
+          "check": "runs",
+          "holds": true
+        }
+      ],
+      "hold": 0.85
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "Two lines became three. Four hours well spent.",
+      "say": "[squinting, deadpan] Two lines became three. [beat] Four hours well spent.",
+      "do": [
+        {
+          "at": 0.05,
+          "kind": "cutaway",
+          "scene": "bound",
+          "sfx": "cut"
+        },
+        {
+          "at": "end+0.05",
+          "kind": "freeze",
+          "sfx": "sting",
+          "sfxAt": 0.25
+        }
+      ],
+      "hold": 1.45
+    },
+    {
+      "who": "sharon",
+      "text": "Like and subscribe for more one-minute coding lessons. Learn free at dunderquest.com.",
+      "say": "[warmly, upbeat] Like and subscribe for more one-minute coding lessons! Learn free at dunderquest dot com.",
+      "do": [
+        {
+          "at": 0,
+          "end": true,
+          "sfx": "card"
+        }
+      ],
+      "hold": 0.75
+    }
+  ]
+}
