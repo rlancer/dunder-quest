@@ -11,6 +11,7 @@ import { KINDS, type Post } from "../../deploy/src/post.ts";
 import { SITE_PAGE, esc, page, topic } from "../lib.ts";
 import { STAGES } from "./dunder-quest/page.ts";
 import { learnTopics, topicAccent } from "./learn.ts";
+import { allTopicLessons, topicLessons } from "../../content/lessons/lessons.ts";
 import { allQuizzes, quizSlug } from "./quiz.ts";
 import { allShorts, shortUrl } from "./shorts.ts";
 
@@ -34,10 +35,12 @@ export function buildSearchIndex(posts: Post[], bank: Record<string, { topic: st
   for (const key of learnTopics()) {
     const games = RELEASED.filter((g) => GAMES[g].topic === key);
     const play = playground(key);
+    const lessons = topicLessons(key);
     const hasQuiz = quizzes.some((q) => q.key === key);
     const accent = topicAccent(key);
     const extras = [
       games.map((g) => GAMES[g].name).join(", "),
+      lessons ? `${lessons.lessons.length} lessons` : "",
       play ? "live playground" : "",
       hasQuiz ? "quiz" : "",
     ].filter(Boolean).join(" · ");
@@ -51,6 +54,7 @@ export function buildSearchIndex(posts: Post[], bank: Record<string, { topic: st
       terms: [
         key, TOPICS[key].name, TOPICS[key].word, TOPICS[key].tagline, topicTitle(key),
         play ? "playground repl try live sandbox editor" : "",
+        ...(lessons ? lessons.lessons.map((l) => `${l.title} ${l.summary}`) : []),
         ...games.map((g) => `${GAMES[g].name} ${GAMES[g].levels.map((l) => l.lesson).join(" ")}`),
       ].join(" "),
     });
@@ -111,6 +115,23 @@ export function buildSearchIndex(posts: Post[], bank: Record<string, { topic: st
     });
   }
 
+  for (const [key, lessonBank] of allTopicLessons()) {
+    const accent = topicAccent(key);
+    const word = TOPICS[key].word;
+    lessonBank.lessons.forEach((lesson, i) => {
+      const cardText = lesson.cards.map((c) => `${c.kicker} ${c.title} ${c.insight}`).join(" ");
+      entries.push({
+        kind: "lesson",
+        title: `${lesson.title} (${word} Lesson ${i + 1})`,
+        url: `/learn/${key}/${lesson.slug}/`,
+        sub: lesson.summary,
+        meta: `${word} lesson · ${LEVEL_LABELS[lesson.level]}`,
+        accent,
+        terms: `${key} ${TOPICS[key].name} ${word} ${lesson.slug} ${lesson.level} ${lesson.title} ${lesson.summary} ${cardText}`,
+      });
+    });
+  }
+
   for (const post of posts) {
     const g = post.game ? GAMES[post.game as keyof typeof GAMES] : null;
     entries.push({
@@ -127,7 +148,7 @@ export function buildSearchIndex(posts: Post[], bank: Record<string, { topic: st
   return entries;
 }
 
-const EXAMPLES = ["LEFT JOIN", "center a div", "git revert", "borrow checker", "Dockerfile", "regex", "python", "playground"];
+const EXAMPLES = ["LEFT JOIN", "center a div", "git revert", "borrow checker", "Dockerfile", "MCP", "regex", "playground"];
 
 export function buildSearch(totalEntries: number, prefix: string): string {
   const filters = [
@@ -136,7 +157,7 @@ export function buildSearch(totalEntries: number, prefix: string): string {
     ["game", "Games"],
     ["short", "1-min lessons"],
     ["quiz", "Quizzes"],
-    ["lesson", "Python lessons"],
+    ["lesson", "Written lessons"],
     ["blog", "Blog"],
   ].map(([value, label], i) =>
     `<label><input type="radio" name="kind" value="${value}"${i ? "" : " checked"}><span>${label}</span></label>`).join("");
