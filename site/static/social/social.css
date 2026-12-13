@@ -153,7 +153,7 @@ h1, h2, h3, .kicker, [class*="dq-"], [class*="dq-"] * { font-variant-ligatures: 
 /* ---- The composer ---- */
 
 .dq-composer-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr); gap: 18px; align-items: start; }
-@media (max-width: 760px) { .dq-composer-grid { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .dq-composer-grid { grid-template-columns: minmax(0, 1fr); } }
 .dq-preview-wrap { border-radius: 10px; overflow: hidden; border: 1px solid var(--dq-line); background: #000; line-height: 0; }
 .dq-preview { width: 100%; height: auto; display: block; }
 .dq-caption { resize: vertical; min-height: 84px; }

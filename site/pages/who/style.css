@@ -64,7 +64,7 @@ body.dw { margin: 0; color: var(--paper); font: 1.0625rem/1.6 var(--body);
 .dw-btn:hover { background: var(--parchment); }
 .dw-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #8f5f08; }
 .dw-btn-small { padding: 4px 14px; font-size: 1rem; box-shadow: none; white-space: nowrap; }
-.dw-more { margin-left: 18px; font: 400 1.05rem var(--display); letter-spacing: 0.03em; white-space: nowrap; }
+.dw-more { font: 400 1.05rem var(--display); letter-spacing: 0.03em; white-space: nowrap; }
 
 /* The hero */
 .dw-hero { max-width: 1100px; margin: 0 auto; padding: clamp(32px, 6vw, 72px) var(--gutter) 24px;
@@ -73,7 +73,7 @@ body.dw { margin: 0; color: var(--paper); font: 1.0625rem/1.6 var(--body);
 .dw-hero h1 { font-size: clamp(2.6rem, 8vw, 4.6rem); letter-spacing: 0; color: var(--gold); margin-bottom: 0.3em; text-shadow: 0 4px 0 var(--night); }
 .dw-hero h1 span { color: var(--parchment); }
 .dw-lede { font-size: clamp(1.1rem, 2.2vw, 1.25rem); margin: 0 0 24px; }
-.dw-actions { margin: 0 0 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 0; }
+.dw-actions { margin: 0 0 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
 .dw-fine { color: var(--dim); font-size: 0.9rem; margin: 0; }
 .dw-shot { border: 3px solid var(--line); width: 100%; image-rendering: pixelated; }
 
@@ -84,14 +84,14 @@ body.dw { margin: 0; color: var(--paper); font: 1.0625rem/1.6 var(--body);
 .dw .trailer-play::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-35%, -50%); border-style: solid; border-width: 14px 0 14px 24px; border-color: transparent transparent transparent var(--night); }
 .dw .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .dw .trailer:hover .trailer-play, .dw .trailer:focus-visible .trailer-play { background: var(--parchment); }
-@media (max-width: 860px) { .dw-hero { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .dw-hero { grid-template-columns: minmax(0, 1fr); } }
 
 /* Sections */
 .dw-section { max-width: 1100px; margin: 0 auto; padding: 44px var(--gutter); }
 .dw-section > p { max-width: 46em; }
 .dw-intro { color: var(--dim); }
 .dw-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
-@media (max-width: 860px) { .dw-pair { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .dw-pair { grid-template-columns: minmax(0, 1fr); } }
 
 /* The example scene: the dock, the console, the cards */
 .dw-scene { margin: 28px 0 0; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4fr); gap: 12px; }
@@ -121,7 +121,7 @@ body.dw { margin: 0; color: var(--paper); font: 1.0625rem/1.6 var(--body);
 .dw-chip-c { border-left-color: var(--brick); }
 .dw-chip-l { border-left-color: #29804f; }
 .dw-caption { color: var(--dim); font-size: 0.92rem; margin: 12px 0 0; }
-@media (max-width: 760px) { .dw-scene { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .dw-scene { grid-template-columns: minmax(0, 1fr); } }
 /* A console's lines: the command, what went wrong, a cached step, a note */
 .dw-p { color: var(--sunset); }
 .dw-bad { color: #ff8f66; }
@@ -136,13 +136,13 @@ body.dw { margin: 0; color: var(--paper); font: 1.0625rem/1.6 var(--body);
   background: var(--gold); color: var(--wood); font: 400 1rem var(--display); }
 .dw-steps p { margin: 0; color: var(--dim); font-size: 0.98rem; }
 @media (max-width: 960px) { .dw-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .dw-steps { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .dw-steps { grid-template-columns: minmax(0, 1fr); } }
 
 /* The episodes: a screenshot each, and the manual's pages */
 .dw-episodes { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 28px; }
 .dw-episode { background: var(--panel); border: 2px solid var(--line); border-top: 6px solid var(--gold); padding: 20px; min-width: 0;
   display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 20px; align-items: start; }
-@media (max-width: 1020px) { .dw-episode { grid-template-columns: 1fr; } }
+@media (max-width: 1020px) { .dw-episode { grid-template-columns: minmax(0, 1fr); } }
 .dw-num { font: 700 0.75rem/1 var(--body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--sunset); margin: 0 0 8px; }
 .dw-episode h3 { margin-bottom: 4px; font-size: 1.5rem; }
 .dw-lesson { margin: 0 0 14px; color: var(--dim); }
