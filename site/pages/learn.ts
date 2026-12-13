@@ -4,7 +4,7 @@
 // that discuss it (docs/decisions/content-by-topic.md). Nothing here is
 // written by hand: a new game, Short or post shows up by itself.
 
-import { PLAYGROUND_TOPICS, gameIcon, gamePage } from "../static/social/bar.ts";
+import { PLAYGROUND_TOPICS, gamePage, topicIcon } from "../static/social/bar.ts";
 import { clubJoinHtml } from "../static/social/club_button.ts";
 import { GAMES, RELEASED, type GameKey } from "../static/social/games.ts";
 import { type Post } from "../../deploy/src/post.ts";
@@ -48,7 +48,7 @@ export function topicGridHtml(prefix: string): string {
     <li class="topic-card" style="--accent:${def.accent}">
       <a href="${prefix}learn/${key}/">
         <span class="topic-card-top">
-          <img src="${gameIcon(game, prefix)}" alt="" width="36" height="36">
+          <img src="${topicIcon(key, prefix)}" alt="" width="36" height="36">
           ${hasPlay ? '<span class="topic-pill">Live editor</span>' : ""}
           <span class="dq-card-prog" data-dq-card="${game}" hidden></span>
         </span>
@@ -174,7 +174,7 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
   const body = `
 <section class="section page-head learn" style="--accent:${accent}">
   <p class="kicker"><a href="${prefix}">← All topics</a></p>
-  <h1>Learn ${esc(TOPICS[key].name)}</h1>
+  <h1 class="learn-head"><img src="${topicIcon(key, prefix)}" alt="" width="44" height="44">Learn ${esc(TOPICS[key].name)}</h1>
   <p class="lede">${esc(TOPICS[key].tagline)} — free in your browser, no sign-up.</p>
   <ul class="learn-paths">${paths}</ul>
 </section>
