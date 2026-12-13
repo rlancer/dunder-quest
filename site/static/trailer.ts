@@ -7,7 +7,8 @@
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
       event.preventDefault();
       const frame = document.createElement("iframe");
-      frame.src = "https://www.youtube-nocookie.com/embed/" + link.dataset.yt + "?autoplay=1&rel=0";
+      const start = link.dataset.ytStart ? "&start=" + encodeURIComponent(link.dataset.ytStart) : "";
+      frame.src = "https://www.youtube-nocookie.com/embed/" + link.dataset.yt + "?autoplay=1&rel=0" + start;
       const label = link.querySelector(".sr");
       frame.title = label ? label.textContent!.replace(/^Play the /, "") : "Trailer";
       frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";

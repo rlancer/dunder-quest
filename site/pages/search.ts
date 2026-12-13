@@ -141,7 +141,7 @@ export function buildSearchIndex(posts: Post[], bank: Record<string, { topic: st
     entries.push({
       kind: "lesson",
       title: v.title,
-      url: `/learn/${v.topic}/#learn-video`,
+      url: `/learn/${v.topic}/#${v.slug}`,
       sub: v.summary,
       meta: `Video lesson · ${word} · ${v.duration}`,
       accent,

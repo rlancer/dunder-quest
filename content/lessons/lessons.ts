@@ -47,6 +47,15 @@ export type LessonCheck = {
   explanation: string;
 };
 
+export type LessonVideoRef = {
+  /** Folder slug under content/videos/<topic>/<slug>/. */
+  slug: string;
+  /** Optional chapter timestamp ("M:SS") to cue playback at. */
+  start?: string;
+  /** Optional short chapter label shown above the player. */
+  label?: string;
+};
+
 export type TopicLesson = {
   /** URL slug under /learn/<topic>/<slug>/. */
   slug: string;
@@ -58,6 +67,8 @@ export type TopicLesson = {
   summary: string;
   /** Opening explanation on the lesson page. */
   intro: string;
+  /** Optional companion long-form video cued to the matching chapter. */
+  video?: LessonVideoRef;
   cards: LessonCard[];
   checks: LessonCheck[];
 };
@@ -73,6 +84,7 @@ export type TopicLessonBank = {
 };
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const START_RE = /^\d+:\d{2}$/;
 const tsTranspiler = new Bun.Transpiler({ loader: "ts" });
 
 /** Validates a topic lesson bank and every JSON / TypeScript code snippet inside it. */
@@ -97,6 +109,12 @@ export function checkTopicLessons(bank: TopicLessonBank, file: string): TopicLes
     slugs.add(lesson.slug);
     if (!isShortLevel(lesson.level)) fail(`${at}: level must be one of ${SHORT_LEVELS.join(", ")}`);
     if (!lesson.title || !lesson.summary || !lesson.intro) fail(`${at}: needs title, summary, and intro`);
+    if (lesson.video) {
+      if (!SLUG_RE.test(lesson.video.slug ?? "")) fail(`${at}: invalid video.slug`);
+      if (lesson.video.start !== undefined && !START_RE.test(lesson.video.start)) {
+        fail(`${at}: video.start must be M:SS`);
+      }
+    }
     if (!Array.isArray(lesson.cards) || lesson.cards.length < 2) fail(`${at}: needs at least 2 concept cards`);
     if (!Array.isArray(lesson.checks) || lesson.checks.length < 2) fail(`${at}: needs at least 2 self-checks`);
 

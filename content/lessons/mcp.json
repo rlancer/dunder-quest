@@ -9,6 +9,11 @@
       "title": "How MCP works",
       "summary": "Hosts, clients, servers, the three server primitives, self-describing JSON-RPC requests, and server/discover.",
       "intro": "The Model Context Protocol (MCP) standardizes how an AI application connects to external tools, data, and prompt templates. Instead of writing custom glue code for every model and every API, an MCP host connects to any MCP server over one JSON-RPC 2.0 protocol.",
+      "video": {
+        "slug": "mcp-complete-guide",
+        "start": "0:00",
+        "label": "Why MCP exists & Host-Client-Server architecture"
+      },
       "cards": [
         {
           "id": "three-primitives",
@@ -116,6 +121,11 @@
       "title": "Tools & error handling",
       "summary": "Defining typed tools with inputSchema, calling tools/call, and choosing between protocol errors and isError: true.",
       "intro": "Tools are how models act on the outside world — querying a database, fetching live alerts, or creating a ticket. Good tool design comes down to a clear schema, deterministic listing, and reporting errors in a way the model can actually recover from.",
+      "video": {
+        "slug": "mcp-tools-structured-outputs",
+        "start": "1:09",
+        "label": "Protocol errors (-32602) vs. isError: true & tool annotations"
+      },
       "cards": [
         {
           "id": "register-tool",
@@ -259,6 +269,11 @@
       "title": "Resources & URI templates",
       "summary": "Exposing read-only context via static URIs, parameterized RFC 6570 ResourceTemplates, and resources/read.",
       "intro": "Not everything needs to be a tool. When a server exposes read-only context — configuration files, documentation pages, database rows, or rendered charts — MCP models it as a resource addressed by a URI.",
+      "video": {
+        "slug": "mcp-complete-guide",
+        "start": "2:37",
+        "label": "Resources & URI templates in TypeScript SDK v2"
+      },
       "cards": [
         {
           "id": "static-resource",
@@ -382,6 +397,11 @@
       "title": "Prompts & workflows",
       "summary": "Reusable server-authored prompt templates, typed arguments with argsSchema, and prompts/get.",
       "intro": "Prompts let a server ship curated, repeatable workflows — like a code review checklist or an incident triage template — that users trigger explicitly from their host UI, often as slash commands.",
+      "video": {
+        "slug": "mcp-complete-guide",
+        "start": "1:10",
+        "label": "Tools, Resources & Prompts — who controls each primitive"
+      },
       "cards": [
         {
           "id": "register-prompt",
@@ -512,6 +532,11 @@
       "title": "Transports: stdio & Streamable HTTP",
       "summary": "Local subprocess stdio (and why console.log breaks it), stateless Streamable HTTP handlers, routing headers, and cancellation.",
       "intro": "MCP's message meanings never change between transports. A transport is just a binding that defines framing, metadata headers, and lifecycle: stdio for local child processes, or Streamable HTTP for networked servers serving many clients.",
+      "video": {
+        "slug": "mcp-complete-guide",
+        "start": "3:04",
+        "label": "Transports: stdio vs. Streamable HTTP"
+      },
       "cards": [
         {
           "id": "stdio-transport",
@@ -634,6 +659,11 @@
       "title": "Structured tool outputs & rich content",
       "summary": "Validating typed JSON returns with outputSchema and structuredContent, plus image, audio, and resource_link blocks.",
       "intro": "Plain text works for humans and models, but downstream code often needs reliable typed JSON. MCP lets a tool advertise an outputSchema and return validated structuredContent alongside backwards-compatible text or rich media blocks.",
+      "video": {
+        "slug": "mcp-tools-structured-outputs",
+        "start": "0:25",
+        "label": "Declaring outputSchema, structuredContent & rich content blocks"
+      },
       "cards": [
         {
           "id": "output-schema",
@@ -1324,6 +1354,11 @@
       "title": "Testing & debugging MCP servers",
       "summary": "Driving createMcpHandler in-process with a real Client (zero sockets), asserting structuredContent and isError, and using MCP Inspector.",
       "intro": "You should never have to boot an LLM just to verify your MCP server works. TypeScript SDK v2 lets a real Client talk straight to your production createMcpHandler in-process — no open ports, no flaky sleeps, and no mock transports.",
+      "video": {
+        "slug": "mcp-complete-guide",
+        "start": "3:45",
+        "label": "Zero-socket integration testing in TypeScript SDK v2"
+      },
       "cards": [
         {
           "id": "in-process-handler-test",
