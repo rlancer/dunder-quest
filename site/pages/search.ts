@@ -12,6 +12,7 @@ import { SITE_PAGE, esc, page, topic } from "../lib.ts";
 import { STAGES } from "./dunder-quest/page.ts";
 import { learnTopics, topicAccent } from "./learn.ts";
 import { allTopicLessons, topicLessons } from "../../content/lessons/lessons.ts";
+import { allTopicVideos } from "../../content/videos/videos.ts";
 import { allQuizzes, quizSlug } from "./quiz.ts";
 import { allShorts, shortUrl } from "./shorts.ts";
 
@@ -129,6 +130,22 @@ export function buildSearchIndex(posts: Post[], bank: Record<string, { topic: st
         accent,
         terms: `${key} ${TOPICS[key].name} ${word} ${lesson.slug} ${lesson.level} ${lesson.title} ${lesson.summary} ${cardText}`,
       });
+    });
+  }
+
+  for (const v of allTopicVideos()) {
+    if (!v.youtube.video || !v.youtube.published) continue;
+    const accent = topicAccent(v.topic);
+    const word = TOPICS[v.topic].word;
+    const chapters = v.chapters.map((c) => c.title).join(" ");
+    entries.push({
+      kind: "lesson",
+      title: v.title,
+      url: `/learn/${v.topic}/#learn-video`,
+      sub: v.summary,
+      meta: `Video lesson · ${word} · ${v.duration}`,
+      accent,
+      terms: `${v.slug} ${v.topic} ${TOPICS[v.topic].name} ${word} ${v.series} video youtube ${v.summary} ${chapters}`,
     });
   }
 

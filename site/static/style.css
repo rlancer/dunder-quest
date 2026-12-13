@@ -1527,6 +1527,33 @@ a.post-kind:hover { filter: brightness(0.95); }
 }
 .trailer:hover .trailer-play, .trailer:focus-visible .trailer-play { transform: translate(-50%, -50%) scale(1.06); background: var(--signal-hover); }
 
+.video-lessons { display: flex; flex-direction: column; gap: 32px; margin-top: 20px; }
+.video-lesson {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg);
+  padding: 24px 26px; box-shadow: var(--shadow-card);
+}
+.video-lesson-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 18px; }
+.video-lesson-head h3 { margin: 0; font-size: 1.4rem; }
+.video-lesson-meta { font: 600 0.84rem var(--mono); color: var(--ink-3); }
+.video-lesson .trailer { margin-top: 16px; }
+.video-lesson-summary { margin: 16px 0 0; color: var(--ink-2); max-width: 72ch; }
+.video-chapters {
+  list-style: none; padding: 0; margin: 18px 0 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 10px 14px;
+}
+.video-chapters a {
+  display: flex; align-items: baseline; gap: 10px; padding: 9px 12px;
+  border: 1px solid var(--rule); border-radius: var(--radius);
+  text-decoration: none; color: var(--ink); background: var(--bg);
+  font-size: 0.92rem; transition: border-color 0.14s ease;
+}
+.video-chapters a:hover, .video-chapters a:focus-visible { border-color: var(--accent, var(--signal)); }
+.video-chapters code {
+  flex: none; font: 700 0.82rem var(--mono); color: var(--accent, var(--signal));
+  background: transparent; padding: 0;
+}
+.video-lesson .cta { margin-top: 18px; }
+
 .downloads { list-style: none; padding: 0; margin: 24px 0 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .downloads p { font-size: 0.92rem; color: var(--ink-2); margin-top: 10px; }
 .dl {

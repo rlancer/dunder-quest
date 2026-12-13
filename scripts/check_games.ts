@@ -27,6 +27,7 @@ import { dirname, join } from "node:path";
 import { GAMES, ORDER, RELEASED } from "../site/static/social/games.ts";
 import { isTopic } from "../content/topics.ts";
 import { SHORT_LEVELS, isShortLevel } from "../content/shorts/levels.ts";
+import { allTopicVideos } from "../content/videos/videos.ts";
 
 const ROOT = join(dirname(Bun.fileURLToPath(import.meta.url)), "..");
 const problems: string[] = [];
@@ -137,6 +138,58 @@ export function check(): string[] {
       if (!isShortLevel(json.level)) say(topic, `${where}/short.json: "level" must be one of ${SHORT_LEVELS.join(", ")}`);
       for (const problem of numbersProblems(json.numbers)) say(topic, `${where}/short.json: "numbers" ${problem}`);
     }
+  }
+  // Collect voices already used by games and Shorts so long-form video lessons
+  // never reuse a voice belonging to another character (docs/decisions/assets-and-music.md).
+  const usedVoices = new Map<string, string>();
+  for (const game of folders) {
+    const voicePy = `games/${game}/tools/voice.py`;
+    if (!has(voicePy)) continue;
+    const block = read(voicePy).match(/VOICES\s*=\s*\{([^}]+)\}/s)?.[1] ?? "";
+    for (const m of block.matchAll(/"([^"]+)"\s*:\s*"([^"]+)"/g)) {
+      const voice = m[2].toLowerCase();
+      if (!usedVoices.has(voice)) usedVoices.set(voice, `${game}.${m[1]}`);
+    }
+  }
+  for (const topic of readdirSync(join(ROOT, shorts), { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== "node_modules").map((d) => d.name)) {
+    if (!isTopic(topic)) continue;
+    for (const name of readdirSync(join(ROOT, shorts, topic))) {
+      const where = `${shorts}/${topic}/${name}/short.json`;
+      if (!has(where)) continue;
+      try {
+        const json = JSON.parse(read(where));
+        for (const [who, info] of Object.entries<any>(json.cast ?? {})) {
+          if (typeof info?.voice === "string" && info.voice) {
+            const voice = info.voice.toLowerCase();
+            if (!usedVoices.has(voice)) usedVoices.set(voice, `${topic}/${name}.${who}`);
+          }
+        }
+      } catch { /* reported above */ }
+    }
+  }
+
+  try {
+    const videoVoices = new Map<string, string>();
+    for (const video of allTopicVideos()) {
+      if (!has(`site/static/img/${video.thumbnail}`)) {
+        say(video.slug, `thumbnail site/static/img/${video.thumbnail} is missing`);
+      }
+      for (const [who, info] of Object.entries(video.cast)) {
+        const voice = info.voice.toLowerCase();
+        const charKey = `${video.series}:${who}`;
+        const existingOther = usedVoices.get(voice);
+        if (existingOther) {
+          say(video.slug, `cast.${who} (${info.name}) reuses voice "${info.voice}" already used by ${existingOther}`);
+        }
+        const existingVideo = videoVoices.get(voice);
+        if (existingVideo && existingVideo !== charKey) {
+          say(video.slug, `cast.${who} (${info.name}) reuses voice "${info.voice}" already used by ${existingVideo}`);
+        }
+        videoVoices.set(voice, charKey);
+      }
+    }
+  } catch (error) {
+    say("videos", String(error));
   }
   return problems;
 }
