@@ -11,17 +11,17 @@
 }
 
 :root {
-  --dq-bg: var(--paper, #141311);
-  --dq-panel: var(--surface, #1e1c19);
-  --dq-panel-2: var(--paper-2, #26231f);
-  --dq-line: var(--rule-strong, rgba(245, 239, 228, 0.18));
-  --dq-text: var(--ink, #f5efe4);
-  --dq-dim: var(--ink-2, #b4aba0);
-  --dq-gold: var(--signal, #ff6340);
-  --dq-green: var(--emerald, #4fd693);
-  --dq-red: var(--crimson, #ff7a7a);
+  --dq-bg: var(--paper, #111216);
+  --dq-panel: var(--surface, #1b1e26);
+  --dq-panel-2: var(--paper-2, #191b22);
+  --dq-line: var(--rule-strong, #434a5e);
+  --dq-text: var(--ink, #f8f5ec);
+  --dq-dim: var(--ink-2, #b9becb);
+  --dq-gold: var(--signal, #ff5636);
+  --dq-green: var(--emerald, #3de092);
+  --dq-red: var(--crimson, #ff7086);
   --dq-font: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --dq-display: var(--display, "Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, sans-serif);
+  --dq-display: var(--display, "Space Grotesk", "Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, sans-serif);
 }
 
 /* Keep ligatures off for consistent rendering across headings and code. */

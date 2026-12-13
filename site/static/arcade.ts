@@ -1,29 +1,65 @@
-// A few things from the arcade, on every page that wears the dusk colours
-// (page() in site/build.ts loads this; style.css draws them):
+// Midnight Arcade ambient motion & playful easter eggs (loaded on every site page):
 //
-// - Click an empty patch of page and a coin jumps out of it, with "+1"; every
-//   tenth is a 1UP. The count lasts as long as the tab.
-// - Unless the patch is in front of a cloud in the sky: then it rains from that
-//   cloud for a while, and a second click while it's raining brings lightning.
-//   The pointer turns to a hand over a cloud, so people find out.
-// - The old cheat code (up up down down left right left right B A) rains coins
-//   and owns up that there is no cheat for this.
-// - The footer's CONTINUE? counts down from 9 once it's on screen, then it's
-//   GAME OVER, then INSERT COIN. It's a link back to the top all along.
+// - Smooth GPU scroll + mouse parallax across the three ambient backdrop layers
+//   (.sky-far, .sky-mid, .sky-near). Sleeps automatically when idle (zero CPU burn).
+// - Click an empty patch of page and a spinning arcade coin pops out ("+1", every
+//   tenth is a "1UP").
+// - Click a drifting obsidian cloud in the background and it rains pixel cyan drops;
+//   click it again while raining for a bolt of golden lightning.
+// - The classic Konami code (↑ ↑ ↓ ↓ ← → ← → B A) rains coins with a toast.
+// - The footer's CONTINUE? counts down from 9 once visible, then GAME OVER / INSERT COIN.
 //
-// It's all decoration: the coins are hidden from readers, nothing moves for
-// anybody who has asked for less motion, and the link works without any of it.
+// Everything is decorative, aria-hidden, and paused under prefers-reduced-motion.
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const fineMouse = matchMedia("(hover: hover) and (pointer: fine)");
 
-/** Where a click counts as empty: the page between things, never text, a control or a picture. */
-const EMPTY = "html, body, main, .section, .home-open, .topic-grid, .home-hero, .home-pitch, .latest, .latest-in, .games, .posts, .wall, .foot, .page-head";
+// ---- Smooth idle-sleeping scroll + mouse parallax for .sky ----
+
+const sky = document.querySelector<HTMLElement>(".sky");
+if (sky && !calm.matches) {
+  let tx = 0, ty = 0, cx = 0, cy = 0;
+  let ts = scrollY, cs = scrollY;
+  let raf = 0;
+
+  const tick = () => {
+    raf = 0;
+    cx += (tx - cx) * 0.08;
+    cy += (ty - cy) * 0.08;
+    cs += (ts - cs) * 0.14;
+    sky.style.setProperty("--mx", cx.toFixed(4));
+    sky.style.setProperty("--my", cy.toFixed(4));
+    // Gentle capped scroll shift so parallax feels alive without emptying the viewport on long pages.
+    const sy = Math.min(cs, 2400);
+    sky.style.setProperty("--sy", `${sy.toFixed(1)}px`);
+    if (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002 || Math.abs(ts - cs) > 0.4) {
+      raf = requestAnimationFrame(tick);
+    }
+  };
+  const wake = () => { if (!raf && !calm.matches) raf = requestAnimationFrame(tick); };
+
+  if (fineMouse.matches) {
+    addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse") return;
+      tx = (event.clientX / Math.max(1, innerWidth) - 0.5) * 2;
+      ty = (event.clientY / Math.max(1, innerHeight) - 0.5) * 2;
+      wake();
+    }, { passive: true });
+    addEventListener("pointerleave", () => { tx = 0; ty = 0; wake(); }, { passive: true });
+  }
+  addEventListener("scroll", () => { ts = scrollY; wake(); }, { passive: true });
+  wake();
+}
+
+// ---- Playful clicks: coins on empty space, rain & lightning on clouds ----
+
+const EMPTY = "html, body, main, .section, .home-open, .home-arcade, .home-how, .topic-grid, .arcade-head, .diorama-section, .posts, .foot, .page-head";
 
 let coins = Number(sessionStorage.getItem("dq-coins")) || 0;
 
 function popCoin(x: number, y: number): void {
   coins += 1;
-  try { sessionStorage.setItem("dq-coins", String(coins)); } catch { /* private mode: count anyway */ }
+  try { sessionStorage.setItem("dq-coins", String(coins)); } catch { /* private mode */ }
   const coin = document.createElement("i");
   coin.className = "coin-pop";
   coin.setAttribute("aria-hidden", "true");
@@ -36,16 +72,14 @@ function popCoin(x: number, y: number): void {
   coin.addEventListener("animationend", (event) => { if (event.animationName === "coin-up") coin.remove(); });
 }
 
-/** The sky's cloud at a point on screen, if any, with a little room round it, since they're small and moving. */
 function cloudAt(x: number, y: number): HTMLElement | null {
   for (const cloud of document.querySelectorAll<HTMLElement>(".sky .cloud")) {
     const box = cloud.getBoundingClientRect();
-    if (x > box.left - 8 && x < box.right + 8 && y > box.top - 8 && y < box.bottom + 8) return cloud;
+    if (x > box.left - 10 && x < box.right + 10 && y > box.top - 10 && y < box.bottom + 10) return cloud;
   }
   return null;
 }
 
-/** Rain from a cloud for a few seconds. The drops are the cloud's own children, so the shower drifts along with it. */
 function rain(cloud: HTMLElement): void {
   if (cloud.classList.contains("is-raining")) {
     strike(cloud);
@@ -53,7 +87,7 @@ function rain(cloud: HTMLElement): void {
   }
   cloud.classList.add("is-raining");
   const box = cloud.getBoundingClientRect();
-  cloud.style.setProperty("--fall", `${Math.round(innerHeight - box.bottom + 20)}px`);
+  cloud.style.setProperty("--fall", `${Math.round(innerHeight - box.bottom + 24)}px`);
   const drops: HTMLElement[] = [];
   for (let i = 0; i < Math.max(12, Math.round(box.width / 6)); i++) {
     const drop = document.createElement("i");
@@ -70,37 +104,36 @@ function rain(cloud: HTMLElement): void {
   }, 5500);
 }
 
-/** A bolt out of a raining cloud, and the sky lights up for a moment. */
 function strike(cloud: HTMLElement): void {
   if (cloud.querySelector(".bolt")) return;
   const bolt = document.createElement("i");
   bolt.className = "bolt";
   cloud.append(bolt);
-  const sky = cloud.closest(".sky");
-  sky?.classList.add("is-flash");
-  setTimeout(() => { bolt.remove(); sky?.classList.remove("is-flash"); }, 380);
+  const host = cloud.closest(".sky");
+  host?.classList.add("is-flash");
+  setTimeout(() => { bolt.remove(); host?.classList.remove("is-flash"); }, 380);
 }
 
-/** Whether a click at this element and point is in empty page, not text, a control or a picture. */
 const isEmpty = (target: EventTarget | null) => (target as Element | null)?.matches?.(EMPTY) ?? false;
 
 addEventListener("click", (event) => {
-  if (calm.matches || event.button !== 0 || event.detail === 0) return; // keyboard "clicks" have no place to pop from
+  if (calm.matches || event.button !== 0 || event.detail === 0) return;
   if (!isEmpty(event.target)) return;
   const selection = getSelection();
-  if (selection && !selection.isCollapsed) return; // they were selecting text, not looking for coins
+  if (selection && !selection.isCollapsed) return;
   const cloud = cloudAt(event.clientX, event.clientY);
   if (cloud) rain(cloud);
   else popCoin(event.clientX, event.clientY);
 });
 
-// Over a cloud, in empty page, the pointer is a hand: something here can be clicked.
 let overCloud = false;
 addEventListener("pointermove", (event) => {
   if (event.pointerType !== "mouse" || calm.matches) return;
   const over = isEmpty(event.target) && cloudAt(event.clientX, event.clientY) !== null;
   if (over !== overCloud) document.documentElement.classList.toggle("over-cloud", (overCloud = over));
 }, { passive: true });
+
+// ---- Konami code ----
 
 const CODE = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
 let heard = 0;
@@ -138,6 +171,8 @@ addEventListener("keydown", (event) => {
   }
 });
 
+// ---- Footer CONTINUE? countdown ----
+
 const go = document.querySelector<HTMLAnchorElement>(".continue");
 const face = go?.querySelector<HTMLElement>("[aria-hidden]");
 if (go && face) {
@@ -158,8 +193,8 @@ if (go && face) {
   }, { threshold: 1 }).observe(go);
   go.addEventListener("click", (event) => {
     event.preventDefault();
-    scrollTo({ top: 0, behavior: calm.matches ? "auto" : "smooth" });
     left = 9;
     show();
+    scrollTo({ top: 0, behavior: calm.matches ? "auto" : "smooth" });
   });
 }

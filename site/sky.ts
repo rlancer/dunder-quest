@@ -1,15 +1,15 @@
-// The sky behind the site's pages, and the little arcade things around it:
-// pixel art drawn here as grids of letters, turned into SVG by site/build.ts
-// (static/img/sky/), and the layer of clouds, stars, birds and a moon that
-// page() puts behind every page that wears the dusk colours. Every picture is
-// original: a cloud, a star, a coin and a cursor are everybody's.
-//
-// The grids are pixelSvg's (pages/shared/pixel.ts).
+// The subtle Midnight Arcade ambient backdrop behind the site's pages:
+// original pixel art drawn here as grids of letters, turned into SVG by
+// site/build.ts (static/img/sky/), arranged into three parallax depth layers
+// (.sky-far, .sky-mid, .sky-near) that drift gently and respond to scroll
+// and mouse movement (static/arcade.ts). Everything is aria-hidden, never
+// takes the pointer, keeps the center reading column calm, and stands still
+// under prefers-reduced-motion.
 
 import { pixelSvg, sheet } from "./pages/shared/pixel.ts";
 
-// Dusk clouds: lit from above by the last of the sun, with a warm rim underneath.
-const CLOUD = { h: "#5d6299", b: "#454b86", s: "#383d72", r: "#7a5585" };
+// Midnight Arcade obsidian clouds: dark charcoal-slate with a whisper of warm ember underneath.
+const CLOUD = { h: "#31374a", b: "#212533", s: "#171a24", r: "#4d3336" };
 
 const CLOUD_BIG = [
   "...........hhhhh..................",
@@ -50,7 +50,7 @@ const STAR = sheet([
   [".....", "..w..", ".wyw.", "..w..", "....."],
 ]);
 
-// A gull, wings up and wings down.
+// A gull silhouette, wings up and wings down.
 const BIRD = sheet([
   [".k.....k.", "k.k...k.k", "...k.k...", "....k...."],
   [".........", "...k.k...", ".kk.k.kk.", "k.......k"],
@@ -62,7 +62,36 @@ const COIN_TURN = ["...oo...", "..ohgo..", ".ohggso.", ".ohggso.", ".ohggso.", "
 const COIN_EDGE = ["...oo...", "...ho...", "...ho...", "...ho...", "...ho...", "...ho...", "...ho...", "...oo..."];
 const COIN = sheet([COIN_FACE, COIN_TURN, COIN_EDGE, COIN_TURN.map((row) => [...row].reverse().join(""))]);
 
-// The pointer, as an old desktop drew it, and its hand for links.
+// Subtle original arcade charms for the outer parallax margins.
+const GEM = [
+  "...cc...",
+  "..chhc..",
+  ".chbbhc.",
+  "chbbbbsc",
+  ".cbbbs..",
+  "..cbs...",
+  "...s....",
+];
+const SPARK = [
+  "...y...",
+  "...y...",
+  "..ywy..",
+  "yywwwyy",
+  "..ywy..",
+  "...y...",
+  "...y...",
+];
+const HEART = [
+  ".rr.rr.",
+  "rhhrrtr",
+  "rhrrrrr",
+  "rrrrrrt",
+  ".rrrrt.",
+  "..rrt..",
+  "...t...",
+];
+
+// Kept for SKY_ART compatibility with build/sky assets.
 const ARROW = [
   "k........", "kk.......", "kwk......", "kwwk.....", "kwwwk....", "kwwwwk...", "kwwwwwk..",
   "kwwwwwwk.", "kwwwkkkkk", "kwkkwk...", "kk..kwk..", "k....kwk.", "......kk.",
@@ -72,8 +101,6 @@ const HAND = [
   "..kwwkwwkwwkk.", "kkkwwkwwkwwkwk", "kwkwwwwwwwwkwk", "kwwkwwwwwwwwwk", ".kwwwwwwwwwwwk", "..kwwwwwwwwwk.",
   "...kwwwwwwwwk.", "....kkkkkkkk..",
 ];
-
-// The ground along the top of the footer: grass, tufts, a flower now and then.
 const GROUND = [
   "....f...........t.......",
   "...fyf..t......tgt...t..",
@@ -83,8 +110,6 @@ const GROUND = [
   "dDddddDdddddddDddddddDdd",
   "ddddddddddDddddddddddddd",
 ];
-
-// A bolt of lightning, for a cloud clicked twice.
 const BOLT = [
   "....wyy", "...wyy.", "...wy..", "..wyy..", "..wy...", ".wyyyyy", "....wy.", "...wy..", "...y...", "..wy...", "..y....", ".y.....",
 ];
@@ -105,22 +130,26 @@ function moon(): string[] {
   return rows;
 }
 
-/** Every picture the sky and the arcade use, by file name under static/img/sky/. */
+/** Every picture the ambient sky and arcade easter eggs use, under static/img/sky/. */
 export const SKY_ART: Record<string, string> = {
   "cloud_big.svg": pixelSvg({ rows: CLOUD_BIG, colors: CLOUD }),
   "cloud_mid.svg": pixelSvg({ rows: CLOUD_MID, colors: CLOUD }),
   "cloud_puff.svg": pixelSvg({ rows: CLOUD_PUFF, colors: CLOUD }),
-  "star.svg": pixelSvg({ rows: STAR, colors: { w: "#b0a9d0", y: "#fff4d6" } }),
-  "bird.svg": pixelSvg({ rows: BIRD, colors: { k: "#15122a" } }),
-  "moon.svg": pixelSvg({ rows: moon(), colors: { m: "#f4e4c4", c: "#d9c7a4" } }),
-  "bolt.svg": pixelSvg({ rows: BOLT, colors: { w: "#fff4d6", y: "#ffd04a" } }),
-  "coin.svg": pixelSvg({ rows: COIN, colors: { o: "#9a5f12", h: "#ffe08a", g: "#f2b544", s: "#d18a2a" } }),
-  "cursor.svg": pixelSvg({ rows: ARROW, colors: { k: "#15122a", w: "#fff8e8" } }, 2),
-  "hand.svg": pixelSvg({ rows: HAND, colors: { k: "#15122a", w: "#fff8e8" } }, 2),
-  "ground.svg": pixelSvg({ rows: GROUND, colors: { g: "#3f8a4e", G: "#2f6b3c", t: "#7be08a", f: "#ff8a3d", y: "#ffe08a", d: "#4a2e22", D: "#5e3b2b" } }),
+  "star.svg": pixelSvg({ rows: STAR, colors: { w: "#8991a3", y: "#ffc233" } }),
+  "star_mint.svg": pixelSvg({ rows: STAR, colors: { w: "#58b8ff", y: "#3de092" } }),
+  "gem.svg": pixelSvg({ rows: GEM, colors: { c: "#1e4b7a", h: "#c4ecff", b: "#58b8ff", s: "#2b7cc4" } }),
+  "spark.svg": pixelSvg({ rows: SPARK, colors: { w: "#fff6d6", y: "#ffc233" } }),
+  "heart.svg": pixelSvg({ rows: HEART, colors: { r: "#ff5636", h: "#ffa694", t: "#a82a17" } }),
+  "bird.svg": pixelSvg({ rows: BIRD, colors: { k: "#3b4257" } }),
+  "moon.svg": pixelSvg({ rows: moon(), colors: { m: "#f8f5ec", c: "#c2bbae" } }),
+  "bolt.svg": pixelSvg({ rows: BOLT, colors: { w: "#fff6d6", y: "#ffc233" } }),
+  "coin.svg": pixelSvg({ rows: COIN, colors: { o: "#9a5f12", h: "#ffe08a", g: "#ffc233", s: "#d98a1c" } }),
+  "cursor.svg": pixelSvg({ rows: ARROW, colors: { k: "#111216", w: "#f8f5ec" } }, 2),
+  "hand.svg": pixelSvg({ rows: HAND, colors: { k: "#111216", w: "#f8f5ec" } }, 2),
+  "ground.svg": pixelSvg({ rows: GROUND, colors: { g: "#3f8a4e", G: "#2f6b3c", t: "#3de092", f: "#ff5636", y: "#ffc233", d: "#4a2e22", D: "#5e3b2b" } }),
 };
 
-/** A seeded shuffle of numbers, so the sky is the same on every build and every page. */
+/** A seeded shuffle of numbers, so the sky is deterministic on every build and every page. */
 function random(seed: number): () => number {
   return () => {
     seed = (seed * 1664525 + 1013904223) >>> 0;
@@ -130,32 +159,71 @@ function random(seed: number): () => number {
 
 const pct = (n: number) => `${(n * 100).toFixed(1)}`;
 
-/** The layer behind a page: decoration only, hidden from readers, and it never takes the pointer.
- * style.css moves it; under reduced motion everything stands where it is put here. */
+/** Three-layer subtle Midnight Arcade parallax backdrop:
+ *  - sky-far:  distant twinkling stars, crescent moon, occasional shooting star
+ *  - sky-mid:  slow drifting obsidian clouds (clickable for rain/lightning) & distant gulls
+ *  - sky-near: floating pixel charms, code glyphs and fireflies kept strictly in the outer margins */
 export function skyHtml(): string {
   const rand = random(1975);
-  let html = "";
-  // Stars, thicker towards the top of the screen. The bright ones keep to the edges, out
-  // from behind the text (a page's column is 1100px at most); the rest are small and dim.
-  // The later ones are dropped on a phone.
-  for (let i = 0; i < 36; i++) {
+  let far = "";
+  let mid = "";
+  let near = "";
+
+  // Far layer: twinkling stars — bright ones hug the outer margins so the reading column stays serene.
+  for (let i = 0; i < 38; i++) {
     const bright = i % 3 === 0;
-    const x = !bright ? rand() : rand() < 0.5 ? rand() * 0.13 : 0.87 + rand() * 0.13;
-    const y = rand() ** 1.6 * 0.85;
-    html += `<i class="star${bright ? "" : " dim"}" style="left:${pct(x)}%;top:${pct(y)}%;--tw:${(2.4 + rand() * 3).toFixed(1)}s;--twd:-${(rand() * 5).toFixed(1)}s"></i>`;
+    const mint = i % 7 === 0;
+    const x = !bright ? rand() : rand() < 0.5 ? 0.015 + rand() * 0.12 : 0.865 + rand() * 0.12;
+    const y = rand() ** 1.4 * 0.92;
+    const cls = `star${bright ? "" : " dim"}${mint ? " is-mint" : ""}`;
+    far += `<i class="${cls}" style="left:${pct(x)}%;top:${pct(y)}%;--tw:${(2.6 + rand() * 3.2).toFixed(1)}s;--twd:-${(rand() * 5).toFixed(1)}s"></i>`;
   }
-  // Clouds in three bands: small and slow far off, big and quicker close up.
+  far += '<i class="moon"></i><i class="shoot"></i><i class="shoot shoot-2"></i>';
+
+  // Mid layer: slow obsidian pixel clouds across three altitude bands + occasional distant flock.
   const clouds: [string, number, number, number][] = [
-    // kind, how many, seconds to cross, pixels to a pixel
-    ["puff", 4, 260, 3], ["mid", 4, 190, 4], ["big", 3, 140, 5],
+    ["puff", 3, 290, 3],
+    ["mid", 3, 215, 4],
+    ["big", 2, 165, 5],
   ];
   for (const [kind, count, cross, scale] of clouds) {
     for (let i = 0; i < count; i++) {
-      const at = (i + rand() * 0.6) / count; // spread along the crossing, so they never bunch
-      html += `<i class="cloud cloud-${kind}" style="--x:${pct(at)}vw;top:${pct(0.04 + rand() * 0.82)}%;--s:${scale};--dur:${cross}s;--d:-${(at * cross).toFixed(0)}s"></i>`;
+      const at = (i + 0.15 + rand() * 0.55) / count;
+      mid += `<i class="cloud cloud-${kind}" style="--x:${pct(at)}vw;top:${pct(0.06 + rand() * 0.78)}%;--s:${scale};--dur:${cross}s;--d:-${(at * cross).toFixed(0)}s"></i>`;
     }
   }
-  html += '<i class="moon"></i><i class="shoot"></i>';
-  html += '<span class="flock"><i class="bird"></i><i class="bird"></i><i class="bird"></i></span>';
-  return `<div class="sky" aria-hidden="true">${html}</div>`;
+  mid += '<span class="flock"><i class="bird"></i><i class="bird"></i><i class="bird"></i></span>';
+
+  // Near layer: whimsical margin-only floating pixel charms, code tokens, and drifting arcade fireflies.
+  const charms: [string, string, number, number, number, number][] = [
+    // kind, text (empty for pixel icon), left%, top%, duration(s), delay(s)
+    ["gem", "", 3.4, 22, 13, -2],
+    ["code", "{ }", 93.8, 28, 16, -7],
+    ["spark", "", 5.2, 49, 11, -4],
+    ["code", "&lt;/&gt;", 92.5, 55, 18, -9],
+    ["heart", "", 3.0, 74, 15, -5],
+    ["code", "&gt;&gt;", 94.6, 79, 14, -3],
+    ["spark", "", 91.2, 16, 12, -8],
+    ["gem", "", 6.4, 86, 17, -11],
+  ];
+  for (const [kind, text, left, top, dur, delay] of charms) {
+    if (kind === "code") {
+      near += `<span class="charm charm-code" style="left:${left}%;top:${top}%;--fd:${dur}s;--fw:${delay}s">${text}</span>`;
+    } else {
+      near += `<i class="charm charm-${kind}" style="left:${left}%;top:${top}%;--fd:${dur}s;--fw:${delay}s"></i>`;
+    }
+  }
+  for (let i = 0; i < 12; i++) {
+    const leftSide = i % 2 === 0;
+    const x = leftSide ? 1.5 + rand() * 9.5 : 89 + rand() * 9.5;
+    const y = 14 + rand() * 76;
+    const mint = i % 3 === 0;
+    near += `<i class="mote${mint ? " is-mint" : ""}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--md:${(10 + rand() * 10).toFixed(1)}s;--mw:-${(rand() * 14).toFixed(1)}s;--mxo:${((rand() - 0.5) * 28).toFixed(0)}px"></i>`;
+  }
+
+  return `<div class="sky" aria-hidden="true">`
+    + `<div class="sky-layer sky-far">${far}</div>`
+    + `<div class="sky-layer sky-mid">${mid}</div>`
+    + `<div class="sky-layer sky-near">${near}</div>`
+    + `</div>`;
 }

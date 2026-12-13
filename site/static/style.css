@@ -17,236 +17,9 @@
 }
 
 :root {
-  color-scheme: light;
-
-  /* Default Theme: "Pocket Arcade" (cartridge) — sunlit buttercream, crisp ink borders, tactile toybox shadows */
-  --paper: #fff9ec;
-  --paper-2: #fff1cf;
-  --surface: #ffffff;
-  --surface-hover: #fffdf7;
-  --ink: #18161c;
-  --ink-2: #4c4654;
-  --ink-3: #716a7a;
-  --rule: #18161c;
-  --rule-soft: rgba(24, 22, 28, 0.14);
-  --rule-strong: #18161c;
-  --card-bw: 2px;
-  --btn-bw: 2px;
-  --btn-border: #18161c;
-
-  /* Signature playful inks */
-  --signal: #ff4f38;
-  --signal-hover: #e83d27;
-  --signal-ink: #ffffff;
-  --signal-soft: rgba(255, 79, 56, 0.13);
-  --cobalt: #2264f2;
-  --cobalt-soft: rgba(34, 100, 242, 0.12);
-  --emerald: #0b8a5a;
-  --emerald-soft: rgba(11, 138, 90, 0.13);
-  --amber: #d98a00;
-  --crimson: #d62d47;
-  --crimson-soft: rgba(214, 45, 71, 0.12);
-  --bg-glow-1: rgba(255, 196, 46, 0.24);
-  --bg-glow-2: rgba(255, 79, 56, 0.12);
-
-  /* Always-dark carbon surfaces (code blocks, playgrounds, enamel medallions, feature card) */
-  --carbon: #18161c;
-  --carbon-2: #24212b;
-  --carbon-3: #302c3a;
-  --carbon-rule: rgba(255, 249, 236, 0.16);
-  --carbon-ink: #fff9ec;
-  --carbon-muted: #c2b9cc;
-
-  /* Legacy aliases so secondary pages stay harmonized */
-  --dusk: var(--paper);
-  --dusk-2: var(--paper-2);
-  --night: var(--surface);
-  --line: var(--rule-soft);
-  --gold: var(--signal);
-  --ember: var(--signal);
-  --parchment: var(--ink);
-  --ash: var(--ink-2);
-  --moss: var(--emerald);
-  --zap: var(--crimson);
-
-  /* Typography */
-  --display: "Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif;
-  --body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "Atkinson Hyperlegible Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
-  --label: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
-
-  /* Layout & tactile geometry */
-  --gutter: clamp(16px, 4vw, 40px);
-  --measure: 66ch;
-  --radius-sm: 10px;
-  --radius: 16px;
-  --radius-lg: 22px;
-  --btn-radius: 12px;
-  --shadow-card: 0 4px 0 #18161c;
-  --shadow-lift: 0 7px 0 #18161c;
-  --shadow-btn: 0 4px 0 #18161c;
-  --shadow-btn-hover: 0 5px 0 #18161c;
-  --shadow-pop: 0 10px 0 #18161c, 0 24px 48px rgba(24, 22, 28, 0.2);
-  --bar-bg: rgba(255, 249, 236, 0.92);
-}
-
-/* Variation 2: "Saturday Morning" (sunburst) — cheerful rounded Fredoka pop, juicy 3D buttons */
-html[data-theme="sunburst"] {
-  color-scheme: light;
-  --paper: #f6f9ff;
-  --paper-2: #e9f1ff;
-  --surface: #ffffff;
-  --surface-hover: #ffffff;
-  --ink: #162238;
-  --ink-2: #4b5c78;
-  --ink-3: #6c7d99;
-  --rule: #d5e2f7;
-  --rule-soft: rgba(22, 34, 56, 0.12);
-  --rule-strong: #b6cbed;
-  --card-bw: 2px;
-  --btn-bw: 0px;
-  --btn-border: transparent;
-
-  --signal: #ff621f;
-  --signal-hover: #eb500f;
-  --signal-ink: #ffffff;
-  --signal-soft: rgba(255, 98, 31, 0.13);
-  --cobalt: #1d63ff;
-  --cobalt-soft: rgba(29, 99, 255, 0.12);
-  --emerald: #0f9d63;
-  --emerald-soft: rgba(15, 157, 99, 0.14);
-  --amber: #e09100;
-  --crimson: #e0345f;
-  --crimson-soft: rgba(224, 52, 95, 0.12);
-  --bg-glow-1: rgba(29, 99, 255, 0.11);
-  --bg-glow-2: rgba(255, 174, 38, 0.18);
-
-  --carbon: #162238;
-  --carbon-2: #20314f;
-  --carbon-3: #2a4066;
-  --carbon-rule: rgba(255, 255, 255, 0.16);
-  --carbon-ink: #f8fbff;
-  --carbon-muted: #b7c8e6;
-
-  --display: "Fredoka", "Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, sans-serif;
-  --radius-sm: 12px;
-  --radius: 22px;
-  --radius-lg: 28px;
-  --btn-radius: 999px;
-  --shadow-card: 0 4px 0 #d5e2f7, 0 8px 20px rgba(29, 99, 255, 0.06);
-  --shadow-lift: 0 7px 0 #b6cbed, 0 16px 32px rgba(29, 99, 255, 0.13);
-  --shadow-btn: 0 4px 0 #c24008;
-  --shadow-btn-hover: 0 5px 0 #a93504;
-  --shadow-pop: 0 18px 46px rgba(22, 34, 56, 0.16);
-  --bar-bg: rgba(246, 249, 255, 0.9);
-}
-
-/* Variation 3: "Tinker Lab" (blueprint) — playful mint-chalk maker notebook & electric cobalt */
-html[data-theme="blueprint"] {
-  color-scheme: light;
-  --paper: #f0f6f3;
-  --paper-2: #e1eee8;
-  --surface: #ffffff;
-  --surface-hover: #fbfefd;
-  --ink: #122320;
-  --ink-2: #435c57;
-  --ink-3: #647f79;
-  --rule: #bed6cc;
-  --rule-soft: rgba(18, 35, 32, 0.12);
-  --rule-strong: #8cb5a6;
-  --card-bw: 1.5px;
-  --btn-bw: 1.5px;
-  --btn-border: #123b9e;
-
-  --signal: #1d56e8;
-  --signal-hover: #1444c4;
-  --signal-ink: #ffffff;
-  --signal-soft: rgba(29, 86, 232, 0.11);
-  --cobalt: #0d8a6a;
-  --cobalt-soft: rgba(13, 138, 106, 0.12);
-  --emerald: #0c8a56;
-  --emerald-soft: rgba(12, 138, 86, 0.13);
-  --amber: #e35d1e;
-  --crimson: #cf3442;
-  --crimson-soft: rgba(207, 52, 66, 0.11);
-  --bg-glow-1: rgba(13, 184, 132, 0.12);
-  --bg-glow-2: rgba(29, 86, 232, 0.11);
-
-  --carbon: #122320;
-  --carbon-2: #1a332e;
-  --carbon-3: #23423c;
-  --carbon-rule: rgba(240, 246, 243, 0.16);
-  --carbon-ink: #f0f6f3;
-  --carbon-muted: #a6c4bc;
-
-  --display: "Space Grotesk", "Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, sans-serif;
-  --radius-sm: 8px;
-  --radius: 14px;
-  --radius-lg: 20px;
-  --btn-radius: 10px;
-  --shadow-card: 0 3px 0 #c9dfd6;
-  --shadow-lift: 0 6px 0 #9fc4b6, 0 12px 24px rgba(18, 35, 32, 0.08);
-  --shadow-btn: 0 3px 0 #0f3287;
-  --shadow-btn-hover: 0 4px 0 #0b2669;
-  --shadow-pop: 0 20px 48px rgba(18, 35, 32, 0.16);
-  --bar-bg: rgba(240, 246, 243, 0.9);
-}
-
-/* Variation 4: "Dunder Press" (paper) — warm archival editorial print studio */
-html[data-theme="paper"] {
-  color-scheme: light;
-  --paper: #f6f2e9;
-  --paper-2: #ede7da;
-  --surface: #fffdf9;
-  --surface-hover: #ffffff;
-  --ink: #171512;
-  --ink-2: #554e45;
-  --ink-3: #787064;
-  --rule: rgba(23, 21, 18, 0.12);
-  --rule-soft: rgba(23, 21, 18, 0.12);
-  --rule-strong: rgba(23, 21, 18, 0.25);
-  --card-bw: 1px;
-  --btn-bw: 1.5px;
-  --btn-border: #e54826;
-
-  --signal: #e54826;
-  --signal-hover: #cc3a1b;
-  --signal-ink: #ffffff;
-  --signal-soft: rgba(229, 72, 38, 0.1);
-  --cobalt: #2353d6;
-  --cobalt-soft: rgba(35, 83, 214, 0.1);
-  --emerald: #138050;
-  --emerald-soft: rgba(19, 128, 80, 0.12);
-  --amber: #c97d00;
-  --crimson: #c73232;
-  --crimson-soft: rgba(199, 50, 50, 0.1);
-  --bg-glow-1: rgba(229, 72, 38, 0.08);
-  --bg-glow-2: rgba(35, 83, 214, 0.08);
-
-  --carbon: #171512;
-  --carbon-2: #221f1b;
-  --carbon-3: #2e2a24;
-  --carbon-rule: rgba(246, 242, 233, 0.14);
-  --carbon-ink: #f6f2e9;
-  --carbon-muted: #b5aca0;
-
-  --display: "Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, sans-serif;
-  --radius-sm: 8px;
-  --radius: 14px;
-  --radius-lg: 20px;
-  --btn-radius: 10px;
-  --shadow-card: 0 1px 2px rgba(23, 21, 18, 0.04), 0 4px 12px rgba(23, 21, 18, 0.04);
-  --shadow-lift: 0 10px 26px rgba(23, 21, 18, 0.1), 0 2px 6px rgba(23, 21, 18, 0.06);
-  --shadow-btn: 0 2px 0 rgba(23, 21, 18, 0.16);
-  --shadow-btn-hover: 0 6px 16px rgba(229, 72, 38, 0.24);
-  --shadow-pop: 0 22px 54px rgba(23, 21, 18, 0.16), 0 4px 14px rgba(23, 21, 18, 0.08);
-  --bar-bg: rgba(246, 242, 233, 0.88);
-}
-
-/* Variation 5: "Midnight Arcade" (cabinet) — playful dark obsidian cabinet, crisp & electric */
-html[data-theme="cabinet"],
-html[data-theme="dark"] {
   color-scheme: dark;
+
+  /* Midnight Arcade — deep warm obsidian, crisp tactile cabinet surfaces, electric accents */
   --paper: #111216;
   --paper-2: #191b22;
   --surface: #1b1e26;
@@ -261,6 +34,7 @@ html[data-theme="dark"] {
   --btn-bw: 2px;
   --btn-border: #ff7959;
 
+  /* Signature arcade inks */
   --signal: #ff5636;
   --signal-hover: #ff6e52;
   --signal-ink: #ffffff;
@@ -275,6 +49,7 @@ html[data-theme="dark"] {
   --bg-glow-1: rgba(255, 184, 46, 0.11);
   --bg-glow-2: rgba(61, 224, 146, 0.09);
 
+  /* Deep cabinet & terminal wells */
   --carbon: #0b0c0f;
   --carbon-2: #15171e;
   --carbon-3: #20242f;
@@ -282,7 +57,27 @@ html[data-theme="dark"] {
   --carbon-ink: #f8f5ec;
   --carbon-muted: #b3b9c7;
 
-  --display: "Space Grotesk", "Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, sans-serif;
+  /* Legacy aliases so secondary pages stay harmonized */
+  --dusk: var(--paper);
+  --dusk-2: var(--paper-2);
+  --night: var(--surface);
+  --line: var(--rule-soft);
+  --gold: var(--signal);
+  --ember: var(--signal);
+  --parchment: var(--ink);
+  --ash: var(--ink-2);
+  --moss: var(--emerald);
+  --zap: var(--crimson);
+
+  /* Typography */
+  --display: "Space Grotesk", "Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif;
+  --body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Atkinson Hyperlegible Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --label: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+
+  /* Layout & tactile cabinet geometry */
+  --gutter: clamp(16px, 4vw, 40px);
+  --measure: 66ch;
   --radius-sm: 10px;
   --radius: 16px;
   --radius-lg: 22px;
@@ -292,44 +87,21 @@ html[data-theme="dark"] {
   --shadow-btn: 0 4px 0 #a3230d;
   --shadow-btn-hover: 0 5px 0 #8a1d0a;
   --shadow-pop: 0 24px 60px rgba(0, 0, 0, 0.68);
-  --bar-bg: rgba(17, 18, 22, 0.9);
+  --bar-bg: rgba(17, 18, 22, 0.88);
 }
 
-/* Curated per-topic studio accents — high contrast across all 5 themes */
-[data-topic="python"]     { --t-accent: #2260d4; --t-soft: rgba(34, 96, 212, 0.12); }
-[data-topic="javascript"] { --t-accent: #a67000; --t-soft: rgba(235, 174, 0, 0.16); }
-[data-topic="rust"]       { --t-accent: #d44722; --t-soft: rgba(212, 71, 34, 0.12); }
-[data-topic="git"]        { --t-accent: #e04124; --t-soft: rgba(224, 65, 36, 0.12); }
-[data-topic="sql"]        { --t-accent: #0978b8; --t-soft: rgba(9, 120, 184, 0.12); }
-[data-topic="regex"]      { --t-accent: #c75f0a; --t-soft: rgba(199, 95, 10, 0.13); }
-[data-topic="shell"]      { --t-accent: #12804c; --t-soft: rgba(18, 128, 76, 0.13); }
-[data-topic="http"]       { --t-accent: #0c7d74; --t-soft: rgba(12, 125, 116, 0.13); }
-[data-topic="docker"]     { --t-accent: #1175d6; --t-soft: rgba(17, 117, 214, 0.12); }
-[data-topic="css"]        { --t-accent: #723db0; --t-soft: rgba(114, 61, 176, 0.12); }
-[data-topic="mcp"]        { --t-accent: #027bb8; --t-soft: rgba(2, 123, 184, 0.12); }
-
-html[data-theme="cabinet"] [data-topic="python"],
-html[data-theme="dark"] [data-topic="python"]     { --t-accent: #6daeff; --t-soft: rgba(109, 174, 255, 0.17); }
-html[data-theme="cabinet"] [data-topic="javascript"],
-html[data-theme="dark"] [data-topic="javascript"] { --t-accent: #ffd84a; --t-soft: rgba(255, 216, 74, 0.16); }
-html[data-theme="cabinet"] [data-topic="rust"],
-html[data-theme="dark"] [data-topic="rust"]       { --t-accent: #ff825c; --t-soft: rgba(255, 130, 92, 0.17); }
-html[data-theme="cabinet"] [data-topic="git"],
-html[data-theme="dark"] [data-topic="git"]        { --t-accent: #ff7052; --t-soft: rgba(255, 112, 82, 0.17); }
-html[data-theme="cabinet"] [data-topic="sql"],
-html[data-theme="dark"] [data-topic="sql"]        { --t-accent: #52c6ff; --t-soft: rgba(82, 198, 255, 0.17); }
-html[data-theme="cabinet"] [data-topic="regex"],
-html[data-theme="dark"] [data-topic="regex"]      { --t-accent: #ffae47; --t-soft: rgba(255, 174, 71, 0.17); }
-html[data-theme="cabinet"] [data-topic="shell"],
-html[data-theme="dark"] [data-topic="shell"]      { --t-accent: #4fe398; --t-soft: rgba(79, 227, 152, 0.17); }
-html[data-theme="cabinet"] [data-topic="http"],
-html[data-theme="dark"] [data-topic="http"]       { --t-accent: #4ae0d0; --t-soft: rgba(74, 224, 208, 0.17); }
-html[data-theme="cabinet"] [data-topic="docker"],
-html[data-theme="dark"] [data-topic="docker"]     { --t-accent: #5cb8ff; --t-soft: rgba(92, 184, 255, 0.17); }
-html[data-theme="cabinet"] [data-topic="css"],
-html[data-theme="dark"] [data-topic="css"]        { --t-accent: #c299ff; --t-soft: rgba(194, 153, 255, 0.17); }
-html[data-theme="cabinet"] [data-topic="mcp"],
-html[data-theme="dark"] [data-topic="mcp"]        { --t-accent: #6bd6ff; --t-soft: rgba(107, 214, 255, 0.17); }
+/* Curated per-topic Midnight Arcade accents — bright, distinct, high contrast */
+[data-topic="python"]     { --t-accent: #6daeff; --t-soft: rgba(109, 174, 255, 0.17); }
+[data-topic="javascript"] { --t-accent: #ffd84a; --t-soft: rgba(255, 216, 74, 0.16); }
+[data-topic="rust"]       { --t-accent: #ff825c; --t-soft: rgba(255, 130, 92, 0.17); }
+[data-topic="git"]        { --t-accent: #ff7052; --t-soft: rgba(255, 112, 82, 0.17); }
+[data-topic="sql"]        { --t-accent: #52c6ff; --t-soft: rgba(82, 198, 255, 0.17); }
+[data-topic="regex"]      { --t-accent: #ffae47; --t-soft: rgba(255, 174, 71, 0.17); }
+[data-topic="shell"]      { --t-accent: #4fe398; --t-soft: rgba(79, 227, 152, 0.17); }
+[data-topic="http"]       { --t-accent: #4ae0d0; --t-soft: rgba(74, 224, 208, 0.17); }
+[data-topic="docker"]     { --t-accent: #5cb8ff; --t-soft: rgba(92, 184, 255, 0.17); }
+[data-topic="css"]        { --t-accent: #c299ff; --t-soft: rgba(194, 153, 255, 0.17); }
+[data-topic="mcp"]        { --t-accent: #6bd6ff; --t-soft: rgba(107, 214, 255, 0.17); }
 
 /* ==========================================================================
    Base & Typography
@@ -351,8 +123,8 @@ body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(ellipse 85% 50% at 10% -6%, var(--bg-glow-1), transparent 62%),
-    radial-gradient(ellipse 70% 45% at 92% 4%, var(--bg-glow-2), transparent 58%),
+    radial-gradient(ellipse 80% 48% at 10% -4%, var(--bg-glow-1), transparent 62%),
+    radial-gradient(ellipse 68% 44% at 92% 6%, var(--bg-glow-2), transparent 58%),
     var(--paper);
   color: var(--ink);
   font: 17px/1.62 var(--body);
@@ -464,102 +236,6 @@ p { margin: 0 0 1em; }
 .bar nav > .nav-club { color: var(--ink); }
 .bar nav > .nav-club::before { content: "★ "; color: var(--signal); }
 
-/* Visual Theme Picker Dropdown in the Top Bar */
-details.theme-picker {
-  border: 0; padding: 0; background: none; position: relative; flex: none;
-}
-.theme-picker > summary {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 7px 12px 7px 10px; border-radius: 999px;
-  background: var(--surface); color: var(--ink);
-  border: var(--card-bw) solid var(--rule);
-  box-shadow: 0 2px 0 var(--rule-soft);
-  font: 700 0.84rem/1 var(--display);
-  cursor: pointer; list-style: none; user-select: none;
-  transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
-}
-.theme-picker > summary::-webkit-details-marker { display: none; }
-.theme-picker > summary:hover,
-.theme-picker[open] > summary {
-  border-color: var(--signal);
-  background: var(--surface-hover);
-  transform: translateY(-1px);
-}
-.theme-dots { display: inline-flex; align-items: center; gap: 3px; }
-.theme-dots i {
-  display: block; width: 10px; height: 10px; border-radius: 999px;
-  border: 1.5px solid rgba(24, 22, 28, 0.35);
-}
-.theme-picker-panel {
-  position: absolute; top: calc(100% + 10px); right: 0; z-index: 30;
-  width: min(310px, calc(100vw - 2 * var(--gutter)));
-  padding: 12px;
-  background: var(--surface);
-  border: var(--card-bw) solid var(--rule-strong);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-pop);
-}
-.theme-picker-head {
-  margin: 0 0 8px; padding: 0 4px;
-  font: 600 0.7rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.09em;
-  color: var(--ink-3);
-}
-.theme-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.theme-opt {
-  display: flex; align-items: center; gap: 11px; width: 100%; text-align: left;
-  padding: 9px 10px; border-radius: 11px;
-  background: transparent; color: var(--ink);
-  border: 1.5px solid transparent; cursor: pointer; font: inherit;
-  transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.12s ease;
-}
-.theme-opt:hover, .theme-opt:focus-visible {
-  background: var(--paper-2); border-color: var(--rule-strong);
-}
-.theme-opt[aria-pressed="true"] {
-  background: var(--signal-soft); border-color: var(--signal);
-}
-.theme-swatch {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
-  width: 34px; height: 34px; padding: 4px; border-radius: 9px; flex: none;
-  border: 1.5px solid rgba(24, 22, 28, 0.25);
-  box-shadow: 0 2px 0 rgba(24, 22, 28, 0.18);
-}
-.theme-swatch span { border-radius: 3px; display: block; }
-.theme-swatch span:first-child { grid-column: 1 / -1; }
-.theme-opt-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
-.theme-opt-copy b { font: 700 0.94rem/1.15 var(--display); color: var(--ink); }
-.theme-opt-copy small { font: 400 0.78rem/1.25 var(--body); color: var(--ink-2); }
-.theme-check {
-  font: 700 0.9rem/1 var(--mono); color: var(--signal); opacity: 0; flex: none;
-}
-.theme-opt[aria-pressed="true"] .theme-check { opacity: 1; }
-
-/* Inline playful "Pick a vibe" strip on the home page */
-.vibe-bar {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
-  margin: 0 0 22px; padding: 10px 14px;
-  background: var(--paper-2);
-  border: var(--card-bw) solid var(--rule);
-  border-radius: var(--radius);
-}
-.vibe-label {
-  font: 700 0.74rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.08em;
-  color: var(--ink-2); margin: 0 4px 0 0;
-}
-.vibe-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-.vibe-pill {
-  display: inline-flex; align-items: center; gap: 7px;
-  padding: 6px 11px; border-radius: 999px;
-  background: var(--surface); color: var(--ink);
-  border: 1.5px solid var(--rule-soft);
-  font: 700 0.82rem/1 var(--display); cursor: pointer;
-  transition: transform 0.12s ease, border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
-}
-.vibe-pill:hover { transform: translateY(-1px); border-color: var(--rule-strong); }
-.vibe-pill[aria-pressed="true"] {
-  background: var(--ink); color: var(--paper); border-color: var(--ink);
-}
-
 /* Topics Dropdown Menu */
 details.menu { border: 0; padding: 0; position: static; background: none; }
 .menu > summary { cursor: pointer; list-style: none; user-select: none; }
@@ -626,14 +302,12 @@ details.menu { border: 0; padding: 0; position: static; background: none; }
   .bar { position: relative; flex-wrap: wrap; gap: 8px 10px; }
   .bar nav { order: 3; width: 100%; margin: 0; gap: 2px; justify-content: space-between; flex-wrap: nowrap; overflow-x: auto; }
   .bar nav > a, .menu > summary { padding: 6px 8px; font-size: 0.85rem; white-space: nowrap; }
-  .bar .theme-picker { margin-left: auto; }
-  .bar .theme-picker-name { display: none; }
-  .bar .btn-small { margin-left: 0; }
+  .bar .btn-small { margin-left: auto; }
   .menu-panel { left: var(--gutter); right: var(--gutter); width: auto; max-height: calc(100vh - 120px); }
 }
 
 /* ==========================================================================
-   Buttons — Tactile & Theme-Adaptive
+   Buttons — Tactile Arcade Cabinet Press
    ========================================================================== */
 
 .btn {
@@ -675,7 +349,7 @@ details.menu { border: 0; padding: 0; position: static; background: none; }
    Core Layout Primitives
    ========================================================================== */
 
-main { display: block; }
+main { display: block; position: relative; z-index: 1; }
 .section { max-width: 1160px; margin: 0 auto; padding: 56px var(--gutter) 8px; }
 .kicker {
   font: 600 0.78rem/1.2 var(--mono);
@@ -1072,27 +746,21 @@ main { display: block; }
 .home-proof { margin: 14px 0 0; }
 @media (max-width: 820px) { .how-steps { grid-template-columns: 1fr; } }
 
-/* Dunder Club Feature Band — Bold Dark Carbon Card */
+/* Dunder Club Feature Band — Elevated Midnight Arcade Cabinet Card */
 .club-end {
   display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
   gap: 24px 48px; align-items: center;
   padding: clamp(24px, 4vw, 40px);
-  background: var(--carbon);
+  background: linear-gradient(135deg, #222634 0%, #191c26 100%);
   color: var(--carbon-ink);
-  border: var(--card-bw) solid var(--carbon-rule);
+  border: var(--card-bw) solid rgba(255, 86, 54, 0.5);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lift);
+  box-shadow: 0 6px 0 #07080a, 0 18px 40px rgba(0, 0, 0, 0.55);
 }
 .club-end .kicker { color: #ff8c6b; }
 .club-end h2 { color: var(--carbon-ink); margin-bottom: 0.35em; }
 .club-end .lede { color: var(--carbon-muted); margin-bottom: 0; font-size: 1.02rem; }
 .club-end a:not(.dq-club-join) { color: #ff9c80; }
-html[data-theme="cabinet"] .club-end,
-html[data-theme="dark"] .club-end {
-  background: linear-gradient(135deg, #222634 0%, #191c26 100%);
-  border-color: rgba(255, 86, 54, 0.5);
-  box-shadow: 0 6px 0 #07080a, 0 18px 40px rgba(0, 0, 0, 0.55);
-}
 @media (max-width: 900px) { .club-end { grid-template-columns: 1fr; } }
 
 /* ==========================================================================
@@ -1100,6 +768,7 @@ html[data-theme="dark"] .club-end {
    ========================================================================== */
 
 .foot {
+  position: relative; z-index: 1;
   margin-top: 72px;
   padding: 48px var(--gutter) 40px;
   background: var(--paper-2);
@@ -2121,6 +1790,170 @@ tbody th { font-weight: 700; color: var(--ink); }
 
 @media (max-width: 900px) { .cm-prince { display: none; } }
 @media (max-width: 620px) { .cm-jazz, .cm-clive { display: none; } .parade { gap: 8px; } }
+
+/* ==========================================================================
+   Midnight Arcade Ambient Parallax Sky (site/sky.ts + static/arcade.ts)
+   Three GPU-composited depth layers behind the page: distant twinkling stars
+   & moon, drifting obsidian clouds (clickable for rain/lightning), and
+   margin-only floating pixel charms, code glyphs & arcade fireflies.
+   ========================================================================== */
+
+.sky {
+  position: fixed; inset: 0; z-index: 0;
+  overflow: hidden; pointer-events: none;
+  transition: background-color 0.1s ease;
+}
+.sky.is-flash { background-color: rgba(120, 196, 255, 0.09); }
+
+.sky-layer {
+  position: absolute; inset: -60px -48px;
+  will-change: transform;
+  transform: translate3d(
+    calc(var(--mx, 0) * var(--px, 0px)),
+    calc(var(--my, 0) * var(--py, 0px) - var(--sy, 0px) * var(--ps, 0)),
+    0
+  );
+}
+.sky-far  { --px: -7px;  --py: -5px;  --ps: 0.035; }
+.sky-mid  { --px: -16px; --py: -11px; --ps: 0.085; }
+.sky-near { --px: -28px; --py: -18px; --ps: 0.16; }
+
+.sky i, .sky span { position: absolute; display: block; image-rendering: pixelated; }
+
+/* Distant starfield */
+.star {
+  width: 10px; height: 10px; margin: -5px;
+  background: url("img/sky/star.svg") 0 0 / 20px 10px;
+  opacity: 0.65;
+  animation: twinkle var(--tw, 3.4s) steps(1) var(--twd, 0s) infinite;
+}
+.star.is-mint { background-image: url("img/sky/star_mint.svg"); }
+.star.dim { width: 5px; height: 5px; background-size: 10px 5px; opacity: 0.34; }
+@keyframes twinkle { 50% { background-position: 100% 0; } }
+
+/* Crescent moon & occasional shooting stars */
+.moon {
+  right: 5%; top: 11%; width: 40px; height: 40px; opacity: 0.8;
+  background: url("img/sky/moon.svg") 0 0 / 100% 100%;
+  filter: drop-shadow(0 0 14px rgba(248, 245, 236, 0.22));
+}
+.shoot {
+  left: 10%; top: 10%; width: 88px; height: 2px; rotate: 20deg; transform-origin: right center;
+  background: linear-gradient(to right, transparent, rgba(255, 194, 51, 0.85));
+  opacity: 0;
+  animation: shoot 24s linear 5s infinite;
+}
+.shoot::after {
+  content: ""; position: absolute; right: -2px; top: -1px; width: 4px; height: 4px;
+  background: #fff6d6;
+}
+.shoot-2 {
+  left: 66%; top: 18%; width: 72px; rotate: 162deg;
+  background: linear-gradient(to right, transparent, rgba(88, 184, 255, 0.8));
+  animation: shoot-2 31s linear 16s infinite;
+}
+@keyframes shoot {
+  0% { translate: 0 0; opacity: 0; }
+  0.8% { opacity: 0.9; }
+  4.2% { translate: 420px 152px; opacity: 0; }
+  100% { translate: 420px 152px; opacity: 0; }
+}
+@keyframes shoot-2 {
+  0% { translate: 0 0; opacity: 0; }
+  0.8% { opacity: 0.85; }
+  4% { translate: -340px 115px; opacity: 0; }
+  100% { translate: -340px 115px; opacity: 0; }
+}
+
+/* Obsidian pixel clouds (clickable for rain + lightning) */
+.cloud {
+  left: 0;
+  width: calc(var(--w) * var(--s) * 1px);
+  height: calc(var(--h) * var(--s) * 1px);
+  background: var(--img) 0 0 / 100% 100%;
+  opacity: 0.56;
+  translate: var(--x) 0;
+  animation: cloud-drift var(--dur) linear var(--d) infinite;
+  transition: filter 0.45s ease, opacity 0.45s ease;
+}
+.cloud-big  { --w: 34; --h: 12; --img: url("img/sky/cloud_big.svg"); }
+.cloud-mid  { --w: 23; --h: 8;  --img: url("img/sky/cloud_mid.svg"); opacity: 0.46; }
+.cloud-puff { --w: 14; --h: 6;  --img: url("img/sky/cloud_puff.svg"); opacity: 0.34; }
+@keyframes cloud-drift {
+  from { translate: calc(var(--w) * var(--s) * -1px) 0; }
+  to   { translate: 104vw 0; }
+}
+html.over-cloud { cursor: pointer; }
+.cloud.is-raining { filter: brightness(1.3) saturate(1.2); opacity: 0.9; }
+.sky .drop {
+  top: 85%; width: 2px; height: 10px; background: #58b8ff; opacity: 0;
+  animation: drop-fall 0.85s linear infinite;
+}
+.sky .drop::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 2px; height: 2px; background: #c4ecff; }
+@keyframes drop-fall {
+  0% { translate: 0 0; opacity: 0.85; }
+  92% { opacity: 0.85; }
+  100% { translate: -6px var(--fall, 600px); opacity: 0; }
+}
+.sky .bolt {
+  left: calc(50% - 14px); top: 88%; width: 28px; height: 48px;
+  background: url("img/sky/bolt.svg") 0 0 / 100% 100%;
+  filter: drop-shadow(0 0 8px rgba(255, 194, 51, 0.85));
+}
+
+/* Occasional distant pixel gull flock */
+.flock { left: 0; top: 20%; width: 90px; height: 44px; opacity: 0.5; translate: -120px 0; animation: flock 64s linear 8s infinite; }
+@keyframes flock { 0% { translate: -120px 0; } 44% { translate: calc(100vw + 40px) -64px; } 100% { translate: calc(100vw + 40px) -64px; } }
+.bird { width: 27px; height: 12px; background: url("img/sky/bird.svg") 0 0 / 54px 12px; animation: flap 0.55s steps(1) infinite; }
+.bird:nth-child(1) { left: 0; top: 14px; }
+.bird:nth-child(2) { left: 32px; top: 0; animation-delay: -0.2s; }
+.bird:nth-child(3) { left: 58px; top: 26px; animation-delay: -0.35s; scale: 0.8; }
+@keyframes flap { 50% { background-position: 100% 0; } }
+
+/* Near parallax outer-margin pixel charms, code glyphs & glowing arcade fireflies */
+.charm {
+  opacity: 0.34;
+  animation: charm-bob var(--fd, 14s) ease-in-out var(--fw, 0s) infinite;
+}
+.charm-gem   { width: 24px; height: 21px; background: url("img/sky/gem.svg") 0 0 / 100% 100%; }
+.charm-spark { width: 21px; height: 21px; background: url("img/sky/spark.svg") 0 0 / 100% 100%; }
+.charm-heart { width: 21px; height: 21px; background: url("img/sky/heart.svg") 0 0 / 100% 100%; }
+.charm-code {
+  font: 600 0.88rem/1 var(--mono); letter-spacing: 0.04em;
+  color: var(--ink-3); opacity: 0.32;
+}
+@keyframes charm-bob {
+  0%, 100% { translate: 0 0; rotate: -3deg; }
+  50% { translate: 0 -16px; rotate: 3deg; }
+}
+
+.mote {
+  width: 4px; height: 4px; border-radius: 1px;
+  background: var(--amber);
+  box-shadow: 0 0 8px rgba(255, 194, 51, 0.6);
+  opacity: 0;
+  animation: mote-rise var(--md, 14s) ease-in-out var(--mw, 0s) infinite;
+}
+.mote.is-mint {
+  background: var(--emerald);
+  box-shadow: 0 0 8px rgba(61, 224, 146, 0.55);
+}
+@keyframes mote-rise {
+  0%   { translate: 0 24px; opacity: 0; }
+  20%  { opacity: 0.55; }
+  80%  { opacity: 0.45; }
+  100% { translate: var(--mxo, 10px) -72px; opacity: 0; }
+}
+
+/* Keep outer-margin charms off narrow screens so cards always stay uncluttered */
+@media (max-width: 1240px) {
+  .sky-near { display: none; }
+}
+@media (max-width: 760px) {
+  .star:nth-of-type(n+18), .cloud-mid:nth-of-type(2n), .cloud-puff:nth-of-type(2n) { display: none; }
+  .cloud-big { --s: 3; }
+  .moon { top: 8%; right: 6%; width: 28px; height: 28px; opacity: 0.6; }
+}
 
 /* Coins & Konami toast (arcade.ts) */
 .coin-pop, .coin-rain {

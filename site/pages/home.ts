@@ -2,7 +2,7 @@
 // topic picker, with starter guidance, how-it-works overview, a compact
 // Dunder Club strip, and the castle/gorge cameos in the gaps.
 
-import { gameIcon, gamePage, vibeBarHtml } from "../static/social/bar.ts";
+import { gameIcon, gamePage } from "../static/social/bar.ts";
 import { clubJoinHtml } from "../static/social/club_button.ts";
 import { GAMES, RELEASED, type GameKey, isNew } from "../static/social/games.ts";
 import { playground } from "../../content/try/try.ts";
@@ -131,7 +131,6 @@ export function buildSplash(_posts: Post[], prefix = ""): string {
 
   const body = `
 <section class="home-open" id="games" aria-labelledby="home-h">
-  ${vibeBarHtml()}
   <div class="home-hero-grid">
     <div class="home-hero-copy">
       <p class="home-eyebrow">Free · In your browser · No&nbsp;sign&#8209;up</p>
@@ -179,7 +178,7 @@ export function buildSplash(_posts: Post[], prefix = ""): string {
   </ul>
 </section>
 
-${cast.top ? `<div class="diorama-section"><div class="diorama-frame">${cast.top}<div class="diorama-caption"><span><b>Interactive diorama</b> · move your cursor to lead the squire, or hover the bunny</span><span>${RELEASED.length} original pixel-art worlds</span></div></div></div>` : ""}
+${cast.top ? `<div class="diorama-section"><div class="diorama-frame">${cast.top}<div class="diorama-caption"><span><b>Interactive stage</b> · move your cursor to lead the squire, hover the bunny, or click a cloud in the sky</span><span>${RELEASED.length} original pixel-art worlds</span></div></div></div>` : ""}
 
 <section class="section home-how" aria-labelledby="how-h">
   <p class="kicker">How every topic works</p>

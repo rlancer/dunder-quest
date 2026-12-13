@@ -61,47 +61,5 @@ export function siteNav(prefix = "/", active = ""): string {
     + link("quiz/", "Quizzes") + link("shorts/", "Shorts") + link("blog/", "Blog") + link("search/", "Search");
 }
 
-/** The 5 playful site theme variations, shared by site/lib.ts, home.ts and deploy/src/pages.ts. */
-export const THEMES = [
-  { id: "cartridge", name: "Pocket Arcade", vibe: "Toybox cream & ink", colors: ["#fff9ec", "#ff4f38", "#2264f2"] },
-  { id: "sunburst", name: "Saturday Morning", vibe: "Juicy rounded pop", colors: ["#f6f9ff", "#ff621f", "#1d63ff"] },
-  { id: "blueprint", name: "Tinker Lab", vibe: "Maker notebook mint", colors: ["#f0f6f3", "#1d56e8", "#0c8a56"] },
-  { id: "paper", name: "Dunder Press", vibe: "Warm studio print", colors: ["#f6f2e9", "#e54826", "#171512"] },
-  { id: "cabinet", name: "Midnight Arcade", vibe: "Crisp dark cabinet", colors: ["#111216", "#ff5636", "#3de092"] },
-] as const;
-
-export const DEFAULT_THEME = THEMES[0].id;
-
-/** Tiny inline boot script to restore the chosen theme before first paint (zero flash). */
-export const themeBootScript = (): string =>
-  `<script>(function(){try{var t=localStorage.getItem("dq-theme");if(t==="dark")t="cabinet";if(t==="light")t="paper";if(t&&/^(cartridge|sunburst|blueprint|paper|cabinet)$/.test(t))document.documentElement.dataset.theme=t;}catch(e){}})();</script>`;
-
-/** Visual Theme Picker dropdown in the top bar. */
-export function themePickerHtml(): string {
-  const def = THEMES[0];
-  const dots = (colors: readonly [string, string, string]) =>
-    `<span class="theme-dots" aria-hidden="true">${colors.map((c) => `<i style="background:${c}"></i>`).join("")}</span>`;
-  const items = THEMES.map((t) => {
-    const active = t.id === DEFAULT_THEME;
-    return `<li><button type="button" class="theme-opt" data-set-theme="${t.id}" data-theme-name="${esc(t.name)}" data-theme-colors="${t.colors.join(",")}" aria-pressed="${active}">`
-      + `<span class="theme-swatch" style="background:${t.colors[0]}" aria-hidden="true"><span style="background:${t.colors[1]}"></span><span style="background:${t.colors[2]}"></span><span style="background:${t.colors[0]}"></span></span>`
-      + `<span class="theme-opt-copy"><b>${esc(t.name)}</b><small>${esc(t.vibe)}</small></span>`
-      + `<span class="theme-check" aria-hidden="true">✓</span></button></li>`;
-  }).join("");
-  return `<details class="theme-picker"><summary aria-label="Choose visual theme">${dots(def.colors)}<span class="theme-picker-name" data-theme-label>${esc(def.name)}</span></summary>`
-    + `<div class="theme-picker-panel"><p class="theme-picker-head">Pick a look &amp; feel</p><ul class="theme-list">${items}</ul></div></details>`;
-}
-
-/** Compact inline one-click theme switcher strip for the home page. */
-export function vibeBarHtml(): string {
-  const pills = THEMES.map((t) => {
-    const active = t.id === DEFAULT_THEME;
-    return `<button type="button" class="vibe-pill" data-set-theme="${t.id}" data-theme-name="${esc(t.name)}" data-theme-colors="${t.colors.join(",")}" aria-pressed="${active}">`
-      + `<span class="theme-dots" aria-hidden="true"><i style="background:${t.colors[0]}"></i><i style="background:${t.colors[1]}"></i></span>`
-      + `${esc(t.name)}</button>`;
-  }).join("");
-  return `<div class="vibe-bar" role="region" aria-label="Theme variations"><p class="vibe-label">Try a vibe:</p><div class="vibe-pills">${pills}</div></div>`;
-}
-
-/** The script that closes the menus and runs the theme picker. Put it after the bar. */
+/** The script that closes the menus and drives the home arcade rail. Put it after the bar. */
 export const menuScript = (prefix = "/"): string => `<script src="${prefix}static/menu.js" defer></script>`;

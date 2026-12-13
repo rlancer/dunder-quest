@@ -4,7 +4,7 @@
 // borrow the site's stylesheet and bar, so they look like the rest of it.
 
 import { GAMES, ORDER, RELEASED, bestLine, formatTime, summarize } from "../../site/static/social/games.ts";
-import { menuScript, siteNav, themeBootScript, themePickerHtml } from "../../site/static/social/bar.ts";
+import { menuScript, siteNav } from "../../site/static/social/bar.ts";
 import { avatarSvg } from "../../site/static/social/avatar.ts";
 import { icon, linkedInCertUrl, shareButtons } from "../../site/static/social/share.ts";
 import { certJson, certsOf, leaderboard, publicPlayer, savesOf } from "./api";
@@ -46,12 +46,11 @@ function shell(origin: string, meta: Meta, body: string, data: Record<string, st
 <meta name="twitter:description" content="${esc(meta.description)}">
 <meta name="twitter:image" content="${esc(meta.image)}">
 <meta name="twitter:image:alt" content="${esc(meta.imageAlt)}">
-<meta name="theme-color" content="#fff9ec">
+<meta name="theme-color" content="#111216">
 <link rel="icon" href="/static/img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Fredoka:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-${themeBootScript()}
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/style.css">
 <link rel="stylesheet" href="/static/social/social.css">
 </head>
@@ -60,7 +59,6 @@ ${themeBootScript()}
 <header class="bar">
   <a class="brand" href="/"><span class="brand-badge"><img src="/static/img/squire.png" alt="" width="16" height="24"></span><span class="wordmark"><span class="sr">Dunder Quest</span><span aria-hidden="true"><i>__</i>dunder_<wbr>quest<i>__</i></span></span></a>
   <nav aria-label="Site">${siteNav("/")}</nav>
-  ${themePickerHtml()}
 </header>
 <main id="main">
 ${body}
