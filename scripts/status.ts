@@ -22,14 +22,14 @@ const SHORTS = join(ROOT, "content", "shorts");
 export const NUMBERS_AFTER_DAYS = 2;
 
 export type ShortStatus = {
-  name: string; topic: TopicKey; game: GameKey; level: ShortLevel | ""; title: string; video: string; published: string;
+  name: string; topic: TopicKey; game?: GameKey; series?: string; level: ShortLevel | ""; title: string; video: string; published: string;
   numbers?: { on: string; views: number; viewedPct?: number; avgSeconds?: number };
 };
 
 /** Every Short, by name: what its short.json says about where it is on YouTube (optionally overlaid with live YouTube/Exuvia publish dates). */
 export function loadShortStatus(livePublished?: ReadonlyMap<string, string>): ShortStatus[] {
   const all: ShortStatus[] = [];
-  for (const topic of readdirSync(SHORTS, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)) {
+  for (const topic of readdirSync(SHORTS, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== "node_modules").map((d) => d.name)) {
     for (const name of readdirSync(join(SHORTS, topic))) {
       const file = join(SHORTS, topic, name, "short.json");
       if (!existsSync(file)) continue;
@@ -40,6 +40,7 @@ export function loadShortStatus(livePublished?: ReadonlyMap<string, string>): Sh
         name,
         topic: topic as TopicKey,
         game: json.game,
+        series: json.series,
         level: isShortLevel(json.level) ? json.level : "",
         title: json.title,
         video,
@@ -142,13 +143,15 @@ export function status(today: string, livePublished?: ReadonlyMap<string, string
 
   out.push(...shortsMatrix(shorts));
 
+  const shortOwner = (s: ShortStatus) => (s.game ? (GAMES[s.game]?.name ?? s.game) : (s.series ?? TOPICS[s.topic].word));
+
   const due = dueNumbers(shorts, today);
   out.push("", "## Shorts due their numbers", "", `Public ${NUMBERS_AFTER_DAYS} days or more, with no \`numbers\` in their short.json yet (live stats are tracked daily in Exuvia; optional local snapshot per content/shorts/README.md, step 12).`, "");
-  out.push(...(due.length ? due.map((s) => `- \`${s.name}\` (${GAMES[s.game]?.name ?? s.game}), public since ${s.published}`) : ["None."]));
+  out.push(...(due.length ? due.map((s) => `- \`${s.name}\` (${shortOwner(s)}), public since ${s.published}`) : ["None."]));
 
   const unpublished = shorts.filter((s) => !s.video || !s.published);
   out.push("", "## Shorts not marked public in short.json yet", "");
-  out.push(...(unpublished.length ? unpublished.map((s) => `- \`${s.name}\` (${GAMES[s.game]?.name ?? s.game}): ${s.video ? `uploaded as ${s.video} (live go-live status tracked in YouTube/Exuvia)` : "not uploaded"}`) : ["None."]));
+  out.push(...(unpublished.length ? unpublished.map((s) => `- \`${s.name}\` (${shortOwner(s)}): ${s.video ? `uploaded as ${s.video} (live go-live status tracked in YouTube/Exuvia)` : "not uploaded"}`) : ["None."]));
 
   const counted = shorts.filter((s) => s.numbers).sort((a, b) => b.numbers!.views - a.numbers!.views);
   out.push("", "## Shorts' numbers, most viewed first", "");
@@ -156,7 +159,7 @@ export function status(today: string, livePublished?: ReadonlyMap<string, string
     out.push("| Short | Game | Read on | Views | Viewed (%) | Average view (s) |", "| --- | --- | --- | --- | --- | --- |");
     for (const s of counted) {
       const n = s.numbers!;
-      out.push(`| [${s.title}](https://www.youtube.com/shorts/${s.video}) | ${GAMES[s.game]?.name ?? s.game} | ${n.on} | ${n.views} | ${n.viewedPct ?? ""} | ${n.avgSeconds ?? ""} |`);
+      out.push(`| [${s.title}](https://www.youtube.com/shorts/${s.video}) | ${shortOwner(s)} | ${n.on} | ${n.views} | ${n.viewedPct ?? ""} | ${n.avgSeconds ?? ""} |`);
     }
   } else out.push("None noted yet.");
   return out.join("\n") + "\n";

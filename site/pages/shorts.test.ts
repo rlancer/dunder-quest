@@ -134,3 +134,24 @@ test("loadShorts includes a Short with video ID and blank short.json published w
   expect(added?.video).toBe("Er0wGkAVHzE");
   expect(added?.published).toBe("2026-12-13");
 });
+
+test("topic-native Shorts without a Godot game load and render cleanly once live-published", async () => {
+  const { buildShorts, buildShortsTopic } = await import("./shorts.ts");
+  const withMcp = loadShorts(new Map([["m8OoK5r2gRQ", "2026-12-14"]]));
+  const mcpShort = withMcp.find((s) => s.name === "mcp-stdio-console-log");
+  expect(mcpShort).toBeDefined();
+  expect(mcpShort?.topic).toBe("mcp");
+  expect(mcpShort?.game).toBeUndefined();
+  expect(mcpShort?.series).toBe("The Switchboard");
+
+  const indexHtml = buildShorts(withMcp, "../");
+  expect(indexHtml).toContain("Model Context Protocol");
+  expect(indexHtml).toContain("The Switchboard");
+  expect(indexHtml).toContain("mcp-stdio-console-log");
+
+  const topicHtml = buildShortsTopic("mcp", withMcp, "../../");
+  expect(topicHtml).toContain("Why console.log() breaks your MCP server");
+  expect(topicHtml).toContain("The Switchboard");
+  expect(topicHtml).toContain('href="../../learn/mcp/"');
+  expect(topicHtml).not.toContain("undefined");
+});

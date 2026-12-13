@@ -1,0 +1,188 @@
+{
+  "title": "Why console.log() breaks your MCP server",
+  "series": "The Switchboard",
+  "level": "beginner",
+  "url": "dunderquest.com",
+  "youtube": {
+    "title": "Why console.log() breaks your MCP server #mcp #ai",
+    "description": "Toby adds one console.log() to his stdio MCP server and ORBIT-9 immediately crashes with a JSON SyntaxError. Pete shows why stdio reserves stdout for JSON-RPC only — and the one-word fix.\n\nBroken (corrupts stdout):\nconsole.log(\"Server ready!\");\n// Client reads stdout and runs JSON.parse:\n// SyntaxError: Unexpected token 'S', \"Server ready!\" is not valid JSON\n\nFix (log to stderr instead):\nconsole.error(\"Server ready!\");\n// stderr → Server ready!\n// stdout → {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"tools\":[\"get_weather\"]}}\n\nLike and subscribe for more 1-minute coding lessons! Try MCP lessons, live playgrounds, and quizzes free (no sign-up) at https://dunderquest.com/",
+    "tags": [
+      "mcp",
+      "model context protocol",
+      "mcp stdio",
+      "mcp console log error",
+      "mcp server tutorial",
+      "json rpc syntaxerror",
+      "unexpected token is not valid json",
+      "console error vs console log",
+      "stdout stderr",
+      "ai agents",
+      "The Switchboard",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Model Context Protocol"
+    ],
+    "video": "m8OoK5r2gRQ",
+    "published": ""
+  },
+  "lesson": [
+    {
+      "label": "Broken (writes junk to stdout)",
+      "code": [
+        "import { serveStdio } from '@modelcontextprotocol/server/stdio';",
+        "console.log('Server ready!'); // corrupts JSON-RPC stream",
+        "void serveStdio(createServer);"
+      ]
+    },
+    {
+      "label": "Fix (log to stderr instead)",
+      "code": [
+        "import { serveStdio } from '@modelcontextprotocol/server/stdio';",
+        "console.error('Server ready!'); // safe: stderr is for logs",
+        "void serveStdio(createServer);"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.16,
+  "tagline": "Learn real code, free in your browser.",
+  "background": "content/shorts/mcp/mcp-stdio-console-log/art/room.jpg",
+  "endBackground": "content/shorts/mcp/mcp-stdio-console-log/art/amb_happy.jpg",
+  "music": {
+    "file": "games/who/assets/audio/music_crate.ogg",
+    "gain_db": -23
+  },
+  "sfx": "games/who/assets/audio",
+  "sfxFiles": {
+    "tick": "games/who/assets/audio/tick.wav",
+    "buzz": "games/who/assets/audio/buzz.wav",
+    "card": "games/who/assets/audio/card.wav",
+    "ok": "games/who/assets/audio/ok.wav",
+    "win": "games/who/assets/audio/win.wav",
+    "run": "games/who/assets/audio/run.wav"
+  },
+  "sfxGain": {
+    "tick": -15,
+    "buzz": -7,
+    "card": -13,
+    "ok": -9,
+    "win": -10,
+    "run": -13
+  },
+  "hook": {
+    "small": "THE SWITCHBOARD · MCP",
+    "big": [
+      "CONSOLE.LOG()",
+      "BROKE MY SERVER?!"
+    ],
+    "rest": "stdio reserves stdout for JSON-RPC only"
+  },
+  "endCard": {
+    "eyebrow": "ONE-MINUTE CODING LESSONS",
+    "name": [
+      "DUNDER",
+      "QUEST"
+    ],
+    "sub": "Live playgrounds · quizzes · interactive lessons · no sign-up"
+  },
+  "cast": {
+    "toby": { "name": "Toby", "voice": "liam" },
+    "pete": { "name": "Pete", "voice": "daniel" },
+    "orbit": { "name": "ORBIT-9", "voice": "brian" }
+  },
+  "mcp": {
+    "file": "weather-server.ts",
+    "logText": "Server ready!",
+    "jsonReply": "{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"tools\":[\"get_weather\"]}}",
+    "parseError": "SyntaxError: Unexpected token 'S', \"Server ready!\" is not valid JSON",
+    "brokenLines": [
+      "import { serveStdio } from '@modelcontextprotocol/server/stdio';",
+      "",
+      "console.log(\"Server ready!\");",
+      "void serveStdio(createServer);"
+    ],
+    "fixedLines": [
+      "import { serveStdio } from '@modelcontextprotocol/server/stdio';",
+      "",
+      "console.error(\"Server ready!\");",
+      "void serveStdio(createServer);"
+    ]
+  },
+  "beats": [
+    {
+      "who": "toby",
+      "text": "I added one console dot log to my MCP server, and now the client refuses to connect!",
+      "say": "[frustrated] I added one console dot log to my M C P server, and now the client refuses to connect!",
+      "hold": 0.25,
+      "do": [
+        { "at": 0, "kind": "scene", "name": "room", "place": "THE SWITCHBOARD · FLOOR B4" },
+        { "at": 0.2, "kind": "mode", "name": "broken", "sfx": "tick" }
+      ]
+    },
+    {
+      "who": "orbit",
+      "text": "SyntaxError. Unexpected token S. Server ready is not valid JSON. Disconnecting, Toby.",
+      "say": "[calm, robotic, polite] Syntax Error. Unexpected token S. Server ready is not valid JSON. Disconnecting, Toby.",
+      "hold": 0.45,
+      "do": [
+        { "at": 0.05, "kind": "scene", "name": "crash", "place": "ORBIT-9 · PARSE FAILURE", "sfx": "buzz" },
+        { "at": 0.15, "kind": "monitor", "name": "crash" },
+        { "at": 0.85, "kind": "stamp", "text": "STDOUT CORRUPTED", "ok": false, "check": "validStdout", "sfx": "buzz" }
+      ]
+    },
+    {
+      "who": "toby",
+      "text": "Wait, it's just a debug log! Why is ORBIT parsing my logs?",
+      "say": "[panicked] Wait, it's just a debug log! Why is ORBIT parsing my logs?",
+      "hold": 0.2
+    },
+    {
+      "who": "pete",
+      "text": "Because stdio MCP only has one wire for replies, Toby: stdout. Every line on stdout must be valid JSON-RPC.",
+      "say": "[sighs, deadpan] Because standard I O M C P only has one wire for replies, Toby: standard out. Every line on standard out must be valid JSON R P C.",
+      "hold": 0.35,
+      "do": [
+        { "at": 0.05, "kind": "scene", "name": "pipes", "place": "STDIO WIRE DIAGRAM", "sfx": "card" },
+        { "at": 0.1, "kind": "monitor", "name": "pipes" }
+      ]
+    },
+    {
+      "who": "toby",
+      "text": "So where am I supposed to log anything?",
+      "say": "[confused] So where am I supposed to log anything?",
+      "hold": 0.15
+    },
+    {
+      "who": "pete",
+      "text": "Stderr. Swap console dot log for console dot error. Same terminal logs for you, zero junk on stdout.",
+      "say": "[dry, matter-of-fact] Standard error. Swap console dot log for console dot error. Same terminal logs for you, zero junk on standard out.",
+      "hold": 0.3,
+      "do": [
+        { "at": 0.05, "kind": "scene", "name": "room", "place": "THE SWITCHBOARD · FLOOR B4", "sfx": "card" },
+        { "at": 0.35, "kind": "mode", "name": "fixed", "sfx": "tick" },
+        { "at": 0.6, "kind": "monitor", "name": "fixed", "sfx": "run" }
+      ]
+    },
+    {
+      "who": "orbit",
+      "text": "Valid JSON-RPC received. Tools list ready. Thank you for using stderr, Toby.",
+      "say": "[warm, robotic, polite] Valid JSON R P C received. Tools list ready. Thank you for using standard error, Toby.",
+      "hold": 0.7,
+      "do": [
+        { "at": 0.05, "kind": "scene", "name": "happy", "place": "ORBIT-9 · CONNECTED", "sfx": "ok" },
+        { "at": 0.35, "kind": "stamp", "text": "VALID JSON-RPC", "ok": true, "holds": true, "check": "validStdout", "sfx": "win" }
+      ]
+    },
+    {
+      "who": "pete",
+      "text": "Like and subscribe for more one-minute coding lessons. Learn free at dunderquest.com.",
+      "say": "[warm, steady] Like and subscribe for more one-minute coding lessons. Learn free at dunderquest dot com.",
+      "hold": 0.8,
+      "do": [
+        { "at": 0, "kind": "end" }
+      ]
+    }
+  ]
+}

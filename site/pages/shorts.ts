@@ -10,11 +10,14 @@ import { CHANNEL, Json, ROOT, SITE_PAGE, SITE_URL, esc, page, read } from "../li
 import { TOPICS, type TopicKey, isTopic, topicTitle } from "../../content/topics.ts";
 import { LEVEL_DESCRIPTIONS, LEVEL_LABELS, LEVEL_ORDER, SHORT_LEVELS, type ShortLevel, isShortLevel } from "../../content/shorts/levels.ts";
 
-/** A YouTube Short, from its content/shorts/<topic>/<name>/short.json (content/shorts/README.md). `game` is whose cast acts it. */
+/** A YouTube Short, from its content/shorts/<topic>/<name>/short.json (content/shorts/README.md). `game` is whose cast acts it, or `series` for a topic-native series. */
 export type Short = {
-  name: string; topic: TopicKey; game: GameKey; level: ShortLevel; title: string; lesson: string; video: string; published: string; background: string;
+  name: string; topic: TopicKey; game?: GameKey; series?: string; level: ShortLevel; title: string; lesson: string; video: string; published: string; background: string;
   code: { label: string; code: string[] }[]; script: { who: string; text: string }[];
 };
+
+const shortAccent = (s: Short): string => (s.game ? GAMES[s.game].accent : TOPICS[s.topic].accent) ?? "#f2b544";
+const shortLabel = (s: Short): string => (s.game ? GAMES[s.game].name : (s.series ?? TOPICS[s.topic].word));
 
 export const SHORTS_DESC = "One-minute programming lessons from the Dunder Quest games: the trap first, then the fix, shown working, with the code and every word that's said.";
 
@@ -212,7 +215,11 @@ export function loadShorts(livePublished?: ReadonlyMap<string, string>): Short[]
     const video = typeof yt.video === "string" ? yt.video.trim() : "";
     const published = (typeof yt.published === "string" && yt.published.trim()) || (video ? livePublished?.get(video) ?? "" : "");
     if (!video || !published) continue;
-    if (!(data.game in GAMES)) throw new Error(`${where}: "game" ${data.game} isn't in games.ts`);
+    if (data.game !== undefined) {
+      if (!(data.game in GAMES)) throw new Error(`${where}: "game" ${data.game} isn't in games.ts`);
+    } else if (typeof data.series !== "string" || !data.series.trim()) {
+      throw new Error(`${where}: needs either "game" or a "series" name`);
+    }
     if (!isShortLevel(data.level)) throw new Error(`${where}: "level" must be one of ${SHORT_LEVELS.join(", ")}`);
     if (!DATE_RE.test(published)) throw new Error(`${where}: "published" should be a date, YYYY-MM-DD`);
     if (!data.lesson?.length) throw new Error(`${where}: a public Short needs a "lesson", the code it teaches, for /shorts/`);
@@ -237,7 +244,8 @@ export function loadShorts(livePublished?: ReadonlyMap<string, string>): Short[]
       }
     }
     shorts.push({
-      name, topic, game: data.game, level: data.level, video, published, background: data.background,
+      name, topic, ...(data.game ? { game: data.game } : {}), ...(data.series ? { series: data.series } : {}),
+      level: data.level, video, published, background: data.background,
       title: yt.title.replace(/\s*#\w+/g, "").trim(),
       lesson: yt.description.split("\n\n")[0],
       code: data.lesson,
@@ -322,12 +330,12 @@ export function shortLevelFilter(shorts: Short[]): string {
   return `<form class="post-filter shorts-filter" aria-label="Filter lessons by skill level">${inputs}</form>`;
 }
 
-/** A Short as a card: its poster, game, level badge and title, linking to its lesson. `id` puts its name on the card, so an old /shorts/#<name> link still lands. */
+/** A Short as a card: its poster, game or series, level badge and title, linking to its lesson. `id` puts its name on the card, so an old /shorts/#<name> link still lands. */
 export function shortCard(s: Short, prefix: string, id = false): string {
   return `
-    <li${id ? ` id="${s.name}"` : ""} data-level="${s.level}" style="--accent:${GAMES[s.game].accent}"><a href="${shortUrl(s, prefix)}">
+    <li${id ? ` id="${s.name}"` : ""} data-level="${s.level}" style="--accent:${shortAccent(s)}"><a href="${shortUrl(s, prefix)}">
       <img src="${prefix}static/img/shorts/${s.name}.png" alt="" width="480" height="270" loading="lazy">
-      <span class="short-card-meta"><span class="kicker">${esc(GAMES[s.game].name)}</span>${levelBadge(s.level)}</span><b>${esc(s.title)}</b></a></li>`;
+      <span class="short-card-meta"><span class="kicker">${esc(shortLabel(s))}</span>${levelBadge(s.level)}</span><b>${esc(s.title)}</b></a></li>`;
 }
 
 /** /shorts/: each topic's newest few Shorts as cards, and a link to all of them. Old links to /shorts/#<name> are sent on to the Short's topic page. */
@@ -336,7 +344,7 @@ export function buildShorts(shorts: Short[], prefix: string): string {
     const mine = shorts.filter((s) => s.topic === key);
     const more = mine.length > SHORTS_PER_TOPIC ? `<a href="${prefix}shorts/${key}/">All ${mine.length} →</a>` : `<a href="${prefix}shorts/${key}/">With their code →</a>`;
     return `
-<section class="section shorts-topic" id="${key}" aria-labelledby="shorts-${key}-h" style="--accent:${GAMES[mine[0].game].accent}">
+<section class="section shorts-topic" id="${key}" aria-labelledby="shorts-${key}-h" style="--accent:${shortAccent(mine[0])}">
   <div class="shorts-topic-head"><h2 id="shorts-${key}-h"><a href="${prefix}shorts/${key}/">${esc(topicTitle(key))}</a></h2>${more}</div>
   <ul class="shorts-home">${mine.map((s, i) => (i < SHORTS_PER_TOPIC ? shortCard(s, prefix, true) : `\n    <li id="${s.name}" hidden><a href="${shortUrl(s, prefix)}">${esc(s.title)}</a></li>`)).join("")}
   </ul>
@@ -349,7 +357,7 @@ export function buildShorts(shorts: Short[], prefix: string): string {
 <section class="section page-head shorts">
   <p class="kicker">Shorts</p>
   <h1>One-minute programming lessons</h1>
-  <p class="lede">Each Short is one thing people search for, acted by the characters of one of our games: the trap first, then the fix, shown working. Pick a topic to see all its lessons, each with the code it teaches and every word that's said. More are on <a href="${CHANNEL}/shorts">the YouTube channel</a>.</p>
+  <p class="lede">Each Short is one thing people search for, acted by our cast: the trap first, then the fix, shown working. Pick a topic to see all its lessons, each with the code it teaches and every word that's said. More are on <a href="${CHANNEL}/shorts">the YouTube channel</a>.</p>
   <nav class="shorts-jump" aria-label="Topics">${jump}</nav>
 </section>
 ${topics}`;
@@ -363,22 +371,28 @@ ${topics}`;
 export function buildShortsTopic(key: TopicKey, all: Short[], prefix: string): string {
   const shorts = sortShortsByLevel(all.filter((s) => s.topic === key));
   const shortItem = (s: Short) => {
-    const game = GAMES[s.game];
+    const game = s.game ? GAMES[s.game] : null;
+    const accent = shortAccent(s);
+    const label = shortLabel(s);
     const code = s.code.map((block) =>
       `<figure class="code"><figcaption>${esc(block.label)}</figcaption><pre><code>${esc(block.code.join("\n"))}</code></pre></figure>`).join("");
     const script = s.script.map((line) => `<li><b>${esc(line.who)}</b> ${esc(line.text)}</li>`).join("");
+    const badgeHref = s.game ? gamePage(s.game, prefix) : `${prefix}learn/${s.topic}/`;
+    const cta = game && s.game
+      ? `<a class="btn" href="${prefix}${game.play.slice(1)}">Play ${esc(game.name)}</a><a class="btn btn-ghost" href="${gamePage(s.game, prefix)}">${esc(game.home.more)}</a>`
+      : `<a class="btn" href="${prefix}learn/${s.topic}/">Learn ${esc(TOPICS[s.topic].name)}</a>`;
     return `
-    <li class="short" id="${s.name}" style="--accent:${game.accent}">
+    <li class="short" id="${s.name}" style="--accent:${accent}">
       <a class="trailer short-player" href="https://www.youtube.com/shorts/${s.video}" data-yt="${s.video}">
         <img src="${prefix}static/img/shorts/${s.name}.png" alt="" loading="lazy"><span class="short-hook" aria-hidden="true">${esc(s.title)}</span>
         <span class="trailer-play" aria-hidden="true"></span><span class="sr">Play the Short: ${esc(s.title)}</span></a>
       <div class="short-copy">
-        <p class="post-kick"><a class="post-kind short-game" href="${gamePage(s.game, prefix)}">${esc(game.name)}</a>${levelBadge(s.level)}<time datetime="${s.published}">${longDate(s.published)}</time></p>
+        <p class="post-kick"><a class="post-kind short-game" href="${badgeHref}">${esc(label)}</a>${levelBadge(s.level)}<time datetime="${s.published}">${longDate(s.published)}</time></p>
         <h3><a href="#${s.name}">${esc(s.title)}</a></h3>
         <p class="short-lesson">${esc(s.lesson)}</p>
         ${code}
         <details class="short-said"><summary>Transcript</summary><ol class="short-script">${script}</ol></details>
-        <div class="cta"><a class="btn" href="${prefix}${game.play.slice(1)}">Play ${esc(game.name)}</a><a class="btn btn-ghost" href="${gamePage(s.game, prefix)}">${esc(GAMES[s.game].home.more)}</a></div>
+        <div class="cta">${cta}</div>
       </div>
     </li>`;
   };
@@ -404,19 +418,25 @@ export function buildShortsTopic(key: TopicKey, all: Short[], prefix: string): s
   }));
   const ld = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": videos }).replace(/</g, "\\u003c")}</script>`;
   const name = TOPICS[key].name;
+  const hasGame = shorts.some((s) => Boolean(s.game));
+  const hubSummary = !hasGame
+    ? ", the step-by-step lessons"
+    : PLAYGROUND_TOPICS.has(key)
+      ? ", the live playground, the game and the quiz"
+      : ", the game and the quiz";
   const jump = shortTopics(all).map((t) =>
     `<a href="${prefix}shorts/${t}/"${t === key ? ' aria-current="page"' : ""}>${esc(TOPICS[t].word)}</a>`).join("");
   const body = `
-<section class="section page-head shorts shorts-filter-wrap" style="--accent:${GAMES[shorts[0].game].accent}">
+<section class="section page-head shorts shorts-filter-wrap" style="--accent:${shortAccent(shorts[0])}">
   <p class="kicker"><a href="${prefix}shorts/">Shorts</a></p>
   <h1>${esc(topicTitle(key))} in a minute</h1>
-  <p class="lede">${shorts.length === 1 ? "One lesson" : `${shorts.length} lessons`} on ${esc(name)}, ordered from beginner basics to advanced edge cases: each one thing people search for, the trap first and then the fix, shown working, with the code it teaches and every word that's said. Everything else on ${esc(name)}${PLAYGROUND_TOPICS.has(key) ? ", the live playground, the game and the quiz" : ", the game and the quiz"} included, is on <a href="${prefix}learn/${key}/">Learn ${esc(name)}</a>.</p>
+  <p class="lede">${shorts.length === 1 ? "One lesson" : `${shorts.length} lessons`} on ${esc(name)}, ordered from beginner basics to advanced edge cases: each one thing people search for, the trap first and then the fix, shown working, with the code it teaches and every word that's said. Everything else on ${esc(name)}${hubSummary} included, is on <a href="${prefix}learn/${key}/">Learn ${esc(name)}</a>.</p>
   <nav class="shorts-jump" aria-label="Topics">${jump}</nav>
   ${shortLevelFilter(shorts)}
   ${groups}
 </section>`;
   return page(`${topicTitle(key)} Shorts`, body, prefix, {
-    description: `One-minute ${name} lessons from the Dunder Quest games: the trap first, then the fix, shown working, with the code and every word that's said.`,
+    description: `One-minute ${name} lessons on Dunder Quest: the trap first, then the fix, shown working, with the code and every word that's said.`,
     path: `shorts/${key}/`, active: "shorts/", ...SITE_PAGE, head: ld,
     fullTitle: `${topicTitle(key)} in a minute: Shorts · Dunder Quest`,
     scripts: `<script src="${prefix}static/trailer.js"></script>`,

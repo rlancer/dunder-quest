@@ -88,7 +88,7 @@ export function buildSearchIndex(posts: Post[], bank: Record<string, { topic: st
   }
 
   for (const s of allShorts()) {
-    const g = GAMES[s.game];
+    const g = s.game ? GAMES[s.game] : null;
     const codeText = s.code.map((b) => `${b.label} ${b.code.join(" ")}`).join(" ");
     entries.push({
       kind: "short",
@@ -96,8 +96,8 @@ export function buildSearchIndex(posts: Post[], bank: Record<string, { topic: st
       url: shortUrl(s, "/"),
       sub: s.lesson,
       meta: `1-min lesson · ${TOPICS[s.topic].word} · ${LEVEL_LABELS[s.level]}`,
-      accent: g.accent,
-      terms: `${s.name} ${s.topic} ${TOPICS[s.topic].name} ${s.level} ${g.name} ${codeText}`,
+      accent: g ? g.accent : topicAccent(s.topic),
+      terms: `${s.name} ${s.topic} ${TOPICS[s.topic].name} ${s.level} ${g ? g.name : (s.series ?? "")} ${codeText}`,
     });
   }
 

@@ -126,9 +126,14 @@ export function check(): string[] {
       if (!has(`${where}/short.json`)) { say(topic, `${where}/ has no short.json`); continue; }
       let json: any;
       try { json = JSON.parse(read(`${where}/short.json`)); } catch (error) { say(topic, `${where}/short.json doesn't parse: ${error}`); continue; }
-      if (!(json.game in GAMES)) { say(topic, `${where}/short.json: "game" ${json.game} isn't a game's key`); continue; }
-      const prefix = (GAMES as any)[json.game].shorts;
-      if (!name.startsWith(`${prefix}-`)) say(topic, `${where}: a ${json.game} Short's name starts with "${prefix}-"`);
+      if (json.game !== undefined) {
+        if (!(json.game in GAMES)) { say(topic, `${where}/short.json: "game" ${json.game} isn't a game's key`); continue; }
+        const prefix = (GAMES as any)[json.game].shorts;
+        if (!name.startsWith(`${prefix}-`)) say(topic, `${where}: a ${json.game} Short's name starts with "${prefix}-"`);
+      } else {
+        if (!str(json.series)) say(topic, `${where}/short.json: needs either "game" or a "series" name`);
+        if (!name.startsWith(`${topic}-`)) say(topic, `${where}: a topic-native ${topic} Short's name starts with "${topic}-"`);
+      }
       if (!isShortLevel(json.level)) say(topic, `${where}/short.json: "level" must be one of ${SHORT_LEVELS.join(", ")}`);
       for (const problem of numbersProblems(json.numbers)) say(topic, `${where}/short.json: "numbers" ${problem}`);
     }

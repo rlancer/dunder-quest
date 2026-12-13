@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: Why console.log() breaks your MCP server</title>
+<style>
+  @font-face { font-family: "Franklin"; src: url("../../../../games/curb/assets/fonts/LibreFranklin.ttf"); font-weight: 100 900; }
+  :root {
+    --cyan: #7dd3fc; --cyan-bright: #38bdf8; --amber: #fbbf24; --amber-deep: #f59e0b;
+    --red: #e13636; --red-light: #ff8080; --green: #4ade80; --ink: #0b101b; --paper: #eef6ff;
+    --mono: "DejaVu Sans Mono", "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #070b14; }
+  body { position: relative; font-family: "Franklin", sans-serif; color: var(--paper); }
+  .layer { position: absolute; inset: 0; }
+
+  /* Full-bleed pre-blurred 9:16 ambient backdrops (zero dead black space). */
+  #ambient { position: absolute; inset: 0; overflow: hidden; background: #070b14; }
+  .amb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  #amb-room { opacity: 1; }
+  #amb-wash { position: absolute; inset: 0;
+              background: linear-gradient(180deg,
+                rgba(4, 8, 16, 0.92) 0%,
+                rgba(4, 8, 16, 0.86) 17%,
+                rgba(6, 12, 22, 0.30) 24%,
+                rgba(6, 12, 22, 0.48) 82%,
+                rgba(4, 8, 16, 0.90) 100%); }
+
+  /* Top hook banner, visible from frame 0. */
+  #hook { position: absolute; left: 0; right: 0; top: 0; height: 336px; text-align: center; }
+  #hook .small { position: absolute; left: 36px; right: 36px; top: 24px; font-weight: 800; font-size: 32px; letter-spacing: 5px; color: var(--cyan); }
+  #hook .big { position: absolute; left: 24px; right: 24px; top: 70px; font-weight: 900; font-size: 84px; line-height: 88px; color: #fff; letter-spacing: -1px;
+               text-shadow: 0 6px 0 rgba(0, 0, 0, .85); }
+  #hook .big .hl { color: var(--amber); }
+  #hook .rest { position: absolute; left: 36px; right: 36px; top: 268px; font-family: var(--mono); font-weight: 700; font-size: 28px; color: #d8e9ff; }
+  #hook .rest .hl { color: var(--cyan); }
+
+  /* Cinematic 558px pixel-art scene strip. */
+  #strip { position: absolute; left: 32px; top: 344px; width: 1016px; height: 558px; overflow: hidden;
+           border: 4px solid #000; box-shadow: 0 12px 30px rgba(0, 0, 0, .7); background: #0c1320; }
+  .scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+  .scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: center center; }
+  #sc-room { opacity: 1; }
+  #sc-crash .alarm { position: absolute; inset: 0; box-shadow: inset 0 0 120px rgba(225, 54, 54, .88); opacity: 0; }
+  #place { position: absolute; left: 16px; top: 14px; padding: 6px 14px; background: rgba(6, 12, 22, .84); border: 2px solid var(--cyan);
+           font-weight: 800; font-size: 21px; letter-spacing: 2px; color: var(--cyan); text-transform: uppercase; }
+
+  /* Sleek floating word-by-word captions across the lower edge of #strip (clear of right 140px). */
+  #scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 182px;
+           background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.72) 45%, rgba(0,0,0,.94) 100%); pointer-events: none; }
+  #subs { position: absolute; left: 22px; right: 120px; bottom: 16px; text-align: center; pointer-events: none; }
+  #sub-who { display: inline-block; margin-bottom: 6px; padding: 3px 14px; font-weight: 900; font-size: 19px; letter-spacing: 2px;
+             text-transform: uppercase; border-radius: 4px; border: 2px solid #000; }
+  #sub-who.toby { background: var(--amber); color: #000; }
+  #sub-who.pete { background: #cbd5e1; color: #000; }
+  #sub-who.orbit { background: var(--cyan-bright); color: #000; }
+  #sub-words { font-weight: 900; font-size: 44px; line-height: 50px; color: #fff;
+               -webkit-text-stroke: 8px #000; paint-order: stroke fill;
+               text-shadow: 0 4px 10px rgba(0,0,0,.9); }
+  #sub-words .w { white-space: nowrap; }
+  #sub-words .w.now { color: var(--cyan); }
+  #sub-words .w.later { visibility: hidden; }
+
+  /* Code & Wire Proof Stage: x <= 944 (clear of right 140px), y <= 1646 (clear of bottom mobile UI). */
+  .panel { position: absolute; left: 32px; width: 912px; border: 4px solid #000; box-shadow: 0 12px 24px rgba(0, 0, 0, .65); overflow: hidden; }
+  .head { height: 48px; line-height: 48px; padding: 0 18px; font-weight: 800; font-size: 22px; letter-spacing: 2px;
+          display: flex; justify-content: space-between; align-items: center; }
+
+  /* Editor panel (server.ts). */
+  #editor { top: 920px; height: 324px; background: rgba(11, 17, 30, .97); }
+  #editor .head { background: #13223b; color: var(--cyan); border-bottom: 2px solid #000; }
+  #editor .file { font-family: var(--mono); font-size: 22px; letter-spacing: 0; color: #cbd5e1; font-weight: 700; }
+  #code-body { position: relative; padding: 18px 0; }
+  .cline { display: flex; align-items: center; height: 58px; padding: 0 16px; font-family: var(--mono); font-size: 20px; font-weight: 700; white-space: pre; }
+  .cline .ln { width: 34px; color: #5b7294; text-align: right; margin-right: 14px; flex: none; }
+  .cline.hot-bad { background: rgba(225, 54, 54, .24); border-left: 6px solid var(--red); padding-left: 10px; }
+  .cline.hot-ok { background: rgba(74, 222, 128, .20); border-left: 6px solid var(--green); padding-left: 10px; }
+  .tok-kw { color: #c084fc; } .tok-str { color: #86efac; } .tok-fn { color: #7dd3fc; }
+  .tok-bad { color: #ff8080; } .tok-ok { color: #4ade80; } .tok-dim { color: #94a3b8; }
+
+  /* Wire Monitor panel (switches between crash trace, 2-pipe explainer, and fixed dual-stream). */
+  #monitor { top: 1262px; height: 382px; background: rgba(10, 14, 24, .98); }
+  #monitor .head { background: #182338; color: #e2e8f0; border-bottom: 2px solid #000; }
+  #monitor.is-bad { border-color: var(--red); }
+  #monitor.is-bad .head { background: var(--red); color: #fff; }
+  #monitor.is-ok { border-color: var(--green); }
+  #monitor.is-ok .head { background: #14532d; color: #bbf7d0; }
+  .mview { position: absolute; left: 0; right: 0; top: 48px; bottom: 0; padding: 18px 22px; opacity: 0; }
+  .mview.show { opacity: 1; }
+
+  .stream-row { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 3px solid #2b3a55; background: #0d1526; margin-bottom: 14px; }
+  .stream-row.bad { border-color: var(--red); background: #261015; }
+  .stream-row.ok { border-color: var(--green); background: #0e2418; }
+  .stream-row.amber { border-color: var(--amber-deep); background: #241b0c; }
+  .stag { flex: none; padding: 6px 12px; font-family: var(--mono); font-size: 20px; font-weight: 700; border-radius: 4px; color: #000; }
+  .stag.cyan { background: var(--cyan); }
+  .stag.red { background: var(--red-light); }
+  .stag.amber { background: var(--amber); }
+  .stag.green { background: var(--green); }
+  .sval { font-family: var(--mono); font-size: 23px; font-weight: 700; color: #fff; white-space: pre-wrap; word-break: break-word; line-height: 30px; }
+  .errbox { padding: 16px 18px; border-left: 6px solid var(--red); background: #1f0c11; font-family: var(--mono); font-size: 22px; font-weight: 700; line-height: 32px; color: var(--red-light); }
+  .errbox .elbl { display: block; font-family: "Franklin", sans-serif; font-size: 18px; letter-spacing: 2px; color: #fff; margin-bottom: 6px; }
+
+  /* Two-pipe diagram cards inside monitor. */
+  .pipe-card { padding: 16px 18px; border: 3px solid; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .pipe-card.p-out { border-color: var(--cyan); background: #0c1e32; }
+  .pipe-card.p-err { border-color: var(--amber); background: #241a0b; }
+  .pipe-title { font-family: var(--mono); font-size: 32px; font-weight: 700; }
+  .p-out .pipe-title { color: var(--cyan); }
+  .p-err .pipe-title { color: var(--amber); }
+  .pipe-desc { font-size: 24px; font-weight: 800; color: #fff; margin-top: 4px; }
+  .pipe-badge { flex: none; padding: 10px 16px; font-family: var(--mono); font-size: 20px; font-weight: 700; border-radius: 6px; }
+  .p-out .pipe-badge { background: var(--cyan); color: #000; }
+  .p-err .pipe-badge { background: var(--amber); color: #000; }
+
+  /* Subtle decorative brand strip in bottom safe zone. */
+  #footer { position: absolute; left: 32px; width: 912px; top: 1678px; padding: 16px 24px;
+            background: rgba(6, 10, 18, .68); border: 2px solid rgba(125, 211, 252, .35); border-radius: 10px;
+            display: flex; justify-content: space-between; align-items: center; }
+  #footer .f-brand { font-weight: 900; font-size: 24px; letter-spacing: 3px; color: var(--cyan); }
+  #footer .f-tag { font-family: var(--mono); font-weight: 700; font-size: 20px; color: rgba(238, 246, 255, .85); }
+
+  /* Stamp sits in upper-middle of #strip (clear of captions, faces, and code stage). */
+  #stamp { position: absolute; left: 488px; top: 452px; font-weight: 900; font-size: 52px; padding: 8px 26px 10px; background: #000;
+           border: 6px solid; white-space: nowrap; transform-origin: 50% 50%; opacity: 0; letter-spacing: 1px; }
+  #stamp.ok { color: var(--green); border-color: var(--green); background: #071910; }
+  #stamp.bad { color: #fff; border-color: var(--red); background: var(--red); }
+
+  #flash { background: #fff; opacity: 0; pointer-events: none; }
+
+  /* Full-bleed Dunder Quest learning-hub + Like & Subscribe end card. */
+  #end { opacity: 0; background: #060a14; text-align: center; overflow: hidden; }
+  #end .end-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
+  #end .end-vig { position: absolute; inset: 0; background: radial-gradient(circle at 50% 42%, rgba(4,10,20,.25) 0%, rgba(4,8,16,.90) 82%); }
+  #end .eyebrow { position: absolute; left: 0; right: 0; top: 210px; }
+  #end .eyebrow span { display: inline-block; padding: 8px 24px; border: 3px solid var(--cyan); background: rgba(0,0,0,.65); color: var(--cyan);
+                       font-weight: 900; font-size: 28px; letter-spacing: 4px; }
+  #end .name { position: absolute; left: 0; right: 0; top: 300px; font-weight: 900; font-size: 162px; line-height: 152px; color: var(--cyan); letter-spacing: -2px;
+               text-shadow: 0 10px 0 rgba(0,0,0,.8); }
+  #end .rule { position: absolute; left: 220px; right: 220px; top: 636px; height: 6px; background: var(--cyan); }
+  #end .tag { position: absolute; left: 90px; right: 90px; top: 684px; font-weight: 700; font-size: 48px; line-height: 60px; color: #fff; }
+  #end .cta-row { position: absolute; left: 0; right: 0; top: 836px; display: flex; justify-content: center; gap: 28px; }
+  #end .cta-btn { display: inline-flex; align-items: center; gap: 16px; padding: 20px 38px; border-radius: 14px; font-weight: 900; font-size: 44px; letter-spacing: 1px; border: 4px solid #000; box-shadow: 0 8px 0 rgba(0,0,0,.65); }
+  #end .cta-like { background: #fff; color: #000; }
+  #end .cta-sub { background: #e62117; color: #fff; }
+  #end .cta-btn svg { width: 44px; height: 44px; flex-shrink: 0; }
+  #end .url { position: absolute; left: 0; right: 0; top: 1018px; }
+  #end .url span { display: inline-block; font-weight: 900; font-size: 62px; color: #000; background: var(--cyan); padding: 14px 44px 18px; border-radius: 8px;
+                   box-shadow: 0 10px 0 rgba(0,0,0,.65); }
+  #end .sub { position: absolute; left: 80px; right: 80px; top: 1168px; font-weight: 600; font-size: 32px; line-height: 44px; color: #d8e9ff; }
+  #end .frame { position: absolute; left: 290px; top: 1290px; width: 500px; height: 282px; border: 5px solid var(--cyan);
+                box-shadow: 0 12px 26px rgba(0,0,0,.75); overflow: hidden; }
+  #end .frame img { width: 100%; height: 100%; object-fit: cover; }
+</style>
+</head>
+<body>
+  <div id="ambient">
+    <img id="amb-room" class="amb-img" src="art/amb_room.jpg" alt="">
+    <img id="amb-crash" class="amb-img" src="art/amb_crash.jpg" alt="">
+    <img id="amb-pipes" class="amb-img" src="art/amb_pipes.jpg" alt="">
+    <img id="amb-happy" class="amb-img" src="art/amb_happy.jpg" alt="">
+    <div id="amb-wash"></div>
+  </div>
+
+  <div id="hook">
+    <div class="small"></div>
+    <div class="big"></div>
+    <div class="rest"></div>
+  </div>
+
+  <div id="strip">
+    <div id="sc-room" class="scene"><img src="art/room.jpg" alt=""></div>
+    <div id="sc-crash" class="scene"><img src="art/crash.jpg" alt=""><div class="alarm"></div></div>
+    <div id="sc-pipes" class="scene"><img src="art/pipes.jpg" alt=""></div>
+    <div id="sc-happy" class="scene"><img src="art/happy.jpg" alt=""></div>
+    <div id="place">THE SWITCHBOARD · FLOOR B4</div>
+    <div id="scrim"></div>
+    <div id="subs"><div id="sub-who"></div><div id="sub-words"></div></div>
+  </div>
+
+  <div id="editor" class="panel">
+    <div class="head"><span id="ed-title">MCP STDIO SERVER</span><span class="file" id="ed-file"></span></div>
+    <div id="code-body"></div>
+  </div>
+
+  <div id="monitor" class="panel">
+    <div class="head"><span id="mon-title">STDIO WIRE MONITOR</span><span id="mon-badge">WAITING</span></div>
+
+    <div id="mv-idle" class="mview show">
+      <div class="stream-row">
+        <span class="stag cyan">stdio</span>
+        <span class="sval">Client launches server subprocess...</span>
+      </div>
+      <div class="stream-row">
+        <span class="stag cyan">stdout</span>
+        <span class="sval">Expecting 1 JSON-RPC message per line</span>
+      </div>
+    </div>
+
+    <div id="mv-crash" class="mview">
+      <div class="stream-row bad">
+        <span class="stag red">stdout</span>
+        <span class="sval" id="m-bad-line"></span>
+      </div>
+      <div class="errbox">
+        <span class="elbl">ORBIT-9 · JSON.parse(stdout) FAILED</span>
+        <span id="m-err-text"></span>
+      </div>
+    </div>
+
+    <div id="mv-pipes" class="mview">
+      <div class="pipe-card p-out">
+        <div>
+          <div class="pipe-title">stdout</div>
+          <div class="pipe-desc">JSON-RPC frames ONLY</div>
+        </div>
+        <span class="pipe-badge">PROTOCOL WIRE</span>
+      </div>
+      <div class="pipe-card p-err">
+        <div>
+          <div class="pipe-title">stderr</div>
+          <div class="pipe-desc">Human debug logs (console.error)</div>
+        </div>
+        <span class="pipe-badge">SAFE FOR LOGS</span>
+      </div>
+    </div>
+
+    <div id="mv-fixed" class="mview">
+      <div class="stream-row amber">
+        <span class="stag amber">stderr</span>
+        <span class="sval" id="m-ok-err"></span>
+      </div>
+      <div class="stream-row ok">
+        <span class="stag green">stdout</span>
+        <span class="sval" id="m-ok-out"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer">
+    <span class="f-brand">DUNDER QUEST</span>
+    <span class="f-tag">THE SWITCHBOARD · REAL NODE STDIO</span>
+  </div>
+
+  <div id="stamp"></div>
+  <div id="flash" class="layer"></div>
+
+  <div id="end" class="layer">
+    <img class="end-bg" src="art/amb_happy.jpg" alt="">
+    <div class="end-vig"></div>
+    <div class="eyebrow"><span></span></div>
+    <div class="name"></div>
+    <div class="rule"></div>
+    <div class="tag"></div>
+    <div class="cta-row">
+      <div class="cta-btn cta-like">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h4V9H2v11zm20-10c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L13.17 1 7.59 6.59C7.22 6.95 7 7.45 7 8v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-1z"/></svg>
+        <span>LIKE</span>
+      </div>
+      <div class="cta-btn cta-sub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+        <span>SUBSCRIBE</span>
+      </div>
+    </div>
+    <div class="url"><span></span></div>
+    <div class="sub"></div>
+    <div class="frame"><img src="art/happy.jpg" alt=""></div>
+  </div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LOOP = 0.4;
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+let TL = null, SHORT = null, MCP = null;
+
+function highlightTs(line, mode) {
+  if (!line) return " ";
+  let html = esc(line);
+  html = html.replace(/(&#x27;[^&#]*?&#x27;|'[^']*?'|&quot;[^&]*?&quot;)/g, '<span class="tok-str">$1</span>');
+  html = html.replace(/\b(import|from|void)\b/g, '<span class="tok-kw">$1</span>');
+  html = html.replace(/\b(serveStdio|createServer)\b/g, '<span class="tok-fn">$1</span>');
+  if (mode === "broken") html = html.replace(/console\.log/, '<span class="tok-bad">console.log</span>');
+  if (mode === "fixed") html = html.replace(/console\.error/, '<span class="tok-ok">console.error</span>');
+  return html;
+}
+
+function renderCode(mode) {
+  const lines = mode === "fixed" ? MCP.fixedLines : MCP.brokenLines;
+  $("ed-title").textContent = mode === "fixed" ? "PETE'S FIX · LOG TO STDERR" : "TOBY'S MCP STDIO SERVER";
+  $("code-body").innerHTML = lines.map((line, i) => {
+    const isLog = i === 2;
+    const cls = isLog ? (mode === "fixed" ? "cline hot-ok" : "cline hot-bad") : "cline";
+    return `<div class="${cls}" data-code="${esc(line)}"><span class="ln">${i + 1}</span><span>${highlightTs(line, mode)}</span></div>`;
+  }).join("");
+}
+
+function setup(tl) {
+  TL = tl;
+  SHORT = tl.short;
+  MCP = SHORT.mcp;
+
+  $("hook").querySelector(".small").textContent = SHORT.hook.small;
+  $("hook").querySelector(".big").innerHTML =
+    `<span class="hl">${esc(SHORT.hook.big[0])}</span><br>${esc(SHORT.hook.big[1])}`;
+  $("hook").querySelector(".rest").innerHTML =
+    esc(SHORT.hook.rest).replace("stdout", '<span class="hl">stdout</span>');
+
+  $("ed-file").textContent = MCP.file;
+  $("m-bad-line").textContent = MCP.logText;
+  $("m-err-text").textContent = MCP.parseError;
+  $("m-ok-err").textContent = MCP.logText;
+  $("m-ok-out").textContent = MCP.jsonReply;
+  renderCode("broken");
+
+  $("end").querySelector(".eyebrow span").textContent = SHORT.endCard.eyebrow;
+  $("end").querySelector(".name").innerHTML = SHORT.endCard.name.map(esc).join("<br>");
+  $("end").querySelector(".tag").textContent = tl.tagline;
+  $("end").querySelector(".url span").textContent = tl.url;
+  $("end").querySelector(".sub").textContent = SHORT.endCard.sub;
+
+  return document.fonts.ready.then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => null))));
+}
+
+function stateAt(at) {
+  const s = { scene: "room", sceneAt: 0, place: "THE SWITCHBOARD · FLOOR B4", mode: "broken", monitor: "idle", crashAt: null };
+  for (const a of TL.actions) {
+    if (a.t > at) break;
+    if (a.kind === "scene") {
+      s.scene = a.name;
+      s.sceneAt = a.t;
+      if (a.place) s.place = a.place;
+      if (a.name === "crash" && s.crashAt === null) s.crashAt = a.t;
+    }
+    if (a.kind === "mode") s.mode = a.name;
+    if (a.kind === "monitor") s.monitor = a.name;
+  }
+  return s;
+}
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+  const s = stateAt(at);
+
+  // Scene and ambient backdrop crossfade.
+  for (const name of ["room", "crash", "pipes", "happy"]) {
+    const active = s.scene === name;
+    const sc = $("sc-" + name);
+    const amb = $("amb-" + name);
+    sc.style.opacity = active ? 1 : 0;
+    amb.style.opacity = active ? 1 : 0;
+    if (active) {
+      const dt = Math.max(0, at - s.sceneAt);
+      const scale = name === "crash" ? 1.03 + 0.04 * clamp(dt / 4) : 1 + 0.035 * clamp(dt / 6);
+      sc.querySelector("img").style.transform = `scale(${scale.toFixed(4)})`;
+    }
+  }
+  if (s.scene === "crash") {
+    const pulse = 0.55 + 0.45 * Math.sin((at - s.sceneAt) * 14);
+    $("sc-crash").querySelector(".alarm").style.opacity = pulse.toFixed(3);
+  }
+  $("place").textContent = s.place;
+
+  // Code panel and wire monitor state.
+  renderCode(s.mode);
+  const mon = $("monitor");
+  mon.className = "panel" + (s.monitor === "crash" ? " is-bad" : s.monitor === "fixed" ? " is-ok" : "");
+  const headers = {
+    idle: ["STDIO WIRE MONITOR", "CONNECTING"],
+    crash: ["ORBIT-9 · CLIENT ERROR", "DISCONNECTED"],
+    pipes: ["HOW STDIO MCP WORKS", "2 SEPARATE STREAMS"],
+    fixed: ["REAL NODE STDIO OUTPUT", "PARSED · VALID JSON-RPC"],
+  };
+  const [mTitle, mBadge] = headers[s.monitor];
+  $("mon-title").textContent = mTitle;
+  $("mon-badge").textContent = mBadge;
+  for (const v of ["idle", "crash", "pipes", "fixed"]) {
+    $("mv-" + v).className = "mview" + (s.monitor === v ? " show" : "");
+  }
+
+  // Word-by-word floating captions.
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= at) beat = b;
+  let sentence = beat.sentences[0];
+  for (const c of beat.sentences) if (c.start <= at) sentence = c;
+  let said = 0;
+  for (const w of sentence.words) if (w.start <= at) said++;
+
+  const endA = TL.actions.find((a) => a.kind === "end");
+  const isEnd = !!(endA && t >= endA.t && !looping);
+  const whoEl = $("sub-who");
+  whoEl.textContent = SHORT.cast[beat.who].name.toUpperCase();
+  whoEl.className = beat.who;
+  $("sub-words").innerHTML = sentence.words.map((w, i) =>
+    `<span class="w ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${esc(w.text)}</span>`).join(" ");
+  $("subs").style.opacity = isEnd ? 0 : 1;
+  $("scrim").style.opacity = isEnd ? 0 : 1;
+
+  // Impact flash on crash.
+  $("flash").style.opacity = s.crashAt !== null ? (0.45 * (1 - clamp((at - s.crashAt) / 0.25))).toFixed(3) : 0;
+
+  // Stamp in upper #strip (completely clear of captions and code).
+  const st = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 1.7) stamp = a;
+  if (stamp && !isEnd) {
+    const p = at - stamp.t;
+    const sc = p < 0.1 ? 1.8 - 0.8 * (p / 0.1) : 1;
+    st.textContent = (stamp.ok ? "✓ " : "✗ ") + stamp.text;
+    st.className = stamp.ok ? "ok" : "bad";
+    st.style.opacity = p > 1.45 ? 1 - (p - 1.45) / 0.25 : 1;
+    st.style.transform = `translate(-50%, -50%) rotate(${stamp.ok ? -3 : 3}deg) scale(${sc})`;
+  } else {
+    st.style.opacity = 0;
+  }
+
+  // End card + loop fade.
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.3) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  if (endA && t >= endA.t && !looping) {
+    const pop = ease((t - endA.t - 0.15) / 0.28);
+    $("end").querySelector(".cta-row").style.transform = `scale(${0.86 + 0.14 * pop})`;
+  }
+
+  // Overflow guard on code lines.
+  if (e < 0.5) {
+    for (const el of document.querySelectorAll(".cline")) {
+      if (el.scrollWidth > el.clientWidth + 2) {
+        throw new Error(`Code line overflow at t=${at.toFixed(2)}: ${el.dataset.code}`);
+      }
+    }
+  }
+
+  return { validStdout: s.mode === "fixed" };
+}
+</script>
+</body>
+</html>
