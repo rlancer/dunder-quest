@@ -131,7 +131,7 @@ export function allTopicVideos(): TopicVideo[] {
   const out: TopicVideo[] = [];
   if (!existsSync(VIDEOS_DIR)) return (cached = out);
   for (const entry of readdirSync(VIDEOS_DIR, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
-    if (!entry.isDirectory() || entry.name === "node_modules") continue;
+    if (!entry.isDirectory() || entry.name === "node_modules" || entry.name === "__pycache__" || entry.name.startsWith(".")) continue;
     const topic = entry.name;
     if (!isTopic(topic)) throw new Error(`content/videos/${topic}/ is not a topic in content/topics.json`);
     const topicDir = join(VIDEOS_DIR, topic);

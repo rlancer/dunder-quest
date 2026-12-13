@@ -1553,6 +1553,8 @@ a.post-kind:hover { filter: brightness(0.95); }
   background: transparent; padding: 0;
 }
 .video-lesson .cta { margin-top: 18px; }
+.lesson-video .trailer { max-width: 780px; margin-top: 16px; }
+.lesson-video-meta { margin-top: 12px; color: var(--ink-3); }
 
 .downloads { list-style: none; padding: 0; margin: 24px 0 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .downloads p { font-size: 0.92rem; color: var(--ink-2); margin-top: 10px; }

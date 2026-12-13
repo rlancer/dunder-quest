@@ -5,8 +5,9 @@
 
 import { LEVEL_LABELS } from "../../content/shorts/levels.ts";
 import { type LessonCard, type LessonCheck, type TopicLesson, type TopicLessonBank } from "../../content/lessons/lessons.ts";
+import { topicVideos } from "../../content/videos/videos.ts";
 import { TOPICS, type TopicKey, topicTitle } from "../../content/topics.ts";
-import { SITE_PAGE, SITE_URL, esc, page } from "../lib.ts";
+import { SITE_PAGE, SITE_URL, esc, page, trailerPlayer } from "../lib.ts";
 import { topicIcon } from "../static/social/bar.ts";
 
 /** URL for a topic's written lesson under `prefix`. */
@@ -23,7 +24,7 @@ export function topicLessonsListHtml(key: TopicKey, bank: TopicLessonBank, accen
         <span class="li-stage">Lesson ${i + 1} · <span class="short-level short-level-${lesson.level}">${esc(LEVEL_LABELS[lesson.level])}</span></span>
         <span class="li-topic">${esc(lesson.title)}</span>
         <span class="li-scrolls">${esc(lesson.summary)}</span>
-        <span class="li-meta">${count(lesson.cards.length, "concept", "concepts")} · ${count(lesson.checks.length, "quick check", "quick checks")}</span>
+        <span class="li-meta">${count(lesson.cards.length, "concept", "concepts")} · ${count(lesson.checks.length, "quick check", "quick checks")}${lesson.video ? " · Video" : ""}</span>
       </a>
     </li>`).join("");
   return `
@@ -63,7 +64,13 @@ function checkItemHtml(chk: LessonCheck, index: number, total: number): string {
     </li>`;
 }
 
-/** /learn/<topic>/<slug>/: one written lesson with concept cards, self-checks, and prev/next navigation. */
+function startToSeconds(start?: string): number {
+  if (!start) return 0;
+  const [m, s] = start.split(":").map(Number);
+  return (m || 0) * 60 + (s || 0);
+}
+
+/** /learn/<topic>/<slug>/: one written lesson with companion video, concept cards, self-checks, and prev/next navigation. */
 export function buildTopicLesson(
   key: TopicKey,
   bank: TopicLessonBank,
@@ -76,6 +83,18 @@ export function buildTopicLesson(
   const next = index + 1 < bank.lessons.length ? bank.lessons[index + 1] : null;
   const title = topicTitle(key);
   const word = TOPICS[key].word;
+
+  const companion = lesson.video
+    ? topicVideos(key).find((v) => v.slug === lesson.video!.slug) ?? null
+    : null;
+  const cueSec = startToSeconds(lesson.video?.start);
+  const videoBlock = companion ? `
+  <section class="section lesson-video" id="watch" aria-labelledby="watch-h">
+    <p class="kicker">Watch this lesson · ${esc(companion.series)}</p>
+    <h2 id="watch-h">${esc(lesson.video?.label ?? companion.title)}</h2>
+    ${trailerPlayer(companion.youtube.video, `${prefix}static/img/${companion.thumbnail}`, companion.thumbnailAlt, companion.title, cueSec)}
+    <p class="fine lesson-video-meta">${cueSec > 0 ? `Cued to <code>${esc(lesson.video!.start!)}</code> in ` : ""}${esc(companion.title)} (${esc(companion.duration)}) · <a href="https://www.youtube.com/watch?v=${companion.youtube.video}" target="_blank" rel="noopener">Watch full video on YouTube ↗</a></p>
+  </section>` : "";
 
   const cards = lesson.cards.map(conceptCardHtml).join("");
   const checks = lesson.checks.map((c, i) => checkItemHtml(c, i, lesson.checks.length)).join("");
@@ -109,7 +128,7 @@ export function buildTopicLesson(
     <p class="lede">${esc(lesson.intro)}</p>
     <p class="fine">${esc(bank.specNote)}</p>
   </header>
-
+${videoBlock}
   <section class="section" aria-labelledby="concepts-h">
     <p class="kicker">Concepts</p>
     <h2 id="concepts-h">What to know</h2>
@@ -128,6 +147,11 @@ export function buildTopicLesson(
   ${pager}
 </article>`;
 
+  const scripts = [
+    `<script src="${prefix}static/lesson-check.js" defer></script>`,
+    companion ? `<script src="${prefix}static/trailer.js" defer></script>` : "",
+  ].filter(Boolean).join("\n");
+
   return page(`${lesson.title} · ${word}`, body, prefix, {
     active: "learn/",
     path: `learn/${key}/${lesson.slug}/`,
@@ -136,6 +160,6 @@ export function buildTopicLesson(
     ...SITE_PAGE,
     social: true,
     head: ld,
-    scripts: `<script src="${prefix}static/lesson-check.js" defer></script>`,
+    scripts,
   });
 }

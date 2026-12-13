@@ -247,11 +247,13 @@ export function otherGames(key: GameKey, prefix: string): string {
 
 /** A trailer's thumbnail that turns into the player when clicked
  * (static/trailer.js), or just the thumbnail before it's uploaded. */
-export function trailerPlayer(video: string, thumb: string, alt: string, name: string): string {
+export function trailerPlayer(video: string, thumb: string, alt: string, name: string, startSeconds = 0): string {
   const image = `<img src="${thumb}" alt="${esc(alt)}" width="1920" height="1080" loading="lazy">`;
   if (!video) return `<div class="trailer">${image}</div>`;
-  return `<a class="trailer" href="https://www.youtube.com/watch?v=${video}" data-yt="${video}">${image}`
-    + `<span class="trailer-play" aria-hidden="true"></span><span class="sr">Play the ${esc(name)} trailer</span></a>`;
+  const t = startSeconds > 0 ? `&amp;t=${startSeconds}s` : "";
+  const startAttr = startSeconds > 0 ? ` data-yt-start="${startSeconds}"` : "";
+  return `<a class="trailer" href="https://www.youtube.com/watch?v=${video}${t}" data-yt="${video}"${startAttr}>${image}`
+    + `<span class="trailer-play" aria-hidden="true"></span><span class="sr">Play ${esc(name)}</span></a>`;
 }
 
 // A text file with \n line ends, however git checked it out.
