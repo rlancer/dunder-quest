@@ -1792,167 +1792,96 @@ tbody th { font-weight: 700; color: var(--ink); }
 @media (max-width: 620px) { .cm-jazz, .cm-clive { display: none; } .parade { gap: 8px; } }
 
 /* ==========================================================================
-   Midnight Arcade Ambient Parallax Sky (site/sky.ts + static/arcade.ts)
-   Three GPU-composited depth layers behind the page: distant twinkling stars
-   & moon, drifting obsidian clouds (clickable for rain/lightning), and
-   margin-only floating pixel charms, code glyphs & arcade fireflies.
+   Midnight Arcade Living Circuit & Horizon Backdrop (site/sky.ts + arcade.ts)
+   Ambient cabinet glow blooms, backlit micro-dot matrix (illuminated around
+   the cursor), and a high-DPI parallax canvas drawing a perspective arcade
+   horizon, 45-degree cartridge circuit traces, drifting vector arcade
+   poly-tiles, and click shockwave ripples.
    ========================================================================== */
 
 .sky {
   position: fixed; inset: 0; z-index: 0;
   overflow: hidden; pointer-events: none;
-  transition: background-color 0.1s ease;
+  --cur-x: 50vw;
+  --cur-y: 35vh;
 }
-.sky.is-flash { background-color: rgba(120, 196, 255, 0.09); }
 
-.sky-layer {
-  position: absolute; inset: -60px -48px;
+.sky-bloom {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(72px);
   will-change: transform;
+  opacity: 0.9;
+}
+.sky-bloom-a {
+  left: -12vw; top: -18vh;
+  width: min(62vw, 760px); height: min(56vh, 520px);
+  background: radial-gradient(circle at 45% 45%, rgba(255, 86, 54, 0.14), rgba(255, 194, 51, 0.06) 52%, transparent 74%);
   transform: translate3d(
-    calc(var(--mx, 0) * var(--px, 0px)),
-    calc(var(--my, 0) * var(--py, 0px) - var(--sy, 0px) * var(--ps, 0)),
+    calc(var(--mx, 0) * -22px),
+    calc(var(--my, 0) * -14px - var(--sy, 0px) * 0.04),
     0
   );
 }
-.sky-far  { --px: -7px;  --py: -5px;  --ps: 0.035; }
-.sky-mid  { --px: -16px; --py: -11px; --ps: 0.085; }
-.sky-near { --px: -28px; --py: -18px; --ps: 0.16; }
-
-.sky i, .sky span { position: absolute; display: block; image-rendering: pixelated; }
-
-/* Distant starfield */
-.star {
-  width: 10px; height: 10px; margin: -5px;
-  background: url("img/sky/star.svg") 0 0 / 20px 10px;
-  opacity: 0.65;
-  animation: twinkle var(--tw, 3.4s) steps(1) var(--twd, 0s) infinite;
+.sky-bloom-b {
+  right: -10vw; bottom: -16vh;
+  width: min(58vw, 740px); height: min(54vh, 520px);
+  background: radial-gradient(circle at 55% 55%, rgba(88, 184, 255, 0.13), rgba(61, 224, 146, 0.06) 50%, transparent 74%);
+  transform: translate3d(
+    calc(var(--mx, 0) * 18px),
+    calc(var(--my, 0) * 12px - var(--sy, 0px) * 0.025),
+    0
+  );
 }
-.star.is-mint { background-image: url("img/sky/star_mint.svg"); }
-.star.dim { width: 5px; height: 5px; background-size: 10px 5px; opacity: 0.34; }
-@keyframes twinkle { 50% { background-position: 100% 0; } }
 
-/* Crescent moon & occasional shooting stars */
-.moon {
-  right: 5%; top: 11%; width: 40px; height: 40px; opacity: 0.8;
-  background: url("img/sky/moon.svg") 0 0 / 100% 100%;
-  filter: drop-shadow(0 0 14px rgba(248, 245, 236, 0.22));
+/* Crisp architectural micro-dot matrix across the obsidian canvas */
+.sky-dots,
+.sky-dots-lit {
+  position: absolute; inset: 0;
+  background-size: 28px 28px;
+  background-position: center top;
 }
-.shoot {
-  left: 10%; top: 10%; width: 88px; height: 2px; rotate: 20deg; transform-origin: right center;
-  background: linear-gradient(to right, transparent, rgba(255, 194, 51, 0.85));
+.sky-dots {
+  background-image: radial-gradient(circle, rgba(137, 145, 163, 0.17) 1.15px, transparent 1.25px);
+  -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 44%, #000 35%, rgba(0, 0, 0, 0.28) 100%);
+  mask-image: radial-gradient(ellipse 88% 82% at 50% 44%, #000 35%, rgba(0, 0, 0, 0.28) 100%);
+}
+/* Warm arcade spotlight revealing glowing amber/coral dots beneath the pointer */
+.sky-dots-lit {
   opacity: 0;
-  animation: shoot 24s linear 5s infinite;
+  transition: opacity 0.35s ease;
+  background-image:
+    radial-gradient(circle, rgba(255, 194, 51, 0.56) 1.35px, transparent 1.55px),
+    radial-gradient(circle 220px at var(--cur-x) var(--cur-y), rgba(255, 86, 54, 0.06), transparent 72%);
+  background-size: 28px 28px, 100% 100%;
+  -webkit-mask-image: radial-gradient(240px circle at var(--cur-x) var(--cur-y), #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
+  mask-image: radial-gradient(240px circle at var(--cur-x) var(--cur-y), #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
 }
-.shoot::after {
-  content: ""; position: absolute; right: -2px; top: -1px; width: 4px; height: 4px;
-  background: #fff6d6;
-}
-.shoot-2 {
-  left: 66%; top: 18%; width: 72px; rotate: 162deg;
-  background: linear-gradient(to right, transparent, rgba(88, 184, 255, 0.8));
-  animation: shoot-2 31s linear 16s infinite;
-}
-@keyframes shoot {
-  0% { translate: 0 0; opacity: 0; }
-  0.8% { opacity: 0.9; }
-  4.2% { translate: 420px 152px; opacity: 0; }
-  100% { translate: 420px 152px; opacity: 0; }
-}
-@keyframes shoot-2 {
-  0% { translate: 0 0; opacity: 0; }
-  0.8% { opacity: 0.85; }
-  4% { translate: -340px 115px; opacity: 0; }
-  100% { translate: -340px 115px; opacity: 0; }
-}
+.sky.has-cursor .sky-dots-lit { opacity: 1; }
 
-/* Obsidian pixel clouds (clickable for rain + lightning) */
-.cloud {
-  left: 0;
-  width: calc(var(--w) * var(--s) * 1px);
-  height: calc(var(--h) * var(--s) * 1px);
-  background: var(--img) 0 0 / 100% 100%;
-  opacity: 0.56;
-  translate: var(--x) 0;
-  animation: cloud-drift var(--dur) linear var(--d) infinite;
-  transition: filter 0.45s ease, opacity 0.45s ease;
-}
-.cloud-big  { --w: 34; --h: 12; --img: url("img/sky/cloud_big.svg"); }
-.cloud-mid  { --w: 23; --h: 8;  --img: url("img/sky/cloud_mid.svg"); opacity: 0.46; }
-.cloud-puff { --w: 14; --h: 6;  --img: url("img/sky/cloud_puff.svg"); opacity: 0.34; }
-@keyframes cloud-drift {
-  from { translate: calc(var(--w) * var(--s) * -1px) 0; }
-  to   { translate: 104vw 0; }
-}
-html.over-cloud { cursor: pointer; }
-.cloud.is-raining { filter: brightness(1.3) saturate(1.2); opacity: 0.9; }
-.sky .drop {
-  top: 85%; width: 2px; height: 10px; background: #58b8ff; opacity: 0;
-  animation: drop-fall 0.85s linear infinite;
-}
-.sky .drop::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 2px; height: 2px; background: #c4ecff; }
-@keyframes drop-fall {
-  0% { translate: 0 0; opacity: 0.85; }
-  92% { opacity: 0.85; }
-  100% { translate: -6px var(--fall, 600px); opacity: 0; }
-}
-.sky .bolt {
-  left: calc(50% - 14px); top: 88%; width: 28px; height: 48px;
-  background: url("img/sky/bolt.svg") 0 0 / 100% 100%;
-  filter: drop-shadow(0 0 8px rgba(255, 194, 51, 0.85));
-}
-
-/* Occasional distant pixel gull flock */
-.flock { left: 0; top: 20%; width: 90px; height: 44px; opacity: 0.5; translate: -120px 0; animation: flock 64s linear 8s infinite; }
-@keyframes flock { 0% { translate: -120px 0; } 44% { translate: calc(100vw + 40px) -64px; } 100% { translate: calc(100vw + 40px) -64px; } }
-.bird { width: 27px; height: 12px; background: url("img/sky/bird.svg") 0 0 / 54px 12px; animation: flap 0.55s steps(1) infinite; }
-.bird:nth-child(1) { left: 0; top: 14px; }
-.bird:nth-child(2) { left: 32px; top: 0; animation-delay: -0.2s; }
-.bird:nth-child(3) { left: 58px; top: 26px; animation-delay: -0.35s; scale: 0.8; }
-@keyframes flap { 50% { background-position: 100% 0; } }
-
-/* Near parallax outer-margin pixel charms, code glyphs & glowing arcade fireflies */
-.charm {
-  opacity: 0.34;
-  animation: charm-bob var(--fd, 14s) ease-in-out var(--fw, 0s) infinite;
-}
-.charm-gem   { width: 24px; height: 21px; background: url("img/sky/gem.svg") 0 0 / 100% 100%; }
-.charm-spark { width: 21px; height: 21px; background: url("img/sky/spark.svg") 0 0 / 100% 100%; }
-.charm-heart { width: 21px; height: 21px; background: url("img/sky/heart.svg") 0 0 / 100% 100%; }
-.charm-code {
-  font: 600 0.88rem/1 var(--mono); letter-spacing: 0.04em;
-  color: var(--ink-3); opacity: 0.32;
-}
-@keyframes charm-bob {
-  0%, 100% { translate: 0 0; rotate: -3deg; }
-  50% { translate: 0 -16px; rotate: 3deg; }
-}
-
-.mote {
-  width: 4px; height: 4px; border-radius: 1px;
-  background: var(--amber);
-  box-shadow: 0 0 8px rgba(255, 194, 51, 0.6);
+.sky-canvas {
+  position: absolute; inset: 0;
+  display: block; width: 100%; height: 100%;
   opacity: 0;
-  animation: mote-rise var(--md, 14s) ease-in-out var(--mw, 0s) infinite;
+  transition: opacity 0.55s ease;
 }
-.mote.is-mint {
-  background: var(--emerald);
-  box-shadow: 0 0 8px rgba(61, 224, 146, 0.55);
-}
-@keyframes mote-rise {
-  0%   { translate: 0 24px; opacity: 0; }
-  20%  { opacity: 0.55; }
-  80%  { opacity: 0.45; }
-  100% { translate: var(--mxo, 10px) -72px; opacity: 0; }
+.sky-canvas.is-ready { opacity: 1; }
+
+/* Subtle depth vignette so outer margins feel rich while center cards stay calm */
+.sky-vignette {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 68% 60% at 50% 42%, rgba(17, 18, 22, 0.22), transparent 72%),
+    linear-gradient(to bottom, rgba(17, 18, 22, 0.28) 0%, transparent 16%, transparent 86%, rgba(11, 12, 15, 0.45) 100%);
 }
 
-/* Keep outer-margin charms off narrow screens so cards always stay uncluttered */
-@media (max-width: 1240px) {
-  .sky-near { display: none; }
-}
 @media (max-width: 760px) {
-  .star:nth-of-type(n+18), .cloud-mid:nth-of-type(2n), .cloud-puff:nth-of-type(2n) { display: none; }
-  .cloud-big { --s: 3; }
-  .moon { top: 8%; right: 6%; width: 28px; height: 28px; opacity: 0.6; }
+  .sky-dots { opacity: 0.72; }
+  .sky-dots-lit { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky-bloom { transform: none; }
+  .sky-dots-lit { display: none; }
 }
 
 /* Coins & Konami toast (arcade.ts) */

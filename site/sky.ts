@@ -149,81 +149,20 @@ export const SKY_ART: Record<string, string> = {
   "ground.svg": pixelSvg({ rows: GROUND, colors: { g: "#3f8a4e", G: "#2f6b3c", t: "#3de092", f: "#ff5636", y: "#ffc233", d: "#4a2e22", D: "#5e3b2b" } }),
 };
 
-/** A seeded shuffle of numbers, so the sky is deterministic on every build and every page. */
-function random(seed: number): () => number {
-  return () => {
-    seed = (seed * 1664525 + 1013904223) >>> 0;
-    return seed / 2 ** 32;
-  };
-}
-
-const pct = (n: number) => `${(n * 100).toFixed(1)}`;
-
-/** Three-layer subtle Midnight Arcade parallax backdrop:
- *  - sky-far:  distant twinkling stars, crescent moon, occasional shooting star
- *  - sky-mid:  slow drifting obsidian clouds (clickable for rain/lightning) & distant gulls
- *  - sky-near: floating pixel charms, code glyphs and fireflies kept strictly in the outer margins */
+/** Midnight Arcade ambient backdrop behind every non-game site page:
+ *  - ambient cabinet glow blooms (.sky-bloom-a / .sky-bloom-b)
+ *  - subtle architectural micro-dot grid + cursor-backlit accent dot layer
+ *  - high-DPI parallax canvas (site/static/arcade.ts) drawing a perspective
+ *    arcade horizon, 45-degree cartridge circuit traces with traveling data
+ *    pulses, drifting vector arcade poly-tiles, and click shockwave ripples
+ *  - subtle center reading-column vignette so cards and prose stay crisp */
 export function skyHtml(): string {
-  const rand = random(1975);
-  let far = "";
-  let mid = "";
-  let near = "";
-
-  // Far layer: twinkling stars — bright ones hug the outer margins so the reading column stays serene.
-  for (let i = 0; i < 38; i++) {
-    const bright = i % 3 === 0;
-    const mint = i % 7 === 0;
-    const x = !bright ? rand() : rand() < 0.5 ? 0.015 + rand() * 0.12 : 0.865 + rand() * 0.12;
-    const y = rand() ** 1.4 * 0.92;
-    const cls = `star${bright ? "" : " dim"}${mint ? " is-mint" : ""}`;
-    far += `<i class="${cls}" style="left:${pct(x)}%;top:${pct(y)}%;--tw:${(2.6 + rand() * 3.2).toFixed(1)}s;--twd:-${(rand() * 5).toFixed(1)}s"></i>`;
-  }
-  far += '<i class="moon"></i><i class="shoot"></i><i class="shoot shoot-2"></i>';
-
-  // Mid layer: slow obsidian pixel clouds across three altitude bands + occasional distant flock.
-  const clouds: [string, number, number, number][] = [
-    ["puff", 3, 290, 3],
-    ["mid", 3, 215, 4],
-    ["big", 2, 165, 5],
-  ];
-  for (const [kind, count, cross, scale] of clouds) {
-    for (let i = 0; i < count; i++) {
-      const at = (i + 0.15 + rand() * 0.55) / count;
-      mid += `<i class="cloud cloud-${kind}" style="--x:${pct(at)}vw;top:${pct(0.06 + rand() * 0.78)}%;--s:${scale};--dur:${cross}s;--d:-${(at * cross).toFixed(0)}s"></i>`;
-    }
-  }
-  mid += '<span class="flock"><i class="bird"></i><i class="bird"></i><i class="bird"></i></span>';
-
-  // Near layer: whimsical margin-only floating pixel charms, code tokens, and drifting arcade fireflies.
-  const charms: [string, string, number, number, number, number][] = [
-    // kind, text (empty for pixel icon), left%, top%, duration(s), delay(s)
-    ["gem", "", 3.4, 22, 13, -2],
-    ["code", "{ }", 93.8, 28, 16, -7],
-    ["spark", "", 5.2, 49, 11, -4],
-    ["code", "&lt;/&gt;", 92.5, 55, 18, -9],
-    ["heart", "", 3.0, 74, 15, -5],
-    ["code", "&gt;&gt;", 94.6, 79, 14, -3],
-    ["spark", "", 91.2, 16, 12, -8],
-    ["gem", "", 6.4, 86, 17, -11],
-  ];
-  for (const [kind, text, left, top, dur, delay] of charms) {
-    if (kind === "code") {
-      near += `<span class="charm charm-code" style="left:${left}%;top:${top}%;--fd:${dur}s;--fw:${delay}s">${text}</span>`;
-    } else {
-      near += `<i class="charm charm-${kind}" style="left:${left}%;top:${top}%;--fd:${dur}s;--fw:${delay}s"></i>`;
-    }
-  }
-  for (let i = 0; i < 12; i++) {
-    const leftSide = i % 2 === 0;
-    const x = leftSide ? 1.5 + rand() * 9.5 : 89 + rand() * 9.5;
-    const y = 14 + rand() * 76;
-    const mint = i % 3 === 0;
-    near += `<i class="mote${mint ? " is-mint" : ""}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--md:${(10 + rand() * 10).toFixed(1)}s;--mw:-${(rand() * 14).toFixed(1)}s;--mxo:${((rand() - 0.5) * 28).toFixed(0)}px"></i>`;
-  }
-
   return `<div class="sky" aria-hidden="true">`
-    + `<div class="sky-layer sky-far">${far}</div>`
-    + `<div class="sky-layer sky-mid">${mid}</div>`
-    + `<div class="sky-layer sky-near">${near}</div>`
+    + `<div class="sky-bloom sky-bloom-a"></div>`
+    + `<div class="sky-bloom sky-bloom-b"></div>`
+    + `<div class="sky-dots"></div>`
+    + `<div class="sky-dots-lit"></div>`
+    + `<canvas class="sky-canvas"></canvas>`
+    + `<div class="sky-vignette"></div>`
     + `</div>`;
 }
