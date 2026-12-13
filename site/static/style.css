@@ -129,7 +129,7 @@ details.menu { border: 0; padding: 0; }
 .menu-games a:hover, .menu-games a:focus-visible { background: var(--dusk); color: var(--parchment); }
 .menu-games a:hover b, .menu-games a:focus-visible b { color: var(--gold); }
 .menu-games img { width: 32px; height: 32px; flex: none; }
-.menu-topics img { width: 28px; height: 28px; }
+.menu-topics img { width: 28px; height: 28px; object-fit: contain; }
 .menu-games b { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; font: 600 1.05rem/1.15 var(--display); color: var(--parchment); }
 .menu-new, .new {
   display: inline-block; padding: 2px 6px 1px; background: var(--moss); color: var(--night);
@@ -738,7 +738,7 @@ input, textarea, [contenteditable] { cursor: text; }
   border-color: var(--accent, var(--gold)); background: #1c1938; transform: translateY(-2px); color: var(--parchment);
 }
 .topic-card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 2px; }
-.topic-card-top img { width: 34px; height: 34px; flex: none; }
+.topic-card-top img { width: 34px; height: 34px; flex: none; object-fit: contain; }
 .topic-pill {
   margin-left: auto; padding: 2px 6px 1px; background: rgba(140, 200, 255, 0.14); border: 1px solid #8cc8ff;
   color: #8cc8ff; font: 400 1rem/1 var(--label); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
@@ -1320,6 +1320,8 @@ a.short-player::before { content: ""; position: absolute; inset: 0; background: 
 .learn-curriculum { margin: 10px 0 0; padding: 0 0 0 1.3em; color: var(--ash); font: 0.88rem/1.55 var(--mono); }
 .learn-curriculum li::marker { color: var(--accent, var(--gold)); }
 .learn .kicker a { color: var(--accent); }
+.learn-head { display: flex; align-items: center; gap: 14px; }
+.learn-head img { width: 44px; height: 44px; flex: none; object-fit: contain; }
 .learn-games { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 24px; }
 .learn-game { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; align-items: center; }
 .learn-game img { width: 100%; height: auto; display: block; border: 2px solid var(--accent); }

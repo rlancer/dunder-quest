@@ -22,6 +22,11 @@ export function gameIcon(key: GameKey, prefix = "/"): string {
   return `${prefix}static/img/${folder}icon.svg`;
 }
 
+/** Where a topic's logo is served, under the site root at `prefix` (site/static/img/topics/<topic>.svg). */
+export function topicIcon(key: TopicKey, prefix = "/"): string {
+  return `${prefix}static/img/topics/${key}.svg`;
+}
+
 /** A game's own page, under the site root at `prefix`. */
 export const gamePage = (key: GameKey, prefix = "/"): string => prefix + GAMES[key].page.slice(1);
 
@@ -34,9 +39,8 @@ export function siteNav(prefix = "/", active = ""): string {
   const topics = (Object.keys(TOPICS) as TopicKey[])
     .filter((key) => RELEASED.some((g) => GAMES[g].topic === key))
     .map((key) => {
-      const game = RELEASED.find((g) => GAMES[g].topic === key)!;
       const tryTag = PLAYGROUND_TOPICS.has(key) ? ' <i class="menu-try">Live</i>' : "";
-      return `<li><a href="${prefix}learn/${key}/"><img src="${gameIcon(game, prefix)}" alt="" width="28" height="28" loading="lazy">`
+      return `<li><a href="${prefix}learn/${key}/"><img src="${topicIcon(key, prefix)}" alt="" width="28" height="28" loading="lazy">`
         + `<span><b>${esc(TOPICS[key].word)}${tryTag}</b>${esc(TOPICS[key].tagline)}</span></a></li>`;
     }).join("");
   const link = (href: string, label: string, cls = "") =>

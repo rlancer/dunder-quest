@@ -27,6 +27,7 @@
 import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { SKY_ART } from "./sky.ts";
+import { TOPICS, type TopicKey } from "../content/topics.ts";
 import { QUESTIONS } from "../content/quiz/quiz.ts";
 import { GAMES, RELEASED, type GameKey } from "./static/social/games.ts";
 import { CURB, FLATMATES, GREEDY, GRID, LIEUTENANT, NOTHING, PRINCE, QUEST, QUEST_PAGE, ROOT, SHELL, SITE, SITE_URL, WHO, read, write } from "./lib.ts";
@@ -132,6 +133,11 @@ async function main(): Promise<void> {
   if (existsSync(statics)) rmSync(statics, { recursive: true });
   // Everything but the TypeScript is copied as it is; buildScripts compiles that.
   cpSync(join(SITE, "static"), statics, { recursive: true, filter: (src) => !src.endsWith(".ts") });
+  for (const key of Object.keys(TOPICS) as TopicKey[]) {
+    if (!existsSync(join(statics, "img", "topics", `${key}.svg`))) {
+      throw new Error(`Missing topic logo: site/static/img/topics/${key}.svg`);
+    }
+  }
   // Each game page's stylesheet lives beside its page code and is served as static/<game>.css.
   for (const game of Object.keys(GAME_PAGES)) copyFileSync(join(SITE, "pages", game, "style.css"), join(statics, `${game}.css`));
   await buildScripts(statics);
