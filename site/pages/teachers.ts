@@ -9,26 +9,30 @@ import { TOPICS, topicTitle } from "../../content/topics.ts";
 import { playground } from "../../content/try/try.ts";
 import { SITE_PAGE, esc, page } from "../lib.ts";
 import { learnTopics } from "./learn.ts";
+import { allQuizzes } from "./quiz.ts";
 import { allShorts } from "./shorts.ts";
 
 export function buildTeachers(prefix: string): string {
   const shorts = allShorts();
+  const quizzes = allQuizzes();
   const rows = learnTopics().map((key) => {
     const games = RELEASED.filter((g) => GAMES[g].topic === key);
-    const primary = GAMES[games[0]];
-    const concepts = primary.levels.map((l) => esc(l.lesson)).join(" · ");
+    const primary = games.length ? GAMES[games[0]] : null;
+    const concepts = primary ? primary.levels.map((l) => esc(l.lesson)).join(" · ") : esc(TOPICS[key].tagline);
     const hasPlay = Boolean(playground(key));
+    const hasQuiz = quizzes.some((q) => q.key === key);
     const nShorts = shorts.filter((s) => s.topic === key).length;
     const tools = [
-      `<a href="${prefix}${primary.play.slice(1)}">Game (${primary.levels.length} ${primary.unit[1]})</a>`,
+      primary ? `<a href="${prefix}${primary.play.slice(1)}">Game (${primary.levels.length} ${primary.unit[1]})</a>` : "",
       hasPlay ? `<a href="${prefix}learn/${key}/#try">Live playground</a>` : "",
-      `<a href="${prefix}quiz/${key}/">Quiz</a>`,
+      hasQuiz ? `<a href="${prefix}quiz/${key}/">Quiz</a>` : "",
       nShorts ? `<a href="${prefix}shorts/${key}/">${nShorts} Shorts</a>` : "",
-    ].filter(Boolean).join(" · ");
+    ].filter(Boolean).join(" · ") || `<a href="${prefix}learn/${key}/">Topic hub</a>`;
+    const gameCell = primary ? `<a href="${gamePage(games[0], prefix)}">${esc(primary.name)}</a>` : "In progress";
     return `
       <tr>
         <th scope="row"><a href="${prefix}learn/${key}/">${esc(topicTitle(key))}</a></th>
-        <td data-label="Game"><a href="${gamePage(games[0], prefix)}">${esc(primary.name)}</a></td>
+        <td data-label="Game">${gameCell}</td>
         <td data-label="What it covers">${concepts}</td>
         <td data-label="Resources">${tools}</td>
       </tr>`;

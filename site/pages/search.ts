@@ -10,7 +10,7 @@ import { playground } from "../../content/try/try.ts";
 import { KINDS, type Post } from "../../deploy/src/post.ts";
 import { SITE_PAGE, esc, page, topic } from "../lib.ts";
 import { STAGES } from "./dunder-quest/page.ts";
-import { learnTopics } from "./learn.ts";
+import { learnTopics, topicAccent } from "./learn.ts";
 import { allQuizzes, quizSlug } from "./quiz.ts";
 import { allShorts, shortUrl } from "./shorts.ts";
 
@@ -29,25 +29,27 @@ export type SearchEntry = {
 /** Build the static search index written to static/search-index.json. */
 export function buildSearchIndex(posts: Post[], bank: Record<string, { topic: string; scrolls: { title: string }[] }>): SearchEntry[] {
   const entries: SearchEntry[] = [];
+  const quizzes = allQuizzes();
 
   for (const key of learnTopics()) {
     const games = RELEASED.filter((g) => GAMES[g].topic === key);
     const play = playground(key);
-    const accent = GAMES[games[0]].accent;
+    const hasQuiz = quizzes.some((q) => q.key === key);
+    const accent = topicAccent(key);
     const extras = [
       games.map((g) => GAMES[g].name).join(", "),
       play ? "live playground" : "",
-      "quiz",
+      hasQuiz ? "quiz" : "",
     ].filter(Boolean).join(" · ");
     entries.push({
       kind: "topic",
       title: `Learn ${TOPICS[key].name}`,
       url: `/learn/${key}/`,
-      sub: `Topic hub: ${extras}.`,
+      sub: extras ? `Topic hub: ${extras}.` : `Topic hub: ${TOPICS[key].tagline}.`,
       meta: play ? "Topic · Live playground" : "Topic",
       accent,
       terms: [
-        key, TOPICS[key].name, TOPICS[key].word, topicTitle(key),
+        key, TOPICS[key].name, TOPICS[key].word, TOPICS[key].tagline, topicTitle(key),
         play ? "playground repl try live sandbox editor" : "",
         ...games.map((g) => `${GAMES[g].name} ${GAMES[g].levels.map((l) => l.lesson).join(" ")}`),
       ].join(" "),

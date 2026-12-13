@@ -15,7 +15,9 @@ The steps, one PR each, each proved safe by building the site before and after a
 
 1. The topic key and the blog's tags (this file).
 2. The quizzes and the Shorts move into folders by topic: `content/quiz/<topic>.json`, `content/shorts/<topic>/<short>/`. Shorts keep their names, since those are the anchors on /shorts/ and YouTube links to them.
-3. A page per topic at `/learn/<topic>/` (`site/pages/learn.ts`), gathering its games, its quiz, its public Shorts and the posts that discuss it, and `/learn/` listing every topic that has a game; every page's footer links "Learn by topic". Nothing on them is written by hand, so a new game, Short or post appears on its topic's page by itself.
+3. A page per topic at `/learn/<topic>/` (`site/pages/learn.ts`), gathering its games, its quiz, its public Shorts and the posts that discuss it, and `/learn/` listing every topic in `content/topics.json` (topics with a released game first in release order, then topics with no game yet); every page's footer links "Learn by topic". Nothing on them is written by hand, so a new game, Short or post appears on its topic's page by itself.
+
+(13 December 2026; Rob asked to add `mcp` — Model Context Protocol — as a learning topic right alongside the other topics before it has a game.) A topic without a game yet sits in `content/topics.json` with an optional `accent` colour and its logo at `site/static/img/topics/<topic>.svg`. `orderedTopics()` (`site/static/social/bar.ts`) lists every topic in `content/topics.json` — game-backed topics first in `RELEASED` order, then game-less topics in file order — so `/`, `/learn/`, the `Topics` dropdown, `/search/` and `/teachers/` pick it up automatically. On `/learn/<topic>/`, when a topic has no game, playground, quiz or Shorts yet, the hub shows a "Coming soon" starter card with a Dunder Club notification link and a feedback link instead of an empty games section.
 
 ## The Shorts page is split by topic
 

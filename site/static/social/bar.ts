@@ -30,14 +30,24 @@ export function topicIcon(key: TopicKey, prefix = "/"): string {
 /** A game's own page, under the site root at `prefix`. */
 export const gamePage = (key: GameKey, prefix = "/"): string => prefix + GAMES[key].page.slice(1);
 
+/** Every topic in display order: topics with a released game first (in release order), then topics without a game yet. */
+export function orderedTopics(): TopicKey[] {
+  const keys = Object.keys(TOPICS) as TopicKey[];
+  const rank = (key: TopicKey) => {
+    const i = RELEASED.findIndex((g) => GAMES[g].topic === key);
+    return i === -1 ? RELEASED.length + keys.indexOf(key) : i;
+  };
+  return [...keys].sort((a, b) => rank(a) - rank(b));
+}
+
 /**
  * The inside of the bar's <nav>. `prefix` is the way to the site root ("/",
  * or "../" from a page one folder down); `active` is the page that's open
  * ("learn/", "quiz/", "shorts/", "blog/", "search/", etc.).
  */
 export function siteNav(prefix = "/", active = ""): string {
-  const topics = (Object.keys(TOPICS) as TopicKey[])
-    .filter((key) => RELEASED.some((g) => GAMES[g].topic === key))
+  const topicKeys = orderedTopics();
+  const topics = topicKeys
     .map((key) => {
       const tryTag = PLAYGROUND_TOPICS.has(key) ? ' <i class="menu-try">Live</i>' : "";
       return `<li><a href="${prefix}learn/${key}/"><img src="${topicIcon(key, prefix)}" alt="" width="28" height="28" loading="lazy">`
@@ -47,7 +57,7 @@ export function siteNav(prefix = "/", active = ""): string {
     `<a${cls ? ` class="${cls}"` : ""} href="${prefix}${href}"${active === href ? ' aria-current="page"' : ""}>${label}</a>`;
   return `<details class="menu"><summary${active === "learn/" ? ' class="menu-active"' : ""}>Topics</summary><div class="menu-panel">`
     + `<ul class="menu-games menu-topics">${topics}</ul>`
-    + `<a class="menu-all" href="${prefix}learn/">All ${RELEASED.length} topics →</a></div></details>`
+    + `<a class="menu-all" href="${prefix}learn/">All ${topicKeys.length} topics →</a></div></details>`
     + link("quiz/", "Quizzes") + link("shorts/", "Shorts") + link("blog/", "Blog") + link("search/", "Search");
 }
 

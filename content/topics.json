@@ -8,5 +8,6 @@
   "shell": { "name": "the Unix shell", "word": "Shell", "tagline": "Pipes, grep, sort & scripts" },
   "http": { "name": "HTTP and REST", "word": "HTTP", "tagline": "GET, POST, status codes & REST" },
   "docker": { "name": "Docker", "word": "Docker", "tagline": "Containers, volumes & Dockerfiles" },
-  "css": { "name": "CSS layout", "word": "CSS", "tagline": "Flexbox, Grid & responsive layout" }
+  "css": { "name": "CSS layout", "word": "CSS", "tagline": "Flexbox, Grid & responsive layout" },
+  "mcp": { "name": "Model Context Protocol", "word": "MCP", "tagline": "Tools, resources, prompts & transports", "accent": "#7dd3fc" }
 }
