@@ -11,21 +11,20 @@
 }
 
 :root {
-  --dq-bg: #15122a;
-  --dq-panel: #232849;
-  --dq-panel-2: #2c3263;
-  --dq-line: #4a4f86;
-  --dq-text: #f4e4c4;
-  --dq-dim: #b0a9d0;
-  --dq-gold: #f2b544;
-  --dq-green: #7be08a;
-  --dq-red: #ff7a7a;
+  --dq-bg: var(--paper, #141311);
+  --dq-panel: var(--surface, #1e1c19);
+  --dq-panel-2: var(--paper-2, #26231f);
+  --dq-line: var(--rule-strong, rgba(245, 239, 228, 0.18));
+  --dq-text: var(--ink, #f5efe4);
+  --dq-dim: var(--ink-2, #b4aba0);
+  --dq-gold: var(--signal, #ff6340);
+  --dq-green: var(--emerald, #4fd693);
+  --dq-red: var(--crimson, #ff7a7a);
   --dq-font: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --dq-display: "Pixelify Sans", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --dq-display: "Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, sans-serif;
 }
 
-/* Pixelify Sans's "fi" ligature reads as an "A"; a `font:` shorthand turns
-   ligatures back on, so switch them off again everywhere this sheet reaches. */
+/* Keep ligatures off for consistent rendering across headings and code. */
 h1, h2, h3, .kicker, [class*="dq-"], [class*="dq-"] * { font-variant-ligatures: none; }
 
 .dq-icon { display: inline-block; vertical-align: -3px; flex: none; }
@@ -37,8 +36,10 @@ h1, h2, h3, .kicker, [class*="dq-"], [class*="dq-"] * { font-variant-ligatures: 
 /* You, in the site bar (site.js), once there's a player. */
 .dq-you {
   display: inline-flex; align-items: center; gap: 8px; max-width: 200px; padding: 3px 12px 3px 4px;
-  border: 1px solid var(--dq-line); border-radius: 999px; color: var(--dq-text); text-decoration: none;
-  font: 600 15px/1.2 var(--dq-font);
+  border: 1px solid var(--dq-line); border-radius: 999px; background: var(--dq-panel);
+  color: var(--dq-text); text-decoration: none;
+  font: 600 14px/1.2 var(--dq-font);
+  transition: border-color 0.14s ease, color 0.14s ease;
 }
 .dq-you:hover, .dq-you:focus-visible, .dq-you[aria-current] { border-color: var(--dq-gold); color: var(--dq-gold); }
 .dq-you-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -372,23 +373,29 @@ h1, h2, h3, .kicker, [class*="dq-"], [class*="dq-"] * { font-variant-ligatures: 
 
 /* ---- The Dunder Club (club.js): the join form and the leave page ---- */
 
-/* The Dunder Club's join button (club_button.ts): a gold button that carries
-   the promise, and opens the join dialog. Joined, it says so instead. */
+/* The Dunder Club's join button (club_button.ts): a vivid vermilion studio CTA that
+   opens the join dialog. Joined, it shows emerald confirmation instead. */
 .dq-club-join {
-  display: flex; align-items: center; gap: 14px; width: 100%; max-width: 460px; padding: 13px 18px 11px;
-  background: var(--dq-gold); border: 2px solid var(--dq-gold); color: var(--dq-bg); text-decoration: none;
-  box-shadow: 0 4px 0 #9a5f12; transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.08s ease;
+  display: flex; align-items: center; gap: 14px; width: 100%; max-width: 460px; padding: 15px 20px;
+  background: var(--signal, #e54826); border: 1.5px solid var(--signal, #e54826); border-radius: 12px;
+  color: var(--signal-ink, #ffffff); text-decoration: none;
+  box-shadow: 0 4px 16px rgba(229, 72, 38, 0.28);
+  transition: transform 0.12s ease, box-shadow 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
 }
-a.dq-club-join:hover, a.dq-club-join:focus-visible { background: #ffcb63; color: var(--dq-bg); transform: translateY(-1px); box-shadow: 0 5px 0 #9a5f12; }
-a.dq-club-join:active { transform: translateY(3px); box-shadow: 0 1px 0 #9a5f12; }
-a.dq-club-join:focus-visible { outline: 2px solid var(--dq-text); outline-offset: 3px; }
-.dq-club-join-text { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
-.dq-club-join-text b { font: 600 1.2rem/1.1 var(--dq-display); }
-.dq-club-join-sub { font: 600 0.88rem/1.3 var(--dq-font); opacity: 0.8; }
+a.dq-club-join:hover, a.dq-club-join:focus-visible {
+  background: var(--signal-hover, #cc3a1b); border-color: var(--signal-hover, #cc3a1b);
+  color: var(--signal-ink, #ffffff); transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(229, 72, 38, 0.36);
+}
+a.dq-club-join:active { transform: translateY(0); }
+a.dq-club-join:focus-visible { outline: 2.5px solid var(--signal-ink, #ffffff); outline-offset: 3px; }
+.dq-club-join-text { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+.dq-club-join-text b { font: 700 1.12rem/1.15 var(--dq-display); letter-spacing: -0.01em; }
+.dq-club-join-sub { font: 500 0.85rem/1.3 var(--dq-font); opacity: 0.9; }
 .dq-club-join-sub span { white-space: nowrap; }
-.dq-club-join-go { flex: none; font: 600 1.5rem/1 var(--dq-display); transition: transform 0.12s ease; }
-a.dq-club-join:hover .dq-club-join-go { transform: translateX(3px); }
-.dq-club-in { background: transparent; border-color: var(--dq-green); color: var(--dq-text); box-shadow: none; }
+.dq-club-join-go { flex: none; font: 700 1.35rem/1 var(--dq-display); transition: transform 0.14s ease; }
+a.dq-club-join:hover .dq-club-join-go { transform: translateX(4px); }
+.dq-club-in { background: transparent; border-color: var(--dq-green); color: inherit; box-shadow: none; }
 .dq-club-in .dq-club-join-text b { color: var(--dq-green); }
 .dq-club-in .dq-club-join-go { color: var(--dq-green); display: flex; }
 
