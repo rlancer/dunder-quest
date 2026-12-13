@@ -1476,3 +1476,29 @@ pre.try-err, .try-out.try-err { color: var(--zap); }
 .teachers-ideas { padding-left: 1.3em; }
 .teachers-ideas li { margin-bottom: 0.6em; }
 @media (max-width: 860px) { .teachers-pillars { grid-template-columns: 1fr; } }
+
+/* Topic written lessons (/learn/<topic>/<slug>/ and syllabus on /learn/<topic>/) */
+.topic-lesson-list { padding: 0; margin: 22px 0 0; }
+.topic-spec-note { margin-top: 14px; }
+.topic-lesson .lesson-head .kicker a { color: var(--accent, var(--gold)); }
+.topic-scroll { border-color: var(--accent, var(--gold)); }
+.topic-scroll .scroll-kick { color: var(--accent, var(--gold)); }
+.check-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 18px; max-width: 820px; }
+.check-item { background: var(--night); border: 2px solid var(--line); padding: 18px 20px; }
+.check-item h3 { margin: 4px 0 12px; font-size: 1.2rem; line-height: 1.35; }
+.check-options { margin: 0 0 14px; padding-left: 1.4em; display: grid; gap: 8px; }
+.check-options-live { list-style: none; padding-left: 0; }
+.check-btn {
+  width: 100%; text-align: left; display: flex; gap: 12px; align-items: baseline;
+  background: var(--dusk); color: var(--parchment); border: 2px solid var(--line);
+  padding: 10px 14px; min-height: 44px; font: 0.96rem/1.45 var(--body); cursor: pointer;
+}
+.check-btn:hover:not(:disabled), .check-btn:focus-visible:not(:disabled) { border-color: var(--accent, var(--gold)); }
+.check-btn:disabled { cursor: default; }
+.check-btn .letter { font: 1.25rem/1 var(--label); color: var(--accent, var(--gold)); flex: none; }
+.check-btn.right { border-color: var(--moss); background: #1f3a2a; }
+.check-btn.wrong { border-color: var(--zap); background: #42202a; }
+.check-details { display: grid; gap: 10px; }
+.check-hint summary { color: var(--accent, var(--gold)); }
+.check-score { margin: 18px 0 0; font: 1.35rem/1.2 var(--label); color: var(--accent, var(--gold)); letter-spacing: 0.03em; }
+

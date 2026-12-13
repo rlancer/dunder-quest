@@ -1,0 +1,766 @@
+{
+  "topic": "mcp",
+  "intro": "Six step-by-step lessons covering the real Model Context Protocol: the JSON-RPC wire format, tools and error handling, resources and URI templates, prompts, stdio and Streamable HTTP transports, and stateless multi round-trip security.",
+  "specNote": "Every wire message and TypeScript example follows the 2026-07-28 MCP specification and TypeScript SDK v2 (@modelcontextprotocol/server).",
+  "lessons": [
+    {
+      "slug": "protocol-basics",
+      "level": "beginner",
+      "title": "How MCP works",
+      "summary": "Hosts, clients, servers, the three server primitives, self-describing JSON-RPC requests, and server/discover.",
+      "intro": "The Model Context Protocol (MCP) standardizes how an AI application connects to external tools, data, and prompt templates. Instead of writing custom glue code for every model and every API, an MCP host connects to any MCP server over one JSON-RPC 2.0 protocol.",
+      "cards": [
+        {
+          "id": "three-primitives",
+          "kicker": "Architecture",
+          "title": "Three primitives, three control models",
+          "lang": "JSON",
+          "code": [
+            "{",
+            "  \"capabilities\": {",
+            "    \"tools\": { \"listChanged\": true },",
+            "    \"resources\": { \"subscribe\": true },",
+            "    \"prompts\": {}",
+            "  }",
+            "}"
+          ],
+          "insight": "A server advertises what it offers in capabilities. Tools are model-controlled (the LLM decides when to invoke them), resources are application-driven (the host picks what read-only data to attach), and prompts are user-controlled (the human triggers them like slash commands)."
+        },
+        {
+          "id": "self-describing-requests",
+          "kicker": "Wire format",
+          "title": "Every request carries its own _meta",
+          "lang": "JSON",
+          "code": [
+            "{",
+            "  \"jsonrpc\": \"2.0\",",
+            "  \"id\": \"discover-1\",",
+            "  \"method\": \"server/discover\",",
+            "  \"params\": {",
+            "    \"_meta\": {",
+            "      \"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\",",
+            "      \"io.modelcontextprotocol/clientInfo\": { \"name\": \"ExampleClient\", \"version\": \"1.0.0\" },",
+            "      \"io.modelcontextprotocol/clientCapabilities\": {}",
+            "    }",
+            "  }",
+            "}"
+          ],
+          "insight": "In MCP 2026-07-28, every request travels on its own with protocol version, client identity, and client capabilities in params._meta. Because there is no connection-scoped session or mandatory initialize handshake, any request can hit any server replica behind a plain round-robin load balancer."
+        },
+        {
+          "id": "server-discover",
+          "kicker": "Discovery",
+          "title": "Inspecting a server with server/discover",
+          "lang": "JSON",
+          "code": [
+            "{",
+            "  \"jsonrpc\": \"2.0\",",
+            "  \"id\": \"discover-1\",",
+            "  \"result\": {",
+            "    \"resultType\": \"complete\",",
+            "    \"supportedVersions\": [\"2026-07-28\"],",
+            "    \"capabilities\": { \"tools\": {}, \"resources\": {} },",
+            "    \"_meta\": {",
+            "      \"io.modelcontextprotocol/serverInfo\": { \"name\": \"WeatherServer\", \"version\": \"1.0.0\" }",
+            "    },",
+            "    \"ttlMs\": 3600000,",
+            "    \"cacheScope\": \"public\"",
+            "  }",
+            "}"
+          ],
+          "insight": "Servers must implement server/discover, though clients do not have to call it first. One call reveals supported versions, capabilities, serverInfo, and cache hints (ttlMs and cacheScope) — and on stdio it also probes whether a server speaks the modern stateless spec or a legacy initialize handshake."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Which MCP primitive is designed to be model-controlled (picked and invoked by the LLM during a task)?",
+          "options": [
+            "Tools",
+            "Resources",
+            "Prompts",
+            "Subscriptions"
+          ],
+          "answer": 0,
+          "hint": "Think about which primitive lets a language model run actions like querying an API or database.",
+          "explanation": "Tools are model-controlled: the LLM discovers them via tools/list and invokes them via tools/call (with human-in-the-loop approval in the host UI). Resources are application-driven and prompts are user-controlled."
+        },
+        {
+          "prompt": "In MCP 2026-07-28, why does every request carry protocolVersion and clientCapabilities inside params._meta?",
+          "options": [
+            "Because JSON-RPC 2.0 forbids sending strings in method names",
+            "So every request is self-describing and needs no connection-scoped session state",
+            "Because servers cannot read HTTP headers on Streamable HTTP",
+            "So the LLM can edit the protocol version mid-conversation"
+          ],
+          "answer": 1,
+          "hint": "Think about what happens when requests land behind a round-robin load balancer.",
+          "explanation": "MCP 2026-07-28 retired connection-scoped sessions and the mandatory initialize handshake. Self-describing _meta lets any replica handle any request without shared session storage."
+        },
+        {
+          "prompt": "Which statement about server/discover is true in MCP 2026-07-28?",
+          "options": [
+            "Clients must call it before every tools/call or the server rejects the request",
+            "It replaces tools/list and returns every tool's inputSchema",
+            "Servers must implement it, while calling it is optional for clients",
+            "It is only supported over Streamable HTTP, never over stdio"
+          ],
+          "answer": 2,
+          "hint": "Can a client invoke an RPC directly without discovering capabilities first?",
+          "explanation": "Servers must implement server/discover, while clients may either call it up front to inspect capabilities and supported versions or invoke an RPC directly."
+        }
+      ]
+    },
+    {
+      "slug": "tools-and-errors",
+      "level": "beginner",
+      "title": "Tools & error handling",
+      "summary": "Defining typed tools with inputSchema, calling tools/call, and choosing between protocol errors and isError: true.",
+      "intro": "Tools are how models act on the outside world — querying a database, fetching live alerts, or creating a ticket. Good tool design comes down to a clear schema, deterministic listing, and reporting errors in a way the model can actually recover from.",
+      "cards": [
+        {
+          "id": "register-tool",
+          "kicker": "TypeScript SDK",
+          "title": "One schema drives JSON Schema, validation, and types",
+          "lang": "TypeScript",
+          "code": [
+            "import { McpServer } from '@modelcontextprotocol/server';",
+            "import * as z from 'zod/v4';",
+            "",
+            "const server = new McpServer({ name: 'weather', version: '1.0.0' });",
+            "",
+            "server.registerTool(",
+            "  'get-alerts',",
+            "  {",
+            "    description: 'Get active weather alerts for a US state',",
+            "    inputSchema: z.object({",
+            "      state: z.string().length(2).describe('Two-letter US state code, e.g. CA')",
+            "    })",
+            "  },",
+            "  async ({ state }) => ({",
+            "    content: [{ type: 'text', text: `No active alerts for ${state.toUpperCase()}.` }]",
+            "  })",
+            ");"
+          ],
+          "insight": "registerTool takes a name, config, and async handler. From one Standard Schema (like Zod v4), the SDK generates the JSON Schema returned by tools/list, validates incoming arguments before your handler runs, and infers the TypeScript argument types."
+        },
+        {
+          "id": "tools-call-wire",
+          "kicker": "Wire format",
+          "title": "Calling a tool and returning content blocks",
+          "lang": "JSON",
+          "code": [
+            "{",
+            "  \"jsonrpc\": \"2.0\",",
+            "  \"id\": 2,",
+            "  \"result\": {",
+            "    \"resultType\": \"complete\",",
+            "    \"content\": [",
+            "      { \"type\": \"text\", \"text\": \"Current weather in New York: 72F, partly cloudy\" }",
+            "    ],",
+            "    \"isError\": false",
+            "  }",
+            "}"
+          ],
+          "insight": "A completed tools/call reply returns resultType: \"complete\" and an array of typed content blocks (text, image, audio, or embedded resource). Clients pass those blocks back into the model's context."
+        },
+        {
+          "id": "is-error-vs-protocol",
+          "kicker": "Gotcha",
+          "title": "Tool execution errors (isError: true) vs protocol errors (-32602)",
+          "lang": "JSON",
+          "code": [
+            "{",
+            "  \"jsonrpc\": \"2.0\",",
+            "  \"id\": 4,",
+            "  \"result\": {",
+            "    \"resultType\": \"complete\",",
+            "    \"content\": [",
+            "      { \"type\": \"text\", \"text\": \"Invalid state: expected a 2-letter US code like TX.\" }",
+            "    ],",
+            "    \"isError\": true",
+            "  }",
+            "}"
+          ],
+          "insight": "MCP separates protocol errors from tool execution errors. Unknown tool names or malformed envelopes return a JSON-RPC error (code -32602). Business logic errors, upstream API failures, or out-of-range inputs return a normal result with isError: true and actionable text so the model can fix its arguments and retry.",
+          "warning": "Do not throw an unhandled exception for recoverable input or API errors — return { content: [...], isError: true } so the client feeds the message back to the LLM."
+        },
+        {
+          "id": "deterministic-tools-list",
+          "kicker": "Caching",
+          "title": "Keep tools/list order deterministic",
+          "lang": "JSON",
+          "code": [
+            "{",
+            "  \"jsonrpc\": \"2.0\",",
+            "  \"id\": 1,",
+            "  \"result\": {",
+            "    \"resultType\": \"complete\",",
+            "    \"tools\": [",
+            "      {",
+            "        \"name\": \"get_weather\",",
+            "        \"description\": \"Get current weather for a location\",",
+            "        \"inputSchema\": {",
+            "          \"type\": \"object\",",
+            "          \"properties\": { \"location\": { \"type\": \"string\" } },",
+            "          \"required\": [\"location\"]",
+            "        }",
+            "      }",
+            "    ],",
+            "    \"ttlMs\": 300000,",
+            "    \"cacheScope\": \"public\"",
+            "  }",
+            "}"
+          ],
+          "insight": "Servers should return tools in the same deterministic order whenever the tool catalog has not changed. Stable ordering plus ttlMs / cacheScope lets clients cache catalogs and avoids busting upstream LLM prompt caches on reconnect."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "A user asks for weather alerts and the model passes { \"state\": \"California\" } to a tool expecting a 2-letter code, or the upstream weather API returns HTTP 503. How should the tool report a recoverable failure so the model can react?",
+          "options": [
+            "Return HTTP 500 with an empty body",
+            "Return a JSON-RPC result with isError: true and a clear text explanation",
+            "Close the transport and force the client to reconnect",
+            "Silently return an empty content array with isError: false"
+          ],
+          "answer": 1,
+          "hint": "Which error channel do clients feed back to the LLM for self-correction?",
+          "explanation": "Tool execution errors belong inside result with isError: true and actionable text. Clients should pass these to the model so it can adjust its arguments or tell the user what went wrong."
+        },
+        {
+          "prompt": "When should a server return a JSON-RPC protocol error with code -32602 instead of isError: true?",
+          "options": [
+            "When a database query returns zero rows",
+            "When a date argument is in the past",
+            "When the client calls an unknown tool name or sends a malformed CallToolRequest",
+            "Whenever a tool takes longer than one second"
+          ],
+          "answer": 2,
+          "hint": "Protocol errors are about the RPC envelope or missing method/tool definitions, not business logic.",
+          "explanation": "Unknown tool names and malformed requests that violate CallToolRequest's schema are protocol errors (-32602). Recoverable domain or API failures use isError: true."
+        },
+        {
+          "prompt": "Why does the MCP spec recommend returning tools in a deterministic order from tools/list?",
+          "options": [
+            "JSON-RPC 2.0 rejects arrays that are not sorted alphabetically",
+            "Models can only call the first tool in the array",
+            "It enables caching and keeps upstream LLM prompt caches stable across reconnects",
+            "stdio splits each tool onto a separate line in order"
+          ],
+          "answer": 2,
+          "hint": "Think about what happens to an LLM's prompt prefix cache if tool definitions shuffle between requests.",
+          "explanation": "Because tool definitions sit near the top of the LLM prompt, shuffling their order invalidates prompt caches. Deterministic ordering keeps both client catalog caches and LLM prompt caches warm."
+        }
+      ]
+    },
+    {
+      "slug": "resources-and-templates",
+      "level": "intermediate",
+      "title": "Resources & URI templates",
+      "summary": "Exposing read-only context via static URIs, parameterized RFC 6570 ResourceTemplates, and resources/read.",
+      "intro": "Not everything needs to be a tool. When a server exposes read-only context — configuration files, documentation pages, database rows, or rendered charts — MCP models it as a resource addressed by a URI.",
+      "cards": [
+        {
+          "id": "static-resource",
+          "kicker": "TypeScript SDK",
+          "title": "Registering a static resource",
+          "lang": "TypeScript",
+          "code": [
+            "import { McpServer } from '@modelcontextprotocol/server';",
+            "",
+            "const server = new McpServer({ name: 'workspace', version: '1.0.0' });",
+            "",
+            "server.registerResource(",
+            "  'config',",
+            "  'config://app',",
+            "  {",
+            "    title: 'Application Config',",
+            "    description: 'Read-only runtime configuration',",
+            "    mimeType: 'text/plain'",
+            "  },",
+            "  async (uri) => ({",
+            "    contents: [{ uri: uri.href, text: 'log_level=info\\nregion=us-west-2' }]",
+            "  })",
+            ");"
+          ],
+          "insight": "A static resource binds one fixed URI to a read callback. Clients list it with resources/list and fetch its body with resources/read. Each item in contents echoes the uri it answers for and carries either text or a base64-encoded blob."
+        },
+        {
+          "id": "resource-template",
+          "kicker": "TypeScript SDK",
+          "title": "Parameterized URIs with ResourceTemplate",
+          "lang": "TypeScript",
+          "code": [
+            "import { McpServer, ResourceTemplate } from '@modelcontextprotocol/server';",
+            "",
+            "const server = new McpServer({ name: 'workspace', version: '1.0.0' });",
+            "",
+            "server.registerResource(",
+            "  'user-profile',",
+            "  new ResourceTemplate('users://{userId}/profile', { list: undefined }),",
+            "  {",
+            "    title: 'User Profile',",
+            "    description: 'Profile JSON for one user',",
+            "    mimeType: 'application/json'",
+            "  },",
+            "  async (uri, { userId }) => ({",
+            "    contents: [{ uri: uri.href, mimeType: 'application/json', text: JSON.stringify({ userId }) }]",
+            "  })",
+            ");"
+          ],
+          "insight": "ResourceTemplate exposes an RFC 6570 URI pattern advertised via resources/templates/list. Matched template variables arrive parsed as the callback's second argument. Pass list: undefined when the set of URIs is unbounded, or supply a list callback when instances can be enumerated.",
+          "warning": "A template with { list: undefined } appears in resources/templates/list, not in resources/list — clients discover the pattern and fill in the variable."
+        },
+        {
+          "id": "resources-read-wire",
+          "kicker": "Wire format",
+          "title": "Reading resources and returning binary or text",
+          "lang": "JSON",
+          "code": [
+            "{",
+            "  \"jsonrpc\": \"2.0\",",
+            "  \"id\": 2,",
+            "  \"result\": {",
+            "    \"resultType\": \"complete\",",
+            "    \"contents\": [",
+            "      {",
+            "        \"uri\": \"file:///project/src/main.rs\",",
+            "        \"mimeType\": \"text/x-rust\",",
+            "        \"text\": \"fn main() {\\n    println!(\\\"Hello world!\\\");\\n}\"",
+            "      }",
+            "    ],",
+            "    \"ttlMs\": 60000,",
+            "    \"cacheScope\": \"private\"",
+            "  }",
+            "}"
+          ],
+          "insight": "A single resources/read response can return multiple items in contents (for example, a Markdown report plus a base64 PNG blob). Reading a URI that does not exist returns a -32602 JSON-RPC error."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "How does a binary file (like a PNG chart) travel inside a resources/read contents item?",
+          "options": [
+            "As a base64 string in the blob field with an appropriate mimeType",
+            "As raw binary bytes appended after the JSON object",
+            "As an array of integers in the bytes field",
+            "MCP resources only support UTF-8 text"
+          ],
+          "answer": 0,
+          "hint": "Every item in contents carries either text or one other field for binary payloads.",
+          "explanation": "Resource contents items carry either a UTF-8 text field or a base64-encoded blob field alongside uri and mimeType."
+        },
+        {
+          "prompt": "You register new ResourceTemplate('users://{userId}/profile', { list: undefined }). Where does a client discover this template?",
+          "options": [
+            "In tools/list",
+            "In resources/list",
+            "In resources/templates/list",
+            "In prompts/list"
+          ],
+          "answer": 2,
+          "hint": "With list: undefined there are no concrete URIs to enumerate in resources/list.",
+          "explanation": "Parameterized URI patterns are advertised by resources/templates/list. Only templates with a list callback add concrete URIs to resources/list."
+        },
+        {
+          "prompt": "Who typically decides when to attach a resource to model context?",
+          "options": [
+            "Only the server, by pushing files unsolicited on connect",
+            "The host application (through a picker UI, search, or heuristics)",
+            "Only the underlying OS shell",
+            "Resources cannot be read until a tool unlocks them"
+          ],
+          "answer": 1,
+          "hint": "Compare the three control models from Lesson 1.",
+          "explanation": "Resources are application-driven: the host decides how to surface and attach them (tree picker, @-mentions, search, or automatic selection)."
+        }
+      ]
+    },
+    {
+      "slug": "prompts",
+      "level": "intermediate",
+      "title": "Prompts & workflows",
+      "summary": "Reusable server-authored prompt templates, typed arguments with argsSchema, and prompts/get.",
+      "intro": "Prompts let a server ship curated, repeatable workflows — like a code review checklist or an incident triage template — that users trigger explicitly from their host UI, often as slash commands.",
+      "cards": [
+        {
+          "id": "register-prompt",
+          "kicker": "TypeScript SDK",
+          "title": "Registering a prompt with typed arguments",
+          "lang": "TypeScript",
+          "code": [
+            "import { McpServer } from '@modelcontextprotocol/server';",
+            "import * as z from 'zod/v4';",
+            "",
+            "const server = new McpServer({ name: 'review', version: '1.0.0' });",
+            "",
+            "server.registerPrompt(",
+            "  'review-code',",
+            "  {",
+            "    title: 'Code Review',",
+            "    description: 'Review code for bugs and clarity',",
+            "    argsSchema: z.object({",
+            "      code: z.string().describe('The code to review')",
+            "    })",
+            "  },",
+            "  ({ code }) => ({",
+            "    messages: [",
+            "      { role: 'user', content: { type: 'text', text: `Review this code:\\n\\n${code}` } }",
+            "    ]",
+            "  })",
+            ");"
+          ],
+          "insight": "registerPrompt exposes a prompt in prompts/list and fills it in on prompts/get. Descriptions attached with .describe() survive into prompts/list so clients can show helpful labels beside each argument field."
+        },
+        {
+          "id": "prompts-get-wire",
+          "kicker": "Wire format",
+          "title": "Fetching expanded messages with prompts/get",
+          "lang": "JSON",
+          "code": [
+            "{",
+            "  \"jsonrpc\": \"2.0\",",
+            "  \"id\": 2,",
+            "  \"result\": {",
+            "    \"resultType\": \"complete\",",
+            "    \"description\": \"Code review prompt\",",
+            "    \"messages\": [",
+            "      {",
+            "        \"role\": \"user\",",
+            "        \"content\": {",
+            "          \"type\": \"text\",",
+            "          \"text\": \"Please review this Python code:\\ndef hello():\\n    print('world')\"",
+            "        }",
+            "      }",
+            "    ]",
+            "  }",
+            "}"
+          ],
+          "insight": "prompts/get returns a list of structured messages (each with a role and content). A prompt message can hold plain text, images, audio, or an embedded resource — letting one slash command bundle live server data right into the conversation."
+        },
+        {
+          "id": "prompt-vs-tool",
+          "kicker": "Design",
+          "title": "When to build a prompt instead of a tool",
+          "lang": "JSON",
+          "code": [
+            "{",
+            "  \"jsonrpc\": \"2.0\",",
+            "  \"id\": 1,",
+            "  \"result\": {",
+            "    \"resultType\": \"complete\",",
+            "    \"prompts\": [",
+            "      {",
+            "        \"name\": \"code_review\",",
+            "        \"title\": \"Request Code Review\",",
+            "        \"description\": \"Analyze code quality and suggest improvements\",",
+            "        \"arguments\": [",
+            "          { \"name\": \"code\", \"description\": \"The code to review\", \"required\": true }",
+            "        ]",
+            "      }",
+            "    ],",
+            "    \"ttlMs\": 600000,",
+            "    \"cacheScope\": \"public\"",
+            "  }",
+            "}"
+          ],
+          "insight": "Use a tool when the model should decide to call an external system mid-reasoning. Use a prompt when a human explicitly kicks off a structured workflow — the server authors the template, and the user chooses when to run it."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "What does a prompts/get response return to the client?",
+          "options": [
+            "A single raw string with no role metadata",
+            "A tool call ID to execute immediately",
+            "A messages array of role + content entries ready to insert into a conversation",
+            "A list of environment variables for the host"
+          ],
+          "answer": 2,
+          "hint": "Prompts build structured chat turns for the host to send to the model.",
+          "explanation": "prompts/get returns result.messages — an array of structured messages (role + content, including text or embedded resources) that the host inserts into the LLM conversation."
+        },
+        {
+          "prompt": "Why is adding .describe('...') to fields in a prompt's argsSchema useful?",
+          "options": [
+            "It encrypts the argument before sending it over HTTP",
+            "It flows into prompts/list so clients can show the description beside the input field",
+            "Without .describe(), prompts/get rejects all arguments",
+            "It converts the prompt into a model-controlled tool"
+          ],
+          "answer": 1,
+          "hint": "Think about what a host UI displays when a user invokes a slash command with arguments.",
+          "explanation": "The SDK preserves .describe() strings in the prompts/list metadata, allowing hosts to render clear labels and help text for each prompt argument."
+        },
+        {
+          "prompt": "Who authors an MCP prompt's content, and who decides when to invoke it?",
+          "options": [
+            "The server authors it; the user explicitly chooses when to invoke it",
+            "The user authors it; the server invokes it automatically on startup",
+            "The LLM authors it; the transport invokes it on every HTTP POST",
+            "Neither — prompts are hardcoded in the MCP specification"
+          ],
+          "answer": 0,
+          "hint": "MCP calls prompts 'user-controlled' — what does that refer to?",
+          "explanation": "Server developers author prompt templates, and 'user-controlled' means the human explicitly triggers them (for instance via a slash command or menu entry)."
+        }
+      ]
+    },
+    {
+      "slug": "transports",
+      "level": "intermediate",
+      "title": "Transports: stdio & Streamable HTTP",
+      "summary": "Local subprocess stdio (and why console.log breaks it), stateless Streamable HTTP handlers, routing headers, and cancellation.",
+      "intro": "MCP's message meanings never change between transports. A transport is just a binding that defines framing, metadata headers, and lifecycle: stdio for local child processes, or Streamable HTTP for networked servers serving many clients.",
+      "cards": [
+        {
+          "id": "stdio-transport",
+          "kicker": "TypeScript SDK",
+          "title": "stdio: never write logs to stdout",
+          "lang": "TypeScript",
+          "code": [
+            "import { McpServer } from '@modelcontextprotocol/server';",
+            "import { serveStdio } from '@modelcontextprotocol/server/stdio';",
+            "",
+            "function createServer(): McpServer {",
+            "  return new McpServer({ name: 'local-tools', version: '1.0.0' });",
+            "}",
+            "",
+            "void serveStdio(createServer);",
+            "console.error('local-tools MCP server running on stdio');"
+          ],
+          "insight": "Over stdio, the client launches your server as a subprocess and exchanges one newline-delimited JSON-RPC message per line on stdin and stdout. Logging goes to stderr (console.error), which clients may capture or ignore without confusing it for protocol frames.",
+          "warning": "One console.log() writes non-JSON text to stdout and immediately corrupts the JSON-RPC stream. Always log to stderr."
+        },
+        {
+          "id": "streamable-http-handler",
+          "kicker": "TypeScript SDK",
+          "title": "Streamable HTTP: one fresh server per request",
+          "lang": "TypeScript",
+          "code": [
+            "import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';",
+            "import * as z from 'zod/v4';",
+            "",
+            "const handler = createMcpHandler(({ authInfo }) => {",
+            "  const server = new McpServer({ name: 'notes', version: '1.0.0' });",
+            "  server.registerTool(",
+            "    'whoami',",
+            "    { description: 'Name the authenticated caller', inputSchema: z.object({}) },",
+            "    async () => ({ content: [{ type: 'text', text: authInfo?.clientId ?? 'anonymous' }] })",
+            "  );",
+            "  return server;",
+            "});"
+          ],
+          "insight": "createMcpHandler takes a per-request factory and exposes a standard web handler.fetch(Request) => Promise<Response>. Because each HTTP POST builds a fresh McpServer from that request's authInfo, servers scale horizontally with zero sticky sessions."
+        },
+        {
+          "id": "streamable-http-headers",
+          "kicker": "Wire format",
+          "title": "Required Streamable HTTP headers for routing",
+          "lang": "HTTP",
+          "code": [
+            "POST /mcp HTTP/1.1",
+            "Host: example.com",
+            "Content-Type: application/json",
+            "Accept: application/json, text/event-stream",
+            "MCP-Protocol-Version: 2026-07-28",
+            "Mcp-Method: tools/call",
+            "Mcp-Name: get_weather",
+            "",
+            "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"get_weather\",\"arguments\":{\"location\":\"Seattle\"}}}"
+          ],
+          "insight": "Every Streamable HTTP POST lists both application/json and text/event-stream in Accept and mirrors protocolVersion, method, and tool/resource/prompt name into MCP-Protocol-Version, Mcp-Method, and Mcp-Name headers. Gateways and rate limiters can route on headers without parsing JSON — and servers reject mismatches with 400 Bad Request."
+        },
+        {
+          "id": "cancellation",
+          "kicker": "Protocol",
+          "title": "Cancelling in-flight requests differs by binding",
+          "lang": "JSON",
+          "code": [
+            "{",
+            "  \"jsonrpc\": \"2.0\",",
+            "  \"method\": \"notifications/cancelled\",",
+            "  \"params\": {",
+            "    \"requestId\": 7,",
+            "    \"reason\": \"User cancelled operation\"",
+            "  }",
+            "}"
+          ],
+          "insight": "Notice notifications have no id field. On stdio (one shared channel), the client cancels an in-flight request by sending notifications/cancelled. On Streamable HTTP, there is no cancellation POST — closing the request's SSE response stream is the cancellation signal."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "You add console.log('Server ready') to a stdio MCP server and the client immediately fails to connect. Why?",
+          "options": [
+            "Node and Bun disable console.log inside child processes",
+            "stdio reserves stdout exclusively for newline-delimited JSON-RPC messages; plain text corrupts the stream",
+            "JSON-RPC requires every log line to end with a semicolon",
+            "console.log closes stdin after flushing"
+          ],
+          "answer": 1,
+          "hint": "Which standard stream carries MCP frames on the stdio transport?",
+          "explanation": "On stdio, stdout is the JSON-RPC wire channel and must only contain valid MCP messages. Server logs belong on stderr (console.error)."
+        },
+        {
+          "prompt": "On Streamable HTTP in MCP 2026-07-28, what must a server do if the MCP-Protocol-Version header disagrees with params._meta['io.modelcontextprotocol/protocolVersion']?",
+          "options": [
+            "Silently prefer the HTTP header",
+            "Silently prefer the JSON body",
+            "Reject the request with 400 Bad Request and a HeaderMismatch JSON-RPC error",
+            "Redirect the client to /mcp/v1"
+          ],
+          "answer": 2,
+          "hint": "Gateways route and authorize on the mirrored headers, so disagreements are a security/consistency bug.",
+          "explanation": "The body is the source of truth and headers mirror it for intermediaries. If they disagree, the server must reject the request with 400 Bad Request (HeaderMismatch)."
+        },
+        {
+          "prompt": "How does a Streamable HTTP client cancel an in-flight request in MCP 2026-07-28?",
+          "options": [
+            "By sending an HTTP DELETE to /mcp",
+            "By closing the request's response stream",
+            "By sending a JSON-RPC response with id: null",
+            "Streamable HTTP requests cannot be cancelled"
+          ],
+          "answer": 1,
+          "hint": "notifications/cancelled is for stdio's shared pipe; Streamable HTTP gives each request its own response stream.",
+          "explanation": "On Streamable HTTP, closing the request's SSE response stream is itself the cancellation signal. notifications/cancelled is used on stdio."
+        }
+      ]
+    },
+    {
+      "slug": "mrtr-and-security",
+      "level": "advanced",
+      "title": "Multi round-trip requests & security",
+      "summary": "Stateless elicitation via input_required and requestState, Origin checks against DNS rebinding, and OAuth hardening.",
+      "intro": "Real-world tools sometimes need user confirmation mid-call — and exposed MCP servers handle untrusted model inputs and network traffic. MCP 2026-07-28 solves server-to-client questions without held-open streams and locks down HTTP and OAuth boundaries.",
+      "cards": [
+        {
+          "id": "mrtr-input-required",
+          "kicker": "Wire format",
+          "title": "Asking the user mid-call with resultType: input_required",
+          "lang": "JSON",
+          "code": [
+            "{",
+            "  \"jsonrpc\": \"2.0\",",
+            "  \"id\": 2,",
+            "  \"result\": {",
+            "    \"resultType\": \"input_required\",",
+            "    \"inputRequests\": {",
+            "      \"confirm_deploy\": {",
+            "        \"method\": \"elicitation/create\",",
+            "        \"params\": {",
+            "          \"mode\": \"form\",",
+            "          \"message\": \"Deploy release v2.4 to production?\",",
+            "          \"requestedSchema\": {",
+            "            \"type\": \"object\",",
+            "            \"properties\": { \"confirm\": { \"type\": \"boolean\" } },",
+            "            \"required\": [\"confirm\"]",
+            "          }",
+            "        }",
+            "      }",
+            "    },",
+            "    \"requestState\": \"eyJ2ZXJzaW9uIjoiMi40In0.sig\"",
+            "  }",
+            "}"
+          ],
+          "insight": "Instead of holding an open bidirectional stream so the server can send a request back, Multi Round-Trip Requests (MRTR) return resultType: \"input_required\" with inputRequests and an opaque (often HMAC-signed) requestState token."
+        },
+        {
+          "id": "mrtr-retry",
+          "kicker": "Gotcha",
+          "title": "Retrying with inputResponses requires a new JSON-RPC id",
+          "lang": "JSON",
+          "code": [
+            "{",
+            "  \"jsonrpc\": \"2.0\",",
+            "  \"id\": 3,",
+            "  \"method\": \"tools/call\",",
+            "  \"params\": {",
+            "    \"name\": \"deploy_release\",",
+            "    \"arguments\": { \"version\": \"2.4\" },",
+            "    \"inputResponses\": {",
+            "      \"confirm_deploy\": { \"action\": \"accept\", \"content\": { \"confirm\": true } }",
+            "    },",
+            "    \"requestState\": \"eyJ2ZXJzaW9uIjoiMi40In0.sig\"",
+            "  }",
+            "}"
+          ],
+          "insight": "After collecting the user's answer, the client retries the original tools/call attaching inputResponses and echoing requestState. Because the retry is a brand-new JSON-RPC request, any stateless server replica can verify requestState and finish the call.",
+          "warning": "The retry MUST use a new JSON-RPC id (here 3 instead of 2) — never reuse the id from the initial request."
+        },
+        {
+          "id": "http-origin-and-auth",
+          "kicker": "Security",
+          "title": "Defend local and remote Streamable HTTP endpoints",
+          "lang": "HTTP",
+          "code": [
+            "HTTP/1.1 403 Forbidden",
+            "Content-Type: application/json",
+            "",
+            "{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32600,\"message\":\"Invalid Origin header\"}}"
+          ],
+          "insight": "Streamable HTTP servers MUST validate the Origin header on incoming connections and reject invalid origins with 403 Forbidden to block DNS rebinding attacks. Local servers should bind only to 127.0.0.1 (never 0.0.0.0). For OAuth, MCP 2026-07-28 moves from Dynamic Client Registration to Client ID Metadata Documents (CIMD) and requires RFC 9207 iss validation."
+        },
+        {
+          "id": "tool-security",
+          "kicker": "Security",
+          "title": "Treat model-supplied tool arguments as untrusted input",
+          "lang": "TypeScript",
+          "code": [
+            "import { resolve, sep } from 'node:path';",
+            "",
+            "const ROOT = resolve('/srv/docs');",
+            "",
+            "export function safeDocPath(relativePath: string): string {",
+            "  const full = resolve(ROOT, relativePath);",
+            "  if (full !== ROOT && !full.startsWith(ROOT + sep)) {",
+            "    throw new Error('Path escapes allowed docs directory');",
+            "  }",
+            "  return full;",
+            "}"
+          ],
+          "insight": "A prompt-injected model can pass '../../etc/passwd' or destructive flags into a tool. Always validate paths, enforce per-request authorization scopes from authInfo, sanitize outputs, and let the host prompt a human before running sensitive tools."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "When a client retries a tools/call after receiving resultType: 'input_required', what must be true about its JSON-RPC id?",
+          "options": [
+            "It must reuse the exact same id as the first request",
+            "It must omit the id field so it travels as a notification",
+            "It must use a different JSON-RPC id from the initial request",
+            "It must set id to the requestState string"
+          ],
+          "answer": 2,
+          "hint": "Each round-trip in MRTR is an independent JSON-RPC request.",
+          "explanation": "The spec requires the retry's JSON-RPC id to be different from the initial request's id; continuity across rounds is carried by requestState and inputResponses."
+        },
+        {
+          "prompt": "Why does the MCP Streamable HTTP spec require validating the Origin header and binding local servers to 127.0.0.1?",
+          "options": [
+            "To compress SSE responses with gzip",
+            "To prevent DNS rebinding attacks from remote websites calling a developer's local MCP server",
+            "Because JSON-RPC 2.0 does not work over IPv6",
+            "To keep tools/list sorted alphabetically"
+          ],
+          "answer": 1,
+          "hint": "What could a malicious web page in your browser do if a local server accepts any Origin on 0.0.0.0?",
+          "explanation": "Without Origin validation (returning 403 on bad origins) and localhost-only binding, a malicious website can use DNS rebinding to send requests to a developer's local MCP server."
+        },
+        {
+          "prompt": "How does MRTR allow a server to ask the user for confirmation without holding an open connection between calls?",
+          "options": [
+            "The server opens a second TCP connection back to the client",
+            "The server stores all state in a global singleton variable",
+            "The server replies with resultType: 'input_required', inputRequests, and requestState; the client retries with inputResponses",
+            "The server writes a confirmation prompt to stderr"
+          ],
+          "answer": 2,
+          "hint": "Think about how stateless HTTP servers carry context across two separate requests.",
+          "explanation": "MRTR encodes the server's question in result.inputRequests plus an opaque requestState token; the client collects the user's answer and sends a fresh tools/call with inputResponses and requestState."
+        }
+      ]
+    }
+  ]
+}

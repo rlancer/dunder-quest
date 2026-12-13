@@ -6,6 +6,7 @@ import { gamePage } from "../static/social/bar.ts";
 import { clubJoinHtml } from "../static/social/club_button.ts";
 import { GAMES, RELEASED } from "../static/social/games.ts";
 import { TOPICS, topicTitle } from "../../content/topics.ts";
+import { topicLessons } from "../../content/lessons/lessons.ts";
 import { playground } from "../../content/try/try.ts";
 import { SITE_PAGE, esc, page } from "../lib.ts";
 import { learnTopics } from "./learn.ts";
@@ -18,17 +19,23 @@ export function buildTeachers(prefix: string): string {
   const rows = learnTopics().map((key) => {
     const games = RELEASED.filter((g) => GAMES[g].topic === key);
     const primary = games.length ? GAMES[games[0]] : null;
-    const concepts = primary ? primary.levels.map((l) => esc(l.lesson)).join(" · ") : esc(TOPICS[key].tagline);
+    const lessons = topicLessons(key);
+    const concepts = primary
+      ? primary.levels.map((l) => esc(l.lesson)).join(" · ")
+      : lessons
+        ? lessons.lessons.map((l) => esc(l.title)).join(" · ")
+        : esc(TOPICS[key].tagline);
     const hasPlay = Boolean(playground(key));
     const hasQuiz = quizzes.some((q) => q.key === key);
     const nShorts = shorts.filter((s) => s.topic === key).length;
     const tools = [
       primary ? `<a href="${prefix}${primary.play.slice(1)}">Game (${primary.levels.length} ${primary.unit[1]})</a>` : "",
+      lessons ? `<a href="${prefix}learn/${key}/#learn-lessons">${lessons.lessons.length} lessons</a>` : "",
       hasPlay ? `<a href="${prefix}learn/${key}/#try">Live playground</a>` : "",
       hasQuiz ? `<a href="${prefix}quiz/${key}/">Quiz</a>` : "",
       nShorts ? `<a href="${prefix}shorts/${key}/">${nShorts} Shorts</a>` : "",
     ].filter(Boolean).join(" · ") || `<a href="${prefix}learn/${key}/">Topic hub</a>`;
-    const gameCell = primary ? `<a href="${gamePage(games[0], prefix)}">${esc(primary.name)}</a>` : "In progress";
+    const gameCell = primary ? `<a href="${gamePage(games[0], prefix)}">${esc(primary.name)}</a>` : (lessons ? "Written lessons" : "In progress");
     return `
       <tr>
         <th scope="row"><a href="${prefix}learn/${key}/">${esc(topicTitle(key))}</a></th>
