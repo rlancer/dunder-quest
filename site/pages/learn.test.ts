@@ -1,14 +1,16 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { allTopicLessons, topicLessons } from "../../content/lessons/lessons.ts";
 import { TOPICS } from "../../content/topics.ts";
 import { ROOT } from "../lib.ts";
 import { orderedTopics, siteNav } from "../static/social/bar.ts";
 import { buildLearnIndex, buildLearnTopic, learnTopics, topicAccent, topicGridHtml } from "./learn.ts";
+import { buildTopicLesson } from "./lessons.ts";
 import { buildSearchIndex } from "./search.ts";
 import { buildTeachers } from "./teachers.ts";
 
-describe("topics and game-less topic hubs", () => {
+describe("topics, game-less topic hubs, and MCP written lessons", () => {
   test("mcp is registered in content/topics.json with its SVG logo", () => {
     expect(TOPICS.mcp).toEqual({
       name: "Model Context Protocol",
@@ -34,12 +36,41 @@ describe("topics and game-less topic hubs", () => {
     expect(nav).toContain(`All ${Object.keys(TOPICS).length} topics →`);
   });
 
-  test("topicGridHtml and /learn/ render mcp cleanly without game progress attributes", () => {
+  test("mcp written lessons validate cleanly and obey JSON-RPC 2.0 / MCP wire invariants", () => {
+    const bank = topicLessons("mcp");
+    expect(bank).not.toBeNull();
+    expect(bank!.lessons.length).toBe(6);
+    expect(allTopicLessons().get("mcp")).toBe(bank);
+
+    for (const lesson of bank!.lessons) {
+      for (const card of lesson.cards) {
+        if (card.lang === "JSON") {
+          const parsed = JSON.parse(card.code.join("\n"));
+          if ("jsonrpc" in parsed) {
+            expect(parsed.jsonrpc).toBe("2.0");
+            const isResponse = "result" in parsed || "error" in parsed;
+            if (isResponse) {
+              expect("result" in parsed && "error" in parsed).toBe(false);
+            } else {
+              expect(typeof parsed.method).toBe("string");
+              if (parsed.method.startsWith("notifications/")) {
+                expect("id" in parsed).toBe(false);
+              } else {
+                expect("id" in parsed).toBe(true);
+              }
+            }
+          }
+        }
+      }
+    }
+  });
+
+  test("topicGridHtml and /learn/ show mcp's lesson count and Start learning CTA", () => {
     const grid = topicGridHtml("../");
     expect(grid).toContain('href="../learn/mcp/"');
     expect(grid).toContain(`--accent:${topicAccent("mcp")}`);
     expect(grid).toContain("Tools, resources, prompts &amp; transports");
-    expect(grid).toContain("Coming soon");
+    expect(grid).toContain("6 lessons");
     expect(grid).not.toContain('data-dq-card="undefined"');
 
     const indexHtml = buildLearnIndex([], "../");
@@ -47,26 +78,50 @@ describe("topics and game-less topic hubs", () => {
     expect(indexHtml).toContain('href="../learn/mcp/"');
   });
 
-  test("buildLearnTopic renders /learn/mcp/ cleanly without a game", () => {
+  test("buildLearnTopic renders /learn/mcp/ with the 6-lesson syllabus and no empty game section", () => {
     const html = buildLearnTopic("mcp", [], "../../");
     expect(html).toContain("Learn Model Context Protocol");
-    expect(html).toContain("Tools, resources, prompts &amp; transports");
-    expect(html).toContain("First MCP lessons are on the way");
+    expect(html).toContain("6 step-by-step lessons");
+    expect(html).toContain('href="../../learn/mcp/protocol-basics/"');
+    expect(html).toContain('href="../../learn/mcp/mrtr-and-security/"');
+    expect(html).toContain('id="learn-lessons"');
     expect(html).not.toContain('id="learn-games"');
     expect(html).not.toContain("undefined");
   });
 
-  test("search index and teachers page handle mcp without a game or quiz", () => {
+  test("buildTopicLesson renders all 6 MCP lesson pages with concept cards, quick checks, and prev/next navigation", () => {
+    const bank = topicLessons("mcp")!;
+    const accent = topicAccent("mcp");
+    bank.lessons.forEach((lesson, i) => {
+      const html = buildTopicLesson("mcp", bank, i, accent, "../../../");
+      expect(html).toContain(lesson.title);
+      expect(html).toContain(`Lesson ${i + 1} of ${bank.lessons.length}`);
+      expect(html).toContain("static/lesson-check.js");
+      expect(html).toContain("data-lesson-checks");
+      for (const card of lesson.cards) {
+        expect(html).toContain(`id="${card.id}"`);
+      }
+      if (i > 0) expect(html).toContain(`href="../../../learn/mcp/${bank.lessons[i - 1].slug}/"`);
+      if (i + 1 < bank.lessons.length) expect(html).toContain(`href="../../../learn/mcp/${bank.lessons[i + 1].slug}/"`);
+    });
+  });
+
+  test("search index and teachers page include all 6 MCP lessons", () => {
     const entries = buildSearchIndex([], {});
-    const mcp = entries.find((e) => e.url === "/learn/mcp/");
-    expect(mcp).toBeDefined();
-    expect(mcp!.title).toBe("Learn Model Context Protocol");
-    expect(mcp!.sub).toBe("Topic hub: Tools, resources, prompts & transports.");
-    expect(mcp!.accent).toBe(topicAccent("mcp"));
+    const mcpHub = entries.find((e) => e.url === "/learn/mcp/");
+    expect(mcpHub).toBeDefined();
+    expect(mcpHub!.title).toBe("Learn Model Context Protocol");
+    expect(mcpHub!.sub).toBe("Topic hub: 6 lessons.");
+    expect(mcpHub!.accent).toBe(topicAccent("mcp"));
+
+    const mcpLessons = entries.filter((e) => e.kind === "lesson" && e.url.startsWith("/learn/mcp/"));
+    expect(mcpLessons.length).toBe(6);
+    expect(mcpLessons.some((e) => e.url === "/learn/mcp/transports/")).toBe(true);
 
     const teachers = buildTeachers("../");
     expect(teachers).toContain('href="../learn/mcp/"');
-    expect(teachers).toContain("In progress");
+    expect(teachers).toContain("Written lessons");
+    expect(teachers).toContain("6 lessons");
     expect(teachers).not.toContain('href="../quiz/mcp/"');
   });
 });

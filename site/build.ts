@@ -39,8 +39,10 @@ import { buildTeachers } from "./pages/teachers.ts";
 import { buildClub, buildClubConfirm, buildClubLeave, buildFeedback, buildLeaderboards, buildMe } from "./pages/social.ts";
 import { buildBlogFeed, buildBlogIndex, buildBlogPost, checkPostLinks, loadPosts } from "./pages/blog.ts";
 import { buildPrivacy, buildTerms } from "./pages/legal.ts";
+import { allTopicLessons } from "../content/lessons/lessons.ts";
 import { allShorts, buildShorts, buildShortsTopic, initLiveShorts, shortTopics } from "./pages/shorts.ts";
-import { buildLearnIndex, buildLearnTopic, learnTopics } from "./pages/learn.ts";
+import { buildLearnIndex, buildLearnTopic, learnTopics, topicAccent } from "./pages/learn.ts";
+import { buildTopicLesson } from "./pages/lessons.ts";
 import { allQuizzes, buildQuiz, buildQuizIndex, buildQuizScore, quizIndexPng, quizPng, quizSlug } from "./pages/quiz.ts";
 import { buildBrand, buildBrandArt, buildBrandIdentity, buildBrandLaunch } from "./pages/brand/kit.ts";
 import { buildPrince, tagPrincePage } from "./pages/prince/page.ts";
@@ -206,6 +208,13 @@ async function main(): Promise<void> {
   for (const key of shortTopics(allShorts())) write(join(out, "shorts", key, "index.html"), buildShortsTopic(key, allShorts(), "../../"));
   write(join(out, "learn", "index.html"), buildLearnIndex(posts, "../"));
   for (const key of learnTopics()) write(join(out, "learn", key, "index.html"), buildLearnTopic(key, posts, "../../"));
+  const topicLessonBanks = allTopicLessons();
+  for (const [key, lessonBank] of topicLessonBanks) {
+    const accent = topicAccent(key);
+    lessonBank.lessons.forEach((lesson, i) => {
+      write(join(out, "learn", key, lesson.slug, "index.html"), buildTopicLesson(key, lessonBank, i, accent, "../../../"));
+    });
+  }
   const quizzes = allQuizzes();
   mkdirSync(join(statics, "img", "og", "quiz"), { recursive: true });
   writeFileSync(join(statics, "img", "og", "quiz", "index.png"), await quizIndexPng(quizzes));
@@ -237,6 +246,9 @@ async function main(): Promise<void> {
     "",
     "learn/",
     ...learnTopics().map((key) => `learn/${key}/`),
+    ...[...topicLessonBanks.entries()].flatMap(([key, lessonBank]) =>
+      lessonBank.lessons.map((lesson) => `learn/${key}/${lesson.slug}/`),
+    ),
     "quiz/",
     ...quizzes.map((q) => `quiz/${quizSlug(q)}/`),
     "shorts/",
