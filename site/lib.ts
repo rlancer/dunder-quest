@@ -117,7 +117,7 @@ export function headTags(title: string, description: string, path: string | null
     `<meta name="twitter:description" content="${esc(description)}">`,
     `<meta name="twitter:image" content="${SITE_URL}static/img/og/${image}">`,
     `<meta name="twitter:image:alt" content="${esc(alt)}">`,
-    '<meta name="theme-color" content="#15122a">',
+    '<meta name="theme-color" content="#111216">',
   ];
   if (CF_ANALYTICS_TOKEN) {
     tags.push(`<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${CF_ANALYTICS_TOKEN}"}'></script>`);
@@ -142,7 +142,7 @@ export type PageOptions = {
   head?: string;
 };
 
-/** The sky behind every page() page: the same on all of them, so it's made once. */
+/** The subtle three-layer Midnight Arcade parallax backdrop behind every site page. */
 export const SKY = skyHtml();
 
 export function page(title: string, body: string, prefix: string, {
@@ -157,12 +157,51 @@ export function page(title: string, body: string, prefix: string, {
   const playBtn = play ? `\n  <a class="btn btn-small" href="${prefix}${play}">Play</a>` : "";
   const current = (href: string) => (path === href ? ' aria-current="page"' : "");
   const footHtml = site
-    ? `<p><img src="${prefix}static/img/tin.png" alt="" width="12" height="12"> ${foot || "Dunder Quest — Free games, playgrounds, quizzes and one-minute lessons for learning real code."}</p>
-  <p class="foot-row"><b>Learn:</b> <a href="${prefix}learn/"${current("learn/")}>Topics</a> · <a href="${prefix}quiz/"${current("quiz/")}>Quizzes</a> · <a href="${prefix}shorts/"${current("shorts/")}>Shorts</a> · <a href="${prefix}search/"${current("search/")}>Search</a></p>
-  <p class="foot-row"><b>Community:</b> <a href="${prefix}club/"${current("club/")}>Dunder Club</a> · <a href="${prefix}leaderboards/"${current("leaderboards/")}>Leaderboards</a> · <a href="${prefix}me/"${current("me/")}>Your progress</a> · <a href="${prefix}blog/"${current("blog/")}>Blog</a> · <a href="${CHANNEL}">YouTube</a></p>
-  <p class="foot-row"><b>Info:</b> <a href="${prefix}about/"${current("about/")}>About</a> · <a href="${prefix}teachers/"${current("teachers/")}>For teachers</a> · <a href="${prefix}feedback/"${current("feedback/")}>Feedback</a> · <a href="${REPO}">GitHub</a> · <a href="${prefix}privacy/"${current("privacy/")}>Privacy</a> · <a href="${prefix}terms/"${current("terms/")}>Terms</a> · <a class="help" href="${prefix}brand/" title="The brand kit">Brand kit</a></p>`
-    : `<p><img src="${prefix}static/img/tin.png" alt="" width="12" height="12"> ${foot || "Dunder Quest. A squire's quest for the Grail, and six lessons of Python on the way."}</p>
-  <p class="foot-row"><a href="${prefix}play/">Play Dunder Quest</a> · <a href="${prefix}lessons/">Lessons</a> · <a href="${prefix}guide/">How to play</a> · <a href="${prefix}learn/python/">Learn Python</a> · <a href="${prefix}">All topics</a> · <a href="${prefix}about/">About</a> · <a href="${prefix}privacy/">Privacy</a> · <a href="${prefix}terms/">Terms</a></p>`;
+    ? `<div class="foot-inner">
+    <div class="foot-brand-col">
+      <a class="brand" href="${prefix}"><span class="brand-badge"><img src="${prefix}static/img/squire.png" alt="" width="16" height="24"></span>${WORDMARK}</a>
+      <p>${foot || "Free browser games, live playgrounds, verified quizzes and one-minute lessons for learning real code — with zero sign-up."}</p>
+    </div>
+    <div class="foot-col">
+      <h3>Learn</h3>
+      <ul>
+        <li><a href="${prefix}learn/"${current("learn/")}>All topics</a></li>
+        <li><a href="${prefix}quiz/"${current("quiz/")}>Quizzes</a></li>
+        <li><a href="${prefix}shorts/"${current("shorts/")}>One-minute Shorts</a></li>
+        <li><a href="${prefix}search/"${current("search/")}>Search</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h3>Community</h3>
+      <ul>
+        <li><a href="${prefix}club/"${current("club/")}>Dunder Club</a></li>
+        <li><a href="${prefix}leaderboards/"${current("leaderboards/")}>Leaderboards</a></li>
+        <li><a href="${prefix}me/"${current("me/")}>Your progress</a></li>
+        <li><a href="${prefix}blog/"${current("blog/")}>Blog</a></li>
+        <li><a href="${CHANNEL}">YouTube</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h3>Studio</h3>
+      <ul>
+        <li><a href="${prefix}about/"${current("about/")}>About</a></li>
+        <li><a href="${prefix}teachers/"${current("teachers/")}>For teachers</a></li>
+        <li><a href="${prefix}feedback/"${current("feedback/")}>Feedback</a></li>
+        <li><a href="${REPO}">GitHub</a></li>
+        <li><a href="${prefix}privacy/"${current("privacy/")}>Privacy</a> · <a href="${prefix}terms/"${current("terms/")}>Terms</a></li>
+        <li><a class="help" href="${prefix}brand/" title="The brand kit">Brand kit</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p><img src="${prefix}static/img/tin.png" alt="" width="12" height="12"> Every snippet checked automatically against the real tools.</p>
+    <a class="continue" href="#main"><span aria-hidden="true">CONTINUE? <b>9</b></span><span class="sr">Back to the top</span></a>
+  </div>`
+    : `<div class="foot-simple">
+    <p><img src="${prefix}static/img/tin.png" alt="" width="12" height="12"> ${foot || "Dunder Quest. A squire's quest for the Grail, and six lessons of Python on the way."}</p>
+    <p class="foot-row"><a href="${prefix}play/">Play Dunder Quest</a> · <a href="${prefix}lessons/">Lessons</a> · <a href="${prefix}guide/">How to play</a> · <a href="${prefix}learn/python/">Learn Python</a> · <a href="${prefix}">All topics</a> · <a href="${prefix}about/">About</a> · <a href="${prefix}privacy/">Privacy</a> · <a href="${prefix}terms/">Terms</a></p>
+    <p><a class="continue" href="#main"><span aria-hidden="true">CONTINUE? <b>9</b></span><span class="sr">Back to the top</span></a></p>
+  </div>`;
   fullTitle = fullTitle || (!title ? "Dunder Quest" : `${title} · Dunder Quest`);
   const desc = description || "Dunder Quest is a pixel-art platformer that teaches Python. Play it in your browser or download it.";
   return `<!doctype html>
@@ -176,14 +215,14 @@ ${headTags(fullTitle, desc, path, image, imageAlt)}
 <link rel="icon" href="${prefix}static/img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400${fonts}&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Space+Grotesk:wght@600;700${fonts}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${prefix}static/style.css">${social ? "\n" + SOCIAL_CSS : ""}${head ? "\n" + head : ""}
 </head>
 <body>
 ${SKY}
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
-  <a class="brand" href="${prefix}${brand}"><img src="${prefix}static/img/squire.png" alt="" width="16" height="24">${WORDMARK}</a>
+  <a class="brand" href="${prefix}${brand}"><span class="brand-badge"><img src="${prefix}static/img/squire.png" alt="" width="16" height="24"></span>${WORDMARK}</a>
   <nav aria-label="Site">${links}</nav>${playBtn}
 </header>
 <main id="main">
@@ -191,9 +230,9 @@ ${body}
 </main>
 <footer class="foot">
   ${footHtml}
-  <p><a class="continue" href="#main"><span aria-hidden="true">CONTINUE? <b>9</b></span><span class="sr">Back to the top</span></a></p>
 </footer>
-${site ? menuScript(prefix) + "\n" : ""}<script src="${prefix}static/arcade.js" defer></script>
+${menuScript(prefix)}
+<script src="${prefix}static/arcade.js" defer></script>
 ${scripts}${social ? "\n" + SOCIAL_JS : ""}
 </body>
 </html>

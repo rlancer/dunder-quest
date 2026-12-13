@@ -2,13 +2,13 @@
 // topic picker, with starter guidance, how-it-works overview, a compact
 // Dunder Club strip, and the castle/gorge cameos in the gaps.
 
-import { gameIcon } from "../static/social/bar.ts";
+import { gameIcon, gamePage } from "../static/social/bar.ts";
 import { clubJoinHtml } from "../static/social/club_button.ts";
-import { GAMES, RELEASED, type GameKey } from "../static/social/games.ts";
+import { GAMES, RELEASED, type GameKey, isNew } from "../static/social/games.ts";
 import { playground } from "../../content/try/try.ts";
 import { type Post } from "../../deploy/src/post.ts";
-import { CURB, FLATMATES, LIEUTENANT, PRINCE, QUEST, QUEST_PAGE, SITE_PAGE, SITE_URL, page, resumePanel, topic } from "../lib.ts";
-import { learnTopics, topicGridHtml } from "./learn.ts";
+import { CURB, FLATMATES, LIEUTENANT, PRINCE, QUEST, QUEST_PAGE, SITE_PAGE, SITE_URL, esc, page, resumePanel, topic } from "../lib.ts";
+import { learnTopics, topicFilterHtml, topicGridHtml } from "./learn.ts";
 import { allQuizzes } from "./quiz.ts";
 import { allShorts } from "./shorts.ts";
 
@@ -76,11 +76,12 @@ export function homeGames(): Record<GameKey, HomeGame> {
   })) as Record<GameKey, HomeGame>;
 }
 
-/** The site root: "What do you want to learn?" straight into the 10 topics,
- * starter paths for newcomers, a 3-step explanation of how every topic works,
- * and a compact Dunder Club strip at the bottom. Nothing here is ordered by
- * hand: topics, level counts and playgrounds flow from topics.json, games.ts
- * and content/try/. */
+const VERIFIED_TOOLS = ["CPython", "Node.js", "rustc", "git", "SQLite", "RegExp", "bash", "HTTP fetch", "Docker", "Chrome"];
+
+/** The site root: reimagined "Dunder Press" studio layout — opens straight into
+ * "What do you want to learn?" with search, starter tracks and a filterable
+ * topic cartridge shelf, followed by the Playable Worlds gallery, framed
+ * interactive diorama, 3-step overview, Dunder Club card and gorge parade. */
 export function buildSplash(_posts: Post[], prefix = ""): string {
   const home = homeGames();
   const img = (key: GameKey, file: string) => gameIcon(key, prefix).replace("icon.svg", file);
@@ -90,6 +91,30 @@ export function buildSplash(_posts: Post[], prefix = ""): string {
   const quizzes = allQuizzes();
   const shorts = allShorts();
   const levels = RELEASED.reduce((n, key) => n + GAMES[key].levels.length, 0);
+
+  const arcadeCards = [...RELEASED].reverse().map((key) => {
+    const def = GAMES[key];
+    const badge = isNew(key) ? '<span class="arcade-badge">New release</span>' : "";
+    return `
+      <li class="arcade-card" data-topic="${def.topic}">
+        <a class="arcade-art" href="${prefix}${def.play.slice(1)}" tabindex="-1" aria-hidden="true">
+          <img src="${prefix}static/img/og/${def.og}" alt="" width="1200" height="630" loading="lazy">
+          ${badge}
+        </a>
+        <div class="arcade-body">
+          <div class="arcade-meta">
+            <span>${esc(def.lang)}</span>
+            <span>${def.levels.length} ${esc(def.unit[1])}</span>
+          </div>
+          <h3><a href="${gamePage(key, prefix)}">${esc(def.name)}</a></h3>
+          <p>${def.home.hook}</p>
+          <div class="arcade-actions">
+            <a class="btn btn-small" href="${prefix}${def.play.slice(1)}">Play free</a>
+            <a class="arcade-link" href="${prefix}learn/${def.topic}/">Topic hub →</a>
+          </div>
+        </div>
+      </li>`;
+  }).join("");
 
   const ld = `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
@@ -106,54 +131,83 @@ export function buildSplash(_posts: Post[], prefix = ""): string {
 
   const body = `
 <section class="home-open" id="games" aria-labelledby="home-h">
-  <p class="home-eyebrow">Free · In your browser · No&nbsp;sign&#8209;up</p>
-  <h1 id="home-h">What do you want to learn?</h1>
-  <p class="home-sub">Pick a topic to start with a free game, a 3-minute quiz, one-minute lessons — or run real code right in your browser.</p>
-  ${resumePanel("any", "btn btn-small")}
-  <ul class="topic-grid">${topicGridHtml(prefix)}
-  </ul>
-  <div class="home-guide-bar">
-    <div class="starter-paths">
-      <p class="starter-label">Not sure where to start?</p>
-      <ul>
-        <li><b>New to coding?</b> <a href="${prefix}learn/python/">Start with Python →</a></li>
-        <li><b>Building for the web?</b> <a href="${prefix}learn/javascript/">JavaScript</a> or <a href="${prefix}learn/css/">CSS</a></li>
-        <li><b>Leveling up dev tools?</b> <a href="${prefix}learn/git/">Git</a>, <a href="${prefix}learn/sql/">SQL</a> or <a href="${prefix}learn/docker/">Docker</a></li>
-      </ul>
+  <div class="home-hero-grid">
+    <div class="home-hero-copy">
+      <p class="home-eyebrow">Free · In your browser · No&nbsp;sign&#8209;up</p>
+      <h1 id="home-h">What do you want to learn?</h1>
+      <p class="home-sub">Pick a subject to jump into a free playable game, a live browser code editor, a 3-minute quiz, or one-minute character-acted lessons.</p>
     </div>
-    <form class="home-search" action="${prefix}search/" method="get" role="search">
-      <label class="sr" for="home-q">Search a programming concept</label>
-      <input id="home-q" type="search" name="q" placeholder="Try LEFT JOIN, git revert, flex-wrap…">
-      <button class="btn btn-small btn-ghost" type="submit">Search</button>
-    </form>
+    <div class="home-hero-tools">
+      <form class="home-search" action="${prefix}search/" method="get" role="search">
+        <svg class="home-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label class="sr" for="home-q">Search a programming concept</label>
+        <input id="home-q" type="search" name="q" placeholder="Search Python, JOIN, git…">
+        <button class="btn btn-small" type="submit">Search</button>
+      </form>
+      <div class="starter-paths">
+        <p class="starter-label">Not sure where to start?</p>
+        <ul>
+          <li><b>New to coding?</b> <a href="${prefix}learn/python/">Python →</a></li>
+          <li><b>Web?</b> <a href="${prefix}learn/javascript/">JS</a> &amp; <a href="${prefix}learn/css/">CSS</a></li>
+          <li><b>Dev tools?</b> <a href="${prefix}learn/git/">Git</a>, <a href="${prefix}learn/sql/">SQL</a>, <a href="${prefix}learn/docker/">Docker</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  ${resumePanel("any", "btn btn-small")}
+  <div class="topic-filter-wrap">
+    ${topicFilterHtml("home-topic-filter")}
+    <ul class="topic-grid">${topicGridHtml(prefix)}
+    </ul>
   </div>
 </section>
 
-${cast.top}
+<section class="section home-arcade" aria-labelledby="arcade-h">
+  <div class="arcade-head">
+    <div>
+      <p class="kicker">Playable worlds</p>
+      <h2 id="arcade-h">${RELEASED.length} free games, right in your browser</h2>
+      <p class="lede">Every game has its own world, voice cast, and mechanics — built to teach real syntax and mental models.</p>
+    </div>
+    <div class="arcade-controls" aria-label="Scroll games">
+      <button type="button" class="arcade-arrow arcade-prev" aria-label="Previous games">←</button>
+      <button type="button" class="arcade-arrow arcade-next" aria-label="Next games">→</button>
+    </div>
+  </div>
+  <ul class="arcade-rail">${arcadeCards}
+  </ul>
+</section>
+
+${cast.top ? `<div class="diorama-section"><div class="diorama-frame">${cast.top}<div class="diorama-caption"><span><b>Interactive stage</b> · move your cursor to lead the squire, hover the bunny, or click a cloud in the sky</span><span>${RELEASED.length} original pixel-art worlds</span></div></div></div>` : ""}
+
 <section class="section home-how" aria-labelledby="how-h">
   <p class="kicker">How every topic works</p>
   <h2 id="how-h">Learn by doing — verified against the real tools</h2>
   <ol class="how-steps">
     <li>
-      <span class="how-num" aria-hidden="true">1</span>
+      <span class="how-num" aria-hidden="true">01</span>
       <h3>Play a short game</h3>
-      <p>${RELEASED.length} free pixel-art browser games teach core subjects from start to finish, with a certificate when you finish.</p>
+      <p>${RELEASED.length} free pixel-art browser games teach core subjects from start to finish, with a shareable certificate when you finish.</p>
       <a href="${prefix}learn/">Browse all ${topics.length} topics →</a>
     </li>
     <li>
-      <span class="how-num" aria-hidden="true">2</span>
-      <h3>Run code &amp; test yourself</h3>
+      <span class="how-num" aria-hidden="true">02</span>
+      <h3>Run real code &amp; test yourself</h3>
       <p>${playgrounds.length} topics include a live browser playground, and ${quizzes.length} have a 3-minute quiz with instant explanations.</p>
       <a href="${prefix}quiz/">Take a quiz →</a>
     </li>
     <li>
-      <span class="how-num" aria-hidden="true">3</span>
+      <span class="how-num" aria-hidden="true">03</span>
       <h3>Watch 1-minute lessons</h3>
       <p>Quick character-acted videos: the common trap first, then the fix, shown working with copyable code.</p>
       <a href="${prefix}shorts/">Browse ${shorts.length} lessons →</a>
     </li>
   </ol>
-  <p class="fine home-proof"><b>${topics.length}</b> topics · <b>${levels}</b> game levels · <b>${playgrounds.length}</b> live playgrounds · every snippet checked automatically against Python, Node, rustc, git, SQLite, RegExp, bash, HTTP fetch, Docker and Chrome.</p>
+  <div class="tools-strip">
+    <p class="tools-strip-label">Checked automatically in:</p>
+    <ul class="tools-pills">${VERIFIED_TOOLS.map((t) => `<li>${t}</li>`).join("")}</ul>
+  </div>
+  <p class="fine home-proof"><b>${topics.length}</b> topics · <b>${levels}</b> playable game levels · <b>${playgrounds.length}</b> live playgrounds · <b>${shorts.length}</b> one-minute lessons.</p>
 </section>
 
 <section class="section" aria-labelledby="club-end-h">
@@ -166,7 +220,7 @@ ${cast.top}
     <div class="club-end-join">${clubJoinHtml(`${prefix}club/`, "home-end")}</div>
   </div>
 </section>
-${cast.parade}
+${cast.parade ? `<div class="diorama-section"><div class="diorama-frame">${cast.parade}</div></div>` : ""}
 `;
   // Links to the old home's sections (in trailer descriptions, for one) now
   // belong to Dunder Quest's page.

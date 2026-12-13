@@ -46,28 +46,30 @@ function shell(origin: string, meta: Meta, body: string, data: Record<string, st
 <meta name="twitter:description" content="${esc(meta.description)}">
 <meta name="twitter:image" content="${esc(meta.image)}">
 <meta name="twitter:image:alt" content="${esc(meta.imageAlt)}">
-<meta name="theme-color" content="#15122a">
+<meta name="theme-color" content="#111216">
 <link rel="icon" href="/static/img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/style.css">
 <link rel="stylesheet" href="/static/social/social.css">
 </head>
 <body${attrs}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
-  <a class="brand" href="/"><img src="/static/img/squire.png" alt="" width="16" height="24"><span class="wordmark"><span class="sr">Dunder Quest</span><span aria-hidden="true"><i>__</i>dunder_<wbr>quest<i>__</i></span></span></a>
+  <a class="brand" href="/"><span class="brand-badge"><img src="/static/img/squire.png" alt="" width="16" height="24"></span><span class="wordmark"><span class="sr">Dunder Quest</span><span aria-hidden="true"><i>__</i>dunder_<wbr>quest<i>__</i></span></span></a>
   <nav aria-label="Site">${siteNav("/")}</nav>
 </header>
 <main id="main">
 ${body}
 </main>
 <footer class="foot">
-  <p>Dunder Quest — Free games, playgrounds, quizzes and one-minute lessons for learning real code.</p>
-  <p class="foot-row"><b>Learn:</b> <a href="/learn/">Topics</a> · <a href="/quiz/">Quizzes</a> · <a href="/shorts/">Shorts</a> · <a href="/search/">Search</a></p>
-  <p class="foot-row"><b>Community:</b> <a href="/club/">Dunder Club</a> · <a href="/leaderboards/">Leaderboards</a> · <a href="/me/">Your progress</a> · <a href="/blog/">Blog</a></p>
-  <p class="foot-row"><b>Info:</b> <a href="/about/">About</a> · <a href="/teachers/">For teachers</a> · <a href="/feedback/">Feedback</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
+  <div class="foot-simple">
+    <p>Dunder Quest — Free games, playgrounds, quizzes and one-minute lessons for learning real code.</p>
+    <p class="foot-row"><b>Learn:</b> <a href="/learn/">Topics</a> · <a href="/quiz/">Quizzes</a> · <a href="/shorts/">Shorts</a> · <a href="/search/">Search</a></p>
+    <p class="foot-row"><b>Community:</b> <a href="/club/">Dunder Club</a> · <a href="/leaderboards/">Leaderboards</a> · <a href="/me/">Your progress</a> · <a href="/blog/">Blog</a></p>
+    <p class="foot-row"><b>Info:</b> <a href="/about/">About</a> · <a href="/teachers/">For teachers</a> · <a href="/feedback/">Feedback</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
+  </div>
 </footer>
 ${menuScript("/")}
 <script type="module" src="/static/social/site.js"></script>

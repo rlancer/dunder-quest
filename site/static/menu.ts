@@ -1,6 +1,5 @@
-// The bar's dropdown menus (site/static/social/bar.ts). Each is a <details>, so
-// it opens and shuts on its own; this shuts it on Escape, a click outside,
-// tabbing out, or opening a sibling menu.
+// The bar's dropdown menus (site/static/social/bar.ts) and the home page's
+// horizontal "Playable Worlds" gallery rail controls.
 
 const menus = [...document.querySelectorAll<HTMLDetailsElement>("details.menu")];
 for (const menu of menus) {
@@ -20,4 +19,22 @@ for (const menu of menus) {
     const to = event.relatedTarget as Node | null;
     if (to && !menu.contains(to)) menu.open = false;
   });
+}
+
+// Smooth arrow controls for the home page's "Playable Worlds" gallery rail.
+const rail = document.querySelector<HTMLElement>(".arcade-rail");
+const prevBtn = document.querySelector<HTMLButtonElement>(".arcade-prev");
+const nextBtn = document.querySelector<HTMLButtonElement>(".arcade-next");
+if (rail && prevBtn && nextBtn) {
+  const syncRail = () => {
+    const max = rail.scrollWidth - rail.clientWidth - 4;
+    prevBtn.disabled = rail.scrollLeft <= 4;
+    nextBtn.disabled = rail.scrollLeft >= max;
+  };
+  const step = () => Math.max(300, Math.round(rail.clientWidth * 0.72));
+  prevBtn.addEventListener("click", () => rail.scrollBy({ left: -step(), behavior: "smooth" }));
+  nextBtn.addEventListener("click", () => rail.scrollBy({ left: step(), behavior: "smooth" }));
+  rail.addEventListener("scroll", syncRail, { passive: true });
+  addEventListener("resize", syncRail, { passive: true });
+  syncRail();
 }

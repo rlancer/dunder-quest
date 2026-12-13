@@ -51,6 +51,38 @@ function gather(key: TopicKey, posts: Post[]) {
 
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
+/** Broad track group for the zero-JS filter bar on `/` and `/learn/`. */
+const TOPIC_GROUP: Partial<Record<TopicKey, "web" | "data" | "systems">> = {
+  javascript: "web",
+  css: "web",
+  http: "web",
+  python: "data",
+  sql: "data",
+  regex: "data",
+  rust: "systems",
+  git: "systems",
+  shell: "systems",
+  docker: "systems",
+  mcp: "systems",
+};
+
+/** Pure-CSS filter bar paired with `.topic-filter-wrap` in style.css. */
+export function topicFilterHtml(name: string): string {
+  const topics = learnTopics();
+  const playCount = topics.filter((k) => Boolean(playground(k))).length;
+  const options: [string, string][] = [
+    ["all", `All topics (${topics.length})`],
+    ["playground", `Live playground (${playCount})`],
+    ["web", "Web"],
+    ["data", "Languages & data"],
+    ["systems", "Dev tools & systems"],
+  ];
+  const labels = options
+    .map(([value, label], i) => `<label><input type="radio" name="${name}" value="${value}"${i ? "" : " checked"}><span>${label}</span></label>`)
+    .join("");
+  return `<form class="topic-filter" aria-label="Filter topics">${labels}</form>`;
+}
+
 /** The topic picker cards shared by `/` and `/learn/`. */
 export function topicGridHtml(prefix: string): string {
   const quizzes = allQuizzes();
@@ -60,22 +92,35 @@ export function topicGridHtml(prefix: string): string {
     const accent = topicAccent(key);
     const hasPlay = Boolean(playground(key));
     const lessons = topicLessons(key);
-    const hasContent = Boolean(game) || Boolean(lessons) || hasPlay || quizzes.some((q) => q.key === key) || shorts.some((s) => s.topic === key);
+    const hasQuiz = quizzes.some((q) => q.key === key);
+    const shortCount = shorts.filter((s) => s.topic === key).length;
+    const hasContent = Boolean(game) || Boolean(lessons) || hasPlay || hasQuiz || shortCount > 0;
     const pill = hasPlay
       ? '<span class="topic-pill">Live editor</span>'
       : (lessons && !game ? `<span class="topic-pill">${count(lessons.lessons.length, "lesson", "lessons")}</span>`
-        : (!hasContent ? '<span class="topic-pill">Coming soon</span>' : ""));
+        : (!hasContent ? '<span class="topic-pill topic-pill-soon">Coming soon</span>' : ""));
+    const parts = [
+      game ? "Game" : "",
+      lessons && !game ? count(lessons.lessons.length, "lesson", "lessons") : "",
+      hasQuiz ? "Quiz" : "",
+      shortCount ? `${shortCount} ${shortCount === 1 ? "Short" : "Shorts"}` : "",
+    ].filter(Boolean);
+    const meta = parts.length ? parts.join(" · ") : "In progress";
+    const group = TOPIC_GROUP[key] ?? "systems";
     return `
-    <li class="topic-card" style="--accent:${accent}">
+    <li class="topic-card" data-topic="${key}" data-group="${group}" data-has-play="${hasPlay}" style="--accent:${accent}">
       <a href="${prefix}learn/${key}/">
         <span class="topic-card-top">
-          <img src="${topicIcon(key, prefix)}" alt="" width="36" height="36">
+          <span class="topic-mark"><img src="${topicIcon(key, prefix)}" alt="" width="28" height="28"></span>
           ${pill}
           ${game ? `<span class="dq-card-prog" data-dq-card="${game}" hidden></span>` : ""}
         </span>
         <b>${esc(TOPICS[key].word)}</b>
         <span class="topic-tag">${esc(TOPICS[key].tagline)}</span>
-        <span class="topic-go" aria-hidden="true">${hasContent ? "Start learning →" : "Explore topic →"}</span>
+        <span class="topic-foot">
+          <span class="topic-meta">${meta}</span>
+          <span class="topic-go" aria-hidden="true">→</span>
+        </span>
       </a>
     </li>`;
   }).join("");
@@ -96,8 +141,11 @@ export function buildLearnIndex(_posts: Post[], prefix: string): string {
   <p class="kicker">Topics</p>
   <h1>What do you want to learn?</h1>
   <p class="lede">Pick a subject to start with a free pixel-art game, step-by-step written lessons, a 3-minute quiz, one-minute lessons — and for ${playCount} topics, a live code playground right in your browser.</p>
-  <ul class="topic-grid">${topicGridHtml(prefix)}
-  </ul>
+  <div class="topic-filter-wrap">
+    ${topicFilterHtml("learn-topic-filter")}
+    <ul class="topic-grid">${topicGridHtml(prefix)}
+    </ul>
+  </div>
   <p class="fine learn-search-hint">Looking for a specific concept like <code>LEFT JOIN</code>, <code>flex-wrap</code> or <code>git revert</code>? <a href="${prefix}search/">Search the whole site →</a></p>
 </section>
 
@@ -198,7 +246,7 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
   <h2 id="learn-${id}-h">${heading}</h2>${inner}
 </section>`;
   const otherTopics = learnTopics().filter((other) => other !== key).map((other) => {
-    return `<li><a href="${prefix}learn/${other}/" style="--accent:${topicAccent(other)}">${esc(TOPICS[other].word)}</a></li>`;
+    return `<li><a href="${prefix}learn/${other}/" data-topic="${other}" style="--accent:${topicAccent(other)}">${esc(TOPICS[other].word)}</a></li>`;
   }).join("");
   const writtenLessons = all.lessons
     ? section("lessons", "Written lessons", `${count(all.lessons.lessons.length, `${word} lesson`, `${word} lessons`)}, beginner to advanced`, topicLessonsListHtml(key, all.lessons, accent, prefix))
@@ -222,9 +270,9 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
     provider: { "@type": "Organization", name: "Dunder Quest", url: SITE_URL },
   }).replace(/</g, "\\u003c")}</script>`;
   const body = `
-<section class="section page-head learn" style="--accent:${accent}">
+<section class="section page-head learn" data-topic="${key}" style="--accent:${accent}">
   <p class="kicker"><a href="${prefix}">← All topics</a></p>
-  <h1 class="learn-head"><img src="${topicIcon(key, prefix)}" alt="" width="44" height="44">Learn ${esc(TOPICS[key].name)}</h1>
+  <h1 class="learn-head"><span class="learn-mark"><img src="${topicIcon(key, prefix)}" alt="" width="38" height="38"></span>Learn ${esc(TOPICS[key].name)}</h1>
   <p class="lede">${esc(TOPICS[key].tagline)} — free in your browser, no sign-up.</p>
   <ul class="learn-paths">${paths}</ul>
 </section>

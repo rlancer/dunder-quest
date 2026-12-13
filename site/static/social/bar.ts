@@ -50,7 +50,7 @@ export function siteNav(prefix = "/", active = ""): string {
   const topics = topicKeys
     .map((key) => {
       const tryTag = PLAYGROUND_TOPICS.has(key) ? ' <i class="menu-try">Live</i>' : "";
-      return `<li><a href="${prefix}learn/${key}/"><img src="${topicIcon(key, prefix)}" alt="" width="28" height="28" loading="lazy">`
+      return `<li><a href="${prefix}learn/${key}/"><span class="menu-mark"><img src="${topicIcon(key, prefix)}" alt="" width="24" height="24" loading="lazy"></span>`
         + `<span><b>${esc(TOPICS[key].word)}${tryTag}</b>${esc(TOPICS[key].tagline)}</span></a></li>`;
     }).join("");
   const link = (href: string, label: string, cls = "") =>
@@ -61,5 +61,5 @@ export function siteNav(prefix = "/", active = ""): string {
     + link("quiz/", "Quizzes") + link("shorts/", "Shorts") + link("blog/", "Blog") + link("search/", "Search");
 }
 
-/** The script that closes the menus. Put it after the bar. */
+/** The script that closes the menus and drives the home arcade rail. Put it after the bar. */
 export const menuScript = (prefix = "/"): string => `<script src="${prefix}static/menu.js" defer></script>`;
