@@ -1,0 +1,206 @@
+# Topic written lessons & video courses
+
+The specification and backfill playbook for a topic's written curriculum (`content/lessons/<topic>.json`) and paired long-form 16:9 video course (`content/videos/<topic>/<slug>/`).
+
+**Reference implementation:** `mcp` ([content/lessons/mcp.json](../../content/lessons/mcp.json) + 5 episodes under `content/videos/mcp/`). Every other topic in `content/topics.json` can follow this exact pattern without touching site layout code.
+
+---
+
+## 1. The curriculum model
+
+A complete topic curriculum pairs two formats that work together on `/learn/<topic>/` and `/learn/<topic>/<slug>/`:
+
+1. **10–12 bite-sized written lessons** (`content/lessons/<topic>.json`): ordered strictly `beginner` → `intermediate` → `advanced`, rendered as a syllabus on `/learn/<topic>/` and one page per lesson at `/learn/<topic>/<slug>/` (`site/pages/lessons.ts`) with real verified code cards and interactive quick checks (`site/static/lesson-check.ts`).
+2. **4–5 chaptered 16:9 long-form course videos** (`content/videos/<topic>/<slug>/`): published **publicly** on `@dunderquest` (not dripped), displayed in strict `Episode 1 → N` order on `/learn/<topic>/`, AND **embedded directly on every written lesson page** queued to the matching chapter timestamp (`data-yt-start`).
+
+### Why 4–5 course videos across 12 lessons (not 12 separate videos)
+
+- **Better YouTube discovery & watch time:** Each 2–5 minute video targets a distinct searched topic and forms a cohesive ~15–20 minute playlist without repeating intros/outros or cannibalizing closely related micro-lessons.
+- **No burst throttling:** Publishing 4–5 flagship episodes avoids the impression throttling seen with large simultaneous upload bursts ([Shorts decisions](../decisions/shorts.md)).
+- **Every written lesson page still has a video:** Each lesson in `content/lessons/<topic>.json` carries a `video: { slug, start, label }` pointer that cues the matching episode right to the exact chapter (`&start=<seconds>`).
+- **Lean repo & voice budget:** Each episode commits ~3–6 MB of art + `.ogg` voice clips (~2,000–4,200 ElevenLabs characters). Shorts (`content/shorts/<topic>/`) stay the 1-minute single-gotcha format that funnels viewers into these course episodes.
+
+---
+
+## 2. Written lessons spec (`content/lessons/<topic>.json`)
+
+Validated at load/test/build time by [`checkTopicLessons`](../../content/lessons/lessons.ts).
+
+### Shape
+
+```json
+{
+  "topic": "<topic>",
+  "intro": "One-paragraph syllabus overview shown on /learn/<topic>/.",
+  "specNote": "Targets <exact spec / language / runtime version>.",
+  "lessons": [
+    {
+      "slug": "kebab-case-slug",
+      "level": "beginner | intermediate | advanced",
+      "title": "Short clear lesson title",
+      "summary": "One-sentence takeaway for cards, search, and /teachers/.",
+      "intro": "2–3 sentence framing paragraph at the top of /learn/<topic>/<slug>/.",
+      "video": {
+        "slug": "<topic>-<episode-slug>",
+        "start": "1:09",
+        "label": "Chapter heading shown above the inline player"
+      },
+      "cards": [
+        {
+          "id": "unique-anchor-slug",
+          "kicker": "Wire format | SDK | Gotcha | Pattern",
+          "title": "Focused concept heading",
+          "lang": "JSON | TypeScript | HTTP | Shell",
+          "code": ["line 1", "line 2"],
+          "insight": "Plain-English explanation of why it works this way.",
+          "warning": "Optional gotcha or spec security rule."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Concrete scenario question",
+          "code": ["optional snippet"],
+          "lang": "JSON",
+          "options": ["Choice A", "Choice B", "Choice C", "Choice D"],
+          "answer": 2,
+          "hint": "Nudge without giving away the answer.",
+          "explanation": "Why the right answer is right (and why the trap fails)."
+        }
+      ]
+    }
+  ]
+}
+```
+
+### Content & quality rules
+
+- **Monotonic progression:** Group lessons cleanly from `beginner` (2–3) → `intermediate` (4–5) → `advanced` (3–4). Never shuffle difficulties.
+- **Stable slugs:** Once published, never rename a lesson `slug` (it is the public URL `/learn/<topic>/<slug>/`).
+- **Cards & checks per lesson:** At least **2 cards** (3–4 is the sweet spot) and **2–3 quick checks** per lesson.
+- **Balanced answer slots:** Distribute `answer` indices across `0`, `1`, `2` (and `3`); `checkTopicLessons` fails if fewer than 3 distinct slots are used across a topic bank.
+- **Never teach anything that isn't real:** Pin the exact spec, standard, or runtime version in `specNote` and verify every snippet against official upstream docs or the real tool.
+  - `content/lessons/lessons.ts` currently parses every `JSON` snippet with `JSON.parse` and every `TypeScript` snippet with `Bun.Transpiler`.
+  - When backfilling other languages (`Python`, `JavaScript`, `Rust`, `SQL`, `CSS`, `Git`, `Shell`, `Dockerfile`, `RegExp`), add the language label to `LESSON_LANGS` in `content/lessons/lessons.ts` and add real syntax/runtime verification in `checkTopicLessons` or `site/pages/learn.test.ts` (e.g. `python3 -m py_compile`, `Bun.Transpiler` for JS, `sqlite3` / `bun:sqlite` for SQL, `new RegExp(...)` for regex, `rustc` for Rust).
+- **Graceful unpublished video links:** `site/pages/lessons.ts` resolves `lesson.video.slug` via `topicVideos(key)`, which only returns videos that have both `youtube.video` and `youtube.published`. You can ship written lessons first and attach video embeds as episodes go live without broken players.
+
+---
+
+## 3. Long-form video course spec (`content/videos/<topic>/<slug>/`)
+
+Validated by [`checkTopicVideo`](../../content/videos/videos.ts) and [`scripts/check_games.ts`](../../scripts/check_games.ts).
+
+### Folder layout
+
+```text
+content/videos/<topic>/<slug>/
+  video.json     # metadata, episode #, chapters, cast, snippets, beats, youtube block
+  page.html      # 1920x1080 deterministic visual stage + setupThumb() thumbnail mode
+  verify.ts      # truth check run automatically before every render
+  art/           # 3-4 bespoke 16:9 illustrations (.jpg, ~700-950 KB each)
+  voice/         # normalized -16 LUFS mono .ogg dialogue clips (committed)
+  out/           # git-ignored renders (<slug>.mp4, <slug>.srt, stills.png, chapters.txt)
+
+site/static/img/videos/<slug>.png   # custom 1920x1080 YouTube & site thumbnail (< 2 MB)
+```
+
+Folder slugs must start with `<topic>-` (e.g. `mcp-complete-guide`, `sql-joins-explained`).
+
+### Course arc & pacing
+
+- **4–5 episodes per topic:**
+  - **Episode 1 (`episode: 1`):** Flagship overview & end-to-end build (`~4–5 min`, `beginner`).
+  - **Episodes 2–4 (`episode: 2..4`):** Focused deep dives grouping 2–3 related lessons each (`~2–3.5 min`, `intermediate`).
+  - **Episode 5 (`episode: 5`):** Production / advanced finale covering edge cases, performance, security, or modern spec features (`~2–4 min`, `advanced`).
+- **Chapters:** At least **3 chapters** per episode (`0:00` first, `M:SS` format). Chapters in `video.json` and `youtube.description` must match the exact measured timestamps printed by `render.ts --stills`!
+- **Tight, conversational scripts:** 2–3 characters with distinct roles (curious junior asking real questions, calm expert teaching with concrete code, optional deadpan machine/sidekick). Target `tempo: 1.07`, ~2,000–4,200 characters per episode.
+
+### Cast & voice uniqueness rule (mandatory)
+
+Per [Generated art, music and sound](../decisions/assets-and-music.md):
+
+- **Never reuse a voice across different characters.** `scripts/check_games.ts` checks every `content/videos/` cast against all `games/*/tools/voice.py`, `content/shorts/*/*/short.json`, and other `content/videos/` series.
+- **Same character across episodes of one series is allowed** (tracked by `${video.series}:${who}`, e.g. `The Switchboard:toby` keeps `charlie` across Episodes 1–5).
+- **Voice catalog note:** All 21 ElevenLabs premade voices are now claimed (18 in existing games/Shorts + `charlie`, `bella`, `river` for MCP's *The Switchboard*). Any **new character** for a new series must use a distinct voice from the **ElevenLabs Voice Library** (pass its `voice_id` in `video.json` — `content/videos/voice.py` resolves both names and raw `voice_id`s directly).
+- **Backfilling an existing game's topic:** Either create a fresh course cast with new Voice Library voices, or — if reusing that game's own cast — update `scripts/check_games.ts` to allow matching the same character (`${game}:${who}`) while still blocking cross-character reuse, and follow `games/<game>/AGENTS.md` homage limits.
+
+### Visual stage & thumbnail standards (`page.html`)
+
+- **Resolution & frame rate:** `1920×1080`, `30 fps`, H.264 (`yuv420p`) + AAC 192k normalized to `-14 LUFS`.
+- **Deterministic DOM for fast renders:** Do **not** use `<canvas>`, CSS `transition:`, or `@keyframes` in `page.html`. That enables `render.ts`'s identical-DOM frame deduplication (~90–92% of frames hardlinked), rendering a 2–4 minute 1080p MP4 in ~45–110 seconds.
+- **4 clean stage modes:**
+  1. `hero` — full-bleed 16:9 artwork + lower-left chapter intro card.
+  2. `split` — left framed artwork monitor + key takeaway / warning badge; right syntax-highlighted code/wire inspector with highlighted focus lines (compact font automatically when > 16–18 lines so nothing clips).
+  3. `diagram` — full-width 2- or 3-column comparison / architecture board over dimmed backdrop.
+  4. `outro` — topic URL (`dunderquest.com/learn/<topic>`), lesson pills, and explicit **Like & Subscribe** CTA.
+- **HUD & captions:** Top HUD bar (`Series · Ep N | Chapter` + segmented progress bar) and bottom floating word-by-word captions (color-coded speaker pill + bold outlined words over a subtle dark scrim, zero bulky dialog box).
+- **Fonts:** Reference local repo fonts (`../../../../games/greedy/assets/fonts/PixelifySans.ttf` and `../../../../games/curb/assets/fonts/LibreFranklin.ttf`); `render.ts` injects `font-variant-ligatures: none` automatically.
+- **Thumbnails (`setupThumb` + `--thumb`):** Left-aligned dark gradient scrim over hero art, cyan course pill top-left (`<TOPIC> COURSE · EPISODE N`), huge 2-line Pixelify Sans title, amber keyword sub-line, single-line `DUNDER QUEST` footer bar (`white-space: nowrap`), and character art unobstructed on the right. Must be PNG `< 2 MB` (`render.ts --thumb` enforces this).
+
+### Truth verification (`verify.ts`)
+
+Every episode folder must include `verify.ts` (run automatically by `render.ts`). It must verify:
+1. Cast voices match the series' assigned unique voices.
+2. Every JSON / wire snippet parses cleanly and obeys protocol/format invariants.
+3. Every code snippet compiles, transpiles, or executes against the real tool.
+4. Every beat references valid `cast`, `art`, and `snippets` keys.
+
+---
+
+## 4. End-to-end production workflow
+
+1. **Plan the topic arc:** Outline 10–12 written lessons (`beginner` → `intermediate` → `advanced`) and group them into 4–5 video episodes. Verify every technical claim against official docs or the real tool.
+2. **Write the written lessons:** Create `content/lessons/<topic>.json` (copy `content/lessons/mcp.json` for structure). If adding new code languages, extend `LESSON_LANGS` + validation in `content/lessons/lessons.ts`.
+3. **Generate episode artwork:** Create 3–4 cohesive 16:9 illustrations per episode (matching the topic's visual world, no baked-in text) and place them in `content/videos/<topic>/<slug>/art/`.
+4. **Author each episode:** Write `video.json` (with `"episode": 1..N`), `page.html`, and `verify.ts`.
+5. **Verify & inspect thumbnails:**
+   ```bash
+   bun content/videos/<topic>/<slug>/verify.ts
+   bun content/videos/render.ts <slug> --thumb
+   ```
+   Open `site/static/img/videos/<slug>.png` and verify zero text wrapping, clean contrast, and unobstructed artwork.
+6. **Synthesize voices** (uses `ELEVEN_RAW_API_KEY` / `ELEVENLABS_API_KEY` or `OPENROUTER_API_KEY`):
+   ```bash
+   python3 content/videos/voice.py <slug>
+   ```
+7. **Generate contact sheet & lock exact chapters:**
+   ```bash
+   bun content/videos/render.ts <slug> --stills
+   ```
+   Inspect `content/videos/<topic>/<slug>/out/stills.png` for any code clipping or caption overlap. Copy the exact printed `duration`, `durationIso`, and `Chapters:` timestamps back into `video.json` and `youtube.description`.
+8. **Render the 1080p MP4:**
+   ```bash
+   bun content/videos/render.ts <slug>
+   ```
+9. **Publish publicly to YouTube (no drip):**
+   ```bash
+   python3 scripts/youtube_upload.py <slug> --dry-run
+   python3 scripts/youtube_upload.py <slug> --yes
+   ```
+   Uploads public to `@dunderquest` (Education category), sets the custom 1080p PNG thumbnail, adds the video to `["<Topic Playlist>", "Lessons"]`, verifies public visibility via oEmbed, and writes `youtube.video` and `youtube.published` directly into `video.json`.
+10. **Wire chapter cues into written lessons:** Add `video: { slug, start, label }` to every lesson in `content/lessons/<topic>.json` using the exact chapter timestamps from Step 7.
+11. **Add tests & run checks:** Update `site/pages/learn.test.ts` to assert episode count/ordering, `VideoObject` JSON-LD, search anchors, and lesson `data-yt-start` cues, then run:
+    ```bash
+    bun scripts/check_games.ts
+    bun scripts/shared.ts --check
+    bun scripts/scene_ids.ts --check
+    bun test scripts site/pages
+    ```
+12. **Ship via PR:** Branch off `main`, commit, push, `gh pr create`, enable squash auto-merge (`gh pr merge <num> --auto --squash`), and watch CI to green.
+
+---
+
+## 5. Site backfill tracker
+
+| Topic | Key | Written lessons (`content/lessons/`) | Video course (`content/videos/`) | Notes for backfill |
+| --- | --- | --- | --- | --- |
+| Model Context Protocol | `mcp` | **12 lessons** (12/12 cued) | **5 episodes** (live on YouTube) | Reference implementation (*The Switchboard*: `charlie`, `bella`, `river`) |
+| Python | `python` | Backfill (`python.json`) | 4–5 episodes | Legacy `/lessons/` still holds Dunder Quest's 6 stages; add `Python` verification (`py_compile`) |
+| JavaScript | `javascript` | Backfill (`javascript.json`) | 4–5 episodes | Verify JS snippets via `Bun.Transpiler` / `bun -e` |
+| Rust | `rust` | Backfill (`rust.json`) | 4–5 episodes | Verify Rust snippets via `rustc --edition 2024` |
+| Git | `git` | Backfill (`git.json`) | 4–5 episodes | Verify Git flows in temp repos with real `git` |
+| SQL | `sql` | Backfill (`sql.json`) | 4–5 episodes | Verify SQL queries against real SQLite (`bun:sqlite`) |
+| regular expressions | `regex` | Backfill (`regex.json`) | 4–5 episodes | Verify patterns against real JS `RegExp` |
+| the Unix shell | `shell` | Backfill (`shell.json`) | 4–5 episodes | Verify commands with real `bash` |
+| HTTP and REST | `http` | Backfill (`http.json`) | 4–5 episodes | Verify requests/statuses against `Bun.serve` + `fetch` |
+| Docker | `docker` | Backfill (`docker.json`) | 4–5 episodes | Verify Dockerfiles / CLI syntax against real Docker |
+| CSS layout | `css` | Backfill (`css.json`) | 4–5 episodes | Verify computed layout geometry in headless Chromium |

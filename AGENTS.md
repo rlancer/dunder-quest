@@ -67,6 +67,7 @@ Each file is a list of decisions made with Rob, with when and why. Read the one 
 ## Playbooks
 
 - [Adding a new game](docs/playbooks/new-game.md): every place a game has to be wired in.
+- [Topic written lessons & video courses](docs/playbooks/topic-lessons.md): the spec and backfill workflow for `content/lessons/<topic>.json` (10–12 lessons) and `content/videos/<topic>/` (4–5 chaptered 1080p episodes cued onto every lesson page, with unique voices).
 - [Making a trailer, and keeping it](docs/playbooks/trailer.md): the masters and the cue are git-ignored and can't be made again, so copy them out.
 - [Uploading a trailer to YouTube](docs/playbooks/youtube-upload.md): through the YouTube Data API, or in Rob's Chrome.
 - [Drafting a LinkedIn post with a video](docs/playbooks/linkedin.md): never press Post without Rob.
