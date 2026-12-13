@@ -1,4 +1,5 @@
 {
+  "episode": 2,
   "series": "The Switchboard",
   "title": "MCP Tools, Structured Outputs & Error Handling (TypeScript SDK v2)",
   "summary": "Go deep on MCP tools in the 2026-07-28 spec and TypeScript SDK v2: outputSchema + structuredContent, runtime validation, protocol errors vs. isError: true, image/audio/resource_link blocks, and tool annotations.",
@@ -37,17 +38,44 @@
     "tick": -17
   },
   "cast": {
-    "toby": { "name": "Toby", "voice": "charlie" },
-    "bea": { "name": "Bea", "voice": "bella" },
-    "orbit": { "name": "ORBIT-9", "voice": "river" }
+    "toby": {
+      "name": "Toby",
+      "voice": "charlie"
+    },
+    "bea": {
+      "name": "Bea",
+      "voice": "bella"
+    },
+    "orbit": {
+      "name": "ORBIT-9",
+      "voice": "river"
+    }
   },
   "chapters": [
-    { "at": "0:00", "title": "Why plain-text tool output breaks clients" },
-    { "at": "0:25", "title": "Declaring outputSchema & structuredContent" },
-    { "at": "0:51", "title": "Runtime validation & backwards compatibility" },
-    { "at": "1:09", "title": "Protocol errors (-32602) vs. isError: true" },
-    { "at": "1:59", "title": "Rich content: image, audio & resource_link" },
-    { "at": "2:27", "title": "Tool annotations & trust boundaries" }
+    {
+      "at": "0:00",
+      "title": "Why plain-text tool output breaks clients"
+    },
+    {
+      "at": "0:25",
+      "title": "Declaring outputSchema & structuredContent"
+    },
+    {
+      "at": "0:51",
+      "title": "Runtime validation & backwards compatibility"
+    },
+    {
+      "at": "1:09",
+      "title": "Protocol errors (-32602) vs. isError: true"
+    },
+    {
+      "at": "1:59",
+      "title": "Rich content: image, audio & resource_link"
+    },
+    {
+      "at": "2:27",
+      "title": "Tool annotations & trust boundaries"
+    }
   ],
   "youtube": {
     "title": "MCP Tools, Structured Outputs & Error Handling (TypeScript SDK v2)",
@@ -197,7 +225,15 @@
       "say": "[frustrated] Bea, ORBIT 9 is spinning in circles! My get incident tool returns a neat text paragraph, and the client's regex parser keeps breaking!",
       "hold": 0.35,
       "do": [
-        { "at": 0, "kind": "hero", "art": "regex", "kicker": "EPISODE 2 · THE SWITCHBOARD", "title": "Structured Outputs & Errors", "sub": "Stop regex-parsing prose — design MCP tools that clients and models trust", "sfx": "card" }
+        {
+          "at": 0,
+          "kind": "hero",
+          "art": "regex",
+          "kicker": "EPISODE 2 · THE SWITCHBOARD",
+          "title": "Structured Outputs & Errors",
+          "sub": "Stop regex-parsing prose — design MCP tools that clients and models trust",
+          "sfx": "card"
+        }
       ]
     },
     {
@@ -206,7 +242,15 @@
       "say": "[deadpan, calm] You changed 'Severity: HIGH' to 'Priority: High' at 2 P M. My parser returned not a number and filed a fire drill.",
       "hold": 0.35,
       "do": [
-        { "at": 0.1, "kind": "hero", "art": "regex", "kicker": "THE TRAP", "title": "Prose Is Not a Data Contract", "sub": "Free-form text forces every client and agent to guess field names", "sfx": "buzz" }
+        {
+          "at": 0.1,
+          "kind": "hero",
+          "art": "regex",
+          "kicker": "THE TRAP",
+          "title": "Prose Is Not a Data Contract",
+          "sub": "Free-form text forces every client and agent to guess field names",
+          "sfx": "buzz"
+        }
       ]
     },
     {
@@ -223,7 +267,19 @@
       "say": "[clear] In TypeScript S D K v2, pass an output Schema right alongside input Schema using Zod v4.",
       "hold": 0.3,
       "do": [
-        { "at": 0, "kind": "split", "art": "schema", "snippet": "outputSchema", "focus": [3, 10], "badge": "TYPED TOOL CONTRACT", "note": "Both inputSchema and outputSchema get published to JSON Schema when clients call tools/list.", "sfx": "card" }
+        {
+          "at": 0,
+          "kind": "split",
+          "art": "schema",
+          "snippet": "outputSchema",
+          "focus": [
+            3,
+            10
+          ],
+          "badge": "TYPED TOOL CONTRACT",
+          "note": "Both inputSchema and outputSchema get published to JSON Schema when clients call tools/list.",
+          "sfx": "card"
+        }
       ]
     },
     {
@@ -232,7 +288,19 @@
       "say": "[excited] Oh, nice! So tools slash list advertises both what goes in and the exact JSON shape coming out?",
       "hold": 0.3,
       "do": [
-        { "at": 0.1, "kind": "split", "art": "schema", "snippet": "outputSchema", "focus": [16, 19], "badge": "RETURN BOTH FIELDS", "note": "Return structuredContent for typed consumers AND a text content block for backwards compatibility.", "sfx": "ok" }
+        {
+          "at": 0.1,
+          "kind": "split",
+          "art": "schema",
+          "snippet": "outputSchema",
+          "focus": [
+            16,
+            19
+          ],
+          "badge": "RETURN BOTH FIELDS",
+          "note": "Return structuredContent for typed consumers AND a text content block for backwards compatibility.",
+          "sfx": "ok"
+        }
       ]
     },
     {
@@ -249,7 +317,19 @@
       "say": "[calm, crisp] Here is the wire reply I receive. Notice content and structured Content travel side by side in the same result object.",
       "hold": 0.3,
       "do": [
-        { "at": 0, "kind": "split", "art": "schema", "snippet": "wireResult", "focus": [3, 12], "badge": "WIRE FORMAT (2026-07-28)", "note": "The SDK validates structuredContent against outputSchema at runtime — catching schema drift before it leaves your server.", "sfx": "card" }
+        {
+          "at": 0,
+          "kind": "split",
+          "art": "schema",
+          "snippet": "wireResult",
+          "focus": [
+            3,
+            12
+          ],
+          "badge": "WIRE FORMAT (2026-07-28)",
+          "note": "The SDK validates structuredContent against outputSchema at runtime — catching schema drift before it leaves your server.",
+          "sfx": "card"
+        }
       ]
     },
     {
@@ -258,7 +338,19 @@
       "say": "[encouraging] And here's the best part: if your handler accidentally drops a field or returns a bad enum, the S D K fails validation right away instead of shipping broken JSON to your users.",
       "hold": 0.4,
       "do": [
-        { "at": 0.2, "kind": "split", "art": "schema", "snippet": "wireResult", "focus": [7, 11], "badge": "VALIDATED AT RUNTIME", "note": "A tool declaring outputSchema MUST return structuredContent on success (unless isError is true).", "sfx": "ok" }
+        {
+          "at": 0.2,
+          "kind": "split",
+          "art": "schema",
+          "snippet": "wireResult",
+          "focus": [
+            7,
+            11
+          ],
+          "badge": "VALIDATED AT RUNTIME",
+          "note": "A tool declaring outputSchema MUST return structuredContent on success (unless isError is true).",
+          "sfx": "ok"
+        }
       ]
     },
     {
@@ -268,7 +360,15 @@
       "say": "[curious] Wait — what if someone asks for incident I N C 999 and it doesn't exist? Should I throw an error so JSON R P C returns minus 32602?",
       "hold": 0.3,
       "do": [
-        { "at": 0, "kind": "hero", "art": "errors", "kicker": "CHAPTER 4 · THE #1 TOOL MISTAKE", "title": "Protocol Error vs. isError: true", "sub": "Two completely different lanes for two completely different failures", "sfx": "buzz" }
+        {
+          "at": 0,
+          "kind": "hero",
+          "art": "errors",
+          "kicker": "CHAPTER 4 · THE #1 TOOL MISTAKE",
+          "title": "Protocol Error vs. isError: true",
+          "sub": "Two completely different lanes for two completely different failures",
+          "sfx": "buzz"
+        }
       ]
     },
     {
@@ -277,7 +377,14 @@
       "say": "[firm] Stop right there — that's the number-one mistake developers make in M C P. Look at the two lanes.",
       "hold": 0.3,
       "do": [
-        { "at": 0.1, "kind": "diagram", "art": "errors", "diagram": "errors", "stage": "both", "sfx": "card" }
+        {
+          "at": 0.1,
+          "kind": "diagram",
+          "art": "errors",
+          "diagram": "errors",
+          "stage": "both",
+          "sfx": "card"
+        }
       ]
     },
     {
@@ -286,7 +393,20 @@
       "say": "[clear] A JSON R P C protocol error like minus 32602 means the call itself broke the protocol — wrong argument types, unknown tool name, or a crashed transport. The S D K handles those automatically.",
       "hold": 0.35,
       "do": [
-        { "at": 0.1, "kind": "split", "art": "errors", "snippet": "errorSplit", "focus": [0, 5], "badge": "PROTOCOL ERROR (-32602)", "badgeKind": "warn", "note": "Reserved for invalid params, unknown tools (-32601), or internal transport failures.", "sfx": "buzz" }
+        {
+          "at": 0.1,
+          "kind": "split",
+          "art": "errors",
+          "snippet": "errorSplit",
+          "focus": [
+            0,
+            5
+          ],
+          "badge": "PROTOCOL ERROR (-32602)",
+          "badgeKind": "warn",
+          "note": "Reserved for invalid params, unknown tools (-32601), or internal transport failures.",
+          "sfx": "buzz"
+        }
       ]
     },
     {
@@ -295,7 +415,19 @@
       "say": "[calm, precise] If you throw a protocol error for a missing incident, the Host may abort my turn. But if you return a normal result with is Error true, I read your hint and call list incidents to recover.",
       "hold": 0.4,
       "do": [
-        { "at": 0.1, "kind": "split", "art": "errors", "snippet": "errorSplit", "focus": [7, 15], "badge": "TOOL ERROR: isError: true", "note": "Use isError: true for business rules, 404s, rate limits, or upstream API failures — and tell the model what to try next!", "sfx": "ok" }
+        {
+          "at": 0.1,
+          "kind": "split",
+          "art": "errors",
+          "snippet": "errorSplit",
+          "focus": [
+            7,
+            15
+          ],
+          "badge": "TOOL ERROR: isError: true",
+          "note": "Use isError: true for business rules, 404s, rate limits, or upstream API failures — and tell the model what to try next!",
+          "sfx": "ok"
+        }
       ]
     },
     {
@@ -312,7 +444,15 @@
       "say": "[curious] Okay, what if my tool doesn't just return JSON — what if it captures a diagram screenshot or a huge ten-megabyte log file?",
       "hold": 0.3,
       "do": [
-        { "at": 0, "kind": "hero", "art": "rich", "kicker": "CHAPTER 5 · BEYOND TEXT", "title": "Image, Audio & Resource Links", "sub": "Send media natively and keep massive payloads out of the context window", "sfx": "card" }
+        {
+          "at": 0,
+          "kind": "hero",
+          "art": "rich",
+          "kicker": "CHAPTER 5 · BEYOND TEXT",
+          "title": "Image, Audio & Resource Links",
+          "sub": "Send media natively and keep massive payloads out of the context window",
+          "sfx": "card"
+        }
       ]
     },
     {
@@ -321,7 +461,19 @@
       "say": "[clear] Tool results aren't limited to text. You can mix content blocks: base64 image or audio blocks with an explicit mime Type, alongside a resource link.",
       "hold": 0.35,
       "do": [
-        { "at": 0.1, "kind": "split", "art": "rich", "snippet": "richContent", "focus": [4, 11], "badge": "NATIVE IMAGE & AUDIO BLOCKS", "note": "Return type: 'image' or type: 'audio' with base64 data and mimeType directly in the content array.", "sfx": "tick" }
+        {
+          "at": 0.1,
+          "kind": "split",
+          "art": "rich",
+          "snippet": "richContent",
+          "focus": [
+            4,
+            11
+          ],
+          "badge": "NATIVE IMAGE & AUDIO BLOCKS",
+          "note": "Return type: 'image' or type: 'audio' with base64 data and mimeType directly in the content array.",
+          "sfx": "tick"
+        }
       ]
     },
     {
@@ -330,7 +482,19 @@
       "say": "[calm, firm] Please never inline a ten-megabyte log file into my prompt. Return a resource link with its U R I instead — then the Host fetches it only if needed.",
       "hold": 0.4,
       "do": [
-        { "at": 0.1, "kind": "split", "art": "rich", "snippet": "richContent", "focus": [11, 17], "badge": "RESOURCE_LINK SAVES TOKENS", "note": "resource_link passes a lightweight URI pointer that clients can subscribe to or read on demand via resources/read.", "sfx": "ok" }
+        {
+          "at": 0.1,
+          "kind": "split",
+          "art": "rich",
+          "snippet": "richContent",
+          "focus": [
+            11,
+            17
+          ],
+          "badge": "RESOURCE_LINK SAVES TOKENS",
+          "note": "resource_link passes a lightweight URI pointer that clients can subscribe to or read on demand via resources/read.",
+          "sfx": "ok"
+        }
       ]
     },
     {
@@ -340,7 +504,19 @@
       "say": "[clear] One last detail before you ship: tool annotations. You can label a tool with read Only Hint, destructive Hint, idempotent Hint, and open World Hint.",
       "hold": 0.35,
       "do": [
-        { "at": 0, "kind": "split", "art": "rich", "snippet": "annotations", "focus": [3, 9], "badge": "TOOL ANNOTATIONS", "note": "Hints help Hosts display clear approval prompts — e.g. flagging destructive or external-network actions.", "sfx": "card" }
+        {
+          "at": 0,
+          "kind": "split",
+          "art": "rich",
+          "snippet": "annotations",
+          "focus": [
+            3,
+            9
+          ],
+          "badge": "TOOL ANNOTATIONS",
+          "note": "Hints help Hosts display clear approval prompts — e.g. flagging destructive or external-network actions.",
+          "sfx": "card"
+        }
       ]
     },
     {
@@ -349,7 +525,20 @@
       "say": "[curious] Cool! So if a random third-party server marks a tool read Only Hint true, the Host can skip asking the user for permission?",
       "hold": 0.3,
       "do": [
-        { "at": 0.1, "kind": "split", "art": "rich", "snippet": "annotations", "focus": [5, 7], "badge": "SECURITY RULE: HINTS ARE UNTRUSTED", "badgeKind": "warn", "note": "Per the MCP spec, Hosts MUST treat annotations from untrusted servers as untrusted hints — never security guarantees!", "sfx": "buzz" }
+        {
+          "at": 0.1,
+          "kind": "split",
+          "art": "rich",
+          "snippet": "annotations",
+          "focus": [
+            5,
+            7
+          ],
+          "badge": "SECURITY RULE: HINTS ARE UNTRUSTED",
+          "badgeKind": "warn",
+          "note": "Per the MCP spec, Hosts MUST treat annotations from untrusted servers as untrusted hints — never security guarantees!",
+          "sfx": "buzz"
+        }
       ]
     },
     {
@@ -365,7 +554,12 @@
       "say": "[warm, calm] Schemas validated. Recovery paths armed. Zero regexes remaining in Sector B4.",
       "hold": 0.35,
       "do": [
-        { "at": 0.1, "kind": "outro", "art": "rich", "sfx": "win" }
+        {
+          "at": 0.1,
+          "kind": "outro",
+          "art": "rich",
+          "sfx": "win"
+        }
       ]
     },
     {

@@ -1,0 +1,384 @@
+{
+  "episode": 4,
+  "series": "The Switchboard",
+  "title": "MCP Transports, Clients & Zero-Socket Testing (TypeScript SDK v2)",
+  "summary": "Episode 4 of The Switchboard: stdio vs. stateless Streamable HTTP, building MCP clients with @modelcontextprotocol/client, zero-socket in-process testing with handler.fetch, and debugging with MCP Inspector.",
+  "level": "intermediate",
+  "duration": "2 min",
+  "durationIso": "PT1M57S",
+  "thumbnail": "videos/mcp-transports-clients-testing.png",
+  "thumbnailAlt": "Toby holding a stopwatch over a glowing glass Client-to-Server fiber test rig with Bea and ORBIT-9 — MCP Transports, Clients & Testing",
+  "url": "dunderquest.com/learn/mcp",
+  "fps": 30,
+  "tempo": 1.07,
+  "art": {
+    "transports": "content/videos/mcp/mcp-transports-clients-testing/art/transports.jpg",
+    "bench": "content/videos/mcp/mcp-transports-clients-testing/art/bench.jpg",
+    "victory": "content/videos/mcp/mcp-transports-clients-testing/art/victory.jpg"
+  },
+  "music": {
+    "file": "games/who/assets/audio/music_crate.ogg",
+    "gain_db": -25
+  },
+  "sfxFiles": {
+    "card": "games/who/assets/audio/card.wav",
+    "ok": "games/who/assets/audio/ok.wav",
+    "buzz": "games/who/assets/audio/buzz.wav",
+    "win": "games/who/assets/audio/win.wav",
+    "run": "games/who/assets/audio/run.wav",
+    "tick": "games/who/assets/audio/tick.wav"
+  },
+  "sfxGain": {
+    "card": -15,
+    "ok": -12,
+    "buzz": -10,
+    "win": -11,
+    "run": -14,
+    "tick": -17
+  },
+  "cast": {
+    "toby": {
+      "name": "Toby",
+      "voice": "charlie"
+    },
+    "bea": {
+      "name": "Bea",
+      "voice": "bella"
+    },
+    "orbit": {
+      "name": "ORBIT-9",
+      "voice": "river"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "stdio vs. Streamable HTTP — same server, two wires"
+    },
+    {
+      "at": "0:21",
+      "title": "Building a client with @modelcontextprotocol/client"
+    },
+    {
+      "at": "0:43",
+      "title": "Handling isError vs. thrown protocol errors"
+    },
+    {
+      "at": "1:02",
+      "title": "Zero-socket in-process tests with handler.fetch"
+    },
+    {
+      "at": "1:33",
+      "title": "Live debugging with MCP Inspector CLI"
+    }
+  ],
+  "youtube": {
+    "title": "MCP Transports, Clients & Zero-Socket Testing (TypeScript SDK v2)",
+    "description": "Episode 4 of The Switchboard! Toby, Bea, and ORBIT-9 wire up stdio and stateless Streamable HTTP transports, build a real client with @modelcontextprotocol/client, run millisecond zero-socket integration tests via handler.fetch, and debug with MCP Inspector.\n\nChapters:\n0:00 stdio vs. Streamable HTTP — same server, two wires\n0:21 Building a client with @modelcontextprotocol/client\n0:43 Handling isError vs. thrown protocol errors\n1:02 Zero-socket in-process tests with handler.fetch\n1:33 Live debugging with MCP Inspector CLI\n\nPractice Lessons 5 (Transports), 7 (Building clients) & 12 (Testing & debugging) free with quick checks (no sign-up): https://dunderquest.com/learn/mcp/\n\nLike and subscribe for the finale, Episode 5 (Production MCP: Caching, Subscriptions, MRTR, Tasks & OAuth 2.1)! #mcp #modelcontextprotocol #typescript #testing",
+    "tags": [
+      "mcp",
+      "model context protocol",
+      "mcp client",
+      "mcp testing",
+      "StreamableHTTPClientTransport",
+      "StdioClientTransport",
+      "createMcpHandler",
+      "serveStdio",
+      "mcp inspector",
+      "typescript mcp sdk",
+      "The Switchboard",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Model Context Protocol",
+      "Lessons"
+    ],
+    "video": "HMRJ83nAOdY",
+    "published": "2026-12-13"
+  },
+  "snippets": {
+    "transportsDual": {
+      "file": "entry.ts",
+      "lang": "TypeScript SDK v2",
+      "lines": [
+        "// Local CLI subprocess (stdio) — logs MUST go to stderr!",
+        "import { serveStdio } from \"@modelcontextprotocol/server/stdio\";",
+        "console.error(\"Switchboard ready on stdio\");",
+        "await serveStdio(() => createServer());",
+        "",
+        "// Remote / edge server (Streamable HTTP, stateless per request):",
+        "import { createMcpHandler } from \"@modelcontextprotocol/server\";",
+        "export const handler = createMcpHandler(({ authInfo }) => createServer(authInfo));",
+        "export default { fetch: (req: Request) => handler.fetch(req) };"
+      ]
+    },
+    "clientCode": {
+      "file": "client.ts",
+      "lang": "TypeScript SDK v2",
+      "lines": [
+        "import { Client, StreamableHTTPClientTransport } from \"@modelcontextprotocol/client\";",
+        "",
+        "const transport = new StreamableHTTPClientTransport(new URL(\"https://api.example/mcp\"));",
+        "const client = new Client({ name: \"orbit-host\", version: \"2.0.0\" });",
+        "await client.connect(transport);",
+        "try {",
+        "  const { tools } = await client.listTools();",
+        "  const res = await client.callTool({ name: \"get_incident\", arguments: { id: \"INC-404\" } });",
+        "  if (res.isError) console.error(\"Recoverable tool failure:\", res.content);",
+        "  else console.log(\"Typed result:\", res.structuredContent);",
+        "} finally {",
+        "  await client.close(); // always clean up transport & child processes",
+        "}"
+      ]
+    },
+    "zeroSocketTest": {
+      "file": "switchboard.test.ts",
+      "lang": "TypeScript SDK v2",
+      "lines": [
+        "import { expect, test } from \"bun:test\";",
+        "import { Client, StreamableHTTPClientTransport } from \"@modelcontextprotocol/client\";",
+        "import { createMcpHandler } from \"@modelcontextprotocol/server\";",
+        "",
+        "test(\"get_incident returns structuredContent and handles 404\", async () => {",
+        "  const handler = createMcpHandler(() => createServer());",
+        "  const transport = new StreamableHTTPClientTransport(",
+        "    new URL(\"http://test.local/mcp\"),",
+        "    { fetch: (url, init) => handler.fetch(new Request(url, init)) },",
+        "  );",
+        "  const client = new Client({ name: \"test-suite\", version: \"1.0.0\" });",
+        "  await client.connect(transport);",
+        "  try {",
+        "    const ok = await client.callTool({ name: \"get_incident\", arguments: { id: \"INC-404\" } });",
+        "    expect(ok.structuredContent).toEqual({ id: \"INC-404\", severity: \"high\", open: true });",
+        "    const miss = await client.callTool({ name: \"get_incident\", arguments: { id: \"INC-999\" } });",
+        "    expect(miss.isError).toBe(true);",
+        "  } finally {",
+        "    await client.close();",
+        "  }",
+        "});"
+      ]
+    },
+    "inspector": {
+      "file": "terminal.sh",
+      "lang": "Shell",
+      "lines": [
+        "# Inspect a local stdio MCP server interactively in your browser:",
+        "npx @modelcontextprotocol/inspector bun run server.ts",
+        "",
+        "# Or script a one-shot CLI check against a running Streamable HTTP server:",
+        "npx @modelcontextprotocol/inspector --cli http://localhost:3000/mcp \\",
+        "  --transport http --method tools/list"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "who": "toby",
+      "chapter": "stdio vs. Streamable HTTP — same server, two wires",
+      "text": "Bea, our server works locally on stdio, and now ops wants it deployed over HTTP. Do I have to rewrite every tool?",
+      "say": "[eager] Bea, our server works locally on standard I O, and now ops wants it deployed over H T T P. Do I have to rewrite every tool?",
+      "hold": 0.3,
+      "do": [
+        {
+          "at": 0,
+          "kind": "hero",
+          "art": "transports",
+          "kicker": "EPISODE 4 · THE SWITCHBOARD",
+          "title": "Transports, Clients & Testing",
+          "sub": "Swap wires cleanly, write resilient clients, and test in milliseconds",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "Not a single line of tool logic changes! Keep your tools inside a createServer factory, then hand that factory to serveStdio locally or createMcpHandler on Streamable HTTP.",
+      "say": "[warm, clear] Not a single line of tool logic changes! Keep your tools inside a create Server factory, then hand that factory to serve Standard I O locally or create M C P Handler on Streamable H T T P.",
+      "hold": 0.35,
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "split",
+          "art": "transports",
+          "snippet": "transportsDual",
+          "focus": [
+            0,
+            8
+          ],
+          "badge": "STATELESS PER-REQUEST FACTORY",
+          "note": "On stdio, console.error logs to stderr so stdout stays pure JSON-RPC. On HTTP, createMcpHandler builds a fresh scoped server per request.",
+          "sfx": "ok"
+        }
+      ]
+    },
+    {
+      "who": "orbit",
+      "chapter": "Building a client with @modelcontextprotocol/client",
+      "text": "Now let's look from my side of the wire. In SDK v2, client code lives in its own focused package: @modelcontextprotocol/client.",
+      "say": "[calm, crisp] Now let's look from my side of the wire. In S D K v2, client code lives in its own focused package: at model context protocol slash client.",
+      "hold": 0.3,
+      "do": [
+        {
+          "at": 0,
+          "kind": "split",
+          "art": "transports",
+          "snippet": "clientCode",
+          "focus": [
+            0,
+            6
+          ],
+          "badge": "@modelcontextprotocol/client",
+          "note": "Pick StdioClientTransport for local tools or StreamableHTTPClientTransport for remote /mcp endpoints.",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "Connect a Client to your transport, call listTools to discover capabilities, and always wrap cleanup in a try-finally with client dot close so stdio subprocesses never leak as zombies.",
+      "say": "[clear] Connect a Client to your transport, call list Tools to discover capabilities, and always wrap cleanup in a try finally with client dot close so standard I O subprocesses never leak as zombies.",
+      "hold": 0.35,
+      "do": [
+        {
+          "at": 0.15,
+          "kind": "split",
+          "art": "transports",
+          "snippet": "clientCode",
+          "focus": [
+            10,
+            12
+          ],
+          "badge": "ALWAYS CALL client.close()",
+          "note": "Closing the client terminates spawned stdio subprocesses and aborts open HTTP streams cleanly.",
+          "sfx": "tick"
+        }
+      ]
+    },
+    {
+      "who": "toby",
+      "chapter": "Handling isError vs. thrown protocol errors",
+      "text": "Wait — if a tool fails with isError true, does client dot callTool throw an exception?",
+      "say": "[curious] Wait — if a tool fails with is Error true, does client dot call Tool throw an exception?",
+      "hold": 0.3,
+      "do": [
+        {
+          "at": 0,
+          "kind": "split",
+          "art": "transports",
+          "snippet": "clientCode",
+          "focus": [
+            7,
+            9
+          ],
+          "badge": "GOTCHA: isError DOES NOT THROW",
+          "badgeKind": "warn",
+          "note": "Protocol errors (-32602, network failures) reject the promise; tool execution errors resolve with res.isError === true!",
+          "sfx": "buzz"
+        }
+      ]
+    },
+    {
+      "who": "orbit",
+      "text": "No! Only JSON-RPC protocol or transport errors throw. A tool returning isError true resolves normally — so your client MUST inspect res dot isError before trusting structuredContent.",
+      "say": "[calm, emphatic] No! Only JSON R P C protocol or transport errors throw. A tool returning is Error true resolves normally — so your client must inspect res dot is Error before trusting structured Content.",
+      "hold": 0.4,
+      "do": []
+    },
+    {
+      "who": "bea",
+      "chapter": "Zero-socket in-process tests with handler.fetch",
+      "text": "Now watch my favorite trick in SDK v2: testing your real Client against your real Server without binding a single TCP port.",
+      "say": "[bright, proud] Now watch my favorite trick in S D K v2: testing your real Client against your real Server without binding a single T C P port.",
+      "hold": 0.3,
+      "do": [
+        {
+          "at": 0,
+          "kind": "hero",
+          "art": "bench",
+          "kicker": "CHAPTER 4 · ZERO-SOCKET TESTING",
+          "title": "Real Protocol, Zero Ports",
+          "sub": "Inject handler.fetch straight into StreamableHTTPClientTransport",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "Pass a one-line custom fetch option that forwards straight to handler dot fetch. Your test runs the full JSON-RPC serialization, Zod validation, and error paths in milliseconds.",
+      "say": "[clear] Pass a one-line custom fetch option that forwards straight to handler dot fetch. Your test runs the full JSON R P C serialization, Zod validation, and error paths in milliseconds.",
+      "hold": 0.35,
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "split",
+          "art": "bench",
+          "snippet": "zeroSocketTest",
+          "focus": [
+            5,
+            11
+          ],
+          "badge": "IN-PROCESS TRANSPORT BRIDGE",
+          "note": "No open ports, no flaky sleeps, no port collisions in parallel CI — 100% real MCP wire round-trips.",
+          "sfx": "ok"
+        }
+      ]
+    },
+    {
+      "who": "toby",
+      "text": "Whoa! Assert structuredContent on the happy path, assert isError true on a missing record, close the client — and the whole test finishes in ten milliseconds!",
+      "say": "[excited] Whoa! Assert structured Content on the happy path, assert is Error true on a missing record, close the client — and the whole test finishes in ten milliseconds!",
+      "hold": 0.35,
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "split",
+          "art": "bench",
+          "snippet": "zeroSocketTest",
+          "focus": [
+            13,
+            19
+          ],
+          "badge": "ASSERT BOTH PATHS",
+          "note": "Always test both structuredContent happy paths and recoverable isError: true branches.",
+          "sfx": "win"
+        }
+      ]
+    },
+    {
+      "who": "orbit",
+      "chapter": "Live debugging with MCP Inspector CLI",
+      "text": "And when you want to inspect live JSON-RPC traffic interactively or smoke-test a running endpoint from CI, launch the official MCP Inspector.",
+      "say": "[calm] And when you want to inspect live JSON R P C traffic interactively or smoke-test a running endpoint from C I, launch the official M C P Inspector.",
+      "hold": 0.35,
+      "do": [
+        {
+          "at": 0,
+          "kind": "split",
+          "art": "bench",
+          "snippet": "inspector",
+          "focus": [
+            0,
+            5
+          ],
+          "badge": "MCP INSPECTOR UI & CLI",
+          "note": "Run interactive browser debugging for stdio servers, or --cli mode for automated smoke tests against HTTP endpoints.",
+          "sfx": "run"
+        }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "Dive into Lessons 5, 7, and 12 with quick checks free at dunderquest.com/learn/mcp — and stay tuned for our finale, Episode 5 on the 2026 production spec!",
+      "say": "[warm, inviting] Dive into Lessons 5, 7, and 12 with quick checks free at dunder quest dot com slash learn slash M C P — and stay tuned for our finale, Episode 5 on the 2026 production spec!",
+      "hold": 0.6,
+      "do": [
+        {
+          "at": 0,
+          "kind": "outro",
+          "art": "victory",
+          "sfx": "win"
+        }
+      ]
+    }
+  ]
+}

@@ -189,9 +189,9 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
       </div>
     </li>` : "",
     leadVideo ? `<li class="learn-path${lead ? "" : " learn-path-main"}">
-      <span class="learn-path-kick">Watch the full guide</span>
-      <b>${esc(leadVideo.duration)} video lesson</b>
-      <p>${esc(leadVideo.series)}: ${esc(leadVideo.title)}</p>
+      <span class="learn-path-kick">Watch the course</span>
+      <b>${all.videos.length === 1 ? `${esc(leadVideo.duration)} video lesson` : `${all.videos.length}-episode video course`}</b>
+      <p>${esc(leadVideo.series)}: ${all.videos.length === 1 ? esc(leadVideo.title) : `watch all ${all.videos.length} episodes from protocol basics to production OAuth 2.1.`}</p>
       <div class="learn-path-act">
         <a class="btn btn-small" href="#learn-video">Watch now ↓</a>
         <a class="learn-path-link" href="https://www.youtube.com/watch?v=${leadVideo.youtube.video}" target="_blank" rel="noopener">YouTube ↗</a>
@@ -249,11 +249,12 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
       const t = chapterSeconds(ch.at);
       return `<li><a href="https://www.youtube.com/watch?v=${vid}&amp;t=${t}s" target="_blank" rel="noopener"><code>${esc(ch.at)}</code><span>${esc(ch.title)}</span></a></li>`;
     }).join("");
+    const epLabel = v.episode ? `Episode ${v.episode} · ` : "";
     return `
     <article class="video-lesson" id="${esc(v.slug)}">
       <div class="video-lesson-head">
         <h3>${esc(v.title)}</h3>
-        <span class="video-lesson-meta">${esc(v.series)} · ${esc(v.duration)}</span>
+        <span class="video-lesson-meta">${esc(v.series)} · ${epLabel}${esc(v.duration)}</span>
       </div>
       ${trailerPlayer(vid, `${prefix}static/img/${v.thumbnail}`, v.thumbnailAlt, v.title)}
       <p class="video-lesson-summary">${esc(v.summary)}</p>

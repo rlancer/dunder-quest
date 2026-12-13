@@ -1,4 +1,5 @@
 {
+  "episode": 1,
   "series": "The Switchboard",
   "title": "Model Context Protocol (MCP) Explained — Build a Real Server in 5 Minutes",
   "summary": "A complete visual walkthrough of MCP (2026-07-28 spec & TypeScript SDK v2): Host-Client-Server architecture, Tools vs. Resources vs. Prompts, stdio vs. Streamable HTTP, and zero-socket testing.",
@@ -37,18 +38,48 @@
     "tick": -17
   },
   "cast": {
-    "toby": { "name": "Toby", "voice": "charlie" },
-    "bea": { "name": "Bea", "voice": "bella" },
-    "orbit": { "name": "ORBIT-9", "voice": "river" }
+    "toby": {
+      "name": "Toby",
+      "voice": "charlie"
+    },
+    "bea": {
+      "name": "Bea",
+      "voice": "bella"
+    },
+    "orbit": {
+      "name": "ORBIT-9",
+      "voice": "river"
+    }
   },
   "chapters": [
-    { "at": "0:00", "title": "Why MCP exists (the M x N cable problem)" },
-    { "at": "0:30", "title": "Host, Client, Server & JSON-RPC 2.0" },
-    { "at": "1:10", "title": "Tools, Resources, and Prompts" },
-    { "at": "1:47", "title": "Build a real tool in TypeScript SDK v2" },
-    { "at": "2:37", "title": "Resources, URI templates & Prompts" },
-    { "at": "3:04", "title": "Transports: stdio vs. Streamable HTTP" },
-    { "at": "3:45", "title": "Zero-socket testing & what to learn next" }
+    {
+      "at": "0:00",
+      "title": "Why MCP exists (the M x N cable problem)"
+    },
+    {
+      "at": "0:30",
+      "title": "Host, Client, Server & JSON-RPC 2.0"
+    },
+    {
+      "at": "1:10",
+      "title": "Tools, Resources, and Prompts"
+    },
+    {
+      "at": "1:47",
+      "title": "Build a real tool in TypeScript SDK v2"
+    },
+    {
+      "at": "2:37",
+      "title": "Resources, URI templates & Prompts"
+    },
+    {
+      "at": "3:04",
+      "title": "Transports: stdio vs. Streamable HTTP"
+    },
+    {
+      "at": "3:45",
+      "title": "Zero-socket testing & what to learn next"
+    }
   ],
   "youtube": {
     "title": "Model Context Protocol (MCP) Explained — Build a Real Server in 5 Minutes",
@@ -192,7 +223,15 @@
       "say": "[stressed] Bea, help! Every time we add one A I assistant or one internal tool, I have to write ten brand-new glue scripts!",
       "hold": 0.35,
       "do": [
-        { "at": 0, "kind": "hero", "art": "intro", "kicker": "CHAPTER 1 · THE PROBLEM", "title": "Why MCP Exists", "sub": "Replacing M × N brittle glue scripts with one open standard", "sfx": "card" }
+        {
+          "at": 0,
+          "kind": "hero",
+          "art": "intro",
+          "kicker": "CHAPTER 1 · THE PROBLEM",
+          "title": "Why MCP Exists",
+          "sub": "Replacing M × N brittle glue scripts with one open standard",
+          "sfx": "card"
+        }
       ]
     },
     {
@@ -201,7 +240,14 @@
       "say": "[calm, amused] Stop pulling cables, Toby. Five A I hosts times ten tools means fifty fragile integrations to keep alive.",
       "hold": 0.35,
       "do": [
-        { "at": 0.2, "kind": "diagram", "art": "intro", "diagram": "mxn", "stage": "spaghetti", "sfx": "buzz" }
+        {
+          "at": 0.2,
+          "kind": "diagram",
+          "art": "intro",
+          "diagram": "mxn",
+          "stage": "spaghetti",
+          "sfx": "buzz"
+        }
       ]
     },
     {
@@ -210,7 +256,14 @@
       "say": "[warm, clear] The Model Context Protocol turns that mess into one standard plug. Build each server once, and any M C P host can talk to it.",
       "hold": 0.45,
       "do": [
-        { "at": 0.2, "kind": "diagram", "art": "intro", "diagram": "mxn", "stage": "clean", "sfx": "ok" }
+        {
+          "at": 0.2,
+          "kind": "diagram",
+          "art": "intro",
+          "diagram": "mxn",
+          "stage": "clean",
+          "sfx": "ok"
+        }
       ]
     },
     {
@@ -227,7 +280,14 @@
       "say": "[clear] Let's trace the three roles in every M C P setup: the Host, the Client, and the Server.",
       "hold": 0.3,
       "do": [
-        { "at": 0, "kind": "diagram", "art": "intro", "diagram": "arch", "stage": "roles", "sfx": "card" }
+        {
+          "at": 0,
+          "kind": "diagram",
+          "art": "intro",
+          "diagram": "arch",
+          "stage": "roles",
+          "sfx": "card"
+        }
       ]
     },
     {
@@ -236,7 +296,14 @@
       "say": "[calm] I am the Host — the A I application the user talks to. Inside me lives an M C P Client, one per connected Server.",
       "hold": 0.35,
       "do": [
-        { "at": 0.2, "kind": "diagram", "art": "intro", "diagram": "arch", "stage": "flow", "sfx": "tick" }
+        {
+          "at": 0.2,
+          "kind": "diagram",
+          "art": "intro",
+          "diagram": "arch",
+          "stage": "flow",
+          "sfx": "tick"
+        }
       ]
     },
     {
@@ -245,7 +312,19 @@
       "say": "[curious] And what actually travels across the wire between the Client and my Server?",
       "hold": 0.25,
       "do": [
-        { "at": 0, "kind": "split", "art": "intro", "snippet": "wireCall", "focus": [1, 8], "badge": "JSON-RPC 2.0 REQUEST", "note": "Every MCP message is plain JSON-RPC 2.0: a method name, params, and an id for matching replies.", "sfx": "card" }
+        {
+          "at": 0,
+          "kind": "split",
+          "art": "intro",
+          "snippet": "wireCall",
+          "focus": [
+            1,
+            8
+          ],
+          "badge": "JSON-RPC 2.0 REQUEST",
+          "note": "Every MCP message is plain JSON-RPC 2.0: a method name, params, and an id for matching replies.",
+          "sfx": "card"
+        }
       ]
     },
     {
@@ -254,7 +333,19 @@
       "say": "[warm, precise] Plain JSON R P C two point zero. Every request carries a version, an I D, a method like tools slash call, and structured params.",
       "hold": 0.35,
       "do": [
-        { "at": 0.3, "kind": "split", "art": "intro", "snippet": "wireCall", "focus": [2, 6], "badge": "STATELESS & EXPLICIT", "note": "In the 2026-07-28 spec, requests carry per-request _meta and discover capabilities via server/discover — no fragile connection state.", "sfx": "ok" }
+        {
+          "at": 0.3,
+          "kind": "split",
+          "art": "intro",
+          "snippet": "wireCall",
+          "focus": [
+            2,
+            6
+          ],
+          "badge": "STATELESS & EXPLICIT",
+          "note": "In the 2026-07-28 spec, requests carry per-request _meta and discover capabilities via server/discover — no fragile connection state.",
+          "sfx": "ok"
+        }
       ]
     },
     {
@@ -271,7 +362,15 @@
       "say": "[curious] Okay, I see three whole bays on the Switchboard console. Why isn't everything just Tools?",
       "hold": 0.3,
       "do": [
-        { "at": 0, "kind": "hero", "art": "primitives", "kicker": "CHAPTER 3 · THE THREE PRIMITIVES", "title": "Tools, Resources & Prompts", "sub": "Each primitive exists because a different actor controls it", "sfx": "card" }
+        {
+          "at": 0,
+          "kind": "hero",
+          "art": "primitives",
+          "kicker": "CHAPTER 3 · THE THREE PRIMITIVES",
+          "title": "Tools, Resources & Prompts",
+          "sub": "Each primitive exists because a different actor controls it",
+          "sfx": "card"
+        }
       ]
     },
     {
@@ -280,7 +379,14 @@
       "say": "[firm, warm] Because each primitive has a different owner. That ownership boundary is what keeps your system safe and predictable.",
       "hold": 0.3,
       "do": [
-        { "at": 0.1, "kind": "diagram", "art": "primitives", "diagram": "primitives", "stage": "all", "sfx": "card" }
+        {
+          "at": 0.1,
+          "kind": "diagram",
+          "art": "primitives",
+          "diagram": "primitives",
+          "stage": "all",
+          "sfx": "card"
+        }
       ]
     },
     {
@@ -289,7 +395,14 @@
       "say": "[calm] Tools are model-controlled. I decide when to invoke a tool like get weather or create ticket to perform an action.",
       "hold": 0.3,
       "do": [
-        { "at": 0.1, "kind": "diagram", "art": "primitives", "diagram": "primitives", "stage": "tools", "sfx": "tick" }
+        {
+          "at": 0.1,
+          "kind": "diagram",
+          "art": "primitives",
+          "diagram": "primitives",
+          "stage": "tools",
+          "sfx": "tick"
+        }
       ]
     },
     {
@@ -298,7 +411,14 @@
       "say": "[clear] Resources are application-controlled. The Host fetches read-only data by U R I — like files, schemas, or live logs — to ground the model's context.",
       "hold": 0.3,
       "do": [
-        { "at": 0.1, "kind": "diagram", "art": "primitives", "diagram": "primitives", "stage": "resources", "sfx": "tick" }
+        {
+          "at": 0.1,
+          "kind": "diagram",
+          "art": "primitives",
+          "diagram": "primitives",
+          "stage": "resources",
+          "sfx": "tick"
+        }
       ]
     },
     {
@@ -307,7 +427,14 @@
       "say": "[excited] And Prompts are user-controlled! Slash commands and workflow templates that a human picks on purpose.",
       "hold": 0.4,
       "do": [
-        { "at": 0.1, "kind": "diagram", "art": "primitives", "diagram": "primitives", "stage": "prompts", "sfx": "ok" }
+        {
+          "at": 0.1,
+          "kind": "diagram",
+          "art": "primitives",
+          "diagram": "primitives",
+          "stage": "prompts",
+          "sfx": "ok"
+        }
       ]
     },
     {
@@ -317,7 +444,19 @@
       "say": "[eager] Alright, let's build a real M C P server using TypeScript S D K v2. Where do we start?",
       "hold": 0.25,
       "do": [
-        { "at": 0, "kind": "split", "art": "primitives", "snippet": "toolServer", "focus": [0, 5], "badge": "@modelcontextprotocol/server", "note": "SDK v2 splits server and client packages and uses Zod v4 schemas directly.", "sfx": "card" }
+        {
+          "at": 0,
+          "kind": "split",
+          "art": "primitives",
+          "snippet": "toolServer",
+          "focus": [
+            0,
+            5
+          ],
+          "badge": "@modelcontextprotocol/server",
+          "note": "SDK v2 splits server and client packages and uses Zod v4 schemas directly.",
+          "sfx": "card"
+        }
       ]
     },
     {
@@ -326,7 +465,19 @@
       "say": "[clear] Import M C P Server from at model context protocol slash server, and wrap construction in a create Server factory so every request gets a clean instance.",
       "hold": 0.3,
       "do": [
-        { "at": 0.2, "kind": "split", "art": "primitives", "snippet": "toolServer", "focus": [6, 10], "badge": "INPUT & OUTPUT SCHEMAS", "note": "Declare both inputSchema and outputSchema so the SDK validates arguments AND return shapes at runtime.", "sfx": "tick" }
+        {
+          "at": 0.2,
+          "kind": "split",
+          "art": "primitives",
+          "snippet": "toolServer",
+          "focus": [
+            6,
+            10
+          ],
+          "badge": "INPUT & OUTPUT SCHEMAS",
+          "note": "Declare both inputSchema and outputSchema so the SDK validates arguments AND return shapes at runtime.",
+          "sfx": "tick"
+        }
       ]
     },
     {
@@ -335,7 +486,19 @@
       "say": "[clear] Next, call register Tool with a clear description, an input Schema, and an output Schema. Returning structured Content alongside text lets clients parse typed JSON without regexes.",
       "hold": 0.35,
       "do": [
-        { "at": 0.2, "kind": "split", "art": "primitives", "snippet": "toolServer", "focus": [16, 19], "badge": "STRUCTURED CONTENT", "note": "structuredContent must satisfy outputSchema; the text block keeps legacy clients readable too.", "sfx": "ok" }
+        {
+          "at": 0.2,
+          "kind": "split",
+          "art": "primitives",
+          "snippet": "toolServer",
+          "focus": [
+            16,
+            19
+          ],
+          "badge": "STRUCTURED CONTENT",
+          "note": "structuredContent must satisfy outputSchema; the text block keeps legacy clients readable too.",
+          "sfx": "ok"
+        }
       ]
     },
     {
@@ -344,7 +507,20 @@
       "say": "[curious, calm] Wait — what happens if I pass a city that does not exist? Should the server throw a JSON R P C protocol error?",
       "hold": 0.3,
       "do": [
-        { "at": 0.1, "kind": "split", "art": "primitives", "snippet": "toolServer", "focus": [12, 15], "badge": "CRITICAL GOTCHA: isError: true", "badgeKind": "warn", "note": "Return { isError: true, content: [...] } for business/domain failures so the model sees the reason and self-corrects!", "sfx": "buzz" }
+        {
+          "at": 0.1,
+          "kind": "split",
+          "art": "primitives",
+          "snippet": "toolServer",
+          "focus": [
+            12,
+            15
+          ],
+          "badge": "CRITICAL GOTCHA: isError: true",
+          "badgeKind": "warn",
+          "note": "Return { isError: true, content: [...] } for business/domain failures so the model sees the reason and self-corrects!",
+          "sfx": "buzz"
+        }
       ]
     },
     {
@@ -361,7 +537,19 @@
       "say": "[clear] Now let's expose read-only live status without making the model guess parameters. That's register Resource with a U R I template.",
       "hold": 0.3,
       "do": [
-        { "at": 0, "kind": "split", "art": "primitives", "snippet": "resourcePrompt", "focus": [2, 14], "badge": "URI TEMPLATES (RFC 6570)", "note": "ResourceTemplate extracts {lineId} automatically and returns typed contents with mimeType.", "sfx": "card" }
+        {
+          "at": 0,
+          "kind": "split",
+          "art": "primitives",
+          "snippet": "resourcePrompt",
+          "focus": [
+            2,
+            14
+          ],
+          "badge": "URI TEMPLATES (RFC 6570)",
+          "note": "ResourceTemplate extracts {lineId} automatically and returns typed contents with mimeType.",
+          "sfx": "card"
+        }
       ]
     },
     {
@@ -370,7 +558,19 @@
       "say": "[excited] So any client can read switchboard colon slash slash lines slash 42 and get clean JSON back, with zero side effects!",
       "hold": 0.3,
       "do": [
-        { "at": 0.1, "kind": "split", "art": "primitives", "snippet": "resourcePrompt", "focus": [16, 24], "badge": "USER-CONTROLLED PROMPTS", "note": "registerPrompt exposes slash-command workflows that point the model straight at your resources.", "sfx": "ok" }
+        {
+          "at": 0.1,
+          "kind": "split",
+          "art": "primitives",
+          "snippet": "resourcePrompt",
+          "focus": [
+            16,
+            24
+          ],
+          "badge": "USER-CONTROLLED PROMPTS",
+          "note": "registerPrompt exposes slash-command workflows that point the model straight at your resources.",
+          "sfx": "ok"
+        }
       ]
     },
     {
@@ -387,7 +587,15 @@
       "say": "[eager] Awesome! Now how do I actually wire this server up — locally on a laptop versus deployed in the cloud?",
       "hold": 0.3,
       "do": [
-        { "at": 0, "kind": "hero", "art": "transports", "kicker": "CHAPTER 6 · TRANSPORTS", "title": "stdio vs. Streamable HTTP", "sub": "Same McpServer code — swap only the transport layer", "sfx": "card" }
+        {
+          "at": 0,
+          "kind": "hero",
+          "art": "transports",
+          "kicker": "CHAPTER 6 · TRANSPORTS",
+          "title": "stdio vs. Streamable HTTP",
+          "sub": "Same McpServer code — swap only the transport layer",
+          "sfx": "card"
+        }
       ]
     },
     {
@@ -396,7 +604,20 @@
       "say": "[clear] M C P gives you two standard transports, and your server logic stays identical on both.",
       "hold": 0.25,
       "do": [
-        { "at": 0.1, "kind": "split", "art": "transports", "snippet": "transports", "focus": [0, 3], "badge": "STDIO: STDOUT IS JSON-RPC ONLY", "badgeKind": "warn", "note": "One stray console.log() breaks JSON.parse on the client! Always log to stderr with console.error().", "sfx": "run" }
+        {
+          "at": 0.1,
+          "kind": "split",
+          "art": "transports",
+          "snippet": "transports",
+          "focus": [
+            0,
+            3
+          ],
+          "badge": "STDIO: STDOUT IS JSON-RPC ONLY",
+          "badgeKind": "warn",
+          "note": "One stray console.log() breaks JSON.parse on the client! Always log to stderr with console.error().",
+          "sfx": "run"
+        }
       ]
     },
     {
@@ -405,7 +626,19 @@
       "say": "[calm, emphatic] On local standard I O, the Host spawns your server as a subprocess. Rule number one: never call console dot log. Standard out is strictly JSON R P C; send all logs to standard error.",
       "hold": 0.35,
       "do": [
-        { "at": 0.15, "kind": "split", "art": "transports", "snippet": "transports", "focus": [5, 8], "badge": "STREAMABLE HTTP + OAUTH 2.1", "note": "createMcpHandler serves /mcp statelessly on Node, Bun, Deno, or Workers — scoped per request with authInfo.", "sfx": "ok" }
+        {
+          "at": 0.15,
+          "kind": "split",
+          "art": "transports",
+          "snippet": "transports",
+          "focus": [
+            5,
+            8
+          ],
+          "badge": "STREAMABLE HTTP + OAUTH 2.1",
+          "note": "createMcpHandler serves /mcp statelessly on Node, Bun, Deno, or Workers — scoped per request with authInfo.",
+          "sfx": "ok"
+        }
       ]
     },
     {
@@ -422,7 +655,19 @@
       "say": "[curious] Last question: do I have to spin up a real port and kill zombie processes just to unit test my M C P server?",
       "hold": 0.3,
       "do": [
-        { "at": 0, "kind": "split", "art": "victory", "snippet": "testing", "focus": [0, 8], "badge": "ZERO-SOCKET INTEGRATION TESTS", "note": "Pass handler.fetch directly into StreamableHTTPClientTransport — full protocol round-trip in milliseconds!", "sfx": "card" }
+        {
+          "at": 0,
+          "kind": "split",
+          "art": "victory",
+          "snippet": "testing",
+          "focus": [
+            0,
+            8
+          ],
+          "badge": "ZERO-SOCKET INTEGRATION TESTS",
+          "note": "Pass handler.fetch directly into StreamableHTTPClientTransport — full protocol round-trip in milliseconds!",
+          "sfx": "card"
+        }
       ]
     },
     {
@@ -431,7 +676,19 @@
       "say": "[bright, proud] Not in S D K v2! Pass handler dot fetch straight into Streamable H T T P Client Transport. Your real Client talks to your real Server in-process with zero open sockets.",
       "hold": 0.3,
       "do": [
-        { "at": 0.2, "kind": "split", "art": "victory", "snippet": "testing", "focus": [10, 12], "badge": "ALL CHECKS GREEN", "note": "Assert structuredContent, test isError: true branches, then call client.close() cleanly.", "sfx": "win" }
+        {
+          "at": 0.2,
+          "kind": "split",
+          "art": "victory",
+          "snippet": "testing",
+          "focus": [
+            10,
+            12
+          ],
+          "badge": "ALL CHECKS GREEN",
+          "note": "Assert structuredContent, test isError: true branches, then call client.close() cleanly.",
+          "sfx": "win"
+        }
       ]
     },
     {
@@ -440,7 +697,12 @@
       "say": "[warm, calm] All circuits green. Zero custom glue scripts detected. Twelve deeper topics — including caching, subscriptions, multi round-trip requests, and the Tasks extension — are waiting online.",
       "hold": 0.35,
       "do": [
-        { "at": 0.1, "kind": "outro", "art": "victory", "sfx": "win" }
+        {
+          "at": 0.1,
+          "kind": "outro",
+          "art": "victory",
+          "sfx": "win"
+        }
       ]
     },
     {

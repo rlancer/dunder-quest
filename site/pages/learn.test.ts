@@ -70,7 +70,7 @@ describe("topics, game-less topic hubs, and MCP written lessons", () => {
     expect(grid).toContain('href="../learn/mcp/"');
     expect(grid).toContain(`--accent:${topicAccent("mcp")}`);
     expect(grid).toContain("Tools, resources, prompts &amp; transports");
-    expect(grid).toContain("2 videos · 12 lessons");
+    expect(grid).toContain("5 videos · 12 lessons");
     expect(grid).not.toContain('data-dq-card="undefined"');
 
     const indexHtml = buildLearnIndex([], "../");
@@ -78,14 +78,20 @@ describe("topics, game-less topic hubs, and MCP written lessons", () => {
     expect(indexHtml).toContain('href="../learn/mcp/"');
   });
 
-  test("buildLearnTopic renders /learn/mcp/ with both embedded video lessons, 12-lesson syllabus, and no empty game section", () => {
+  test("buildLearnTopic renders /learn/mcp/ with all 5 course episodes in order, 12-lesson syllabus, and no empty game section", () => {
     const html = buildLearnTopic("mcp", [], "../../");
     expect(html).toContain("Learn Model Context Protocol");
     expect(html).toContain('id="learn-video"');
-    expect(html).toContain('data-yt="B7CVqVTaZXU"');
-    expect(html).toContain('data-yt="2l9ThDTbkt4"');
+    expect(html).toContain("5-episode video course");
+    const ids = ["B7CVqVTaZXU", "2l9ThDTbkt4", "cDX3IKukC-g", "HMRJ83nAOdY", "cYV6jG38jLk"];
+    let prevPos = -1;
+    for (const vid of ids) {
+      const pos = html.indexOf(`data-yt="${vid}"`);
+      expect(pos).toBeGreaterThan(prevPos);
+      prevPos = pos;
+    }
     expect(html).toContain("static/img/videos/mcp-complete-guide.png");
-    expect(html).toContain("static/img/videos/mcp-tools-structured-outputs.png");
+    expect(html).toContain("static/img/videos/mcp-production-2026-spec.png");
     expect(html).toContain('"@type":"VideoObject"');
     expect(html).toContain("static/trailer.js");
     expect(html).toContain("12 step-by-step lessons");
@@ -115,13 +121,17 @@ describe("topics, game-less topic hubs, and MCP written lessons", () => {
         expect(html).toContain('data-yt="2l9ThDTbkt4"');
         expect(html).toContain('data-yt-start="69"');
       }
-      if (lesson.slug === "structured-outputs") {
-        expect(html).toContain('data-yt="2l9ThDTbkt4"');
-        expect(html).toContain('data-yt-start="25"');
+      if (lesson.slug === "resources-and-templates") {
+        expect(html).toContain('data-yt="cDX3IKukC-g"');
+        expect(html).toContain('data-yt-start="26"');
       }
-      if (lesson.slug === "transports") {
-        expect(html).toContain('data-yt="B7CVqVTaZXU"');
-        expect(html).toContain('data-yt-start="184"');
+      if (lesson.slug === "building-clients") {
+        expect(html).toContain('data-yt="HMRJ83nAOdY"');
+        expect(html).toContain('data-yt-start="21"');
+      }
+      if (lesson.slug === "oauth-and-authorization") {
+        expect(html).toContain('data-yt="cYV6jG38jLk"');
+        expect(html).toContain('data-yt-start="71"');
       }
       for (const card of lesson.cards) {
         expect(html).toContain(`id="${card.id}"`);
@@ -129,10 +139,10 @@ describe("topics, game-less topic hubs, and MCP written lessons", () => {
       if (i > 0) expect(html).toContain(`href="../../../learn/mcp/${bank.lessons[i - 1].slug}/"`);
       if (i + 1 < bank.lessons.length) expect(html).toContain(`href="../../../learn/mcp/${bank.lessons[i + 1].slug}/"`);
     });
-    expect(withVideo).toBe(7);
+    expect(withVideo).toBe(12);
   });
 
-  test("search index and teachers page include all 12 MCP lessons and both long-form videos", () => {
+  test("search index and teachers page include all 12 MCP lessons and all 5 course videos", () => {
     const entries = buildSearchIndex([], {});
     const mcpHub = entries.find((e) => e.url === "/learn/mcp/");
     expect(mcpHub).toBeDefined();
@@ -140,12 +150,17 @@ describe("topics, game-less topic hubs, and MCP written lessons", () => {
     expect(mcpHub!.sub).toBe("Topic hub: 12 lessons.");
     expect(mcpHub!.accent).toBe(topicAccent("mcp"));
 
-    const ep1 = entries.find((e) => e.url === "/learn/mcp/#mcp-complete-guide");
-    const ep2 = entries.find((e) => e.url === "/learn/mcp/#mcp-tools-structured-outputs");
-    expect(ep1).toBeDefined();
-    expect(ep2).toBeDefined();
-    expect(ep1!.meta).toContain("Video lesson · MCP");
-    expect(ep2!.meta).toContain("Video lesson · MCP");
+    for (const slug of [
+      "mcp-complete-guide",
+      "mcp-tools-structured-outputs",
+      "mcp-resources-and-prompts",
+      "mcp-transports-clients-testing",
+      "mcp-production-2026-spec",
+    ]) {
+      const vidEntry = entries.find((e) => e.url === `/learn/mcp/#${slug}`);
+      expect(vidEntry).toBeDefined();
+      expect(vidEntry!.meta).toContain("Video lesson · MCP");
+    }
 
     const mcpWritten = entries.filter((e) => e.kind === "lesson" && e.url.startsWith("/learn/mcp/") && !e.url.includes("#"));
     expect(mcpWritten.length).toBe(12);

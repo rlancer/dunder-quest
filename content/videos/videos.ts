@@ -36,6 +36,8 @@ export type TopicVideo = {
   slug: string;
   /** Topic key matching content/topics.json. */
   topic: TopicKey;
+  /** Optional course ordering (1, 2, 3...) so episodes appear in sequence. */
+  episode?: number;
   /** Series name, e.g. "The Switchboard". */
   series: string;
   /** Display title on the site. */
@@ -71,6 +73,9 @@ export function checkTopicVideo(raw: any, topic: TopicKey, slug: string): TopicV
   };
   if (!SLUG_RE.test(slug)) fail(`invalid folder slug "${slug}"`);
   if (!slug.startsWith(`${topic}-`)) fail(`video folder name should start with "${topic}-"`);
+  if (raw.episode !== undefined && (!Number.isInteger(raw.episode) || raw.episode < 1)) {
+    fail(`"episode" must be a positive integer`);
+  }
   if (!raw.series || typeof raw.series !== "string") fail(`needs a "series" string`);
   if (!raw.title || typeof raw.title !== "string") fail(`needs a "title" string`);
   if (!raw.summary || typeof raw.summary !== "string") fail(`needs a "summary" string`);
@@ -101,6 +106,7 @@ export function checkTopicVideo(raw: any, topic: TopicKey, slug: string): TopicV
   return {
     slug,
     topic,
+    ...(raw.episode !== undefined ? { episode: raw.episode } : {}),
     series: raw.series,
     title: raw.title,
     summary: raw.summary,
@@ -125,7 +131,7 @@ export function checkTopicVideo(raw: any, topic: TopicKey, slug: string): TopicV
 
 let cached: TopicVideo[] | undefined;
 
-/** Every long-form video lesson in content/videos/<topic>/<slug>/video.json. */
+/** Every long-form video lesson in content/videos/<topic>/<slug>/video.json, ordered by episode then slug. */
 export function allTopicVideos(): TopicVideo[] {
   if (cached) return cached;
   const out: TopicVideo[] = [];
@@ -143,6 +149,7 @@ export function allTopicVideos(): TopicVideo[] {
       out.push(checkTopicVideo(parsed, topic, child.name));
     }
   }
+  out.sort((a, b) => (a.episode ?? 999) - (b.episode ?? 999) || a.slug.localeCompare(b.slug));
   return (cached = out);
 }
 

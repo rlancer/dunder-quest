@@ -1,0 +1,353 @@
+{
+  "episode": 5,
+  "series": "The Switchboard",
+  "title": "Production MCP (2026 Spec): Caching, Subscriptions, MRTR, Tasks & OAuth 2.1",
+  "summary": "Episode 5 Finale of The Switchboard: cursor pagination, ttlMs & cacheScope caching, subscriptions/listen push updates, Multi Round-Trip Requests (MRTR), io.modelcontextprotocol/tasks, and OAuth 2.1 with RFC 9728, CIMD & RFC 9207.",
+  "level": "advanced",
+  "duration": "2 min",
+  "durationIso": "PT2M11S",
+  "thumbnail": "videos/mcp-production-2026-spec.png",
+  "thumbnailAlt": "Bea scanning a glowing cyan OAuth badge at the Switchboard security airlock gate with Toby and ORBIT-9 — Production MCP (2026 Spec)",
+  "url": "dunderquest.com/learn/mcp",
+  "fps": 30,
+  "tempo": 1.07,
+  "art": {
+    "radar": "content/videos/mcp/mcp-production-2026-spec/art/radar.jpg",
+    "tasks": "content/videos/mcp/mcp-production-2026-spec/art/tasks.jpg",
+    "oauth": "content/videos/mcp/mcp-production-2026-spec/art/oauth.jpg"
+  },
+  "music": {
+    "file": "games/who/assets/audio/music_crate.ogg",
+    "gain_db": -25
+  },
+  "sfxFiles": {
+    "card": "games/who/assets/audio/card.wav",
+    "ok": "games/who/assets/audio/ok.wav",
+    "buzz": "games/who/assets/audio/buzz.wav",
+    "win": "games/who/assets/audio/win.wav",
+    "run": "games/who/assets/audio/run.wav",
+    "tick": "games/who/assets/audio/tick.wav"
+  },
+  "sfxGain": {
+    "card": -15,
+    "ok": -12,
+    "buzz": -10,
+    "win": -11,
+    "run": -14,
+    "tick": -17
+  },
+  "cast": {
+    "toby": {
+      "name": "Toby",
+      "voice": "charlie"
+    },
+    "bea": {
+      "name": "Bea",
+      "voice": "bella"
+    },
+    "orbit": {
+      "name": "ORBIT-9",
+      "voice": "river"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "Pagination & response caching (ttlMs / cacheScope)"
+    },
+    {
+      "at": "0:21",
+      "title": "Push updates with subscriptions/listen"
+    },
+    {
+      "at": "0:33",
+      "title": "Multi Round-Trip Requests (MRTR) & elicitation"
+    },
+    {
+      "at": "0:56",
+      "title": "Long-running work with the Tasks extension"
+    },
+    {
+      "at": "1:11",
+      "title": "OAuth 2.1: RFC 9728, CIMD & RFC 9207 iss checks"
+    }
+  ],
+  "youtube": {
+    "title": "Production MCP (2026 Spec): Caching, Subscriptions, MRTR, Tasks & OAuth 2.1",
+    "description": "Episode 5 (Season Finale) of The Switchboard! Toby, Bea, and ORBIT-9 unlock the advanced 2026-07-28 MCP specification features built for real production scale: cursor pagination, ttlMs/cacheScope caching, subscriptions/listen push acknowledgements, Multi Round-Trip Requests (MRTR), io.modelcontextprotocol/tasks, and OAuth 2.1 with RFC 9728 Protected Resource Metadata, CIMD, and RFC 9207 issuer checks.\n\nChapters:\n0:00 Pagination & response caching (ttlMs / cacheScope)\n0:21 Push updates with subscriptions/listen\n0:33 Multi Round-Trip Requests (MRTR) & elicitation\n0:56 Long-running work with the Tasks extension\n1:11 OAuth 2.1: RFC 9728, CIMD & RFC 9207 iss checks\n\nMaster Lessons 8, 9, 10 & 11 with interactive quick checks free (no sign-up): https://dunderquest.com/learn/mcp/\n\nLike and subscribe for more practical developer courses from Dunder Quest! #mcp #modelcontextprotocol #oauth2 #aiagents",
+    "tags": [
+      "mcp",
+      "model context protocol",
+      "mcp 2026 spec",
+      "mcp oauth 2.1",
+      "mcp tasks extension",
+      "mcp subscriptions",
+      "mcp caching",
+      "mcp mrtr",
+      "rfc 9728",
+      "cimd oauth",
+      "The Switchboard",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Model Context Protocol",
+      "Lessons"
+    ],
+    "video": "cYV6jG38jLk",
+    "published": "2026-12-13"
+  },
+  "snippets": {
+    "cacheSub": {
+      "file": "caching-and-subs.json",
+      "lang": "JSON-RPC 2.0",
+      "lines": [
+        "// 1. Paginated + cacheable list response (ttlMs + cacheScope)",
+        "{",
+        "  \"jsonrpc\": \"2.0\",",
+        "  \"id\": 31,",
+        "  \"result\": {",
+        "    \"resources\": [{ \"uri\": \"switchboard://lines/b4\", \"name\": \"Line B4\" }],",
+        "    \"nextCursor\": \"eyJvZmZzZXQiOjUwfQ==\",",
+        "    \"_meta\": { \"cache\": { \"ttlMs\": 30000, \"cacheScope\": \"user\" } }",
+        "  }",
+        "}",
+        "",
+        "// 2. Subscription push stream acknowledgement",
+        "{",
+        "  \"jsonrpc\": \"2.0\",",
+        "  \"method\": \"notifications/subscriptions/acknowledged\",",
+        "  \"params\": { \"subscriptionId\": \"sub_b4_live\" }",
+        "}"
+      ]
+    },
+    "mrtrTasks": {
+      "file": "mrtr-and-tasks.json",
+      "lang": "JSON-RPC 2.0",
+      "lines": [
+        "// A. MRTR pause for human approval (never cached!)",
+        "{",
+        "  \"jsonrpc\": \"2.0\",",
+        "  \"id\": 41,",
+        "  \"result\": {",
+        "    \"resultType\": \"input_required\",",
+        "    \"continuationToken\": \"tok_approve_purge_b4\",",
+        "    \"request\": { \"method\": \"elicitation/create\", \"params\": { \"message\": \"Purge Line B4?\" } }",
+        "  }",
+        "}",
+        "",
+        "// B. Tasks extension handle (io.modelcontextprotocol/tasks)",
+        "{",
+        "  \"jsonrpc\": \"2.0\",",
+        "  \"id\": 42,",
+        "  \"result\": {",
+        "    \"resultType\": \"task\",",
+        "    \"task\": { \"taskId\": \"job_reindex_91\", \"status\": \"working\" }",
+        "  }",
+        "}"
+      ]
+    },
+    "oauthFlow": {
+      "file": "oauth-2.1.ts",
+      "lang": "TypeScript SDK v2",
+      "lines": [
+        "// 1. Unauthenticated HTTP /mcp returns 401 + RFC 9728 metadata pointer:",
+        "// WWW-Authenticate: Bearer resource_metadata=\"https://api.example/.well-known/oauth-protected-resource\"",
+        "",
+        "// 2. Client uses CIMD (Client ID Metadata Document) & checks RFC 9207 `iss`",
+        "",
+        "// 3. Server scopes every request strictly to verified `authInfo`:",
+        "import { createMcpHandler } from \"@modelcontextprotocol/server\";",
+        "",
+        "export const handler = createMcpHandler(({ authInfo }) => {",
+        "  const tenantId = authInfo?.extra?.tenantId;",
+        "  if (!tenantId) throw new Error(\"Missing verified tenant scope\");",
+        "  return createServer({ tenantId, scopes: authInfo.scopes });",
+        "});"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "who": "toby",
+      "chapter": "Pagination & response caching (ttlMs / cacheScope)",
+      "text": "Bea, our MCP server just hit ten thousand users — clients are polling listTools every second and hammering our database!",
+      "say": "[stressed] Bea, our M C P server just hit ten thousand users — clients are polling list Tools every second and hammering our database!",
+      "hold": 0.3,
+      "do": [
+        {
+          "at": 0,
+          "kind": "hero",
+          "art": "radar",
+          "kicker": "EPISODE 5 FINALE · 2026-07-28 SPEC",
+          "title": "Production MCP at Scale",
+          "sub": "Caching, push subscriptions, MRTR approvals, Tasks & OAuth 2.1",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "Time for the 2026-07-28 production toolkit! First: slice big catalogs with opaque nextCursor pagination, and attach _meta cache hints with ttlMs and cacheScope.",
+      "say": "[calm, authoritative] Time for the 2026-07-28 production toolkit! First: slice big catalogs with opaque next Cursor pagination, and attach underscore meta cache hints with T T L milliseconds and cache Scope.",
+      "hold": 0.35,
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "split",
+          "art": "radar",
+          "snippet": "cacheSub",
+          "focus": [
+            0,
+            9
+          ],
+          "badge": "PAGINATION + CACHE HINTS",
+          "note": "Mark cacheScope 'user' for per-tenant data or 'global' for shared public catalogs — never cache user data globally!",
+          "sfx": "ok"
+        }
+      ]
+    },
+    {
+      "who": "orbit",
+      "chapter": "Push updates with subscriptions/listen",
+      "text": "And instead of polling every second for changes, I open a subscriptions slash listen stream. You confirm with notifications slash subscriptions slash acknowledged, then push updates only when data changes.",
+      "say": "[calm, crisp] And instead of polling every second for changes, I open a subscriptions slash listen stream. You confirm with notifications slash subscriptions slash acknowledged, then push updates only when data changes.",
+      "hold": 0.35,
+      "do": [
+        {
+          "at": 0,
+          "kind": "split",
+          "art": "radar",
+          "snippet": "cacheSub",
+          "focus": [
+            11,
+            16
+          ],
+          "badge": "SERVER-PUSH SUBSCRIPTIONS",
+          "note": "subscriptions/listen replaces polling loops — and notice notifications never carry a JSON-RPC id.",
+          "sfx": "tick"
+        }
+      ]
+    },
+    {
+      "who": "toby",
+      "chapter": "Multi Round-Trip Requests (MRTR) & elicitation",
+      "text": "What about dangerous tools like purging a production line? How does a stateless HTTP server pause mid-call to ask a human for approval?",
+      "say": "[curious] What about dangerous tools like purging a production line? How does a stateless H T T P server pause mid-call to ask a human for approval?",
+      "hold": 0.3,
+      "do": [
+        {
+          "at": 0,
+          "kind": "hero",
+          "art": "tasks",
+          "kicker": "CHAPTER 3 & 4 · PAUSING & LONG JOBS",
+          "title": "MRTR & The Tasks Extension",
+          "sub": "Ask humans mid-request and run multi-minute jobs cleanly over stateless HTTP",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "That's Multi Round-Trip Requests — MRTR. Return resultType input_required with a continuationToken and an elicitation request. And remember: MRTR responses are never cacheable.",
+      "say": "[clear] That's Multi Round-Trip Requests — M R T R. Return result Type input required with a continuation Token and an elicitation request. And remember: M R T R responses are never cacheable.",
+      "hold": 0.35,
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "split",
+          "art": "tasks",
+          "snippet": "mrtrTasks",
+          "focus": [
+            0,
+            9
+          ],
+          "badge": "MRTR: resultType: input_required",
+          "note": "The client collects human input and replays the call with the continuationToken — zero sticky server connections needed.",
+          "sfx": "ok"
+        }
+      ]
+    },
+    {
+      "who": "orbit",
+      "chapter": "Long-running work with the Tasks extension",
+      "text": "And if a tool takes five minutes to reindex a database, opt into io.modelcontextprotocol/tasks. Return resultType task with a taskId, so I track progress via tasks slash get, tasks slash update, or tasks slash cancel.",
+      "say": "[calm, precise] And if a tool takes five minutes to reindex a database, opt into I O dot model context protocol slash tasks. Return result Type task with a task I D, so I track progress via tasks slash get, tasks slash update, or tasks slash cancel.",
+      "hold": 0.35,
+      "do": [
+        {
+          "at": 0,
+          "kind": "split",
+          "art": "tasks",
+          "snippet": "mrtrTasks",
+          "focus": [
+            11,
+            19
+          ],
+          "badge": "io.modelcontextprotocol/tasks",
+          "note": "If a client polls an unknown or expired task handle, return JSON-RPC error -32602 (Invalid params).",
+          "sfx": "tick"
+        }
+      ]
+    },
+    {
+      "who": "bea",
+      "chapter": "OAuth 2.1: RFC 9728, CIMD & RFC 9207 iss checks",
+      "text": "Finally, lock the door properly on remote HTTP servers with OAuth 2.1. Never pass shared API keys in prompts — local stdio uses environment variables, while HTTP servers return 401 with an RFC 9728 Protected Resource Metadata header.",
+      "say": "[firm, clear] Finally, lock the door properly on remote H T T P servers with OAuth two point one. Never pass shared A P I keys in prompts — local standard I O uses environment variables, while H T T P servers return 401 with an R F C 9728 Protected Resource Metadata header.",
+      "hold": 0.35,
+      "do": [
+        {
+          "at": 0,
+          "kind": "hero",
+          "art": "oauth",
+          "kicker": "CHAPTER 5 · SECURITY & OAUTH 2.1",
+          "title": "Auth Done Right",
+          "sub": "RFC 9728 discovery · CIMD replacing deprecated DCR · RFC 9207 iss verification",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "Clients identify themselves with Client ID Metadata Documents — CIMD, replacing deprecated dynamic registration — verify the RFC 9207 issuer parameter to block mix-up attacks, and your handler scopes every call strictly to verified authInfo.",
+      "say": "[clear] Clients identify themselves with Client I D Metadata Documents — C I M D, replacing deprecated dynamic registration — verify the R F C 9207 issuer parameter to block mix-up attacks, and your handler scopes every call strictly to verified auth Info.",
+      "hold": 0.35,
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "split",
+          "art": "oauth",
+          "snippet": "oauthFlow",
+          "focus": [
+            5,
+            12
+          ],
+          "badge": "PER-REQUEST authInfo SCOPING",
+          "note": "Always derive tenant identity and permissions from verified authInfo — never from model-supplied tool arguments!",
+          "sfx": "ok"
+        }
+      ]
+    },
+    {
+      "who": "toby",
+      "text": "From spaghetti cables to stateless, cached, OAuth-protected MCP servers — The Switchboard is officially production ready!",
+      "say": "[excited, proud] From spaghetti cables to stateless, cached, OAuth-protected M C P servers — The Switchboard is officially production ready!",
+      "hold": 0.35,
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "outro",
+          "art": "oauth",
+          "sfx": "win"
+        }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "Complete all twelve interactive MCP lessons and quick checks free with no sign-up at dunderquest.com/learn/mcp — thanks for watching The Switchboard, and hit Like and Subscribe!",
+      "say": "[warm, proud] Complete all twelve interactive M C P lessons and quick checks free with no sign-up at dunder quest dot com slash learn slash M C P — thanks for watching The Switchboard, and hit Like and Subscribe!",
+      "hold": 0.6,
+      "do": []
+    }
+  ]
+}
