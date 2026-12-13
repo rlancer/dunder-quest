@@ -270,9 +270,9 @@
       "summary": "Exposing read-only context via static URIs, parameterized RFC 6570 ResourceTemplates, and resources/read.",
       "intro": "Not everything needs to be a tool. When a server exposes read-only context — configuration files, documentation pages, database rows, or rendered charts — MCP models it as a resource addressed by a URI.",
       "video": {
-        "slug": "mcp-complete-guide",
-        "start": "2:37",
-        "label": "Resources & URI templates in TypeScript SDK v2"
+        "slug": "mcp-resources-and-prompts",
+        "start": "0:26",
+        "label": "Static resources, RFC 6570 URI templates & URI security"
       },
       "cards": [
         {
@@ -398,9 +398,9 @@
       "summary": "Reusable server-authored prompt templates, typed arguments with argsSchema, and prompts/get.",
       "intro": "Prompts let a server ship curated, repeatable workflows — like a code review checklist or an incident triage template — that users trigger explicitly from their host UI, often as slash commands.",
       "video": {
-        "slug": "mcp-complete-guide",
-        "start": "1:10",
-        "label": "Tools, Resources & Prompts — who controls each primitive"
+        "slug": "mcp-resources-and-prompts",
+        "start": "1:15",
+        "label": "User-controlled Prompts, autocomplete & embedded resources"
       },
       "cards": [
         {
@@ -533,9 +533,9 @@
       "summary": "Local subprocess stdio (and why console.log breaks it), stateless Streamable HTTP handlers, routing headers, and cancellation.",
       "intro": "MCP's message meanings never change between transports. A transport is just a binding that defines framing, metadata headers, and lifecycle: stdio for local child processes, or Streamable HTTP for networked servers serving many clients.",
       "video": {
-        "slug": "mcp-complete-guide",
-        "start": "3:04",
-        "label": "Transports: stdio vs. Streamable HTTP"
+        "slug": "mcp-transports-clients-testing",
+        "start": "0:00",
+        "label": "stdio vs. Streamable HTTP — same server, two wires"
       },
       "cards": [
         {
@@ -781,6 +781,11 @@
       "title": "Building MCP clients",
       "summary": "Connecting with @modelcontextprotocol/client over stdio or Streamable HTTP, discovering tools, calling them, and cleaning up.",
       "intro": "Every AI host — an IDE, CLI agent, or custom backend — talks to MCP servers through a Client. In TypeScript SDK v2, @modelcontextprotocol/client ships as its own package and pairs one Client with whichever transport fits your deployment.",
+      "video": {
+        "slug": "mcp-transports-clients-testing",
+        "start": "0:21",
+        "label": "Building clients with @modelcontextprotocol/client & isError handling"
+      },
       "cards": [
         {
           "id": "client-stdio",
@@ -886,6 +891,11 @@
       "title": "Caching, pagination & live subscriptions",
       "summary": "Cursor pagination with nextCursor, ttlMs and cacheScope freshness hints, and subscriptions/listen streams.",
       "intro": "Production MCP servers can expose hundreds of resources and tools that evolve over time. MCP 2026-07-28 gives clients opaque cursor pagination, explicit caching hints, and a single opt-in subscriptions/listen stream for live change notifications.",
+      "video": {
+        "slug": "mcp-production-2026-spec",
+        "start": "0:00",
+        "label": "Pagination, ttlMs/cacheScope caching & subscriptions/listen"
+      },
       "cards": [
         {
           "id": "cursor-pagination",
@@ -1017,6 +1027,11 @@
       "title": "Multi round-trip requests & security",
       "summary": "Stateless elicitation via input_required and requestState, Origin checks against DNS rebinding, and OAuth hardening.",
       "intro": "Real-world tools sometimes need user confirmation mid-call — and exposed MCP servers handle untrusted model inputs and network traffic. MCP 2026-07-28 solves server-to-client questions without held-open streams and locks down HTTP and OAuth boundaries.",
+      "video": {
+        "slug": "mcp-production-2026-spec",
+        "start": "0:33",
+        "label": "Multi Round-Trip Requests (MRTR) & elicitation"
+      },
       "cards": [
         {
           "id": "mrtr-input-required",
@@ -1151,6 +1166,11 @@
       "title": "Long-running tasks (io.modelcontextprotocol/tasks)",
       "summary": "Handling slow work without holding connections open using resultType: task, tasks/get, tasks/update, and tasks/cancel.",
       "intro": "Some tool calls — running a test suite, indexing a repository, or querying a slow warehouse — take longer than a single HTTP request should wait. MCP 2026-07-28 formalizes long-running work in the io.modelcontextprotocol/tasks extension.",
+      "video": {
+        "slug": "mcp-production-2026-spec",
+        "start": "0:56",
+        "label": "Long-running work with io.modelcontextprotocol/tasks"
+      },
       "cards": [
         {
           "id": "task-handle-reply",
@@ -1257,6 +1277,11 @@
       "title": "OAuth 2.1, CIMD & per-caller auth",
       "summary": "Protected Resource Metadata (RFC 9728), Client ID Metadata Documents replacing DCR, RFC 9207 iss checks, and authInfo scoping.",
       "intro": "Remote Streamable HTTP servers act as OAuth 2.1 resource servers so users can safely authorize AI clients without pasting raw API keys into chat. MCP 2026-07-28 hardens discovery, registration, and issuer binding.",
+      "video": {
+        "slug": "mcp-production-2026-spec",
+        "start": "1:11",
+        "label": "OAuth 2.1: RFC 9728, CIMD, RFC 9207 iss checks & authInfo"
+      },
       "cards": [
         {
           "id": "http-vs-stdio-auth",
@@ -1355,9 +1380,9 @@
       "summary": "Driving createMcpHandler in-process with a real Client (zero sockets), asserting structuredContent and isError, and using MCP Inspector.",
       "intro": "You should never have to boot an LLM just to verify your MCP server works. TypeScript SDK v2 lets a real Client talk straight to your production createMcpHandler in-process — no open ports, no flaky sleeps, and no mock transports.",
       "video": {
-        "slug": "mcp-complete-guide",
-        "start": "3:45",
-        "label": "Zero-socket integration testing in TypeScript SDK v2"
+        "slug": "mcp-transports-clients-testing",
+        "start": "1:02",
+        "label": "Zero-socket in-process tests with handler.fetch & MCP Inspector"
       },
       "cards": [
         {

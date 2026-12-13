@@ -1,0 +1,392 @@
+{
+  "episode": 3,
+  "series": "The Switchboard",
+  "title": "MCP Resources, URI Templates & Prompts (TypeScript SDK v2)",
+  "summary": "Episode 3 of The Switchboard: static resources vs. RFC 6570 ResourceTemplate, text vs. binary blob payloads, URI path-traversal guards, registerPrompt with Zod v4 & autocomplete, and embedded resource messages.",
+  "level": "intermediate",
+  "duration": "2 min",
+  "durationIso": "PT2M2S",
+  "thumbnail": "videos/mcp-resources-and-prompts.png",
+  "thumbnailAlt": "Bea opening a glowing cyan Switchboard archive drawer while Toby carries prompt templates and ORBIT-9 scans a card — MCP Resources & Prompts",
+  "url": "dunderquest.com/learn/mcp",
+  "fps": 30,
+  "tempo": 1.07,
+  "art": {
+    "archive": "content/videos/mcp/mcp-resources-and-prompts/art/archive.jpg",
+    "prompts": "content/videos/mcp/mcp-resources-and-prompts/art/prompts.jpg",
+    "primitives": "content/videos/mcp/mcp-resources-and-prompts/art/primitives.jpg"
+  },
+  "music": {
+    "file": "games/who/assets/audio/music_crate.ogg",
+    "gain_db": -25
+  },
+  "sfxFiles": {
+    "card": "games/who/assets/audio/card.wav",
+    "ok": "games/who/assets/audio/ok.wav",
+    "buzz": "games/who/assets/audio/buzz.wav",
+    "win": "games/who/assets/audio/win.wav",
+    "run": "games/who/assets/audio/run.wav",
+    "tick": "games/who/assets/audio/tick.wav"
+  },
+  "sfxGain": {
+    "card": -15,
+    "ok": -12,
+    "buzz": -10,
+    "win": -11,
+    "run": -14,
+    "tick": -17
+  },
+  "cast": {
+    "toby": {
+      "name": "Toby",
+      "voice": "charlie"
+    },
+    "bea": {
+      "name": "Bea",
+      "voice": "bella"
+    },
+    "orbit": {
+      "name": "ORBIT-9",
+      "voice": "river"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "Why read-only data belongs in Resources, not Tools"
+    },
+    {
+      "at": "0:26",
+      "title": "Static resources & RFC 6570 ResourceTemplate"
+    },
+    {
+      "at": "0:47",
+      "title": "Text vs. blob payloads & URI security"
+    },
+    {
+      "at": "1:15",
+      "title": "User-controlled Prompts & completable args"
+    },
+    {
+      "at": "1:32",
+      "title": "Embedding live Resources inside Prompt messages"
+    }
+  ],
+  "youtube": {
+    "title": "MCP Resources, URI Templates & Prompts (TypeScript SDK v2)",
+    "description": "Episode 3 of The Switchboard! Toby, Bea, and ORBIT-9 cover MCP Resources, RFC 6570 URI templates, binary vs. text payloads, URI security, and user-controlled Prompts in TypeScript SDK v2 (2026-07-28 MCP spec).\n\nChapters:\n0:00 Why read-only data belongs in Resources, not Tools\n0:26 Static resources & RFC 6570 ResourceTemplate\n0:47 Text vs. blob payloads & URI security\n1:15 User-controlled Prompts & completable args\n1:32 Embedding live Resources inside Prompt messages\n\nPractice Lessons 3 (Resources & URI templates) and 4 (Prompts & workflows) free with quick checks (no sign-up): https://dunderquest.com/learn/mcp/\n\nLike and subscribe for Episode 4 (Transports, Clients & Zero-Socket Testing)! #mcp #modelcontextprotocol #typescript #aiagents",
+    "tags": [
+      "mcp",
+      "model context protocol",
+      "mcp resources",
+      "mcp uri template",
+      "mcp prompts",
+      "ResourceTemplate",
+      "registerResource",
+      "registerPrompt",
+      "typescript mcp sdk",
+      "ai agents",
+      "The Switchboard",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Model Context Protocol",
+      "Lessons"
+    ],
+    "video": "cDX3IKukC-g",
+    "published": "2026-12-13"
+  },
+  "snippets": {
+    "staticAndTemplate": {
+      "file": "resources.ts",
+      "lang": "TypeScript SDK v2",
+      "lines": [
+        "import { McpServer, ResourceTemplate } from \"@modelcontextprotocol/server\";",
+        "",
+        "// 1. Static resource at a fixed URI",
+        "server.registerResource(\"handbook\", \"switchboard://docs/handbook\", {",
+        "  mimeType: \"text/markdown\",",
+        "}, async (uri) => ({",
+        "  contents: [{ uri: uri.href, mimeType: \"text/markdown\", text: handbookMd }],",
+        "}));",
+        "",
+        "// 2. Dynamic RFC 6570 URI template",
+        "server.registerResource(",
+        "  \"line-log\",",
+        "  new ResourceTemplate(\"switchboard://lines/{lineId}/log\", { list: undefined }),",
+        "  { mimeType: \"text/plain\" },",
+        "  async (uri, { lineId }) => {",
+        "    if (!/^[a-z0-9-]+$/i.test(String(lineId))) throw new Error(\"Invalid lineId\");",
+        "    return { contents: [{ uri: uri.href, mimeType: \"text/plain\", text: readLog(String(lineId)) }] };",
+        "  },",
+        ");"
+      ]
+    },
+    "readWire": {
+      "file": "resources-read.json",
+      "lang": "JSON-RPC 2.0",
+      "lines": [
+        "{",
+        "  \"jsonrpc\": \"2.0\",",
+        "  \"id\": 21,",
+        "  \"result\": {",
+        "    \"contents\": [",
+        "      {",
+        "        \"uri\": \"switchboard://lines/b4/diagram.png\",",
+        "        \"mimeType\": \"image/png\",",
+        "        \"blob\": \"iVBORw0KGgoAAAANSUhEUgAA...\"",
+        "      }",
+        "    ]",
+        "  }",
+        "}"
+      ]
+    },
+    "promptComplete": {
+      "file": "prompts.ts",
+      "lang": "TypeScript SDK v2",
+      "lines": [
+        "import { completable } from \"@modelcontextprotocol/server/completable\";",
+        "import * as z from \"zod/v4\";",
+        "",
+        "server.registerPrompt(\"postmortem\", {",
+        "  description: \"Draft a structured incident postmortem\",",
+        "  argsSchema: {",
+        "    lineId: completable(z.string(), (val) =>",
+        "      [\"b4\", \"a1\", \"c9\"].filter((id) => id.startsWith(val)),",
+        "    ),",
+        "  },",
+        "}, ({ lineId }) => ({",
+        "  messages: [{",
+        "    role: \"user\",",
+        "    content: {",
+        "      type: \"resource\",",
+        "      resource: {",
+        "        uri: `switchboard://lines/${lineId}/log`,",
+        "        mimeType: \"text/plain\",",
+        "        text: readLog(lineId),",
+        "      },",
+        "    },",
+        "  }],",
+        "}));"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "who": "toby",
+      "chapter": "Why read-only data belongs in Resources, not Tools",
+      "text": "Bea, I just wrote four new Tools — get_handbook, get_schema, get_logs, and get_config. Why are you shaking your head?",
+      "say": "[proud, confused] Bea, I just wrote four new Tools — get handbook, get schema, get logs, and get config. Why are you shaking your head?",
+      "hold": 0.3,
+      "do": [
+        {
+          "at": 0,
+          "kind": "hero",
+          "art": "archive",
+          "kicker": "EPISODE 3 · THE SWITCHBOARD",
+          "title": "Resources, URI Templates & Prompts",
+          "sub": "Stop wrapping every read-only file in a Tool",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "Because none of those perform an action, Toby. They're read-only context — and in MCP, read-only data belongs in Resources.",
+      "say": "[warm, clear] Because none of those perform an action, Toby. They're read-only context — and in M C P, read-only data belongs in Resources.",
+      "hold": 0.35,
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "diagram",
+          "art": "archive",
+          "diagram": "resVsTool",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "orbit",
+      "text": "When data is exposed as a Resource, the Host can attach it directly to my context window, cache it by URI, or subscribe to changes — without burning a model tool call.",
+      "say": "[calm, crisp] When data is exposed as a Resource, the Host can attach it directly to my context window, cache it by U R I, or subscribe to changes — without burning a model tool call.",
+      "hold": 0.4,
+      "do": []
+    },
+    {
+      "who": "bea",
+      "chapter": "Static resources & RFC 6570 ResourceTemplate",
+      "text": "For a fixed document like the Switchboard handbook, pass a concrete URI string straight into registerResource.",
+      "say": "[clear] For a fixed document like the Switchboard handbook, pass a concrete U R I string straight into register Resource.",
+      "hold": 0.3,
+      "do": [
+        {
+          "at": 0,
+          "kind": "split",
+          "art": "archive",
+          "snippet": "staticAndTemplate",
+          "focus": [
+            2,
+            7
+          ],
+          "badge": "STATIC RESOURCE",
+          "note": "Fixed URIs show up directly in resources/list with their exact name and mimeType.",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "For parameterized records like per-line logs, wrap an RFC 6570 URI template in ResourceTemplate. Clients discover it via resources slash templates slash list.",
+      "say": "[clear] For parameterized records like per-line logs, wrap an R F C 6570 U R I template in Resource Template. Clients discover it via resources slash templates slash list.",
+      "hold": 0.35,
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "split",
+          "art": "archive",
+          "snippet": "staticAndTemplate",
+          "focus": [
+            9,
+            18
+          ],
+          "badge": "RFC 6570 URI TEMPLATE",
+          "note": "ResourceTemplate extracts {lineId} automatically — and you can add a list callback if the set is enumerable.",
+          "sfx": "ok"
+        }
+      ]
+    },
+    {
+      "who": "toby",
+      "chapter": "Text vs. blob payloads & URI security",
+      "text": "Wait — line 16 checks lineId with a strict allowlist regex. Isn't the URI template already safe?",
+      "say": "[curious] Wait — line 16 checks line I D with a strict allowlist regex. Isn't the U R I template already safe?",
+      "hold": 0.3,
+      "do": [
+        {
+          "at": 0,
+          "kind": "split",
+          "art": "archive",
+          "snippet": "staticAndTemplate",
+          "focus": [
+            15,
+            16
+          ],
+          "badge": "SECURITY: VALIDATE URI PARAMS",
+          "badgeKind": "warn",
+          "note": "Never pass raw template variables to fs.readFile! Always validate against path traversal (../) and tenant scope.",
+          "sfx": "buzz"
+        }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "Never trust raw URI variables! Without validation, a dot-dot-slash can walk straight out of your logs folder into secrets. Always allowlist or resolve inside a root.",
+      "say": "[firm] Never trust raw U R I variables! Without validation, a dot-dot-slash can walk straight out of your logs folder into secrets. Always allowlist or resolve inside a root.",
+      "hold": 0.35,
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "split",
+          "art": "archive",
+          "snippet": "readWire",
+          "focus": [
+            4,
+            10
+          ],
+          "badge": "TEXT VS. BINARY BLOB",
+          "note": "Return text for UTF-8 strings or base64 blob for images, PDFs, and binaries — never both on the same item.",
+          "sfx": "tick"
+        }
+      ]
+    },
+    {
+      "who": "orbit",
+      "text": "And when reading a binary file like a PNG diagram, return base64 in the blob field instead of text, with an accurate mimeType.",
+      "say": "[calm] And when reading a binary file like a P N G diagram, return base64 in the blob field instead of text, with an accurate mime Type.",
+      "hold": 0.4,
+      "do": []
+    },
+    {
+      "who": "toby",
+      "chapter": "User-controlled Prompts & completable args",
+      "text": "Okay, Resources handle data. Now where do Prompts fit in? How are they different from just typing in chat?",
+      "say": "[curious] Okay, Resources handle data. Now where do Prompts fit in? How are they different from just typing in chat?",
+      "hold": 0.3,
+      "do": [
+        {
+          "at": 0,
+          "kind": "hero",
+          "art": "prompts",
+          "kicker": "CHAPTER 4 · USER-CONTROLLED WORKFLOWS",
+          "title": "Prompts & Autocomplete",
+          "sub": "Turn repeat team playbooks into slash commands with typed arguments",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "Prompts are user-controlled slash commands that live on your server. Wrap a Zod argument in completable, and the Host even autocompletes live line IDs as the operator types!",
+      "say": "[warm, clear] Prompts are user-controlled slash commands that live on your server. Wrap a Zod argument in completable, and the Host even autocompletes live line I Ds as the operator types!",
+      "hold": 0.35,
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "split",
+          "art": "prompts",
+          "snippet": "promptComplete",
+          "focus": [
+            3,
+            10
+          ],
+          "badge": "COMPLETABLE PROMPT ARGS",
+          "note": "completion/complete lets Hosts offer dropdown suggestions for prompt arguments and URI template variables.",
+          "sfx": "ok"
+        }
+      ]
+    },
+    {
+      "who": "orbit",
+      "chapter": "Embedding live Resources inside Prompt messages",
+      "text": "Look at lines 12 through 21. A Prompt message can embed a live Resource payload right alongside the instructions.",
+      "say": "[calm, crisp] Look at lines 12 through 21. A Prompt message can embed a live Resource payload right alongside the instructions.",
+      "hold": 0.35,
+      "do": [
+        {
+          "at": 0,
+          "kind": "split",
+          "art": "prompts",
+          "snippet": "promptComplete",
+          "focus": [
+            11,
+            22
+          ],
+          "badge": "EMBEDDED RESOURCE MESSAGE",
+          "note": "One slash command packages both the exact task instructions AND fresh server-side context.",
+          "sfx": "win"
+        }
+      ]
+    },
+    {
+      "who": "toby",
+      "text": "So one slash-postmortem command pulls the live log straight from the server and hands ORBIT-9 the exact template every single time!",
+      "say": "[excited] So one slash postmortem command pulls the live log straight from the server and hands ORBIT 9 the exact template every single time!",
+      "hold": 0.35,
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "outro",
+          "art": "prompts",
+          "sfx": "win"
+        }
+      ]
+    },
+    {
+      "who": "bea",
+      "text": "Try the interactive quick checks for Lessons 3 and 4 free at dunderquest.com/learn/mcp — and next up in Episode 4: Transports, Clients, and zero-socket testing!",
+      "say": "[warm, inviting] Try the interactive quick checks for Lessons 3 and 4 free at dunder quest dot com slash learn slash M C P — and next up in Episode 4: Transports, Clients, and zero-socket testing!",
+      "hold": 0.6,
+      "do": []
+    }
+  ]
+}
