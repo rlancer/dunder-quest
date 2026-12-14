@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: Programming Languages Ranked by Their Worst Footgun</title>
+<style>
+  @font-face { font-family: "Franklin"; src: url("../../../../games/curb/assets/fonts/LibreFranklin.ttf"); font-weight: 100 900; }
+  :root {
+    --yellow: #fad41c; --ink: #121014; --paper: #f7f0db;
+    --red: #db3d33; --red-light: #ff8278; --pool: #64c2e6; --green: #5ad469; --amber: #ffb852;
+    --mono: "DejaVu Sans Mono", "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0a0d; }
+  body { position: relative; font-family: "Franklin", sans-serif; color: var(--paper); }
+  .layer { position: absolute; inset: 0; }
+
+  /* Full-bleed pre-blurred ambient backdrops (zero live CSS blur). */
+  #ambient { position: absolute; inset: 0; overflow: hidden; background: #0b0a0d; }
+  .amb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  #amb-studio { opacity: 1; }
+  #amb-wash { position: absolute; inset: 0;
+              background: linear-gradient(180deg,
+                rgba(0,0,0,0.92) 0%,
+                rgba(0,0,0,0.86) 15%,
+                rgba(10,8,12,0.34) 22%,
+                rgba(10,8,12,0.52) 82%,
+                rgba(6,5,8,0.90) 100%); }
+
+  /* Top hook card: visible from frame 0. */
+  #hook { position: absolute; left: 0; right: 0; top: 0; height: 278px; text-align: center; }
+  #hook .small { position: absolute; left: 36px; right: 36px; top: 18px; font-weight: 800; font-size: 30px; letter-spacing: 6px; color: #fff; }
+  #hook .big { position: absolute; left: 24px; right: 24px; top: 56px; font-weight: 900; font-size: 86px; line-height: 82px; color: var(--yellow); letter-spacing: -1px;
+               text-shadow: 0 6px 0 rgba(0,0,0,.85); }
+  #hook .rest { position: absolute; left: 36px; right: 36px; top: 230px; font-family: var(--mono); font-weight: 700; font-size: 25px; color: #f7f0db; }
+
+  /* Scene strip (Barry + Sharon in debate lounge + comedic pixel cutaways). */
+  #strip { position: absolute; left: 32px; top: 282px; width: 1016px; height: 492px; overflow: hidden;
+           border: 4px solid #000; box-shadow: 0 12px 28px rgba(0, 0, 0, .65); background: #1c1614; }
+  #world { position: absolute; inset: 0; transform-origin: 290px 360px; }
+  #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
+  .actor { position: absolute; width: 146px; height: 292px; background-repeat: no-repeat; background-size: 876px 292px; image-rendering: pixelated; }
+
+  /* Comedic pixel-art cutaways inside #strip. */
+  .cut { position: absolute; inset: 0; opacity: 0; overflow: hidden; background: #0e0c10; }
+  .cut img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: center center; }
+  #cut-podium .badge { position: absolute; left: 16px; top: 14px; padding: 6px 14px; background: #f7df1e; color: #000;
+                       font-family: var(--mono); font-weight: 900; font-size: 23px; border: 3px solid #000; box-shadow: 0 4px 0 rgba(0,0,0,.6); }
+  #cut-boom .alarm { position: absolute; inset: 0; box-shadow: inset 0 0 110px rgba(219, 61, 51, .9); opacity: 0; }
+  #cut-boom .badge { position: absolute; left: 16px; top: 14px; padding: 6px 14px; background: var(--red); color: #fff;
+                     font-family: var(--mono); font-weight: 900; font-size: 23px; border: 3px solid #000; box-shadow: 0 4px 0 rgba(0,0,0,.6); }
+
+  /* Barry's squinting freeze-frame closeup. */
+  #closeup { position: absolute; left: 26px; top: 24px; width: 280px; height: 280px; border: 6px solid var(--yellow);
+             box-shadow: 0 12px 0 rgba(0, 0, 0, .65); background-size: 1120px 280px; image-rendering: pixelated; opacity: 0; }
+
+  /* Floating word-by-word captions across the lower edge of #strip (clear of right 140px). */
+  #scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 176px;
+           background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.72) 45%, rgba(0,0,0,.94) 100%); pointer-events: none; }
+  #subs { position: absolute; left: 22px; right: 120px; bottom: 14px; text-align: center; pointer-events: none; }
+  #sub-who { display: inline-block; margin-bottom: 5px; padding: 2px 12px; font-weight: 900; font-size: 18px; letter-spacing: 2px;
+             text-transform: uppercase; border-radius: 4px; border: 2px solid #000; }
+  #sub-who.barry { background: var(--yellow); color: #000; }
+  #sub-who.sharon { background: var(--red); color: #fff; }
+  #sub-words { font-weight: 900; font-size: 42px; line-height: 48px; color: #fff;
+               -webkit-text-stroke: 8px #000; paint-order: stroke fill;
+               text-shadow: 0 4px 10px rgba(0,0,0,.9); }
+  #sub-words .w.now { color: var(--yellow); }
+  #sub-words .w.later { visibility: hidden; }
+
+  /* Tier List Board (x: 32..944, y: 788..1260 — fully clear of YouTube right buttons). */
+  #board { position: absolute; left: 32px; top: 788px; width: 912px; height: 472px;
+           background: #0d0b10; border: 4px solid #000; box-shadow: 0 12px 24px rgba(0,0,0,.65);
+           padding: 6px; display: flex; flex-direction: column; gap: 6px; }
+  .trow { flex: 1; display: flex; align-items: stretch; background: #191620; border: 2px solid #2b2536; position: relative; overflow: hidden; }
+  .trow.hot { border-color: var(--yellow); box-shadow: inset 0 0 18px rgba(250, 212, 28, .28); }
+  .trow.empty-alert { border-color: var(--red); background: #261015; }
+  .tlabel { width: 82px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 46px; color: #111; border-right: 4px solid #000; letter-spacing: -1px; }
+  .tlabel.S { background: #ff5c5c; }
+  .tlabel.A { background: #ff9f43; }
+  .tlabel.B { background: #ffd43b; }
+  .tlabel.C { background: #74d680; }
+  .tlabel.D { background: #58b1f0; }
+  .tlabel.F { background: #c56cf0; }
+  .tslot { flex: 1; display: flex; align-items: center; padding: 0 14px; position: relative; gap: 12px; }
+
+  .s-mystery { font-family: var(--mono); font-weight: 700; font-size: 24px; color: #ff9c9c; letter-spacing: 1px;
+               padding: 6px 14px; border: 2px dashed rgba(255, 92, 92, .65); border-radius: 6px; }
+  .s-empty { font-weight: 900; font-size: 25px; color: #ff8278; letter-spacing: 2px;
+             padding: 6px 16px; background: rgba(219, 61, 51, .22); border: 3px solid var(--red); border-radius: 6px; display: none; }
+
+  .tile { display: none; align-items: center; gap: 14px; height: 54px; padding: 0 16px 0 8px;
+          background: #262130; border: 3px solid #000; border-radius: 6px; box-shadow: 0 4px 0 rgba(0,0,0,.6);
+          transform-origin: left center; }
+  .tile.on { display: flex; }
+  .tile .pill { padding: 5px 14px; border-radius: 4px; font-family: var(--mono); font-weight: 900; font-size: 24px; border: 2px solid #000; }
+  .tile .roast { font-weight: 800; font-size: 24px; color: #f7f0db; white-space: nowrap; }
+  .tile .tag { margin-left: auto; padding: 3px 10px; border-radius: 4px; font-family: var(--mono); font-weight: 700; font-size: 18px;
+               background: rgba(219, 61, 51, .9); color: #fff; display: none; }
+  .tile .tag.on { display: inline-block; }
+
+  /* Live Verified Code & Runtime Proof Card (y: 1274..1642, clear of y <= 1650 safe zone). */
+  #proof { position: absolute; left: 32px; top: 1274px; width: 912px; height: 368px;
+           background: #121017; border: 4px solid #000; box-shadow: 0 12px 24px rgba(0,0,0,.65); overflow: hidden; }
+  #proof .head { height: 52px; padding: 0 18px; background: #1e1928; border-bottom: 3px solid #000;
+                 display: flex; justify-content: space-between; align-items: center; }
+  #proof-title { font-weight: 900; font-size: 26px; letter-spacing: 1px; color: var(--yellow); text-transform: uppercase; }
+  #proof-rt { font-family: var(--mono); font-weight: 700; font-size: 21px; padding: 4px 12px; border-radius: 4px;
+              background: #2f2840; color: #d8d0ec; border: 2px solid #000; }
+
+  #proof-idle { position: absolute; inset: 52px 0 0 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+                text-align: center; padding: 20px; }
+  #proof-idle .big-q { font-weight: 900; font-size: 46px; color: var(--yellow); letter-spacing: 1px; }
+  #proof-idle .sub-q { margin-top: 10px; font-family: var(--mono); font-size: 24px; color: #c7bfd6; }
+
+  #proof-body { position: absolute; inset: 52px 0 0 0; padding: 18px 22px; display: none; flex-direction: column; justify-content: space-between; gap: 14px; }
+  #code-box { flex: 1; display: flex; align-items: center; background: #1a1622; border: 3px solid #312942; border-radius: 6px; padding: 14px 22px;
+              font-family: var(--mono); font-size: 46px; line-height: 54px; font-weight: 700; color: #f4f1fa; white-space: pre; overflow: hidden; }
+  #code-box.compact { font-size: 27px; line-height: 36px; padding: 10px 18px; }
+  .tok-kw { color: #d88cff; } .tok-str { color: #8ae68c; } .tok-num { color: #ffb852; } .tok-fn { color: #7ac6ff; } .tok-cm { color: #8b829e; }
+
+  #out-single { background: #0c0a0f; border: 3px solid var(--red); border-radius: 6px; padding: 14px 20px;
+                display: flex; align-items: center; justify-content: space-between; gap: 14px; opacity: 0; transform: translateY(10px); }
+  #out-single .olbl { font-weight: 900; font-size: 21px; letter-spacing: 2px; color: var(--red-light); text-transform: uppercase; flex-shrink: 0; }
+  #out-single .oval { font-family: var(--mono); font-weight: 700; font-size: 36px; color: #fff; text-align: right; white-space: nowrap; }
+  #out-single .oval.long { font-size: 29px; }
+
+  #out-rust { display: none; gap: 12px; }
+  .rcard { flex: 1; background: #0c0a0f; border: 3px solid #3c344a; border-radius: 6px; padding: 10px 14px; opacity: 0; transform: translateY(10px); }
+  .rcard.dbg { border-color: var(--amber); }
+  .rcard.rel { border-color: var(--red); background: #260d12; }
+  .rcard .rlbl { font-family: "Franklin", sans-serif; font-size: 19px; font-weight: 800; letter-spacing: 0.5px; color: #c7bfd6; margin-bottom: 4px; }
+  .rcard.dbg .rlbl { color: var(--amber); }
+  .rcard.rel .rlbl { color: var(--red-light); }
+  .rcard .rval { font-family: var(--mono); font-weight: 700; font-size: 23px; color: #fff; line-height: 29px; }
+  .rcard.rel .rval { font-size: 46px; line-height: 50px; color: var(--yellow); }
+
+  /* Decorative bottom brand strip in non-essential mobile safe zone. */
+  #footer { position: absolute; left: 32px; width: 912px; top: 1676px; padding: 14px 22px;
+            background: rgba(0, 0, 0, .62); border: 2px solid rgba(250, 212, 28, .35); border-radius: 10px;
+            display: flex; justify-content: space-between; align-items: center; }
+  #footer .f-brand { font-weight: 900; font-size: 24px; letter-spacing: 3px; color: var(--yellow); }
+  #footer .f-tag { font-family: var(--mono); font-weight: 700; font-size: 20px; color: rgba(247, 240, 219, .84); }
+
+  #flash { background: #fff; opacity: 0; pointer-events: none; }
+
+  /* Verdict stamp centered on chalkboard between Barry & Sharon, clear of captions & code. */
+  #stamp { position: absolute; left: 522px; top: 404px; font-weight: 900; font-size: 62px; padding: 8px 28px 10px; background: #000;
+           border: 8px solid; white-space: nowrap; transform-origin: 50% 50%; opacity: 0; letter-spacing: 1px; z-index: 20; }
+  #stamp.bad { color: #ff6b61; border-color: var(--red); }
+  #stamp.ok { color: var(--green); border-color: var(--green); }
+
+  #freeze { background: radial-gradient(circle at 38% 36%, transparent 38%, rgba(0, 0, 0, .58)); opacity: 0; pointer-events: none; }
+
+  /* Generic Dunder Quest End Card + Like & Subscribe CTA. */
+  #end { background: #0b0a0d; opacity: 0; pointer-events: none; z-index: 30; }
+  #end img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .28; }
+  #end .wash { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,10,13,.88) 0%, rgba(11,10,13,.64) 48%, rgba(11,10,13,.96) 100%); }
+  #end .eyebrow { position: absolute; left: 40px; right: 40px; top: 310px; text-align: center; font-weight: 800; font-size: 32px; letter-spacing: 6px; color: var(--pool); }
+  #end .name { position: absolute; left: 32px; right: 32px; top: 374px; text-align: center; font-weight: 900; font-size: 132px; line-height: 124px;
+               color: var(--yellow); text-shadow: 0 10px 0 #000; letter-spacing: -1px; }
+  #end .tag { position: absolute; left: 60px; right: 60px; top: 654px; text-align: center; font-weight: 700; font-size: 44px; line-height: 54px; color: var(--paper); }
+  #end .cta-row { position: absolute; left: 80px; right: 80px; top: 822px; display: flex; justify-content: center; gap: 28px; }
+  #end .cta-btn { display: inline-flex; align-items: center; gap: 16px; padding: 24px 40px; border-radius: 18px; border: 5px solid #000;
+                  font-weight: 900; font-size: 40px; letter-spacing: 2px; box-shadow: 0 10px 0 rgba(0,0,0,.65); }
+  #end .cta-like { background: var(--yellow); color: #000; }
+  #end .cta-sub { background: var(--red); color: #fff; }
+  #end .cta-btn svg { width: 42px; height: 42px; flex-shrink: 0; }
+  #end .url { position: absolute; left: 100px; right: 100px; top: 1000px; text-align: center; padding: 26px 28px;
+              background: #14111a; color: var(--yellow); border: 5px solid var(--yellow); border-radius: 14px;
+              font-family: var(--mono); font-weight: 700; font-size: 56px; box-shadow: 0 12px 0 rgba(0,0,0,.7); }
+  #end .sub { position: absolute; left: 60px; right: 60px; top: 1152px; text-align: center; font-weight: 700; font-size: 32px; line-height: 44px; color: #d7cfdf; }
+</style>
+</head>
+<body>
+  <div id="ambient">
+    <img id="amb-studio" class="amb-img" src="art/amb_studio.jpg">
+    <img id="amb-podium" class="amb-img" src="art/amb_podium.jpg">
+    <img id="amb-boom" class="amb-img" src="art/amb_boom.jpg">
+    <div id="amb-wash"></div>
+  </div>
+
+  <div id="hook">
+    <div class="small"></div>
+    <div class="big"></div>
+    <div class="rest"></div>
+  </div>
+
+  <div id="strip">
+    <div id="world">
+      <img id="bg">
+      <div id="a-barry" class="actor"></div>
+      <div id="a-sharon" class="actor"></div>
+    </div>
+
+    <div id="cut-podium" class="cut">
+      <img src="art/cut_chaos_podium.jpg">
+      <div class="badge">JS .sort() PODIUM</div>
+    </div>
+    <div id="cut-boom" class="cut">
+      <img src="art/cut_odometer_boom.jpg">
+      <div class="alarm"></div>
+      <div class="badge">RUST --RELEASE: 255 + 1 = 0</div>
+    </div>
+
+    <div id="closeup"></div>
+    <div id="scrim"></div>
+    <div id="subs">
+      <div id="sub-who" class="barry">BARRY</div>
+      <div id="sub-words"></div>
+    </div>
+  </div>
+
+  <div id="board">
+    <div class="trow" id="row-S"><div class="tlabel S">S</div><div class="tslot" id="slot-S"><div class="s-mystery" id="s-mystery">?  WHO MAKES S-TIER?</div><div class="s-empty" id="s-empty">EMPTY — NO LANGUAGE IS SAFE</div></div></div>
+    <div class="trow" id="row-A"><div class="tlabel A">A</div><div class="tslot" id="slot-A"></div></div>
+    <div class="trow" id="row-B"><div class="tlabel B">B</div><div class="tslot" id="slot-B"></div></div>
+    <div class="trow" id="row-C"><div class="tlabel C">C</div><div class="tslot" id="slot-C"></div></div>
+    <div class="trow" id="row-D"><div class="tlabel D">D</div><div class="tslot" id="slot-D"></div></div>
+    <div class="trow" id="row-F"><div class="tlabel F">F</div><div class="tslot" id="slot-F"></div></div>
+  </div>
+
+  <div id="proof">
+    <div class="head">
+      <span id="proof-title">VERIFIED RUNTIME PROOF</span>
+      <span id="proof-rt">5 REAL TOOLS</span>
+    </div>
+    <div id="proof-idle">
+      <div class="big-q">S-TIER TO F-TIER</div>
+      <div class="sub-q">Every bug run live in node, bash, sqlite3, python3 &amp; rustc</div>
+    </div>
+    <div id="proof-body">
+      <div id="code-box"></div>
+      <div id="out-single">
+        <span class="olbl">OUTPUT</span>
+        <span class="oval" id="out-val"></span>
+      </div>
+      <div id="out-rust">
+        <div class="rcard dbg" id="r-dbg">
+          <div class="rlbl">rustc (debug)</div>
+          <div class="rval" id="r-dbg-val"></div>
+        </div>
+        <div class="rcard rel" id="r-rel">
+          <div class="rlbl">rustc -O (--release)</div>
+          <div class="rval" id="r-rel-val"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer">
+    <span class="f-brand">DUNDER QUEST</span>
+    <span class="f-tag">dunderquest.com</span>
+  </div>
+
+  <div id="stamp"></div>
+  <div id="flash" class="layer"></div>
+  <div id="freeze" class="layer"></div>
+
+  <div id="end" class="layer">
+    <img>
+    <div class="wash"></div>
+    <div class="eyebrow"></div>
+    <div class="name"></div>
+    <div class="tag"></div>
+    <div class="cta-row">
+      <div class="cta-btn cta-like">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21h4V9H2v12zm20-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L13.17 1 7.59 6.59C7.22 6.95 7 7.45 7 8v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-1z"/></svg>
+        <span>LIKE</span>
+      </div>
+      <div class="cta-btn cta-sub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+        <span>SUBSCRIBE</span>
+      </div>
+    </div>
+    <div class="url"></div>
+    <div class="sub"></div>
+  </div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = (x) => { x = clamp(x); return 1 - (1 - x) ** 3; };
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const LOOP = 0.4;
+const FLOOR = 446;
+
+let TL, SHORT, LANGS;
+const TILE_ELS = {};
+
+function makeTile(key, lang) {
+  const el = document.createElement("div");
+  el.className = "tile";
+  el.id = "tile-" + key;
+  el.innerHTML = `<span class="pill" style="background:${lang.color};color:${lang.ink}">${esc(lang.badge)}</span>`
+               + `<span class="roast" id="roast-${key}">${esc(lang.roast)}</span>`
+               + `<span class="tag" id="tag-${key}">DEMOTED!</span>`;
+  return el;
+}
+
+function highlightCode(key, lines) {
+  return lines.map((line) => {
+    let s = esc(line);
+    if (key === "js") {
+      s = s.replace(/\b(\d+)\b/g, '<span class="tok-num">$1</span>')
+           .replace(/\b(sort)\b/g, '<span class="tok-fn">$1</span>');
+    } else if (key === "bash") {
+      s = s.replace(/\b(\d+)\b/g, '<span class="tok-num">$1</span>');
+    } else if (key === "sql") {
+      s = s.replace(/\b(SELECT|NULL)\b/g, '<span class="tok-kw">$1</span>');
+    } else if (key === "py") {
+      const idx = s.indexOf("#");
+      let code = idx >= 0 ? s.slice(0, idx) : s;
+      let cm = idx >= 0 ? `<span class="tok-cm">${s.slice(idx)}</span>` : "";
+      code = code.replace(/(&quot;[^&]*&quot;|"[^"]*")/g, '<span class="tok-str">$1</span>')
+                 .replace(/\b(def|return)\b/g, '<span class="tok-kw">$1</span>')
+                 .replace(/\b(add|append)\b/g, '<span class="tok-fn">$1</span>');
+      s = code + cm;
+    } else if (key === "rust") {
+      s = s.replace(/("[^"]*")/g, '<span class="tok-str">$1</span>')
+           .replace(/\b(let|mut|u8)\b/g, '<span class="tok-kw">$1</span>')
+           .replace(/\b(black_box|println!)\b/g, '<span class="tok-fn">$1</span>')
+           .replace(/\b(255|1)\b/g, '<span class="tok-num">$1</span>');
+    }
+    return s;
+  }).join("\n");
+}
+
+const up = (p) => "../../../../" + p;
+
+function setup(timeline) {
+  TL = timeline;
+  SHORT = timeline.short;
+  LANGS = SHORT.languages;
+
+  $("bg").src = up(SHORT.background);
+  $("end").querySelector("img").src = up(SHORT.endBackground);
+  $("a-barry").style.backgroundImage = `url("${up(SHORT.cast.barry.sprite)}")`;
+  $("a-sharon").style.backgroundImage = `url("${up(SHORT.cast.sharon.sprite)}")`;
+  $("closeup").style.backgroundImage = `url("${up(SHORT.cast.barry.face)}")`;
+
+  $("hook").querySelector(".small").textContent = SHORT.hook.small;
+  $("hook").querySelector(".big").innerHTML = SHORT.hook.big.map(esc).join("<br>");
+  $("hook").querySelector(".rest").textContent = SHORT.hook.rest;
+
+  $("end").querySelector(".eyebrow").textContent = SHORT.endCard.eyebrow;
+  $("end").querySelector(".name").innerHTML = SHORT.endCard.name.map(esc).join("<br>");
+  $("end").querySelector(".tag").textContent = SHORT.tagline;
+  $("end").querySelector(".url").textContent = SHORT.url;
+  $("end").querySelector(".sub").textContent = SHORT.endCard.sub;
+
+  for (const [k, lang] of Object.entries(LANGS)) {
+    TILE_ELS[k] = makeTile(k, lang);
+  }
+}
+
+function stateAt(at) {
+  const s = {
+    activeLang: null,
+    activeAt: 0,
+    revealed: {},
+    rustDbgAt: null,
+    rustRelAt: null,
+    placed: {},      // lang -> { tier, at, demoted }
+    cutaway: "none",
+    cutawayAt: 0,
+    freezeAt: null,
+    flashAt: null,
+    lastTier: null,
+    lastTierAt: -10,
+  };
+  for (const a of TL.actions) {
+    if (a.t > at) break;
+    if (a.kind === "show") { s.activeLang = a.lang; s.activeAt = a.t; }
+    else if (a.kind === "reveal") { s.revealed[a.lang] = a.t; }
+    else if (a.kind === "rustDebug") { s.rustDbgAt = a.t; }
+    else if (a.kind === "rustRelease") { s.rustRelAt = a.t; s.flashAt = a.t; }
+    else if (a.kind === "place") {
+      s.placed[a.lang] = { tier: a.tier, at: a.t, demoted: false };
+      s.lastTier = a.tier;
+      s.lastTierAt = a.t;
+    }
+    else if (a.kind === "demote") {
+      s.placed[a.lang] = { tier: a.tier, at: a.t, demoted: true };
+      s.lastTier = a.tier;
+      s.lastTierAt = a.t;
+      s.flashAt = a.t;
+    }
+    else if (a.kind === "cutaway") { s.cutaway = a.scene; s.cutawayAt = a.t; }
+    else if (a.kind === "freeze") { s.freezeAt = a.t; }
+  }
+  return s;
+}
+
+function placeActor(who, x, frame, facing) {
+  const el = $("a-" + who);
+  el.style.left = x - 73 + "px";
+  el.style.top = FLOOR - 292 + "px";
+  el.style.backgroundPosition = `${-frame * 146}px 0`;
+  el.style.transform = facing < 0 ? "scaleX(-1)" : "none";
+}
+
+function drawBoard(s, at) {
+  const tiers = ["S", "A", "B", "C", "D", "F"];
+  for (const tier of tiers) {
+    const row = $("row-" + tier);
+    const isHot = s.lastTier === tier && at - s.lastTierAt < 1.3;
+    row.classList.toggle("hot", isHot);
+    row.classList.remove("empty-alert");
+  }
+
+  // Place each language tile in its current tier slot (or detach if not placed yet).
+  for (const [k, el] of Object.entries(TILE_ELS)) {
+    const p = s.placed[k];
+    if (!p) {
+      el.classList.remove("on");
+      if (el.parentElement) el.parentElement.removeChild(el);
+      continue;
+    }
+    const slot = $("slot-" + p.tier);
+    if (el.parentElement !== slot) slot.appendChild(el);
+    el.classList.add("on");
+    const dt = clamp((at - p.at) / 0.16);
+    const sc = 1.24 - 0.24 * ease(dt);
+    el.style.transform = `scale(${sc})`;
+    $("tag-" + k).classList.toggle("on", !!p.demoted);
+    if (k === "rust") {
+      $("roast-rust").textContent = p.demoted ? LANGS.rust.roast : "Memory safe · Zero footguns";
+    }
+  }
+
+  const rustDemoted = !!(s.placed.rust && s.placed.rust.demoted);
+  const sHasAny = Object.values(s.placed).some((p) => p.tier === "S");
+  const sMystery = $("s-mystery");
+  const sEmpty = $("s-empty");
+
+  if (sHasAny) {
+    sMystery.style.display = "none";
+    sEmpty.style.display = "none";
+  } else if (rustDemoted) {
+    sMystery.style.display = "none";
+    sEmpty.style.display = "inline-block";
+    $("row-S").classList.add("empty-alert");
+    const pulse = 0.8 + 0.2 * Math.sin((at - s.placed.rust.at) * 10);
+    sEmpty.style.opacity = pulse;
+  } else {
+    sMystery.style.display = "inline-block";
+    sEmpty.style.display = "none";
+    sMystery.style.opacity = 0.72 + 0.28 * Math.sin(at * 5);
+  }
+}
+
+function drawProof(s, at) {
+  const key = s.activeLang;
+  if (!key) {
+    $("proof-title").textContent = "VERIFIED RUNTIME PROOF";
+    $("proof-rt").textContent = "5 REAL TOOLS";
+    $("proof-idle").style.display = "flex";
+    $("proof-body").style.display = "none";
+    return;
+  }
+  const lang = LANGS[key];
+  $("proof-title").textContent = `${lang.name.toUpperCase()} FOOTGUN`;
+  $("proof-rt").textContent = lang.runtime;
+  $("proof-idle").style.display = "none";
+  $("proof-body").style.display = "flex";
+
+  const codeBox = $("code-box");
+  codeBox.className = lang.code.length >= 3 ? "compact" : "";
+  codeBox.innerHTML = `<div>${highlightCode(key, lang.code)}</div>`;
+
+  if (key === "rust") {
+    $("out-single").style.display = "none";
+    $("out-rust").style.display = "flex";
+    const dk = s.rustDbgAt !== null ? ease((at - s.rustDbgAt) / 0.22) : 0;
+    const rk = s.rustRelAt !== null ? ease((at - s.rustRelAt) / 0.22) : 0;
+    $("r-dbg-val").textContent = lang.debugOut;
+    $("r-rel-val").textContent = lang.releaseOut;
+    $("r-dbg").style.opacity = dk;
+    $("r-dbg").style.transform = `translateY(${(1 - dk) * 10}px)`;
+    $("r-rel").style.opacity = rk;
+    $("r-rel").style.transform = `translateY(${(1 - rk) * 10}px)`;
+  } else {
+    $("out-rust").style.display = "none";
+    $("out-single").style.display = "flex";
+    const rk = s.revealed[key] !== undefined ? ease((at - s.revealed[key]) / 0.22) : 0;
+    const ov = $("out-val");
+    ov.textContent = lang.output;
+    ov.className = lang.output.length > 18 ? "oval long" : "oval";
+    $("out-single").style.opacity = rk;
+    $("out-single").style.transform = `translateY(${(1 - rk) * 10}px)`;
+  }
+}
+
+function drawStrip(s, at, beat, talking) {
+  const frozen = s.freezeAt !== null && at >= s.freezeAt;
+  const t = frozen ? s.freezeAt : at;
+  const speaker = beat ? beat.who : null;
+  const mood = beat ? (SHORT.beats[TL.beats.indexOf(beat)].mood || "talk") : "talk";
+  const flap = Math.floor(t * 6) % 2 === 0;
+
+  let bfr = 0;
+  if (frozen || (speaker === "barry" && mood === "squint")) bfr = 4;
+  else if (speaker === "barry" && talking) bfr = mood === "yell" ? (flap ? 5 : 3) : (flap ? 3 : 0);
+  else if (s.placed.rust && s.placed.rust.demoted && t - s.placed.rust.at < 1.2) bfr = 5;
+  placeActor("barry", 268, bfr, 1);
+
+  let sfr = 0;
+  if (speaker === "sharon" && talking) sfr = mood === "yell" ? (flap ? 5 : 3) : (flap ? 3 : 0);
+  placeActor("sharon", 748, sfr, -1);
+
+  const podOn = s.cutaway === "podium";
+  const podK = podOn ? ease((at - s.cutawayAt) / 0.18) : 0;
+  $("cut-podium").style.opacity = podK;
+  $("amb-podium").style.opacity = podK;
+  if (podOn) {
+    $("cut-podium").querySelector("img").style.transform = `scale(${1 + 0.08 * clamp((at - s.cutawayAt) / 3.5)})`;
+  }
+
+  const boomOn = s.cutaway === "boom";
+  const boomK = boomOn ? ease((at - s.cutawayAt) / 0.18) : 0;
+  $("cut-boom").style.opacity = boomK;
+  $("amb-boom").style.opacity = boomK;
+  if (boomOn) {
+    $("cut-boom").querySelector("img").style.transform = `scale(${1 + 0.09 * clamp((at - s.cutawayAt) / 4.5)})`;
+    $("cut-boom").querySelector(".alarm").style.opacity = 0.45 + 0.55 * Math.sin((at - s.cutawayAt) * 14);
+  }
+
+  const fz = s.freezeAt !== null && at >= s.freezeAt ? ease((at - s.freezeAt) / 0.18) : 0;
+  $("world").style.transform = `scale(${1 + 0.14 * fz})`;
+  const cu = $("closeup");
+  cu.style.opacity = fz;
+  cu.style.backgroundPosition = `${-2 * 280}px 0`;
+  cu.style.transform = `translateX(${(1 - fz) * -50}px)`;
+}
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+  const s = stateAt(at);
+
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= at) beat = b;
+  let sentence = beat.sentences[0];
+  for (const x of beat.sentences) if (x.start <= at) sentence = x;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  const talking = at >= beat.start && at < beat.end;
+  const frozen = s.freezeAt !== null && at >= s.freezeAt;
+
+  drawStrip(s, at, beat, talking && !frozen);
+  drawBoard(s, at);
+  drawProof(s, at);
+
+  const endA = TL.actions.find((a) => a.kind === "end");
+  const isEnd = !!(endA && t >= endA.t && !looping);
+  const whoEl = $("sub-who");
+  whoEl.textContent = beat.who === "barry" ? "BARRY" : "SHARON";
+  whoEl.className = beat.who;
+  $("sub-words").innerHTML = sentence.words.map((w, i) =>
+    `<span class="w ${i >= said ? "later" : (i === said - 1 && at < sentence.end ? "now" : "")}">${esc(w.text)}</span>`).join(" ");
+  $("subs").style.opacity = isEnd ? 0 : 1;
+  $("scrim").style.opacity = isEnd ? 0 : 1;
+
+  $("flash").style.opacity = s.flashAt !== null ? 0.32 * (1 - clamp((at - s.flashAt) / 0.22)) : 0;
+
+  const st = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= at && at - a.t < 1.35) stamp = a;
+  if (stamp && !isEnd) {
+    const p = at - stamp.t;
+    const sc = p < 0.1 ? 1.8 - 0.8 * (p / 0.1) : 1;
+    st.textContent = (stamp.ok ? "✓ " : "✗ ") + stamp.text;
+    st.className = stamp.ok ? "ok" : "bad";
+    st.style.opacity = p > 1.1 ? 1 - (p - 1.1) / 0.25 : 1;
+    st.style.transform = `translate(-50%, -50%) rotate(${stamp.ok ? -4 : 4}deg) scale(${sc})`;
+  } else st.style.opacity = 0;
+
+  $("freeze").style.opacity = frozen ? 1 : 0;
+
+  let e = endA && t >= endA.t ? ease((t - endA.t) / 0.3) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  if (endA && t >= endA.t && !looping) {
+    const pop = ease((t - endA.t - 0.15) / 0.28);
+    $("end").querySelector(".cta-row").style.transform = `scale(${0.86 + 0.14 * pop})`;
+  }
+
+  // Guard against code or output overflow.
+  if (e < 0.5 && s.activeLang) {
+    const cb = $("code-box");
+    if (cb.scrollWidth > cb.clientWidth + 2) {
+      throw new Error(`Code overflow at t=${at.toFixed(2)} for ${s.activeLang}`);
+    }
+  }
+
+  // Return real DOM truth checks for render.ts stamp validation.
+  const jsSortedBad = !(s.placed.js && s.placed.js.tier === "F" && $("out-val").textContent === "[1, 10, 2]");
+  const bashFailed = !(s.placed.bash && s.placed.bash.tier === "D" && $("out-val").textContent === "bash: x: command not found");
+  const sqlNull = !(s.placed.sql && s.placed.sql.tier === "C" && $("out-val").textContent === "NULL");
+  const pyMutated = !(s.placed.py && s.placed.py.tier === "B" && $("out-val").textContent === "['a']  ->  ['a', 'b']");
+  const rustPlacedS = !!(s.placed.rust && s.placed.rust.tier === "S");
+  const rustWrapsZero = !(s.placed.rust && s.placed.rust.tier === "A" && !Object.values(s.placed).some((p) => p.tier === "S") && $("r-rel-val").textContent === "0");
+
+  return { jsSortedBad, bashFailed, sqlNull, pyMutated, rustPlacedS, rustWrapsZero };
+}
+</script>
+</body>
+</html>
