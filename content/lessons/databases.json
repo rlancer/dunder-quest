@@ -1,6 +1,6 @@
 {
   "topic": "databases",
-  "intro": "Follow a ticket from the box office to a data lake. Write SQL, analyze Parquet files with DuckDB and see how a booking survives a lost reply.",
+  "intro": "Investigate five cases with Lieutenant Colonna and Doris in Records. Practice the same techniques on ticket sales, from matching names to tracking a lost reply.",
   "specNote": "Tested with DuckDB 2.0.1. Run the cards in order in a fresh session for each lesson. The SQL playground uses SQLite. For Parquet, use an empty writable folder. Local tables stand in for separate machines.",
   "lessons": [
     {
@@ -86,9 +86,9 @@
         }
       ],
       "video": {
-        "slug": "databases-sql-basics",
+        "slug": "databases-case-sql-basics",
         "start": "0:00",
-        "label": "Tables, rows and keys"
+        "label": "The folded receipt"
       }
     },
     {
@@ -178,9 +178,9 @@
         }
       ],
       "video": {
-        "slug": "databases-sql-basics",
-        "start": "1:01",
-        "label": "SQL joins and sales totals"
+        "slug": "databases-case-sql-basics",
+        "start": "0:53",
+        "label": "Join the badge to the guest"
       }
     },
     {
@@ -270,9 +270,9 @@
         }
       ],
       "video": {
-        "slug": "databases-oltp-vs-olap",
+        "slug": "databases-case-oltp-vs-olap",
         "start": "0:00",
-        "label": "OLTP at the window"
+        "label": "Two receipts for one hour"
       }
     },
     {
@@ -362,9 +362,9 @@
         }
       ],
       "video": {
-        "slug": "databases-oltp-vs-olap",
-        "start": "1:03",
-        "label": "Transactions"
+        "slug": "databases-case-oltp-vs-olap",
+        "start": "2:04",
+        "label": "Commit or roll back"
       }
     },
     {
@@ -449,9 +449,9 @@
         }
       ],
       "video": {
-        "slug": "databases-duckdb-parquet",
+        "slug": "databases-case-duckdb-parquet",
         "start": "0:00",
-        "label": "Indexes and scans"
+        "label": "The prediction"
       }
     },
     {
@@ -538,9 +538,9 @@
         }
       ],
       "video": {
-        "slug": "databases-duckdb-parquet",
-        "start": "0:52",
-        "label": "DuckDB and Parquet"
+        "slug": "databases-case-duckdb-parquet",
+        "start": "1:06",
+        "label": "Reading a Parquet file with DuckDB"
       }
     },
     {
@@ -630,9 +630,9 @@
         }
       ],
       "video": {
-        "slug": "databases-data-lakes",
+        "slug": "databases-case-data-lakes",
         "start": "0:00",
-        "label": "Data lake or warehouse?"
+        "label": "A data lake and a warehouse"
       }
     },
     {
@@ -720,9 +720,9 @@
         }
       ],
       "video": {
-        "slug": "databases-data-lakes",
-        "start": "1:17",
-        "label": "What the totals leave out"
+        "slug": "databases-case-data-lakes",
+        "start": "1:27",
+        "label": "What daily counts lose"
       }
     },
     {
@@ -811,9 +811,9 @@
         }
       ],
       "video": {
-        "slug": "databases-data-lakes",
-        "start": "1:34",
-        "label": "When a file changes shape"
+        "slug": "databases-case-data-lakes",
+        "start": "2:01",
+        "label": "Schema evolution and missing fees"
       }
     },
     {
@@ -898,9 +898,9 @@
         }
       ],
       "video": {
-        "slug": "databases-distributed",
+        "slug": "databases-case-distributed",
         "start": "0:00",
-        "label": "Replication lag"
+        "label": "Two copies of room 412"
       }
     },
     {
@@ -990,9 +990,9 @@
         }
       ],
       "video": {
-        "slug": "databases-distributed",
-        "start": "0:34",
-        "label": "Sharding and hot spots"
+        "slug": "databases-case-distributed",
+        "start": "1:06",
+        "label": "Sharding and the average trap"
       }
     },
     {
@@ -1077,9 +1077,9 @@
         }
       ],
       "video": {
-        "slug": "databases-distributed",
-        "start": "1:11",
-        "label": "The reply that never arrived"
+        "slug": "databases-case-distributed",
+        "start": "2:13",
+        "label": "Timeouts and safe retries"
       }
     }
   ]

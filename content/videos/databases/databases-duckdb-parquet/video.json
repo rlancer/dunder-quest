@@ -372,8 +372,8 @@
       "Lessons"
     ],
     "category": "27",
-    "video": "fv8DhdbpZeY",
-    "published": "2026-12-13",
+    "video": "",
+    "published": "",
     "description": "Inspect a real query plan, read Parquet directly in DuckDB and find out why two cities both claim first place.\n\nTry the examples and quick checks at https://dunderquest.com/learn/databases/\n\n0:00 Indexes and scans\n0:52 DuckDB and Parquet\n1:21 Two ways to win\n\nBox Office · Episode 3 of 5 · Dunder Quest"
   },
   "duration": "1 min 49 sec",

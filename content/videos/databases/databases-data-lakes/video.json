@@ -489,8 +489,8 @@
       "Lessons"
     ],
     "category": "27",
-    "video": "he51kIHdtPg",
-    "published": "2026-12-13",
+    "video": "",
+    "published": "",
     "description": "Organize a data lake, prune partitions in DuckDB and combine two generations of Parquet files without misreporting fees.\n\nTry the examples and quick checks at https://dunderquest.com/learn/databases/\n\n0:00 Data lake or warehouse?\n0:48 Open just one drawer\n1:17 What the totals leave out\n1:34 When a file changes shape\n\nBox Office · Episode 4 of 5 · Dunder Quest"
   },
   "duration": "2 min 16 sec",
