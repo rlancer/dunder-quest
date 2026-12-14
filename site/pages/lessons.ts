@@ -126,7 +126,7 @@ export function buildTopicLesson(
     <p class="kicker"><a href="${prefix}learn/${key}/">← Learn ${esc(TOPICS[key].name)}</a> · Lesson ${index + 1} of ${bank.lessons.length} · <span class="short-level short-level-${lesson.level}">${esc(LEVEL_LABELS[lesson.level])}</span></p>
     <h1 class="learn-head"><img src="${topicIcon(key, prefix)}" alt="" width="44" height="44">${esc(lesson.title)}</h1>
     <p class="lede">${esc(lesson.intro)}</p>
-    <p class="fine">${esc(bank.specNote)}</p>
+    <p class="fine">${esc(bank.specNote)}${key === "python" ? ` <a href="${prefix}learn/python/#try">Open the Python playground</a>` : ""}</p>
   </header>
 ${videoBlock}
   <section class="section" aria-labelledby="concepts-h">

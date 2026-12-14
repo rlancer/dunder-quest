@@ -1,0 +1,1060 @@
+{
+  "topic": "python",
+  "intro": "Follow a courier from the market to the castle. Start with a handful of coins, then build an order ledger that handles damaged slips and returns. Try each example in the Python playground and check your predictions as you go.",
+  "specNote": "Examples target CPython 3.14.2, the Python runtime in the playground.",
+  "lessons": [
+    {
+      "slug": "names-and-values",
+      "level": "beginner",
+      "title": "Names, numbers and text",
+      "summary": "Keep a coin balance and print a receipt.",
+      "intro": "You reach the market with seven coins. Give the balance a name so you can spend a few coins and see what’s left.",
+      "cards": [
+        {
+          "id": "balance",
+          "kicker": "Start here",
+          "title": "Give a value a name",
+          "lang": "Python",
+          "code": [
+            "coins = 7",
+            "print(coins)  # 7"
+          ],
+          "insight": "The equals sign assigns the value on the right to the name on the left. print shows the value that name holds."
+        },
+        {
+          "id": "spend",
+          "kicker": "One change",
+          "title": "Pay for a map",
+          "lang": "Python",
+          "code": [
+            "coins = 7",
+            "coins = coins - 2",
+            "print(coins)  # 5"
+          ],
+          "insight": "Python works out 7 minus 2 first. Then it binds coins to the result. Change the price to 3 and run it again."
+        },
+        {
+          "id": "receipt",
+          "kicker": "Try it",
+          "title": "Put the balance on a sign",
+          "lang": "Python",
+          "code": [
+            "coins = 5",
+            "print(f'Coins left: {coins}')  # Coins left: 5"
+          ],
+          "insight": "Quotes mark a string, a piece of text. The f before the opening quote tells Python to fill in the expression inside braces.",
+          "warning": "Without the f, the braces and the word coins appear on the sign."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "What balance does the trader see?",
+          "lang": "Python",
+          "code": [
+            "coins = 8",
+            "coins = coins - 3",
+            "print(coins + 1)"
+          ],
+          "options": [
+            "8",
+            "6",
+            "5"
+          ],
+          "answer": 1,
+          "hint": "Work from the top down. The last line adds a tip.",
+          "explanation": "The purchase leaves 5. The expression inside print adds 1 for display, leaving coins at 5."
+        },
+        {
+          "prompt": "What appears on the sign?",
+          "lang": "Python",
+          "code": [
+            "price = 4",
+            "print('price')"
+          ],
+          "options": [
+            "4",
+            "{price}",
+            "price"
+          ],
+          "answer": 2,
+          "hint": "Look at what the quotes surround.",
+          "explanation": "The quotes make price literal text. To show 4, use print(price)."
+        }
+      ]
+    },
+    {
+      "slug": "lists-and-slices",
+      "level": "beginner",
+      "title": "Lists, indexes and slices",
+      "summary": "Pick one stop or a stretch of road from an ordered route.",
+      "intro": "A courier needs the next stop, the destination and a list of stops along the way. One list can answer all three questions.",
+      "cards": [
+        {
+          "id": "first",
+          "kicker": "Start here",
+          "title": "Start counting at zero",
+          "lang": "Python",
+          "code": [
+            "route = ['mill', 'wood', 'keep']",
+            "print(route[0])  # mill"
+          ],
+          "insight": "Square brackets around the names make a list. After the list name, brackets select a position. Index 0 picks the first stop."
+        },
+        {
+          "id": "last",
+          "kicker": "One change",
+          "title": "Read from the end",
+          "lang": "Python",
+          "code": [
+            "route = ['mill', 'wood', 'keep']",
+            "print(route[-1])  # keep"
+          ],
+          "insight": "Negative indexes count back from the end. Try -2 for the stop before the keep."
+        },
+        {
+          "id": "slice",
+          "kicker": "Try it",
+          "title": "Cut out part of the route",
+          "lang": "Python",
+          "code": [
+            "route = ['mill', 'wood', 'keep']",
+            "print(route[1:3])  # ['wood', 'keep']"
+          ],
+          "insight": "A slice includes its start and stops just before its end. Here the copy contains positions 1 and 2.",
+          "warning": "A slice can stop beyond the end. Asking for route[3] directly raises IndexError."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Which stop comes just before the gate?",
+          "lang": "Python",
+          "code": [
+            "path = ['inn', 'ford', 'gate']",
+            "print(path[-2])"
+          ],
+          "options": [
+            "ford",
+            "inn",
+            "gate"
+          ],
+          "answer": 0,
+          "hint": "Start at -1 and walk back one more place.",
+          "explanation": "The gate is at -1, the ford at -2 and the inn at -3."
+        },
+        {
+          "prompt": "Which two fares appear?",
+          "lang": "Python",
+          "code": [
+            "fares = [2, 4, 6, 8]",
+            "print(fares[1:3])"
+          ],
+          "options": [
+            "[2, 4]",
+            "[4, 6, 8]",
+            "[4, 6]"
+          ],
+          "answer": 2,
+          "hint": "Mark the index where the slice stops.",
+          "explanation": "Position 1 holds 4 and position 2 holds 6. Position 3 is excluded."
+        }
+      ]
+    },
+    {
+      "slug": "conditions",
+      "level": "beginner",
+      "title": "Decisions with if and else",
+      "summary": "Use comparisons and truth values to decide who can cross a bridge.",
+      "intro": "The bridge costs three coins to cross. Decide what happens when a traveler has exactly enough, then add a second rule for opening hours.",
+      "cards": [
+        {
+          "id": "compare",
+          "kicker": "Start here",
+          "title": "Test the boundary",
+          "lang": "Python",
+          "code": [
+            "coins = 3",
+            "print(coins >= 3)  # True"
+          ],
+          "insight": "A comparison produces a Boolean value, either True or False. The equals part of >= includes a traveler with exactly three coins."
+        },
+        {
+          "id": "branch",
+          "kicker": "One change",
+          "title": "Choose a message",
+          "lang": "Python",
+          "code": [
+            "coins = 2",
+            "if coins >= 3:",
+            "    message = 'Cross'",
+            "else:",
+            "    message = 'Wait'",
+            "print(message)  # Wait"
+          ],
+          "insight": "The colon introduces a block. Indentation groups the lines for each branch. The final print lines up with if so it runs after either branch."
+        },
+        {
+          "id": "both",
+          "kicker": "Try it",
+          "title": "Require both conditions",
+          "lang": "Python",
+          "code": [
+            "coins = 5",
+            "open_now = False",
+            "print(coins >= 3 and open_now)  # False"
+          ],
+          "insight": "With two Boolean tests, and gives True only when both pass. Try changing open_now to True."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Can a traveler with exactly four coins pass this test?",
+          "lang": "Python",
+          "code": [
+            "coins = 4",
+            "print(coins > 4)"
+          ],
+          "options": [
+            "True",
+            "False",
+            "4"
+          ],
+          "answer": 1,
+          "hint": "Check whether the operator includes equality.",
+          "explanation": "Four equals four. The strict greater-than test fails, so the result is False."
+        },
+        {
+          "prompt": "What does the guard say?",
+          "lang": "Python",
+          "code": [
+            "ticket = True",
+            "closed = True",
+            "if ticket and not closed:",
+            "    reply = 'Go'",
+            "else:",
+            "    reply = 'Stay'",
+            "print(reply)"
+          ],
+          "options": [
+            "Stay",
+            "Go",
+            "True"
+          ],
+          "answer": 0,
+          "hint": "Evaluate not closed first.",
+          "explanation": "The bridge is closed, so not closed is False. The ticket alone cannot satisfy both tests."
+        }
+      ]
+    },
+    {
+      "slug": "loops-and-range",
+      "level": "intermediate",
+      "title": "Loops, range and running totals",
+      "summary": "Repeat a task once per item and keep a running total.",
+      "intro": "Three travelers have paid different fares. Walk through the payments once to count the day’s takings.",
+      "cards": [
+        {
+          "id": "items",
+          "kicker": "Start here",
+          "title": "Visit each payment",
+          "lang": "Python",
+          "code": [
+            "fares = [3, 1, 4]",
+            "for fare in fares:",
+            "    print(fare, end='!')  # 3!1!4!"
+          ],
+          "insight": "Each pass binds fare to the next value. The end argument puts an exclamation mark after each payment in place of the usual line break."
+        },
+        {
+          "id": "total",
+          "kicker": "One change",
+          "title": "Carry a total between passes",
+          "lang": "Python",
+          "code": [
+            "total = 0",
+            "for fare in [3, 1, 4]:",
+            "    total += fare",
+            "print(total)  # 8"
+          ],
+          "insight": "The shorthand total += fare adds the current fare to the running total. Trace the totals on paper, from 0 to 3 to 4 to 8.",
+          "warning": "Putting total = 0 inside the loop would erase earlier payments."
+        },
+        {
+          "id": "steps",
+          "kicker": "Try it",
+          "title": "Make numbered tickets",
+          "lang": "Python",
+          "code": [
+            "tickets = []",
+            "for number in range(1, 4):",
+            "    tickets.append(number)",
+            "print(tickets)  # [1, 2, 3]"
+          ],
+          "insight": "range stops before 4. Each call to append adds one number at the end of the list. Try range(4) and look for the extra ticket."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "How many bells ring?",
+          "lang": "Python",
+          "code": [
+            "rings = 0",
+            "for hour in range(2, 6):",
+            "    rings += 1",
+            "print(rings)"
+          ],
+          "options": [
+            "6",
+            "5",
+            "4"
+          ],
+          "answer": 2,
+          "hint": "List the hours before counting them.",
+          "explanation": "The hours are 2, 3, 4 and 5. Each contributes one ring."
+        },
+        {
+          "prompt": "What does this till report?",
+          "lang": "Python",
+          "code": [
+            "total = 0",
+            "for coin in [2, 5, 1]:",
+            "    total = coin",
+            "print(total)"
+          ],
+          "options": [
+            "8",
+            "1",
+            "0"
+          ],
+          "answer": 1,
+          "hint": "Watch for an assignment that replaces the previous value.",
+          "explanation": "Each pass overwrites total. Only the last coin survives. Use += to accumulate the payments."
+        }
+      ]
+    },
+    {
+      "slug": "dictionaries",
+      "level": "intermediate",
+      "title": "Dictionaries and missing keys",
+      "summary": "Look up a price by name and count repeated orders.",
+      "intro": "A shopkeeper keeps moving things between shelves. A dictionary lets you ask for the price of a torch even when you have no idea where it sits.",
+      "cards": [
+        {
+          "id": "lookup",
+          "kicker": "Start here",
+          "title": "Pair a key with a value",
+          "lang": "Python",
+          "code": [
+            "prices = {'rope': 2, 'torch': 5}",
+            "print(prices['torch'])  # 5"
+          ],
+          "insight": "Each colon pairs an item name with its price. A dictionary uses the key’s hash to narrow the search and equality to identify a match.",
+          "warning": "Keys must be hashable. Strings work here. A list as a key raises TypeError."
+        },
+        {
+          "id": "fallback",
+          "kicker": "One change",
+          "title": "Handle a missing price",
+          "lang": "Python",
+          "code": [
+            "prices = {'rope': 2}",
+            "print(prices.get('map', 'Ask'))  # Ask"
+          ],
+          "insight": "Direct lookup of a missing key raises KeyError. The get method can supply a fallback without adding the key."
+        },
+        {
+          "id": "tally",
+          "kicker": "Try it",
+          "title": "Count one order at a time",
+          "lang": "Python",
+          "code": [
+            "orders = {}",
+            "for item in ['map', 'rope', 'map']:",
+            "    orders[item] = orders.get(item, 0) + 1",
+            "print(orders['map'])  # 2"
+          ],
+          "insight": "On the first map order, get supplies zero. The assignment stores one, ready for the next visit. Add another map and predict the count."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "What price does a shopper see for water?",
+          "lang": "Python",
+          "code": [
+            "prices = {'water': 0}",
+            "print(prices.get('water', 3))"
+          ],
+          "options": [
+            "0",
+            "3",
+            "None"
+          ],
+          "answer": 0,
+          "hint": "Is the key missing or is its value zero?",
+          "explanation": "The key exists, so get returns the stored zero. Only a missing key triggers the fallback."
+        },
+        {
+          "prompt": "How many distinct goods are in the ledger?",
+          "lang": "Python",
+          "code": [
+            "goods = {'hat': 2}",
+            "goods['hat'] = 7",
+            "print(len(goods))"
+          ],
+          "options": [
+            "7",
+            "2",
+            "1"
+          ],
+          "answer": 2,
+          "hint": "len counts keys. Check the spelling of each one.",
+          "explanation": "Assigning a new value to the same key replaces the old price. The ledger still has one key."
+        }
+      ]
+    },
+    {
+      "slug": "functions-and-return",
+      "level": "intermediate",
+      "title": "Functions and return values",
+      "summary": "Turn a fare rule into a function you can call again.",
+      "intro": "A ferry charges two coins per passenger. Put the rule in one place so the ticket booth and the daily ledger can both use it.",
+      "cards": [
+        {
+          "id": "define",
+          "kicker": "Start here",
+          "title": "Name the calculation",
+          "lang": "Python",
+          "code": [
+            "def fare(riders):",
+            "    return riders * 2",
+            "",
+            "print(fare(3))  # 6"
+          ],
+          "insight": "def creates a function. Calling fare(3) gives its local parameter riders the value 3. The star multiplies, and return sends the result back to the caller."
+        },
+        {
+          "id": "reuse",
+          "kicker": "One change",
+          "title": "Combine two crossings",
+          "lang": "Python",
+          "code": [
+            "def fare(riders):",
+            "    return riders * 2",
+            "",
+            "total = fare(3) + fare(1)",
+            "print(total)  # 8"
+          ],
+          "insight": "The two calls have their own values for riders. Their results, 6 and 2, can take part in a larger calculation.",
+          "warning": "Printing a fare inside the function only displays it. A function that reaches the end without returning a value gives the caller None."
+        },
+        {
+          "id": "early",
+          "kicker": "Try it",
+          "title": "Let children ride free",
+          "lang": "Python",
+          "code": [
+            "def ticket(age):",
+            "    if age < 6:",
+            "        return 0",
+            "    return 2",
+            "",
+            "print(ticket(5))  # 0"
+          ],
+          "insight": "A return ends that call immediately. Try ticket(6) to follow the path that reaches the second return."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "What does the second crossing cost?",
+          "lang": "Python",
+          "code": [
+            "def fare(riders, rate=2):",
+            "    return riders * rate",
+            "",
+            "print(fare(3, 4))"
+          ],
+          "options": [
+            "6",
+            "12",
+            "8"
+          ],
+          "answer": 1,
+          "hint": "A default fills in only an omitted argument.",
+          "explanation": "The caller supplies 4 for rate. Three riders at four coins each cost 12."
+        },
+        {
+          "prompt": "What value reaches print?",
+          "lang": "Python",
+          "code": [
+            "def double(n):",
+            "    result = n * 2",
+            "",
+            "print(double(4))"
+          ],
+          "options": [
+            "8",
+            "4",
+            "None"
+          ],
+          "answer": 2,
+          "hint": "Find the line that sends result back to the caller.",
+          "explanation": "The local calculation produces 8, but execution falls off the end. Add return result to send back 8."
+        }
+      ]
+    },
+    {
+      "slug": "comprehensions",
+      "level": "intermediate",
+      "title": "Comprehensions for lists and dictionaries",
+      "summary": "Build a new collection by transforming and filtering items.",
+      "intro": "The market closes soon. Make half-price labels for selected goods while keeping the original prices intact.",
+      "cards": [
+        {
+          "id": "map",
+          "kicker": "Start here",
+          "title": "Calculate each discount",
+          "lang": "Python",
+          "code": [
+            "prices = [4, 8, 10]",
+            "sale = [p // 2 for p in prices]",
+            "print(sale)  # [2, 4, 5]"
+          ],
+          "insight": "Read the for clause first. For each price p, the expression on the left contributes one result. The // operator rounds the quotient down to a whole number for these integers."
+        },
+        {
+          "id": "filter",
+          "kicker": "One change",
+          "title": "Select the expensive goods",
+          "lang": "Python",
+          "code": [
+            "prices = [4, 8, 10]",
+            "sale = [p // 2 for p in prices if p >= 8]",
+            "print(sale)  # [4, 5]"
+          ],
+          "insight": "The trailing if tests the original price before Python computes the discount. Four drops out and eight qualifies."
+        },
+        {
+          "id": "labels",
+          "kicker": "Try it",
+          "title": "Keep names on the labels",
+          "lang": "Python",
+          "code": [
+            "prices = {'hat': 4, 'cloak': 8}",
+            "sale = {k: p // 2 for k, p in prices.items()}",
+            "print(sale['cloak'])  # 4"
+          ],
+          "insight": "items() yields pairs. The loop unpacks each into a name and price. The colon in braces builds a new dictionary. Try printing prices to check the old labels."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Which numbers make the new list?",
+          "lang": "Python",
+          "code": [
+            "print([n * 2 for n in [1, 2, 3] if n > 1])"
+          ],
+          "options": [
+            "[2, 4, 6]",
+            "[4, 6]",
+            "[2, 3]"
+          ],
+          "answer": 1,
+          "hint": "Test each input before doubling it.",
+          "explanation": "Only 2 and 3 pass the test. Doubling them gives 4 and 6."
+        },
+        {
+          "prompt": "What price stays on the original tag?",
+          "lang": "Python",
+          "code": [
+            "tags = {'cup': 7}",
+            "sale = {k: v // 2 for k, v in tags.items()}",
+            "print(tags['cup'])"
+          ],
+          "options": [
+            "7",
+            "3",
+            "3.5"
+          ],
+          "answer": 0,
+          "hint": "Read the name in the final lookup.",
+          "explanation": "The new dictionary holds 3 for the cup. The lookup reads tags, where the price is still 7."
+        }
+      ]
+    },
+    {
+      "slug": "exceptions",
+      "level": "intermediate",
+      "title": "Handling bad input with exceptions",
+      "summary": "Convert text to numbers and recover from a specific failure.",
+      "intro": "A clerk sends the day’s orders as text. One smudged entry should send that slip back for review while the other orders go through.",
+      "cards": [
+        {
+          "id": "convert",
+          "kicker": "Start here",
+          "title": "Turn digits into a number",
+          "lang": "Python",
+          "code": [
+            "text = '12'",
+            "print(int(text) + 1)  # 13"
+          ],
+          "insight": "int converts the string of digits to an integer. Now the addition works just like a count in the ledger."
+        },
+        {
+          "id": "catch",
+          "kicker": "One change",
+          "title": "Catch a conversion failure",
+          "lang": "Python",
+          "code": [
+            "try:",
+            "    count = int('twelve')",
+            "except ValueError:",
+            "    count = 'Review'",
+            "print(count)  # Review"
+          ],
+          "insight": "The conversion raises ValueError. Python leaves the try block and runs the matching handler. Keep the try block small so you know which operation failed."
+        },
+        {
+          "id": "skip",
+          "kicker": "Try it",
+          "title": "Skip just the bad slip",
+          "lang": "Python",
+          "code": [
+            "total = 0",
+            "for slip in ['2', '?', '5']:",
+            "    try:",
+            "        count = int(slip)",
+            "    except ValueError:",
+            "        continue",
+            "    total += count",
+            "print(total)  # 7"
+          ],
+          "insight": "continue jumps to the next slip, skipping the addition. Replace the question mark with a digit to see that order join the total.",
+          "warning": "Catching every exception could hide an unrelated mistake. Catch the failure you can handle."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Which branch handles this slip?",
+          "lang": "Python",
+          "code": [
+            "try:",
+            "    n = int('3.5')",
+            "except ValueError:",
+            "    n = 0",
+            "print(n)"
+          ],
+          "options": [
+            "3",
+            "3.5",
+            "0"
+          ],
+          "answer": 2,
+          "hint": "Check the format expected by int when given text.",
+          "explanation": "The decimal point makes this invalid integer text. ValueError sends control to the fallback."
+        },
+        {
+          "prompt": "What is the total after the damaged order?",
+          "lang": "Python",
+          "code": [
+            "total = 0",
+            "for text in ['4', 'x', '6']:",
+            "    try:",
+            "        total += int(text)",
+            "    except ValueError:",
+            "        break",
+            "print(total)"
+          ],
+          "options": [
+            "4",
+            "10",
+            "6"
+          ],
+          "answer": 0,
+          "hint": "Compare break with continue.",
+          "explanation": "break exits the loop at x. The first 4 stays in the total and the 6 is never read."
+        }
+      ]
+    },
+    {
+      "slug": "shared-lists",
+      "level": "advanced",
+      "title": "Shared lists and shallow copies",
+      "summary": "Predict which changes to a packing list will reach another traveler.",
+      "intro": "Two travelers start with the same packing list. When one adds a torch, the other sees it too. Trace which names lead to the same object.",
+      "cards": [
+        {
+          "id": "alias",
+          "kicker": "Start here",
+          "title": "Two names can share one list",
+          "lang": "Python",
+          "code": [
+            "kit = ['map']",
+            "spare = kit",
+            "spare.append('torch')",
+            "print(kit)  # ['map', 'torch']"
+          ],
+          "insight": "Assignment gives the existing list another name. Changing that list through either name makes the change visible through both."
+        },
+        {
+          "id": "copy",
+          "kicker": "One change",
+          "title": "Copy the outer list",
+          "lang": "Python",
+          "code": [
+            "kit = ['map']",
+            "spare = kit.copy()",
+            "spare.append('torch')",
+            "print(kit)  # ['map']"
+          ],
+          "insight": "copy creates a separate list holding the same items. Appending to spare changes only its own sequence of items."
+        },
+        {
+          "id": "nested",
+          "kicker": "Try it",
+          "title": "Look inside the bags",
+          "lang": "Python",
+          "code": [
+            "bags = [['map'], ['rope']]",
+            "spare = bags.copy()",
+            "spare[0].append('key')",
+            "print(bags[0])  # ['map', 'key']"
+          ],
+          "insight": "The outer lists still share their inner bags. Try spare = [bag.copy() for bag in bags] to copy each bag too.",
+          "warning": "A shallow copy goes just one level deep. Think about which level you plan to change."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Which version does the courier keep?",
+          "lang": "Python",
+          "code": [
+            "kit = ['map']",
+            "courier = kit",
+            "kit = ['rope']",
+            "print(courier)"
+          ],
+          "options": [
+            "['rope']",
+            "['map']",
+            "['map', 'rope']"
+          ],
+          "answer": 1,
+          "hint": "Did the last assignment change the first list itself?",
+          "explanation": "Reassigning kit points it at a new list. The courier still has the original list."
+        },
+        {
+          "prompt": "What happens if you replace an entire bag?",
+          "lang": "Python",
+          "code": [
+            "bags = [['map']]",
+            "spare = bags.copy()",
+            "spare[0] = ['key']",
+            "print(bags[0])"
+          ],
+          "options": [
+            "['map']",
+            "['key']",
+            "['map', 'key']"
+          ],
+          "answer": 0,
+          "hint": "Locate the list whose slot is being replaced.",
+          "explanation": "The assignment changes a slot in the new outer list. The original outer list still holds the map bag."
+        }
+      ]
+    },
+    {
+      "slug": "default-arguments",
+      "level": "advanced",
+      "title": "When default arguments remember",
+      "summary": "Give each call a fresh packing list while respecting a list the caller supplies.",
+      "intro": "A packing function works perfectly on its first call. On its second call a stranger’s map turns up in the bag. The timing of a default expression explains the mystery.",
+      "cards": [
+        {
+          "id": "shared",
+          "kicker": "Start here",
+          "title": "Reproduce the extra map",
+          "lang": "Python",
+          "code": [
+            "def pack(item, bag=[]):",
+            "    bag.append(item)",
+            "    return bag",
+            "",
+            "pack('map')",
+            "print(pack('key'))  # ['map', 'key']"
+          ],
+          "insight": "Python evaluates the default list when it executes def. Both calls omit bag, so both append to the same object."
+        },
+        {
+          "id": "fresh",
+          "kicker": "One change",
+          "title": "Allocate inside the call",
+          "lang": "Python",
+          "code": [
+            "def pack(item, bag=None):",
+            "    if bag is None:",
+            "        bag = []",
+            "    bag.append(item)",
+            "    return bag",
+            "",
+            "pack('map')",
+            "print(pack('key'))  # ['key']"
+          ],
+          "insight": "None marks an omitted bag here. The body creates a fresh list each time it sees that marker. The is test checks identity."
+        },
+        {
+          "id": "empty",
+          "kicker": "Try it",
+          "title": "Respect an empty bag",
+          "lang": "Python",
+          "code": [
+            "def pack(item, bag=None):",
+            "    if bag is None:",
+            "        bag = []",
+            "    bag.append(item)",
+            "    return bag",
+            "",
+            "mine = []",
+            "pack('rope', mine)",
+            "print(mine)  # ['rope']"
+          ],
+          "insight": "The caller’s empty list is a real bag. Change the test to if not bag and watch what happens to mine.",
+          "warning": "An empty list counts as false in a condition. A truth test would replace it and leave the caller’s list empty."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Which toll applies when the rate changes?",
+          "lang": "Python",
+          "code": [
+            "rate = 2",
+            "def toll(coins=rate):",
+            "    return coins",
+            "",
+            "rate = 5",
+            "print(toll())"
+          ],
+          "options": [
+            "5",
+            "None",
+            "2"
+          ],
+          "answer": 2,
+          "hint": "When did Python evaluate the default expression?",
+          "explanation": "The value of rate was 2 when def ran. Reassigning rate leaves that default in place."
+        },
+        {
+          "prompt": "How many stamps are on the default card?",
+          "lang": "Python",
+          "code": [
+            "def stamp(card=[]):",
+            "    card.append('x')",
+            "    return len(card)",
+            "",
+            "stamp()",
+            "stamp([])",
+            "print(stamp())"
+          ],
+          "options": [
+            "2",
+            "3",
+            "1"
+          ],
+          "answer": 0,
+          "hint": "Group the calls by which list they use.",
+          "explanation": "The first and third calls share the default. The middle call stamps a separate list."
+        }
+      ]
+    },
+    {
+      "slug": "generators",
+      "level": "advanced",
+      "title": "Generators and one-pass iteration",
+      "summary": "Pause a calculation with yield and resume it when the next value is needed.",
+      "intro": "A lookout sends one report at a time. A generator lets the reader decide when to ask for more, even if the full patrol would take hours.",
+      "cards": [
+        {
+          "id": "pause",
+          "kicker": "Start here",
+          "title": "Ask for one report",
+          "lang": "Python",
+          "code": [
+            "def patrol():",
+            "    yield 'ford'",
+            "    yield 'mill'",
+            "",
+            "reports = patrol()",
+            "print(next(reports))  # ford"
+          ],
+          "insight": "Calling the generator function creates an iterator. The first next starts its body. At yield it hands back one value and pauses."
+        },
+        {
+          "id": "resume",
+          "kicker": "One change",
+          "title": "Resume after the last yield",
+          "lang": "Python",
+          "code": [
+            "def patrol():",
+            "    for stop in ['ford', 'mill', 'gate']:",
+            "        yield stop",
+            "",
+            "reports = patrol()",
+            "next(reports)",
+            "print(list(reports))  # ['mill', 'gate']"
+          ],
+          "insight": "The first request consumes the ford report. list collects everything left, resuming the loop where it paused."
+        },
+        {
+          "id": "empty",
+          "kicker": "Try it",
+          "title": "Handle an exhausted route",
+          "lang": "Python",
+          "code": [
+            "reports = (n * 2 for n in range(3))",
+            "list(reports)",
+            "print(next(reports, 'Done'))  # Done"
+          ],
+          "insight": "Parentheses make this a generator expression. After list consumes all three numbers, next uses its fallback. Remove the list call to see the first number.",
+          "warning": "Without a fallback, next raises StopIteration when there are no more values."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Which report reaches the second reader?",
+          "lang": "Python",
+          "code": [
+            "reports = (n for n in [7, 8, 9])",
+            "next(reports)",
+            "print(next(reports))"
+          ],
+          "options": [
+            "7",
+            "8",
+            "9"
+          ],
+          "answer": 1,
+          "hint": "Count the requests made to the same iterator.",
+          "explanation": "The first next consumes 7. The next request resumes and produces 8."
+        },
+        {
+          "prompt": "What does the second tally show?",
+          "lang": "Python",
+          "code": [
+            "fares = (n for n in [2, 3])",
+            "sum(fares)",
+            "print(sum(fares))"
+          ],
+          "options": [
+            "5",
+            "None",
+            "0"
+          ],
+          "answer": 2,
+          "hint": "sum reads until the iterator is empty.",
+          "explanation": "The first sum consumes both fares. With nothing left to add, the second sum returns its starting value of zero."
+        }
+      ]
+    },
+    {
+      "slug": "order-ledger",
+      "level": "advanced",
+      "title": "Build a streaming order ledger",
+      "summary": "Combine parsing, generators and dictionary updates to total a stream of orders.",
+      "intro": "The market sends one slip per sale, with an item and a quantity separated by a comma. Build a ledger that skips damaged slips, combines repeated items and keeps only the running totals.",
+      "cards": [
+        {
+          "id": "split",
+          "kicker": "Start here",
+          "title": "Separate a slip into fields",
+          "lang": "Python",
+          "code": [
+            "item, text = 'map,3'.split(',')",
+            "print(item, int(text))  # map 3"
+          ],
+          "insight": "split returns a list of fields. Unpacking into two names requires exactly two fields. A missing comma or an extra one raises ValueError here.",
+          "warning": "This small format assumes names contain no commas. Quoted CSV needs a CSV reader."
+        },
+        {
+          "id": "parse",
+          "kicker": "One change",
+          "title": "Yield only readable orders",
+          "lang": "Python",
+          "code": [
+            "def orders(lines):",
+            "    for line in lines:",
+            "        try:",
+            "            item, text = line.split(',')",
+            "            count = int(text)",
+            "        except ValueError:",
+            "            continue",
+            "        yield item, count",
+            "",
+            "print(list(orders(['map,2', '?', 'hat,x'])))  # [('map', 2)]"
+          ],
+          "insight": "The comma after yield packs the name and quantity into a pair called a tuple. Use list on a small sample to inspect exactly what the parser accepts."
+        },
+        {
+          "id": "ledger",
+          "kicker": "Try it",
+          "title": "Add each order as it arrives",
+          "lang": "Python",
+          "code": [
+            "def orders(lines):",
+            "    for line in lines:",
+            "        try:",
+            "            item, text = line.split(',')",
+            "            count = int(text)",
+            "        except ValueError:",
+            "            continue",
+            "        yield item, count",
+            "",
+            "totals = {}",
+            "for item, count in orders(['map,2', '?', 'map,3']):",
+            "    totals[item] = totals.get(item, 0) + count",
+            "print(totals)  # {'map': 5}"
+          ],
+          "insight": "The loop consumes each pair directly. The dictionary grows with the number of distinct items. Try adding 'hat,1' and 'map,-1' to model a new sale and a return."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Which quantities survive the conversion step?",
+          "lang": "Python",
+          "code": [
+            "counts = []",
+            "for text in ['2', '?', '-1']:",
+            "    try:",
+            "        counts.append(int(text))",
+            "    except ValueError:",
+            "        continue",
+            "print(counts)"
+          ],
+          "options": [
+            "[2]",
+            "[2, -1]",
+            "[2, 0, -1]"
+          ],
+          "answer": 1,
+          "hint": "Consider whether a minus sign makes an integer invalid.",
+          "explanation": "The question mark fails conversion and contributes nothing. The signed integer -1 is valid."
+        },
+        {
+          "prompt": "Which ledger keeps both map orders and the return?",
+          "lang": "Python",
+          "code": [
+            "totals = {}",
+            "for item, n in [('map', 3), ('hat', 1), ('map', -1)]:",
+            "    totals[item] = totals.get(item, 0) + n",
+            "print(totals)"
+          ],
+          "options": [
+            "{'map': -1, 'hat': 1}",
+            "{'map': 3, 'hat': 1}",
+            "{'map': 2, 'hat': 1}"
+          ],
+          "answer": 2,
+          "hint": "Follow just the map key through the three updates.",
+          "explanation": "The map starts at 3. The hat has its own key. Adding -1 to the map count leaves 2, with one hat still on the books."
+        }
+      ]
+    }
+  ]
+}

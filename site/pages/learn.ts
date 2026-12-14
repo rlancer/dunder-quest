@@ -105,7 +105,7 @@ export function topicGridHtml(prefix: string): string {
     const parts = [
       game ? "Game" : "",
       videos.length ? count(videos.length, "video", "videos") : "",
-      lessons && !game ? count(lessons.lessons.length, "lesson", "lessons") : "",
+      lessons ? count(lessons.lessons.length, "lesson", "lessons") : "",
       hasQuiz ? "Quiz" : "",
       shortCount ? `${shortCount} ${shortCount === 1 ? "Short" : "Shorts"}` : "",
     ].filter(Boolean);
@@ -200,7 +200,7 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
     all.lessons ? `<li class="learn-path${lead || leadVideo ? "" : " learn-path-main"}">
       <span class="learn-path-kick">${lead || leadVideo ? "Read the lessons" : "Start from scratch"}</span>
       <b>${count(all.lessons.lessons.length, "step-by-step lesson", "step-by-step lessons")}</b>
-      <p>Beginner to advanced: real wire messages, SDK code, gotchas and quick checks.</p>
+      <p>Work through short examples and test your predictions with quick checks.</p>
       <div class="learn-path-act">
         <a class="btn btn-small" href="${topicLessonUrl(key, all.lessons.lessons[0].slug, prefix)}">Start Lesson 1</a>
         <a class="learn-path-link" href="#learn-lessons">Browse syllabus ↓</a>
@@ -291,11 +291,11 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
   <div class="video-lessons">${all.videos.map(videoCard).join("")}
   </div>`)
     : "";
+  const gameGuides = key === "python" ? `
+  <div class="cta"><a class="btn btn-small" href="${prefix}lessons/">Read the six Dunder Quest stages</a><a class="btn btn-small btn-ghost" href="${prefix}guide/">How to play Dunder Quest</a></div>` : "";
   const writtenLessons = all.lessons
-    ? section("lessons", "Written lessons", `${count(all.lessons.lessons.length, `${word} lesson`, `${word} lessons`)}, beginner to advanced`, topicLessonsListHtml(key, all.lessons, accent, prefix))
-    : key === "python" ? section("lessons", "Written lessons", "Read all six Python stages", `
-  <p class="lede">Every lore scroll, stage puzzle and guardian trial from Dunder Quest is also readable on the site, from lists and dictionaries to functions and comprehensions.</p>
-  <div class="cta"><a class="btn btn-small" href="${prefix}lessons/">Read the six Python lessons</a><a class="btn btn-small btn-ghost" href="${prefix}guide/">How to play Dunder Quest</a></div>`) : "";
+    ? section("lessons", "Written lessons", `${count(all.lessons.lessons.length, `${word} lesson`, `${word} lessons`)}, beginner to advanced`, topicLessonsListHtml(key, all.lessons, accent, prefix) + gameGuides)
+    : "";
   const ldDesc = all.games.length
     ? `Learn ${TOPICS[key].name} with ${all.games.map((g) => GAMES[g].name).join(" and ")}, free in your browser.`
     : all.lessons
