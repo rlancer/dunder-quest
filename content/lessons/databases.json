@@ -84,7 +84,12 @@
           "hint": "Look for a value the update leaves alone.",
           "explanation": "The primary key stayed the same even as the name changed."
         }
-      ]
+      ],
+      "video": {
+        "slug": "databases-sql-basics",
+        "start": "0:00",
+        "label": "Tables, rows and keys"
+      }
     },
     {
       "slug": "joins-and-totals",
@@ -171,7 +176,12 @@
           "hint": "Look for the row the join preserved.",
           "explanation": "COUNT(*) counts the whole row, including one padded with NULLs."
         }
-      ]
+      ],
+      "video": {
+        "slug": "databases-sql-basics",
+        "start": "1:01",
+        "label": "SQL joins and sales totals"
+      }
     },
     {
       "slug": "oltp-vs-olap",
@@ -258,7 +268,12 @@
           "hint": "Ask when the seats sold.",
           "explanation": "Both seats were already sold before this attempt."
         }
-      ]
+      ],
+      "video": {
+        "slug": "databases-oltp-vs-olap",
+        "start": "0:00",
+        "label": "OLTP at the window"
+      }
     },
     {
       "slug": "transactions",
@@ -345,7 +360,12 @@
           "hint": "The filter runs before subtraction.",
           "explanation": "The WHERE condition excludes the only row."
         }
-      ]
+      ],
+      "video": {
+        "slug": "databases-oltp-vs-olap",
+        "start": "1:03",
+        "label": "Transactions"
+      }
     },
     {
       "slug": "indexes-and-scans",
@@ -427,7 +447,12 @@
           "hint": "The four sections have equal sizes.",
           "explanation": "Two groups of 25,000 cover half the table."
         }
-      ]
+      ],
+      "video": {
+        "slug": "databases-duckdb-parquet",
+        "start": "0:00",
+        "label": "Indexes and scans"
+      }
     },
     {
       "slug": "duckdb-and-parquet",
@@ -511,7 +536,12 @@
           "hint": "Divide each gross by its ticket count.",
           "explanation": "Bath averages 30. York averages 45 divided by two, or 22.50."
         }
-      ]
+      ],
+      "video": {
+        "slug": "databases-duckdb-parquet",
+        "start": "0:52",
+        "label": "DuckDB and Parquet"
+      }
     },
     {
       "slug": "data-lakes",
@@ -598,7 +628,12 @@
           "hint": "CREATE TABLE copied a result.",
           "explanation": "The saved table has no automatic refresh in this example."
         }
-      ]
+      ],
+      "video": {
+        "slug": "databases-data-lakes",
+        "start": "0:00",
+        "label": "Data lake or warehouse?"
+      }
     },
     {
       "slug": "reporting-grain",
@@ -683,7 +718,12 @@
           "hint": "Count days per person.",
           "explanation": "Sam still has only one distinct day."
         }
-      ]
+      ],
+      "video": {
+        "slug": "databases-data-lakes",
+        "start": "1:17",
+        "label": "What the totals leave out"
+      }
     },
     {
       "slug": "schema-evolution",
@@ -769,7 +809,12 @@
           "hint": "Count the non-null fee values.",
           "explanation": "A count of two known fees covers both sales, including any explicit zero."
         }
-      ]
+      ],
+      "video": {
+        "slug": "databases-data-lakes",
+        "start": "1:34",
+        "label": "When a file changes shape"
+      }
     },
     {
       "slug": "replication-lag",
@@ -851,7 +896,12 @@
           "hint": "The primary accepted a cancellation.",
           "explanation": "The copy still shows sold, so it hides the newly available seat."
         }
-      ]
+      ],
+      "video": {
+        "slug": "databases-distributed",
+        "start": "0:00",
+        "label": "Replication lag"
+      }
     },
     {
       "slug": "sharding",
@@ -938,7 +988,12 @@
           "hint": "Venue 2 has two tickets.",
           "explanation": "The prices on shard 0 add up to 50 across two tickets."
         }
-      ]
+      ],
+      "video": {
+        "slug": "databases-distributed",
+        "start": "0:34",
+        "label": "Sharding and hot spots"
+      }
     },
     {
       "slug": "safe-retries",
@@ -1020,7 +1075,12 @@
           "hint": "Separate a second purchase from a second delivery.",
           "explanation": "Each intended purchase needs its own identity."
         }
-      ]
+      ],
+      "video": {
+        "slug": "databases-distributed",
+        "start": "1:11",
+        "label": "The reply that never arrived"
+      }
     }
   ]
 }

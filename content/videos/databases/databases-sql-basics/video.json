@@ -1,0 +1,424 @@
+{
+  "episode": 1,
+  "series": "Box Office",
+  "title": "SQL for beginners — Two tickets for Jo",
+  "level": "beginner",
+  "cast": {
+    "nell": {
+      "name": "Nell",
+      "voice": "aEO01A4wXwd1O8GPgGlF"
+    },
+    "dev": {
+      "name": "Dev",
+      "voice": "UgBBYS2sOqTuMpoF3BR0"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "Tables, rows and keys"
+    },
+    {
+      "at": "1:01",
+      "title": "SQL joins and sales totals"
+    },
+    {
+      "at": "1:40",
+      "title": "The empty match"
+    }
+  ],
+  "beats": [
+    {
+      "who": "nell",
+      "text": "Picking up for Jo? Great. Which one of you is sitting in B4?",
+      "say": "Picking up for Jo? Great. Which one of you is sitting in B four?",
+      "chapter": "Tables, rows and keys",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "hero",
+          "heading": "Which Jo?",
+          "detail": "One show. Two identical names.",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "Ask the computer."
+    },
+    {
+      "who": "nell",
+      "text": "I did. It said both of them were called Jo. I got that far with a pencil.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "diagram",
+          "heading": "Look past the name",
+          "detail": "Two tickets match Jo.",
+          "columns": [
+            [
+              "TICKET 7",
+              "Jo",
+              "Seat B4"
+            ],
+            [
+              "TICKET 8",
+              "Jo",
+              "Seat B5"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "Let’s build the smallest useful ticket database. One show. One row for each ticket. Put the name in one column and the seat in another. Now read down the name column. How many rows would you keep if you asked for Jo?",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "One row per ticket",
+          "snippet": "11",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "Two. Oh, hang on. There’s a number on the back of the slip. Eight."
+    },
+    {
+      "who": "dev",
+      "text": "Watch the two jobs this query does. Where the id equals eight, keep that row. Select seat, and all you get back is the bit we need.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Find the seat for ticket 8",
+          "snippet": "12",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "B5. How do I know eight won’t turn up again?",
+      "say": "B five. How do I know eight won’t turn up again?"
+    },
+    {
+      "who": "dev",
+      "text": "See those words, primary key? The database refuses another ticket with the same id. Try leaving the id empty here and it refuses that too.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "One row per ticket",
+          "snippet": "11",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "Good. Eight wants Josephine on the ticket. If I change every Jo in the building, we’ll be here all night."
+    },
+    {
+      "who": "dev",
+      "text": "Same filter. Different verb. Update ticket eight. The name changes, and the number on the back still finds it.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Correct one name",
+          "snippet": "13",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "Next question. How many people bought those tickets?",
+      "chapter": "SQL joins and sales totals",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "hero",
+          "heading": "A fresh roll of receipts",
+          "detail": "How many buyers?",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "The sales just say buyer one. Our fan list says one is Lee. Join the tables where those numbers match. Follow my finger from Lee to the first sale. Twenty. Now try the second.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Match a fan to each sale",
+          "snippet": "21",
+          "focus": 7
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "Thirty. You’ve printed Lee twice."
+    },
+    {
+      "who": "dev",
+      "text": "Exactly. The join gives us one row for every matching pair. Count the rows and you get two tickets. Count distinct buyer ids and you get one buyer. Add the prices and you get fifty.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Count tickets and buyers",
+          "snippet": "22",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "So if I ask how many people are coming, what do you tell me?",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "diagram",
+          "heading": "Who’s coming?",
+          "detail": "A buyer can give a ticket away.",
+          "columns": [
+            [
+              "RECEIPTS",
+              "2",
+              "tickets sold"
+            ],
+            [
+              "FAN IDS",
+              "1",
+              "known buyer"
+            ],
+            [
+              "GUESTS",
+              "?",
+              "attendance unknown"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "I can tell you who paid. I can’t tell you who’s coming. That second ticket might be a present."
+    },
+    {
+      "who": "nell",
+      "text": "Kim’s on the fan list too. I want a report with everyone on it, even people who haven’t bought anything.",
+      "chapter": "The empty match",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "hero",
+          "heading": "Where’s Kim?",
+          "detail": "Keep fans who bought nothing.",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "Put fans on the left and use a left join. Now Kim keeps a place. Look across to the sales side. There’s no matching sale, so those fields are null.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Find a fan with no tickets",
+          "snippet": "23",
+          "focus": 3
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "I can see a row. If I count rows, does Kim get a ticket?"
+    },
+    {
+      "who": "dev",
+      "text": "On your report, yes. Count the buyer id on the sales side instead. That skips the empty match. Two for Lee. Zero for Kim.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Find a fan with no tickets",
+          "snippet": "23",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "And one for whoever’s about to ask me if we’ve got anything left.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "hero",
+          "heading": "The final seat",
+          "detail": "One light left on the map."
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "Try the queries yourself in the Databases course at Dunder Quest. Next up, the last seat in the house.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "outro",
+          "art": "nell",
+          "heading": "Your turn",
+          "detail": "SQL keys & joins",
+          "sfx": "goal"
+        }
+      ]
+    }
+  ],
+  "summary": "Two fans share a name. Match the right seat, join sales to buyers and count fans with no tickets.",
+  "thumb": [
+    "TWO TICKETS",
+    "FOR JO",
+    "SQL keys & joins"
+  ],
+  "thumbnail": "videos/databases-sql-basics.png",
+  "thumbnailAlt": "TWO TICKETS · FOR JO · SQL keys & joins",
+  "tempo": 1.07,
+  "fps": 30,
+  "url": "dunderquest.com/learn/databases",
+  "art": {
+    "start": "content/videos/databases/databases-sql-basics/art/start.jpg",
+    "middle": "content/videos/databases/databases-sql-basics/art/middle.jpg",
+    "finish": "content/videos/databases/databases-sql-basics/art/finish.jpg",
+    "nell": "content/videos/databases/databases-sql-basics/art/nell.jpg"
+  },
+  "snippets": {
+    "11": {
+      "lesson": "tables-and-keys",
+      "card": "step-1",
+      "code": [
+        "CREATE TABLE tickets (",
+        "  id INTEGER PRIMARY KEY,",
+        "  fan VARCHAR,",
+        "  seat VARCHAR",
+        ");",
+        "INSERT INTO tickets VALUES",
+        "  (7, 'Jo', 'B4'), (8, 'Jo', 'B5');"
+      ],
+      "out": "Each id appears only once"
+    },
+    "12": {
+      "lesson": "tables-and-keys",
+      "card": "step-2",
+      "code": [
+        "SELECT seat FROM tickets",
+        "WHERE id = 8;"
+      ],
+      "out": "B5"
+    },
+    "13": {
+      "lesson": "tables-and-keys",
+      "card": "step-3",
+      "code": [
+        "UPDATE tickets SET fan = 'Josephine'",
+        "WHERE id = 8;",
+        "SELECT id, fan, seat FROM tickets ORDER BY id;"
+      ],
+      "out": "7 · Jo · B4      8 · Josephine · B5"
+    },
+    "21": {
+      "lesson": "joins-and-totals",
+      "card": "step-1",
+      "code": [
+        "CREATE TABLE fans AS",
+        "SELECT 1 AS id, 'Lee' AS name;",
+        "CREATE TABLE sales AS",
+        "SELECT 1 AS fan_id, 20 AS price",
+        "UNION ALL SELECT 1, 30;",
+        "",
+        "SELECT name, price FROM fans",
+        "JOIN sales ON fans.id = sales.fan_id;"
+      ],
+      "out": "Lee · 20       Lee · 30"
+    },
+    "22": {
+      "lesson": "joins-and-totals",
+      "card": "step-2",
+      "code": [
+        "SELECT COUNT(*) AS tickets,",
+        "       COUNT(DISTINCT fan_id) AS buyers,",
+        "       SUM(price) AS revenue",
+        "FROM sales;"
+      ],
+      "out": "2 tickets    1 buyer    50 gross"
+    },
+    "23": {
+      "lesson": "joins-and-totals",
+      "card": "step-3",
+      "code": [
+        "INSERT INTO fans VALUES (2, 'Kim');",
+        "SELECT f.name, COUNT(s.fan_id) AS tickets",
+        "FROM fans f LEFT JOIN sales s ON f.id = s.fan_id",
+        "GROUP BY f.id, f.name ORDER BY f.id;"
+      ],
+      "out": "COUNT(*) would give Kim 1"
+    }
+  },
+  "music": {
+    "file": "games/dunder-quest/assets/audio/music_castle.ogg",
+    "gain_db": -27
+  },
+  "sfxFiles": {
+    "card": "games/who/assets/audio/card.wav",
+    "goal": "games/dunder-quest/assets/audio/goal.wav"
+  },
+  "sfxGain": {
+    "card": -20,
+    "goal": -21
+  },
+  "youtube": {
+    "title": "SQL for beginners — Two tickets for Jo | Box Office 1",
+    "tags": [
+      "databases",
+      "SQL",
+      "Dunder Quest",
+      "SQL basics",
+      "SQL joins",
+      "primary keys",
+      "LEFT JOIN"
+    ],
+    "playlists": [
+      "Databases",
+      "Lessons"
+    ],
+    "category": "27",
+    "video": "IGfKy_KqpnM",
+    "published": "2026-12-13",
+    "description": "Two fans share a name. Match the right seat, join sales to buyers and count fans with no tickets.\n\nTry the examples and quick checks at https://dunderquest.com/learn/databases/\n\n0:00 Tables, rows and keys\n1:01 SQL joins and sales totals\n1:40 The empty match\n\nBox Office · Episode 1 of 5 · Dunder Quest"
+  },
+  "duration": "2 min 20 sec",
+  "durationIso": "PT2M20S"
+}

@@ -1,0 +1,498 @@
+{
+  "episode": 4,
+  "series": "Box Office",
+  "title": "Data lakes explained — Why the tour totals disagree",
+  "level": "intermediate",
+  "cast": {
+    "nell": {
+      "name": "Nell",
+      "voice": "aEO01A4wXwd1O8GPgGlF"
+    },
+    "dev": {
+      "name": "Dev",
+      "voice": "UgBBYS2sOqTuMpoF3BR0"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "Data lake or warehouse?"
+    },
+    {
+      "at": "0:48",
+      "title": "Open just one drawer"
+    },
+    {
+      "at": "1:17",
+      "title": "What the totals leave out"
+    },
+    {
+      "at": "1:34",
+      "title": "When a file changes shape"
+    }
+  ],
+  "beats": [
+    {
+      "who": "nell",
+      "text": "We sent the manager a perfectly good spreadsheet yesterday. Now she wants to know who came twice. I’d have to go back through all the files.",
+      "chapter": "Data lake or warehouse?",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "hero",
+          "heading": "Who came twice?",
+          "detail": "Yesterday’s report left something out.",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "Good thing we kept them. Picture a shared store with the original exports from every venue. Sales tables, scanner logs, even the seating plans. That’s the idea of a data lake. We can come back with questions nobody thought to ask on opening night.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "diagram",
+          "heading": "Inside the data lake",
+          "detail": "Keep original deliveries for new questions.",
+          "columns": [
+            [
+              "SALES",
+              "Tickets",
+              "Who paid?"
+            ],
+            [
+              "SCANS",
+              "Gate logs",
+              "Who entered?"
+            ],
+            [
+              "PLANS",
+              "Seats",
+              "Where did they sit?"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "Like who put a seat behind a pillar?"
+    },
+    {
+      "who": "dev",
+      "text": "Exactly. Usually those files live in object storage. We’ll use a folder on this laptop. Keep a catalog so people can find the right dataset, see who owns it and tell what the columns mean.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "hero",
+          "heading": "A catalog for the lake",
+          "detail": "Location · Owner · Field definitions"
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "And keep the names off the public scoreboard."
+    },
+    {
+      "who": "dev",
+      "text": "Yes. Limit who can read the raw files. Give the manager a table with a clear definition of daily sales. That’s a job for a data warehouse. We can feed it from the lake.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "diagram",
+          "heading": "From lake to warehouse",
+          "detail": "Control access to the underlying records.",
+          "columns": [
+            [
+              "LAKE",
+              "Files",
+              "Original deliveries"
+            ],
+            [
+              "WAREHOUSE",
+              "Tables",
+              "Daily sales report"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "Yesterday was day two. Do we have to open everything?",
+      "chapter": "Open just one drawer",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Keep the source records",
+          "snippet": "71",
+          "focus": 5,
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "Look at those paths. We partitioned by day. DuckDB can see the day in the folder name. Ask for day two and it can skip day one entirely. That’s partition pruning.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Read one partition",
+          "snippet": "72",
+          "focus": 4
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "Bath, thirty. York, twenty-five. Fifty-five. Let’s make a folder for every customer as well.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "diagram",
+          "heading": "Partition pruning",
+          "detail": "Only open the folders that matter.",
+          "columns": [
+            [
+              "DAY 1",
+              "Skip",
+              "20"
+            ],
+            [
+              "DAY 2",
+              "Read",
+              "30 + 25 = 55"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "How many tiny files would we end up opening for a tour report? Choose a split that helps the questions we ask often. Now save one row per day.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Publish a daily table",
+          "snippet": "73",
+          "focus": 1
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "One buyer on Monday. Two on Tuesday. Three buyers.",
+      "chapter": "What the totals leave out",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "diagram",
+          "heading": "How many buyers?",
+          "detail": "A new example with two days of orders.",
+          "columns": [
+            [
+              "MONDAY",
+              "Jo",
+              "One buyer"
+            ],
+            [
+              "TUESDAY",
+              "Jo + Sam",
+              "Two buyers"
+            ]
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "Cover up the names. Could you prove that?",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Check the weekly total",
+          "snippet": "82",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "Two different buyers. Jo bought on both days. We need the original buyer ids to answer that one. And we still need gate scans to know who actually came back.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Find the returning buyer",
+          "snippet": "83",
+          "focus": 3
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "Last delivery. One venue started reporting fees. Watch what happens when we tell DuckDB to combine columns by name.",
+      "chapter": "When a file changes shape",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Write two versions",
+          "snippet": "91",
+          "focus": 3,
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "The prices line up again. Twenty and thirty. One fee of three and a blank. So we took fifty-three?",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Align fields by name",
+          "snippet": "92",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "What did the old venue charge?",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "diagram",
+          "heading": "What did ticket 7 pay?",
+          "detail": "The original file has no fee column.",
+          "columns": [
+            [
+              "ZERO",
+              "0",
+              "Reported as free"
+            ],
+            [
+              "UNKNOWN",
+              "NULL",
+              "No fee supplied"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "We don’t know. Fifty in base sales. Three in reported fees. Fee coverage, one out of two.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Measure coverage alongside revenue",
+          "snippet": "93",
+          "focus": 3
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "That’s a report I’d send. Keep the old files. When we learn what the missing fee meant, we can rebuild it."
+    },
+    {
+      "who": "nell",
+      "text": "I’ve got another mystery. I just sold a seat and the screen upstairs says it’s available.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "hero",
+          "heading": "One last mystery",
+          "detail": "Two screens disagree about a sale."
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "Try the two file formats in the lesson. Then join us for one last booking.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "outro",
+          "art": "nell",
+          "heading": "Your turn",
+          "detail": "Where’s the fee?",
+          "sfx": "goal"
+        }
+      ]
+    }
+  ],
+  "summary": "Organize a data lake, prune partitions in DuckDB and combine two generations of Parquet files without misreporting fees.",
+  "thumb": [
+    "DATA",
+    "LAKES",
+    "Where’s the fee?"
+  ],
+  "thumbnail": "videos/databases-data-lakes.png",
+  "thumbnailAlt": "DATA · LAKES · Where’s the fee?",
+  "tempo": 1.07,
+  "fps": 30,
+  "url": "dunderquest.com/learn/databases",
+  "art": {
+    "start": "content/videos/databases/databases-data-lakes/art/start.jpg",
+    "middle": "content/videos/databases/databases-data-lakes/art/middle.jpg",
+    "finish": "content/videos/databases/databases-data-lakes/art/finish.jpg",
+    "nell": "content/videos/databases/databases-data-lakes/art/nell.jpg"
+  },
+  "snippets": {
+    "71": {
+      "lesson": "data-lakes",
+      "card": "step-1",
+      "code": [
+        "CREATE TABLE arrivals AS",
+        "SELECT * FROM (VALUES",
+        "  (1, 'York', 20), (2, 'York', 25), (2, 'Bath', 30)",
+        ") AS t(day_no, city, price);",
+        "COPY arrivals TO 'lake_demo'",
+        "  (FORMAT PARQUET, PARTITION_BY (day_no));"
+      ],
+      "out": "day_no=1/       day_no=2/"
+    },
+    "72": {
+      "lesson": "data-lakes",
+      "card": "step-2",
+      "code": [
+        "SELECT city, price FROM read_parquet(",
+        "  'lake_demo/*/*.parquet', hive_partitioning = true",
+        ")",
+        "WHERE day_no = 2 ORDER BY city;"
+      ],
+      "out": "Bath · 30      York · 25"
+    },
+    "73": {
+      "lesson": "data-lakes",
+      "card": "step-3",
+      "code": [
+        "CREATE TABLE daily_sales AS",
+        "SELECT day_no, SUM(price) AS gross",
+        "FROM read_parquet('lake_demo/*/*.parquet',",
+        "                  hive_partitioning = true)",
+        "GROUP BY day_no;",
+        "SELECT * FROM daily_sales ORDER BY day_no;"
+      ],
+      "out": "Day 1 · 20      Day 2 · 55"
+    },
+    "82": {
+      "lesson": "reporting-grain",
+      "card": "step-2",
+      "code": [
+        "SELECT SUM(sales), SUM(buyers) FROM daily;",
+        "SELECT SUM(price), COUNT(DISTINCT buyer)",
+        "FROM orders;"
+      ],
+      "out": "60 · 3 buyer-days    60 · 2 buyers"
+    },
+    "83": {
+      "lesson": "reporting-grain",
+      "card": "step-3",
+      "code": [
+        "SELECT buyer, COUNT(DISTINCT day_no) AS days_seen",
+        "FROM orders GROUP BY buyer",
+        "HAVING COUNT(DISTINCT day_no) > 1;"
+      ],
+      "out": "Jo · 2 days"
+    },
+    "91": {
+      "lesson": "schema-evolution",
+      "card": "step-1",
+      "code": [
+        "COPY (SELECT 7 AS sale_id, 20 AS price)",
+        "TO 'batch_old.parquet' (FORMAT PARQUET);",
+        "COPY (SELECT 30 AS price, 8 AS sale_id, 3 AS fee)",
+        "TO 'batch_new.parquet' (FORMAT PARQUET);"
+      ],
+      "out": "Two batches · Different schemas"
+    },
+    "92": {
+      "lesson": "schema-evolution",
+      "card": "step-2",
+      "code": [
+        "CREATE VIEW combined AS",
+        "SELECT * FROM read_parquet(",
+        "  'batch_*.parquet', union_by_name = true",
+        ");",
+        "SELECT sale_id, price, fee",
+        "FROM combined ORDER BY sale_id;"
+      ],
+      "out": "7 · 20 · NULL       8 · 30 · 3"
+    },
+    "93": {
+      "lesson": "schema-evolution",
+      "card": "step-3",
+      "code": [
+        "SELECT SUM(price) AS base_sales,",
+        "       SUM(fee) AS known_fees,",
+        "       COUNT(fee) AS fees_reported,",
+        "       COUNT(*) AS sales",
+        "FROM combined;"
+      ],
+      "out": "50 base · 3 known fees · 1 of 2"
+    }
+  },
+  "music": {
+    "file": "games/dunder-quest/assets/audio/music_castle.ogg",
+    "gain_db": -27
+  },
+  "sfxFiles": {
+    "card": "games/who/assets/audio/card.wav",
+    "goal": "games/dunder-quest/assets/audio/goal.wav"
+  },
+  "sfxGain": {
+    "card": -20,
+    "goal": -21
+  },
+  "youtube": {
+    "title": "Data lakes explained — Why the tour totals disagree | Box Office 4",
+    "tags": [
+      "databases",
+      "SQL",
+      "Dunder Quest",
+      "data lake",
+      "data warehouse",
+      "partition pruning",
+      "schema evolution",
+      "Parquet"
+    ],
+    "playlists": [
+      "Databases",
+      "Lessons"
+    ],
+    "category": "27",
+    "video": "he51kIHdtPg",
+    "published": "2026-12-13",
+    "description": "Organize a data lake, prune partitions in DuckDB and combine two generations of Parquet files without misreporting fees.\n\nTry the examples and quick checks at https://dunderquest.com/learn/databases/\n\n0:00 Data lake or warehouse?\n0:48 Open just one drawer\n1:17 What the totals leave out\n1:34 When a file changes shape\n\nBox Office · Episode 4 of 5 · Dunder Quest"
+  },
+  "duration": "2 min 16 sec",
+  "durationIso": "PT2M16S"
+}

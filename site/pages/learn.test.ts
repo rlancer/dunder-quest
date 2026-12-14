@@ -11,29 +11,29 @@ import { buildTopicLesson } from "./lessons.ts";
 import { buildSearchIndex } from "./search.ts";
 import { buildTeachers } from "./teachers.ts";
 
-describe("Python written lessons", () => {
-  test("each lesson cues a real chapter and the course lists published episodes in order", () => {
-    const course = topicVideos("python");
-    expect(course.map(v => v.episode)).toEqual([1, 2, 3, 4, 5, 6]);
-    const hub = buildLearnTopic("python", [], "../../");
+for (const [topic, count] of [["python", 6], ["databases", 5]] as const) {
+  test(`${topic} lessons cue real chapters and list published episodes in order`, () => {
+    const course = topicVideos(topic);
+    expect(course.map(v => v.episode)).toEqual(Array.from({ length: count }, (_, i) => i + 1));
+    const hub = buildLearnTopic(topic, [], "../../");
     const search = buildSearchIndex([], {});
-    expect(hub).toContain("6-episode video course");
-    expect(hub.match(/"@type":"VideoObject"/g)).toHaveLength(6);
+    expect(hub).toContain(`${count}-episode video course`);
+    expect(hub.match(/"@type":"VideoObject"/g)).toHaveLength(count);
     let previous = -1;
     for (const video of course) {
       const pos = hub.indexOf(`data-yt="${video.youtube.video}"`);
       expect(pos).toBeGreaterThan(previous);
       previous = pos;
-      expect(search.some(e => e.url === `/learn/python/#${video.slug}`)).toBe(true);
+      expect(search.some(e => e.url === `/learn/${topic}/#${video.slug}`)).toBe(true);
     }
-    const bank = topicLessons("python")!;
+    const bank = topicLessons(topic)!;
     expect([...new Set(bank.lessons.map(l => l.video?.slug))]).toEqual(course.map(v => v.slug));
     bank.lessons.forEach((lesson, i) => {
       const { slug, start, label } = lesson.video!;
       const episode = course.find(v => v.slug === slug)!;
       expect(episode.chapters).toContainEqual({ at: start!, title: label! });
       expect(episode.youtube.description).toContain(`${start} ${label}`);
-      const html = buildTopicLesson("python", bank, i, topicAccent("python"), "../../../");
+      const html = buildTopicLesson(topic, bank, i, topicAccent(topic), "../../../");
       expect(html).toContain(`data-yt="${episode.youtube.video}"`);
       if (slug === "python-before-rust") {
         expect(html).toContain("github.com/rlancer/dunder-quest/tree/main/content/videos/python/python-before-rust");
@@ -42,7 +42,9 @@ describe("Python written lessons", () => {
       if (m || s) expect(html).toContain(`data-yt-start="${60 * m + s}"`);
     });
   });
+}
 
+describe("Python written lessons", () => {
   test("the syllabus, search and teachers page link to the course alongside the game", () => {
     const bank = topicLessons("python")!;
     expect(bank.lessons.map(l => l.level)).toEqual([

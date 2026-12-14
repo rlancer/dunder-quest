@@ -1,0 +1,388 @@
+{
+  "episode": 2,
+  "series": "Box Office",
+  "title": "OLTP vs OLAP — Who got the last seat?",
+  "level": "intermediate",
+  "cast": {
+    "nell": {
+      "name": "Nell",
+      "voice": "aEO01A4wXwd1O8GPgGlF"
+    },
+    "dev": {
+      "name": "Dev",
+      "voice": "UgBBYS2sOqTuMpoF3BR0"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "OLTP at the window"
+    },
+    {
+      "at": "0:32",
+      "title": "OLAP in the back office"
+    },
+    {
+      "at": "1:03",
+      "title": "Transactions"
+    }
+  ],
+  "beats": [
+    {
+      "who": "nell",
+      "text": "I’ve got a buyer at the counter and a buyer online. Both saw the last seat. Which one gets it?",
+      "chapter": "OLTP at the window",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "hero",
+          "heading": "One seat left",
+          "detail": "Two buyers. One seat. Who gets it?",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "Here the counter request runs first. See the two conditions? Find seat seven, and only change it if it’s still for sale. The update hands us back seven. We commit. Now let the online request through.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "OLTP at checkout",
+          "snippet": "31",
+          "focus": 8
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "Same seat. Same button. What comes back?",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "diagram",
+          "heading": "One button, two requests",
+          "detail": "The counter commits first.",
+          "columns": [
+            [
+              "COUNTER",
+              "Seat 7",
+              "Sale committed"
+            ],
+            [
+              "ONLINE",
+              "?",
+              "Same request"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "No row. The seat exists, but the second condition doesn’t hold anymore. This is online transaction processing, or OLTP. Lots of small jobs where somebody’s waiting for an answer.",
+      "say": "No row. The seat exists, but the second condition doesn’t hold anymore. This is online transaction processing, or O L T P. Lots of small jobs where somebody’s waiting for an answer.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Test the second checkout",
+          "snippet": "33",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "The tour manager’s waiting too. She wants the winning city.",
+      "chapter": "OLAP in the back office",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "hero",
+          "heading": "Which city won?",
+          "detail": "Switch from checkout to reporting.",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "By revenue? Pull all the sold seats together by city and add their prices. Bath made thirty. York made twenty. Now imagine doing that for every night of the tour.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "OLAP after the tour",
+          "snippet": "32",
+          "focus": 3
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "Same database, same SQL. Why give that a different name?",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "diagram",
+          "heading": "Same SQL, different jobs",
+          "detail": "What does the caller need?",
+          "columns": [
+            [
+              "OLTP",
+              "Checkout",
+              "Claim one seat"
+            ],
+            [
+              "OLAP",
+              "Analysis",
+              "Sum a tour’s sales"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "The job changed. We’re summarizing a history of sales. That’s online analytical processing, or OLAP. We might run both jobs here. If the tour report starts slowing down checkout, we can analyze a separate export.",
+      "say": "The job changed. We’re summarizing a history of sales. That’s online analytical processing, or O L A P. We might run both jobs here. If the tour report starts slowing down checkout, we can analyze a separate export."
+    },
+    {
+      "who": "nell",
+      "text": "Say the database can’t save the receipt. We already took a ticket out of stock. Did we just lose it?",
+      "chapter": "Transactions",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "hero",
+          "heading": "The missing receipt",
+          "detail": "New show · Two tickets in stock",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "Let’s rehearse that failure. Begin a transaction. Reduce stock. Add receipt forty-one. Now roll the whole thing back. Count the tickets.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Rehearse a failed booking",
+          "snippet": "41",
+          "focus": 5
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "Two. And forty-one’s gone. Can we try again?"
+    },
+    {
+      "who": "dev",
+      "text": "Same steps. This time commit. One left, one receipt. That all-or-nothing behavior is atomicity.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Keep both changes",
+          "snippet": "42",
+          "focus": 4
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "Someone wants a pair. We’ve got one. Can I wrap that in a transaction and hope?",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "hero",
+          "heading": "Can we sell two?",
+          "detail": "Only one ticket remains."
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "You still need a rule. Only subtract two where at least two remain. If the update returns nothing, stop before adding the receipt. And if two transactions conflict, handle that failure too.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Try to oversell",
+          "snippet": "43",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "Fine. One left. I’ll tell the queue.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "hero",
+          "heading": "One seat left",
+          "detail": "Time to tell the queue."
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "Try the transaction in the lesson. Next time, bring a laptop and a rubber duck.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "outro",
+          "art": "nell",
+          "heading": "Your turn",
+          "detail": "Who gets the last seat?",
+          "sfx": "goal"
+        }
+      ]
+    }
+  ],
+  "summary": "Follow two requests for the last seat, compare checkout with an analytics query and roll back a failed booking.",
+  "thumb": [
+    "OLTP",
+    "vs OLAP",
+    "Who gets the last seat?"
+  ],
+  "thumbnail": "videos/databases-oltp-vs-olap.png",
+  "thumbnailAlt": "OLTP · vs OLAP · Who gets the last seat?",
+  "tempo": 1.07,
+  "fps": 30,
+  "url": "dunderquest.com/learn/databases",
+  "art": {
+    "start": "content/videos/databases/databases-oltp-vs-olap/art/start.jpg",
+    "middle": "content/videos/databases/databases-oltp-vs-olap/art/middle.jpg",
+    "finish": "content/videos/databases/databases-oltp-vs-olap/art/finish.jpg",
+    "nell": "content/videos/databases/databases-oltp-vs-olap/art/nell.jpg"
+  },
+  "snippets": {
+    "31": {
+      "lesson": "oltp-vs-olap",
+      "card": "step-1",
+      "code": [
+        "CREATE TABLE seats (",
+        "  id INTEGER PRIMARY KEY,",
+        "  city VARCHAR, price INTEGER, sold BOOLEAN",
+        ");",
+        "INSERT INTO seats VALUES",
+        "  (7, 'York', 20, false), (8, 'Bath', 30, true);",
+        "UPDATE seats SET sold = true",
+        "WHERE id = 7 AND sold = false",
+        "RETURNING id;"
+      ],
+      "out": "First request → 7"
+    },
+    "32": {
+      "lesson": "oltp-vs-olap",
+      "card": "step-2",
+      "code": [
+        "SELECT city, SUM(price) AS revenue",
+        "FROM seats WHERE sold",
+        "GROUP BY city ORDER BY revenue DESC;"
+      ],
+      "out": "Bath · 30       York · 20"
+    },
+    "33": {
+      "lesson": "oltp-vs-olap",
+      "card": "step-3",
+      "code": [
+        "UPDATE seats SET sold = true",
+        "WHERE id = 7 AND sold = false",
+        "RETURNING id;",
+        "SELECT COUNT(*) FROM seats WHERE sold;"
+      ],
+      "out": "No id returned · 2 sold in total"
+    },
+    "41": {
+      "lesson": "transactions",
+      "card": "step-1",
+      "code": [
+        "CREATE TABLE stock AS SELECT 2 AS left_count;",
+        "CREATE TABLE receipts (id INTEGER PRIMARY KEY);",
+        "BEGIN TRANSACTION;",
+        "UPDATE stock SET left_count = left_count - 1;",
+        "INSERT INTO receipts VALUES (41);",
+        "ROLLBACK;",
+        "SELECT * FROM stock;"
+      ],
+      "out": "Stock · 2      Receipts · 0"
+    },
+    "42": {
+      "lesson": "transactions",
+      "card": "step-2",
+      "code": [
+        "BEGIN TRANSACTION;",
+        "UPDATE stock SET left_count = left_count - 1;",
+        "INSERT INTO receipts VALUES (41);",
+        "COMMIT;",
+        "SELECT * FROM stock;"
+      ],
+      "out": "Stock · 1      Receipts · 1"
+    },
+    "43": {
+      "lesson": "transactions",
+      "card": "step-3",
+      "code": [
+        "UPDATE stock SET left_count = left_count - 2",
+        "WHERE left_count >= 2",
+        "RETURNING left_count;",
+        "SELECT left_count FROM stock;"
+      ],
+      "out": "No rows updated · 1 left"
+    }
+  },
+  "music": {
+    "file": "games/dunder-quest/assets/audio/music_castle.ogg",
+    "gain_db": -27
+  },
+  "sfxFiles": {
+    "card": "games/who/assets/audio/card.wav",
+    "goal": "games/dunder-quest/assets/audio/goal.wav"
+  },
+  "sfxGain": {
+    "card": -20,
+    "goal": -21
+  },
+  "youtube": {
+    "title": "OLTP vs OLAP — Who got the last seat? | Box Office 2",
+    "tags": [
+      "databases",
+      "SQL",
+      "Dunder Quest",
+      "OLTP",
+      "OLAP",
+      "SQL transactions",
+      "rollback"
+    ],
+    "playlists": [
+      "Databases",
+      "Lessons"
+    ],
+    "category": "27",
+    "video": "etdJ6X9JxE8",
+    "published": "2026-12-13",
+    "description": "Follow two requests for the last seat, compare checkout with an analytics query and roll back a failed booking.\n\nTry the examples and quick checks at https://dunderquest.com/learn/databases/\n\n0:00 OLTP at the window\n0:32 OLAP in the back office\n1:03 Transactions\n\nBox Office · Episode 2 of 5 · Dunder Quest"
+  },
+  "duration": "1 min 57 sec",
+  "durationIso": "PT1M57S"
+}
