@@ -45,11 +45,12 @@ window.render = t => {
     html = `<div class="split">
       <div><div class="frame"><img src="${pic}"></div>
       <h2>${esc(heading)}</h2><p>${esc(detail)}</p></div>
-      <section><header>PYTHON &nbsp; 3.14</header>
+      <section><header>${video.codeLabel ? esc(video.codeLabel) : 'PYTHON &nbsp; 3.14'}</header>
       <pre style="font-size:${size}px">${code.map((line,i)=>`<div class="${state.focus===i+1?'current':''}">${highlight(line)||' '}</div>`).join('')}</pre>
       <aside><b>OUTPUT</b><pre>${esc(out)}</pre></aside></section></div>`;
   } else if (kind==='diagram') {
     html = `<div class="diagram"><h2>${esc(heading)}</h2><p>${esc(detail)}</p>
+    ${state.example ? '<pre class="example">'+esc(state.example.join('\n'))+'</pre>' : ''}
     <div class="columns">${columns.map(([key,value,note])=>`<section><b>${esc(key)}</b><h2>${esc(value)}</h2><p>${esc(note)}</p></section>`).join('')}</div></div>`;
   } else {
     html = `<div class="hero"><b>${kind==='outro'?'CONTINUE THE QUEST':'THE COPPER ROAD &nbsp; / &nbsp; '+video.episode}</b>

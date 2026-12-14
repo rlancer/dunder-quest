@@ -1,0 +1,652 @@
+{
+  "episode": 6,
+  "series": "The Copper Road",
+  "title": "Before You Ask AI to Rewrite Python in Rust, Try This",
+  "summary": "One million orders. Four ways to count rejects. A Python built-in beat our loop by 52×. Can Rust beat it, and would anyone notice?",
+  "level": "advanced",
+  "thumbnail": "videos/python-before-rust.png",
+  "thumbnailAlt": "The Squire and Tom race to tally receipts. Python, 52× faster in this test.",
+  "thumb": [
+    "PYTHON",
+    "52× FASTER",
+    "One built-in. One benchmark."
+  ],
+  "url": "dunderquest.com/learn/python",
+  "fps": 30,
+  "tempo": 1.07,
+  "art": {
+    "start": "content/videos/python/python-generators-ledger/art/start.jpg",
+    "middle": "content/videos/python/python-generators-ledger/art/middle.jpg",
+    "finish": "content/videos/python/python-generators-ledger/art/finish.jpg"
+  },
+  "music": {
+    "file": "games/dunder-quest/assets/audio/music_castle.ogg",
+    "gain_db": -25
+  },
+  "sfxFiles": {
+    "coin": "games/dunder-quest/assets/audio/jump.wav",
+    "card": "games/who/assets/audio/card.wav",
+    "goal": "games/dunder-quest/assets/audio/goal.wav"
+  },
+  "sfxGain": {
+    "coin": -18,
+    "card": -19,
+    "goal": -17
+  },
+  "cast": {
+    "squire": {
+      "name": "The Squire",
+      "voice": "will"
+    },
+    "tom": {
+      "name": "Tom the Enchanter",
+      "voice": "callum"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "The slow Rust call"
+    },
+    {
+      "at": "0:25",
+      "title": "Measure the right thing"
+    },
+    {
+      "at": "1:00",
+      "title": "One pass or one built-in?"
+    },
+    {
+      "at": "1:28",
+      "title": "Stream and share buffers"
+    },
+    {
+      "at": "2:00",
+      "title": "Python calls Rust with ctypes"
+    },
+    {
+      "at": "2:36",
+      "title": "The prompt to give your agent"
+    }
+  ],
+  "youtube": {
+    "title": "Before You Ask AI to Rewrite Python in Rust, Try This",
+    "description": "One million orders. Four ways to count rejects. A Python built-in beat our loop by 52×. Can Rust beat it, and would anyone notice?\n\nRun the benchmark (Python + Rust, no third-party packages):\nhttps://github.com/rlancer/dunder-quest/tree/main/content/videos/python/python-before-rust\n\nOur timings are medians of 11 runs on one Windows machine with CPython 3.12.12 and optimized Rust 1.99.1. The input was already in memory. The 500 ms dashboard is an illustrative budget. Your workload will differ.\n\n0:00 The slow Rust call\n0:25 Measure the right thing\n1:00 One pass or one built-in?\n1:28 Stream and share buffers\n2:00 Python calls Rust with ctypes\n2:36 The prompt to give your agent\n\nCopy this prompt into your coding agent:\nReproduce my slow request with representative data. Write a correctness test. Profile the whole request, including database and network waits. Compare the smallest fix with a batched native call, including packing and copies. Report end-to-end timings and deployment costs. Stop when you meet my target of ___ ms.\n\nWhich bottleneck should we test next? Leave a comment and subscribe for more experiments.\n\nFree Python lessons: https://dunderquest.com/learn/python/\n#Python #Rust #Performance",
+    "tags": [
+      "Python performance",
+      "Rust vs Python",
+      "Python optimization",
+      "ctypes",
+      "native libraries",
+      "profiling Python",
+      "AI coding agents",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Dunder Quest",
+      "Lessons"
+    ]
+  },
+  "snippets": {
+    "loop": {
+      "code": [
+        "def rejected(data):",
+        "    total = 0",
+        "    for status in data:",
+        "        if status == 0:",
+        "            total += 1",
+        "    return total",
+        "",
+        "print(rejected(bytes([1, 0, 0, 2])))"
+      ],
+      "out": "2"
+    },
+    "sql": {
+      "code": [
+        "import sqlite3",
+        "",
+        "db = sqlite3.connect(':memory:')",
+        "db.execute('CREATE TABLE orders(status INT)')",
+        "db.execute('INSERT INTO orders VALUES (1), (0), (0), (2)')",
+        "query = 'SELECT COUNT(*) FROM orders WHERE status = 0'",
+        "print(db.execute(query).fetchone()[0])"
+      ],
+      "out": "2"
+    },
+    "hist": {
+      "code": [
+        "from collections import Counter",
+        "",
+        "data = bytes([1, 0, 0, 2])",
+        "totals = Counter(data)",
+        "print(totals[0], totals[1], totals[2])"
+      ],
+      "out": "2 1 1"
+    },
+    "builtin": {
+      "code": [
+        "data = bytes([1, 0, 0, 2])",
+        "print(data.count(0))"
+      ],
+      "out": "2"
+    },
+    "chunks": {
+      "code": [
+        "from io import BytesIO",
+        "",
+        "stream = BytesIO(bytes([1, 0, 0, 2]))",
+        "total = 0",
+        "while block := stream.read(2):",
+        "    total += block.count(0)",
+        "print(total)"
+      ],
+      "out": "2"
+    },
+    "view": {
+      "code": [
+        "data = bytearray([1, 0, 0, 2])",
+        "copy = data[1:3]",
+        "view = memoryview(data)[1:3]",
+        "data[1] = 7",
+        "print(list(copy), list(view))"
+      ],
+      "out": "[0, 0] [7, 0]"
+    }
+  },
+  "beats": [
+    {
+      "who": "squire",
+      "text": "I asked for faster Python. I got Rust. And now my loop takes twenty times longer.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "hero",
+          "heading": "Rust made it slower?",
+          "detail": "One million orders • Four implementations",
+          "art": "start",
+          "sfx": "card"
+        }
+      ],
+      "chapter": "The slow Rust call"
+    },
+    {
+      "who": "tom",
+      "text": "I can make that same Rust function win. But first, bet on a winner. The loop, a Python built-in, or Rust?",
+      "do": [
+        {
+          "at": 0,
+          "kind": "diagram",
+          "heading": "Pick a winner",
+          "detail": "Count the rejected orders. Each status occupies one byte.",
+          "art": "middle",
+          "columns": [
+            [
+              "A",
+              "Python",
+              "A loop and a counter"
+            ],
+            [
+              "B",
+              "Built-in",
+              "One line of Python"
+            ],
+            [
+              "C",
+              "Rust",
+              "A native library"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Zero means rejected. Two zeroes next to each other count twice. Save examples like this before your agent touches the code. A faster wrong answer is a very expensive zero.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "split",
+          "heading": "1. Lock the answer",
+          "detail": "Also test empty input and a final zero.",
+          "art": "middle",
+          "snippet": "loop",
+          "focus": 4
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "We fed each version the same million random bytes already in memory. Eleven timed runs each. Median time for the Python loop? Forty-six milliseconds.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "diagram",
+          "heading": "2. Time the same job",
+          "detail": "Windows • CPython 3.12.12 • Rust 1.99.1 optimized • One machine",
+          "art": "middle",
+          "columns": [
+            [
+              "INPUT",
+              "1,000,000",
+              "Seeded status bytes"
+            ],
+            [
+              "ANSWER",
+              "3,874",
+              "Rejected orders"
+            ],
+            [
+              "LOOP",
+              "46.1 ms",
+              "Median of 11 runs"
+            ]
+          ],
+          "sfx": "card"
+        }
+      ],
+      "chapter": "Measure the right thing"
+    },
+    {
+      "who": "squire",
+      "text": "Hang on. My dashboard takes half a second. Even if that loop ran instantly, I would still be waiting almost half a second.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "diagram",
+          "heading": "3. Profile the request",
+          "detail": "Example budget • Sequential work • 500 ms total",
+          "art": "middle",
+          "columns": [
+            [
+              "FETCH",
+              "420 ms",
+              "Waiting for the data"
+            ],
+            [
+              "COUNT",
+              "46 ms",
+              "Our measured loop"
+            ],
+            [
+              "RENDER",
+              "34 ms",
+              "Build the response"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Exactly. Trace the database calls. If you see one query per order, fetch a batch. If the page only needs a count, why ship a million rows to Python?",
+      "do": [
+        {
+          "at": 0,
+          "kind": "diagram",
+          "heading": "4. Move less data",
+          "detail": "For orders stored in a database, compare query plans and total latency.",
+          "art": "middle",
+          "columns": [
+            [
+              "BEFORE",
+              "N queries",
+              "One per order"
+            ],
+            [
+              "BETTER",
+              "One query",
+              "Fetch a batch"
+            ],
+            [
+              "COUNT ONLY",
+              "One result",
+              "Aggregate in SQL"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Here the database does the counting. Check the query plan. You can return just one number and still scan the whole table.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "split",
+          "heading": "Count at the source",
+          "detail": "Check the rows scanned as well as the bytes sent.",
+          "art": "middle",
+          "snippet": "sql",
+          "focus": 6
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "But my statuses arrive in a file. And the boss wants a separate total for every status. Do I scan the file two hundred and fifty-six times?",
+      "do": [
+        {
+          "at": 0,
+          "kind": "split",
+          "heading": "5. Count once",
+          "detail": "A single pass builds all the totals.",
+          "art": "middle",
+          "snippet": "hist",
+          "focus": 4,
+          "sfx": "card"
+        }
+      ],
+      "chapter": "One pass or one built-in?"
+    },
+    {
+      "who": "tom",
+      "text": "Use a histogram for all the totals. For just zero, watch this. Bytes dot count runs the scan in native code inside the Python runtime.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "split",
+          "heading": "6. Try a built-in",
+          "detail": "One status to count • No extra package",
+          "art": "middle",
+          "snippet": "builtin",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Less than a millisecond. Fifty-two times faster on this input. I was about to give my agent the entire repository. It needed one line.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "diagram",
+          "heading": "One line wins round one",
+          "detail": "Same 3,874 rejects • In-memory scan only",
+          "art": "middle",
+          "columns": [
+            [
+              "LOOP",
+              "46.105 ms",
+              "Python iteration"
+            ],
+            [
+              "BYTES.COUNT",
+              "0.882 ms",
+              "One native scan"
+            ],
+            [
+              "RATIO",
+              "52×",
+              "On this machine"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "If the file is huge, read blocks and add their counts. This works because a status fits in one byte. A multi-byte record could straddle two blocks.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "split",
+          "heading": "7. Bound memory",
+          "detail": "Small demo blocks • Try larger reads on a real file.",
+          "art": "middle",
+          "snippet": "chunks",
+          "focus": 6,
+          "sfx": "card"
+        }
+      ],
+      "chapter": "Stream and share buffers"
+    },
+    {
+      "who": "tom",
+      "text": "And when another library needs a window into the data, slice a memory view. Here the original buffer changes and the view sees it too. A copy would still show zero.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "split",
+          "heading": "8. Skip a copy",
+          "detail": "The view shares storage. Keep the owner alive.",
+          "art": "middle",
+          "snippet": "view",
+          "focus": 3
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "For numeric work, NumPy can also view that buffer. Match the data type to the bytes. Time the conversions too. Turning a Python list into an array can cost more than the math.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "diagram",
+          "heading": "What does the library receive?",
+          "detail": "NumPy • One unsigned byte per status",
+          "art": "middle",
+          "columns": [
+            [
+              "FROM A LIST",
+              "np.array",
+              "Convert Python objects"
+            ],
+            [
+              "FROM BYTES",
+              "np.frombuffer",
+              "Use dtype=np.uint8"
+            ],
+            [
+              "MEASURE",
+              "End to end",
+              "Include any copies"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "So what did I do to Rust? I packed each status into its own tiny buffer, then called the library a million times.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "diagram",
+          "heading": "9. Batch native calls",
+          "detail": "Python → ctypes → optimized Rust • All packing included",
+          "art": "middle",
+          "columns": [
+            [
+              "ONE BYTE",
+              "Pack",
+              "Create a bytes object"
+            ],
+            [
+              "CROSS OVER",
+              "Call",
+              "Pass pointer and size"
+            ],
+            [
+              "BACK AGAIN",
+              "Sum",
+              "Add the result in Python"
+            ]
+          ],
+          "sfx": "card"
+        }
+      ],
+      "chapter": "Python calls Rust with ctypes"
+    },
+    {
+      "who": "tom",
+      "text": "That took almost a second. You paid for packing, conversion and a round trip for every byte. That timing includes all three.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "diagram",
+          "heading": "A million tiny calls",
+          "detail": "Same Rust function in both tests",
+          "art": "middle",
+          "columns": [
+            [
+              "PYTHON LOOP",
+              "46.1 ms",
+              "No foreign calls"
+            ],
+            [
+              "RUST PER BYTE",
+              "989 ms",
+              "Packing and calls"
+            ],
+            [
+              "RUST BATCH",
+              "?",
+              "Place your bet"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "With C types, declare the argument and return types to match the library. Pass the whole bytes object and its length. Zero is data here, so a string terminator would give the wrong answer.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "diagram",
+          "heading": "One buffer in, one count out",
+          "detail": "import ctypes as ct   •   data is bytes   •   out / name points to the library",
+          "art": "middle",
+          "columns": [
+            [
+              "POINTER",
+              "c_char_p",
+              "Start of the bytes"
+            ],
+            [
+              "LENGTH",
+              "c_size_t",
+              "Include embedded zeros"
+            ],
+            [
+              "RETURN",
+              "c_size_t",
+              "Number rejected"
+            ]
+          ],
+          "example": [
+            "rejected = ct.CDLL(str(out / name)).rejected",
+            "rejected.argtypes = [ct.c_char_p, ct.c_size_t]",
+            "rejected.restype = ct.c_size_t",
+            "rejected(data, len(data))"
+          ]
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Half a millisecond! Rust wins. But compared with the built-in, I only bought back about four tenths of a millisecond.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "diagram",
+          "heading": "Rust takes the lead",
+          "detail": "Medians • One million statuses • Same result",
+          "art": "middle",
+          "columns": [
+            [
+              "PYTHON LOOP",
+              "46.105 ms",
+              "Baseline"
+            ],
+            [
+              "BYTES.COUNT",
+              "0.882 ms",
+              "Already installed"
+            ],
+            [
+              "RUST BATCH",
+              "0.514 ms",
+              "One call via ctypes"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Would you ship a native library on every platform for that saving? Maybe, if you run this a billion times. For our dashboard, I would investigate the database.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "diagram",
+          "heading": "10. Price the last gain",
+          "detail": "Compare the gain with your actual latency or compute budget.",
+          "art": "middle",
+          "columns": [
+            [
+              "SAVED PER SCAN",
+              "0.368 ms",
+              "Built-in to batch"
+            ],
+            [
+              "AT 1 BILLION",
+              "~102 hours",
+              "If the gap holds"
+            ],
+            [
+              "ONE PAGE",
+              "< 1 ms",
+              "Check the fetch first"
+            ]
+          ],
+          "sfx": "card"
+        }
+      ],
+      "chapter": "The prompt to give your agent"
+    },
+    {
+      "who": "squire",
+      "text": "Here is what I would ask my agent now. Reproduce the slow request. Write a correctness test. Show me where the time goes.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "hero",
+          "heading": "Before you port",
+          "detail": "Reproduce the request. Test the answer. Profile the whole path.",
+          "art": "finish"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Then benchmark the smallest fix against a batched native call. Include copies. Show the end to end difference. Stop when we hit our target.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "hero",
+          "heading": "Give it a finish line",
+          "detail": "Compare the smallest fix with one native call. Include conversion costs.",
+          "art": "finish"
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "What is the slowest line in your app? Tell us below. The benchmark is in the description. Subscribe for more Python experiments at Dunder Quest.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "outro",
+          "heading": "What would you port?",
+          "detail": "Run the race on your machine.",
+          "art": "finish",
+          "sfx": "goal"
+        }
+      ]
+    }
+  ],
+  "duration": "3 min 15 sec",
+  "durationIso": "PT3M15S",
+  "codeLabel": "PYTHON  •  3.12+"
+}
