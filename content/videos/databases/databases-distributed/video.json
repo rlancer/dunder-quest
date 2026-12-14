@@ -1,0 +1,475 @@
+{
+  "episode": 5,
+  "series": "Box Office",
+  "title": "Distributed databases — Did that booking go through?",
+  "level": "advanced",
+  "cast": {
+    "nell": {
+      "name": "Nell",
+      "voice": "aEO01A4wXwd1O8GPgGlF"
+    },
+    "dev": {
+      "name": "Dev",
+      "voice": "UgBBYS2sOqTuMpoF3BR0"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "Replication lag"
+    },
+    {
+      "at": "0:34",
+      "title": "Sharding and hot spots"
+    },
+    {
+      "at": "1:11",
+      "title": "The reply that never arrived"
+    }
+  ],
+  "beats": [
+    {
+      "who": "nell",
+      "text": "Downstairs says sold. Upstairs says free. Which screen is lying?",
+      "chapter": "Replication lag",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "hero",
+          "heading": "Sold or free?",
+          "detail": "Two screens disagree about seat 7.",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "Upstairs is showing an older answer. The primary took the sale. The replica started with a copy and gets changes afterward. We’ve paused the update on its way upstairs.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Freeze the replica before the sale",
+          "snippet": "101",
+          "focus": 3
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "I could make the screen wait a second.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "diagram",
+          "heading": "A change in flight",
+          "detail": "Simulation · one sale, two copies",
+          "columns": [
+            [
+              "PRIMARY",
+              "Sold",
+              "Write committed"
+            ],
+            [
+              "REPLICA",
+              "Free",
+              "Waiting for replay"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "What if the change takes two? For a buyer who needs to see their own booking, we can read from the current primary or wait until the replica has applied that write.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Catch up to the write",
+          "snippet": "102",
+          "focus": 1
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "Now the upstairs screen is hiding a seat we could sell. So copying the data gives us more places to read, and a new question about how fresh the answer is.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Detect a second change in flight",
+          "snippet": "103",
+          "focus": 1
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "Let’s change the arrangement. Each venue now has one home tray. Even venue numbers go left. Odd ones go right. We’ve split ownership across shards.",
+      "chapter": "Sharding and hot spots",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Route by venue",
+          "snippet": "111",
+          "focus": 4,
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "Venue seventeen goes right. But if everyone wants venue two, the left tray still gets buried.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "diagram",
+          "heading": "Where’s the hot spot?",
+          "detail": "Simulation · route by venue number",
+          "columns": [
+            [
+              "SHARD 0",
+              "Even",
+              "Venue 2 · 20 + 30"
+            ],
+            [
+              "SHARD 1",
+              "Odd",
+              "Venue 3 · 10"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "That’s a hot spot. And a tour average needs information from both trays. The left side averages twenty-five. The right side averages ten. What would you put on the report?",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "diagram",
+          "heading": "Average of averages?",
+          "detail": "How many prices are behind each average?",
+          "columns": [
+            [
+              "SHARD 0",
+              "25",
+              "Two tickets"
+            ],
+            [
+              "SHARD 1",
+              "10",
+              "One ticket"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "Seventeen fifty?"
+    },
+    {
+      "who": "nell",
+      "text": "Wait. We gave one cheap seat as much say as two expensive ones. Send the totals and counts. Sixty across three tickets. Twenty each on average.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Recover the tour average",
+          "snippet": "113",
+          "focus": 5
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "My screen timed out. If I press again, am I buying two tickets?",
+      "chapter": "The reply that never arrived",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "hero",
+          "heading": "Did it go through?",
+          "detail": "A timeout leaves the buyer guessing.",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "Here’s what the buyer couldn’t see. The booking went through. Only the reply went missing. We need to recognize the same request when it comes back.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "diagram",
+          "heading": "The reply went missing",
+          "detail": "Simulation · the booking is already saved.",
+          "columns": [
+            [
+              "SERVER",
+              "Committed",
+              "Seat B4"
+            ],
+            [
+              "CLIENT",
+              "Timeout",
+              "Outcome unknown"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "Like the number on the back of Jo’s slip?",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Give the request a stable key",
+          "snippet": "121",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "This time the client picks the number before sending anything. Same intended purchase, same key. Try request nine again. The unique key prevents another insert. Fetch the saved seat and compare it with the request.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Replay the same request",
+          "snippet": "122",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "B4 again. Same answer. What if I ask for C2 with that number?",
+      "say": "B four again. Same answer. What if I ask for C two with that number?",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Spot a changed request",
+          "snippet": "123",
+          "focus": 1
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "Reject the mismatch. A new purchase gets a new key. And if there’s a separate payment service, it needs duplicate protection too.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "diagram",
+          "heading": "Check the intent",
+          "detail": "Protect external payments separately.",
+          "columns": [
+            [
+              "SAME PURCHASE",
+              "Reuse",
+              "Same key and details"
+            ],
+            [
+              "NEW PURCHASE",
+              "New key",
+              "Different intent"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "That’s the first time I’ve been pleased to hear absolutely nothing from that printer.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "hero",
+          "heading": "One printout",
+          "detail": "One successful purchase."
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "Try all twelve lessons at Dunder Quest. Thanks for coming to the box office!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "outro",
+          "art": "nell",
+          "heading": "Your turn",
+          "detail": "Distributed databases",
+          "sfx": "goal"
+        }
+      ]
+    }
+  ],
+  "summary": "Trace a stale read, combine results across shards and retry an order after the confirmation goes missing.",
+  "thumb": [
+    "SOLD",
+    "OR FREE?",
+    "Distributed databases"
+  ],
+  "thumbnail": "videos/databases-distributed.png",
+  "thumbnailAlt": "SOLD · OR FREE? · Distributed databases",
+  "tempo": 1.07,
+  "fps": 30,
+  "url": "dunderquest.com/learn/databases",
+  "art": {
+    "start": "content/videos/databases/databases-distributed/art/start.jpg",
+    "middle": "content/videos/databases/databases-distributed/art/middle.jpg",
+    "finish": "content/videos/databases/databases-distributed/art/finish.jpg",
+    "nell": "content/videos/databases/databases-distributed/art/nell.jpg"
+  },
+  "snippets": {
+    "101": {
+      "lesson": "replication-lag",
+      "card": "step-1",
+      "code": [
+        "CREATE TABLE leader AS",
+        "SELECT 7 AS id, false AS sold;",
+        "CREATE TABLE replica AS SELECT * FROM leader;",
+        "UPDATE leader SET sold = true WHERE id = 7;",
+        "SELECT sold FROM replica WHERE id = 7;"
+      ],
+      "out": "Replica · false"
+    },
+    "102": {
+      "lesson": "replication-lag",
+      "card": "step-2",
+      "code": [
+        "UPDATE replica SET sold = true WHERE id = 7;",
+        "SELECT sold FROM replica WHERE id = 7;"
+      ],
+      "out": "Replica after replay · true"
+    },
+    "103": {
+      "lesson": "replication-lag",
+      "card": "step-3",
+      "code": [
+        "UPDATE leader SET sold = false WHERE id = 7;",
+        "SELECT l.id, l.sold AS current_sale, r.sold AS copy",
+        "FROM leader l JOIN replica r USING (id)",
+        "WHERE l.sold <> r.sold;"
+      ],
+      "out": "7 · primary false · replica true"
+    },
+    "111": {
+      "lesson": "sharding",
+      "card": "step-1",
+      "code": [
+        "CREATE TABLE bookings AS",
+        "SELECT * FROM (VALUES (2, 20), (2, 30), (3, 10))",
+        "AS t(venue, price);",
+        "SELECT venue, venue % 2 AS shard, price",
+        "FROM bookings ORDER BY venue, price;"
+      ],
+      "out": "Venue 2 → 0      Venue 3 → 1"
+    },
+    "113": {
+      "lesson": "sharding",
+      "card": "step-3",
+      "code": [
+        "WITH parts AS (",
+        "  SELECT venue % 2 AS shard,",
+        "         SUM(price) AS gross, COUNT(price) AS n",
+        "  FROM bookings GROUP BY shard",
+        ")",
+        "SELECT SUM(gross) / SUM(n) FROM parts;"
+      ],
+      "out": "60 ÷ 3 = 20"
+    },
+    "121": {
+      "lesson": "safe-retries",
+      "card": "step-1",
+      "code": [
+        "CREATE TABLE purchases (",
+        "  request_id VARCHAR PRIMARY KEY,",
+        "  seat VARCHAR UNIQUE",
+        ");",
+        "INSERT INTO purchases VALUES ('req-9', 'B4');"
+      ],
+      "out": "req-9 · B4"
+    },
+    "122": {
+      "lesson": "safe-retries",
+      "card": "step-2",
+      "code": [
+        "INSERT INTO purchases VALUES ('req-9', 'B4')",
+        "ON CONFLICT (request_id) DO NOTHING;",
+        "SELECT seat FROM purchases",
+        "WHERE request_id = 'req-9';"
+      ],
+      "out": "B4 · still one booking"
+    },
+    "123": {
+      "lesson": "safe-retries",
+      "card": "step-3",
+      "code": [
+        "SELECT seat, seat = 'C2' AS matches_request",
+        "FROM purchases WHERE request_id = 'req-9';"
+      ],
+      "out": "B4 · false"
+    }
+  },
+  "music": {
+    "file": "games/dunder-quest/assets/audio/music_castle.ogg",
+    "gain_db": -27
+  },
+  "sfxFiles": {
+    "card": "games/who/assets/audio/card.wav",
+    "goal": "games/dunder-quest/assets/audio/goal.wav"
+  },
+  "sfxGain": {
+    "card": -20,
+    "goal": -21
+  },
+  "youtube": {
+    "title": "Distributed databases — Did that booking go through? | Box Office 5",
+    "tags": [
+      "databases",
+      "SQL",
+      "Dunder Quest",
+      "replication lag",
+      "sharding",
+      "distributed systems",
+      "idempotency"
+    ],
+    "playlists": [
+      "Databases",
+      "Lessons"
+    ],
+    "category": "27",
+    "video": "ttgmfLO_Zzo",
+    "published": "2026-12-13",
+    "description": "Trace a stale read, combine results across shards and retry an order after the confirmation goes missing.\n\nTry the examples and quick checks at https://dunderquest.com/learn/databases/\n\n0:00 Replication lag\n0:34 Sharding and hot spots\n1:11 The reply that never arrived\n\nBox Office · Episode 5 of 5 · Dunder Quest"
+  },
+  "duration": "2 min 2 sec",
+  "durationIso": "PT2M2S"
+}

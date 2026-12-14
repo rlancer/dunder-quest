@@ -1,0 +1,381 @@
+{
+  "episode": 3,
+  "series": "Box Office",
+  "title": "DuckDB and Parquet — Can a laptop settle the tour?",
+  "level": "intermediate",
+  "cast": {
+    "nell": {
+      "name": "Nell",
+      "voice": "aEO01A4wXwd1O8GPgGlF"
+    },
+    "dev": {
+      "name": "Dev",
+      "voice": "UgBBYS2sOqTuMpoF3BR0"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "Indexes and scans"
+    },
+    {
+      "at": "0:52",
+      "title": "DuckDB and Parquet"
+    },
+    {
+      "at": "1:21",
+      "title": "Two ways to win"
+    }
+  ],
+  "beats": [
+    {
+      "who": "nell",
+      "text": "Find eighty-two in there. Then tell me how many people sat in each section.",
+      "chapter": "Indexes and scans",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "hero",
+          "heading": "Find ticket 82",
+          "detail": "A hundred thousand tickets at the gate.",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "Two jobs again. I’ve numbered these from zero through ninety-nine thousand nine hundred and ninety-nine. Four sections, taking turns. How many tickets match that code?",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "diagram",
+          "heading": "How many match?",
+          "detail": "Codes run from 0 to 99,999.",
+          "columns": [
+            [
+              "ONE CODE",
+              "1",
+              "Ticket 82"
+            ],
+            [
+              "ONE SECTION",
+              "25,000",
+              "Four equal groups"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "One. Please tell me you’re not going to look through the whole pile."
+    },
+    {
+      "who": "dev",
+      "text": "An index gives the database a way to find a code directly. It costs space and takes work to maintain. Let’s ask DuckDB what it plans to do.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Look up a single code",
+          "snippet": "51",
+          "focus": 3
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "That says sequential scan. Didn’t you just make an index?"
+    },
+    {
+      "who": "dev",
+      "text": "I did. The engine still gets to choose. This is the proposed plan on our setup. To see what actually ran, use explain analyze. Try that on your second question.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Inspect a full count by section",
+          "snippet": "52",
+          "focus": 1
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "Every ticket counts for that one."
+    },
+    {
+      "who": "dev",
+      "text": "Right. And each section has twenty-five thousand tickets. Reading just the section column gets us the counts without looking up a single code.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Measure selectivity",
+          "snippet": "53",
+          "focus": 3
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "I’ve got the tour export. Where’s the database server?",
+      "chapter": "DuckDB and Parquet",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "hero",
+          "heading": "Where’s the server?",
+          "detail": "Analyze the export on a laptop.",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "For this job DuckDB runs right on the laptop. Let’s make a little version of your export. Copy these rows to a fresh Parquet file. Parquet groups values by column inside each chunk of rows.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Make a Parquet file",
+          "snippet": "61",
+          "focus": 5
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "We want York’s revenue. Which strips do we need?",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "diagram",
+          "heading": "Which columns matter?",
+          "detail": "Find the total for York.",
+          "columns": [
+            [
+              "CITY",
+              "York",
+              "Filter"
+            ],
+            [
+              "PRICE",
+              "20 + 25",
+              "Sum"
+            ],
+            [
+              "SEAT",
+              "Skip",
+              "Unused"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "City to find York. Price to do the adding. Nobody cares where they sat."
+    },
+    {
+      "who": "dev",
+      "text": "Exactly. DuckDB can read those columns directly from the file. Twenty plus twenty-five. Forty-five.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Read two columns",
+          "snippet": "62",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "Put both cities on the board. York wins. Why’s Bath asking for a trophy?",
+      "chapter": "Two ways to win",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Rank the cities straight from disk",
+          "snippet": "63",
+          "focus": 1,
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "dev",
+      "text": "Check the ticket counts. York made forty-five across two tickets. Bath made thirty on one. Who got more per ticket?",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "diagram",
+          "heading": "Average ticket price",
+          "detail": "Divide each gross by its ticket count.",
+          "columns": [
+            [
+              "YORK",
+              "45 ÷ 2",
+              "22.50"
+            ],
+            [
+              "BATH",
+              "30 ÷ 1",
+              "30.00"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "nell",
+      "text": "Bath. I’ll give them the smaller trophy. Now the manager wants to know how many different people came back for another night."
+    },
+    {
+      "who": "nell",
+      "text": "Run the Parquet example in our Databases course. Next stop, the data lake.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "outro",
+          "art": "nell",
+          "heading": "Your turn",
+          "detail": "A tour on a laptop",
+          "sfx": "goal"
+        }
+      ]
+    }
+  ],
+  "summary": "Inspect a real query plan, read Parquet directly in DuckDB and find out why two cities both claim first place.",
+  "thumb": [
+    "DUCKDB",
+    "+ PARQUET",
+    "A tour on a laptop"
+  ],
+  "thumbnail": "videos/databases-duckdb-parquet.png",
+  "thumbnailAlt": "DUCKDB · + PARQUET · A tour on a laptop",
+  "tempo": 1.07,
+  "fps": 30,
+  "url": "dunderquest.com/learn/databases",
+  "art": {
+    "start": "content/videos/databases/databases-duckdb-parquet/art/start.jpg",
+    "middle": "content/videos/databases/databases-duckdb-parquet/art/middle.jpg",
+    "finish": "content/videos/databases/databases-duckdb-parquet/art/finish.jpg",
+    "nell": "content/videos/databases/databases-duckdb-parquet/art/nell.jpg"
+  },
+  "snippets": {
+    "51": {
+      "lesson": "indexes-and-scans",
+      "card": "step-1",
+      "code": [
+        "CREATE TABLE gate AS",
+        "SELECT i AS code, i % 4 AS section",
+        "FROM range(100000) AS t(i);",
+        "CREATE INDEX gate_code ON gate(code);",
+        "EXPLAIN SELECT * FROM gate WHERE code = 82;"
+      ],
+      "out": "Plan on this run · Sequential Scan"
+    },
+    "52": {
+      "lesson": "indexes-and-scans",
+      "card": "step-2",
+      "code": [
+        "EXPLAIN ANALYZE",
+        "SELECT section, COUNT(*)",
+        "FROM gate GROUP BY section;"
+      ],
+      "out": "4 groups · 25,000 per group"
+    },
+    "53": {
+      "lesson": "indexes-and-scans",
+      "card": "step-3",
+      "code": [
+        "SELECT COUNT(*) AS matches,",
+        "       COUNT(*) * 100.0 / 100000 AS pct",
+        "FROM gate WHERE section = 1;"
+      ],
+      "out": "25,000 rows · 25%"
+    },
+    "61": {
+      "lesson": "duckdb-and-parquet",
+      "card": "step-1",
+      "code": [
+        "COPY (",
+        "  SELECT * FROM (VALUES",
+        "    ('York', 20, 'B4'),",
+        "    ('Bath', 30, 'C2'),",
+        "    ('York', 25, 'A1')",
+        "  ) AS sales(city, price, seat)",
+        ") TO 'tour_demo.parquet' (FORMAT PARQUET);"
+      ],
+      "out": "tour_demo.parquet"
+    },
+    "62": {
+      "lesson": "duckdb-and-parquet",
+      "card": "step-2",
+      "code": [
+        "SELECT SUM(price) AS revenue",
+        "FROM read_parquet('tour_demo.parquet')",
+        "WHERE city = 'York';"
+      ],
+      "out": "York · 45"
+    },
+    "63": {
+      "lesson": "duckdb-and-parquet",
+      "card": "step-3",
+      "code": [
+        "SELECT city, COUNT(*) AS tickets, SUM(price) AS gross",
+        "FROM 'tour_demo.parquet'",
+        "GROUP BY city ORDER BY gross DESC;"
+      ],
+      "out": "York · 2 · 45      Bath · 1 · 30"
+    }
+  },
+  "music": {
+    "file": "games/dunder-quest/assets/audio/music_castle.ogg",
+    "gain_db": -27
+  },
+  "sfxFiles": {
+    "card": "games/who/assets/audio/card.wav",
+    "goal": "games/dunder-quest/assets/audio/goal.wav"
+  },
+  "sfxGain": {
+    "card": -20,
+    "goal": -21
+  },
+  "youtube": {
+    "title": "DuckDB and Parquet — Can a laptop settle the tour? | Box Office 3",
+    "tags": [
+      "databases",
+      "SQL",
+      "Dunder Quest",
+      "DuckDB",
+      "Parquet",
+      "SQL indexes",
+      "EXPLAIN ANALYZE"
+    ],
+    "playlists": [
+      "Databases",
+      "Lessons"
+    ],
+    "category": "27",
+    "video": "fv8DhdbpZeY",
+    "published": "2026-12-13",
+    "description": "Inspect a real query plan, read Parquet directly in DuckDB and find out why two cities both claim first place.\n\nTry the examples and quick checks at https://dunderquest.com/learn/databases/\n\n0:00 Indexes and scans\n0:52 DuckDB and Parquet\n1:21 Two ways to win\n\nBox Office · Episode 3 of 5 · Dunder Quest"
+  },
+  "duration": "1 min 49 sec",
+  "durationIso": "PT1M49S"
+}

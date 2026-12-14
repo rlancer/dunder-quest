@@ -1,0 +1,20 @@
+@import "../python/stage.css";
+body{--c:#80f1dc;--a:#ffbd52}
+#caption.nell b{background:var(--a)}
+#caption.dev em{color:var(--c)}
+#caption{font-size:48px}
+#scene{background:linear-gradient(90deg,#080c21fa 0%,#080c21cf 37%,transparent 80%)}
+h1{font-size:145px;letter-spacing:-4px}
+.thumb{padding-top:162px}
+.hero{border-left:0;border-top:9px solid var(--a);max-width:1000px}
+div.split{grid-template-columns:565px 1fr}
+div.split h2{font-size:58px}
+.frame{height:320px}
+.columns p{font-size:33px}
+.columns h2{font-size:65px}
+aside{font-size:32px}
+#hud b,.label,footer{white-space:nowrap}
+#hud{border-bottom:3px solid #b77f38}
+.ticket{padding:14px 20px;border-block:3px dashed #d5964d;color:var(--a);font:700 32px Libre}
+.diagram section{border-radius:12px;border-top-color:var(--a)}
+.diagram section b{font-size:26px}
