@@ -10,6 +10,54 @@ import { buildTopicLesson } from "./lessons.ts";
 import { buildSearchIndex } from "./search.ts";
 import { buildTeachers } from "./teachers.ts";
 
+describe("Python written lessons", () => {
+  test("the syllabus, search and teachers page link to the course alongside the game", () => {
+    const bank = topicLessons("python")!;
+    expect(bank.lessons.map(l => l.level)).toEqual([
+      ...Array(3).fill("beginner"), ...Array(5).fill("intermediate"), ...Array(4).fill("advanced"),
+    ]);
+    const hub = buildLearnTopic("python", [], "../../");
+    expect(hub).toContain('href="../../lessons/"');
+    expect(hub).toContain('href="../../guide/"');
+    expect(buildTeachers("../")).toContain('href="../learn/python/#learn-lessons"');
+    const entries = buildSearchIndex([], {});
+    bank.lessons.forEach((lesson, i) => {
+      const url = `/learn/python/${lesson.slug}/`;
+      expect(hub).toContain(`href="../..${url}"`);
+      expect(entries.some(e => e.kind === "lesson" && e.url === url)).toBe(true);
+      const html = buildTopicLesson("python", bank, i, topicAccent("python"), "../../../");
+      expect(html).toContain(`Lesson ${i + 1} of 12`);
+      expect(html).toContain('href="../../../learn/python/#try"');
+      expect(html).toContain("data-lesson-checks");
+      for (const card of lesson.cards) expect(html).toContain(`id="${card.id}"`);
+    });
+  });
+
+  test("playground Python reproduces every output comment and quick check answer", async () => {
+    const { loadPyodide } = await import("pyodide");
+    const py = await loadPyodide();
+    const bank = topicLessons("python")!;
+    expect(bank.specNote).toContain(py.runPython("import platform\nplatform.python_version()"));
+    // Give each example its own namespace so it must work when copied on its own.
+    py.runPython(`
+from contextlib import redirect_stdout
+from io import StringIO
+def output(source):
+    with redirect_stdout(StringIO()) as result:
+        exec(source, {})
+    return result.getvalue().rstrip("\\n")
+`);
+    for (const lesson of bank.lessons) {
+      for (const item of [...lesson.cards, ...lesson.checks]) {
+        expect(item.lang).toBe("Python");
+        const code = item.code!.join("\n");
+        const expected = "answer" in item ? item.options[item.answer] : code.match(/  # (.+)$/)?.[1];
+        expect(py.runPython(`output(${JSON.stringify(code)})`), lesson.slug + "\n" + code).toBe(expected);
+      }
+    }
+  }, 30000);
+});
+
 describe("topics, game-less topic hubs, and MCP written lessons", () => {
   test("mcp is registered in content/topics.json with its SVG logo", () => {
     expect(TOPICS.mcp).toEqual({
