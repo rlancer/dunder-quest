@@ -1,0 +1,683 @@
+{
+  "episode": 5,
+  "series": "Just One More JOIN",
+  "title": "Distributed databases — One room, two bills",
+  "summary": "Mrs. Harrow blames a duplicate bill on the hotel network. Follow the booking across a lagging replica, locate its shard and use a request ID to reconstruct a lost reply.",
+  "level": "advanced",
+  "thumbnail": "videos/databases-case-distributed.png",
+  "thumbnailAlt": "Lieutenant Colonna and Mrs. Harrow — ONE ROOM TWO BILLS Distributed databases",
+  "thumb": [
+    "ONE ROOM",
+    "TWO BILLS",
+    "Distributed databases"
+  ],
+  "suspect": "harrow",
+  "art": {
+    "room": "games/lieutenant/assets/backgrounds/hotel.png",
+    "desk": "games/lieutenant/assets/backgrounds/desk.png",
+    "lt": "games/lieutenant/assets/sprites/lt.png",
+    "null": "games/lieutenant/assets/sprites/null.png",
+    "suspect": "games/lieutenant/assets/sprites/harrow.png"
+  },
+  "tempo": 1.01,
+  "music": {
+    "file": "games/lieutenant/assets/audio/music_case.ogg",
+    "gain_db": -22
+  },
+  "sfx": "games/lieutenant/assets/audio",
+  "sfxGain": {
+    "turn": -17,
+    "dial": -19,
+    "page": -17,
+    "teletype": -21,
+    "sting": -19,
+    "ding": -17
+  },
+  "cast": {
+    "lt": {
+      "name": "Lt. Colonna",
+      "voice": "chris"
+    },
+    "doris": {
+      "name": "Doris",
+      "voice": "sarah"
+    },
+    "harrow": {
+      "name": "Mrs. Harrow",
+      "voice": "lily"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "Two copies of room 412"
+    },
+    {
+      "at": "0:20",
+      "title": "Replication lag"
+    },
+    {
+      "at": "1:06",
+      "title": "Sharding and the average trap"
+    },
+    {
+      "at": "2:13",
+      "title": "Timeouts and safe retries"
+    }
+  ],
+  "setup": "CREATE TABLE front_desk AS SELECT 412 AS room, false AS sold;\nCREATE TABLE lobby AS SELECT * FROM front_desk;\nUPDATE front_desk SET sold=true WHERE room=412;\nCREATE TABLE stays AS SELECT * FROM (VALUES (2,412,90),(2,415,90),(3,505,60)) t(hotel,room,price);\nCREATE TABLE bookings (request VARCHAR PRIMARY KEY, room INT UNIQUE);\nINSERT INTO bookings VALUES ('R9',412);",
+  "sql": {
+    "lag": [
+      "SELECT f.sold AS desk, l.sold AS lobby\nFROM front_desk f JOIN lobby l USING (room);",
+      "true,false"
+    ],
+    "catchup": [
+      "UPDATE lobby SET sold = true WHERE room = 412;\nSELECT sold FROM lobby WHERE room = 412;",
+      "true"
+    ],
+    "shard": [
+      "SELECT hotel, room, hotel % 2 AS shard\nFROM stays ORDER BY room;",
+      "2,412,0\n2,415,0\n3,505,1"
+    ],
+    "avg": [
+      "SELECT SUM(price) / COUNT(price)\nFROM stays;",
+      "80.0"
+    ],
+    "retry": [
+      "INSERT INTO bookings VALUES ('R9', 412)\nON CONFLICT (request) DO NOTHING;",
+      ""
+    ],
+    "receipt": [
+      "SELECT request, room FROM bookings\nWHERE request = 'R9';",
+      "R9,412"
+    ],
+    "total": [
+      "SELECT COUNT(*) FROM bookings\nWHERE request = 'R9';",
+      "1"
+    ]
+  },
+  "files": {
+    "stub": "HARROW GRAND|room|request|charge\n412|R9|$90\n412|R9|$90",
+    "copies": "FRONT DESK|room|sold\n412|true//LOBBY|room|sold\n412|false",
+    "arrive": "FRONT DESK|room|sold\n412|true//LOBBY|room|sold\n412|true",
+    "route": "SHARD 0|hotel|room|price\n2|412|$90\n2|415|$90//SHARD 1|hotel|room|price\n3|505|$60",
+    "rule": "ROUTING RULE|hotel|remainder|shard\n2|0|0\n3|1|1",
+    "partial": "SHARD 0|gross|rooms\n$180|2//SHARD 1|gross|rooms\n$60|1",
+    "math": "ALL THREE STAYS|gross|rooms|average\n$240|3|$80",
+    "log": "NETWORK LOG|time|event\n9:00|R9 sent for room 412\n9:01|Booking saved\n9:02|Reply lost",
+    "replay": "DELIVERIES|time|request|room\n9:00|R9|412\n9:03|R9|412",
+    "one": "SAVED BOOKINGS|request|room\n*R9|412",
+    "change": "SAVED|request|room\nR9|412//RETRY|request|room\nR9|415",
+    "bill": "BOOKINGS|request|count\nR9|1//BILL|request|lines\nR9|2"
+  },
+  "beats": [
+    {
+      "who": "harrow",
+      "text": "One room, two copies of the same bill. Put them both under the door. If he objects, blame the network.",
+      "chapter": "Two copies of room 412",
+      "do": [
+        {
+          "at": 0,
+          "scene": "cold",
+          "heading": "The Harrow Grand",
+          "file": "stub",
+          "sfx": "sting"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Mrs. Harrow, my brother-in-law slept in one bed last night. Somehow he woke up owing you for two.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "room",
+          "heading": "A $180 wake-up call"
+        }
+      ]
+    },
+    {
+      "who": "harrow",
+      "text": "The desk said sold. The lobby said vacant. Two computers, Lieutenant. Two bookings.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "room",
+          "heading": "Two screens disagree"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Doris, can you show me how two screens could disagree about one room?",
+      "chapter": "Replication lag",
+      "do": [
+        {
+          "at": 0,
+          "scene": "phone",
+          "heading": "A replay in two local tables",
+          "file": "copies",
+          "sfx": "dial"
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "The front desk is the primary. It accepted the booking. The lobby reads a replica, a copy that gets changes a little later.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "board",
+          "heading": "One room in two places",
+          "file": "copies",
+          "trace": [
+            [
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              3,
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Freeze the replay right there. The sale has committed. The update is on its way upstairs. What would the lobby clerk tell a caller?",
+      "hold": 3.4,
+      "do": [
+        {
+          "at": 0,
+          "scene": "ask",
+          "heading": "Is 412 free on the lobby screen?",
+          "file": "copies",
+          "sfx": "turn"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "He'd say yes. He's reading yesterday's newspaper. Well, a second ago's newspaper.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "proof",
+          "heading": "A stale read",
+          "file": "copies",
+          "query": "lag",
+          "sfx": "ding",
+          "line": 1,
+          "trace": [
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "That's replication lag. Now I'll apply the change by hand. See? The copy catches up. Still only one sale.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "run",
+          "heading": "Replay reaches the lobby",
+          "file": "arrive",
+          "query": "catchup",
+          "sfx": "teletype",
+          "line": 1,
+          "trace": [
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "So if my brother-in-law wants confirmation, read it back from the primary. Or wait until that copy has his change.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "board",
+          "heading": "Wait for this particular write",
+          "file": "arrive"
+        }
+      ]
+    },
+    {
+      "who": "harrow",
+      "text": "There are three hotels in this chain. You won't even know which office to ask.",
+      "chapter": "Sharding and the average trap",
+      "do": [
+        {
+          "at": 0,
+          "scene": "room",
+          "heading": "Where is the original?"
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Here's their filing rule. Divide the hotel number by two. Keep the remainder. Even hotels go to shard zero. Odd ones go to shard one.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "paper",
+          "heading": "One owner for each hotel",
+          "file": "rule",
+          "query": "shard",
+          "sfx": "page",
+          "line": 1,
+          "trace": [
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              1,
+              1
+            ],
+            [
+              3,
+              0,
+              1,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Copying gave us two versions of one room. Sharding divides the rooms between offices. We're at hotel two. Which office owns four twelve?",
+      "hold": 3.4,
+      "do": [
+        {
+          "at": 0,
+          "scene": "ask",
+          "heading": "Shard 0 or shard 1?",
+          "file": "rule",
+          "sfx": "turn"
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Zero. All of hotel two lands there. Sell out that hotel and that one shard can get swamped.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "proof",
+          "heading": "Hotel 2 lives on shard 0",
+          "file": "route",
+          "query": "shard",
+          "sfx": "ding",
+          "line": 1,
+          "trace": [
+            [
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              3,
+              0,
+              2,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "harrow",
+      "text": "My average rate is seventy-five dollars. Ninety at one office, sixty at the other. Even you can do that arithmetic.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "room",
+          "heading": "A suspicious average"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Hang on. Two people paid ninety. One paid sixty. Give both offices the same vote and the cheap room counts twice. What's the average per room?",
+      "hold": 3.4,
+      "do": [
+        {
+          "at": 0,
+          "scene": "ask",
+          "heading": "Count the rooms, then divide",
+          "file": "route",
+          "sfx": "turn"
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Add the two totals. A hundred eighty plus sixty. Now add the counts. Two plus one.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "board",
+          "heading": "Combine sums and counts",
+          "file": "partial",
+          "trace": [
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              1,
+              1
+            ],
+            [
+              4,
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Two hundred forty divided by three. Eighty dollars. I'll put that in my report.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "run",
+          "heading": "Every room gets one vote",
+          "file": "math",
+          "query": "avg",
+          "sfx": "teletype",
+          "line": 1,
+          "trace": [
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              0,
+              1,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Well, good night, Mrs. Harrow. Oh, before I forget. What happened to the reply?",
+      "chapter": "Timeouts and safe retries",
+      "do": [
+        {
+          "at": 0,
+          "scene": "exit",
+          "heading": "The missing reply",
+          "sfx": "turn"
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Request R nine reached the hotel. They saved the booking. Then the reply got lost. All the guest saw was a timeout.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "phone",
+          "heading": "A timeout leaves two possibilities",
+          "file": "log",
+          "sfx": "dial",
+          "trace": [
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              0,
+              2,
+              1
+            ],
+            [
+              4,
+              0,
+              3,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "So he couldn't tell if it worked. He pressed again. Look at these two messages. What's exactly the same?",
+      "hold": 3.4,
+      "do": [
+        {
+          "at": 0,
+          "scene": "ask",
+          "heading": "Find the clue on both slips",
+          "file": "replay",
+          "sfx": "turn"
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "R nine. The client reused the same request ID for the same purchase. It's the primary key in our booking table.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "board",
+          "heading": "One intent, one request ID",
+          "file": "replay",
+          "trace": [
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              2,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Try inserting it again. On conflict, do nothing. The second delivery leaves the original booking alone. That's an idempotent retry.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "paper",
+          "heading": "Replaying R9 adds no booking",
+          "file": "one",
+          "query": "retry",
+          "sfx": "page",
+          "line": 2,
+          "trace": [
+            [
+              2,
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Now read the saved result. Four twelve. If somebody used R nine for four fifteen instead, would we tell them it worked?",
+      "hold": 3.4,
+      "do": [
+        {
+          "at": 0,
+          "scene": "ask",
+          "heading": "Same key, different room",
+          "file": "change",
+          "query": "receipt",
+          "sfx": "turn",
+          "line": 2,
+          "trace": [
+            [
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              3,
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "No. Reject the mismatch. A new purchase needs a new key. And billing needs its own duplicate protection.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "board",
+          "heading": "Check the details before replying",
+          "file": "change"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "One booking in the register. Two lines on the bill. I believe the network's entitled to an apology.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "proof",
+          "heading": "One booking, two charges",
+          "file": "bill",
+          "query": "total",
+          "sfx": "ding",
+          "line": 1,
+          "trace": [
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "harrow",
+      "text": "Would your brother-in-law accept a complimentary night?",
+      "do": [
+        {
+          "at": 0,
+          "scene": "caught",
+          "heading": "The duplicate bill"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Only if you promise to charge him nothing. Once.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "end",
+          "heading": "Replay the booking",
+          "sfx": "sting"
+        }
+      ]
+    }
+  ],
+  "youtube": {
+    "title": "Distributed databases — One room, two bills | Just One More JOIN #5",
+    "video": "",
+    "published": "",
+    "category": "27",
+    "tags": [
+      "databases",
+      "Dunder Quest",
+      "Just One More JOIN",
+      "distributed databases",
+      "replication lag",
+      "sharding",
+      "idempotency",
+      "database retries"
+    ],
+    "playlists": [
+      "Databases",
+      "Just One More JOIN",
+      "Lessons"
+    ],
+    "description": "Mrs. Harrow blames a duplicate bill on the hotel network. Follow the booking across a lagging replica, locate its shard and use a request ID to reconstruct a lost reply.\n\nWork the case in the Databases course at https://dunderquest.com/learn/databases/\n\nPlay the SQL game at https://dunderquest.com/lieutenant/\n\n0:00 Two copies of room 412\n0:20 Replication lag\n1:06 Sharding and the average trap\n2:13 Timeouts and safe retries\n\nJust One More JOIN · Case 5 of 5 · Dunder Quest"
+  },
+  "duration": "3 min 29 sec",
+  "durationIso": "PT3M29S",
+  "lessonCues": {
+    "replication-lag": "0:00",
+    "sharding": "1:06",
+    "safe-retries": "2:13"
+  }
+}

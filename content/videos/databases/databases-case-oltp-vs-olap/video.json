@@ -1,0 +1,585 @@
+{
+  "episode": 2,
+  "series": "Just One More JOIN",
+  "title": "OLTP vs OLAP — The court that sold twice",
+  "summary": "Bannister tries to collect twice for a single hour on Court Three. Rewind the booking, inspect the club’s report and decide which receipt survives a rollback.",
+  "level": "intermediate",
+  "thumbnail": "videos/databases-case-oltp-vs-olap.png",
+  "thumbnailAlt": "Lieutenant Colonna and Ms. Bannister — SOLD TWICE? OLTP vs OLAP",
+  "thumb": [
+    "SOLD",
+    "TWICE?",
+    "OLTP vs OLAP"
+  ],
+  "suspect": "bannister",
+  "art": {
+    "room": "games/lieutenant/assets/backgrounds/club.png",
+    "desk": "games/lieutenant/assets/backgrounds/desk.png",
+    "lt": "games/lieutenant/assets/sprites/lt.png",
+    "null": "games/lieutenant/assets/sprites/null.png",
+    "suspect": "games/lieutenant/assets/sprites/bannister.png"
+  },
+  "tempo": 1.01,
+  "music": {
+    "file": "games/lieutenant/assets/audio/music_case.ogg",
+    "gain_db": -22
+  },
+  "sfx": "games/lieutenant/assets/audio",
+  "sfxGain": {
+    "turn": -17,
+    "dial": -19,
+    "page": -17,
+    "teletype": -21,
+    "sting": -19,
+    "ding": -17
+  },
+  "cast": {
+    "lt": {
+      "name": "Lt. Colonna",
+      "voice": "chris"
+    },
+    "doris": {
+      "name": "Doris",
+      "voice": "sarah"
+    },
+    "bannister": {
+      "name": "Ms. Bannister",
+      "voice": "jessica"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "Two receipts for one hour"
+    },
+    {
+      "at": "0:18",
+      "title": "OLTP at the booking desk"
+    },
+    {
+      "at": "1:21",
+      "title": "OLAP in the back office"
+    },
+    {
+      "at": "2:04",
+      "title": "Commit or roll back"
+    }
+  ],
+  "setup": "CREATE TABLE slots (court INT PRIMARY KEY, booked BOOLEAN);\nINSERT INTO slots VALUES (3,false);\nCREATE TABLE sales (court INT, fee INT);\nINSERT INTO sales VALUES (1,20),(1,30),(2,30);\nCREATE TABLE bookings AS SELECT * FROM slots;",
+  "sql": {
+    "first": [
+      "UPDATE slots SET booked = true\nWHERE court = 3 AND booked = false\nRETURNING court;",
+      "3"
+    ],
+    "retry": [
+      "UPDATE slots SET booked = true\nWHERE court = 3 AND booked = false\nRETURNING court;",
+      ""
+    ],
+    "report": [
+      "SELECT court, SUM(fee) AS gross\nFROM sales GROUP BY court\nORDER BY court;",
+      "1,50\n2,30"
+    ],
+    "rollback": [
+      "BEGIN;\nINSERT INTO sales VALUES (3, 40);\nROLLBACK;\nSELECT COUNT(*) FROM sales WHERE court = 3;",
+      "0"
+    ],
+    "commit": [
+      "BEGIN;\nUPDATE bookings SET booked = true WHERE court = 3;\nINSERT INTO sales VALUES (3, 40);\nCOMMIT;",
+      ""
+    ],
+    "sum": [
+      "SELECT COUNT(*), SUM(fee)\nFROM sales WHERE court = 3;",
+      "1,40"
+    ]
+  },
+  "files": {
+    "stub": "COURT 3   /   4 PM|Receipt|Fee\nA|$40\nB|$40",
+    "start": "SLOTS   /   4 PM|court|booked\n3|false",
+    "taken": "SLOTS   /   4 PM|court|booked\n*3|true",
+    "second": "SECOND ATTEMPT|court = 3|booked = false\nYes|No",
+    "zero": "SECOND ATTEMPT|court returned|action\n!No rows|Do not charge",
+    "sales": "EARLIER SALES|court|fee\n1|$20\n1|$30\n2|$30",
+    "group": "EARLIER SALES|court|fee\n*1|$20\n*1|$30\n~2|$30",
+    "gross": "REPORT|court|gross\n1|$50\n2|$30",
+    "compare": "OLTP|One booking\nCan I take Court 3?//OLAP|Many bookings\nWhich court earned most?",
+    "old": "BEFORE 4 PM|court|gross\n1|$50\n2|$30",
+    "history": "TRANSACTION LOG|time|copy|amount|final action\n4:00|A|$40|ROLLBACK\n4:01|B|$40|COMMIT",
+    "cancel": "COPY A|before|pending|after rollback\n$0|$40|$0",
+    "save": "COPY B   /   AFTER COMMIT|court|booked|sale\n3|true|$40",
+    "total": "COURT 3|sales|gross\n*1|$40"
+  },
+  "beats": [
+    {
+      "who": "bannister",
+      "text": "The printer ran twice. Lovely. Put both copies on Mister Bell's bill. Forty dollars apiece.",
+      "chapter": "Two receipts for one hour",
+      "do": [
+        {
+          "at": 0,
+          "scene": "cold",
+          "heading": "Palisades Racquet Club",
+          "file": "stub",
+          "sfx": "sting"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "My wife says I ought to take up tennis. At eighty dollars an hour I think I'll stick to walking the dog.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "room",
+          "heading": "A very expensive hour"
+        }
+      ]
+    },
+    {
+      "who": "bannister",
+      "text": "He booked Court Three twice, Lieutenant. Four o'clock. My computer doesn't make mistakes.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "room",
+          "heading": "Bannister’s story"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Doris, could we try something? Take a clean copy of the four o'clock list. Let's see if it'll sell us the same hour twice.",
+      "chapter": "OLTP at the booking desk",
+      "do": [
+        {
+          "at": 0,
+          "scene": "phone",
+          "heading": "A test on a copy",
+          "file": "start",
+          "sfx": "dial"
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Court three. Booked is false. That means it's free. We want to change that flag to true.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "board",
+          "heading": "Before the first request",
+          "file": "start",
+          "trace": [
+            [
+              1,
+              0,
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Here comes the important part. Only change the row if it's court three AND it's still free. One instruction checks and changes it.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "paper",
+          "heading": "Two conditions, one update",
+          "file": "start",
+          "query": "first",
+          "sfx": "page",
+          "line": 2,
+          "trace": [
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "The machine hands us back a three. Good. Save that booking. Now look at the row. Booked is true.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "run",
+          "heading": "First request succeeds",
+          "file": "taken",
+          "query": "first",
+          "sfx": "teletype",
+          "line": 3,
+          "trace": [
+            [
+              2,
+              0,
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Let's send exactly the same request again. Watch that second condition. Will the machine give us another three?",
+      "hold": 3.4,
+      "do": [
+        {
+          "at": 0,
+          "scene": "ask",
+          "heading": "What comes back this time?",
+          "file": "taken",
+          "query": "retry",
+          "sfx": "turn",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "No. Court three still matches. The free part doesn't. The update returns no rows. No second reservation.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "proof",
+          "heading": "Both tests have to pass",
+          "file": "second",
+          "query": "retry",
+          "sfx": "ding",
+          "line": 2,
+          "trace": [
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "So if the update comes back empty, we stop. Would've saved me a great deal of trouble with my parking meter.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "board",
+          "heading": "Check before charging",
+          "file": "zero"
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "That little job is online transaction processing. O L T P. One customer wants an answer before the next one gets to the desk.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "board",
+          "heading": "OLTP • book a court",
+          "file": "taken"
+        }
+      ]
+    },
+    {
+      "who": "bannister",
+      "text": "I can show you my revenue report. I have nothing to hide.",
+      "chapter": "OLAP in the back office",
+      "do": [
+        {
+          "at": 0,
+          "scene": "room",
+          "heading": "The treasurer’s report"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "A different question. Take the earlier sales. Which court brought in more money? Don't go by the biggest individual fee.",
+      "hold": 3.4,
+      "do": [
+        {
+          "at": 0,
+          "scene": "ask",
+          "heading": "Court 1 or Court 2?",
+          "file": "sales",
+          "sfx": "turn"
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Group by court. Put the two ones in a pile. Sum adds twenty and thirty. The two goes in a pile of its own.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "paper",
+          "heading": "A pile for each court",
+          "file": "group",
+          "query": "report",
+          "sfx": "page",
+          "line": 2,
+          "trace": [
+            [
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              3,
+              0,
+              2,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Fifty to thirty. Court One wins. And there's no column here for the name of the fellow who paid.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "run",
+          "heading": "The summary loses detail",
+          "file": "gross",
+          "query": "report",
+          "sfx": "teletype",
+          "line": 1,
+          "trace": [
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              2,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Online analytical processing. O L A P. You summarize a lot of bookings to see a pattern. Same database can do both jobs.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "board",
+          "heading": "Two jobs for one database",
+          "file": "compare"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Well, that settles it. Come on, Null. I believe we've kept the lady long enough.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "exit",
+          "heading": "Time to go",
+          "sfx": "turn",
+          "trace": [
+            [
+              1,
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Oh, excuse me. That report stops before four. Could I see the log for the next two minutes?",
+      "chapter": "Commit or roll back",
+      "do": [
+        {
+          "at": 0,
+          "scene": "phone",
+          "heading": "Find the final action",
+          "file": "history",
+          "sfx": "dial"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Two attempts. A and B. One ends in rollback, the other in commit. Which copy belongs on the bill?",
+      "hold": 3.4,
+      "do": [
+        {
+          "at": 0,
+          "scene": "ask",
+          "heading": "A, B or both?",
+          "file": "history",
+          "sfx": "turn"
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "A printed before the transaction finished. Rollback undid the pending sale. It can't pull paper back through the printer.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "paper",
+          "heading": "A • the sale was undone",
+          "file": "cancel",
+          "query": "rollback",
+          "sfx": "page",
+          "line": 3,
+          "trace": [
+            [
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              3,
+              0,
+              1,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "B committed. In this transaction the booking and the sale become permanent together. Both changes or neither. That's atomicity.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "board",
+          "heading": "B • the changes stick",
+          "file": "save",
+          "query": "commit",
+          "line": 4,
+          "trace": [
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Check the sales table. One row. Forty dollars. The other forty is on a piece of paper in your pocket.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "proof",
+          "heading": "One billable sale",
+          "file": "total",
+          "query": "sum",
+          "sfx": "ding",
+          "line": 1,
+          "trace": [
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "bannister",
+      "text": "I suppose you'll want the forty dollars back.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "caught",
+          "heading": "A duplicate charge"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "A credit will do. The dog and I would like the court for an hour. He's got a wonderful return.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "end",
+          "heading": "Try the rollback",
+          "sfx": "sting"
+        }
+      ]
+    }
+  ],
+  "youtube": {
+    "title": "OLTP vs OLAP — The court that sold twice | Just One More JOIN #2",
+    "video": "",
+    "published": "",
+    "category": "27",
+    "tags": [
+      "databases",
+      "Dunder Quest",
+      "Just One More JOIN",
+      "OLTP",
+      "OLAP",
+      "transactions",
+      "rollback",
+      "SQL update"
+    ],
+    "playlists": [
+      "Databases",
+      "Just One More JOIN",
+      "Lessons"
+    ],
+    "description": "Bannister tries to collect twice for a single hour on Court Three. Rewind the booking, inspect the club’s report and decide which receipt survives a rollback.\n\nWork the case in the Databases course at https://dunderquest.com/learn/databases/\n\nPlay the SQL game at https://dunderquest.com/lieutenant/\n\n0:00 Two receipts for one hour\n0:18 OLTP at the booking desk\n1:21 OLAP in the back office\n2:04 Commit or roll back\n\nJust One More JOIN · Case 2 of 5 · Dunder Quest"
+  },
+  "duration": "2 min 56 sec",
+  "durationIso": "PT2M56S",
+  "lessonCues": {
+    "oltp-vs-olap": "0:00",
+    "transactions": "2:04"
+  }
+}
