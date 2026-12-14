@@ -10,7 +10,7 @@ import { type TopicKey, isTopic } from "../topics.ts";
 
 export const LESSONS_DIR = dirname(Bun.fileURLToPath(import.meta.url));
 
-export const LESSON_LANGS = ["JSON", "TypeScript", "HTTP", "Shell", "Python", "SQL"] as const;
+export const LESSON_LANGS = ["JSON", "TypeScript", "HTTP", "Shell", "Python", "SQL", "Markdown"] as const;
 export type LessonLang = (typeof LESSON_LANGS)[number];
 
 export type LessonCard = {

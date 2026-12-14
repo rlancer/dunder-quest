@@ -102,6 +102,7 @@
 [data-topic="docker"]     { --t-accent: #5cb8ff; --t-soft: rgba(92, 184, 255, 0.17); }
 [data-topic="css"]        { --t-accent: #c299ff; --t-soft: rgba(194, 153, 255, 0.17); }
 [data-topic="mcp"]        { --t-accent: #6bd6ff; --t-soft: rgba(107, 214, 255, 0.17); }
+[data-topic="ai"]         { --t-accent: #ff7ad9; --t-soft: rgba(255, 122, 217, 0.17); }
 
 /* ==========================================================================
    Base & Typography
@@ -498,6 +499,7 @@ main { display: block; position: relative; z-index: 1; }
 .topic-filter-wrap:has(input[value="playground"]:checked) .topic-card:not([data-has-play="true"]),
 .topic-filter-wrap:has(input[value="web"]:checked) .topic-card:not([data-group="web"]),
 .topic-filter-wrap:has(input[value="systems"]:checked) .topic-card:not([data-group="systems"]),
+.topic-filter-wrap:has(input[value="ai"]:checked) .topic-card:not([data-group="ai"]),
 .topic-filter-wrap:has(input[value="data"]:checked) .topic-card:not([data-group="data"]) {
   display: none;
 }

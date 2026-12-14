@@ -54,7 +54,7 @@ function gather(key: TopicKey, posts: Post[]) {
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /** Broad track group for the zero-JS filter bar on `/` and `/learn/`. */
-const TOPIC_GROUP: Partial<Record<TopicKey, "web" | "data" | "systems">> = {
+const TOPIC_GROUP: Partial<Record<TopicKey, "web" | "data" | "systems" | "ai">> = {
   javascript: "web",
   css: "web",
   http: "web",
@@ -66,7 +66,8 @@ const TOPIC_GROUP: Partial<Record<TopicKey, "web" | "data" | "systems">> = {
   git: "systems",
   shell: "systems",
   docker: "systems",
-  mcp: "systems",
+  ai: "ai",
+  mcp: "ai",
 };
 
 /** Pure-CSS filter bar paired with `.topic-filter-wrap` in style.css. */
@@ -79,6 +80,7 @@ export function topicFilterHtml(name: string): string {
     ["web", "Web"],
     ["data", "Languages & data"],
     ["systems", "Dev tools & systems"],
+    ["ai", "AI"],
   ];
   const labels = options
     .map(([value, label], i) => `<label><input type="radio" name="${name}" value="${value}"${i ? "" : " checked"}><span>${label}</span></label>`)
