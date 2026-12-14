@@ -14,11 +14,11 @@ import { buildTeachers } from "./teachers.ts";
 describe("Python written lessons", () => {
   test("each lesson cues a real chapter and the course lists published episodes in order", () => {
     const course = topicVideos("python");
-    expect(course.map(v => v.episode)).toEqual([1, 2, 3, 4, 5]);
+    expect(course.map(v => v.episode)).toEqual([1, 2, 3, 4, 5, 6]);
     const hub = buildLearnTopic("python", [], "../../");
     const search = buildSearchIndex([], {});
-    expect(hub).toContain("5-episode video course");
-    expect(hub.match(/"@type":"VideoObject"/g)).toHaveLength(5);
+    expect(hub).toContain("6-episode video course");
+    expect(hub.match(/"@type":"VideoObject"/g)).toHaveLength(6);
     let previous = -1;
     for (const video of course) {
       const pos = hub.indexOf(`data-yt="${video.youtube.video}"`);
@@ -35,6 +35,9 @@ describe("Python written lessons", () => {
       expect(episode.youtube.description).toContain(`${start} ${label}`);
       const html = buildTopicLesson("python", bank, i, topicAccent("python"), "../../../");
       expect(html).toContain(`data-yt="${episode.youtube.video}"`);
+      if (slug === "python-before-rust") {
+        expect(html).toContain("github.com/rlancer/dunder-quest/tree/main/content/videos/python/python-before-rust");
+      }
       const [m, s] = start!.split(":").map(Number);
       if (m || s) expect(html).toContain(`data-yt-start="${60 * m + s}"`);
     });
@@ -43,7 +46,7 @@ describe("Python written lessons", () => {
   test("the syllabus, search and teachers page link to the course alongside the game", () => {
     const bank = topicLessons("python")!;
     expect(bank.lessons.map(l => l.level)).toEqual([
-      ...Array(3).fill("beginner"), ...Array(5).fill("intermediate"), ...Array(4).fill("advanced"),
+      ...Array(3).fill("beginner"), ...Array(5).fill("intermediate"), ...Array(5).fill("advanced"),
     ]);
     const hub = buildLearnTopic("python", [], "../../");
     expect(hub).toContain('href="../../lessons/"');
@@ -55,7 +58,7 @@ describe("Python written lessons", () => {
       expect(hub).toContain(`href="../..${url}"`);
       expect(entries.some(e => e.kind === "lesson" && e.url === url)).toBe(true);
       const html = buildTopicLesson("python", bank, i, topicAccent("python"), "../../../");
-      expect(html).toContain(`Lesson ${i + 1} of 12`);
+      expect(html).toContain(`Lesson ${i + 1} of 13`);
       expect(html).toContain('href="../../../learn/python/#try"');
       expect(html).toContain("data-lesson-checks");
       for (const card of lesson.cards) expect(html).toContain(`id="${card.id}"`);

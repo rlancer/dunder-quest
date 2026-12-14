@@ -94,6 +94,7 @@ export function buildTopicLesson(
     <p class="kicker">Watch this lesson · ${esc(companion.series)}</p>
     <h2 id="watch-h">${esc(lesson.video?.label ?? companion.title)}</h2>
     ${trailerPlayer(companion.youtube.video, `${prefix}static/img/${companion.thumbnail}`, companion.thumbnailAlt, companion.title, cueSec)}
+    ${companion.slug === "python-before-rust" ? `<p><a href="https://github.com/rlancer/dunder-quest/tree/main/content/videos/python/python-before-rust">Run the Python and Rust benchmark on your machine ↗</a></p>` : ""}
     <p class="fine lesson-video-meta">${cueSec > 0 ? `Cued to <code>${esc(lesson.video!.start!)}</code> in ` : ""}${esc(companion.title)} (${esc(companion.duration)}) · <a href="https://www.youtube.com/watch?v=${companion.youtube.video}" target="_blank" rel="noopener">Watch full video on YouTube ↗</a></p>
   </section>` : "";
 

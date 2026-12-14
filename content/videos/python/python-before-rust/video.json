@@ -71,7 +71,7 @@
   ],
   "youtube": {
     "title": "Before You Ask AI to Rewrite Python in Rust, Try This",
-    "description": "One million orders. Four ways to count rejects. A Python built-in beat our loop by 52×. Can Rust beat it, and would anyone notice?\n\nRun the benchmark (Python + Rust, no third-party packages):\nhttps://github.com/rlancer/dunder-quest/tree/main/content/videos/python/python-before-rust\n\nOur timings are medians of 11 runs on one Windows machine with CPython 3.12.12 and optimized Rust 1.99.1. The input was already in memory. The 500 ms dashboard is an illustrative budget. Your workload will differ.\n\n0:00 The slow Rust call\n0:25 Measure the right thing\n1:00 One pass or one built-in?\n1:28 Stream and share buffers\n2:00 Python calls Rust with ctypes\n2:36 The prompt to give your agent\n\nCopy this prompt into your coding agent:\nReproduce my slow request with representative data. Write a correctness test. Profile the whole request, including database and network waits. Compare the smallest fix with a batched native call, including packing and copies. Report end-to-end timings and deployment costs. Stop when you meet my target of ___ ms.\n\nWhich bottleneck should we test next? Leave a comment and subscribe for more experiments.\n\nFree Python lessons: https://dunderquest.com/learn/python/\n#Python #Rust #Performance",
+    "description": "One million orders. Four ways to count rejects. A Python built-in beat our loop by 52×. Can Rust beat it, and would anyone notice?\n\nTry the examples and test yourself: https://dunderquest.com/learn/python/before-you-rewrite-in-rust/\n\nRun the benchmark (Python + Rust, no third-party packages):\nhttps://github.com/rlancer/dunder-quest/tree/main/content/videos/python/python-before-rust\n\nOur timings are medians of 11 runs on one Windows machine with CPython 3.12.12 and optimized Rust 1.99.1. The input was already in memory. The 500 ms dashboard is an illustrative budget. Your workload will differ.\n\n0:00 The slow Rust call\n0:25 Measure the right thing\n1:00 One pass or one built-in?\n1:28 Stream and share buffers\n2:00 Python calls Rust with ctypes\n2:36 The prompt to give your agent\n\nCopy this prompt into your coding agent:\nReproduce my slow request with representative data. Write a correctness test. Profile the whole request, including database and network waits. Compare the smallest fix with a batched native call, including packing and copies. Report end-to-end timings and deployment costs. Stop when you meet my target of ___ ms.\n\nWhich bottleneck should we test next? Leave a comment and subscribe for more experiments.\n\nFree Python lessons: https://dunderquest.com/learn/python/\n#Python #Rust #Performance",
     "tags": [
       "Python performance",
       "Rust vs Python",
@@ -85,7 +85,9 @@
     "playlists": [
       "Dunder Quest",
       "Lessons"
-    ]
+    ],
+    "video": "JA3rH0_pZ3w",
+    "published": "2026-12-13"
   },
   "snippets": {
     "loop": {
