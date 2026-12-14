@@ -45,7 +45,7 @@ body.fm {
 .mates p { margin: 0; font-size: 1rem; }
 .mate-clive { --who: var(--clive); }
 .mate-jazz { --who: var(--jazz); }
-@media (max-width: 760px) { .mates { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .mates { grid-template-columns: minmax(0, 1fr); } }
 
 /* The tram line: a green track with a roundel at each stop */
 .line {
@@ -70,7 +70,7 @@ body.fm {
 .ln-stop { display: block; font: 600 1rem/1.2 var(--display); }
 .ln-lesson { display: block; font-size: 0.9rem; color: var(--ash); margin-top: 2px; }
 @media (max-width: 760px) {
-  .line { grid-template-columns: 1fr; gap: 14px; }
+  .line { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .line::before { left: 13px; right: auto; top: 16px; bottom: 16px; width: 6px; height: auto;
     background: repeating-linear-gradient(180deg, var(--moss) 0 14px, #3d7a45 14px 20px); }
   .line li { text-align: left; }
