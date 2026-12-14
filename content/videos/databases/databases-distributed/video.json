@@ -466,8 +466,8 @@
       "Lessons"
     ],
     "category": "27",
-    "video": "ttgmfLO_Zzo",
-    "published": "2026-12-13",
+    "video": "",
+    "published": "",
     "description": "Trace a stale read, combine results across shards and retry an order after the confirmation goes missing.\n\nTry the examples and quick checks at https://dunderquest.com/learn/databases/\n\n0:00 Replication lag\n0:34 Sharding and hot spots\n1:11 The reply that never arrived\n\nBox Office · Episode 5 of 5 · Dunder Quest"
   },
   "duration": "2 min 2 sec",

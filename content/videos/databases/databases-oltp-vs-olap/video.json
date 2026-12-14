@@ -379,8 +379,8 @@
       "Lessons"
     ],
     "category": "27",
-    "video": "etdJ6X9JxE8",
-    "published": "2026-12-13",
+    "video": "",
+    "published": "",
     "description": "Follow two requests for the last seat, compare checkout with an analytics query and roll back a failed booking.\n\nTry the examples and quick checks at https://dunderquest.com/learn/databases/\n\n0:00 OLTP at the window\n0:32 OLAP in the back office\n1:03 Transactions\n\nBox Office · Episode 2 of 5 · Dunder Quest"
   },
   "duration": "1 min 57 sec",
