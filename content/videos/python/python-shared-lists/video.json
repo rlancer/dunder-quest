@@ -1,0 +1,468 @@
+{
+  "episode": 4,
+  "series": "The Copper Road",
+  "title": "Python List Copies and Mutable Defaults — Why Your Bag Changed",
+  "summary": "Follow two names to one list, inspect a shallow copy and fix a function that remembers the last traveler’s gear.",
+  "level": "intermediate",
+  "thumbnail": "videos/python-shared-lists.png",
+  "thumbnailAlt": "Two packs glow with a magical connection as the Squire and Tom investigate.",
+  "thumb": [
+    "SHARED",
+    "LISTS",
+    "The copy trap"
+  ],
+  "url": "dunderquest.com/learn/python",
+  "fps": 30,
+  "tempo": 1.07,
+  "art": {
+    "start": "content/videos/python/python-shared-lists/art/start.jpg",
+    "middle": "content/videos/python/python-shared-lists/art/middle.jpg",
+    "finish": "content/videos/python/python-shared-lists/art/finish.jpg"
+  },
+  "music": {
+    "file": "games/dunder-quest/assets/audio/music_gorge.ogg",
+    "gain_db": -25
+  },
+  "sfxFiles": {
+    "coin": "games/dunder-quest/assets/audio/jump.wav",
+    "card": "games/who/assets/audio/card.wav",
+    "goal": "games/dunder-quest/assets/audio/goal.wav"
+  },
+  "sfxGain": {
+    "coin": -18,
+    "card": -19,
+    "goal": -17
+  },
+  "cast": {
+    "squire": {
+      "name": "The Squire",
+      "voice": "will"
+    },
+    "tom": {
+      "name": "Tom the Enchanter",
+      "voice": "callum"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "Assignment and shared lists"
+    },
+    {
+      "at": "0:49",
+      "title": "Shallow copies and nested lists"
+    },
+    {
+      "at": "1:30",
+      "title": "Mutable default arguments"
+    },
+    {
+      "at": "1:53",
+      "title": "A fresh bag per call"
+    }
+  ],
+  "youtube": {
+    "title": "Python List Copies and Mutable Defaults — Why Your Bag Changed",
+    "description": "Follow two names to one list, inspect a shallow copy and fix a function that remembers the last traveler’s gear.\n\nThe Copper Road • Python course, episode 4 of 5. Follow the Squire and Tom the Enchanter from the market to the castle. Every example runs in Python 3.14.\n\nChapters\n0:00 Assignment and shared lists\n0:49 Shallow copies and nested lists\n1:30 Mutable default arguments\n1:53 A fresh bag per call\n\nTry the code and take all 24 quick checks for free at https://dunderquest.com/learn/python/\n\nLike and subscribe for more Dunder Quest coding lessons! #Python #LearnPython",
+    "tags": [
+      "python",
+      "learn python",
+      "python tutorial",
+      "Dunder Quest",
+      "python list copy",
+      "shallow copy",
+      "mutable default arguments",
+      "python is",
+      "python None"
+    ],
+    "playlists": [
+      "Dunder Quest",
+      "Lessons"
+    ],
+    "video": "F-DdwNeZNMg",
+    "published": "2026-12-13"
+  },
+  "snippets": {
+    "step1": {
+      "code": [
+        "kit = ['map']",
+        "spare = kit",
+        "spare.append('torch')",
+        "print(kit)",
+        "print(spare is kit)"
+      ],
+      "out": "['map', 'torch']\nTrue"
+    },
+    "step3": {
+      "code": [
+        "bags = [['map']]",
+        "spare = bags.copy()",
+        "print(spare is bags)",
+        "print(spare[0] is bags[0])"
+      ],
+      "out": "False\nTrue"
+    },
+    "step4": {
+      "code": [
+        "bags = [['map'], ['rope']]",
+        "spare = [bag.copy() for bag in bags]",
+        "spare[0].append('key')",
+        "print(bags[0])",
+        "print(spare[0])"
+      ],
+      "out": "['map']\n['map', 'key']"
+    },
+    "step5": {
+      "code": [
+        "def pack(item, bag=[]):",
+        "    bag.append(item)",
+        "    return bag",
+        "",
+        "pack('map')",
+        "print(pack('key'))"
+      ],
+      "out": "['map', 'key']"
+    },
+    "step6": {
+      "code": [
+        "def pack(item, bag=None):",
+        "    if bag is None:",
+        "        bag = []",
+        "    bag.append(item)",
+        "    return bag",
+        "",
+        "pack('map')",
+        "print(pack('key'))"
+      ],
+      "out": "['key']"
+    }
+  },
+  "beats": [
+    {
+      "who": "squire",
+      "text": "I packed a torch in my spare bag. It turned up in my main bag too. Either I've invented free torches or Python owes me an explanation.",
+      "chapter": "Assignment and shared lists",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "hero",
+          "heading": "The haunted backpack",
+          "detail": "Two travelers. One mysterious torch.",
+          "sfx": "coin"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Count the bags before you count the torches. How many lists did you actually make?",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "hero",
+          "heading": "The haunted backpack",
+          "detail": "Two travelers. One mysterious torch."
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "I made a list called kit. Then I wrote spare equals kit. Surely that makes a spare?",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Ask about identity",
+          "detail": "The is operator tests for the same object.",
+          "snippet": "step1",
+          "focus": 1,
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "That second line creates a new name for the very same list. Append changes the object itself. Look through either name and you'll see a map and a torch.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Ask about identity",
+          "detail": "The is operator tests for the same object.",
+          "snippet": "step1",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "The identity test says True. Two luggage tags tied to one handle.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Ask about identity",
+          "detail": "The is operator tests for the same object.",
+          "snippet": "step1",
+          "focus": 4
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Exactly. Try assigning a brand new empty list to spare. Now only that tag moves. The original bag keeps everything it had.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "diagram",
+          "heading": "Change the name or the bag?",
+          "detail": "Rebinding leaves the old list alone.",
+          "columns": [
+            [
+              "append",
+              "Same bag",
+              "Change its contents"
+            ],
+            [
+              "spare = []",
+              "New bag",
+              "Move one tag"
+            ]
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "So when the courier adds something, I need to know whether we shared the object he changed.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "diagram",
+          "heading": "Change the name or the bag?",
+          "detail": "Rebinding leaves the old list alone.",
+          "columns": [
+            [
+              "append",
+              "Same bag",
+              "Change its contents"
+            ],
+            [
+              "spare = []",
+              "New bag",
+              "Move one tag"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "I fixed it with dot copy. Now I've got a big bag with a little pouch inside. Is the pouch mine too?",
+      "chapter": "Shallow copies and nested lists",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Copy the outside",
+          "detail": "The outer lists are different.",
+          "snippet": "step3",
+          "focus": 1,
+          "sfx": "coin"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Test it twice. Compare the outer lists with is. False, as expected. Now compare the items at position zero. True. A shallow copy keeps references to the same inner objects.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Copy the outside",
+          "detail": "The outer lists are different.",
+          "snippet": "step3",
+          "focus": 3
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "So if I put a key inside that shared pouch, it shows up in both inventories again.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Copy the pouches too",
+          "detail": "Choose the depth you need.",
+          "snippet": "step4",
+          "focus": 1,
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Right. For this shape of data, make a new outer list and copy each inner list in a comprehension. Now adding a key changes just the spare pouch.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Copy the pouches too",
+          "detail": "Choose the depth you need.",
+          "snippet": "step4",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "A map in one, a map and key in the other. And if there were another bag inside the pouch, I'd need to think about that level too.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Copy the pouches too",
+          "detail": "Choose the depth you need.",
+          "snippet": "step4",
+          "focus": 4
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "I've opened a packing service. The first customer asks for a map. The second asks for a key and gets both. Where's the shared name this time?",
+      "chapter": "Mutable default arguments",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "The returning map",
+          "detail": "Python evaluates the default when def runs.",
+          "snippet": "step5",
+          "focus": 1,
+          "sfx": "coin"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Look at the empty brackets in the function definition. Python creates that list when the definition runs. Every call that leaves out the bag uses that same list.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "The returning map",
+          "detail": "Python evaluates the default when def runs.",
+          "snippet": "step5",
+          "focus": 3
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Even though I ignored the first result, the list itself still remembers the map.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "The returning map",
+          "detail": "Python evaluates the default when def runs.",
+          "snippet": "step5",
+          "focus": 5
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Use None as a marker and create a new list inside the function when you see it. This time the second customer gets just the key.",
+      "chapter": "A fresh bag per call",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Create the list inside",
+          "detail": "An empty list is a valid bag.",
+          "snippet": "step6",
+          "focus": 1,
+          "sfx": "coin"
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Could I shorten that condition to if not bag?",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Create the list inside",
+          "detail": "An empty list is a valid bag.",
+          "snippet": "step6",
+          "focus": 3
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "An empty list also counts as false. A customer might bring an empty bag and expect you to fill it. Testing specifically for None respects that choice.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Create the list inside",
+          "detail": "An empty list is a valid bag.",
+          "snippet": "step6",
+          "focus": 6
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "My test is to bring an empty bag, call pack, then look inside my own bag. One key means it worked.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "outro",
+          "heading": "Test the empty bag",
+          "detail": "Identity • Copies • Defaults",
+          "sfx": "goal"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Try it at Dunder Quest. Like and subscribe for our final stop, the castle ledger.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "outro",
+          "heading": "Test the empty bag",
+          "detail": "Identity • Copies • Defaults"
+        }
+      ]
+    }
+  ],
+  "duration": "2 min 30 sec",
+  "durationIso": "PT2M30S"
+}

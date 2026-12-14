@@ -1,0 +1,433 @@
+{
+  "episode": 3,
+  "series": "The Copper Road",
+  "title": "Python Functions, Comprehensions and Exceptions — Run a Market Stall",
+  "summary": "Turn a fare into a reusable function, make half-price labels and recover from unreadable orders with try and except.",
+  "level": "intermediate",
+  "thumbnail": "videos/python-functions-comprehensions.png",
+  "thumbnailAlt": "Tom conjures ferry tickets from his spellbook as the Squire watches.",
+  "thumb": [
+    "WRITE",
+    "LESS CODE",
+    "Functions & lists"
+  ],
+  "url": "dunderquest.com/learn/python",
+  "fps": 30,
+  "tempo": 1.07,
+  "art": {
+    "start": "content/videos/python/python-functions-comprehensions/art/start.jpg",
+    "middle": "content/videos/python/python-functions-comprehensions/art/middle.jpg",
+    "finish": "content/videos/python/python-functions-comprehensions/art/finish.jpg"
+  },
+  "music": {
+    "file": "games/dunder-quest/assets/audio/music_ministry.ogg",
+    "gain_db": -25
+  },
+  "sfxFiles": {
+    "coin": "games/dunder-quest/assets/audio/jump.wav",
+    "card": "games/who/assets/audio/card.wav",
+    "goal": "games/dunder-quest/assets/audio/goal.wav"
+  },
+  "sfxGain": {
+    "coin": -18,
+    "card": -19,
+    "goal": -17
+  },
+  "cast": {
+    "squire": {
+      "name": "The Squire",
+      "voice": "will"
+    },
+    "tom": {
+      "name": "Tom the Enchanter",
+      "voice": "callum"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "Functions and return values"
+    },
+    {
+      "at": "0:55",
+      "title": "List and dictionary comprehensions"
+    },
+    {
+      "at": "1:36",
+      "title": "Exceptions and damaged slips"
+    }
+  ],
+  "youtube": {
+    "title": "Python Functions, Comprehensions and Exceptions — Run a Market Stall",
+    "description": "Turn a fare into a reusable function, make half-price labels and recover from unreadable orders with try and except.\n\nThe Copper Road • Python course, episode 3 of 5. Follow the Squire and Tom the Enchanter from the market to the castle. Every example runs in Python 3.14.\n\nChapters\n0:00 Functions and return values\n0:55 List and dictionary comprehensions\n1:36 Exceptions and damaged slips\n\nTry the code and take all 24 quick checks for free at https://dunderquest.com/learn/python/\n\nLike and subscribe for more Dunder Quest coding lessons! #Python #LearnPython",
+    "tags": [
+      "python",
+      "learn python",
+      "python tutorial",
+      "Dunder Quest",
+      "python functions",
+      "python return",
+      "python list comprehension",
+      "try except python",
+      "python ValueError"
+    ],
+    "playlists": [
+      "Dunder Quest",
+      "Lessons"
+    ],
+    "video": "_uZMvuihZqc",
+    "published": "2026-12-13"
+  },
+  "snippets": {
+    "step1": {
+      "code": [
+        "def fare(riders):",
+        "    print(riders * 2)",
+        "",
+        "cost = fare(3)",
+        "print(cost)"
+      ],
+      "out": "6\nNone"
+    },
+    "step2": {
+      "code": [
+        "def fare(riders, rate=2):",
+        "    return riders * rate",
+        "",
+        "print(fare(3) + fare(1, 4))"
+      ],
+      "out": "10"
+    },
+    "step3": {
+      "code": [
+        "prices = [4, 8, 10]",
+        "sale = [p // 2 for p in prices if p >= 8]",
+        "print(sale)"
+      ],
+      "out": "[4, 5]"
+    },
+    "step4": {
+      "code": [
+        "tags = {'cap': 4, 'hat': 8}",
+        "sale = {k: p // 2 for k, p in tags.items()}",
+        "print(sale)"
+      ],
+      "out": "{'cap': 2, 'hat': 4}"
+    },
+    "step5": {
+      "code": [
+        "try:",
+        "    count = int('two')",
+        "except ValueError:",
+        "    count = 'Review'",
+        "print(count)"
+      ],
+      "out": "Review"
+    },
+    "step6": {
+      "code": [
+        "total = 0",
+        "for slip in ['2', '?', '5']:",
+        "    try:",
+        "        n = int(slip)",
+        "    except ValueError:",
+        "        continue",
+        "    total += n",
+        "print(total)"
+      ],
+      "out": "7"
+    }
+  },
+  "beats": [
+    {
+      "who": "squire",
+      "text": "Tom, the ticket booth says six coins. The ledger says None. I know exactly which one I'd prefer.",
+      "chapter": "Functions and return values",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "hero",
+          "heading": "The disappearing fare",
+          "detail": "A number on screen. Nothing in the till.",
+          "sfx": "coin"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Let's separate two jobs. Showing a fare to a passenger and giving that number back to the rest of your program.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "hero",
+          "heading": "The disappearing fare",
+          "detail": "A number on screen. Nothing in the till."
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "I used def to define a function called fare. Three riders go in. I multiply by two, print six, and keep the result in cost.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Where did six go?",
+          "detail": "A function can print and still return None.",
+          "snippet": "step1",
+          "focus": 1,
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Follow the call. Inside the function, riders gets three. The print line shows six. Then the function reaches the end without a return statement.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Where did six go?",
+          "detail": "A function can print and still return None.",
+          "snippet": "step1",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "So the value I actually assigned to cost was None. That's a spectacularly unhelpful currency.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Where did six go?",
+          "detail": "A function can print and still return None.",
+          "snippet": "step1",
+          "focus": 4
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Replace print with return. While we're here, give rate a default value of two. Now you can call the same rule for both boats.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Send the number back",
+          "detail": "Each call supplies a value.",
+          "snippet": "step2",
+          "focus": 1,
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Three riders at the usual rate make six. The night boat has one rider paying four. Add the two results and I get ten.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Send the number back",
+          "detail": "Each call supplies a value.",
+          "snippet": "step2",
+          "focus": 3
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "The hat seller wants half-price labels, but only for hats that cost at least eight. Can we do that without changing the originals?",
+      "chapter": "List and dictionary comprehensions",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "The half-price rack",
+          "detail": "Read the loop before the expression.",
+          "snippet": "step3",
+          "focus": 1,
+          "sfx": "coin"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Build a new list with a comprehension. Start reading in the middle. For each price in prices, check the condition on the right. Only eight and ten qualify.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "The half-price rack",
+          "detail": "Read the loop before the expression.",
+          "snippet": "step3",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Then the left side divides each by two. The double slash rounds down, so a nine coin hat would sell for four.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "The half-price rack",
+          "detail": "Read the loop before the expression.",
+          "snippet": "step3",
+          "focus": 3
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "For a sale on everything, use a dictionary comprehension. Items gives us a name and a price together. Keep the name on the left of the colon and calculate its new price on the right.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Keep the label attached",
+          "detail": "The colon pairs each name with a price.",
+          "snippet": "step4",
+          "focus": 1,
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Two for a cap and four for a hat. Now nobody has to guess which is which.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Keep the label attached",
+          "detail": "The colon pairs each name with a price.",
+          "snippet": "step4",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Somebody ordered two hats. Unfortunately they wrote the word two. My integer conversion stopped the entire stall.",
+      "chapter": "Exceptions and damaged slips",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "A muddy order slip",
+          "detail": "Handle the conversion that can fail.",
+          "snippet": "step5",
+          "focus": 1,
+          "sfx": "coin"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Put just that conversion inside try. If the text can't be read as an integer, Python raises a value error. The matching except block gives that slip a review label.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "A muddy order slip",
+          "detail": "Handle the conversion that can fail.",
+          "snippet": "step5",
+          "focus": 3
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Now I want the number we can ship immediately. What if the middle order is just a question mark?",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Keep the good orders",
+          "detail": "continue moves to the next slip.",
+          "snippet": "step6",
+          "focus": 1,
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Use continue in the handler. It jumps straight to the next slip. That skips the addition, so you don't accidentally add the previous quantity twice.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Keep the good orders",
+          "detail": "continue moves to the next slip.",
+          "snippet": "step6",
+          "focus": 3
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Two plus five gives seven. If I used break instead, I'd stop at that question mark and lose the five.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Keep the good orders",
+          "detail": "continue moves to the next slip.",
+          "snippet": "step6",
+          "focus": 6
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Try the last example with a negative quantity. Does it need a separate rule? Find the quick checks at Dunder Quest.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "outro",
+          "heading": "Change one slip",
+          "detail": "Return • Transform • Recover",
+          "sfx": "goal"
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Like and subscribe. Next time, the curious case of two bags and one torch.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "outro",
+          "heading": "Change one slip",
+          "detail": "Return • Transform • Recover"
+        }
+      ]
+    }
+  ],
+  "duration": "2 min 32 sec",
+  "durationIso": "PT2M32S"
+}

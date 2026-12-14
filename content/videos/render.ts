@@ -321,11 +321,9 @@ clips.forEach((c, i) => {
   mix.push(`[a${i}]`);
 });
 parts.push(`${mix.join("")}amix=inputs=${mix.length}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[out]`);
-const filterScript = join(OUT, "audio_filter.txt");
-writeFileSync(filterScript, parts.join(";\n"));
 const final = join(OUT, `${id}.mp4`);
 run("ffmpeg", [
-  "-y", "-loglevel", "error", "-i", silent, ...inputs, "-filter_complex_script", filterScript,
+  "-y", "-loglevel", "error", "-i", silent, ...inputs, "-filter_complex", parts.join(";"),
   "-map", "0:v", "-map", "[out]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
   "-ar", "48000", "-shortest", "-movflags", "+faststart", final,
 ]);

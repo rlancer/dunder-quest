@@ -80,7 +80,12 @@
           "hint": "Look at what the quotes surround.",
           "explanation": "The quotes make price literal text. To show 4, use print(price)."
         }
-      ]
+      ],
+      "video": {
+        "slug": "python-first-program",
+        "start": "0:00",
+        "label": "Variables and assignment"
+      }
     },
     {
       "slug": "lists-and-slices",
@@ -157,7 +162,12 @@
           "hint": "Mark the index where the slice stops.",
           "explanation": "Position 1 holds 4 and position 2 holds 6. Position 3 is excluded."
         }
-      ]
+      ],
+      "video": {
+        "slug": "python-first-program",
+        "start": "1:41",
+        "label": "Lists and indexes"
+      }
     },
     {
       "slug": "conditions",
@@ -243,7 +253,12 @@
           "hint": "Evaluate not closed first.",
           "explanation": "The bridge is closed, so not closed is False. The ticket alone cannot satisfy both tests."
         }
-      ]
+      ],
+      "video": {
+        "slug": "python-first-program",
+        "start": "2:49",
+        "label": "Conditions and the bridge toll"
+      }
     },
     {
       "slug": "loops-and-range",
@@ -329,7 +344,12 @@
           "hint": "Watch for an assignment that replaces the previous value.",
           "explanation": "Each pass overwrites total. Only the last coin survives. Use += to accumulate the payments."
         }
-      ]
+      ],
+      "video": {
+        "slug": "python-loops-dictionaries",
+        "start": "0:00",
+        "label": "For loops and a running total"
+      }
     },
     {
       "slug": "dictionaries",
@@ -409,7 +429,12 @@
           "hint": "len counts keys. Check the spelling of each one.",
           "explanation": "Assigning a new value to the same key replaces the old price. The ledger still has one key."
         }
-      ]
+      ],
+      "video": {
+        "slug": "python-loops-dictionaries",
+        "start": "1:21",
+        "label": "Dictionary keys and get"
+      }
     },
     {
       "slug": "functions-and-return",
@@ -499,7 +524,12 @@
           "hint": "Find the line that sends result back to the caller.",
           "explanation": "The local calculation produces 8, but execution falls off the end. Add return result to send back 8."
         }
-      ]
+      ],
+      "video": {
+        "slug": "python-functions-comprehensions",
+        "start": "0:00",
+        "label": "Functions and return values"
+      }
     },
     {
       "slug": "comprehensions",
@@ -578,7 +608,12 @@
           "hint": "Read the name in the final lookup.",
           "explanation": "The new dictionary holds 3 for the cup. The lookup reads tags, where the price is still 7."
         }
-      ]
+      ],
+      "video": {
+        "slug": "python-functions-comprehensions",
+        "start": "0:55",
+        "label": "List and dictionary comprehensions"
+      }
     },
     {
       "slug": "exceptions",
@@ -672,7 +707,12 @@
           "hint": "Compare break with continue.",
           "explanation": "break exits the loop at x. The first 4 stays in the total and the 6 is never read."
         }
-      ]
+      ],
+      "video": {
+        "slug": "python-functions-comprehensions",
+        "start": "1:36",
+        "label": "Exceptions and damaged slips"
+      }
     },
     {
       "slug": "shared-lists",
@@ -759,7 +799,12 @@
           "hint": "Locate the list whose slot is being replaced.",
           "explanation": "The assignment changes a slot in the new outer list. The original outer list still holds the map bag."
         }
-      ]
+      ],
+      "video": {
+        "slug": "python-shared-lists",
+        "start": "0:00",
+        "label": "Assignment and shared lists"
+      }
     },
     {
       "slug": "default-arguments",
@@ -862,7 +907,12 @@
           "hint": "Group the calls by which list they use.",
           "explanation": "The first and third calls share the default. The middle call stamps a separate list."
         }
-      ]
+      ],
+      "video": {
+        "slug": "python-shared-lists",
+        "start": "1:30",
+        "label": "Mutable default arguments"
+      }
     },
     {
       "slug": "generators",
@@ -951,7 +1001,12 @@
           "hint": "sum reads until the iterator is empty.",
           "explanation": "The first sum consumes both fares. With nothing left to add, the second sum returns its starting value of zero."
         }
-      ]
+      ],
+      "video": {
+        "slug": "python-generators-ledger",
+        "start": "0:00",
+        "label": "What yield does"
+      }
     },
     {
       "slug": "order-ledger",
@@ -1054,7 +1109,12 @@
           "hint": "Follow just the map key through the three updates.",
           "explanation": "The map starts at 3. The hat has its own key. Adding -1 to the map count leaves 2, with one hat still on the books."
         }
-      ]
+      ],
+      "video": {
+        "slug": "python-generators-ledger",
+        "start": "0:58",
+        "label": "Parse and validate a slip"
+      }
     }
   ]
 }

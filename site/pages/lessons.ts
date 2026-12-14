@@ -18,13 +18,14 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
 
 /** Ordered syllabus list shown on /learn/<topic>/. */
 export function topicLessonsListHtml(key: TopicKey, bank: TopicLessonBank, accent: string, prefix: string): string {
+  const published = new Set(topicVideos(key).map(video => video.slug));
   const items = bank.lessons.map((lesson, i) => `
     <li style="--tint:${accent}">
       <a href="${topicLessonUrl(key, lesson.slug, prefix)}">
         <span class="li-stage">Lesson ${i + 1} · <span class="short-level short-level-${lesson.level}">${esc(LEVEL_LABELS[lesson.level])}</span></span>
         <span class="li-topic">${esc(lesson.title)}</span>
         <span class="li-scrolls">${esc(lesson.summary)}</span>
-        <span class="li-meta">${count(lesson.cards.length, "concept", "concepts")} · ${count(lesson.checks.length, "quick check", "quick checks")}${lesson.video ? " · Video" : ""}</span>
+        <span class="li-meta">${count(lesson.cards.length, "concept", "concepts")} · ${count(lesson.checks.length, "quick check", "quick checks")}${lesson.video && published.has(lesson.video.slug) ? " · Video" : ""}</span>
       </a>
     </li>`).join("");
   return `
