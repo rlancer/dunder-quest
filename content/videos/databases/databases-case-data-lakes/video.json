@@ -1,0 +1,589 @@
+{
+  "episode": 4,
+  "series": "Just One More JOIN",
+  "title": "Data lakes explained — The blank that became a zero",
+  "summary": "Dr. Sloane claims her clinic treated three different people and charged no extra fees on Monday. Inspect the raw files, prune partitions and uncover a change in the schema.",
+  "level": "intermediate",
+  "thumbnail": "videos/databases-case-data-lakes.png",
+  "thumbnailAlt": "Lieutenant Colonna and Dr. Sloane — ZERO OR UNKNOWN? Data lakes",
+  "thumb": [
+    "ZERO OR",
+    "UNKNOWN?",
+    "Data lakes"
+  ],
+  "suspect": "sloane",
+  "art": {
+    "room": "games/lieutenant/assets/backgrounds/office.png",
+    "desk": "games/lieutenant/assets/backgrounds/desk.png",
+    "lt": "games/lieutenant/assets/sprites/lt.png",
+    "null": "games/lieutenant/assets/sprites/null.png",
+    "suspect": "games/lieutenant/assets/sprites/sloane.png"
+  },
+  "tempo": 1.01,
+  "music": {
+    "file": "games/lieutenant/assets/audio/music_case.ogg",
+    "gain_db": -22
+  },
+  "sfx": "games/lieutenant/assets/audio",
+  "sfxGain": {
+    "turn": -17,
+    "dial": -19,
+    "page": -17,
+    "teletype": -21,
+    "sting": -19,
+    "ding": -17
+  },
+  "cast": {
+    "lt": {
+      "name": "Lt. Colonna",
+      "voice": "chris"
+    },
+    "doris": {
+      "name": "Doris",
+      "voice": "sarah"
+    },
+    "sloane": {
+      "name": "Dr. Sloane",
+      "voice": "matilda"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "A data lake and a warehouse"
+    },
+    {
+      "at": "0:58",
+      "title": "Partition pruning"
+    },
+    {
+      "at": "1:27",
+      "title": "What daily counts lose"
+    },
+    {
+      "at": "2:01",
+      "title": "Schema evolution and missing fees"
+    }
+  ],
+  "setup": "COPY (SELECT * FROM (VALUES (1,7,20),(2,7,30),(2,8,10)) t(day_no,client,paid)) TO 'visits' (FORMAT PARQUET, PARTITION_BY(day_no));\nCOPY (SELECT 1 AS day_no, 20 AS paid) TO 'old.parquet' (FORMAT PARQUET);\nCOPY (SELECT 40 AS paid, 2 AS day_no, 3 AS fee) TO 'new.parquet' (FORMAT PARQUET);",
+  "sql": {
+    "day": [
+      "SELECT client, paid\nFROM 'visits/*/*.parquet'\nWHERE day_no = 2 ORDER BY client;",
+      "7,30\n8,10"
+    ],
+    "daily": [
+      "SELECT day_no, COUNT(DISTINCT client)\nFROM 'visits/*/*.parquet'\nGROUP BY day_no ORDER BY day_no;",
+      "1,1\n2,2"
+    ],
+    "weekly": [
+      "SELECT COUNT(DISTINCT client)\nFROM 'visits/*/*.parquet';",
+      "2"
+    ],
+    "align": [
+      "SELECT day_no, paid, fee FROM read_parquet(\n  ['old.parquet', 'new.parquet'],\n  union_by_name = true) ORDER BY day_no;",
+      "1,20,NULL\n2,40,3"
+    ],
+    "coverage": [
+      "SELECT COUNT(fee), COUNT(*) FROM read_parquet(\n  ['old.parquet', 'new.parquet'],\n  union_by_name = true);",
+      "1,2"
+    ]
+  },
+  "files": {
+    "stub": "CLINIC REPORT|Mon fee|Clients\n$0|3",
+    "map": "DATA LAKE|collection|contents\nvisits/|Client codes and visits\nbills/|Daily invoices\nscans/|Original paper forms",
+    "report": "WAREHOUSE   /   DAILY VISITORS|day|clients\nMonday|1\nTuesday|2",
+    "folders": "VISITS   /   PARTITIONS|folder|contents\nday_no=1/|Monday visits\nday_no=2/|Tuesday visits",
+    "skip": "VISITS   /   PARTITIONS|folder|action\n~day_no=1/|Skip\n*day_no=2/|Read",
+    "tue": "TUESDAY|client|paid\n7|$30\n8|$10",
+    "repeat": "MONDAY|client|paid\n7|$20//TUESDAY|client|paid\n7|$30\n8|$10",
+    "twice": "MONDAY|client|paid\n*7|$20//TUESDAY|client|paid\n*7|$30\n8|$10",
+    "forms": "OLD   /   MONDAY|day_no|paid\n1|$20//NEW   /   TUESDAY|paid|day_no|fee\n$40|2|$3",
+    "joined": "FILES ALIGNED BY NAME|day_no|paid|fee\n1|$20|NULL\n2|$40|$3",
+    "known": "COVERAGE|fees reported|invoices\n*1|2"
+  },
+  "beats": [
+    {
+      "who": "sloane",
+      "text": "An empty box looks careless. Put a zero in Monday's fee column. And make that three different clients.",
+      "chapter": "A data lake and a warehouse",
+      "do": [
+        {
+          "at": 0,
+          "scene": "cold",
+          "heading": "Dr. Sloane’s annual audit",
+          "file": "stub",
+          "sfx": "sting"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Doctor, my wife says I see things that aren't there. I was hoping you might help me with this zero.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "room",
+          "heading": "A very neat report"
+        }
+      ]
+    },
+    {
+      "who": "sloane",
+      "text": "Lieutenant, those are confidential files. You can't just walk in and read my patients' names.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "room",
+          "heading": "The clinic’s records"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Wouldn't dream of it. Doris made us a little practice copy. Same numbers. No names. Just codes.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "phone",
+          "heading": "A practice copy",
+          "file": "map",
+          "sfx": "dial"
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Here's our data lake. Think of a shared archive. Visit files in one collection. Invoices in another. Even scans of the original forms.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "board",
+          "heading": "Keep the original evidence",
+          "file": "map",
+          "trace": [
+            [
+              2,
+              0,
+              1,
+              0
+            ],
+            [
+              4,
+              0,
+              2,
+              0
+            ],
+            [
+              6,
+              0,
+              3,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Usually that's in object storage. A catalog tells us what each file means, who owns it and where to find it. Access is restricted.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "board",
+          "heading": "Who can open which file?",
+          "file": "map"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "And this little report I got? Monday one, Tuesday two?",
+      "do": [
+        {
+          "at": 0,
+          "scene": "paper",
+          "heading": "A prepared table",
+          "file": "report",
+          "sfx": "page",
+          "trace": [
+            [
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              0,
+              2,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "That's from the warehouse. A table prepared for a particular question. How many different clients came in each day? We built it from those visit files.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "board",
+          "heading": "One row per day",
+          "file": "report"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Suppose we only want Tuesday. Do we have to open every file back to the day she got her diploma?",
+      "chapter": "Partition pruning",
+      "do": [
+        {
+          "at": 0,
+          "scene": "paper",
+          "heading": "Find Tuesday’s visits",
+          "file": "folders",
+          "sfx": "page"
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Read the folder names. Each day gets a folder. That's partitioning. Day two is Tuesday. Which folder can DuckDB leave shut?",
+      "hold": 3.4,
+      "do": [
+        {
+          "at": 0,
+          "scene": "ask",
+          "heading": "Which folder can we skip?",
+          "file": "folders",
+          "sfx": "turn"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Day one. You've written the answer on the outside of the drawer.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "proof",
+          "heading": "Prune the Monday partition",
+          "file": "skip",
+          "query": "day",
+          "sfx": "ding",
+          "line": 3,
+          "trace": [
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              2,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Right. That's partition pruning. Here are Tuesday's two clients. Seven and eight.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "run",
+          "heading": "Read only Tuesday",
+          "file": "tue",
+          "query": "day",
+          "sfx": "teletype",
+          "line": 1,
+          "trace": [
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              2,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "sloane",
+      "text": "And one on Monday makes three. May we finish?",
+      "chapter": "What daily counts lose",
+      "do": [
+        {
+          "at": 0,
+          "scene": "room",
+          "heading": "Three different clients?"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Well, let's open both drawers this time. Count the different people with me. How many codes do you see?",
+      "hold": 3.4,
+      "do": [
+        {
+          "at": 0,
+          "scene": "ask",
+          "heading": "Three visits. How many people?",
+          "file": "repeat",
+          "sfx": "turn"
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Seven came back. Counting distinct codes within each day gives one and two. Adding those counts counts seven twice.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "paper",
+          "heading": "One returning client",
+          "file": "twice",
+          "query": "daily",
+          "sfx": "page",
+          "line": 2,
+          "trace": [
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "So leave out the grouping by day. Count different codes across the whole file set. Two people. There's your first correction.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "proof",
+          "heading": "Two distinct clients",
+          "file": "twice",
+          "query": "weekly",
+          "sfx": "ding",
+          "line": 1,
+          "trace": [
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              2,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Well, good afternoon, Doctor. Oh, that zero. I nearly walked out with it.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "exit",
+          "heading": "One more invoice",
+          "sfx": "turn"
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Monday's bill has two fields. Tuesday's got three, in a different order. The layout of the fields, the schema, changed.",
+      "chapter": "Schema evolution and missing fees",
+      "do": [
+        {
+          "at": 0,
+          "scene": "phone",
+          "heading": "Look at both invoices",
+          "file": "forms",
+          "sfx": "dial",
+          "trace": [
+            [
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              3,
+              1,
+              0,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Match the fields by name. That's union by name. When we line up the fees, what should we put in Monday's empty space?",
+      "hold": 3.4,
+      "do": [
+        {
+          "at": 0,
+          "scene": "ask",
+          "heading": "Zero or unknown?",
+          "file": "forms",
+          "query": "align",
+          "sfx": "turn",
+          "line": 3,
+          "trace": [
+            [
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              2,
+              1,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Unknown. The old form never even asked the question. Null. Well, now the dog's looking at me.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "run",
+          "heading": "NULL means the fee is missing",
+          "file": "joined",
+          "query": "align",
+          "sfx": "teletype",
+          "line": 1,
+          "trace": [
+            [
+              0,
+              0,
+              1,
+              2
+            ],
+            [
+              2,
+              0,
+              2,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Count fee, one reported. Count star, two bills. We've got evidence of three dollars in fees. We can't certify the total.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "proof",
+          "heading": "Only one bill reports a fee",
+          "file": "known",
+          "query": "coverage",
+          "sfx": "ding",
+          "line": 1,
+          "trace": [
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Doctor, I finally see something that isn't there. A box on the original form for you to put that zero in.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "caught",
+          "heading": "No evidence for zero"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Take a look at the files yourself. All you need is a little room on your desk.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "end",
+          "heading": "Open the archive",
+          "sfx": "sting"
+        }
+      ]
+    }
+  ],
+  "youtube": {
+    "title": "Data lakes explained — The blank that became a zero | Just One More JOIN #4",
+    "video": "",
+    "published": "",
+    "category": "27",
+    "tags": [
+      "databases",
+      "Dunder Quest",
+      "Just One More JOIN",
+      "data lake",
+      "Parquet",
+      "DuckDB",
+      "schema evolution",
+      "data warehouse",
+      "partition pruning"
+    ],
+    "playlists": [
+      "Databases",
+      "Just One More JOIN",
+      "Lessons"
+    ],
+    "description": "Dr. Sloane claims her clinic treated three different people and charged no extra fees on Monday. Inspect the raw files, prune partitions and uncover a change in the schema.\n\nWork the case in the Databases course at https://dunderquest.com/learn/databases/\n\nPlay the SQL game at https://dunderquest.com/lieutenant/\n\n0:00 A data lake and a warehouse\n0:58 Partition pruning\n1:27 What daily counts lose\n2:01 Schema evolution and missing fees\n\nJust One More JOIN · Case 4 of 5 · Dunder Quest"
+  },
+  "duration": "2 min 50 sec",
+  "durationIso": "PT2M50S",
+  "lessonCues": {
+    "data-lakes": "0:00",
+    "reporting-grain": "1:27",
+    "schema-evolution": "2:01"
+  }
+}

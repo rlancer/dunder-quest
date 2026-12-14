@@ -1,0 +1,608 @@
+{
+  "episode": 1,
+  "series": "Just One More JOIN",
+  "title": "SQL joins for beginners — Who really signed in?",
+  "summary": "Sterling Voss borrows a stranger’s alibi at a charity gala. Match the guest book to the gate log and catch the join that counts a visit nobody made.",
+  "level": "beginner",
+  "thumbnail": "videos/databases-case-sql-basics.png",
+  "thumbnailAlt": "Lieutenant Colonna and Voss — TWO JOES ONE ALIBI SQL joins",
+  "thumb": [
+    "TWO JOES",
+    "ONE ALIBI",
+    "SQL joins"
+  ],
+  "suspect": "voss",
+  "art": {
+    "room": "games/lieutenant/assets/backgrounds/gala.png",
+    "desk": "games/lieutenant/assets/backgrounds/desk.png",
+    "lt": "games/lieutenant/assets/sprites/lt.png",
+    "null": "games/lieutenant/assets/sprites/null.png",
+    "suspect": "games/lieutenant/assets/sprites/voss.png"
+  },
+  "tempo": 1.01,
+  "music": {
+    "file": "games/lieutenant/assets/audio/music_case.ogg",
+    "gain_db": -22
+  },
+  "sfx": "games/lieutenant/assets/audio",
+  "sfxGain": {
+    "turn": -17,
+    "dial": -19,
+    "page": -17,
+    "teletype": -21,
+    "sting": -19,
+    "ding": -17
+  },
+  "cast": {
+    "lt": {
+      "name": "Lt. Colonna",
+      "voice": "chris"
+    },
+    "doris": {
+      "name": "Doris",
+      "voice": "sarah"
+    },
+    "voss": {
+      "name": "Voss",
+      "voice": "roger"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "The folded receipt"
+    },
+    {
+      "at": "0:17",
+      "title": "Tables and primary keys"
+    },
+    {
+      "at": "0:53",
+      "title": "Join the badge to the guest"
+    },
+    {
+      "at": "1:40",
+      "title": "The phantom visit"
+    }
+  ],
+  "setup": "CREATE TABLE guests (id INTEGER PRIMARY KEY, name VARCHAR, firm VARCHAR);\nINSERT INTO guests VALUES (7,'Joe','Voss'), (8,'Joe','Bell'), (9,'Bea','Bell');\nCREATE TABLE gate (badge INTEGER, entry VARCHAR);\nINSERT INTO gate VALUES (8,'8:10'),(8,'8:40'),(9,'9:05');",
+  "sql": {
+    "name": [
+      "SELECT id, firm FROM guests\nWHERE name = 'Joe' ORDER BY id;",
+      "7,Voss\n8,Bell"
+    ],
+    "match": [
+      "SELECT firm, entry FROM guests\nJOIN gate ON guests.id = gate.badge\nWHERE name = 'Joe' ORDER BY entry;",
+      "Bell,8:10\nBell,8:40"
+    ],
+    "bad": [
+      "SELECT id, COUNT(*) FROM guests\nLEFT JOIN gate ON id = badge\nGROUP BY id ORDER BY id;",
+      "7,1\n8,2\n9,1"
+    ],
+    "good": [
+      "SELECT id, COUNT(gate.badge) FROM guests\nLEFT JOIN gate ON id = badge\nGROUP BY id ORDER BY id;",
+      "7,0\n8,2\n9,1"
+    ]
+  },
+  "files": {
+    "stub": "GATE RECEIPT|Name|Joe\nEntry|8:10",
+    "book": "GUESTS|id|name|firm\n7|Joe|Voss\n8|Joe|Bell\n9|Bea|Bell",
+    "two": "GUESTS|id|name|firm\n*7|Joe|Voss\n*8|Joe|Bell\n~9|Bea|Bell",
+    "key": "GUESTS|id|name|firm\n7|Joe|Voss\n*8|Joe|Bell\n~9|Bea|Bell",
+    "pair": "GUESTS|id|firm\n7|Voss\n8|Bell\n9|Bell//GATE|badge|entry\n8|8:10\n8|8:40\n9|9:05",
+    "hit": "GUESTS|id|firm\n~7|Voss\n*8|Bell\n~9|Bell//GATE|badge|entry\n*8|8:10\n*8|8:40\n~9|9:05",
+    "result": "MATCHES|firm|entry\nBell|8:10\nBell|8:40",
+    "missing": "LEFT JOIN|id|badge|entry\n!7|NULL|NULL\n8|8|8:10\n8|8|8:40\n9|9|9:05",
+    "counts": "BADGE 7|COUNT(*)|COUNT(badge)\n1 row|0 scans"
+  },
+  "beats": [
+    {
+      "who": "voss",
+      "text": "Joe was here at eight ten. There. Fold the receipt right over the badge number. Nobody needs that.",
+      "chapter": "The folded receipt",
+      "do": [
+        {
+          "at": 0,
+          "scene": "cold",
+          "heading": "8:10 PM • Charity gala",
+          "file": "stub",
+          "sfx": "sting"
+        }
+      ]
+    },
+    {
+      "who": "voss",
+      "text": "My driver Joe was with me when that safe was emptied. You've got his name in writing.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "room",
+          "heading": "A witness for Voss"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "That's nice paper, sir. My wife saves paper like this for the shopping list. Mind if I unfold it?",
+      "do": [
+        {
+          "at": 0,
+          "scene": "room",
+          "heading": "The missing number"
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Records. Lieutenant, you asked for Joe. I got two. Which one would you like?",
+      "chapter": "Tables and primary keys",
+      "do": [
+        {
+          "at": 0,
+          "scene": "phone",
+          "heading": "Two men named Joe",
+          "file": "book",
+          "sfx": "dial",
+          "trace": [
+            [
+              2,
+              0,
+              1,
+              1
+            ],
+            [
+              3,
+              0,
+              2,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Let's take this slow. Each line across is one guest. Down the middle, that's the name column. Two Joes and a Bea.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "board",
+          "heading": "One row per guest",
+          "file": "book",
+          "trace": [
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              1,
+              1
+            ],
+            [
+              3,
+              0,
+              1,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Read the bottom line of the query first. Where the name is Joe, keep that row. Cross out Bea.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "paper",
+          "heading": "WHERE keeps both Joes",
+          "file": "two",
+          "query": "name",
+          "sfx": "page",
+          "line": 2,
+          "trace": [
+            [
+              2,
+              0,
+              1,
+              1
+            ],
+            [
+              3,
+              0,
+              2,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "And SELECT tells you what to bring me back. His number and the firm he works for. Seven works for Voss. Eight works for Bell.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "board",
+          "heading": "SELECT picks the columns",
+          "file": "two",
+          "query": "name",
+          "line": 1,
+          "trace": [
+            [
+              3,
+              0,
+              1,
+              0
+            ],
+            [
+              4,
+              0,
+              1,
+              2
+            ],
+            [
+              5,
+              0,
+              2,
+              0
+            ],
+            [
+              6,
+              0,
+              2,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "That first column is the primary key. Every guest has to have an ID, and no two guests can share one.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "board",
+          "heading": "An ID identifies one guest",
+          "file": "key",
+          "trace": [
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              2,
+              0
+            ],
+            [
+              3,
+              0,
+              3,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Now the gate machine, it doesn't know names. It stamps a badge number and a time. Let's put those slips beside the guest book.",
+      "chapter": "Join the badge to the guest",
+      "do": [
+        {
+          "at": 0,
+          "scene": "paper",
+          "heading": "Two records of the same night",
+          "file": "pair",
+          "sfx": "page",
+          "trace": [
+            [
+              2,
+              1,
+              1,
+              0
+            ],
+            [
+              4,
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Your turn. Find eight ten on the right. Follow that badge number back to the left. Whose driver walked in?",
+      "hold": 3.4,
+      "do": [
+        {
+          "at": 0,
+          "scene": "ask",
+          "heading": "Voss or Bell?",
+          "file": "pair",
+          "sfx": "turn"
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Eight ten. Badge eight. Look across to guest eight. Bell's driver.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "proof",
+          "heading": "Bell’s driver",
+          "file": "hit",
+          "sfx": "ding",
+          "trace": [
+            [
+              0,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              2,
+              0
+            ],
+            [
+              3,
+              0,
+              2,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "That's a join. Start with one guest. Look for every gate slip where the badge equals that guest's ID.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "board",
+          "heading": "Match the two numbers",
+          "file": "hit",
+          "query": "match",
+          "line": 2,
+          "trace": [
+            [
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              3,
+              1,
+              1,
+              0
+            ],
+            [
+              4,
+              1,
+              2,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Eight matches twice. He came back at eight forty. One guest, two matching slips, so we get two rows.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "run",
+          "heading": "Two visits by the same guest",
+          "file": "result",
+          "query": "match",
+          "sfx": "teletype",
+          "line": 1,
+          "trace": [
+            [
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              0,
+              2,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "No number seven. Well, thank you for your time, Mister Voss. Null, we're leaving.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "exit",
+          "heading": "No match for number 7",
+          "sfx": "turn"
+        }
+      ]
+    },
+    {
+      "who": "voss",
+      "text": "Then explain why your own report says my driver signed in once.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "room",
+          "heading": "One visit?"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Oh, that's funny. Doris? Can you leave everybody in the guest book, even the people with no gate slip?",
+      "chapter": "The phantom visit",
+      "do": [
+        {
+          "at": 0,
+          "scene": "phone",
+          "heading": "Keep every guest",
+          "file": "missing",
+          "sfx": "dial"
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "That's a left join. See the top row? Seven stays. No matching slip, so the two fields on the right are null. Missing.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "board",
+          "heading": "A row with no gate slip",
+          "file": "missing",
+          "trace": [
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              1,
+              1
+            ],
+            [
+              4,
+              0,
+              1,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Count star counts the whole row. There's one row for seven, all right. But how many badge numbers are filled in on it?",
+      "hold": 3.4,
+      "do": [
+        {
+          "at": 0,
+          "scene": "ask",
+          "heading": "Count the ink in the badge column",
+          "file": "missing",
+          "query": "bad",
+          "sfx": "turn",
+          "line": 1,
+          "trace": [
+            [
+              1,
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Zero. Count the badge column and the computer skips that null. Two scans for eight. One for nine. None for seven.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "proof",
+          "heading": "One row. Zero scans.",
+          "file": "counts",
+          "query": "good",
+          "sfx": "ding",
+          "line": 1,
+          "trace": [
+            [
+              0,
+              0,
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "All this proves is your receipt belongs to somebody else, sir. Now about that fold. How'd you know right where to put it?",
+      "do": [
+        {
+          "at": 0,
+          "scene": "caught",
+          "heading": "The borrowed alibi"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Take my notebook. Try the next case yourself. And if you find a pencil in there, that's mine.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "end",
+          "heading": "Try the query yourself",
+          "sfx": "sting"
+        }
+      ]
+    }
+  ],
+  "youtube": {
+    "title": "SQL joins for beginners — Who really signed in? | Just One More JOIN #1",
+    "video": "",
+    "published": "",
+    "category": "27",
+    "tags": [
+      "databases",
+      "Dunder Quest",
+      "Just One More JOIN",
+      "SQL joins",
+      "primary keys",
+      "LEFT JOIN",
+      "COUNT",
+      "SQL tutorial"
+    ],
+    "playlists": [
+      "Databases",
+      "Just One More JOIN",
+      "Lessons"
+    ],
+    "description": "Sterling Voss borrows a stranger’s alibi at a charity gala. Match the guest book to the gate log and catch the join that counts a visit nobody made.\n\nWork the case in the Databases course at https://dunderquest.com/learn/databases/\n\nPlay the SQL game at https://dunderquest.com/lieutenant/\n\n0:00 The folded receipt\n0:17 Tables and primary keys\n0:53 Join the badge to the guest\n1:40 The phantom visit\n\nJust One More JOIN · Case 1 of 5 · Dunder Quest"
+  },
+  "duration": "2 min 30 sec",
+  "durationIso": "PT2M30S",
+  "lessonCues": {
+    "tables-and-keys": "0:00",
+    "joins-and-totals": "0:53"
+  }
+}

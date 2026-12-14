@@ -1,0 +1,579 @@
+{
+  "episode": 3,
+  "series": "Just One More JOIN",
+  "title": "DuckDB and Parquet — The missing $25",
+  "summary": "Brandt drops a row from a benefit report. Inspect the plan, separate a lookup from a scan and find the missing donation in the original Parquet export.",
+  "level": "intermediate",
+  "thumbnail": "videos/databases-case-duckdb-parquet.png",
+  "thumbnailAlt": "Lieutenant Colonna and Brandt — THE LOST $25 DuckDB + Parquet",
+  "thumb": [
+    "THE LOST",
+    "$25",
+    "DuckDB + Parquet"
+  ],
+  "suspect": "brandt",
+  "art": {
+    "room": "games/lieutenant/assets/backgrounds/malibu.png",
+    "desk": "games/lieutenant/assets/backgrounds/desk.png",
+    "lt": "games/lieutenant/assets/sprites/lt.png",
+    "null": "games/lieutenant/assets/sprites/null.png",
+    "suspect": "games/lieutenant/assets/sprites/brandt.png"
+  },
+  "tempo": 1.01,
+  "music": {
+    "file": "games/lieutenant/assets/audio/music_case.ogg",
+    "gain_db": -22
+  },
+  "sfx": "games/lieutenant/assets/audio",
+  "sfxGain": {
+    "turn": -17,
+    "dial": -19,
+    "page": -17,
+    "teletype": -21,
+    "sting": -19,
+    "ding": -17
+  },
+  "cast": {
+    "lt": {
+      "name": "Lt. Colonna",
+      "voice": "chris"
+    },
+    "doris": {
+      "name": "Doris",
+      "voice": "sarah"
+    },
+    "brandt": {
+      "name": "Brandt",
+      "voice": "callum"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "The prediction"
+    },
+    {
+      "at": "0:19",
+      "title": "Indexes and scans"
+    },
+    {
+      "at": "1:06",
+      "title": "Reading a Parquet file with DuckDB"
+    },
+    {
+      "at": "1:58",
+      "title": "Prove which gift disappeared"
+    }
+  ],
+  "setup": "CREATE TABLE passes AS SELECT i AS id, i%4 AS zone FROM range(100000) t(i);\nCREATE INDEX by_id ON passes(id);\nCOPY (SELECT * FROM (VALUES (81,'York',20),(82,'Bath',30),(83,'York',25)) t(id,city,paid)) TO 'benefit.parquet' (FORMAT PARQUET);",
+  "sql": {
+    "plan": [
+      "EXPLAIN SELECT * FROM passes\nWHERE id = 82;",
+      "Sequential Scan"
+    ],
+    "scan": [
+      "SELECT zone, COUNT(*) FROM passes\nGROUP BY zone ORDER BY zone;",
+      "0,25000\n1,25000\n2,25000\n3,25000"
+    ],
+    "york": [
+      "SELECT SUM(paid) FROM 'benefit.parquet'\nWHERE city = 'York';",
+      "45"
+    ],
+    "cities": [
+      "SELECT city, SUM(paid) AS total\nFROM 'benefit.parquet'\nGROUP BY city ORDER BY total DESC;",
+      "York,45\nBath,30"
+    ],
+    "find": [
+      "SELECT id, paid FROM 'benefit.parquet'\nWHERE city = 'York' ORDER BY id;",
+      "81,20\n83,25"
+    ]
+  },
+  "files": {
+    "stub": "CHARITY REPORT|York|Bath\n$20|$30",
+    "lookup": "PASS REGISTER   /   100,000 ROWS|id|zone\n81|1\n*82|2\n83|3",
+    "plan": "DUCKDB   /   OUR PLAN|Access|Filter\nSequential Scan|id = 82",
+    "zones": "PASS REGISTER|zone|passes\n0|25,000\n1|25,000\n2|25,000\n3|25,000",
+    "file": "BENEFIT.PARQUET|id|city|paid\n81|York|$20\n82|Bath|$30\n83|York|$25",
+    "thin": "COLUMNS NEEDED|city|paid\nYork|$20\nBath|$30\nYork|$25",
+    "select": "FILTER   /   YORK|city|paid\n*York|$20\n~Bath|$30\n*York|$25",
+    "sum": "YORK|first gift|second gift|total\n$20|$25|$45",
+    "rank": "ORIGINAL FILE|city|total\n*York|$45\nBath|$30",
+    "gap": "SIGNED REPORT|York\n$20//ORIGINAL FILE|York\n$45",
+    "slips": "YORK RECEIPTS|id|paid\n81|$20\n*83|$25"
+  },
+  "beats": [
+    {
+      "who": "brandt",
+      "text": "Cross out the last donation. Tell the committee Bath won the fundraiser. The stars were very clear about Bath.",
+      "chapter": "The prediction",
+      "do": [
+        {
+          "at": 0,
+          "scene": "cold",
+          "heading": "The astrologer’s benefit",
+          "file": "stub",
+          "sfx": "sting"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "I don't know much about the stars, Mister Brandt. But the lady from York says her donation is missing.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "room",
+          "heading": "A donor calls"
+        }
+      ]
+    },
+    {
+      "who": "brandt",
+      "text": "We had a hundred thousand passes printed. Surely you don't propose to read them all.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "room",
+          "heading": "100,000 passes"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Well, for a start, pass eighty-two. My dog found it under the lemonade stand. How do we look up one number?",
+      "chapter": "Indexes and scans",
+      "do": [
+        {
+          "at": 0,
+          "scene": "phone",
+          "heading": "One pass in a hundred thousand",
+          "file": "lookup",
+          "sfx": "dial",
+          "trace": [
+            [
+              1,
+              0,
+              2,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Think of the index in a cookbook. Find lemonade. Go straight to the page. A database index can point us to the row for eighty-two.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "board",
+          "heading": "An index gives us a shortcut",
+          "file": "lookup",
+          "trace": [
+            [
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              3,
+              0,
+              2,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "You said can. That's a very careful word, Doris.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "board",
+          "heading": "Did it use the index?",
+          "file": "lookup",
+          "query": "plan"
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "I built an index, then asked DuckDB to explain its plan. Look. Sequential scan. On this run it chose to read along the table.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "paper",
+          "heading": "EXPLAIN shows the plan",
+          "file": "plan",
+          "query": "plan",
+          "sfx": "page",
+          "line": 1,
+          "trace": [
+            [
+              2,
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "The engine weighs the cost. Indexes take space and work to maintain. You can run explain analyze to see what actually ran.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "board",
+          "heading": "A plan is a choice",
+          "file": "plan",
+          "query": "plan"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Now suppose I want to count all the passes by zone. Every pass has to count, but I can ignore the ID column entirely.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "run",
+          "heading": "Read just the zone",
+          "file": "zones",
+          "query": "scan",
+          "sfx": "teletype",
+          "line": 1,
+          "trace": [
+            [
+              2,
+              0,
+              1,
+              1
+            ],
+            [
+              3,
+              0,
+              2,
+              1
+            ],
+            [
+              4,
+              0,
+              3,
+              1
+            ],
+            [
+              5,
+              0,
+              4,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "brandt",
+      "text": "The donations are in a file on my secretary's laptop. The server's gone home for the weekend.",
+      "chapter": "Reading a Parquet file with DuckDB",
+      "do": [
+        {
+          "at": 0,
+          "scene": "room",
+          "heading": "A very short weekend"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Doris, I've got a file here called benefit dot parquet. Only three people actually gave money. Can we read it right here?",
+      "do": [
+        {
+          "at": 0,
+          "scene": "phone",
+          "heading": "The original export",
+          "file": "file",
+          "sfx": "dial"
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Yes. DuckDB runs right on the laptop. Put the file name in quotes after FROM. You can query the file directly.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "paper",
+          "heading": "FROM can name the file",
+          "file": "file",
+          "query": "york",
+          "sfx": "page",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Parquet stores each column together inside groups of rows. To add up York's donations, which two columns would you keep?",
+      "hold": 3.4,
+      "do": [
+        {
+          "at": 0,
+          "scene": "ask",
+          "heading": "Which column can we skip?",
+          "file": "file",
+          "sfx": "turn",
+          "trace": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              2,
+              0,
+              0,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "City tells me which gifts to keep. Paid gives me the amounts. We can skip ID.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "proof",
+          "heading": "Leave the ID behind",
+          "file": "thin",
+          "sfx": "ding",
+          "trace": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Where city equals York. Put your finger over Bath. Now add the two amounts you can still see.",
+      "hold": 3.4,
+      "do": [
+        {
+          "at": 0,
+          "scene": "ask",
+          "heading": "How much did York give?",
+          "file": "select",
+          "query": "york",
+          "sfx": "turn",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Twenty and twenty-five. Forty-five. He signed a report for twenty.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "run",
+          "heading": "The original says $45",
+          "file": "sum",
+          "query": "york",
+          "sfx": "teletype",
+          "line": 1,
+          "trace": [
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              0,
+              1,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Group by city to give both towns the same treatment. York wins by fifteen dollars.",
+      "chapter": "Prove which gift disappeared",
+      "do": [
+        {
+          "at": 0,
+          "scene": "proof",
+          "heading": "York beats Bath",
+          "file": "rank",
+          "query": "cities",
+          "sfx": "ding",
+          "line": 3,
+          "trace": [
+            [
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              0,
+              2,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Well, we found the winning city. I'll leave you to your planets, sir.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "exit",
+          "heading": "The winner is York",
+          "sfx": "turn"
+        }
+      ]
+    },
+    {
+      "who": "brandt",
+      "text": "I take it you won't be needing that pass, then?",
+      "do": [
+        {
+          "at": 0,
+          "scene": "room",
+          "heading": "Pass 82"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "There's one thing. I need that ID column back. Which receipt's missing from the twenty dollars he reported?",
+      "hold": 3.4,
+      "do": [
+        {
+          "at": 0,
+          "scene": "ask",
+          "heading": "Find the missing receipt",
+          "file": "file",
+          "sfx": "turn"
+        }
+      ]
+    },
+    {
+      "who": "doris",
+      "text": "Eighty-three. The one for twenty-five dollars. Eighty-two was Bath. The dog was one off.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "proof",
+          "heading": "Receipt 83 • $25",
+          "file": "slips",
+          "query": "find",
+          "sfx": "ding",
+          "line": 1,
+          "trace": [
+            [
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              0,
+              2,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Don't tell him, Doris. He thinks he's getting promoted.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "caught",
+          "heading": "The stars were wrong"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "You try the file in the lesson. I'll see about a biscuit.",
+      "do": [
+        {
+          "at": 0,
+          "scene": "end",
+          "heading": "Read the export",
+          "sfx": "sting"
+        }
+      ]
+    }
+  ],
+  "youtube": {
+    "title": "DuckDB and Parquet — The missing $25 | Just One More JOIN #3",
+    "video": "",
+    "published": "",
+    "category": "27",
+    "tags": [
+      "databases",
+      "Dunder Quest",
+      "Just One More JOIN",
+      "DuckDB",
+      "Parquet",
+      "indexes",
+      "EXPLAIN",
+      "SQL aggregation"
+    ],
+    "playlists": [
+      "Databases",
+      "Just One More JOIN",
+      "Lessons"
+    ],
+    "description": "Brandt drops a row from a benefit report. Inspect the plan, separate a lookup from a scan and find the missing donation in the original Parquet export.\n\nWork the case in the Databases course at https://dunderquest.com/learn/databases/\n\nPlay the SQL game at https://dunderquest.com/lieutenant/\n\n0:00 The prediction\n0:19 Indexes and scans\n1:06 Reading a Parquet file with DuckDB\n1:58 Prove which gift disappeared\n\nJust One More JOIN · Case 3 of 5 · Dunder Quest"
+  },
+  "duration": "2 min 38 sec",
+  "durationIso": "PT2M38S",
+  "lessonCues": {
+    "indexes-and-scans": "0:00",
+    "duckdb-and-parquet": "1:06"
+  }
+}

@@ -144,12 +144,16 @@ export function check(): string[] {
   const usedVoices = new Map<string, string>();
   // Returning game/Shorts casts keep their own voices in long-form videos of the same series.
   const returningCast = new Map<string, string>();
+  const detectives = JSON.parse(read("games/lieutenant/data/cases.json")).cast;
   for (const game of folders) {
     const voicePy = `games/${game}/tools/voice.py`;
     if (!has(voicePy)) continue;
     const block = read(voicePy).match(/VOICES\s*=\s*\{([^}]+)\}/s)?.[1] ?? "";
     for (const m of block.matchAll(/"([^"]+)"\s*:\s*"([^"]+)"/g)) {
       const voice = m[2].toLowerCase();
+      if (game === "lieutenant" && detectives[m[1]]) {
+        returningCast.set(`Just One More JOIN:${m[1]}`, `${detectives[m[1]].name}:${voice}`);
+      }
       if (!usedVoices.has(voice)) usedVoices.set(voice, `${game}.${m[1]}`);
     }
   }
@@ -191,7 +195,13 @@ export function check(): string[] {
           say(video.slug, `cast.${who} (${info.name}) reuses voice "${info.voice}" already used by ${existingOther}`);
         }
         const existingVideo = videoVoices.get(voice);
-        if (existingVideo && existingVideo !== charKey) {
+        // Brandt and Bannister predate the courses and share stock voices
+        // with Tom and Sharon. Only the original characters can return.
+        const pair = [existingVideo, charKey].sort().join("|");
+        const returningPair = returning && existingVideo && returningCast.has(existingVideo)
+          && (pair === "Just One More JOIN:brandt|The Copper Road:tom"
+            || pair === "Curb Your Oxidation:sharon|Just One More JOIN:bannister");
+        if (existingVideo && existingVideo !== charKey && !returningPair) {
           say(video.slug, `cast.${who} (${info.name}) reuses voice "${info.voice}" already used by ${existingVideo}`);
         }
         videoVoices.set(voice, charKey);
