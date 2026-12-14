@@ -1115,6 +1115,87 @@
         "start": "0:58",
         "label": "Parse and validate a slip"
       }
+    },
+    {
+      "slug": "before-you-rewrite-in-rust",
+      "level": "advanced",
+      "title": "Speed up Python before you rewrite in Rust",
+      "summary": "Count rejected orders with a native built-in, batch the work and measure how much time a rewrite could save.",
+      "intro": "The castle dashboard takes half a second to load. Your agent offers to rewrite the ledger in Rust. First find out how much of that half second the ledger actually uses.",
+      "video": {
+        "slug": "python-before-rust",
+        "start": "0:00",
+        "label": "The slow Rust call"
+      },
+      "cards": [
+        {
+          "id": "budget",
+          "kicker": "Profile first",
+          "title": "Put a ceiling on the speedup",
+          "lang": "Python",
+          "code": [
+            "fetch, count, render = 420, 46, 34",
+            "total = fetch + count + render",
+            "print(total - count)  # 454"
+          ],
+          "insight": "In this example the three stages run in sequence. Even an instant count leaves 454 ms. For a 300 ms target, investigate the fetch. Could the database return the count directly?"
+        },
+        {
+          "id": "native-count",
+          "kicker": "One native call",
+          "title": "Let Python scan the buffer",
+          "lang": "Python",
+          "code": [
+            "statuses = bytes([1, 0, 0, 2])",
+            "reference = sum(s == 0 for s in statuses)",
+            "assert statuses.count(0) == reference",
+            "print(statuses.count(0))  # 2"
+          ],
+          "insight": "Each byte represents one order. Zero means rejected. In CPython, bytes.count runs the scan in native code. Both adjacent zeros count. Try empty input and a zero at the end too."
+        },
+        {
+          "id": "batch",
+          "kicker": "Native libraries",
+          "title": "Cross the boundary once per block",
+          "lang": "Python",
+          "code": [
+            "from io import BytesIO",
+            "stream = BytesIO(bytes([1, 0, 0, 2, 0]))",
+            "total = 0",
+            "while block := stream.read(2):",
+            "    total += block.count(0)",
+            "print(total)  # 3"
+          ],
+          "insight": "The last block holds just one byte. With a Rust library through ctypes, pass a whole block and its length together. Time the packing, calls and result handling too. In the video, switching from the built-in to one Rust call saved just 0.368 ms per million in-memory statuses on our machine.",
+          "warning": "These tiny blocks make the example easy to trace. Benchmark larger blocks on real data. If one record spans several bytes, carry any unfinished record into the next block."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "How many rejects are in these two blocks?",
+          "lang": "Python",
+          "code": [
+            "blocks = [bytes([0, 1, 0]), bytes([0, 2])]",
+            "print(sum(b.count(0) for b in blocks))"
+          ],
+          "options": ["2", "3", "5"],
+          "answer": 1,
+          "hint": "Count each zero even if it touches a block boundary.",
+          "explanation": "The first block has two zeros and the second has one. Each status occupies exactly one byte."
+        },
+        {
+          "prompt": "The scan drops from 46 ms to 1 ms. How many milliseconds does the whole request now take?",
+          "lang": "Python",
+          "code": [
+            "old_total = 500",
+            "print(old_total - 46 + 1)"
+          ],
+          "options": ["455", "454", "45"],
+          "answer": 0,
+          "hint": "Replace the old scan time with the new one.",
+          "explanation": "The scan saves 45 ms. The other stages still take 454 ms, and the new scan adds one."
+        }
+      ]
     }
   ]
 }
