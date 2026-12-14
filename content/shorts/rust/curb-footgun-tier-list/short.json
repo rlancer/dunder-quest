@@ -1,0 +1,329 @@
+{
+  "title": "Programming Languages Ranked by Their Worst Footgun",
+  "game": "curb",
+  "level": "beginner",
+  "url": "dunderquest.com",
+  "youtube": {
+    "title": "Languages Ranked by Their Worst Footgun #coding #programming",
+    "description": "Barry thinks Rust belongs in S-tier with zero footguns. Sharon ranks JavaScript, Bash, SQL, Python, and Rust by their real, verified runtime footguns — and leaves S-tier completely empty.\n\nJavaScript (F-tier): [10, 2, 1].sort() → [1, 10, 2] (alphabetical! Fix: pass function(a, b) { return a - b })\nBash (D-tier): x = 1 → bash: x: command not found (no spaces! Fix: x=1)\nSQL (C-tier): SELECT NULL = NULL; → NULL (unknown! Fix: SELECT NULL IS NULL;)\nPython (B-tier): def add(x, bag=[]): keeps old items across calls (Fix: default bag=None)\nRust (demoted S → A): 255u8 + 1 panics in debug, silently wraps to 0 in --release! (Fix: checked_add(1))\n\nWho belongs in S-tier? Drop your pick in the comments! Like and subscribe for more 1-minute coding lessons, and practice all of these free with live playgrounds and quizzes (no sign-up) at https://dunderquest.com/",
+    "tags": [
+      "programming languages tier list",
+      "coding tier list",
+      "programming footguns",
+      "javascript sort numbers",
+      "bash variable space error",
+      "sql null equals null",
+      "python mutable default argument",
+      "rust integer overflow release mode",
+      "rust vs python vs javascript",
+      "learn to code",
+      "Curb Your Oxidation",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Curb Your Oxidation"
+    ],
+    "video": "qZ4H7VFaNC0",
+    "published": ""
+  },
+  "lesson": [
+    {
+      "label": "JavaScript (F-tier): numeric sort",
+      "code": [
+        "[10, 2, 1].sort()                       // [1, 10, 2]",
+        "[10, 2, 1].sort((a, b) => a - b)        // [1, 2, 10]"
+      ]
+    },
+    {
+      "label": "Bash (D-tier): no spaces around =",
+      "code": [
+        "x = 1   # bash: x: command not found",
+        "x=1     # assigns 1 to x"
+      ]
+    },
+    {
+      "label": "SQL (C-tier): compare with IS NULL",
+      "code": [
+        "SELECT NULL = NULL;   -- NULL (unknown)",
+        "SELECT NULL IS NULL;  -- 1 (true)"
+      ]
+    },
+    {
+      "label": "Python (B-tier): avoid mutable defaults",
+      "code": [
+        "def add(x, bag=[]): bag.append(x); return bag  # ['a'], then ['a', 'b']",
+        "def add(x, bag=None): bag = [] if bag is None else bag"
+      ]
+    },
+    {
+      "label": "Rust (demoted to A-tier): release overflow wraps",
+      "code": [
+        "let mut n: u8 = black_box(255); n += 1;  // debug: panic! --release: 0",
+        "black_box(255u8).checked_add(1)          // None (safe in both)"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.24,
+  "tagline": "Learn real code, free in your browser.",
+  "background": "content/shorts/rust/curb-footgun-tier-list/art/studio_bg.jpg",
+  "endBackground": "games/curb/assets/backgrounds/title.png",
+  "music": {
+    "file": "games/curb/assets/audio/music_title.ogg",
+    "gain_db": -22
+  },
+  "sfx": "games/curb/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/curb/assets/audio/bump.wav",
+    "type": "games/curb/assets/audio/bump.wav",
+    "move": "games/curb/assets/audio/bump.wav",
+    "applause": "games/curb/assets/audio/goal.wav",
+    "buzz": "games/curb/assets/audio/scratch.wav",
+    "sting": "games/curb/assets/audio/sting.wav",
+    "card": "games/curb/assets/audio/bump.wav",
+    "cut": "games/curb/assets/audio/break.wav"
+  },
+  "sfxGain": {
+    "type": -16,
+    "move": -12,
+    "stamp": -11,
+    "buzz": -6,
+    "applause": -9,
+    "sting": -6,
+    "card": -13,
+    "cut": -9
+  },
+  "hook": {
+    "small": "PROGRAMMING LANGUAGES",
+    "big": [
+      "FOOTGUN",
+      "TIER LIST"
+    ],
+    "rest": "5 real languages · verified runtime crimes"
+  },
+  "endCard": {
+    "eyebrow": "ONE-MINUTE CODING LESSONS",
+    "name": [
+      "DUNDER",
+      "QUEST"
+    ],
+    "sub": "Live playgrounds · quizzes · interactive lessons · no sign-up"
+  },
+  "languages": {
+    "js": {
+      "badge": "JS",
+      "name": "JavaScript",
+      "runtime": "node",
+      "color": "#f7df1e",
+      "ink": "#111111",
+      "roast": "Alphabetizes numbers",
+      "code": [
+        "[10, 2, 1].sort()"
+      ],
+      "output": "[1, 10, 2]"
+    },
+    "bash": {
+      "badge": "BASH",
+      "name": "Bash / Shell",
+      "runtime": "bash",
+      "color": "#4ec9b0",
+      "ink": "#0a1c19",
+      "roast": "Space around = crashes",
+      "code": [
+        "x = 1"
+      ],
+      "output": "bash: x: command not found"
+    },
+    "sql": {
+      "badge": "SQL",
+      "name": "SQL",
+      "runtime": "sqlite3",
+      "color": "#64b5f6",
+      "ink": "#0b1a2a",
+      "roast": "NULL = NULL is NULL",
+      "code": [
+        "SELECT NULL = NULL;"
+      ],
+      "output": "NULL"
+    },
+    "py": {
+      "badge": "PY",
+      "name": "Python",
+      "runtime": "python3",
+      "color": "#4b8bbe",
+      "ink": "#ffffff",
+      "roast": "Hoards default lists",
+      "code": [
+        "def add(x, bag=[]):",
+        "    bag.append(x); return bag",
+        "add(\"a\")   # -> ['a']",
+        "add(\"b\")   # -> ???"
+      ],
+      "output": "['a']  ->  ['a', 'b']"
+    },
+    "rust": {
+      "badge": "RUST",
+      "name": "Rust",
+      "runtime": "rustc vs rustc -O",
+      "color": "#f46623",
+      "ink": "#ffffff",
+      "roast": "255 + 1 wraps to 0",
+      "code": [
+        "let mut n: u8 = black_box(255);",
+        "n += 1;",
+        "println!(\"{n}\");"
+      ],
+      "debugOut": "PANIC: attempt to add with overflow",
+      "releaseOut": "0"
+    }
+  },
+  "cast": {
+    "barry": {
+      "name": "Barry Danvers",
+      "sprite": "games/curb/assets/sprites/barry.png",
+      "face": "games/curb/assets/sprites/barry_face.png",
+      "voice": "eric"
+    },
+    "sharon": {
+      "name": "Sharon Greene",
+      "sprite": "games/curb/assets/sprites/sharon.png",
+      "face": "games/curb/assets/sprites/sharon_face.png",
+      "voice": "jessica"
+    }
+  },
+  "beats": [
+    {
+      "who": "barry",
+      "mood": "smug",
+      "text": "Ranking coding languages by their worst footgun. Rust is S-tier. Done!",
+      "say": "[smugly] Ranking coding languages by their worst footgun. Rust is S-tier. Done!"
+    },
+    {
+      "who": "sharon",
+      "mood": "talk",
+      "text": "Hold on. JavaScript sorts ten, two, one as one, TEN, two. Alphabetically! F-tier!",
+      "say": "[deadpan] Hold on. JavaScript sorts ten, two, one as one, TEN, two. Alphabetically! [snappy] F-tier!",
+      "do": [
+        { "at": 0.35, "kind": "show", "lang": "js", "sfx": "card" },
+        { "at": 1.8, "kind": "reveal", "lang": "js", "sfx": "buzz" },
+        { "at": 1.9, "kind": "cutaway", "scene": "podium", "sfx": "cut" },
+        { "at": "end-0.35", "kind": "place", "lang": "js", "tier": "F", "sfx": "stamp" },
+        { "at": "end-0.35", "stamp": "F-TIER", "ok": false, "check": "jsSortedBad" }
+      ],
+      "hold": 0.2
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "Who alphabetizes numbers?! Ten comes after two!",
+      "say": "[indignant] Who alphabetizes numbers?! Ten comes after two!",
+      "do": [
+        { "at": 0.0, "kind": "cutaway", "scene": "none" }
+      ],
+      "hold": 0.1
+    },
+    {
+      "who": "sharon",
+      "mood": "talk",
+      "text": "Bash. Add spaces in x equals one? It tries to RUN x. D-tier!",
+      "say": "[amused] Bash. Add spaces in x equals one? It tries to run x. [snappy] D-tier!",
+      "do": [
+        { "at": 0.15, "kind": "show", "lang": "bash", "sfx": "card" },
+        { "at": 1.65, "kind": "reveal", "lang": "bash", "sfx": "buzz" },
+        { "at": "end-0.35", "kind": "place", "lang": "bash", "tier": "D", "sfx": "stamp" },
+        { "at": "end-0.35", "stamp": "D-TIER", "ok": false, "check": "bashFailed" }
+      ],
+      "hold": 0.15
+    },
+    {
+      "who": "barry",
+      "mood": "yell",
+      "text": "It's a variable assignment, not a bomb defusal!",
+      "say": "[exasperated] It's a variable assignment, not a bomb defusal!",
+      "hold": 0.1
+    },
+    {
+      "who": "sharon",
+      "mood": "talk",
+      "text": "SQL. Does NULL equal NULL? SQL says NULL. Pure vibes. C-tier!",
+      "say": "[dryly] SQL. Does NULL equal NULL? SQL says NULL. Pure vibes. C-tier!",
+      "do": [
+        { "at": 0.15, "kind": "show", "lang": "sql", "sfx": "card" },
+        { "at": 1.65, "kind": "reveal", "lang": "sql", "sfx": "card" },
+        { "at": "end-0.35", "kind": "place", "lang": "sql", "tier": "C", "sfx": "stamp" },
+        { "at": "end-0.35", "stamp": "C-TIER", "ok": false, "check": "sqlNull" }
+      ],
+      "hold": 0.15
+    },
+    {
+      "who": "sharon",
+      "mood": "talk",
+      "text": "Python. Give a function a default list, and it hoards old items. B-tier!",
+      "say": "[matter-of-fact] Python. Give a function a default list, and it hoards old items. B-tier!",
+      "do": [
+        { "at": 0.15, "kind": "show", "lang": "py", "sfx": "card" },
+        { "at": 1.8, "kind": "reveal", "lang": "py", "sfx": "card" },
+        { "at": "end-0.35", "kind": "place", "lang": "py", "tier": "B", "sfx": "stamp" },
+        { "at": "end-0.35", "stamp": "B-TIER", "ok": false, "check": "pyMutated" }
+      ],
+      "hold": 0.15
+    },
+    {
+      "who": "barry",
+      "mood": "smug",
+      "text": "Hoarding?! Fine! S-tier: Rust! Memory safe, zero footguns! Crown it!",
+      "say": "[incredulous] Hoarding?! [triumphantly] Fine! S-tier: Rust! Memory safe, zero footguns! Crown it!",
+      "do": [
+        { "at": 1.15, "kind": "show", "lang": "rust", "sfx": "card" },
+        { "at": "end-0.45", "kind": "place", "lang": "rust", "tier": "S", "sfx": "applause" },
+        { "at": "end-0.45", "stamp": "S-TIER?!", "ok": true, "check": "rustPlacedS" }
+      ],
+      "hold": 0.25
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "Add one to two-fifty-five as u8. Debug panics. Now run with release...",
+      "say": "[smirking] Add one to two-fifty-five as u8. Debug panics. [ominous] Now run with release...",
+      "do": [
+        { "at": 1.45, "kind": "rustDebug", "sfx": "card" },
+        { "at": "end-0.1", "kind": "rustRelease", "sfx": "cut" },
+        { "at": "end-0.1", "kind": "cutaway", "scene": "boom" }
+      ],
+      "hold": 0.25
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "It silently wraps to ZERO! Demoted to A-tier. S-tier stays empty.",
+      "say": "[triumphantly] It silently wraps to ZERO! Demoted to A-tier. [deadpan] S-tier stays empty.",
+      "do": [
+        { "at": 1.25, "kind": "demote", "lang": "rust", "tier": "A", "sfx": "sting" },
+        { "at": 1.25, "stamp": "NO ONE IS SAFE", "ok": false, "check": "rustWrapsZero", "holds": true }
+      ],
+      "hold": 0.25
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "Wait... NOBODY'S in S-tier?! Who goes in S-tier?!",
+      "say": "[baffled] Wait... NOBODY'S in S-tier?! Who goes in S-tier?!",
+      "do": [
+        { "at": 0.0, "kind": "cutaway", "scene": "none" },
+        { "at": "end-0.3", "kind": "freeze", "sfx": "sting" }
+      ],
+      "hold": 0.75
+    },
+    {
+      "who": "sharon",
+      "mood": "talk",
+      "text": "Comment who gets S-tier, like and subscribe, and learn free at dunderquest.com.",
+      "say": "[warmly] Comment who gets S-tier, like and subscribe, and learn free at dunderquest.com.",
+      "do": [
+        { "at": 0.0, "kind": "end" }
+      ],
+      "hold": 1.0
+    }
+  ]
+}
