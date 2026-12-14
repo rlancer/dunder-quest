@@ -1,7 +1,7 @@
 {
   "topic": "databases",
-  "intro": "Follow a ticket from the box office to a tour report. Write SQL, compare transactions with analytics and see how a booking survives a lost reply.",
-  "specNote": "Run each lesson’s examples in order in a fresh DuckDB session. The Parquet lesson writes a local file. Distributed examples use local tables to model separate machines.",
+  "intro": "Follow a ticket from the box office to a data lake. Write SQL, analyze Parquet files with DuckDB and see how a booking survives a lost reply.",
+  "specNote": "Tested with DuckDB 2.0.1. Run the cards in order in a fresh session for each lesson. The SQL playground uses SQLite. For Parquet, use an empty writable folder. Local tables stand in for separate machines.",
   "lessons": [
     {
       "slug": "tables-and-keys",
@@ -36,6 +36,18 @@
             "WHERE id = 8;"
           ],
           "insight": "SELECT picks the column to return. WHERE keeps the matching row, so the result is B5. Filtering by fan alone would bring back both seats."
+        },
+        {
+          "id": "step-3",
+          "kicker": "Try it",
+          "title": "Correct one name",
+          "lang": "SQL",
+          "code": [
+            "UPDATE tickets SET fan = 'Josephine'",
+            "WHERE id = 8;",
+            "SELECT id, fan, seat FROM tickets ORDER BY id;"
+          ],
+          "insight": "Ticket 8 still points to B5. A correction using WHERE fan = 'Jo' on the original table would have renamed both fans."
         }
       ],
       "checks": [
@@ -60,6 +72,17 @@
           "answer": 0,
           "hint": "Check each row separately.",
           "explanation": "Both rows match, even though the seats differ."
+        },
+        {
+          "prompt": "Which identifier still works after the correction?",
+          "options": [
+            "The spelling Jo",
+            "The original name length",
+            "Ticket id 8"
+          ],
+          "answer": 2,
+          "hint": "Look for a value the update leaves alone.",
+          "explanation": "The primary key stayed the same even as the name changed."
         }
       ]
     },
@@ -99,6 +122,19 @@
             "FROM sales;"
           ],
           "insight": "The two tickets brought in 50 from one buyer. DISTINCT counts each different non-null fan id once. Summing the original sales avoids duplicating money if another table has multiple matches."
+        },
+        {
+          "id": "step-3",
+          "kicker": "Try it",
+          "title": "Find a fan with no tickets",
+          "lang": "SQL",
+          "code": [
+            "INSERT INTO fans VALUES (2, 'Kim');",
+            "SELECT f.name, COUNT(s.fan_id) AS tickets",
+            "FROM fans f LEFT JOIN sales s ON f.id = s.fan_id",
+            "GROUP BY f.id, f.name ORDER BY f.id;"
+          ],
+          "insight": "A LEFT JOIN keeps Kim and fills the missing sale fields with NULL. COUNT(s.fan_id) skips that empty match. Grouping by id keeps namesakes separate."
         }
       ],
       "checks": [
@@ -123,6 +159,17 @@
           "answer": 1,
           "hint": "Draw one pair for every match.",
           "explanation": "Each of two sales appears three times. Summing prices after that join would triple revenue."
+        },
+        {
+          "prompt": "What would COUNT(*) give Kim?",
+          "options": [
+            "One",
+            "Zero",
+            "Two"
+          ],
+          "answer": 0,
+          "hint": "Look for the row the join preserved.",
+          "explanation": "COUNT(*) counts the whole row, including one padded with NULLs."
         }
       ]
     },
@@ -162,6 +209,19 @@
             "GROUP BY city ORDER BY revenue DESC;"
           ],
           "insight": "Online analytical processing (OLAP) often scans many rows and summarizes a few columns. Bath leads with 30, followed by York with 20. A single system can serve both workloads."
+        },
+        {
+          "id": "step-3",
+          "kicker": "Try it",
+          "title": "Test the second checkout",
+          "lang": "SQL",
+          "code": [
+            "UPDATE seats SET sold = true",
+            "WHERE id = 7 AND sold = false",
+            "RETURNING id;",
+            "SELECT COUNT(*) FROM seats WHERE sold;"
+          ],
+          "insight": "The second attempt returns no id. The report still counts two sold seats. A checkout should confirm success only if it claimed a seat and committed."
         }
       ],
       "checks": [
@@ -186,6 +246,17 @@
           "answer": 2,
           "hint": "Recheck both conditions after the first update.",
           "explanation": "The id still matches, but sold is now true."
+        },
+        {
+          "prompt": "Why can’t the total prove this checkout succeeded?",
+          "options": [
+            "Counts never include updates",
+            "It includes earlier sales",
+            "The table has no ids"
+          ],
+          "answer": 1,
+          "hint": "Ask when the seats sold.",
+          "explanation": "Both seats were already sold before this attempt."
         }
       ]
     },
@@ -225,6 +296,19 @@
             "SELECT * FROM stock;"
           ],
           "insight": "COMMIT keeps the changes together. One ticket remains and receipt 41 exists. A real checkout also needs a stock check and must handle conflicting updates. A database rollback cannot unsend an email."
+        },
+        {
+          "id": "step-3",
+          "kicker": "Try it",
+          "title": "Try to oversell",
+          "lang": "SQL",
+          "code": [
+            "UPDATE stock SET left_count = left_count - 2",
+            "WHERE left_count >= 2",
+            "RETURNING left_count;",
+            "SELECT left_count FROM stock;"
+          ],
+          "insight": "Only one ticket remains. The guard stops a two-ticket order. A checkout must check the update result before recording a receipt in the same transaction."
         }
       ],
       "checks": [
@@ -249,6 +333,17 @@
           "answer": 0,
           "hint": "Which action happened outside the database?",
           "explanation": "The email service is outside this transaction."
+        },
+        {
+          "prompt": "Which result signals that this update failed to reserve two?",
+          "options": [
+            "A returned value of 0",
+            "A returned value of 2",
+            "No returned row"
+          ],
+          "answer": 2,
+          "hint": "The filter runs before subtraction.",
+          "explanation": "The WHERE condition excludes the only row."
         }
       ]
     },
@@ -284,6 +379,18 @@
             "FROM gate GROUP BY section;"
           ],
           "insight": "EXPLAIN ANALYZE runs the query and reports actual work. Every row contributes to one of four groups. A column scan can read just section and skip code."
+        },
+        {
+          "id": "step-3",
+          "kicker": "Try it",
+          "title": "Measure selectivity",
+          "lang": "SQL",
+          "code": [
+            "SELECT COUNT(*) AS matches,",
+            "       COUNT(*) * 100.0 / 100000 AS pct",
+            "FROM gate WHERE section = 1;"
+          ],
+          "insight": "One section covers 25% of the table. Compare that with a single code at 0.001%. Reading a column in sequence can beat fetching many scattered rows."
         }
       ],
       "checks": [
@@ -308,6 +415,17 @@
           "answer": 2,
           "hint": "Look for measured work.",
           "explanation": "The analyzed plan includes runtime information for the query."
+        },
+        {
+          "prompt": "If two sections are selected, how many rows match?",
+          "options": [
+            "50,000",
+            "25,000",
+            "75,000"
+          ],
+          "answer": 0,
+          "hint": "The four sections have equal sizes.",
+          "explanation": "Two groups of 25,000 cover half the table."
         }
       ]
     },
@@ -345,6 +463,18 @@
             "WHERE city = 'York';"
           ],
           "insight": "DuckDB can query the file directly. It needs city for the filter and price for the sum, so it can skip seat. York brings in 45. File statistics can also let it skip whole groups of rows."
+        },
+        {
+          "id": "step-3",
+          "kicker": "Try it",
+          "title": "Rank the cities straight from disk",
+          "lang": "SQL",
+          "code": [
+            "SELECT city, COUNT(*) AS tickets, SUM(price) AS gross",
+            "FROM 'tour_demo.parquet'",
+            "GROUP BY city ORDER BY gross DESC;"
+          ],
+          "insight": "DuckDB recognizes the .parquet extension. York leads on gross, even though Bath sold the most expensive individual seat."
         }
       ],
       "checks": [
@@ -369,6 +499,104 @@
           "answer": 1,
           "hint": "Include Bath as well.",
           "explanation": "All three sales contribute, giving 20 + 30 + 25."
+        },
+        {
+          "prompt": "Which city leads on average ticket price?",
+          "options": [
+            "York",
+            "Bath",
+            "They tie"
+          ],
+          "answer": 1,
+          "hint": "Divide each gross by its ticket count.",
+          "explanation": "Bath averages 30. York averages 45 divided by two, or 22.50."
+        }
+      ]
+    },
+    {
+      "slug": "data-lakes",
+      "level": "intermediate",
+      "title": "Data lakes, warehouses and partitions",
+      "summary": "Organize a tour archive so a query for one day can skip the rest.",
+      "intro": "Each venue sends sales files. The turnstiles send scan logs. A data lake keeps these different datasets in shared storage, often object storage, for later use. A warehouse gives analysts managed tables for agreed questions such as daily revenue. A team can use both. Here a local folder stands in for the lake.",
+      "cards": [
+        {
+          "id": "step-1",
+          "kicker": "Step 1",
+          "title": "Keep the source records",
+          "lang": "SQL",
+          "code": [
+            "CREATE TABLE arrivals AS",
+            "SELECT * FROM (VALUES",
+            "  (1, 'York', 20), (2, 'York', 25), (2, 'Bath', 30)",
+            ") AS t(day_no, city, price);",
+            "COPY arrivals TO 'lake_demo'",
+            "  (FORMAT PARQUET, PARTITION_BY (day_no));"
+          ],
+          "insight": "DuckDB creates day_no=1 and day_no=2 folders. Each holds Parquet data. In a shared lake, keep original deliveries separately, record who owns each dataset and restrict access to raw customer records."
+        },
+        {
+          "id": "step-2",
+          "kicker": "Step 2",
+          "title": "Read one partition",
+          "lang": "SQL",
+          "code": [
+            "SELECT city, price FROM read_parquet(",
+            "  'lake_demo/*/*.parquet', hive_partitioning = true",
+            ")",
+            "WHERE day_no = 2 ORDER BY city;"
+          ],
+          "insight": "DuckDB reads the day from each folder name. The filter lets it skip day one’s files, a shortcut called partition pruning. Bath and York together made 55 on day two. Partition on common filters with manageable numbers of values. One folder per ticket would create many tiny files."
+        },
+        {
+          "id": "step-3",
+          "kicker": "Try it",
+          "title": "Publish a daily table",
+          "lang": "SQL",
+          "code": [
+            "CREATE TABLE daily_sales AS",
+            "SELECT day_no, SUM(price) AS gross",
+            "FROM read_parquet('lake_demo/*/*.parquet',",
+            "                  hive_partitioning = true)",
+            "GROUP BY day_no;",
+            "SELECT * FROM daily_sales ORDER BY day_no;"
+          ],
+          "insight": "This models a warehouse report. The table captures the files at creation time. Another delivery will require a refresh. Keep the source if someone might later want results by city. A lakehouse adds table management such as transactional updates over lake files."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Which filter can skip a whole day folder here?",
+          "options": [
+            "price > 20",
+            "day_no = 1",
+            "city = 'York'"
+          ],
+          "answer": 1,
+          "hint": "Read the folder names.",
+          "explanation": "Only the day is encoded in these paths. File statistics may help with other filters."
+        },
+        {
+          "prompt": "Why keep the original rows after publishing daily_sales?",
+          "options": [
+            "To recover city breakdowns",
+            "To make every query faster",
+            "To update the report automatically"
+          ],
+          "answer": 0,
+          "hint": "Look at which columns survived grouping.",
+          "explanation": "Many different city splits can produce the same daily total."
+        },
+        {
+          "prompt": "A late sale lands in the lake. When does this stored report include it?",
+          "options": [
+            "When someone opens the folder",
+            "On the next SELECT from daily_sales",
+            "After a refresh that includes the sale"
+          ],
+          "answer": 2,
+          "hint": "CREATE TABLE copied a result.",
+          "explanation": "The saved table has no automatic refresh in this example."
         }
       ]
     },
@@ -407,6 +635,18 @@
             "FROM orders;"
           ],
           "insight": "Both revenue totals are 60. The daily counts add up to three buyer-days, but only two people bought tickets. The summary dropped the identities needed to recognize Jo twice."
+        },
+        {
+          "id": "step-3",
+          "kicker": "Try it",
+          "title": "Find the returning buyer",
+          "lang": "SQL",
+          "code": [
+            "SELECT buyer, COUNT(DISTINCT day_no) AS days_seen",
+            "FROM orders GROUP BY buyer",
+            "HAVING COUNT(DISTINCT day_no) > 1;"
+          ],
+          "insight": "HAVING filters groups after counting. Buying twice on Monday would still count as one day. Jo appears on two different days."
         }
       ],
       "checks": [
@@ -431,6 +671,103 @@
           "answer": 2,
           "hint": "You need to recognize repeat visitors.",
           "explanation": "Ids let you remove duplicates across day boundaries."
+        },
+        {
+          "prompt": "Sam buys another ticket on day two. Who now qualifies?",
+          "options": [
+            "Sam alone",
+            "Both buyers",
+            "Jo alone"
+          ],
+          "answer": 2,
+          "hint": "Count days per person.",
+          "explanation": "Sam still has only one distinct day."
+        }
+      ]
+    },
+    {
+      "slug": "schema-evolution",
+      "level": "advanced",
+      "title": "Schema evolution in a data lake",
+      "summary": "Read old and new Parquet files together without losing track of missing fields.",
+      "intro": "Bath starts sending a booking fee in its export. York still sends the old layout. The schema is the list of fields and their types. Before publishing a new metric, check what each version can tell you.",
+      "cards": [
+        {
+          "id": "step-1",
+          "kicker": "Step 1",
+          "title": "Write two versions",
+          "lang": "SQL",
+          "code": [
+            "COPY (SELECT 7 AS sale_id, 20 AS price)",
+            "TO 'batch_old.parquet' (FORMAT PARQUET);",
+            "COPY (SELECT 30 AS price, 8 AS sale_id, 3 AS fee)",
+            "TO 'batch_new.parquet' (FORMAT PARQUET);"
+          ],
+          "insight": "The second batch reorders two fields and adds a third. Save each delivery independently so you can replay it. Document the units and whether price includes the fee. Here price excludes it."
+        },
+        {
+          "id": "step-2",
+          "kicker": "Step 2",
+          "title": "Align fields by name",
+          "lang": "SQL",
+          "code": [
+            "CREATE VIEW combined AS",
+            "SELECT * FROM read_parquet(",
+            "  'batch_*.parquet', union_by_name = true",
+            ");",
+            "SELECT sale_id, price, fee",
+            "FROM combined ORDER BY sale_id;"
+          ],
+          "insight": "DuckDB matches the names and supplies NULL for ticket 7’s missing fee. A rename from fee to charge would create two columns. Matching names alone cannot reconcile different currencies or meanings."
+        },
+        {
+          "id": "step-3",
+          "kicker": "Try it",
+          "title": "Measure coverage alongside revenue",
+          "lang": "SQL",
+          "code": [
+            "SELECT SUM(price) AS base_sales,",
+            "       SUM(fee) AS known_fees,",
+            "       COUNT(fee) AS fees_reported,",
+            "       COUNT(*) AS sales",
+            "FROM combined;"
+          ],
+          "insight": "Base sales total 50. Only one of two sales reports a fee, so 3 is the known amount. Calling 53 the final amount paid assumes the old fee was zero. Confirm that rule with the source before filling gaps."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "What value appears in ticket 7’s fee column?",
+          "options": [
+            "3",
+            "0",
+            "NULL"
+          ],
+          "answer": 2,
+          "hint": "The old file lacks the field.",
+          "explanation": "A missing field carries no evidence of a zero fee."
+        },
+        {
+          "prompt": "What if the new venue reports price in cents instead of pounds?",
+          "options": [
+            "DuckDB converts the amounts",
+            "Normalize units before summing",
+            "Use a larger integer type"
+          ],
+          "answer": 1,
+          "hint": "A column name doesn’t encode currency units.",
+          "explanation": "Numeric types can match even when the units differ by a factor of 100."
+        },
+        {
+          "prompt": "Which result would establish complete fee coverage in these two rows?",
+          "options": [
+            "COUNT(fee) = 2",
+            "SUM(fee) = 3",
+            "COUNT(*) = 2"
+          ],
+          "answer": 0,
+          "hint": "Count the non-null fee values.",
+          "explanation": "A count of two known fees covers both sales, including any explicit zero."
         }
       ]
     },
@@ -465,6 +802,19 @@
             "SELECT sold FROM replica WHERE id = 7;"
           ],
           "insight": "Here we apply the change by hand. A system promising read-your-writes can route the buyer to the current primary or wait for a replica to reach the committed write’s position."
+        },
+        {
+          "id": "step-3",
+          "kicker": "Try it",
+          "title": "Detect a second change in flight",
+          "lang": "SQL",
+          "code": [
+            "UPDATE leader SET sold = false WHERE id = 7;",
+            "SELECT l.id, l.sold AS current_sale, r.sold AS copy",
+            "FROM leader l JOIN replica r USING (id)",
+            "WHERE l.sold <> r.sold;"
+          ],
+          "insight": "A cancellation can leave the replica showing a sale that no longer exists. This comparison assumes both rows exist and both flags have values. Real systems can track replay positions instead."
         }
       ],
       "checks": [
@@ -489,6 +839,17 @@
           "answer": 2,
           "hint": "Lag varies with load.",
           "explanation": "Elapsed time alone gives no guarantee about the replay position."
+        },
+        {
+          "prompt": "What would the stale screen hide?",
+          "options": [
+            "An available seat",
+            "A new sale",
+            "A different ticket id"
+          ],
+          "answer": 0,
+          "hint": "The primary accepted a cancellation.",
+          "explanation": "The copy still shows sold, so it hides the newly available seat."
         }
       ]
     },
@@ -526,6 +887,21 @@
             "SELECT SUM(total) FROM partial;"
           ],
           "insight": "This local query models a distributed sum. Shard 0 contributes 50 and shard 1 contributes 10. A coordinator can add those amounts. For an average it would need the counts too."
+        },
+        {
+          "id": "step-3",
+          "kicker": "Try it",
+          "title": "Recover the tour average",
+          "lang": "SQL",
+          "code": [
+            "WITH parts AS (",
+            "  SELECT venue % 2 AS shard,",
+            "         SUM(price) AS gross, COUNT(price) AS n",
+            "  FROM bookings GROUP BY shard",
+            ")",
+            "SELECT SUM(gross) / SUM(n) FROM parts;"
+          ],
+          "insight": "The two shards have different ticket counts. Sending a sum and a count gives each priced ticket equal weight. COUNT(price) skips missing prices just as AVG(price) does."
         }
       ],
       "checks": [
@@ -550,6 +926,17 @@
           "answer": 0,
           "hint": "Divide total revenue by total tickets.",
           "explanation": "60 divided by three is 20. Averaging the two shard averages gives the smaller shard too much weight."
+        },
+        {
+          "prompt": "Which pair should shard 0 send?",
+          "options": [
+            "25 and 1",
+            "50 and 2",
+            "60 and 3"
+          ],
+          "answer": 1,
+          "hint": "Venue 2 has two tickets.",
+          "explanation": "The prices on shard 0 add up to 50 across two tickets."
         }
       ]
     },
@@ -586,6 +973,17 @@
             "WHERE request_id = 'req-9';"
           ],
           "insight": "The repeat leaves one row. Read the saved result and compare the requested seat before returning success. Reject a reused key with a different seat. External payments need their own duplicate protection."
+        },
+        {
+          "id": "step-3",
+          "kicker": "Try it",
+          "title": "Spot a changed request",
+          "lang": "SQL",
+          "code": [
+            "SELECT seat, seat = 'C2' AS matches_request",
+            "FROM purchases WHERE request_id = 'req-9';"
+          ],
+          "insight": "The saved seat is B4. A response of false tells the service to reject this changed request. In production compare every field that defines the operation."
         }
       ],
       "checks": [
@@ -610,6 +1008,17 @@
           "answer": 1,
           "hint": "Check what the original key meant.",
           "explanation": "The saved order is for B4. Ignoring a duplicate insert alone cannot verify that its contents agree."
+        },
+        {
+          "prompt": "What should a deliberate new purchase of C2 use?",
+          "options": [
+            "The old key with a new seat",
+            "A new key for the new intent",
+            "The old key after a delay"
+          ],
+          "answer": 1,
+          "hint": "Separate a second purchase from a second delivery.",
+          "explanation": "Each intended purchase needs its own identity."
         }
       ]
     }
