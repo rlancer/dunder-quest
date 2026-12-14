@@ -4,6 +4,7 @@
   "rust": { "name": "Rust", "word": "Rust", "tagline": "Ownership, borrowing & lifetimes" },
   "git": { "name": "Git", "word": "Git", "tagline": "Commits, reset, revert & branching" },
   "sql": { "name": "SQL", "word": "SQL", "tagline": "SELECT, JOINs, GROUP BY & NULLs" },
+  "databases": { "name": "databases", "word": "Databases", "tagline": "SQL, OLTP vs OLAP, DuckDB & distributed data", "accent": "#5eead4" },
   "regex": { "name": "regular expressions", "word": "Regex", "tagline": "Patterns, anchors, groups & flags" },
   "shell": { "name": "the Unix shell", "word": "Shell", "tagline": "Pipes, grep, sort & scripts" },
   "http": { "name": "HTTP and REST", "word": "HTTP", "tagline": "GET, POST, status codes & REST" },

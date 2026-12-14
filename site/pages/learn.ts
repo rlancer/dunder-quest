@@ -60,6 +60,7 @@ const TOPIC_GROUP: Partial<Record<TopicKey, "web" | "data" | "systems">> = {
   http: "web",
   python: "data",
   sql: "data",
+  databases: "data",
   regex: "data",
   rust: "systems",
   git: "systems",
@@ -206,6 +207,15 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
         <a class="learn-path-link" href="#learn-lessons">Browse syllabus ↓</a>
       </div>
     </li>` : "",
+    key === "databases" ? `<li class="learn-path">
+      <span class="learn-path-kick">SQL practice track</span>
+      <b>Learn to query a database</b>
+      <p>Solve cases in Just One More JOIN, watch SQL Shorts or take the quiz.</p>
+      <div class="learn-path-act">
+        <a class="btn btn-small" href="${prefix}learn/sql/">Explore SQL</a>
+        <a class="learn-path-link" href="${prefix}learn/sql/#try">Open SQL playground →</a>
+      </div>
+    </li>` : "",
     all.play ? `<li class="learn-path${lead || leadVideo || all.lessons ? "" : " learn-path-main"}">
       <span class="learn-path-kick">Experiment with code</span>
       <b>Live ${esc(word)} playground</b>
@@ -327,7 +337,7 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
   ].map((raw) => `<script type="application/ld+json">${raw.replace(/</g, "\\u003c")}</script>`).join("\n");
   const body = `
 <section class="section page-head learn" data-topic="${key}" style="--accent:${accent}">
-  <p class="kicker"><a href="${prefix}">← All topics</a></p>
+  <p class="kicker"><a href="${prefix}">← All topics</a>${key === "sql" ? ` / <a href="${prefix}learn/databases/">Databases</a>` : ""}</p>
   <h1 class="learn-head"><span class="learn-mark"><img src="${topicIcon(key, prefix)}" alt="" width="38" height="38"></span>Learn ${esc(TOPICS[key].name)}</h1>
   <p class="lede">${esc(TOPICS[key].tagline)} — free in your browser, no sign-up.</p>
   <ul class="learn-paths">${paths}</ul>

@@ -1,0 +1,617 @@
+{
+  "topic": "databases",
+  "intro": "Follow a ticket from the box office to a tour report. Write SQL, compare transactions with analytics and see how a booking survives a lost reply.",
+  "specNote": "Run each lesson’s examples in order in a fresh DuckDB session. The Parquet lesson writes a local file. Distributed examples use local tables to model separate machines.",
+  "lessons": [
+    {
+      "slug": "tables-and-keys",
+      "level": "beginner",
+      "title": "Tables, rows and keys",
+      "summary": "Give each ticket a stable identity.",
+      "intro": "Two fans named Jo buy seats at the same show. The box office needs to find the right ticket even when a fan changes their name.",
+      "cards": [
+        {
+          "id": "step-1",
+          "kicker": "Step 1",
+          "title": "One row per ticket",
+          "lang": "SQL",
+          "code": [
+            "CREATE TABLE tickets (",
+            "  id INTEGER PRIMARY KEY,",
+            "  fan VARCHAR,",
+            "  seat VARCHAR",
+            ");",
+            "INSERT INTO tickets VALUES",
+            "  (7, 'Jo', 'B4'), (8, 'Jo', 'B5');"
+          ],
+          "insight": "A table holds rows with the same set of columns. The primary key makes each id unique and requires a value. Repeating a fan name is fine."
+        },
+        {
+          "id": "step-2",
+          "kicker": "Step 2",
+          "title": "Find the seat for ticket 8",
+          "lang": "SQL",
+          "code": [
+            "SELECT seat FROM tickets",
+            "WHERE id = 8;"
+          ],
+          "insight": "SELECT picks the column to return. WHERE keeps the matching row, so the result is B5. Filtering by fan alone would bring back both seats."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Which change would violate the primary key?",
+          "options": [
+            "Add Jo in B6 with id 9",
+            "Reuse id 7 for Sam",
+            "Rename Jo to Sam"
+          ],
+          "answer": 1,
+          "hint": "Look at the column marked PRIMARY KEY.",
+          "explanation": "Ticket 7 already exists. A different name cannot make its id unique."
+        },
+        {
+          "prompt": "How many rows would WHERE fan = 'Jo' keep?",
+          "options": [
+            "Two",
+            "One",
+            "Zero"
+          ],
+          "answer": 0,
+          "hint": "Check each row separately.",
+          "explanation": "Both rows match, even though the seats differ."
+        }
+      ]
+    },
+    {
+      "slug": "joins-and-totals",
+      "level": "beginner",
+      "title": "SQL joins and sales totals",
+      "summary": "Predict how many rows a join produces before adding up the money.",
+      "intro": "A fan can buy several tickets. Keep fan details in one table and ticket prices in another. What counts as one sale?",
+      "cards": [
+        {
+          "id": "step-1",
+          "kicker": "Step 1",
+          "title": "Match a fan to each sale",
+          "lang": "SQL",
+          "code": [
+            "CREATE TABLE fans AS",
+            "SELECT 1 AS id, 'Lee' AS name;",
+            "CREATE TABLE sales AS",
+            "SELECT 1 AS fan_id, 20 AS price",
+            "UNION ALL SELECT 1, 30;",
+            "",
+            "SELECT name, price FROM fans",
+            "JOIN sales ON fans.id = sales.fan_id;"
+          ],
+          "insight": "The join makes one row for each matching pair. Lee appears twice, once beside 20 and once beside 30. UNION ALL keeps every sale, even when prices coincide."
+        },
+        {
+          "id": "step-2",
+          "kicker": "Step 2",
+          "title": "Count tickets and buyers",
+          "lang": "SQL",
+          "code": [
+            "SELECT COUNT(*) AS tickets,",
+            "       COUNT(DISTINCT fan_id) AS buyers,",
+            "       SUM(price) AS revenue",
+            "FROM sales;"
+          ],
+          "insight": "The two tickets brought in 50 from one buyer. DISTINCT counts each different non-null fan id once. Summing the original sales avoids duplicating money if another table has multiple matches."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "A third ticket goes to Lee for 20. What is the new revenue?",
+          "options": [
+            "50",
+            "60",
+            "70"
+          ],
+          "answer": 2,
+          "hint": "Every ticket contributes its price.",
+          "explanation": "The two 20 sales both count, alongside the 30 sale."
+        },
+        {
+          "prompt": "Two sales each match three fan tags. How many joined rows result?",
+          "options": [
+            "Three",
+            "Six",
+            "Two"
+          ],
+          "answer": 1,
+          "hint": "Draw one pair for every match.",
+          "explanation": "Each of two sales appears three times. Summing prices after that join would triple revenue."
+        }
+      ]
+    },
+    {
+      "slug": "oltp-vs-olap",
+      "level": "beginner",
+      "title": "OLTP vs OLAP",
+      "summary": "Compare selling one seat with reviewing a year of sales.",
+      "intro": "The cashier needs a quick answer about B4. The tour manager wants revenue by city. Both can ask in SQL, but the work behind each answer differs.",
+      "cards": [
+        {
+          "id": "step-1",
+          "kicker": "Step 1",
+          "title": "OLTP at checkout",
+          "lang": "SQL",
+          "code": [
+            "CREATE TABLE seats (",
+            "  id INTEGER PRIMARY KEY,",
+            "  city VARCHAR, price INTEGER, sold BOOLEAN",
+            ");",
+            "INSERT INTO seats VALUES",
+            "  (7, 'York', 20, false), (8, 'Bath', 30, true);",
+            "UPDATE seats SET sold = true",
+            "WHERE id = 7 AND sold = false",
+            "RETURNING id;"
+          ],
+          "insight": "Online transaction processing (OLTP) handles short operations such as claiming a seat. This update returns 7. Repeating it after commit returns no rows because the seat is sold."
+        },
+        {
+          "id": "step-2",
+          "kicker": "Step 2",
+          "title": "OLAP after the tour",
+          "lang": "SQL",
+          "code": [
+            "SELECT city, SUM(price) AS revenue",
+            "FROM seats WHERE sold",
+            "GROUP BY city ORDER BY revenue DESC;"
+          ],
+          "insight": "Online analytical processing (OLAP) often scans many rows and summarizes a few columns. Bath leads with 30, followed by York with 20. A single system can serve both workloads."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Which request looks most like OLAP?",
+          "options": [
+            "Compare monthly sales across venues",
+            "Correct one email",
+            "Reserve B4"
+          ],
+          "answer": 0,
+          "hint": "Which one combines many events?",
+          "explanation": "A monthly comparison groups historical sales across venues."
+        },
+        {
+          "prompt": "What does a second sequential attempt to claim seat 7 return?",
+          "options": [
+            "7",
+            "8",
+            "No rows"
+          ],
+          "answer": 2,
+          "hint": "Recheck both conditions after the first update.",
+          "explanation": "The id still matches, but sold is now true."
+        }
+      ]
+    },
+    {
+      "slug": "transactions",
+      "level": "intermediate",
+      "title": "Commit or roll back a booking",
+      "summary": "Keep a seat change and its receipt together.",
+      "intro": "Imagine printing a success message halfway through a booking. What happens if the receipt cannot be saved?",
+      "cards": [
+        {
+          "id": "step-1",
+          "kicker": "Step 1",
+          "title": "Rehearse a failed booking",
+          "lang": "SQL",
+          "code": [
+            "CREATE TABLE stock AS SELECT 2 AS left_count;",
+            "CREATE TABLE receipts (id INTEGER PRIMARY KEY);",
+            "BEGIN TRANSACTION;",
+            "UPDATE stock SET left_count = left_count - 1;",
+            "INSERT INTO receipts VALUES (41);",
+            "ROLLBACK;",
+            "SELECT * FROM stock;"
+          ],
+          "insight": "ROLLBACK cancels both changes. Stock is back at two and receipt 41 is absent. This all-or-nothing property is called atomicity."
+        },
+        {
+          "id": "step-2",
+          "kicker": "Step 2",
+          "title": "Keep both changes",
+          "lang": "SQL",
+          "code": [
+            "BEGIN TRANSACTION;",
+            "UPDATE stock SET left_count = left_count - 1;",
+            "INSERT INTO receipts VALUES (41);",
+            "COMMIT;",
+            "SELECT * FROM stock;"
+          ],
+          "insight": "COMMIT keeps the changes together. One ticket remains and receipt 41 exists. A real checkout also needs a stock check and must handle conflicting updates. A database rollback cannot unsend an email."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Why can the second insert use 41?",
+          "options": [
+            "COMMIT replaces old rows",
+            "Keys expire",
+            "The first insert rolled back"
+          ],
+          "answer": 2,
+          "hint": "Track the first transaction to its end.",
+          "explanation": "The rolled-back receipt never became permanent."
+        },
+        {
+          "prompt": "Which action needs separate handling after rollback?",
+          "options": [
+            "An email already sent",
+            "The stock update",
+            "The receipt insert"
+          ],
+          "answer": 0,
+          "hint": "Which action happened outside the database?",
+          "explanation": "The email service is outside this transaction."
+        }
+      ]
+    },
+    {
+      "slug": "indexes-and-scans",
+      "level": "intermediate",
+      "title": "Indexes and scans",
+      "summary": "Choose an access path for a lookup and a report.",
+      "intro": "At the gate, staff scan one ticket at a time. At midnight they count every ticket. An index costs space and work on writes, so decide which query it might help.",
+      "cards": [
+        {
+          "id": "step-1",
+          "kicker": "Step 1",
+          "title": "Look up a single code",
+          "lang": "SQL",
+          "code": [
+            "CREATE TABLE gate AS",
+            "SELECT i AS code, i % 4 AS section",
+            "FROM range(100000) AS t(i);",
+            "CREATE INDEX gate_code ON gate(code);",
+            "EXPLAIN SELECT * FROM gate WHERE code = 82;"
+          ],
+          "insight": "DuckDB’s range starts at zero and stops before 100000. An index maps codes to rows. EXPLAIN shows a plan, and the optimizer can still choose a scan even with an index available."
+        },
+        {
+          "id": "step-2",
+          "kicker": "Step 2",
+          "title": "Inspect a full count by section",
+          "lang": "SQL",
+          "code": [
+            "EXPLAIN ANALYZE",
+            "SELECT section, COUNT(*)",
+            "FROM gate GROUP BY section;"
+          ],
+          "insight": "EXPLAIN ANALYZE runs the query and reports actual work. Every row contributes to one of four groups. A column scan can read just section and skip code."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Which filter is most selective here?",
+          "options": [
+            "section = 1",
+            "code = 82",
+            "code >= 0"
+          ],
+          "answer": 1,
+          "hint": "Selective means matching a small fraction of rows.",
+          "explanation": "Only one row has code 82. A section covers 25,000 rows."
+        },
+        {
+          "prompt": "How do you check what actually ran?",
+          "options": [
+            "Count indexes",
+            "Read the table name",
+            "Use EXPLAIN ANALYZE"
+          ],
+          "answer": 2,
+          "hint": "Look for measured work.",
+          "explanation": "The analyzed plan includes runtime information for the query."
+        }
+      ]
+    },
+    {
+      "slug": "duckdb-and-parquet",
+      "level": "intermediate",
+      "title": "Query Parquet with DuckDB",
+      "summary": "Write a small sales export and analyze it directly with SQL.",
+      "intro": "You have an export from the box office and a laptop. DuckDB is an analytical database that can run inside an application or in a local command-line session. Try this in an empty writable folder.",
+      "cards": [
+        {
+          "id": "step-1",
+          "kicker": "Step 1",
+          "title": "Make a Parquet file",
+          "lang": "SQL",
+          "code": [
+            "COPY (",
+            "  SELECT * FROM (VALUES",
+            "    ('York', 20, 'B4'),",
+            "    ('Bath', 30, 'C2'),",
+            "    ('York', 25, 'A1')",
+            "  ) AS sales(city, price, seat)",
+            ") TO 'tour_demo.parquet' (FORMAT PARQUET);"
+          ],
+          "insight": "Parquet stores data by column within groups of rows. COPY writes the query result to disk. Use a fresh filename to protect existing files."
+        },
+        {
+          "id": "step-2",
+          "kicker": "Step 2",
+          "title": "Read two columns",
+          "lang": "SQL",
+          "code": [
+            "SELECT SUM(price) AS revenue",
+            "FROM read_parquet('tour_demo.parquet')",
+            "WHERE city = 'York';"
+          ],
+          "insight": "DuckDB can query the file directly. It needs city for the filter and price for the sum, so it can skip seat. York brings in 45. File statistics can also let it skip whole groups of rows."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Which columns does this query need?",
+          "options": [
+            "City and price",
+            "Only price",
+            "All three"
+          ],
+          "answer": 0,
+          "hint": "Look at WHERE as well as SELECT.",
+          "explanation": "The engine needs city to decide which prices count."
+        },
+        {
+          "prompt": "Drop the WHERE clause. What total comes back?",
+          "options": [
+            "45",
+            "75",
+            "30"
+          ],
+          "answer": 1,
+          "hint": "Include Bath as well.",
+          "explanation": "All three sales contribute, giving 20 + 30 + 25."
+        }
+      ]
+    },
+    {
+      "slug": "reporting-grain",
+      "level": "intermediate",
+      "title": "Daily summaries and distinct buyers",
+      "summary": "Spot a total that cannot be recovered from daily counts.",
+      "intro": "A report table can save repeated scans. First choose its grain, the meaning of one row. A daily report may lose information needed for a weekly question.",
+      "cards": [
+        {
+          "id": "step-1",
+          "kicker": "Step 1",
+          "title": "Save one row per day",
+          "lang": "SQL",
+          "code": [
+            "CREATE TABLE orders AS",
+            "SELECT * FROM (VALUES",
+            "  (1, 'Jo', 20), (2, 'Jo', 30), (2, 'Sam', 10)",
+            ") AS t(day_no, buyer, price);",
+            "CREATE TABLE daily AS",
+            "SELECT day_no, SUM(price) AS sales,",
+            "       COUNT(DISTINCT buyer) AS buyers",
+            "FROM orders GROUP BY day_no;"
+          ],
+          "insight": "Day one has one buyer and day two has two. In this example buyer names identify people. In a real report use stable buyer ids."
+        },
+        {
+          "id": "step-2",
+          "kicker": "Step 2",
+          "title": "Check the weekly total",
+          "lang": "SQL",
+          "code": [
+            "SELECT SUM(sales), SUM(buyers) FROM daily;",
+            "SELECT SUM(price), COUNT(DISTINCT buyer)",
+            "FROM orders;"
+          ],
+          "insight": "Both revenue totals are 60. The daily counts add up to three buyer-days, but only two people bought tickets. The summary dropped the identities needed to recognize Jo twice."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "What does one row of daily represent?",
+          "options": [
+            "One buyer",
+            "One day",
+            "One order"
+          ],
+          "answer": 1,
+          "hint": "Find the grouping column.",
+          "explanation": "GROUP BY day_no puts all sales for a day together."
+        },
+        {
+          "prompt": "What would let you recount distinct buyers across days?",
+          "options": [
+            "Daily revenue",
+            "Daily buyer count",
+            "Buyer ids per day"
+          ],
+          "answer": 2,
+          "hint": "You need to recognize repeat visitors.",
+          "explanation": "Ids let you remove duplicates across day boundaries."
+        }
+      ]
+    },
+    {
+      "slug": "replication-lag",
+      "level": "advanced",
+      "title": "Replication and stale reads",
+      "summary": "Explain why a confirmed sale can briefly look missing.",
+      "intro": "A primary database accepts a booking. An asynchronous replica applies the change later. Model that delay with two local tables and follow one read.",
+      "cards": [
+        {
+          "id": "step-1",
+          "kicker": "Step 1",
+          "title": "Freeze the replica before the sale",
+          "lang": "SQL",
+          "code": [
+            "CREATE TABLE leader AS",
+            "SELECT 7 AS id, false AS sold;",
+            "CREATE TABLE replica AS SELECT * FROM leader;",
+            "UPDATE leader SET sold = true WHERE id = 7;",
+            "SELECT sold FROM replica WHERE id = 7;"
+          ],
+          "insight": "The replica still says false. A real replication stream can be behind when the primary acknowledges a commit. Sending a confirmation read to this replica could confuse the buyer."
+        },
+        {
+          "id": "step-2",
+          "kicker": "Step 2",
+          "title": "Catch up to the write",
+          "lang": "SQL",
+          "code": [
+            "UPDATE replica SET sold = true WHERE id = 7;",
+            "SELECT sold FROM replica WHERE id = 7;"
+          ],
+          "insight": "Here we apply the change by hand. A system promising read-your-writes can route the buyer to the current primary or wait for a replica to reach the committed write’s position."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Which read can see the old value immediately after commit?",
+          "options": [
+            "A read on the unchanged replica",
+            "A new read on the updated primary",
+            "A read after replaying this update"
+          ],
+          "answer": 0,
+          "hint": "Find the copy that has yet to apply the change.",
+          "explanation": "The lagging replica still holds false."
+        },
+        {
+          "prompt": "Why might a fixed one-second delay fail?",
+          "options": [
+            "Copies always disagree",
+            "The sale expires",
+            "Replay might take longer"
+          ],
+          "answer": 2,
+          "hint": "Lag varies with load.",
+          "explanation": "Elapsed time alone gives no guarantee about the replay position."
+        }
+      ]
+    },
+    {
+      "slug": "sharding",
+      "level": "advanced",
+      "title": "Sharding and hot spots",
+      "summary": "Route venue sales to shards and combine their results.",
+      "intro": "A replica copies data. Sharding divides it among owners. Try a rule that puts each venue on one of two shards, then see which requests need both.",
+      "cards": [
+        {
+          "id": "step-1",
+          "kicker": "Step 1",
+          "title": "Route by venue",
+          "lang": "SQL",
+          "code": [
+            "CREATE TABLE bookings AS",
+            "SELECT * FROM (VALUES (2, 20), (2, 30), (3, 10))",
+            "AS t(venue, price);",
+            "SELECT venue, venue % 2 AS shard, price",
+            "FROM bookings ORDER BY venue, price;"
+          ],
+          "insight": "The remainder after division by two sends even venues to shard 0 and odd venues to shard 1. A lookup for venue 2 knows where to go. If that venue goes viral, shard 0 gets all its traffic."
+        },
+        {
+          "id": "step-2",
+          "kicker": "Step 2",
+          "title": "Combine partial totals",
+          "lang": "SQL",
+          "code": [
+            "WITH partial AS (",
+            "  SELECT venue % 2 AS shard, SUM(price) AS total",
+            "  FROM bookings GROUP BY shard",
+            ")",
+            "SELECT SUM(total) FROM partial;"
+          ],
+          "insight": "This local query models a distributed sum. Shard 0 contributes 50 and shard 1 contributes 10. A coordinator can add those amounts. For an average it would need the counts too."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Which shard gets venue 17?",
+          "options": [
+            "Shard 0",
+            "Shard 1",
+            "Both"
+          ],
+          "answer": 1,
+          "hint": "Divide 17 by two and keep the remainder.",
+          "explanation": "17 is odd, so the remainder is one."
+        },
+        {
+          "prompt": "What is the average ticket price across these shards?",
+          "options": [
+            "20",
+            "17.5",
+            "30"
+          ],
+          "answer": 0,
+          "hint": "Divide total revenue by total tickets.",
+          "explanation": "60 divided by three is 20. Averaging the two shard averages gives the smaller shard too much weight."
+        }
+      ]
+    },
+    {
+      "slug": "safe-retries",
+      "level": "advanced",
+      "title": "Timeouts and idempotent retries",
+      "summary": "Retry a booking without recording the same sale twice.",
+      "intro": "The server commits an order, but the reply gets lost. The client sees a timeout. It cannot tell whether the order made it through. How can repeating the request leave the same result?",
+      "cards": [
+        {
+          "id": "step-1",
+          "kicker": "Step 1",
+          "title": "Give the request a stable key",
+          "lang": "SQL",
+          "code": [
+            "CREATE TABLE purchases (",
+            "  request_id VARCHAR PRIMARY KEY,",
+            "  seat VARCHAR UNIQUE",
+            ");",
+            "INSERT INTO purchases VALUES ('req-9', 'B4');"
+          ],
+          "insight": "The client chooses one id per intended purchase and reuses it on retries. The request key identifies the attempt across messages. A separate constraint protects the seat in this single-show example."
+        },
+        {
+          "id": "step-2",
+          "kicker": "Step 2",
+          "title": "Replay the same request",
+          "lang": "SQL",
+          "code": [
+            "INSERT INTO purchases VALUES ('req-9', 'B4')",
+            "ON CONFLICT (request_id) DO NOTHING;",
+            "SELECT seat FROM purchases",
+            "WHERE request_id = 'req-9';"
+          ],
+          "insight": "The repeat leaves one row. Read the saved result and compare the requested seat before returning success. Reject a reused key with a different seat. External payments need their own duplicate protection."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "What does the timeout establish?",
+          "options": [
+            "The order failed",
+            "The order succeeded",
+            "No reply arrived in time"
+          ],
+          "answer": 2,
+          "hint": "Separate the write from its acknowledgment.",
+          "explanation": "A reply can be lost even after the commit succeeds."
+        },
+        {
+          "prompt": "A retry sends req-9 for C2. What should the service do?",
+          "options": [
+            "Confirm C2",
+            "Reject the mismatched request",
+            "Erase B4"
+          ],
+          "answer": 1,
+          "hint": "Check what the original key meant.",
+          "explanation": "The saved order is for B4. Ignoring a duplicate insert alone cannot verify that its contents agree."
+        }
+      ]
+    }
+  ]
+}
