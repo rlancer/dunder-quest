@@ -1,0 +1,499 @@
+{
+  "series": "Curb Your Oxidation",
+  "title": "Programming Languages Ranked by Their Worst Footgun",
+  "summary": "Barry tries to crown Rust S-tier with zero footguns. Sharon puts JavaScript, Bash, Regex, SQL, CSS, Python, and Rust on trial with real verified runtime bugs — and leaves S-tier empty.",
+  "level": "beginner",
+  "duration": "4 min",
+  "durationIso": "PT3M48S",
+  "thumbnail": "videos/rust-footgun-tier-list.png",
+  "thumbnailAlt": "Tier list ranking JavaScript in F-tier, Python in B-tier, Rust demoted to A-tier, and a glowing question mark in S-tier beside Barry squinting in disbelief.",
+  "url": "dunderquest.com/learn/",
+  "fps": 30,
+  "tempo": 1.1,
+  "art": {
+    "studio": "content/videos/rust/rust-footgun-tier-list/art/studio_bg.jpg",
+    "podium": "content/videos/rust/rust-footgun-tier-list/art/cut_chaos_podium.jpg",
+    "boom": "content/videos/rust/rust-footgun-tier-list/art/cut_odometer_boom.jpg",
+    "endBg": "games/curb/assets/backgrounds/title.png",
+    "barrySprite": "games/curb/assets/sprites/barry.png",
+    "sharonSprite": "games/curb/assets/sprites/sharon.png",
+    "barryFace": "games/curb/assets/sprites/barry_face.png"
+  },
+  "music": {
+    "file": "games/curb/assets/audio/music_title.ogg",
+    "gain_db": -24
+  },
+  "sfx": "games/curb/assets/audio",
+  "sfxFiles": {
+    "stamp": "games/curb/assets/audio/bump.wav",
+    "card": "games/curb/assets/audio/bump.wav",
+    "applause": "games/curb/assets/audio/goal.wav",
+    "buzz": "games/curb/assets/audio/scratch.wav",
+    "sting": "games/curb/assets/audio/sting.wav",
+    "cut": "games/curb/assets/audio/break.wav"
+  },
+  "sfxGain": {
+    "stamp": -11,
+    "card": -14,
+    "applause": -9,
+    "buzz": -7,
+    "sting": -7,
+    "cut": -9
+  },
+  "cast": {
+    "barry": {
+      "name": "Barry Danvers",
+      "voice": "eric"
+    },
+    "sharon": {
+      "name": "Sharon Greene",
+      "voice": "jessica"
+    }
+  },
+  "chapters": [
+    { "at": "0:00", "title": "Barry's Rigged Tier List" },
+    { "at": "0:19", "title": "JavaScript — Alphabetized Numbers & baNaNa" },
+    { "at": "0:48", "title": "Bash — One Lethal Space" },
+    { "at": "1:10", "title": "Regex — Greedy Quantifiers Eat Everything" },
+    { "at": "1:30", "title": "SQL — NULL Equals NULL Is Vibes" },
+    { "at": "1:53", "title": "CSS — Why 50% + 50% Overflows" },
+    { "at": "2:20", "title": "Python — Hoarding Default Lists" },
+    { "at": "2:44", "title": "Rust — The --release Plot Twist" }
+  ],
+  "youtube": {
+    "title": "Programming Languages Ranked by Their Worst Footgun (Tier List)",
+    "description": "Barry Danvers starts a programming languages tier list convinced Rust belongs in S-tier with zero footguns. Sharon Greene puts JavaScript, Bash, Regex, SQL, CSS, Python, and Rust on trial with real bugs executed on real runtimes — and leaves S-tier completely empty.\n\nTry live coding playgrounds, interactive games, and quizzes free (no sign-up): https://dunderquest.com/learn/\n\nEvery bug and fix in this video is verified against the real tools in CI (node, bash, RegExp, sqlite3, Chromium CSS, python3 -W error, rustc debug, and rustc -O):\n- JavaScript (F-tier): [10, 2, 1].sort() → [1, 10, 2] and \"b\" + \"a\" + +\"a\" + \"a\" → \"baNaNa\" (Fix: pass function(a, b) { return a - b })\n- Bash (D-tier): x = 1 → bash: x: command not found (Fix: x=1)\n- Regex (D-tier): greedy \".*\" swallows multiple quoted strings (Fix: lazy \".*?\")\n- SQL (C-tier): SELECT NULL = NULL; → NULL (Fix: SELECT NULL IS NULL;)\n- CSS (C-tier): two width: 50% boxes with padding: 20px wrap onto two lines under content-box (Fix: box-sizing: border-box)\n- Python (B-tier): def add(x, bag=[]): reuses the same list across calls (Fix: default bag=None)\n- Rust (demoted S → A): 255u8 + 1 panics in debug, silently wraps to 0 in --release (Fix: checked_add(1))\n\nChapters\n0:00 Barry's Rigged Tier List\n0:19 JavaScript — Alphabetized Numbers & baNaNa\n0:48 Bash — One Lethal Space\n1:10 Regex — Greedy Quantifiers Eat Everything\n1:30 SQL — NULL Equals NULL Is Vibes\n1:53 CSS — Why 50% + 50% Overflows\n2:20 Python — Hoarding Default Lists\n2:44 Rust — The --release Plot Twist\n\nWhich language actually belongs in S-tier? Drop your pick in the comments, and hit Like & Subscribe for more Dunder Quest coding videos!\n\n#programming #tierlist #coding #rust #javascript #python #sql",
+    "tags": [
+      "programming languages tier list",
+      "coding tier list",
+      "programming footguns",
+      "javascript sort numbers",
+      "javascript banana",
+      "bash variable space error",
+      "regex greedy vs lazy",
+      "sql null equals null",
+      "css box sizing border box",
+      "python mutable default argument",
+      "rust integer overflow release mode",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Curb Your Oxidation",
+      "Lessons"
+    ],
+    "video": "9gzEiZhRaBM",
+    "published": "2026-12-14"
+  },
+  "languages": {
+    "js": {
+      "badge": "JS",
+      "name": "JavaScript",
+      "runtime": "node",
+      "color": "#f7df1e",
+      "ink": "#111111",
+      "roast": "Alphabetizes numbers",
+      "code": [
+        "[10, 2, 1].sort()",
+        "\"b\" + \"a\" + +\"a\" + \"a\""
+      ],
+      "output": "[1, 10, 2]",
+      "bonusOut": "baNaNa",
+      "fixCode": "[10, 2, 1].sort((a, b) => a - b)",
+      "fixOut": "[1, 2, 10]"
+    },
+    "bash": {
+      "badge": "BASH",
+      "name": "Bash / Shell",
+      "runtime": "bash",
+      "color": "#4ec9b0",
+      "ink": "#0a1c19",
+      "roast": "Space = crash",
+      "code": [
+        "x = 1"
+      ],
+      "output": "bash: x: command not found",
+      "fixCode": "x=1; echo \"$x\"",
+      "fixOut": "1"
+    },
+    "regex": {
+      "badge": "REGEX",
+      "name": "Regex",
+      "runtime": "JS RegExp",
+      "color": "#ff79c6",
+      "ink": "#1a0b15",
+      "roast": "Greedy .* eats all",
+      "code": [
+        "'\"hot\" and \"cold\"'.match(/\".*\"/)[0]"
+      ],
+      "output": "\"hot\" and \"cold\"",
+      "fixCode": "'\"hot\" and \"cold\"'.match(/\".*?\"/)[0]",
+      "fixOut": "\"hot\""
+    },
+    "sql": {
+      "badge": "SQL",
+      "name": "SQL",
+      "runtime": "sqlite3",
+      "color": "#64b5f6",
+      "ink": "#0b1a2a",
+      "roast": "NULL = NULL → NULL",
+      "code": [
+        "SELECT NULL = NULL;",
+        "-- WHERE note = NULL matches 0 rows!"
+      ],
+      "output": "NULL",
+      "fixCode": "SELECT NULL IS NULL;",
+      "fixOut": "1"
+    },
+    "css": {
+      "badge": "CSS",
+      "name": "CSS Layout",
+      "runtime": "Chromium",
+      "color": "#9b87f5",
+      "ink": "#ffffff",
+      "roast": "50% + 50% wraps",
+      "code": [
+        ".box {",
+        "  width: 50%;",
+        "  padding: 20px; /* content-box! */",
+        "}"
+      ],
+      "output": "240px + 240px = 480px → WRAPS!",
+      "fixCode": "box-sizing: border-box;",
+      "fixOut": "200px + 200px = 400px (side by side)"
+    },
+    "py": {
+      "badge": "PY",
+      "name": "Python",
+      "runtime": "python3",
+      "color": "#4b8bbe",
+      "ink": "#ffffff",
+      "roast": "Hoards default lists",
+      "code": [
+        "def add(x, bag=[]):",
+        "    bag.append(x); return bag",
+        "add(\"a\"); add(\"b\")"
+      ],
+      "output": "['a']  ->  ['a', 'b']",
+      "fixCode": "def add(x, bag=None): bag = [] if bag is None else bag",
+      "fixOut": "['a']  ->  ['b']"
+    },
+    "rust": {
+      "badge": "RUST",
+      "name": "Rust",
+      "runtime": "rustc vs rustc -O",
+      "color": "#f46623",
+      "ink": "#ffffff",
+      "roast": "255 + 1 wraps to 0",
+      "code": [
+        "let mut n: u8 = black_box(255);",
+        "n += 1;",
+        "println!(\"{n}\");"
+      ],
+      "debugOut": "PANIC: attempt to add with overflow",
+      "releaseOut": "0",
+      "fixCode": "black_box(255u8).checked_add(1)",
+      "fixOut": "None"
+    }
+  },
+  "beats": [
+    {
+      "chapter": "Barry's Rigged Tier List",
+      "who": "barry",
+      "mood": "smug",
+      "text": "Welcome to the definitive programming languages tier list. Rust goes in S-tier, zero footguns, roll credits! Shortest video on YouTube.",
+      "say": "[smugly] Welcome to the definitive programming languages tier list. Rust goes in S-tier, zero footguns, roll credits! Shortest video on YouTube.",
+      "hold": 0.3
+    },
+    {
+      "who": "sharon",
+      "mood": "talk",
+      "text": "Sit down, Barry. Seven languages, seven real runtime crimes, every single one actually executed. And yes — yours goes on trial too.",
+      "say": "[deadpan] Sit down, Barry. Seven languages, seven real runtime crimes, every single one actually executed. [smirking] And yes — yours goes on trial too.",
+      "hold": 0.35
+    },
+    {
+      "chapter": "JavaScript — Alphabetized Numbers & baNaNa",
+      "who": "sharon",
+      "mood": "talk",
+      "text": "First up: JavaScript. Ask Node to sort ten, two, and one. What do you get? One, TEN, two.",
+      "say": "[matter-of-fact] First up: JavaScript. Ask Node to sort ten, two, and one. What do you get? One, TEN, two.",
+      "do": [
+        { "at": 0.25, "kind": "show", "lang": "js", "sfx": "card" },
+        { "at": "end-0.8", "kind": "reveal", "lang": "js", "sfx": "buzz" },
+        { "at": "end-0.7", "kind": "cutaway", "scene": "podium", "sfx": "cut" }
+      ],
+      "hold": 0.25
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "One, TEN, two?! Who on earth alphabetizes numbers?!",
+      "say": "[indignant] One, TEN, two?! Who on earth alphabetizes numbers?!",
+      "hold": 0.2
+    },
+    {
+      "who": "sharon",
+      "mood": "talk",
+      "text": "JavaScript converts every element to a string first! Oh, and add B, A, plus unary-plus A, A — it literally outputs baNaNa. Straight to F-tier.",
+      "say": "[amused] JavaScript converts every element to a string first! Oh, and add B, A, plus unary-plus A, A — it literally outputs baNaNa. [snappy] Straight to F-tier.",
+      "do": [
+        { "at": 3.5, "kind": "jsBonus", "sfx": "buzz" },
+        { "at": "end-0.45", "kind": "place", "lang": "js", "tier": "F", "sfx": "stamp" },
+        { "at": "end-0.45", "kind": "stamp", "text": "F-TIER", "ok": false }
+      ],
+      "hold": 0.25
+    },
+    {
+      "who": "barry",
+      "mood": "yell",
+      "text": "You added four letters and it hallucinated a tropical fruit! Pass a comparator function, people!",
+      "say": "[exasperated] You added four letters and it hallucinated a tropical fruit! Pass a comparator function, people!",
+      "do": [
+        { "at": 0.0, "kind": "cutaway", "scene": "none" },
+        { "at": 2.4, "kind": "fix", "lang": "js", "sfx": "card" }
+      ],
+      "hold": 0.4
+    },
+    {
+      "chapter": "Bash — One Lethal Space",
+      "who": "sharon",
+      "mood": "talk",
+      "text": "Next: Bash. Want to set x to one? Write x, space, equals, space, one — and Bash tries to execute a program named x.",
+      "say": "[dryly] Next: Bash. Want to set x to one? Write x, space, equals, space, one — and Bash tries to execute a program named x.",
+      "do": [
+        { "at": 0.2, "kind": "show", "lang": "bash", "sfx": "card" },
+        { "at": "end-1.2", "kind": "reveal", "lang": "bash", "sfx": "buzz" }
+      ],
+      "hold": 0.2
+    },
+    {
+      "who": "barry",
+      "mood": "yell",
+      "text": "I added ONE polite space! It's a variable assignment, not defusing a bomb!",
+      "say": "[outraged] I added ONE polite space! It's a variable assignment, not defusing a bomb!",
+      "hold": 0.2
+    },
+    {
+      "who": "sharon",
+      "mood": "talk",
+      "text": "Drop the spaces — x equals one with no gaps — and it works cleanly. Still, lethal whitespace earns D-tier.",
+      "say": "[matter-of-fact] Drop the spaces — x equals one with no gaps — and it works cleanly. Still, lethal whitespace earns D-tier.",
+      "do": [
+        { "at": 0.4, "kind": "fix", "lang": "bash", "sfx": "card" },
+        { "at": "end-0.45", "kind": "place", "lang": "bash", "tier": "D", "sfx": "stamp" },
+        { "at": "end-0.45", "kind": "stamp", "text": "D-TIER", "ok": false }
+      ],
+      "hold": 0.35
+    },
+    {
+      "chapter": "Regex — Greedy Quantifiers Eat Everything",
+      "who": "sharon",
+      "mood": "talk",
+      "text": "Joining Bash in D-tier: Regular Expressions. Match quote dot-star quote on \"hot\" and \"cold\" — and greedy dot-star swallows the entire sentence.",
+      "say": "[amused] Joining Bash in D-tier: Regular Expressions. Match quote dot-star quote on hot and cold — and greedy dot-star swallows the entire sentence.",
+      "do": [
+        { "at": 0.2, "kind": "show", "lang": "regex", "sfx": "card" },
+        { "at": "end-1.4", "kind": "reveal", "lang": "regex", "sfx": "buzz" }
+      ],
+      "hold": 0.2
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "I asked for ONE quoted word and it cleared out the whole buffet!",
+      "say": "[indignant] I asked for ONE quoted word and it cleared out the whole buffet!",
+      "hold": 0.15
+    },
+    {
+      "who": "sharon",
+      "mood": "talk",
+      "text": "Add a question mark — dot-star-question — to make it lazy, and it stops at the first closing quote. D-tier!",
+      "say": "[matter-of-fact] Add a question mark — dot-star-question — to make it lazy, and it stops at the first closing quote. D-tier!",
+      "do": [
+        { "at": 0.3, "kind": "fix", "lang": "regex", "sfx": "card" },
+        { "at": "end-0.4", "kind": "place", "lang": "regex", "tier": "D", "sfx": "stamp" },
+        { "at": "end-0.4", "kind": "stamp", "text": "D-TIER", "ok": false }
+      ],
+      "hold": 0.35
+    },
+    {
+      "chapter": "SQL — NULL Equals NULL Is Vibes",
+      "who": "sharon",
+      "mood": "talk",
+      "text": "Moving up to SQL. Ask SQLite whether NULL equals NULL. It doesn't say true. It doesn't say false. It says... NULL.",
+      "say": "[dryly] Moving up to SQL. Ask SQLite whether NULL equals NULL. It doesn't say true. It doesn't say false. [pause] It says... NULL.",
+      "do": [
+        { "at": 0.2, "kind": "show", "lang": "sql", "sfx": "card" },
+        { "at": "end-0.6", "kind": "reveal", "lang": "sql", "sfx": "buzz" }
+      ],
+      "hold": 0.2
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "Nothing equals itself?! What is this, a philosophy podcast?!",
+      "say": "[baffled] Nothing equals itself?! What is this, a philosophy podcast?!",
+      "hold": 0.2
+    },
+    {
+      "who": "sharon",
+      "mood": "talk",
+      "text": "NULL means unknown, so WHERE note equals NULL silently drops every row! Use IS NULL instead. Solid C-tier.",
+      "say": "[matter-of-fact] NULL means unknown, so WHERE note equals NULL silently drops every row! Use IS NULL instead. Solid C-tier.",
+      "do": [
+        { "at": 2.4, "kind": "fix", "lang": "sql", "sfx": "card" },
+        { "at": "end-0.45", "kind": "place", "lang": "sql", "tier": "C", "sfx": "stamp" },
+        { "at": "end-0.45", "kind": "stamp", "text": "C-TIER", "ok": false }
+      ],
+      "hold": 0.35
+    },
+    {
+      "chapter": "CSS — Why 50% + 50% Overflows",
+      "who": "sharon",
+      "mood": "talk",
+      "text": "Right next to SQL: CSS Layout. Put two fifty-percent-wide boxes with twenty pixels of padding inside a four-hundred-pixel container — and box two drops to the next line.",
+      "say": "[amused] Right next to SQL: CSS Layout. Put two fifty-percent-wide boxes with twenty pixels of padding inside a four-hundred-pixel container — and box two drops to the next line.",
+      "do": [
+        { "at": 0.2, "kind": "show", "lang": "css", "sfx": "card" },
+        { "at": 1.2, "kind": "cutaway", "scene": "cssTrap", "sfx": "cut" },
+        { "at": "end-1.4", "kind": "reveal", "lang": "css", "sfx": "buzz" }
+      ],
+      "hold": 0.2
+    },
+    {
+      "who": "barry",
+      "mood": "yell",
+      "text": "Fifty percent plus fifty percent is ONE HUNDRED! Why is the second box in the basement?!",
+      "say": "[indignant] Fifty percent plus fifty percent is ONE HUNDRED! Why is the second box in the basement?!",
+      "hold": 0.2
+    },
+    {
+      "who": "sharon",
+      "mood": "talk",
+      "text": "Default content-box adds padding OUTSIDE the width, making each box two-forty! Flip on box-sizing: border-box and they snap right beside each other. C-tier.",
+      "say": "[matter-of-fact] Default content-box adds padding OUTSIDE the width, making each box two-forty! Flip on box-sizing: border-box and they snap right beside each other. C-tier.",
+      "do": [
+        { "at": 2.6, "kind": "fix", "lang": "css", "sfx": "applause" },
+        { "at": 2.6, "kind": "cutaway", "scene": "cssFix" },
+        { "at": "end-0.45", "kind": "place", "lang": "css", "tier": "C", "sfx": "stamp" },
+        { "at": "end-0.45", "kind": "stamp", "text": "C-TIER", "ok": false }
+      ],
+      "hold": 0.35
+    },
+    {
+      "chapter": "Python — Hoarding Default Lists",
+      "who": "sharon",
+      "mood": "talk",
+      "text": "Up to B-tier: Python. Give a function an empty list as a default argument, call it with A, then call it again with B — and B's list still has A inside it.",
+      "say": "[dryly] Up to B-tier: Python. Give a function an empty list as a default argument, call it with A, then call it again with B — and B's list still has A inside it.",
+      "do": [
+        { "at": 0.0, "kind": "cutaway", "scene": "none" },
+        { "at": 0.2, "kind": "show", "lang": "py", "sfx": "card" },
+        { "at": "end-1.4", "kind": "reveal", "lang": "py", "sfx": "buzz" }
+      ],
+      "hold": 0.2
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "I asked for a FRESH list! Why is Python hoarding my ex-variables?!",
+      "say": "[incredulous] I asked for a FRESH list! Why is Python hoarding my ex-variables?!",
+      "hold": 0.15
+    },
+    {
+      "who": "sharon",
+      "mood": "talk",
+      "text": "Python builds default arguments once when def runs, so every call shares the same list. Default to None and create a fresh list inside. B-tier!",
+      "say": "[matter-of-fact] Python builds default arguments once when def runs, so every call shares the same list. Default to None and create a fresh list inside. B-tier!",
+      "do": [
+        { "at": 2.6, "kind": "fix", "lang": "py", "sfx": "card" },
+        { "at": "end-0.45", "kind": "place", "lang": "py", "tier": "B", "sfx": "stamp" },
+        { "at": "end-0.45", "kind": "stamp", "text": "B-TIER", "ok": false }
+      ],
+      "hold": 0.35
+    },
+    {
+      "chapter": "Rust — The --release Plot Twist",
+      "who": "barry",
+      "mood": "smug",
+      "text": "Alright, we've had our laughs! Now for the undisputed king of S-tier: Rust! Memory safe, borrow checker, zero footguns! Put the crown on it!",
+      "say": "[triumphantly] Alright, we've had our laughs! Now for the undisputed king of S-tier: Rust! Memory safe, borrow checker, zero footguns! Put the crown on it!",
+      "do": [
+        { "at": 1.6, "kind": "show", "lang": "rust", "sfx": "card" },
+        { "at": "end-0.55", "kind": "place", "lang": "rust", "tier": "S", "sfx": "applause" },
+        { "at": "end-0.55", "kind": "stamp", "text": "S-TIER?!", "ok": true }
+      ],
+      "hold": 0.45
+    },
+    {
+      "who": "sharon",
+      "mood": "talk",
+      "text": "Cute speech, Barry. Now take an unsigned eight-bit integer at two-fifty-five and add one.",
+      "say": "[smirking] Cute speech, Barry. Now take an unsigned eight-bit integer at two-fifty-five and add one.",
+      "hold": 0.2
+    },
+    {
+      "who": "barry",
+      "mood": "smug",
+      "text": "Ha! It's Rust! Look at that — debug mode catches the overflow and panics safely! S-tier forever!",
+      "say": "[gleefully] Ha! It's Rust! Look at that — debug mode catches the overflow and panics safely! S-tier forever!",
+      "do": [
+        { "at": 1.2, "kind": "rustDebug", "sfx": "card" }
+      ],
+      "hold": 0.25
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "Now compile with dash-O — release mode — the way you actually ship to production!",
+      "say": "[ominous] Now compile with dash-O — release mode — the way you actually ship to production!",
+      "do": [
+        { "at": "end-0.25", "kind": "rustRelease", "sfx": "cut" },
+        { "at": "end-0.25", "kind": "cutaway", "scene": "boom" }
+      ],
+      "hold": 0.45
+    },
+    {
+      "who": "sharon",
+      "mood": "yell",
+      "text": "Two-fifty-five plus one just silently wrapped to ZERO! No panic, no warning, straight into your users' wallets. Want safety in release? Call checked_add yourself!",
+      "say": "[triumphantly] Two-fifty-five plus one just silently wrapped to ZERO! No panic, no warning, straight into your users' wallets. Want safety in release? Call checked_add yourself!",
+      "do": [
+        { "at": 3.8, "kind": "fix", "lang": "rust", "sfx": "card" }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "sharon",
+      "mood": "talk",
+      "text": "You're demoted to A-tier, Barry. And S-tier stays completely empty.",
+      "say": "[deadpan] You're demoted to A-tier, Barry. And S-tier stays completely empty.",
+      "do": [
+        { "at": 0.35, "kind": "demote", "lang": "rust", "tier": "A", "sfx": "sting" },
+        { "at": 0.35, "kind": "stamp", "text": "NO ONE IS SAFE", "ok": false }
+      ],
+      "hold": 0.4
+    },
+    {
+      "who": "barry",
+      "mood": "squint",
+      "text": "Wait... NOBODY is in S-tier?! Not a single language?! Then who goes in S-tier?!",
+      "say": "[baffled] Wait... NOBODY is in S-tier?! Not a single language?! Then who goes in S-tier?!",
+      "do": [
+        { "at": 0.0, "kind": "cutaway", "scene": "none" },
+        { "at": "end-0.4", "kind": "freeze", "sfx": "sting" }
+      ],
+      "hold": 1.1
+    },
+    {
+      "who": "sharon",
+      "mood": "talk",
+      "text": "Tell us in the comments which language actually deserves S-tier! Hit like and subscribe, and practice all of these on real playgrounds and games free at dunderquest.com.",
+      "say": "[warmly] Tell us in the comments which language actually deserves S-tier! Hit like and subscribe, and practice all of these on real playgrounds and games free at dunderquest.com.",
+      "do": [
+        { "at": 0.0, "kind": "end" }
+      ],
+      "hold": 0.8
+    }
+  ]
+}

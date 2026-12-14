@@ -142,7 +142,7 @@ export function check(): string[] {
   // Collect voices already used by games and Shorts so long-form video lessons
   // never reuse a voice belonging to another character (docs/decisions/assets-and-music.md).
   const usedVoices = new Map<string, string>();
-  // The Copper Road continues the original Python Shorts with the same cast.
+  // Returning game/Shorts casts keep their own voices in long-form videos of the same series.
   const returningCast = new Map<string, string>();
   for (const game of folders) {
     const voicePy = `games/${game}/tools/voice.py`;
@@ -164,7 +164,10 @@ export function check(): string[] {
           if (typeof info?.voice === "string" && info.voice) {
             const voice = info.voice.toLowerCase();
             if (topic === "python" && name === "dq-list-copy" && json.game === "dunder-quest") {
-              returningCast.set(who, `${info.name}:${voice}`);
+              returningCast.set(`The Copper Road:${who}`, `${info.name}:${voice}`);
+            }
+            if (topic === "rust" && name === "curb-rewrite-python-index" && json.game === "curb") {
+              returningCast.set(`Curb Your Oxidation:${who}`, `${info.name}:${voice}`);
             }
             if (!usedVoices.has(voice)) usedVoices.set(voice, `${topic}/${name}.${who}`);
           }
@@ -183,8 +186,7 @@ export function check(): string[] {
         const voice = info.voice.toLowerCase();
         const charKey = `${video.series}:${who}`;
         const existingOther = usedVoices.get(voice);
-        const returning = video.topic === "python" && video.series === "The Copper Road"
-          && returningCast.get(who) === `${info.name}:${voice}`;
+        const returning = returningCast.get(charKey) === `${info.name}:${voice}`;
         if (existingOther && !returning) {
           say(video.slug, `cast.${who} (${info.name}) reuses voice "${info.voice}" already used by ${existingOther}`);
         }

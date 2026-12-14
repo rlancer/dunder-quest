@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Programming Languages Ranked by Their Worst Footgun</title>
+<style>
+  @font-face { font-family: "Franklin"; src: url("../../../../games/curb/assets/fonts/LibreFranklin.ttf"); font-weight: 100 900; }
+  :root {
+    --yellow: #fad41c; --ink: #121014; --paper: #f7f0db;
+    --red: #db3d33; --red-light: #ff8278; --pool: #64c2e6; --green: #5ad469; --amber: #ffb852;
+    --mono: "DejaVu Sans Mono", "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b0a0f; }
+  body { position: relative; font-family: "Franklin", sans-serif; color: var(--paper); }
+  .layer { position: absolute; inset: 0; }
+
+  /* Subtle dark radial studio backdrop */
+  #bg-grad { background: radial-gradient(circle at 22% 18%, #201a2a 0%, #0d0b12 58%, #07060a 100%); }
+
+  /* Left column: Title + Huge 6-Row Tier Board + Subtitle bar */
+  #header { position: absolute; left: 36px; top: 24px; width: 974px; height: 78px;
+            display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid rgba(250, 212, 28, .35); padding-bottom: 8px; }
+  #header .title { font-weight: 900; font-size: 46px; letter-spacing: -1px; color: var(--yellow); text-shadow: 0 4px 0 #000; white-space: nowrap; }
+  #header .sub { font-family: var(--mono); font-weight: 700; font-size: 18px; color: #cfc6df; white-space: nowrap; }
+
+  #board { position: absolute; left: 36px; top: 118px; width: 974px; height: 768px;
+           background: #0d0b11; border: 4px solid #000; box-shadow: 0 14px 32px rgba(0,0,0,.65);
+           padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+  .trow { flex: 1; display: flex; align-items: stretch; background: #191622; border: 2px solid #2d263a; position: relative; overflow: hidden; }
+  .trow.hot { border-color: var(--yellow); box-shadow: inset 0 0 24px rgba(250, 212, 28, .30); }
+  .trow.empty-alert { border-color: var(--red); background: #291016; }
+  .tlabel { width: 96px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 56px; color: #111; border-right: 4px solid #000; }
+  .tlabel.S { background: #ff5c5c; }
+  .tlabel.A { background: #ff9f43; }
+  .tlabel.B { background: #ffd43b; }
+  .tlabel.C { background: #74d680; }
+  .tlabel.D { background: #58b1f0; }
+  .tlabel.F { background: #c56cf0; }
+  .tslot { flex: 1; display: flex; align-items: center; padding: 0 14px; gap: 12px; }
+
+  .s-mystery { font-family: var(--mono); font-weight: 700; font-size: 26px; color: #ff9c9c; letter-spacing: 1px;
+               padding: 10px 20px; border: 3px dashed rgba(255, 92, 92, .7); border-radius: 8px; }
+  .s-empty { font-weight: 900; font-size: 28px; color: #ff8278; letter-spacing: 2px;
+             padding: 10px 20px; background: rgba(219, 61, 51, .24); border: 3px solid var(--red); border-radius: 8px; display: none; }
+
+  .tile { display: none; align-items: center; gap: 12px; height: 84px; padding: 0 16px 0 10px;
+          background: #262132; border: 3px solid #000; border-radius: 8px; box-shadow: 0 5px 0 rgba(0,0,0,.6);
+          transform-origin: left center; }
+  .tile.on { display: flex; }
+  .tile .pill { padding: 8px 14px; border-radius: 6px; font-family: var(--mono); font-weight: 900; font-size: 24px; border: 2px solid #000; }
+  .tile .info { display: flex; flex-direction: column; gap: 2px; }
+  .tile .roast { font-weight: 800; font-size: 23px; color: #f7f0db; white-space: nowrap; }
+  .tile .tag { display: none; margin-left: 6px; padding: 4px 10px; border-radius: 4px; font-family: var(--mono); font-weight: 700; font-size: 18px;
+               background: var(--red); color: #fff; }
+  .tile .tag.on { display: inline-block; }
+
+  /* Subtitle bar along bottom left */
+  #subbar { position: absolute; left: 36px; top: 902px; width: 974px; height: 150px;
+            background: #14111b; border: 4px solid #000; border-radius: 10px; padding: 12px 22px;
+            display: flex; flex-direction: column; justify-content: center; gap: 6px; box-shadow: 0 10px 24px rgba(0,0,0,.6); }
+  #sub-who { display: inline-block; align-self: flex-start; padding: 3px 12px; font-weight: 900; font-size: 16px;
+             letter-spacing: 2px; border-radius: 4px; border: 2px solid #000; text-transform: uppercase; }
+  #sub-who.barry { background: var(--yellow); color: #000; }
+  #sub-who.sharon { background: var(--red); color: #fff; }
+  #sub-words { font-weight: 800; font-size: 27px; line-height: 33px; color: #f7f0db; }
+  #sub-words .w.now { color: var(--yellow); }
+  #sub-words .w.later { opacity: 0.25; }
+
+  /* Right column top: 16:9 Studio / Cutaway Viewport */
+  #strip { position: absolute; left: 1036px; top: 24px; width: 848px; height: 468px; overflow: hidden;
+           border: 4px solid #000; border-radius: 6px; box-shadow: 0 14px 28px rgba(0,0,0,.65); background: #1c1614; }
+  #world { position: absolute; inset: 0; transform-origin: 240px 330px; }
+  #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
+  .actor { position: absolute; width: 136px; height: 272px; background-repeat: no-repeat; background-size: 816px 272px; image-rendering: pixelated; }
+
+  .cut { position: absolute; inset: 0; opacity: 0; overflow: hidden; background: #0e0c10; }
+  .cut img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cut .badge { position: absolute; left: 16px; top: 14px; padding: 6px 14px; font-family: var(--mono); font-weight: 900; font-size: 21px;
+                border: 3px solid #000; box-shadow: 0 4px 0 rgba(0,0,0,.6); }
+  #cut-podium .badge { background: #f7df1e; color: #000; }
+  #cut-boom .badge { background: var(--red); color: #fff; }
+  #cut-boom .alarm { position: absolute; inset: 0; box-shadow: inset 0 0 100px rgba(219, 61, 51, .9); opacity: 0; }
+
+  /* Live visual CSS 50% + 50% box-sizing cutaway inside #strip */
+  #cut-css { background: linear-gradient(135deg, #171326 0%, #0e0c17 100%); display: flex; flex-direction: column;
+             align-items: center; justify-content: center; gap: 14px; padding: 18px; }
+  #css-badge { padding: 6px 16px; border: 3px solid #000; font-weight: 900; font-size: 22px; letter-spacing: 1px; }
+  #css-badge.bad { background: var(--red); color: #fff; }
+  #css-badge.ok { background: var(--green); color: #000; }
+  #css-frame { width: 520px; border: 4px dashed var(--yellow); padding: 12px; background: rgba(255,255,255,.04); position: relative; }
+  #css-flbl { font-family: var(--mono); font-size: 18px; color: var(--yellow); margin-bottom: 8px; font-weight: 700; }
+  #css-boxes { display: flex; flex-wrap: wrap; width: 484px; }
+  .cbox { height: 74px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+          font-family: var(--mono); font-weight: 700; font-size: 20px; color: #fff; border: 4px solid #000; }
+  .cbox.b1 { background: #5b6ee1; }
+  .cbox.b2 { background: #d95763; }
+  .cbox.trap { width: 290px; } /* visually overflows 484px so box 2 wraps */
+  .cbox.fix  { width: 242px; } /* exact 50% + 50% = 484px side by side */
+  #css-note { font-family: var(--mono); font-size: 20px; color: #e2dbf0; font-weight: 700; }
+
+  #closeup { position: absolute; left: 22px; top: 22px; width: 256px; height: 256px; border: 6px solid var(--yellow);
+             box-shadow: 0 10px 0 rgba(0,0,0,.65); background-size: 1024px 256px; image-rendering: pixelated; opacity: 0; }
+
+  /* Verdict stamp inside #strip */
+  #stamp { position: absolute; left: 424px; top: 142px; font-weight: 900; font-size: 56px; padding: 6px 26px 8px; background: #000;
+           border: 7px solid; white-space: nowrap; transform-origin: 50% 50%; opacity: 0; letter-spacing: 1px; z-index: 20; }
+  #stamp.bad { color: #ff6b61; border-color: var(--red); }
+  #stamp.ok { color: var(--green); border-color: var(--green); }
+
+  /* Right column bottom: Live Verified Runtime Proof & Fix Card */
+  #proof { position: absolute; left: 1036px; top: 510px; width: 848px; height: 540px;
+           background: #121018; border: 4px solid #000; border-radius: 6px; box-shadow: 0 14px 28px rgba(0,0,0,.65); overflow: hidden; }
+  #proof .head { height: 56px; padding: 0 20px; background: #1f192b; border-bottom: 3px solid #000;
+                 display: flex; justify-content: space-between; align-items: center; }
+  #proof-title { font-weight: 900; font-size: 26px; letter-spacing: 1px; color: var(--yellow); text-transform: uppercase; }
+  #proof-rt { font-family: "Franklin", sans-serif; font-weight: 800; font-size: 20px; padding: 5px 14px; border-radius: 5px;
+              background: #302842; color: #e4ddf5; border: 2px solid #000; }
+
+  #proof-idle { position: absolute; inset: 56px 0 0 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+                text-align: center; padding: 30px; gap: 16px; }
+  #proof-idle .big-q { font-weight: 900; font-size: 48px; color: var(--yellow); }
+  #proof-idle .sub-q { font-family: var(--mono); font-size: 23px; line-height: 34px; color: #cfc7de; }
+
+  #proof-body { position: absolute; inset: 56px 0 0 0; padding: 18px 20px; display: none; flex-direction: column; gap: 14px; }
+  #code-box { background: #1a1624; border: 3px solid #352c47; border-radius: 8px; padding: 14px 18px;
+              font-family: var(--mono); font-size: 28px; line-height: 38px; font-weight: 700; color: #f6f3fc; white-space: pre; overflow: hidden; }
+  #code-box.compact { font-size: 24px; line-height: 32px; }
+  .tok-kw { color: #d88cff; } .tok-str { color: #8ae68c; } .tok-num { color: #ffb852; } .tok-fn { color: #7ac6ff; } .tok-cm { color: #8b829e; }
+
+  #out-single { background: #1e0c11; border: 3px solid var(--red); border-radius: 8px; padding: 14px 18px;
+                display: flex; flex-direction: column; gap: 6px; opacity: 0; transform: translateY(8px); }
+  #out-single .olbl { font-weight: 900; font-size: 18px; letter-spacing: 2px; color: var(--red-light); text-transform: uppercase; }
+  #out-single .oval { font-family: var(--mono); font-weight: 700; font-size: 30px; color: #fff; }
+  #out-bonus { display: none; font-family: var(--mono); font-weight: 700; font-size: 26px; color: var(--yellow);
+               padding-top: 6px; border-top: 2px solid rgba(255,255,255,.12); }
+
+  #out-rust { display: none; gap: 12px; }
+  .rcard { flex: 1; background: #0e0b12; border: 3px solid #3c344a; border-radius: 8px; padding: 12px 14px; opacity: 0; transform: translateY(8px); }
+  .rcard.dbg { border-color: var(--amber); }
+  .rcard.rel { border-color: var(--red); background: #290e14; }
+  .rcard .rlbl { font-family: "Franklin", sans-serif; font-size: 19px; font-weight: 800; margin-bottom: 4px; }
+  .rcard.dbg .rlbl { color: var(--amber); }
+  .rcard.rel .rlbl { color: var(--red-light); }
+  .rcard .rval { font-family: var(--mono); font-weight: 700; font-size: 22px; color: #fff; line-height: 28px; }
+  .rcard.rel .rval { font-size: 46px; line-height: 50px; color: var(--yellow); }
+
+  #fix-box { margin-top: auto; background: #0e2116; border: 3px solid var(--green); border-radius: 8px; padding: 12px 18px;
+             display: flex; flex-direction: column; gap: 6px; opacity: 0; transform: translateY(10px); }
+  #fix-box .flbl { font-weight: 900; font-size: 18px; letter-spacing: 2px; color: var(--green); text-transform: uppercase; }
+  #fix-code { font-family: var(--mono); font-weight: 700; font-size: 22px; color: #eaffef; white-space: pre; overflow: hidden; }
+  #fix-out { font-family: var(--mono); font-weight: 700; font-size: 20px; color: #8ae68c; }
+
+  #flash { background: #fff; opacity: 0; pointer-events: none; z-index: 25; }
+
+  /* 16:9 End Card */
+  #end { background: #0b0a0f; opacity: 0; pointer-events: none; z-index: 40; }
+  #end img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .26; }
+  #end .wash { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,10,15,.84) 0%, rgba(11,10,15,.66) 50%, rgba(11,10,15,.95) 100%); }
+  #end .inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; text-align: center; padding: 40px; }
+  #end .eyebrow { font-weight: 800; font-size: 30px; letter-spacing: 7px; color: var(--pool); }
+  #end .name { font-weight: 900; font-size: 118px; line-height: 114px; color: var(--yellow); text-shadow: 0 10px 0 #000; }
+  #end .tag { font-weight: 700; font-size: 40px; color: var(--paper); max-width: 1200px; }
+  #end .cta-row { display: flex; gap: 28px; margin-top: 6px; }
+  #end .cta-btn { display: inline-flex; align-items: center; gap: 16px; padding: 20px 38px; border-radius: 16px; border: 5px solid #000;
+                  font-weight: 900; font-size: 36px; letter-spacing: 2px; box-shadow: 0 10px 0 rgba(0,0,0,.65); }
+  #end .cta-like { background: var(--yellow); color: #000; }
+  #end .cta-sub { background: var(--red); color: #fff; }
+  #end .cta-btn svg { width: 38px; height: 38px; }
+  #end .url { padding: 20px 44px; background: #14111b; color: var(--yellow); border: 5px solid var(--yellow); border-radius: 14px;
+              font-family: var(--mono); font-weight: 700; font-size: 50px; box-shadow: 0 12px 0 rgba(0,0,0,.7); }
+  #end .sub { font-weight: 700; font-size: 28px; color: #d8d0e6; }
+
+  /* Dedicated High-CTR 1920x1080 YouTube Thumbnail Overlay */
+  #thumb { display: none; position: absolute; inset: 0; background: #0c0912; z-index: 60; overflow: hidden; }
+  #thumb .tbg { position: absolute; right: 0; top: 0; width: 1080px; height: 1080px; object-fit: cover; opacity: .55; }
+  #thumb .twash { position: absolute; inset: 0; background: linear-gradient(90deg, #0b0911 45%, rgba(11,9,17,.65) 72%, rgba(11,9,17,.3) 100%); }
+  #thumb .tleft { position: absolute; left: 48px; top: 44px; width: 920px; }
+  #thumb .tkick { font-weight: 900; font-size: 36px; letter-spacing: 6px; color: #fff; margin-bottom: 6px; }
+  #thumb .thead { font-weight: 900; font-size: 86px; line-height: 86px; color: var(--yellow); text-shadow: 0 8px 0 #000; margin-bottom: 26px; white-space: nowrap; }
+  #thumb .tgrid { display: flex; flex-direction: column; gap: 12px; background: #0a080e; border: 6px solid #000; padding: 12px; box-shadow: 0 16px 36px rgba(0,0,0,.8); }
+  #thumb .tr { display: flex; height: 112px; background: #1b1726; border: 3px solid #2e273d; align-items: center; }
+  #thumb .tl { width: 112px; height: 100%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 66px; color: #111; border-right: 5px solid #000; }
+  #thumb .tc { flex: 1; padding: 0 22px; display: flex; align-items: center; gap: 16px; }
+  #thumb .tb { padding: 12px 24px; border-radius: 10px; font-family: var(--mono); font-weight: 900; font-size: 38px; border: 4px solid #000; box-shadow: 0 5px 0 rgba(0,0,0,.6); }
+  #thumb .tmys { font-weight: 900; font-size: 54px; color: #ff6b61; letter-spacing: 4px; border: 4px dashed #ff5c5c; padding: 8px 26px; border-radius: 10px; background: rgba(219,61,51,.18); }
+  #thumb .tright { position: absolute; right: 56px; top: 84px; width: 820px; display: flex; flex-direction: column; align-items: center; gap: 28px; }
+  #thumb .tface { width: 520px; height: 520px; border: 12px solid var(--yellow); box-shadow: 0 20px 0 rgba(0,0,0,.75); background-size: 2080px 520px; image-rendering: pixelated; }
+  #thumb .tstamp { font-weight: 900; font-size: 74px; padding: 12px 34px; background: #000; color: #ff6b61; border: 10px solid var(--red); transform: rotate(-4deg); box-shadow: 0 14px 28px rgba(0,0,0,.8); }
+</style>
+</head>
+<body>
+  <div id="bg-grad" class="layer"></div>
+
+  <div id="header">
+    <div class="title">FOOTGUN TIER LIST</div>
+    <div class="sub">7 REAL LANGUAGES · VERIFIED RUNTIME CRIMES</div>
+  </div>
+
+  <div id="board">
+    <div class="trow" id="row-S"><div class="tlabel S">S</div><div class="tslot" id="slot-S"><div class="s-mystery" id="s-mystery">?  WHO MAKES S-TIER?</div><div class="s-empty" id="s-empty">EMPTY — NO LANGUAGE IS SAFE</div></div></div>
+    <div class="trow" id="row-A"><div class="tlabel A">A</div><div class="tslot" id="slot-A"></div></div>
+    <div class="trow" id="row-B"><div class="tlabel B">B</div><div class="tslot" id="slot-B"></div></div>
+    <div class="trow" id="row-C"><div class="tlabel C">C</div><div class="tslot" id="slot-C"></div></div>
+    <div class="trow" id="row-D"><div class="tlabel D">D</div><div class="tslot" id="slot-D"></div></div>
+    <div class="trow" id="row-F"><div class="tlabel F">F</div><div class="tslot" id="slot-F"></div></div>
+  </div>
+
+  <div id="subbar">
+    <div id="sub-who" class="barry">BARRY</div>
+    <div id="sub-words"></div>
+  </div>
+
+  <div id="strip">
+    <div id="world">
+      <img id="bg">
+      <div id="a-barry" class="actor"></div>
+      <div id="a-sharon" class="actor"></div>
+    </div>
+
+    <div id="cut-podium" class="cut">
+      <img id="img-podium">
+      <div class="badge">JS .sort() PODIUM</div>
+    </div>
+
+    <div id="cut-css" class="cut">
+      <div id="css-badge" class="bad">box-sizing: content-box (default)</div>
+      <div id="css-frame">
+        <div id="css-flbl">container: 400px</div>
+        <div id="css-boxes">
+          <div class="cbox b1 trap" id="cbox1">50% + 20px pad<br><span id="cw1">240px</span></div>
+          <div class="cbox b2 trap" id="cbox2">50% + 20px pad<br><span id="cw2">240px</span></div>
+        </div>
+      </div>
+      <div id="css-note">240px + 240px = 480px → Box 2 drops to row 2!</div>
+    </div>
+
+    <div id="cut-boom" class="cut">
+      <img id="img-boom">
+      <div class="alarm"></div>
+      <div class="badge">RUST --RELEASE: 255 + 1 = 0</div>
+    </div>
+
+    <div id="closeup"></div>
+    <div id="stamp"></div>
+  </div>
+
+  <div id="proof">
+    <div class="head">
+      <span id="proof-title">VERIFIED RUNTIME PROOF</span>
+      <span id="proof-rt">7 REAL TOOLS</span>
+    </div>
+    <div id="proof-idle">
+      <div class="big-q">7 LANGUAGES ON TRIAL</div>
+      <div class="sub-q">Every trap &amp; fix run live in<br>node · bash · RegExp · sqlite3 · Chrome · python3 · rustc</div>
+    </div>
+    <div id="proof-body">
+      <div id="code-box"></div>
+      <div id="out-single">
+        <span class="olbl">ACTUAL RUNTIME OUTPUT</span>
+        <span class="oval" id="out-val"></span>
+        <span id="out-bonus"></span>
+      </div>
+      <div id="out-rust">
+        <div class="rcard dbg" id="r-dbg">
+          <div class="rlbl">rustc (debug)</div>
+          <div class="rval" id="r-dbg-val"></div>
+        </div>
+        <div class="rcard rel" id="r-rel">
+          <div class="rlbl">rustc -O (--release)</div>
+          <div class="rval" id="r-rel-val"></div>
+        </div>
+      </div>
+      <div id="fix-box">
+        <span class="flbl">✓ THE REAL FIX</span>
+        <span id="fix-code"></span>
+        <span id="fix-out"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="flash" class="layer"></div>
+
+  <div id="end" class="layer">
+    <img id="img-end">
+    <div class="wash"></div>
+    <div class="inner">
+      <div class="eyebrow">PLAY · PRACTICE · LEARN REAL CODE</div>
+      <div class="name">DUNDER QUEST</div>
+      <div class="tag">Comment who belongs in S-tier!</div>
+      <div class="cta-row">
+        <div class="cta-btn cta-like">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21h4V9H2v12zm20-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L13.17 1 7.59 6.59C7.22 6.95 7 7.45 7 8v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-1z"/></svg>
+          <span>LIKE</span>
+        </div>
+        <div class="cta-btn cta-sub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+          <span>SUBSCRIBE</span>
+        </div>
+      </div>
+      <div class="url">dunderquest.com/learn</div>
+      <div class="sub">10 free coding games · 6 live playgrounds · quizzes · no sign-up</div>
+    </div>
+  </div>
+
+  <!-- Custom 1920x1080 YouTube Thumbnail -->
+  <div id="thumb">
+    <img class="tbg" id="thumb-bg">
+    <div class="twash"></div>
+    <div class="tleft">
+      <div class="tkick">PROGRAMMING LANGUAGES</div>
+      <div class="thead">FOOTGUN TIER LIST</div>
+      <div class="tgrid">
+        <div class="tr"><div class="tl" style="background:#ff5c5c">S</div><div class="tc"><div class="tmys">?  EMPTY ?!</div></div></div>
+        <div class="tr"><div class="tl" style="background:#ff9f43">A</div><div class="tc"><div class="tb" style="background:#f46623;color:#fff">RUST</div></div></div>
+        <div class="tr"><div class="tl" style="background:#ffd43b">B</div><div class="tc"><div class="tb" style="background:#4b8bbe;color:#fff">PYTHON</div></div></div>
+        <div class="tr"><div class="tl" style="background:#74d680">C</div><div class="tc"><div class="tb" style="background:#64b5f6;color:#0b1a2a">SQL</div><div class="tb" style="background:#9b87f5;color:#fff">CSS</div></div></div>
+        <div class="tr"><div class="tl" style="background:#c56cf0">F</div><div class="tc"><div class="tb" style="background:#f7df1e;color:#111">JS</div><span style="font-family:var(--mono);font-size:32px;font-weight:700;color:#ff8278">[1, 10, 2]</span></div></div>
+      </div>
+    </div>
+    <div class="tright">
+      <div class="tface" id="thumb-face"></div>
+      <div class="tstamp">✗ NO ONE IS SAFE</div>
+    </div>
+  </div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = (x) => { x = clamp(x); return 1 - (1 - x) ** 3; };
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const FLOOR = 436;
+
+let TL, VIDEO, LANGS;
+const TILE_ELS = {};
+
+function makeTile(key, lang) {
+  const el = document.createElement("div");
+  el.className = "tile";
+  el.id = "tile-" + key;
+  el.innerHTML = `<span class="pill" style="background:${lang.color};color:${lang.ink}">${esc(lang.badge)}</span>`
+               + `<div class="info"><span class="roast" id="roast-${key}">${esc(lang.roast)}</span></div>`
+               + `<span class="tag" id="tag-${key}">DEMOTED!</span>`;
+  return el;
+}
+
+function highlightCode(key, lines) {
+  return lines.map((line) => {
+    let s = esc(line);
+    if (key === "js") {
+      s = s.replace(/("[^"]*")/g, '<span class="tok-str">$1</span>')
+           .replace(/\b(\d+)\b/g, '<span class="tok-num">$1</span>')
+           .replace(/\b(sort)\b/g, '<span class="tok-fn">$1</span>');
+    } else if (key === "bash") {
+      s = s.replace(/\b(\d+)\b/g, '<span class="tok-num">$1</span>');
+    } else if (key === "regex") {
+      s = s.replace(/(\/[^/]+\/)/g, '<span class="tok-str">$1</span>')
+           .replace(/\b(match)\b/g, '<span class="tok-fn">$1</span>');
+    } else if (key === "sql") {
+      const idx = s.indexOf("--");
+      let code = idx >= 0 ? s.slice(0, idx) : s;
+      let cm = idx >= 0 ? `<span class="tok-cm">${s.slice(idx)}</span>` : "";
+      code = code.replace(/\b(SELECT|NULL|WHERE|IS)\b/g, '<span class="tok-kw">$1</span>');
+      s = code + cm;
+    } else if (key === "css") {
+      const idx = s.indexOf("/*");
+      let code = idx >= 0 ? s.slice(0, idx) : s;
+      let cm = idx >= 0 ? `<span class="tok-cm">${s.slice(idx)}</span>` : "";
+      code = code.replace(/\b(width|padding|box-sizing)\b/g, '<span class="tok-fn">$1</span>')
+                 .replace(/\b(50%|20px)\b/g, '<span class="tok-num">$1</span>');
+      s = code + cm;
+    } else if (key === "py") {
+      s = s.replace(/("[^"]*")/g, '<span class="tok-str">$1</span>')
+           .replace(/\b(def|return)\b/g, '<span class="tok-kw">$1</span>')
+           .replace(/\b(add|append)\b/g, '<span class="tok-fn">$1</span>');
+    } else if (key === "rust") {
+      s = s.replace(/("[^"]*")/g, '<span class="tok-str">$1</span>')
+           .replace(/\b(let|mut|u8)\b/g, '<span class="tok-kw">$1</span>')
+           .replace(/\b(black_box|println!)\b/g, '<span class="tok-fn">$1</span>')
+           .replace(/\b(255|1)\b/g, '<span class="tok-num">$1</span>');
+    }
+    return s;
+  }).join("\n");
+}
+
+function setupThumb(cfg) {
+  $("thumb").style.display = "block";
+  $("thumb-bg").src = cfg.art.boom;
+  const f = $("thumb-face");
+  f.style.backgroundImage = `url("${cfg.art.barryFace}")`;
+  f.style.backgroundPosition = `${-2 * 520}px 0`;
+}
+
+function setup(timeline) {
+  TL = timeline;
+  VIDEO = timeline.video;
+  LANGS = VIDEO.languages;
+
+  $("bg").src = timeline.art.studio;
+  $("img-podium").src = timeline.art.podium;
+  $("img-boom").src = timeline.art.boom;
+  $("img-end").src = timeline.art.endBg;
+  $("a-barry").style.backgroundImage = `url("${timeline.art.barrySprite}")`;
+  $("a-sharon").style.backgroundImage = `url("${timeline.art.sharonSprite}")`;
+  $("closeup").style.backgroundImage = `url("${timeline.art.barryFace}")`;
+
+  for (const [k, lang] of Object.entries(LANGS)) {
+    TILE_ELS[k] = makeTile(k, lang);
+  }
+}
+
+function stateAt(at) {
+  const s = {
+    activeLang: null,
+    revealed: {},
+    jsBonusAt: null,
+    fixed: {},
+    rustDbgAt: null,
+    rustRelAt: null,
+    placed: {},
+    cutaway: "none",
+    cutawayAt: 0,
+    freezeAt: null,
+    flashAt: null,
+    lastTier: null,
+    lastTierAt: -10,
+  };
+  for (const a of TL.actions) {
+    if (a.t > at) break;
+    if (a.kind === "show") s.activeLang = a.lang;
+    else if (a.kind === "reveal") s.revealed[a.lang] = a.t;
+    else if (a.kind === "jsBonus") s.jsBonusAt = a.t;
+    else if (a.kind === "fix") s.fixed[a.lang] = a.t;
+    else if (a.kind === "rustDebug") s.rustDbgAt = a.t;
+    else if (a.kind === "rustRelease") { s.rustRelAt = a.t; s.flashAt = a.t; }
+    else if (a.kind === "place") {
+      s.placed[a.lang] = { tier: a.tier, at: a.t, demoted: false };
+      s.lastTier = a.tier; s.lastTierAt = a.t;
+    }
+    else if (a.kind === "demote") {
+      s.placed[a.lang] = { tier: a.tier, at: a.t, demoted: true };
+      s.lastTier = a.tier; s.lastTierAt = a.t; s.flashAt = a.t;
+    }
+    else if (a.kind === "cutaway") { s.cutaway = a.scene; s.cutawayAt = a.t; }
+    else if (a.kind === "freeze") s.freezeAt = a.t;
+  }
+  return s;
+}
+
+function placeActor(who, x, frame, facing) {
+  const el = $("a-" + who);
+  el.style.left = x - 68 + "px";
+  el.style.top = FLOOR - 272 + "px";
+  el.style.backgroundPosition = `${-frame * 136}px 0`;
+  el.style.transform = facing < 0 ? "scaleX(-1)" : "none";
+}
+
+function drawBoard(s, at) {
+  for (const tier of ["S", "A", "B", "C", "D", "F"]) {
+    const row = $("row-" + tier);
+    row.classList.toggle("hot", s.lastTier === tier && at - s.lastTierAt < 1.5);
+    row.classList.remove("empty-alert");
+  }
+  for (const [k, el] of Object.entries(TILE_ELS)) {
+    const p = s.placed[k];
+    if (!p) {
+      el.classList.remove("on");
+      if (el.parentElement) el.parentElement.removeChild(el);
+      continue;
+    }
+    const slot = $("slot-" + p.tier);
+    if (el.parentElement !== slot) slot.appendChild(el);
+    el.classList.add("on");
+    const dt = clamp((at - p.at) / 0.16);
+    el.style.transform = `scale(${1.18 - 0.18 * ease(dt)})`;
+    $("tag-" + k).classList.toggle("on", !!p.demoted);
+    if (k === "rust") {
+      $("roast-rust").textContent = p.demoted ? LANGS.rust.roast : "Memory safe · Zero footguns";
+    }
+  }
+  const rustDemoted = !!(s.placed.rust && s.placed.rust.demoted);
+  const sHasAny = Object.values(s.placed).some((p) => p.tier === "S");
+  if (sHasAny) {
+    $("s-mystery").style.display = "none";
+    $("s-empty").style.display = "none";
+  } else if (rustDemoted) {
+    $("s-mystery").style.display = "none";
+    $("s-empty").style.display = "inline-block";
+    $("row-S").classList.add("empty-alert");
+    $("s-empty").style.opacity = +(0.82 + 0.18 * Math.sin(Math.floor((at - s.placed.rust.at) * 4) * 2)).toFixed(2);
+  } else {
+    $("s-mystery").style.display = "inline-block";
+    $("s-empty").style.display = "none";
+    $("s-mystery").style.opacity = +(0.72 + 0.28 * Math.sin(Math.floor(at * 4))).toFixed(2);
+  }
+}
+
+function drawProof(s, at) {
+  const key = s.activeLang;
+  if (!key) {
+    $("proof-title").textContent = "VERIFIED RUNTIME PROOF";
+    $("proof-rt").textContent = "7 REAL TOOLS";
+    $("proof-idle").style.display = "flex";
+    $("proof-body").style.display = "none";
+    return;
+  }
+  const lang = LANGS[key];
+  $("proof-title").textContent = `${lang.name.toUpperCase()} FOOTGUN`;
+  $("proof-rt").textContent = lang.runtime;
+  $("proof-idle").style.display = "none";
+  $("proof-body").style.display = "flex";
+
+  const cb = $("code-box");
+  cb.className = lang.code.length >= 3 || lang.code.some((l) => l.length > 32) ? "compact" : "";
+  cb.innerHTML = highlightCode(key, lang.code);
+
+  if (key === "rust") {
+    $("out-single").style.display = "none";
+    $("out-rust").style.display = "flex";
+    const dk = s.rustDbgAt !== null ? ease((at - s.rustDbgAt) / 0.22) : 0;
+    const rk = s.rustRelAt !== null ? ease((at - s.rustRelAt) / 0.22) : 0;
+    $("r-dbg-val").textContent = lang.debugOut;
+    $("r-rel-val").textContent = lang.releaseOut;
+    $("r-dbg").style.opacity = dk;
+    $("r-dbg").style.transform = `translateY(${(1 - dk) * 8}px)`;
+    $("r-rel").style.opacity = rk;
+    $("r-rel").style.transform = `translateY(${(1 - rk) * 8}px)`;
+  } else {
+    $("out-rust").style.display = "none";
+    $("out-single").style.display = "flex";
+    const rk = s.revealed[key] !== undefined ? ease((at - s.revealed[key]) / 0.22) : 0;
+    $("out-val").textContent = lang.output;
+    $("out-single").style.opacity = rk;
+    $("out-single").style.transform = `translateY(${(1 - rk) * 8}px)`;
+    const bonusEl = $("out-bonus");
+    if (key === "js" && s.jsBonusAt !== null) {
+      bonusEl.style.display = "block";
+      bonusEl.textContent = `bonus: "b"+"a"+ +"a"+"a"  →  "${lang.bonusOut}"`;
+    } else {
+      bonusEl.style.display = "none";
+    }
+  }
+
+  const fk = s.fixed[key] !== undefined ? ease((at - s.fixed[key]) / 0.22) : 0;
+  $("fix-box").style.opacity = fk;
+  $("fix-box").style.transform = `translateY(${(1 - fk) * 10}px)`;
+  $("fix-code").textContent = lang.fixCode;
+  $("fix-out").textContent = `→ ${lang.fixOut}`;
+}
+
+function drawStrip(s, at, beat, talking) {
+  const frozen = s.freezeAt !== null && at >= s.freezeAt;
+  const t = frozen ? s.freezeAt : at;
+  const speaker = beat ? beat.who : null;
+  const mood = beat ? (VIDEO.beats[TL.beats.indexOf(beat)].mood || "talk") : "talk";
+  const flap = Math.floor(t * 6) % 2 === 0;
+
+  let bfr = 0;
+  if (frozen || (speaker === "barry" && mood === "squint")) bfr = 4;
+  else if (speaker === "barry" && talking) bfr = mood === "yell" ? (flap ? 5 : 3) : (flap ? 3 : 0);
+  else if (s.placed.rust && s.placed.rust.demoted && t - s.placed.rust.at < 1.2) bfr = 5;
+  placeActor("barry", 220, bfr, 1);
+
+  let sfr = 0;
+  if (speaker === "sharon" && talking) sfr = mood === "yell" ? (flap ? 5 : 3) : (flap ? 3 : 0);
+  placeActor("sharon", 628, sfr, -1);
+
+  const podOn = s.cutaway === "podium";
+  $("cut-podium").style.opacity = podOn ? ease((at - s.cutawayAt) / 0.18) : 0;
+
+  const cssOn = s.cutaway === "cssTrap" || s.cutaway === "cssFix";
+  $("cut-css").style.opacity = cssOn ? ease((at - s.cutawayAt) / 0.18) : 0;
+  if (cssOn) {
+    const isFix = s.cutaway === "cssFix";
+    $("css-badge").className = isFix ? "ok" : "bad";
+    $("css-badge").textContent = isFix ? "box-sizing: border-box ✓" : "box-sizing: content-box (default)";
+    $("cbox1").className = `cbox b1 ${isFix ? "fix" : "trap"}`;
+    $("cbox2").className = `cbox b2 ${isFix ? "fix" : "trap"}`;
+    $("cw1").textContent = isFix ? "200px" : "240px";
+    $("cw2").textContent = isFix ? "200px" : "240px";
+    $("css-note").textContent = isFix
+      ? "200px + 200px = 400px → Fits cleanly side by side!"
+      : "240px + 240px = 480px → Box 2 drops to row 2!";
+  }
+
+  const boomOn = s.cutaway === "boom";
+  $("cut-boom").style.opacity = boomOn ? ease((at - s.cutawayAt) / 0.18) : 0;
+  if (boomOn) {
+    $("cut-boom").querySelector(".alarm").style.opacity = +(0.45 + 0.55 * Math.sin(Math.floor((at - s.cutawayAt) * 6) * 2.3)).toFixed(2);
+  }
+
+  const fz = s.freezeAt !== null && at >= s.freezeAt ? ease((at - s.freezeAt) / 0.18) : 0;
+  $("world").style.transform = `scale(${1 + 0.12 * fz})`;
+  const cu = $("closeup");
+  cu.style.opacity = fz;
+  cu.style.backgroundPosition = `${-2 * 256}px 0`;
+  cu.style.transform = `translateX(${(1 - fz) * -40}px)`;
+}
+
+function render(t) {
+  const s = stateAt(t);
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= t) beat = b;
+  let sentence = beat.sentences[0];
+  for (const x of beat.sentences) if (x.start <= t) sentence = x;
+  const said = sentence.words.filter((w) => w.start <= t).length;
+  const talking = t >= beat.start && t < beat.end;
+  const frozen = s.freezeAt !== null && t >= s.freezeAt;
+
+  drawStrip(s, t, beat, talking && !frozen);
+  drawBoard(s, t);
+  drawProof(s, t);
+
+  const whoEl = $("sub-who");
+  whoEl.textContent = beat.who === "barry" ? "BARRY" : "SHARON";
+  whoEl.className = beat.who;
+  $("sub-words").innerHTML = sentence.words.map((w, i) =>
+    `<span class="w ${i >= said ? "later" : (i === said - 1 && t < sentence.end ? "now" : "")}">${esc(w.text)}</span>`).join(" ");
+
+  $("flash").style.opacity = s.flashAt !== null ? 0.30 * (1 - clamp((t - s.flashAt) / 0.22)) : 0;
+
+  const st = $("stamp");
+  let stamp = null;
+  for (const a of TL.actions) if (a.kind === "stamp" && a.t <= t && t - a.t < 1.5) stamp = a;
+  if (stamp) {
+    const p = t - stamp.t;
+    const sc = p < 0.1 ? 1.75 - 0.75 * (p / 0.1) : 1;
+    st.textContent = (stamp.ok ? "✓ " : "✗ ") + stamp.text;
+    st.className = stamp.ok ? "ok" : "bad";
+    st.style.opacity = p > 1.25 ? 1 - (p - 1.25) / 0.25 : 1;
+    st.style.transform = `translate(-50%, -50%) rotate(${stamp.ok ? -4 : 4}deg) scale(${sc})`;
+  } else st.style.opacity = 0;
+
+  const endA = TL.actions.find((a) => a.kind === "end");
+  const e = endA && t >= endA.t ? ease((t - endA.t) / 0.35) : 0;
+  $("end").style.opacity = e;
+}
+</script>
+</body>
+</html>
