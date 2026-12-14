@@ -194,7 +194,7 @@ Every episode folder must include `verify.ts` (run automatically by `render.ts`)
 | Topic | Key | Written lessons (`content/lessons/`) | Video course (`content/videos/`) | Notes for backfill |
 | --- | --- | --- | --- | --- |
 | Model Context Protocol | `mcp` | **12 lessons** (12/12 cued) | **5 episodes** (live on YouTube) | Reference implementation (*The Switchboard*: `charlie`, `bella`, `river`) |
-| Python | `python` | **12 lessons** | 4–5 episodes planned | Keep the 6 game stages at `/lessons/`. `site/pages/learn.test.ts` runs each snippet in the playground’s Pyodide and checks the final output comment or selected answer. |
+| Python | `python` | **12 lessons** (12/12 cued) | **5 episodes** | *The Copper Road* brings back the Squire and Tom from the Python Shorts. The five episodes share `content/videos/python/stage.js`, `stage.css` and `verify.ts`. Both video and lesson snippets run in the playground’s Pyodide. The six game stages remain at `/lessons/`. |
 | JavaScript | `javascript` | Backfill (`javascript.json`) | 4–5 episodes | Verify JS snippets via `Bun.Transpiler` / `bun -e` |
 | Rust | `rust` | Backfill (`rust.json`) | 4–5 episodes | Verify Rust snippets via `rustc --edition 2024` |
 | Git | `git` | Backfill (`git.json`) | 4–5 episodes | Verify Git flows in temp repos with real `git` |

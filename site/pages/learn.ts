@@ -191,7 +191,7 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
     leadVideo ? `<li class="learn-path${lead ? "" : " learn-path-main"}">
       <span class="learn-path-kick">Watch the course</span>
       <b>${all.videos.length === 1 ? `${esc(leadVideo.duration)} video lesson` : `${all.videos.length}-episode video course`}</b>
-      <p>${esc(leadVideo.series)}: ${all.videos.length === 1 ? esc(leadVideo.title) : `watch all ${all.videos.length} episodes from protocol basics to production OAuth 2.1.`}</p>
+      <p>${esc(leadVideo.series)} · ${esc(leadVideo.title)}</p>
       <div class="learn-path-act">
         <a class="btn btn-small" href="#learn-video">Watch now ↓</a>
         <a class="learn-path-link" href="https://www.youtube.com/watch?v=${leadVideo.youtube.video}" target="_blank" rel="noopener">YouTube ↗</a>

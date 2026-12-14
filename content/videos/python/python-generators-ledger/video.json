@@ -1,0 +1,507 @@
+{
+  "episode": 5,
+  "series": "The Copper Road",
+  "title": "Python Generators and Yield — Build a Streaming Order Ledger",
+  "summary": "Process one order at a time with yield, skip damaged slips and handle returns without storing every order in a list.",
+  "level": "advanced",
+  "thumbnail": "videos/python-generators-ledger.png",
+  "thumbnailAlt": "The Squire and Tom capture a stream of flying receipts in a glowing ledger.",
+  "thumb": [
+    "PYTHON",
+    "YIELD",
+    "One order at a time"
+  ],
+  "url": "dunderquest.com/learn/python",
+  "fps": 30,
+  "tempo": 1.07,
+  "art": {
+    "start": "content/videos/python/python-generators-ledger/art/start.jpg",
+    "middle": "content/videos/python/python-generators-ledger/art/middle.jpg",
+    "finish": "content/videos/python/python-generators-ledger/art/finish.jpg"
+  },
+  "music": {
+    "file": "games/dunder-quest/assets/audio/music_castle.ogg",
+    "gain_db": -25
+  },
+  "sfxFiles": {
+    "coin": "games/dunder-quest/assets/audio/jump.wav",
+    "card": "games/who/assets/audio/card.wav",
+    "goal": "games/dunder-quest/assets/audio/goal.wav"
+  },
+  "sfxGain": {
+    "coin": -18,
+    "card": -19,
+    "goal": -17
+  },
+  "cast": {
+    "squire": {
+      "name": "The Squire",
+      "voice": "will"
+    },
+    "tom": {
+      "name": "Tom the Enchanter",
+      "voice": "callum"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "What yield does"
+    },
+    {
+      "at": "0:36",
+      "title": "Exhaustion and next"
+    },
+    {
+      "at": "0:58",
+      "title": "Parse and validate a slip"
+    },
+    {
+      "at": "1:33",
+      "title": "Build the order generator"
+    },
+    {
+      "at": "2:00",
+      "title": "Stream into the ledger"
+    }
+  ],
+  "youtube": {
+    "title": "Python Generators and Yield — Build a Streaming Order Ledger",
+    "description": "Process one order at a time with yield, skip damaged slips and handle returns without storing every order in a list.\n\nThe Copper Road • Python course, episode 5 of 5. Follow the Squire and Tom the Enchanter from the market to the castle. Every example runs in Python 3.14.\n\nChapters\n0:00 What yield does\n0:36 Exhaustion and next\n0:58 Parse and validate a slip\n1:33 Build the order generator\n2:00 Stream into the ledger\n\nTry the code and take all 24 quick checks for free at https://dunderquest.com/learn/python/\n\nLike and subscribe for more Dunder Quest coding lessons! #Python #LearnPython",
+    "tags": [
+      "python",
+      "learn python",
+      "python tutorial",
+      "Dunder Quest",
+      "python generators",
+      "python yield",
+      "python next",
+      "python iterator",
+      "stream processing"
+    ],
+    "playlists": [
+      "Dunder Quest",
+      "Lessons"
+    ],
+    "video": "WSE54klrWzQ",
+    "published": "2026-12-13"
+  },
+  "snippets": {
+    "step1": {
+      "code": [
+        "def orders():",
+        "    yield 'map,2'",
+        "    yield 'hat,1'",
+        "",
+        "slips = orders()",
+        "print(next(slips))"
+      ],
+      "out": "map,2"
+    },
+    "step2": {
+      "code": [
+        "slips = (n for n in [2, 1])",
+        "print(next(slips))",
+        "print(list(slips))",
+        "print(next(slips, 'Done'))"
+      ],
+      "out": "2\n[1]\nDone"
+    },
+    "step3": {
+      "code": [
+        "item, text = 'map,2'.split(',')",
+        "count = int(text)",
+        "print(item, count)"
+      ],
+      "out": "map 2"
+    },
+    "step5": {
+      "code": [
+        "def orders(lines):",
+        "    for line in lines:",
+        "        try:",
+        "            item, text = line.split(',')",
+        "            count = int(text)",
+        "        except ValueError:",
+        "            continue",
+        "        yield item, count",
+        "",
+        "print(list(orders(['?', 'map,-1'])))"
+      ],
+      "out": "[('map', -1)]"
+    },
+    "step6": {
+      "code": [
+        "def orders(lines):",
+        "    for line in lines:",
+        "        try:",
+        "            item, text = line.split(',')",
+        "            count = int(text)",
+        "        except ValueError:",
+        "            continue",
+        "        yield item, count",
+        "",
+        "lines = ['map,3', '?', 'hat,1', 'map,-1']",
+        "totals = {}",
+        "for item, n in orders(lines):",
+        "    totals[item] = totals.get(item, 0) + n",
+        "print(totals)"
+      ],
+      "out": "{'map': 2, 'hat': 1}"
+    }
+  },
+  "beats": [
+    {
+      "who": "squire",
+      "text": "The castle wants a total for every item sold this year. A million order slips. I can either store them all here or keep my bed.",
+      "chapter": "What yield does",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "hero",
+          "heading": "A million orders",
+          "detail": "How many slips must we keep?",
+          "sfx": "coin"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Keep the bed. We'll ask for one order at a time, update a dictionary and let that slip go. Let's start with just two.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "hero",
+          "heading": "A million orders",
+          "detail": "How many slips must we keep?"
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "I expected the function to run as soon as I called it. But nothing came flying out of the slot.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Pause at yield",
+          "detail": "Calling orders creates a generator.",
+          "snippet": "step1",
+          "focus": 1,
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "A function containing yield works differently. Calling it gives you a generator. Ask for the next value and the body starts running.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Pause at yield",
+          "detail": "Calling orders creates a generator.",
+          "snippet": "step1",
+          "focus": 3
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "It reaches the first yield, hands me the map order and waits. If that were a return, the call would be over.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Pause at yield",
+          "detail": "Calling orders creates a generator.",
+          "snippet": "step1",
+          "focus": 5
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Here's the same idea with a generator expression. The first next takes two. Now predict what list will collect.",
+      "chapter": "Exhaustion and next",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Resume where you stopped",
+          "detail": "A single iterator moves forward.",
+          "snippet": "step2",
+          "focus": 1,
+          "sfx": "coin"
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Just the one that's left. So the first number doesn't come back. What if I ask again?",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Resume where you stopped",
+          "detail": "A single iterator moves forward.",
+          "snippet": "step2",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "With a fallback, you get Done. Without it, next raises StopIteration. A for loop handles that signal for you and finishes normally.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Resume where you stopped",
+          "detail": "A single iterator moves forward.",
+          "snippet": "step2",
+          "focus": 3
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Our slips have an item, a comma and a quantity. I'll split on the comma and unpack the two pieces. The quantity is still text.",
+      "chapter": "Parse and validate a slip",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Split once, check twice",
+          "detail": "Each slip needs two fields and an integer.",
+          "snippet": "step3",
+          "focus": 1,
+          "sfx": "coin"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Convert it to an integer. Now consider two ways this can fail. Too many or too few pieces will break that unpacking step. A smudge where the digits belong will break the conversion.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Split once, check twice",
+          "detail": "Each slip needs two fields and an integer.",
+          "snippet": "step3",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Both failures raise a value error. I can catch that and move to the next line. Our shop doesn't use commas in item names.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "diagram",
+          "heading": "Which slips survive?",
+          "detail": "Only readable pairs reach the ledger.",
+          "columns": [
+            [
+              "map,2",
+              "Keep",
+              "Two maps"
+            ],
+            [
+              "torn",
+              "Skip",
+              "Missing field"
+            ],
+            [
+              "hat,x",
+              "Skip",
+              "Invalid count"
+            ]
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Good to spell that out. A real file with quoted commas needs a proper CSV reader. This parser is for our simple slips.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "diagram",
+          "heading": "Which slips survive?",
+          "detail": "Only readable pairs reach the ledger.",
+          "columns": [
+            [
+              "map,2",
+              "Keep",
+              "Two maps"
+            ],
+            [
+              "torn",
+              "Skip",
+              "Missing field"
+            ],
+            [
+              "hat,x",
+              "Skip",
+              "Invalid count"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Here's the parser. Each pass tries to unpack and convert a line. If either step fails, continue skips the yield. Otherwise, yield hands back the item and count together.",
+      "chapter": "Build the order generator",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Yield a pair",
+          "detail": "A return can have a negative quantity.",
+          "snippet": "step5",
+          "focus": 1,
+          "sfx": "coin"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "That pair is a tuple. Test with a damaged slip and a return. The minus sign is valid, so the return comes through as negative one.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Yield a pair",
+          "detail": "A return can have a negative quantity.",
+          "snippet": "step5",
+          "focus": 4
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "I used list to inspect this tiny test. Doing that on a million slips would rather defeat the point.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Yield a pair",
+          "detail": "A return can have a negative quantity.",
+          "snippet": "step5",
+          "focus": 7
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Pass the generator straight to a loop. Each time it yields, unpack the pair. Look up the old total with a default of zero, add the quantity and store it back.",
+      "chapter": "Stream into the ledger",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Keep only the totals",
+          "detail": "Pair the parser with a running tally.",
+          "snippet": "step6",
+          "focus": 1,
+          "sfx": "coin"
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Three maps. Skip the tear. One hat. Then a map comes back. Final count, two maps and one hat.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Keep only the totals",
+          "detail": "Pair the parser with a running tally.",
+          "snippet": "step6",
+          "focus": 4
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "For a large delivery, pass an open text file in place of that sample list. The loop reads as it goes. The dictionary still needs room for each distinct item.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Keep only the totals",
+          "detail": "Pair the parser with a running tally.",
+          "snippet": "step6",
+          "focus": 8
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "So a million orders for two products need only two running totals. A million different products would be another story.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Keep only the totals",
+          "detail": "Pair the parser with a running tally.",
+          "snippet": "step6",
+          "focus": 11
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "One last challenge. Count the rejected slips too. Where would you add one to that count?",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "outro",
+          "heading": "Close the ledger",
+          "detail": "12 lessons • 24 quick checks",
+          "sfx": "goal"
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Find all twelve Python lessons at Dunder Quest. Like and subscribe, and please collect your hat.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "outro",
+          "heading": "Close the ledger",
+          "detail": "12 lessons • 24 quick checks"
+        }
+      ]
+    }
+  ],
+  "duration": "2 min 50 sec",
+  "durationIso": "PT2M50S"
+}

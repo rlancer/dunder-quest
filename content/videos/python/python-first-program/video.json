@@ -1,0 +1,708 @@
+{
+  "episode": 1,
+  "series": "The Copper Road",
+  "title": "Python for Beginners — Build Your First Program with Lists and If Statements",
+  "summary": "Spend seven coins wisely. Use variables, f-strings, list slices and a Boolean test to decide whether a courier can cross the bridge.",
+  "level": "beginner",
+  "thumbnail": "videos/python-first-program.png",
+  "thumbnailAlt": "The Squire counts coins beside Tom’s glowing map at the morning market.",
+  "thumb": [
+    "LEARN",
+    "PYTHON",
+    "Your first program"
+  ],
+  "url": "dunderquest.com/learn/python",
+  "fps": 30,
+  "tempo": 1.07,
+  "art": {
+    "start": "content/videos/python/python-first-program/art/start.jpg",
+    "middle": "content/videos/python/python-first-program/art/middle.jpg",
+    "finish": "content/videos/python/python-first-program/art/finish.jpg"
+  },
+  "music": {
+    "file": "games/dunder-quest/assets/audio/music_march.ogg",
+    "gain_db": -25
+  },
+  "sfxFiles": {
+    "coin": "games/dunder-quest/assets/audio/jump.wav",
+    "card": "games/who/assets/audio/card.wav",
+    "goal": "games/dunder-quest/assets/audio/goal.wav"
+  },
+  "sfxGain": {
+    "coin": -18,
+    "card": -19,
+    "goal": -17
+  },
+  "cast": {
+    "squire": {
+      "name": "The Squire",
+      "voice": "will"
+    },
+    "tom": {
+      "name": "Tom the Enchanter",
+      "voice": "callum"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "Variables and assignment"
+    },
+    {
+      "at": "1:14",
+      "title": "Text and f-strings"
+    },
+    {
+      "at": "1:41",
+      "title": "Lists and indexes"
+    },
+    {
+      "at": "2:09",
+      "title": "Slicing the route"
+    },
+    {
+      "at": "2:49",
+      "title": "Conditions and the bridge toll"
+    },
+    {
+      "at": "3:20",
+      "title": "Build and test the whole trip"
+    }
+  ],
+  "youtube": {
+    "title": "Python for Beginners — Build Your First Program with Lists and If Statements",
+    "description": "Spend seven coins wisely. Use variables, f-strings, list slices and a Boolean test to decide whether a courier can cross the bridge.\n\nThe Copper Road • Python course, episode 1 of 5. Follow the Squire and Tom the Enchanter from the market to the castle. Every example runs in Python 3.14.\n\nChapters\n0:00 Variables and assignment\n1:14 Text and f-strings\n1:41 Lists and indexes\n2:09 Slicing the route\n2:49 Conditions and the bridge toll\n3:20 Build and test the whole trip\n\nTry the code and take all 24 quick checks for free at https://dunderquest.com/learn/python/\n\nLike and subscribe for more Dunder Quest coding lessons! #Python #LearnPython",
+    "tags": [
+      "python",
+      "learn python",
+      "python tutorial",
+      "Dunder Quest",
+      "python for beginners",
+      "python variables",
+      "python lists",
+      "python if else",
+      "f strings"
+    ],
+    "playlists": [
+      "Dunder Quest",
+      "Lessons"
+    ],
+    "video": "c-_KevMUhwU",
+    "published": "2026-12-13"
+  },
+  "snippets": {
+    "step1": {
+      "code": [
+        "coins = 7",
+        "print(coins)"
+      ],
+      "out": "7"
+    },
+    "step2": {
+      "code": [
+        "coins = 7",
+        "price = 2",
+        "coins = coins - price",
+        "print(coins)"
+      ],
+      "out": "5"
+    },
+    "step3": {
+      "code": [
+        "coins = 7 - 2",
+        "print('coins')",
+        "print(f'Coins left: {coins}')"
+      ],
+      "out": "coins\nCoins left: 5"
+    },
+    "step4": {
+      "code": [
+        "route = ['mill', 'wood', 'keep']",
+        "print(route[0])",
+        "print(route[-1])"
+      ],
+      "out": "mill\nkeep"
+    },
+    "step5": {
+      "code": [
+        "route = ['mill', 'wood', 'keep']",
+        "print(route[1:3])"
+      ],
+      "out": "['wood', 'keep']"
+    },
+    "step7": {
+      "code": [
+        "coins = 5",
+        "toll = 5",
+        "open_now = True",
+        "print(coins >= toll and open_now)"
+      ],
+      "out": "True"
+    },
+    "step8": {
+      "code": [
+        "coins = 7",
+        "coins = coins - 2",
+        "route = ['mill', 'wood', 'keep']",
+        "open_now = True",
+        "if coins >= 5 and open_now:",
+        "    print(f'On to the {route[-1]}!')",
+        "else:",
+        "    print('Wait here')"
+      ],
+      "out": "On to the keep!"
+    }
+  },
+  "beats": [
+    {
+      "who": "squire",
+      "text": "Seven coins, one map, and a bridge that closes at sunset. Tom, can Python tell me if I can afford to get home?",
+      "chapter": "Variables and assignment",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "hero",
+          "heading": "Can we get home?",
+          "detail": "7 coins   /   1 map   /   1 bridge",
+          "sfx": "coin"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Yes, provided you stop buying souvenir spoons. We're going to write a complete little travel planner. It'll remember your money, pick a destination, and decide if you can cross.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "hero",
+          "heading": "Can we get home?",
+          "detail": "7 coins   /   1 map   /   1 bridge"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Start with a blank file. Type coins, one equals sign, and the number seven. Run that line alone and the screen stays quiet. That's normal. You've given a value a name.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Give the purse a name",
+          "detail": "Read the right side first.",
+          "snippet": "step1",
+          "focus": 1,
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "I feel considerably wealthier when I can actually see the money.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Give the purse a name",
+          "detail": "Read the right side first.",
+          "snippet": "step1",
+          "focus": 1
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Put the name inside the parentheses of print. Now Python looks up the value and shows seven. Each time you run this whole program, you start with a fresh purse.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Give the purse a name",
+          "detail": "Read the right side first.",
+          "snippet": "step1",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "The map costs two. Hang on. Coins equals coins minus price? That equation would get me thrown out of arithmetic.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Buy the map",
+          "detail": "7 − 2 leaves 5 coins.",
+          "snippet": "step2",
+          "focus": 1,
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "It's an instruction. Start on the right. Look up seven, subtract two, then give the name on the left to the result.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Buy the map",
+          "detail": "7 − 2 leaves 5 coins.",
+          "snippet": "step2",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Five coins. So if I change the price to three and run the whole file again, I should see four.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Buy the map",
+          "detail": "7 − 2 leaves 5 coins.",
+          "snippet": "step2",
+          "focus": 3
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Exactly. Keeping the price in one place makes that experiment cheap. Put it back to two for the journey.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Buy the map",
+          "detail": "7 − 2 leaves 5 coins.",
+          "snippet": "step2",
+          "focus": 4
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "I put quotes around coins. The receipt actually says coins. I can't pay the ferryman with a noun.",
+      "chapter": "Text and f-strings",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Print a receipt",
+          "detail": "Quotes mark the edges of text.",
+          "snippet": "step3",
+          "focus": 1,
+          "sfx": "coin"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Quotes create a string. That's Python's word for text. If you want words and a changing number together, put a little f before the opening quote.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Print a receipt",
+          "detail": "Quotes mark the edges of text.",
+          "snippet": "step3",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Inside that string, put the name between curly braces. Python evaluates what's inside and fills in five. Remove the f and the braces themselves turn up on your receipt.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Print a receipt",
+          "detail": "Quotes mark the edges of text.",
+          "snippet": "step3",
+          "focus": 3
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "The map says mill, wood, keep. I could make three different names. But what if the road gets longer?",
+      "chapter": "Lists and indexes",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Find the last stop",
+          "detail": "Index 0 is the first stop.",
+          "snippet": "step4",
+          "focus": 1,
+          "sfx": "coin"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Use a list. Put the names in quotes, separate them with commas, and wrap the whole thing in square brackets. That keeps the order.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Find the last stop",
+          "detail": "Index 0 is the first stop.",
+          "snippet": "step4",
+          "focus": 1
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "I asked for stop one and got the wood. Did I sleep through the mill?",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Find the last stop",
+          "detail": "Index 0 is the first stop.",
+          "snippet": "step4",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "The first index is zero. You can think of it as how many steps you take from the start. From the other end, minus one always gets the last stop.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Find the last stop",
+          "detail": "Index 0 is the first stop.",
+          "snippet": "step4",
+          "focus": 3
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "We've passed the mill. Can I hand the guard just the rest of the route?",
+      "chapter": "Slicing the route",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Take part of a list",
+          "detail": "The stop index stays outside.",
+          "snippet": "step5",
+          "focus": 1,
+          "sfx": "coin"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Use a slice. One colon three means start at position one and stop before position three. Look at the result. It's another list, even when the slice only has one item.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Take part of a list",
+          "detail": "The stop index stays outside.",
+          "snippet": "step5",
+          "focus": 1
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "So changing three to two leaves just the wood, still wearing its little square brackets.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Take part of a list",
+          "detail": "The stop index stays outside.",
+          "snippet": "step5",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Try zero colon two. Count the stops you keep. The mill, the wood, then you're done. If you ask directly for index three, you'll get an index error.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "diagram",
+          "heading": "Where does the slice stop?",
+          "detail": "Predict route[0:2]",
+          "columns": [
+            [
+              "0",
+              "mill",
+              "Included"
+            ],
+            [
+              "1",
+              "wood",
+              "Included"
+            ],
+            [
+              "2",
+              "keep",
+              "Stop here"
+            ]
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "But the slice was perfectly happy to stop at three.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "diagram",
+          "heading": "Where does the slice stop?",
+          "detail": "Predict route[0:2]",
+          "columns": [
+            [
+              "0",
+              "mill",
+              "Included"
+            ],
+            [
+              "1",
+              "wood",
+              "Included"
+            ],
+            [
+              "2",
+              "keep",
+              "Stop here"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "A slice can go right up to the edge. A single index has to land on an item.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "diagram",
+          "heading": "Where does the slice stop?",
+          "detail": "Predict route[0:2]",
+          "columns": [
+            [
+              "0",
+              "mill",
+              "Included"
+            ],
+            [
+              "1",
+              "wood",
+              "Included"
+            ],
+            [
+              "2",
+              "keep",
+              "Stop here"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "The toll is five. I've got five. My first attempt used greater than and now I'm spending the night outdoors.",
+      "chapter": "Conditions and the bridge toll",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Test the exact price",
+          "detail": "A comparison gives True or False.",
+          "snippet": "step7",
+          "focus": 1,
+          "sfx": "coin"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Include equality. Greater than or equal gives True here. That's a Boolean, one of two possible truth values. The other is False.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Test the exact price",
+          "detail": "A comparison gives True or False.",
+          "snippet": "step7",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "The bridge also closes at sunset. I can't argue with a raised drawbridge.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Test the exact price",
+          "detail": "A comparison gives True or False.",
+          "snippet": "step7",
+          "focus": 3
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Join the comparison to the opening flag with and. With these two Boolean tests, both must pass. Try changing the flag to False.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Test the exact price",
+          "detail": "A comparison gives True or False.",
+          "snippet": "step7",
+          "focus": 4
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Here goes. Buy the map, pick the route, check the gate. What do those spaces before print do?",
+      "chapter": "Build and test the whole trip",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Make the decision",
+          "detail": "The indentation groups each branch.",
+          "snippet": "step8",
+          "focus": 1,
+          "sfx": "coin"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "The colon ends the condition. Indent the work that belongs to it by four spaces. Line else up with if and indent its message too.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Make the decision",
+          "detail": "The indentation groups each branch.",
+          "snippet": "step8",
+          "focus": 2
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "The test passes, so only the first message runs. On to the keep! I was expecting it to print both.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Make the decision",
+          "detail": "The indentation groups each branch.",
+          "snippet": "step8",
+          "focus": 4
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Now test the planner like a programmer. Start with six coins. You'll have four after the map, so you should see the waiting message.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Make the decision",
+          "detail": "The indentation groups each branch.",
+          "snippet": "step8",
+          "focus": 5
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "And I can test closing time separately by putting the money back and changing just the flag. Two ways to miss supper.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Make the decision",
+          "detail": "The indentation groups each branch.",
+          "snippet": "step8",
+          "focus": 7
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "Try those changes in the Python playground at Dunder Quest. The first three lessons have quick checks for each step.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "outro",
+          "heading": "Take the next crossing",
+          "detail": "Names • Lists • Conditions",
+          "sfx": "goal"
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Next up, the ferryman's accounts. Like and subscribe before he hands me a pencil.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "outro",
+          "heading": "Take the next crossing",
+          "detail": "Names • Lists • Conditions"
+        }
+      ]
+    }
+  ],
+  "duration": "4 min 12 sec",
+  "durationIso": "PT4M12S"
+}
