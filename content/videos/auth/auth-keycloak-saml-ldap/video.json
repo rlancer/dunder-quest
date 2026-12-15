@@ -1,0 +1,666 @@
+{
+  "episode": 4,
+  "series": "The Glass Sea",
+  "title": "Keycloak, SAML and LDAP Explained — Realms, Clients, SAML SSO and Directory Federation",
+  "summary": "Run Keycloak and set up a realm, clients and roles; follow a SAML 2.0 sign-in from AuthnRequest to signed assertion; then search, bind and federate an LDAP directory, avoiding signature wrapping and LDAP injection.",
+  "level": "intermediate",
+  "duration": "3 min",
+  "durationIso": "PT3M29S",
+  "thumbnail": "videos/auth-keycloak-saml-ldap.png",
+  "thumbnailAlt": "Wren and Sealmaster Hale lean over a glowing map of walled domains on a basalt council table.",
+  "thumb": [
+    "KEYCLOAK,",
+    "SAML & LDAP",
+    "realms · SSO · directories"
+  ],
+  "url": "dunderquest.com/learn/auth",
+  "fps": 30,
+  "tempo": 1.07,
+  "art": {
+    "start": "content/videos/auth/auth-keycloak-saml-ldap/art/start.jpg",
+    "middle": "content/videos/auth/auth-keycloak-saml-ldap/art/middle.jpg",
+    "finish": "content/videos/auth/auth-keycloak-saml-ldap/art/finish.jpg"
+  },
+  "music": {
+    "file": "games/who/assets/audio/music_foundry.ogg",
+    "gain_db": -25
+  },
+  "sfxFiles": {
+    "stamp": "games/grid/assets/audio/stamp.wav",
+    "card": "games/who/assets/audio/card.wav",
+    "buzz": "games/who/assets/audio/buzz.wav",
+    "goal": "games/who/assets/audio/win.wav"
+  },
+  "sfxGain": {
+    "stamp": -17,
+    "card": -19,
+    "buzz": -21,
+    "goal": -18
+  },
+  "cast": {
+    "wren": {
+      "name": "Wren",
+      "voice": "ZF6FPAbjXT4488VcRRnw"
+    },
+    "hale": {
+      "name": "Sealmaster Hale",
+      "voice": "G17SuINrv2H9FC6nvetn"
+    },
+    "augur": {
+      "name": "The Augur",
+      "voice": "bAq8AI9QURijOtmeFFqT"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "Keycloak: realms, clients and roles"
+    },
+    {
+      "at": "1:04",
+      "title": "SAML single sign-on"
+    },
+    {
+      "at": "1:37",
+      "title": "Checking a SAML response"
+    },
+    {
+      "at": "2:10",
+      "title": "LDAP directories"
+    },
+    {
+      "at": "2:59",
+      "title": "Keycloak in front of LDAP"
+    }
+  ],
+  "youtube": {
+    "title": "Keycloak, SAML and LDAP Explained — Realms, Clients, SAML SSO and Directory Federation",
+    "description": "Run Keycloak and set up a realm, clients and roles; follow a SAML 2.0 sign-in from AuthnRequest to signed assertion; then search, bind and federate an LDAP directory, avoiding signature wrapping and LDAP injection.\n\nThe Glass Sea • Enterprise auth and SSO course, episode 4 of 5. Wren, Sealmaster Hale and the Augur go behind the wall, from the council chamber to the house archive. Every command, request and response on screen is a lesson card checked against real Keycloak 26.8.3 and OpenLDAP servers.\n\nChapters\n0:00 Keycloak: realms, clients and roles\n1:04 SAML single sign-on\n1:37 Checking a SAML response\n2:10 LDAP directories\n2:59 Keycloak in front of LDAP\n\nRead the lessons and take the quick checks for free at https://dunderquest.com/learn/auth/\n\nLike and subscribe for more Dunder Quest coding lessons! #Keycloak #SAML #LDAP",
+    "tags": [
+      "keycloak",
+      "keycloak tutorial",
+      "keycloak realm",
+      "saml",
+      "saml explained",
+      "saml sso",
+      "ldap",
+      "ldap explained",
+      "ldap injection",
+      "user federation",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Enterprise Auth and SSO",
+      "Lessons"
+    ],
+    "video": "ptlyEUPVGLo",
+    "published": "2026-12-15"
+  },
+  "snippets": {
+    "startdev": {
+      "card": "start-dev",
+      "lang": "Shell",
+      "title": "Run it on your machine",
+      "code": [
+        "$ curl -LO https://github.com/keycloak/keycloak/releases/download/26.8.3/keycloak-26.8.3.tar.gz",
+        "$ tar xzf keycloak-26.8.3.tar.gz && cd keycloak-26.8.3",
+        "$ KC_BOOTSTRAP_ADMIN_USERNAME=admin KC_BOOTSTRAP_ADMIN_PASSWORD=admin bin/kc.sh start-dev --http-port 8080"
+      ]
+    },
+    "realm": {
+      "card": "create-realm",
+      "lang": "HTTP",
+      "title": "Everything in the console is an API call",
+      "code": [
+        "POST /admin/realms HTTP/1.1",
+        "Host: sso.acme.test",
+        "Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6...",
+        "Content-Type: application/json",
+        "",
+        "{\"realm\":\"acme\",\"enabled\":true}",
+        "",
+        "HTTP/1.1 201 Created",
+        "Location: https://sso.acme.test/admin/realms/acme"
+      ]
+    },
+    "clients": {
+      "card": "clients",
+      "lang": "JSON",
+      "title": "A public client and a confidential one",
+      "code": [
+        "[",
+        "  {",
+        "    \"clientId\": \"web\",",
+        "    \"publicClient\": true,",
+        "    \"standardFlowEnabled\": true,",
+        "    \"directAccessGrantsEnabled\": false,",
+        "    \"redirectUris\": [\"https://app.acme.test/callback\"],",
+        "    \"webOrigins\": [\"https://app.acme.test\"],",
+        "    \"attributes\": { \"pkce.code.challenge.method\": \"S256\" }",
+        "  },",
+        "  {",
+        "    \"clientId\": \"billing-worker\",",
+        "    \"publicClient\": false,",
+        "    \"secret\": \"s3cret\",",
+        "    \"serviceAccountsEnabled\": true,",
+        "    \"standardFlowEnabled\": false",
+        "  }",
+        "]"
+      ]
+    },
+    "roles": {
+      "card": "roles",
+      "lang": "JSON",
+      "title": "Where roles show up",
+      "code": [
+        "{",
+        "  \"realm_access\": { \"roles\": [\"default-roles-acme\", \"offline_access\", \"auditor\", \"uma_authorization\"] },",
+        "  \"resource_access\": { \"account\": { \"roles\": [\"manage-account\", \"manage-account-links\", \"view-profile\"] } }",
+        "}"
+      ]
+    },
+    "authn": {
+      "card": "authn-request",
+      "lang": "XML",
+      "title": "The service provider asks",
+      "code": [
+        "<samlp:AuthnRequest xmlns:samlp=\"urn:oasis:names:tc:SAML:2.0:protocol\"",
+        "    xmlns:saml=\"urn:oasis:names:tc:SAML:2.0:assertion\"",
+        "    ID=\"_a1b2c3d4\" Version=\"2.0\" IssueInstant=\"2026-12-15T18:29:15Z\"",
+        "    Destination=\"https://sso.acme.test/realms/acme/protocol/saml\"",
+        "    AssertionConsumerServiceURL=\"https://wiki.acme.test/saml/acs\"",
+        "    ProtocolBinding=\"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST\">",
+        "  <saml:Issuer>https://wiki.acme.test/saml</saml:Issuer>",
+        "</samlp:AuthnRequest>"
+      ]
+    },
+    "redirect": {
+      "card": "redirect-binding",
+      "lang": "TypeScript",
+      "title": "The HTTP-Redirect binding: deflate, base64, URL",
+      "code": [
+        "import { deflateRawSync } from \"node:zlib\";",
+        "",
+        "function samlRedirectUrl(sso: string, authnRequest: string, relayState: string): string {",
+        "  const SAMLRequest = deflateRawSync(authnRequest).toString(\"base64\");",
+        "  return `${sso}?${new URLSearchParams({ SAMLRequest, RelayState: relayState })}`;",
+        "}",
+        "",
+        "samlRedirectUrl(\"https://sso.acme.test/realms/acme/protocol/saml\", authnRequestXml, \"/pages/home\");"
+      ]
+    },
+    "resp": {
+      "card": "assertion",
+      "lang": "XML",
+      "title": "The response: issuer, signature, status",
+      "code": [
+        "<samlp:Response xmlns:samlp=\"urn:oasis:names:tc:SAML:2.0:protocol\" xmlns:saml=\"urn:oasis:names:tc:SAML:2.0:assertion\"",
+        "    ID=\"ID_520601f7-a775-4f24-b398-8bd5acadfe67\" InResponseTo=\"_a1b2c3d4\" Version=\"2.0\"",
+        "    Destination=\"https://wiki.acme.test/saml/acs\" IssueInstant=\"2026-12-15T18:29:15.855Z\">",
+        "  <saml:Issuer>https://sso.acme.test/realms/acme</saml:Issuer>",
+        "  <!-- dsig:Signature, Reference URI=\"#ID_520601f7-a775-4f24-b398-8bd5acadfe67\" -->",
+        "  <samlp:Status><samlp:StatusCode Value=\"urn:oasis:names:tc:SAML:2.0:status:Success\"/></samlp:Status>"
+      ]
+    },
+    "subject": {
+      "card": "assertion",
+      "lang": "XML",
+      "title": "The assertion: who, for whom, until when",
+      "code": [
+        "    <saml:Subject>",
+        "      <saml:NameID Format=\"urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress\">alice@acme.test</saml:NameID>",
+        "      <saml:SubjectConfirmation Method=\"urn:oasis:names:tc:SAML:2.0:cm:bearer\">",
+        "        <saml:SubjectConfirmationData InResponseTo=\"_a1b2c3d4\" NotOnOrAfter=\"2026-12-15T18:34:13.851Z\" Recipient=\"https://wiki.acme.test/saml/acs\"/>",
+        "      </saml:SubjectConfirmation>",
+        "    </saml:Subject>",
+        "    <saml:Conditions NotBefore=\"2026-12-15T18:29:13.851Z\" NotOnOrAfter=\"2026-12-15T18:30:13.851Z\">",
+        "      <saml:AudienceRestriction><saml:Audience>https://wiki.acme.test/saml</saml:Audience></saml:AudienceRestriction>",
+        "    </saml:Conditions>"
+      ]
+    },
+    "search": {
+      "card": "search",
+      "lang": "Shell",
+      "title": "Find a user",
+      "code": [
+        "$ ldapsearch -x -H ldap://ldap.acme.test -D cn=admin,dc=acme,dc=test -W \\",
+        "    -b ou=people,dc=acme,dc=test -LLL '(uid=bob)' cn mail memberOf",
+        "dn: uid=bob,ou=people,dc=acme,dc=test",
+        "cn: Bob Okafor",
+        "mail: bob@acme.test",
+        "memberOf: cn=auditors,ou=groups,dc=acme,dc=test"
+      ]
+    },
+    "bind": {
+      "card": "bind",
+      "lang": "Shell",
+      "title": "A bind is a password check",
+      "code": [
+        "$ ldapwhoami -x -H ldap://ldap.acme.test -D uid=bob,ou=people,dc=acme,dc=test -w hunter22",
+        "dn:uid=bob,ou=people,dc=acme,dc=test",
+        "$ ldapwhoami -x -H ldap://ldap.acme.test -D uid=bob,ou=people,dc=acme,dc=test -w nope",
+        "ldap_bind: Invalid credentials (49)"
+      ]
+    },
+    "escape": {
+      "card": "escape-filter",
+      "lang": "TypeScript",
+      "title": "Escape what users type into filters",
+      "code": [
+        "function escapeFilter(value: string): string {",
+        "  return value.replace(/[\\\\*()\\0]/g, (c) => \"\\\\\" + c.charCodeAt(0).toString(16).padStart(2, \"0\"));",
+        "}",
+        "",
+        "`(uid=${escapeFilter(\"*\")})`;          // (uid=\\2a)",
+        "`(uid=${escapeFilter(\"bob)(uid=*\")})`; // (uid=bob\\29\\28uid=\\2a)"
+      ]
+    },
+    "fed": {
+      "card": "federation",
+      "lang": "JSON",
+      "title": "Keycloak in front of the directory",
+      "code": [
+        "{",
+        "  \"name\": \"corp-ldap\",",
+        "  \"providerId\": \"ldap\",",
+        "  \"providerType\": \"org.keycloak.storage.UserStorageProvider\",",
+        "  \"config\": {",
+        "    \"vendor\": [\"other\"],",
+        "    \"connectionUrl\": [\"ldap://ldap.acme.test\"],",
+        "    \"bindDn\": [\"cn=admin,dc=acme,dc=test\"],",
+        "    \"bindCredential\": [\"adminpw\"],",
+        "    \"usersDn\": [\"ou=people,dc=acme,dc=test\"],",
+        "    \"usernameLDAPAttribute\": [\"uid\"],",
+        "    \"rdnLDAPAttribute\": [\"uid\"],",
+        "    \"uuidLDAPAttribute\": [\"entryUUID\"],",
+        "    \"userObjectClasses\": [\"inetOrgPerson\"],",
+        "    \"editMode\": [\"READ_ONLY\"]",
+        "  }",
+        "}"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "who": "wren",
+      "text": "Hale, we keep talking about the Spire. What's actually running in there?",
+      "chapter": "Keycloak: realms, clients and roles",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "hero",
+          "heading": "Behind the wall",
+          "detail": "Keycloak: realms, clients and roles.",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "In our examples, Keycloak. It's open source, and it runs on a laptop. Download the release, set a temporary admin, and start it in dev mode.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Run it yourself",
+          "detail": "Dev mode: plain HTTP, built-in database.",
+          "snippet": "startdev",
+          "focus": [
+            3
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "augur",
+      "text": "Note. Since Keycloak seventeen, there is no slash auth in my URLs. Old tutorials disagree. Old tutorials get a four oh four."
+    },
+    {
+      "who": "hale",
+      "text": "Each great house is a realm, with its own users, clients and keys. And everything in the console is an API call. Post a realm, get two oh one, Created.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "A realm is a house",
+          "detail": "Everything in the console is an API call.",
+          "snippet": "realm",
+          "focus": [
+            1,
+            6,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Clients are the apps. Web is public: a browser app with no secret, PKCE required, and exactly one redirect URI.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Clients are the apps",
+          "detail": "Public: no secret, PKCE, one exact redirect.",
+          "snippet": "clients",
+          "focus": [
+            3,
+            4,
+            7,
+            9
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Billing worker is confidential, with a secret and a service account, and no browser flow at all. Turn off what a client doesn't use.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Clients are the apps",
+          "detail": "Confidential: a secret, a service account.",
+          "snippet": "clients",
+          "focus": [
+            12,
+            13,
+            15,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "who": "wren",
+      "text": "And roles? Alice was an auditor."
+    },
+    {
+      "who": "hale",
+      "text": "Realm roles land in realm access. Client roles go under resource access, by client. They're in the access token, not the ID token, because roles are for APIs to enforce.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Where roles show up",
+          "detail": "In the access token, for APIs to enforce.",
+          "snippet": "roles",
+          "focus": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "who": "wren",
+      "text": "The old wiki doesn't speak OpenID Connect. It only says SAML.",
+      "chapter": "SAML single sign-on",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "hero",
+          "heading": "SAML 2.0",
+          "detail": "Single sign-on, in XML.",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "SAML is the elder envoy. Same idea, heavier robes. The wiki, the service provider, sends an AuthnRequest: who's asking, and where the answer must go.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "The wiki asks",
+          "detail": "Its entity ID, and where to send the answer.",
+          "snippet": "authn",
+          "focus": [
+            5,
+            7
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Usually as a redirect. The XML is compressed with raw deflate, base64 encoded, and sent as SAMLRequest. RelayState is the wiki's own bookmark, and comes back untouched.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "The redirect binding",
+          "detail": "Deflate, base64, then into the URL.",
+          "snippet": "redirect",
+          "focus": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "who": "augur",
+      "text": "This demo sends the request unsigned. My metadata says I want them signed. In production, sign them."
+    },
+    {
+      "who": "hale",
+      "text": "The answer is a signed Response, posted to the wiki's assertion consumer URL. Before believing a word, check the signature with the Spire's certificate, and that the status is Success.",
+      "chapter": "Checking a SAML response",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "The answer",
+          "detail": "Signature first, then Success.",
+          "snippet": "resp",
+          "focus": [
+            4,
+            5,
+            6
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Then check it answers a request you actually sent, it's addressed to your URL, it names your audience, and the times are current.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Then everything else",
+          "detail": "InResponseTo, Recipient, Audience, times.",
+          "snippet": "subject",
+          "focus": [
+            4,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "who": "wren",
+      "text": "That's a lot of checks for one letter."
+    },
+    {
+      "who": "hale",
+      "text": "And one trap. Keycloak signs the whole Response by default. Check that the signature you verify covers the element you read. Verifying one and reading another is the classic signature wrapping attack.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "The wrapping trap",
+          "detail": "Verify what you read. Read what you verified.",
+          "snippet": "resp",
+          "focus": [
+            5
+          ],
+          "sfx": "buzz"
+        }
+      ]
+    },
+    {
+      "who": "wren",
+      "text": "Where did Alice's name come from in the first place? Somebody typed it in once.",
+      "chapter": "LDAP directories",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "hero",
+          "heading": "The directory",
+          "detail": "Every user, in one tree.",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Usually into the company directory, over LDAP. Every entry has a distinguished name, its path in the tree read from the leaf up. Search under people for uid bob, and ask for his name, mail and groups.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Find a user",
+          "detail": "A DN is a path, read from the leaf up.",
+          "snippet": "search",
+          "focus": [
+            1,
+            2,
+            3,
+            6
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Apps never read password hashes. They find the user's DN, then bind as that DN with the password that was typed. Result forty-nine means it was wrong.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "A bind is a password check",
+          "detail": "49: invalid credentials.",
+          "snippet": "bind",
+          "focus": [
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "who": "augur",
+      "text": "Bind over plain LDAP, and the password crosses the network in clear text. Use ldaps, or StartTLS. I am not asking."
+    },
+    {
+      "who": "hale",
+      "text": "And escape what users type into filters. A username of star matches everyone, and a closing bracket lets them rewrite your filter. That's LDAP injection.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Escape the filter",
+          "detail": "The directory's SQL injection.",
+          "snippet": "escape",
+          "focus": [
+            5,
+            6
+          ],
+          "sfx": "buzz"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Last, put Keycloak in front of the directory. Add an LDAP user federation, and Bob, who exists only in LDAP, can sign in to any OpenID Connect or SAML app.",
+      "chapter": "Keycloak in front of LDAP",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Federate the directory",
+          "detail": "Keycloak looks him up, then binds as him.",
+          "snippet": "fed",
+          "focus": [
+            7,
+            10,
+            11,
+            15
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "wren",
+      "text": "So the directory remembers everyone, the Spire vouches for them, and every app just trusts the Spire.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "diagram",
+          "heading": "Who does what",
+          "detail": "One directory, one Spire, many apps.",
+          "columns": [
+            [
+              "LDAP",
+              "Remembers",
+              "Users, groups, passwords."
+            ],
+            [
+              "Keycloak",
+              "Vouches",
+              "Realms, clients, roles."
+            ],
+            [
+              "Apps",
+              "Trust",
+              "OpenID Connect or SAML."
+            ]
+          ],
+          "sfx": "stamp"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Next, the finale: Kerberos tickets, and signing in without typing anything at all. The lessons are at dunderquest dot com slash learn slash auth.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "outro",
+          "heading": "Next: Kerberos and SPNEGO",
+          "detail": "Like & subscribe for the finale.",
+          "sfx": "goal"
+        }
+      ]
+    }
+  ]
+}
