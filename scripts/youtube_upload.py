@@ -10,6 +10,7 @@ through the YouTube Data API v3, from a terminal: the video, its thumbnail
     mise exec -- python scripts/youtube_upload.py grid-center-a-div --publish-at 2026-12-20T15:00:00Z
     mise exec -- python scripts/youtube_upload.py grid-center-a-div --publish
     mise exec -- python scripts/youtube_upload.py grid-center-a-div --update
+    mise exec -- python scripts/youtube_upload.py auth-sso-explained --captions   # a Video's .srt
 
 Run from the repo root. The name is a game's folder under games/ or a
 Short's under content/shorts/<topic>/.
@@ -69,7 +70,11 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG = Path(os.environ.get("DQ_YOUTUBE_DIR") or Path.home() / ".config" / "dunder-quest")
 CLIENT = CONFIG / "youtube_client.json"
 TOKEN = CONFIG / "youtube_token.json"
-SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube"]
+CAPTION_NAME = "English"
+# youtube.force-ssl is the one captions.insert accepts; a token signed in before December 2026 lacks it.
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube",
+          "https://www.googleapis.com/auth/youtube.force-ssl"]
+CAPTIONS_SCOPE = SCOPES[2]
 CHANNEL = "@dunderquest"
 # UPLOAD_SETTINGS in site/pages/brand/kit.ts: Gaming, English, not made for kids,
 # no altered or synthetic content.
@@ -261,7 +266,8 @@ def credentials():
 
     creds = None
     if TOKEN.exists():
-        creds = Credentials.from_authorized_user_file(str(TOKEN), SCOPES)
+        # The token keeps the scopes it was granted (a refresh may not ask for more).
+        creds = Credentials.from_authorized_user_file(str(TOKEN))
     if creds and creds.valid:
         return creds
     if creds and creds.expired and creds.refresh_token:
@@ -382,6 +388,40 @@ def publicly_visible(vid: str) -> bool:
         return False
 
 
+def set_captions(yt, vid: str, srt: Path) -> str | None:
+    """Upload an .srt as the video's English caption track, replacing our earlier one.
+    Returns why it couldn't, or None."""
+    from googleapiclient.errors import HttpError
+    from googleapiclient.http import MediaFileUpload
+
+    media = MediaFileUpload(str(srt), mimetype="application/octet-stream")
+    try:
+        tracks = yt.captions().list(part="snippet", videoId=vid).execute().get("items", [])
+    except HttpError as e:
+        if e.resp.status == 403 and b"insufficient" in e.content.lower():
+            return (f"The YouTube token can't manage captions: it needs the {CAPTIONS_SCOPE} scope. Sign in "
+                     f"again with it (delete {TOKEN} and run this script, or add it to the gcloud --scopes "
+                     "in docs/decisions/shorts.md and update DQ_YT_TOKEN_JSON), then run --captions.")
+        raise
+    ours = [t for t in tracks if t["snippet"].get("trackKind") == "standard"
+            and t["snippet"].get("language") == LANGUAGE and t["snippet"].get("name") == CAPTION_NAME]
+    if ours:
+        yt.captions().update(part="snippet", body={"id": ours[0]["id"], "snippet": {"isDraft": False}},
+                             media_body=media).execute()
+        print(f"  captions: replaced the {CAPTION_NAME!r} track")
+    else:
+        yt.captions().insert(part="snippet", body={"snippet": {
+            "videoId": vid, "language": LANGUAGE, "name": CAPTION_NAME, "isDraft": False}},
+            media_body=media).execute()
+        print(f"  captions: added the {CAPTION_NAME!r} track")
+    return None
+
+
+def captions_file(form: dict) -> Path:
+    # render.ts writes <name>.srt beside the render, from the same timeline (--stills writes it too).
+    return ROOT / form["master"].replace(".mp4", ".srt")
+
+
 def change_existing(form: dict, args) -> None:
     vid = form["video"]
     yt = youtube()
@@ -435,6 +475,9 @@ def main() -> None:
     ap.add_argument("--publish", action="store_true", help="make the video that's already up public; upload nothing")
     ap.add_argument("--update", action="store_true",
                     help="send the form's title, description, tags and category to the video that's already up")
+    ap.add_argument("--captions", action="store_true",
+                    help="upload a long-form Video's .srt (from render.ts) as the English caption track of the "
+                         "video that's already up, replacing ours if it's there; new uploads get it anyway")
     ap.add_argument("--yes", action="store_true", help="don't ask before changing anything on YouTube")
     args = ap.parse_args()
 
@@ -459,6 +502,24 @@ def main() -> None:
         problems = check_video(form)
         if problems:
             sys.exit("The Video isn't ready:\n  - " + "\n  - ".join(problems))
+    if args.captions:
+        if not long_video:
+            sys.exit("--captions is for long-form Videos (a Short's captions are drawn in the picture).")
+        if not form["video"]:
+            sys.exit(f"{form['name']} has no video ID yet: upload it first (a new upload gets its captions).")
+        srt = captions_file(form)
+        if not srt.is_file():
+            sys.exit(f"Missing {srt} (make it: bun content/videos/render.ts {args.name} --stills)")
+        if args.dry_run:
+            print(f"Would upload {srt.relative_to(ROOT)} as the {CAPTION_NAME!r} captions of {form['video']}")
+            return
+        yt = youtube()
+        if not args.yes and input(f"Upload {srt.name} as the captions of {form['video']}? Type yes: ").strip().lower() != "yes":
+            sys.exit("Nothing changed.")
+        problem = set_captions(yt, form["video"], srt)
+        if problem:
+            sys.exit(problem)
+        return
     if args.publish or args.update:
         if not form["video"]:
             sys.exit(f"{form['name']} has no video ID yet: upload it first.")
@@ -539,6 +600,12 @@ def main() -> None:
         from googleapiclient.http import MediaFileUpload
         print("Setting the thumbnail")
         yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumb), mimetype="image/png")).execute()
+
+    if long_video and captions_file(form).is_file():
+        print("Adding the captions")
+        problem = set_captions(yt, vid, captions_file(form))
+        if problem:
+            print(f"  captions skipped: {problem}")
 
     for title in form["playlists"]:
         add_to_playlist(yt, ensure_playlist(yt, title), vid, title)
