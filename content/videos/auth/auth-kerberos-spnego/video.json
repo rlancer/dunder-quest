@@ -1,0 +1,531 @@
+{
+  "episode": 5,
+  "series": "The Glass Sea",
+  "title": "Kerberos and SPNEGO Explained — Tickets, Keytabs and Negotiate Sign-On",
+  "summary": "How Kerberos signs you in once with a ticket-granting ticket, trades it for service tickets by SPN, lets services sign in with keytabs, and carries it all over HTTP with SPNEGO and curl --negotiate, plus the clock-skew rule.",
+  "level": "advanced",
+  "duration": "3 min",
+  "durationIso": "PT3M6S",
+  "thumbnail": "videos/auth-kerberos-spnego.png",
+  "thumbnailAlt": "At night, a gatekeeper presses a glowing passage token into Wren's hand at the outermost gate of the wall.",
+  "thumb": [
+    "KERBEROS",
+    "& SPNEGO",
+    "tickets · keytabs · Negotiate"
+  ],
+  "url": "dunderquest.com/learn/auth",
+  "fps": 30,
+  "tempo": 1.07,
+  "art": {
+    "start": "content/videos/auth/auth-kerberos-spnego/art/start.jpg",
+    "middle": "content/videos/auth/auth-kerberos-spnego/art/middle.jpg",
+    "finish": "content/videos/auth/auth-kerberos-spnego/art/finish.jpg"
+  },
+  "music": {
+    "file": "games/who/assets/audio/music_foundry.ogg",
+    "gain_db": -25
+  },
+  "sfxFiles": {
+    "stamp": "games/grid/assets/audio/stamp.wav",
+    "card": "games/who/assets/audio/card.wav",
+    "buzz": "games/who/assets/audio/buzz.wav",
+    "goal": "games/who/assets/audio/win.wav"
+  },
+  "sfxGain": {
+    "stamp": -17,
+    "card": -19,
+    "buzz": -21,
+    "goal": -18
+  },
+  "cast": {
+    "wren": {
+      "name": "Wren",
+      "voice": "ZF6FPAbjXT4488VcRRnw"
+    },
+    "hale": {
+      "name": "Sealmaster Hale",
+      "voice": "G17SuINrv2H9FC6nvetn"
+    },
+    "augur": {
+      "name": "The Augur",
+      "voice": "bAq8AI9QURijOtmeFFqT"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "Sign in once: the ticket-granting ticket"
+    },
+    {
+      "at": "0:39",
+      "title": "Service tickets and SPNs"
+    },
+    {
+      "at": "1:14",
+      "title": "Keytabs: how services sign in"
+    },
+    {
+      "at": "1:40",
+      "title": "SPNEGO: Kerberos on the web"
+    },
+    {
+      "at": "2:12",
+      "title": "The server's side, and the clock"
+    }
+  ],
+  "youtube": {
+    "title": "Kerberos and SPNEGO Explained — Tickets, Keytabs and Negotiate Sign-On",
+    "description": "How Kerberos signs you in once with a ticket-granting ticket, trades it for service tickets by SPN, lets services sign in with keytabs, and carries it all over HTTP with SPNEGO and curl --negotiate, plus the clock-skew rule.\n\nThe Glass Sea • Enterprise auth and SSO course, episode 5 of 5, the finale. Wren, Sealmaster Hale and the Augur pass every inner gate with passage tokens. Every command and exchange on screen is a lesson card checked against a real MIT Kerberos KDC and curl --negotiate.\n\nChapters\n0:00 Sign in once: the ticket-granting ticket\n0:39 Service tickets and SPNs\n1:14 Keytabs: how services sign in\n1:40 SPNEGO: Kerberos on the web\n2:12 The server's side, and the clock\n\nRead the lessons and take the quick checks for free at https://dunderquest.com/learn/auth/\n\nLike and subscribe for more Dunder Quest coding lessons! #Kerberos #SPNEGO #SSO",
+    "tags": [
+      "kerberos",
+      "kerberos explained",
+      "spnego",
+      "negotiate authentication",
+      "keytab",
+      "ticket granting ticket",
+      "kinit",
+      "service principal name",
+      "curl negotiate",
+      "single sign-on",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Enterprise Auth and SSO",
+      "Lessons"
+    ],
+    "video": "_g935XvEakA",
+    "published": "2026-12-15"
+  },
+  "snippets": {
+    "kinit": {
+      "card": "kinit",
+      "lang": "Shell",
+      "title": "Sign in once: get a ticket-granting ticket",
+      "code": [
+        "$ kinit alice",
+        "Password for alice@ACME.TEST:",
+        "$ klist",
+        "Ticket cache: FILE:/tmp/krb5cc_1000",
+        "Default principal: alice@ACME.TEST",
+        "",
+        "Valid starting     Expires            Service principal",
+        "12/15/26 18:26:30  12/16/26 18:26:30  krbtgt/ACME.TEST@ACME.TEST"
+      ]
+    },
+    "kvno": {
+      "card": "kvno",
+      "lang": "Shell",
+      "title": "Trade it for a service ticket",
+      "code": [
+        "$ kvno HTTP/intranet.acme.test",
+        "HTTP/intranet.acme.test@ACME.TEST: kvno = 2",
+        "$ klist",
+        "Ticket cache: FILE:/tmp/krb5cc_1000",
+        "Default principal: alice@ACME.TEST",
+        "",
+        "Valid starting     Expires            Service principal",
+        "12/15/26 18:26:30  12/16/26 18:26:30  krbtgt/ACME.TEST@ACME.TEST",
+        "12/15/26 18:26:30  12/16/26 18:26:30  HTTP/intranet.acme.test@ACME.TEST"
+      ]
+    },
+    "keytab": {
+      "card": "keytab",
+      "lang": "Shell",
+      "title": "Services sign in with a keytab",
+      "code": [
+        "$ kadmin.local -q \"addprinc -randkey HTTP/intranet.acme.test\"",
+        "$ kadmin.local -q \"ktadd -k http.keytab HTTP/intranet.acme.test\"",
+        "$ klist -k http.keytab",
+        "Keytab name: FILE:http.keytab",
+        "KVNO Principal",
+        "---- --------------------------------------------------------------------------",
+        "   2 HTTP/intranet.acme.test@ACME.TEST",
+        "   2 HTTP/intranet.acme.test@ACME.TEST"
+      ]
+    },
+    "neg": {
+      "card": "negotiate",
+      "lang": "HTTP",
+      "title": "The Negotiate exchange",
+      "code": [
+        "GET / HTTP/1.1",
+        "Host: intranet.acme.test",
+        "",
+        "HTTP/1.1 401 Unauthorized",
+        "WWW-Authenticate: Negotiate",
+        "",
+        "GET / HTTP/1.1",
+        "Host: intranet.acme.test",
+        "Authorization: Negotiate YIIC7AYGKwYBBQUCoIIC4DCCAtygDTALBgkqhkiG9xIBAgKiggLJBIICxWCCAsEG...",
+        "",
+        "HTTP/1.1 200 OK",
+        "WWW-Authenticate: Negotiate oYG3MIG0oAMKAQChCwYJKoZIhvcSAQICooGfBIGcYIGZBgkqhkiG9xIBAgICAG+B..."
+      ]
+    },
+    "curl": {
+      "card": "curl",
+      "lang": "Shell",
+      "title": "Try it with curl",
+      "code": [
+        "$ kinit alice",
+        "Password for alice@ACME.TEST:",
+        "$ curl --negotiate -u : https://intranet.acme.test/",
+        "hello alice@ACME.TEST"
+      ]
+    },
+    "accept": {
+      "card": "accept",
+      "lang": "Python",
+      "title": "The server's side",
+      "code": [
+        "import base64, gssapi",
+        "",
+        "def who_is(authorization: str) -> str:",
+        "    token = base64.b64decode(authorization.removeprefix(\"Negotiate \"))",
+        "    server = gssapi.Credentials(usage=\"accept\")  # keys from the keytab in KRB5_KTNAME",
+        "    ctx = gssapi.SecurityContext(creds=server, usage=\"accept\")",
+        "    ctx.step(token)",
+        "    if not ctx.complete:  # raises the step's GSSError, if it failed",
+        "        raise PermissionError(\"Negotiate needs another round\")",
+        "    return str(ctx.initiator_name)  # \"alice@ACME.TEST\""
+      ]
+    },
+    "skew": {
+      "card": "clock-skew",
+      "lang": "Shell",
+      "title": "Clocks must agree within five minutes",
+      "code": [
+        "# the server's clock is 6 minutes fast",
+        "Minor (2529638949): Clock skew too great",
+        "# the server's clock is 6 minutes slow",
+        "Minor (2529638945): Ticket not yet valid"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "who": "wren",
+      "text": "Hale, the old hands inside the wall never type a password. They sign in once at dawn, and every door just opens. How?",
+      "chapter": "Sign in once: the ticket-granting ticket",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "hero",
+          "heading": "No passwords at the door",
+          "detail": "Kerberos: tickets instead.",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Kerberos. It's decades old, and it's what Active Directory uses to sign people in on company networks. At the outer gate sits the key distribution center, the KDC."
+    },
+    {
+      "who": "hale",
+      "text": "Everyone is a principal: a name, at a realm. Alice runs kinit and proves her password to the KDC, once. What she gets back is a ticket-granting ticket.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Sign in once",
+          "detail": "kinit: one password, one TGT.",
+          "snippet": "kinit",
+          "focus": [
+            1,
+            2
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Look at what it's for: krbtgt. A ticket for the KDC itself. Here it lasts twenty-four hours, MIT Kerberos's default.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Sign in once",
+          "detail": "A ticket for the KDC itself.",
+          "snippet": "kinit",
+          "focus": [
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "who": "wren",
+      "text": "So it's a passage token, stamped at the outer gate. It doesn't open any inner door by itself.",
+      "chapter": "Service tickets and SPNs",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "hero",
+          "heading": "A ticket for each door",
+          "detail": "Trade the TGT for a service ticket.",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Exactly. To use a service, Alice shows her TGT to the KDC and trades it for a service ticket, encrypted with that service's own key.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Trade it for a service ticket",
+          "detail": "TGT in, service ticket out.",
+          "snippet": "kvno",
+          "focus": [
+            1,
+            9
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "The door's name is its service principal name: the service type, then the host. HTTP slash intranet dot acme dot test.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Trade it for a service ticket",
+          "detail": "HTTP/host: the service principal name.",
+          "snippet": "kvno",
+          "focus": [
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "who": "augur",
+      "text": "Caution. Visit that server by its IP address, and there is no such name. No ticket. Windows quietly falls back to NTLM, or your browser asks for a password."
+    },
+    {
+      "who": "wren",
+      "text": "And the door itself? A web server can't type a password at dawn.",
+      "chapter": "Keytabs: how services sign in"
+    },
+    {
+      "who": "hale",
+      "text": "So its keys live in a file, a keytab. Make the service principal with a random key, and export its keys. One per encryption type.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Services use a keytab",
+          "detail": "Its keys, in a file.",
+          "snippet": "keytab",
+          "focus": [
+            1,
+            2,
+            7,
+            8
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "With the keytab, the service decrypts the tickets that clients bring, and never has to ask the KDC at all.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Services use a keytab",
+          "detail": "Treat it like a password file. It is one.",
+          "snippet": "keytab",
+          "focus": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "who": "augur",
+      "text": "Running ktadd again makes new keys. Every older copy of the keytab stops working at once. Ask me how I know."
+    },
+    {
+      "who": "wren",
+      "text": "And on the web? My browser doesn't speak Kerberos. Does it?",
+      "chapter": "SPNEGO: Kerberos on the web",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "The Negotiate exchange",
+          "detail": "401, then a ticket, then 200.",
+          "snippet": "neg",
+          "focus": [
+            4,
+            5
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "It does, through SPNEGO. The server challenges with a bare Negotiate. The browser gets a service ticket for the host, wraps it up, and sends it, base64 encoded.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "The Negotiate exchange",
+          "detail": "401, then a ticket, then 200.",
+          "snippet": "neg",
+          "focus": [
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Then the server answers two hundred, with a token of its own, so the browser knows it's talking to the real server.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "The Negotiate exchange",
+          "detail": "Both sides prove who they are.",
+          "snippet": "neg",
+          "focus": [
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Try it with curl. Kinit, then curl with negotiate, and a user of just a colon, so it takes the name from the ticket cache. The server says hello, alice.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Try it with curl",
+          "detail": "No password typed at the door.",
+          "snippet": "curl",
+          "focus": [
+            3,
+            4
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "On the server, the keytab decrypts the ticket, and the security context says who the client is. No password, and no call to the KDC.",
+      "chapter": "The server's side, and the clock",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "The server's side",
+          "detail": "The ticket is proof enough.",
+          "snippet": "accept",
+          "focus": [
+            6,
+            7,
+            10
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "augur",
+      "text": "Read complete before you read the name. When I refuse a ticket, the error arrives late. Skip the check, and it arrives as a baffling attribute error."
+    },
+    {
+      "who": "hale",
+      "text": "And keep the clocks honest. Kerberos stamps every request with the time, and refuses one more than five minutes off, so a recorded request can't be replayed.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Clocks must agree",
+          "detail": "More than five minutes off: refused.",
+          "snippet": "skew",
+          "focus": [
+            2,
+            4
+          ],
+          "sfx": "buzz"
+        }
+      ]
+    },
+    {
+      "who": "wren",
+      "text": "So when sign-on breaks for one server and not the others, I check its clock first."
+    },
+    {
+      "who": "wren",
+      "text": "Five episodes. Who I am, what I may do, sealed writs, a messenger who proves he asked, real seals, the house archive, and passage tokens.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "diagram",
+          "heading": "The Glass Sea, in one board",
+          "detail": "Every way through the wall.",
+          "columns": [
+            [
+              "The web",
+              "OAuth and OIDC",
+              "Codes, PKCE, JWTs, checked seals."
+            ],
+            [
+              "Old apps",
+              "SAML and LDAP",
+              "Signed letters, one directory."
+            ],
+            [
+              "Inside",
+              "Kerberos",
+              "Tickets, keytabs, Negotiate."
+            ]
+          ],
+          "sfx": "stamp"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "And every request and token we showed you ran against real servers. The lessons and quick checks are at dunderquest dot com slash learn slash auth.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "outro",
+          "heading": "The whole course is free",
+          "detail": "12 lessons with real, checked examples.",
+          "sfx": "goal"
+        }
+      ]
+    }
+  ]
+}
