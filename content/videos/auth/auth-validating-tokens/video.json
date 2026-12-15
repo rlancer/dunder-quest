@@ -1,0 +1,526 @@
+{
+  "episode": 3,
+  "series": "The Glass Sea",
+  "title": "How to Validate a JWT — Signatures, JWKS, Audiences and Client Credentials",
+  "summary": "Validate an access token properly with Web Crypto (the realm's JWKS, a pinned algorithm, then issuer, audience and expiry), and let services sign in with client credentials, an audience mapper and token introspection in Keycloak.",
+  "level": "intermediate",
+  "duration": "3 min",
+  "durationIso": "PT3M6S",
+  "thumbnail": "videos/auth-validating-tokens.png",
+  "thumbnailAlt": "Wren holds a sealed writ up to a glowing seal pattern in a stone vault while Sealmaster Hale points at it.",
+  "thumb": [
+    "VALIDATE",
+    "A JWT",
+    "keys · claims · services"
+  ],
+  "url": "dunderquest.com/learn/auth",
+  "fps": 30,
+  "tempo": 1.07,
+  "art": {
+    "start": "content/videos/auth/auth-validating-tokens/art/start.jpg",
+    "middle": "content/videos/auth/auth-validating-tokens/art/middle.jpg",
+    "finish": "content/videos/auth/auth-validating-tokens/art/finish.jpg"
+  },
+  "music": {
+    "file": "games/who/assets/audio/music_foundry.ogg",
+    "gain_db": -25
+  },
+  "sfxFiles": {
+    "stamp": "games/grid/assets/audio/stamp.wav",
+    "card": "games/who/assets/audio/card.wav",
+    "buzz": "games/who/assets/audio/buzz.wav",
+    "goal": "games/who/assets/audio/win.wav"
+  },
+  "sfxGain": {
+    "stamp": -17,
+    "card": -19,
+    "buzz": -21,
+    "goal": -18
+  },
+  "cast": {
+    "wren": {
+      "name": "Wren",
+      "voice": "ZF6FPAbjXT4488VcRRnw"
+    },
+    "hale": {
+      "name": "Sealmaster Hale",
+      "voice": "G17SuINrv2H9FC6nvetn"
+    },
+    "augur": {
+      "name": "The Augur",
+      "voice": "bAq8AI9QURijOtmeFFqT"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "The realm's public keys"
+    },
+    {
+      "at": "0:31",
+      "title": "Checking the signature"
+    },
+    {
+      "at": "0:59",
+      "title": "Checking the claims"
+    },
+    {
+      "at": "1:32",
+      "title": "Service accounts and client credentials"
+    },
+    {
+      "at": "2:04",
+      "title": "Audiences and introspection"
+    }
+  ],
+  "youtube": {
+    "title": "How to Validate a JWT — Signatures, JWKS, Audiences and Client Credentials",
+    "description": "Validate an access token properly with Web Crypto (the realm's JWKS, a pinned algorithm, then issuer, audience and expiry), and let services sign in with client credentials, an audience mapper and token introspection in Keycloak.\n\nThe Glass Sea • Enterprise auth and SSO course, episode 3 of 5. Wren, Sealmaster Hale and the Augur learn to tell a real house seal from a forged one. Every request, token and line of code on screen is a lesson card checked against a real Keycloak 26.8.3 server.\n\nChapters\n0:00 The realm's public keys\n0:31 Checking the signature\n0:59 Checking the claims\n1:32 Service accounts and client credentials\n2:04 Audiences and introspection\n\nRead the lessons and take the quick checks for free at https://dunderquest.com/learn/auth/\n\nLike and subscribe for more Dunder Quest coding lessons! #JWT #OAuth #Keycloak",
+    "tags": [
+      "validate jwt",
+      "jwt validation",
+      "jwks",
+      "jwt signature",
+      "client credentials",
+      "oauth client credentials",
+      "token introspection",
+      "jwt audience",
+      "keycloak",
+      "web crypto",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Enterprise Auth and SSO",
+      "Lessons"
+    ],
+    "video": "GgkNygs9V2E",
+    "published": "2026-12-15"
+  },
+  "snippets": {
+    "jwks": {
+      "card": "jwks",
+      "lang": "JSON",
+      "title": "The realm's public keys",
+      "code": [
+        "{",
+        "  \"keys\": [",
+        "    { \"kid\": \"17W3dVIFEHQ-ny5Le1Hd1QpxIYbKyK7wfUL1u0E5gtE\", \"kty\": \"RSA\", \"alg\": \"RS256\", \"use\": \"sig\", \"n\": \"tQ486gNP9tRz...\", \"e\": \"AQAB\" },",
+        "    { \"kid\": \"XdtwFBwnZeR7fTSQX1aaP3KJjm1HdAnz6OMtd2HGb2E\", \"kty\": \"RSA\", \"alg\": \"RSA-OAEP\", \"use\": \"enc\", \"n\": \"j1NJVRH6TqkS...\", \"e\": \"AQAB\" }",
+        "  ]",
+        "}"
+      ]
+    },
+    "verify": {
+      "card": "verify-signature",
+      "lang": "TypeScript",
+      "title": "Check the signature with Web Crypto",
+      "code": [
+        "const ALLOWED = [\"RS256\"];",
+        "",
+        "async function verifySignature(token: string, jwks: { keys: any[] }) {",
+        "  const [h, p, s] = token.split(\".\");",
+        "  const { header, payload } = decodeJwt(token);",
+        "  if (!ALLOWED.includes(header.alg)) throw new Error(`alg ${header.alg} not allowed`);",
+        "  const jwk = jwks.keys.find((k) => k.kid === header.kid && k.use === \"sig\");",
+        "  if (!jwk) throw new Error(\"unknown kid\");",
+        "  const key = await crypto.subtle.importKey(\"jwk\", jwk, { name: \"RSASSA-PKCS1-v1_5\", hash: \"SHA-256\" }, false, [\"verify\"]);",
+        "  const signed = new TextEncoder().encode(`${h}.${p}`);",
+        "  if (!(await crypto.subtle.verify(\"RSASSA-PKCS1-v1_5\", key, base64urlBytes(s), signed))) throw new Error(\"bad signature\");",
+        "  return payload;",
+        "}"
+      ]
+    },
+    "claims": {
+      "card": "check-claims",
+      "lang": "TypeScript",
+      "title": "Then check what it claims",
+      "code": [
+        "function checkClaims(claims: any, expect: { iss: string; aud: string }, now = Date.now() / 1000, leeway = 60) {",
+        "  if (claims.iss !== expect.iss) throw new Error(\"wrong issuer\");",
+        "  const aud = Array.isArray(claims.aud) ? claims.aud : [claims.aud];",
+        "  if (!aud.includes(expect.aud)) throw new Error(\"not for this audience\");",
+        "  if (typeof claims.exp !== \"number\" || now > claims.exp + leeway) throw new Error(\"expired\");",
+        "  if (typeof claims.nbf === \"number\" && now + leeway < claims.nbf) throw new Error(\"not yet valid\");",
+        "  return claims;",
+        "}"
+      ]
+    },
+    "cc": {
+      "card": "client-credentials",
+      "lang": "HTTP",
+      "title": "A service asks for its own token",
+      "code": [
+        "POST /realms/acme/protocol/openid-connect/token HTTP/1.1",
+        "Host: sso.acme.test",
+        "Authorization: Basic YmlsbGluZy13b3JrZXI6czNjcmV0",
+        "Content-Type: application/x-www-form-urlencoded",
+        "",
+        "grant_type=client_credentials",
+        "",
+        "HTTP/1.1 200 OK",
+        "Content-Type: application/json",
+        "",
+        "{\"access_token\":\"eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6...\",\"expires_in\":300,\"refresh_expires_in\":0,\"token_type\":\"Bearer\",\"not-before-policy\":0,\"scope\":\"email profile\"}"
+      ]
+    },
+    "mapper": {
+      "card": "audience-mapper",
+      "lang": "JSON",
+      "title": "Put the API in the token's audience",
+      "code": [
+        "{",
+        "  \"name\": \"invoices-api audience\",",
+        "  \"protocol\": \"openid-connect\",",
+        "  \"protocolMapper\": \"oidc-audience-mapper\",",
+        "  \"config\": {",
+        "    \"included.client.audience\": \"invoices-api\",",
+        "    \"access.token.claim\": \"true\",",
+        "    \"id.token.claim\": \"false\",",
+        "    \"introspection.token.claim\": \"true\"",
+        "  }",
+        "}"
+      ]
+    },
+    "intro": {
+      "card": "introspection",
+      "lang": "HTTP",
+      "title": "Introspection: ask the server if a token is live",
+      "code": [
+        "POST /realms/acme/protocol/openid-connect/token/introspect HTTP/1.1",
+        "Host: sso.acme.test",
+        "Authorization: Basic aW52b2ljZXMtYXBpOmludjBpY2Vz",
+        "Content-Type: application/x-www-form-urlencoded",
+        "",
+        "token=eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6...",
+        "",
+        "HTTP/1.1 200 OK",
+        "Content-Type: application/json",
+        "",
+        "{\"exp\":1797360060,\"iat\":1797359760,\"iss\":\"https://sso.acme.test/realms/acme\",\"aud\":[\"invoices-api\",\"account\"],\"azp\":\"billing-worker\",\"preferred_username\":\"service-account-billing-worker\",\"client_id\":\"billing-worker\",\"token_type\":\"Bearer\",\"active\":true}"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "who": "wren",
+      "text": "Hale, two episodes ago I forged a writ that said admin, and it decoded perfectly. So how does the guard tell a real seal from mine?",
+      "chapter": "The realm's public keys",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "hero",
+          "heading": "Is the seal real?",
+          "detail": "Validating a JWT, properly.",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "He compares it against the house's public seal patterns. Every realm publishes its keys at the jwks URI from the discovery document. A new Keycloak realm has two: one for signing, one for encryption.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "The realm's public keys",
+          "detail": "Published for anyone to check against.",
+          "snippet": "jwks",
+          "focus": [
+            3,
+            4
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Pick the key by its kid, and by use sig. Trying every key until one works is slower, and accepts tokens signed with keys meant for something else.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "The realm's public keys",
+          "detail": "Choose by kid, and by use: sig.",
+          "snippet": "jwks",
+          "focus": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Now the check itself. First, the algorithm comes from your allow list. Never from the token. The header was written by whoever made the token.",
+      "chapter": "Checking the signature",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Check the signature",
+          "detail": "Your allow-list, not the token's header.",
+          "snippet": "verify",
+          "focus": [
+            1,
+            6
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "augur",
+      "text": "Recall the forged writ. Its header said alg none. It would like to be trusted on its own say-so. It will not be."
+    },
+    {
+      "who": "hale",
+      "text": "Then find the key by kid and use, import it with Web Crypto, and verify the signature over the first two parts exactly as they were sent, dots included.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Check the signature",
+          "detail": "Over the exact bytes that were signed.",
+          "snippet": "verify",
+          "focus": [
+            7,
+            9,
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "who": "wren",
+      "text": "And if the seal is real, I'm in?"
+    },
+    {
+      "who": "hale",
+      "text": "Not yet. A real seal on the wrong writ is still the wrong writ. Only now are the claims worth reading. The issuer must be exactly your realm.",
+      "chapter": "Checking the claims",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Then check the claims",
+          "detail": "Issuer, audience, expiry.",
+          "snippet": "claims",
+          "focus": [
+            2
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "The audience must include you. It can be a string or an array. And it must not have expired. A minute of leeway absorbs clocks that disagree.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Then check the claims",
+          "detail": "Issuer, audience, expiry.",
+          "snippet": "claims",
+          "focus": [
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "who": "wren",
+      "text": "Wait. The access token from episode one had audience account. That's not my API."
+    },
+    {
+      "who": "hale",
+      "text": "Good eye. That's Keycloak's own account console. The fix is to configure the audience, not to skip the check. We'll do that in a moment."
+    },
+    {
+      "who": "wren",
+      "text": "What about a service with no person at all? The billing worker runs at midnight. Nobody's there to sign in.",
+      "chapter": "Service accounts and client credentials",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "hero",
+          "heading": "No one at the gate",
+          "detail": "A service signs in as itself.",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Then it uses the client credentials grant. It sends its own client ID and secret, in a Basic header. No browser, no code, no user.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Client credentials",
+          "detail": "The client is the one signing in.",
+          "snippet": "cc",
+          "focus": [
+            3,
+            6
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "And notice: no refresh token. The client already holds its credentials, so it simply asks again when the token runs out.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Client credentials",
+          "detail": "No refresh token: just ask again.",
+          "snippet": "cc",
+          "focus": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "who": "augur",
+      "text": "Only a client that lives on a server may keep a secret. A secret shipped inside a browser app is not a secret. It is a public announcement."
+    },
+    {
+      "who": "hale",
+      "text": "Now, audiences. Keycloak doesn't know which API a token is for unless you tell it. Add an audience mapper to the client, and invoices API lands in the token's aud.",
+      "chapter": "Audiences and introspection",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Name the audience",
+          "detail": "Now the API can find itself in aud.",
+          "snippet": "mapper",
+          "focus": [
+            4,
+            6
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Signatures can't catch one thing: a token that was revoked before it expired. For that, the API can ask the Spire directly. That's introspection.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Introspection",
+          "detail": "Ask the Spire: is this token still live?",
+          "snippet": "intro",
+          "focus": [
+            1,
+            3,
+            6
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "The API signs in as itself, posts the token, and gets back active true, along with the claims.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Introspection",
+          "detail": "Ask the Spire: is this token still live?",
+          "snippet": "intro",
+          "focus": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "who": "augur",
+      "text": "Warning. If the asking client is not in the token's audience, I answer active false. Even for a valid, unexpired token. Check the audience before you check on me.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Introspection",
+          "detail": "Not in aud? Keycloak says active: false.",
+          "snippet": "intro",
+          "focus": [
+            11
+          ],
+          "sfx": "buzz"
+        }
+      ]
+    },
+    {
+      "who": "wren",
+      "text": "So: the right key, my algorithm, the exact bytes. Then issuer, audience, expiry. And ask the Spire when it really matters.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "diagram",
+          "heading": "Validating a token",
+          "detail": "In this order, every time.",
+          "columns": [
+            [
+              "1. Signature",
+              "The right key",
+              "kid, use sig, your alg."
+            ],
+            [
+              "2. Claims",
+              "Meant for you?",
+              "iss, aud, exp."
+            ],
+            [
+              "3. Still live?",
+              "Ask the Spire",
+              "Introspection catches revoked tokens."
+            ]
+          ],
+          "sfx": "stamp"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Next time, we go behind the wall: Keycloak's realms, SAML, and the old directory everyone still uses. The lessons are at dunderquest dot com slash learn slash auth.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "outro",
+          "heading": "Next: Keycloak, SAML and LDAP",
+          "detail": "Like & subscribe for episode four.",
+          "sfx": "goal"
+        }
+      ]
+    }
+  ]
+}
