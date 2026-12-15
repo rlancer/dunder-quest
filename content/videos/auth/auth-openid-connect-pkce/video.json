@@ -1,0 +1,564 @@
+{
+  "episode": 2,
+  "series": "The Glass Sea",
+  "title": "OpenID Connect and PKCE Explained — ID Tokens, Nonce, State and the Code Verifier",
+  "summary": "What OpenID Connect adds to OAuth 2.0 (discovery, the ID token, UserInfo), and how PKCE, state, nonce and the issuer check stop a stolen or swapped sign-in, all with Keycloak.",
+  "level": "intermediate",
+  "duration": "3 min",
+  "durationIso": "PT3M8S",
+  "thumbnail": "videos/auth-openid-connect-pkce.png",
+  "thumbnailAlt": "Wren and Sealmaster Hale look up at the Augur, a tall black machine with a ring of violet light, inside the Spire.",
+  "thumb": [
+    "OPENID",
+    "CONNECT + PKCE",
+    "ID tokens · nonce · state"
+  ],
+  "url": "dunderquest.com/learn/auth",
+  "fps": 30,
+  "tempo": 1.07,
+  "art": {
+    "start": "content/videos/auth/auth-openid-connect-pkce/art/start.jpg",
+    "middle": "content/videos/auth/auth-openid-connect-pkce/art/middle.jpg",
+    "finish": "content/videos/auth/auth-openid-connect-pkce/art/finish.jpg"
+  },
+  "music": {
+    "file": "games/who/assets/audio/music_foundry.ogg",
+    "gain_db": -25
+  },
+  "sfxFiles": {
+    "stamp": "games/grid/assets/audio/stamp.wav",
+    "card": "games/who/assets/audio/card.wav",
+    "buzz": "games/who/assets/audio/buzz.wav",
+    "goal": "games/who/assets/audio/win.wav"
+  },
+  "sfxGain": {
+    "stamp": -17,
+    "card": -19,
+    "buzz": -21,
+    "goal": -18
+  },
+  "cast": {
+    "wren": {
+      "name": "Wren",
+      "voice": "ZF6FPAbjXT4488VcRRnw"
+    },
+    "hale": {
+      "name": "Sealmaster Hale",
+      "voice": "G17SuINrv2H9FC6nvetn"
+    },
+    "augur": {
+      "name": "The Augur",
+      "voice": "bAq8AI9QURijOtmeFFqT"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "OpenID Connect on top of OAuth"
+    },
+    {
+      "at": "0:45",
+      "title": "The ID token and UserInfo"
+    },
+    {
+      "at": "1:28",
+      "title": "PKCE: prove you're the one who asked"
+    },
+    {
+      "at": "2:22",
+      "title": "State and the issuer check"
+    }
+  ],
+  "youtube": {
+    "title": "OpenID Connect and PKCE Explained — ID Tokens, Nonce, State and the Code Verifier",
+    "description": "What OpenID Connect adds to OAuth 2.0 (discovery, the ID token, UserInfo), and how PKCE, state, nonce and the issuer check stop a stolen or swapped sign-in, all with Keycloak.\n\nThe Glass Sea • Enterprise auth and SSO course, episode 2 of 5. Wren, Sealmaster Hale and the Augur follow a messenger who has to prove they're the one who asked. Every request and token on screen is a lesson card checked against a real Keycloak 26.8.3 server.\n\nChapters\n0:00 OpenID Connect on top of OAuth\n0:45 The ID token and UserInfo\n1:28 PKCE: prove you're the one who asked\n2:22 State and the issuer check\n\nRead the lessons and take the quick checks for free at https://dunderquest.com/learn/auth/\n\nLike and subscribe for more Dunder Quest coding lessons! #OpenIDConnect #OAuth #PKCE",
+    "tags": [
+      "openid connect",
+      "oidc explained",
+      "pkce",
+      "pkce explained",
+      "oauth 2.0",
+      "id token",
+      "nonce",
+      "oauth state parameter",
+      "keycloak",
+      "sso",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Enterprise Auth and SSO",
+      "Lessons"
+    ],
+    "video": "6eJx5CnDhaY",
+    "published": "2026-12-15"
+  },
+  "snippets": {
+    "discovery": {
+      "card": "discovery",
+      "lang": "JSON",
+      "title": "Discovery: one URL tells an app everything",
+      "code": [
+        "{",
+        "  \"issuer\": \"https://sso.acme.test/realms/acme\",",
+        "  \"authorization_endpoint\": \"https://sso.acme.test/realms/acme/protocol/openid-connect/auth\",",
+        "  \"token_endpoint\": \"https://sso.acme.test/realms/acme/protocol/openid-connect/token\",",
+        "  \"userinfo_endpoint\": \"https://sso.acme.test/realms/acme/protocol/openid-connect/userinfo\",",
+        "  \"jwks_uri\": \"https://sso.acme.test/realms/acme/protocol/openid-connect/certs\",",
+        "  \"end_session_endpoint\": \"https://sso.acme.test/realms/acme/protocol/openid-connect/logout\",",
+        "  \"introspection_endpoint\": \"https://sso.acme.test/realms/acme/protocol/openid-connect/token/introspect\",",
+        "  \"code_challenge_methods_supported\": [\"plain\", \"S256\"]",
+        "}"
+      ]
+    },
+    "idtoken": {
+      "card": "id-token",
+      "lang": "JSON",
+      "title": "The ID token: who signed in, for whom",
+      "code": [
+        "{",
+        "  \"exp\": 1797360019,",
+        "  \"iat\": 1797359719,",
+        "  \"auth_time\": 1797359719,",
+        "  \"iss\": \"https://sso.acme.test/realms/acme\",",
+        "  \"aud\": \"web\",",
+        "  \"sub\": \"0116c17f-65da-40c5-bc2c-496aa3ad4559\",",
+        "  \"typ\": \"ID\",",
+        "  \"azp\": \"web\",",
+        "  \"nonce\": \"n-0S6_WzA2Mj\",",
+        "  \"at_hash\": \"rKdBW3dCsc-WAnfolmYEEw\",",
+        "  \"name\": \"Alice Ng\",",
+        "  \"preferred_username\": \"alice\",",
+        "  \"email\": \"alice@acme.test\"",
+        "}"
+      ]
+    },
+    "userinfo": {
+      "card": "userinfo",
+      "lang": "HTTP",
+      "title": "UserInfo: ask with the access token",
+      "code": [
+        "GET /realms/acme/protocol/openid-connect/userinfo HTTP/1.1",
+        "Host: sso.acme.test",
+        "Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6...",
+        "",
+        "HTTP/1.1 200 OK",
+        "Content-Type: application/json",
+        "",
+        "{\"sub\":\"0116c17f-65da-40c5-bc2c-496aa3ad4559\",\"email_verified\":true,\"name\":\"Alice Ng\",\"preferred_username\":\"alice\",\"given_name\":\"Alice\",\"family_name\":\"Ng\",\"email\":\"alice@acme.test\"}"
+      ]
+    },
+    "pkce": {
+      "card": "make-pkce",
+      "lang": "TypeScript",
+      "title": "Make a verifier and its challenge",
+      "code": [
+        "const base64url = (bytes: Uint8Array) =>",
+        "  btoa(String.fromCharCode(...bytes)).replace(/\\+/g, \"-\").replace(/\\//g, \"_\").replace(/=+$/, \"\");",
+        "",
+        "async function pkceChallenge(verifier: string): Promise<string> {",
+        "  const digest = await crypto.subtle.digest(\"SHA-256\", new TextEncoder().encode(verifier));",
+        "  return base64url(new Uint8Array(digest));",
+        "}",
+        "",
+        "const verifier = base64url(crypto.getRandomValues(new Uint8Array(32)));",
+        "const challenge = await pkceChallenge(verifier);"
+      ]
+    },
+    "vector": {
+      "card": "rfc-vector",
+      "lang": "Shell",
+      "title": "Check it against the RFC's own example",
+      "code": [
+        "$ printf %s dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk | openssl dgst -sha256 -binary | basenc --base64url | tr -d =",
+        "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
+      ]
+    },
+    "refused": {
+      "card": "pkce-refused",
+      "lang": "HTTP",
+      "title": "No verifier, no tokens",
+      "code": [
+        "POST /realms/acme/protocol/openid-connect/token HTTP/1.1",
+        "Host: sso.acme.test",
+        "Content-Type: application/x-www-form-urlencoded",
+        "",
+        "grant_type=authorization_code&code=8ec4d6ff-b8a3-cd93-7962-38abc1249456.0lGq0MLfvNOXFUQzJIxjSZ-b.8bdb0611-6be4-44b9-808e-fa7785f0fbb9&redirect_uri=https%3A%2F%2Fapp.acme.test%2Fcallback&client_id=web",
+        "",
+        "HTTP/1.1 400 Bad Request",
+        "Content-Type: application/json",
+        "",
+        "{\"error\":\"invalid_grant\",\"error_description\":\"PKCE code verifier not specified\"}"
+      ]
+    },
+    "callback": {
+      "card": "check-callback",
+      "lang": "TypeScript",
+      "title": "Check state (and iss) on the way back",
+      "code": [
+        "function checkCallback(url: URL, saved: { state: string; issuer: string }): string {",
+        "  const error = url.searchParams.get(\"error\");",
+        "  if (error) throw new Error(`sign-in failed: ${error}`);",
+        "  if (url.searchParams.get(\"state\") !== saved.state) throw new Error(\"state mismatch\");",
+        "  if (url.searchParams.get(\"iss\") !== saved.issuer) throw new Error(\"wrong issuer\");",
+        "  return url.searchParams.get(\"code\")!;",
+        "}"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "who": "wren",
+      "text": "Hale, last time the Spire gave us an ID token, just because we asked for openid. Isn't OAuth enough to sign people in?",
+      "chapter": "OpenID Connect on top of OAuth",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "hero",
+          "heading": "OpenID Connect",
+          "detail": "Sign-in, on top of OAuth.",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "OAuth on its own is about access: handing an app a token so it can call an API. It never says who the person is. OpenID Connect adds that. The openid scope, an ID token, and a UserInfo endpoint."
+    },
+    {
+      "who": "hale",
+      "text": "And one well-known document tells an app everything else. Fetch the realm's discovery document, and you get the issuer, every endpoint, and where the public keys live.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Discovery",
+          "detail": "One document, every endpoint.",
+          "snippet": "discovery",
+          "focus": [
+            2,
+            3,
+            4,
+            6
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "augur",
+      "text": "I publish my whole address book at a well-known location. No person reads it. Every library does."
+    },
+    {
+      "who": "hale",
+      "text": "It even lists the PKCE methods it supports. Plain, and S256. Remember S256.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Discovery",
+          "detail": "One document, every endpoint.",
+          "snippet": "discovery",
+          "focus": [
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "who": "wren",
+      "text": "So what's in an ID token that isn't in an access token?",
+      "chapter": "The ID token and UserInfo",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "The ID token",
+          "detail": "For the app, about the sign-in.",
+          "snippet": "idtoken",
+          "focus": [
+            6,
+            8
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Its type is ID, and its audience is the app itself, web, not an API. It says when you actually signed in. And it carries back the nonce the app sent.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "The ID token",
+          "detail": "For the app, about the sign-in.",
+          "snippet": "idtoken",
+          "focus": [
+            4,
+            6,
+            8,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "If that nonce doesn't match the one the app saved, someone is replaying an old token. Throw it out."
+    },
+    {
+      "who": "wren",
+      "text": "And the at hash?"
+    },
+    {
+      "who": "hale",
+      "text": "Half of a SHA-256 hash of the access token it came with, so the pair can't be mixed and matched.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "The ID token",
+          "detail": "at_hash ties it to its access token.",
+          "snippet": "idtoken",
+          "focus": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Need more about the person? Call UserInfo with the access token, and the Spire answers with their profile.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "UserInfo",
+          "detail": "Ask with the access token.",
+          "snippet": "userinfo",
+          "focus": [
+            3,
+            8
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "augur",
+      "text": "House rule. The ID token is for the app. The access token is for the API. Do not show me one when I asked for the other."
+    },
+    {
+      "who": "wren",
+      "text": "Here's what worries me. The code comes back through the browser. What if someone snatches it on the way?",
+      "chapter": "PKCE: prove you're the one who asked",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "hero",
+          "heading": "A stolen claim ticket?",
+          "detail": "The code travels through the browser.",
+          "sfx": "buzz"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "That's what PKCE is for. Before setting out, the app makes a secret, the verifier. Thirty-two random bytes, base64url. It sends only its SHA-256 hash, the challenge.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Make a verifier",
+          "detail": "Keep the verifier. Send the challenge.",
+          "snippet": "pkce",
+          "focus": [
+            9,
+            10
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Like a messenger who leaves the gate a sealed impression of a word, and later has to speak the word itself.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Make a verifier",
+          "detail": "Keep the verifier. Send the challenge.",
+          "snippet": "pkce",
+          "focus": [
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "who": "wren",
+      "text": "Can I check that hash myself?"
+    },
+    {
+      "who": "hale",
+      "text": "With the RFC's own example. Hash its verifier with openssl, base64url it, strip the padding, and you get the exact challenge printed in the standard.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Check the RFC's example",
+          "detail": "Same input, same challenge.",
+          "snippet": "vector",
+          "focus": [
+            1,
+            2
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Now redeem a code without the verifier. Four hundred, invalid grant. PKCE code verifier not specified. A thief with only the code gets nothing.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "No verifier, no tokens",
+          "detail": "Keycloak refuses the trade.",
+          "snippet": "refused",
+          "focus": [
+            7,
+            10
+          ],
+          "sfx": "buzz"
+        }
+      ]
+    },
+    {
+      "who": "augur",
+      "text": "I have received the code. I have not received the word. I am disappointed, but not surprised."
+    },
+    {
+      "who": "wren",
+      "text": "And state? We sent that too.",
+      "chapter": "State and the issuer check",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "hero",
+          "heading": "Did this answer come for me?",
+          "detail": "state, nonce and iss.",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "State protects the app. It saves a random value before the trip, and checks the callback brings the same one back. Otherwise an attacker could slip their own sign-in into your browser."
+    },
+    {
+      "who": "hale",
+      "text": "So check for an error first, then the state, then the issuer. Only then take the code.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Check the callback",
+          "detail": "error, then state, then iss.",
+          "snippet": "callback",
+          "focus": [
+            3,
+            4,
+            5
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "wren",
+      "text": "Why the issuer?"
+    },
+    {
+      "who": "hale",
+      "text": "An app that trusts more than one Spire could be handed an answer from the wrong one. Keycloak puts iss on the callback, so check it.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "Check the callback",
+          "detail": "Then, and only then, the code.",
+          "snippet": "callback",
+          "focus": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "who": "wren",
+      "text": "So state guards the app, the nonce guards the ID token, and PKCE guards the code.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "diagram",
+          "heading": "Three guards on one errand",
+          "detail": "Each one stops a different trick.",
+          "columns": [
+            [
+              "state",
+              "Guards the app",
+              "Same value back, or stop."
+            ],
+            [
+              "nonce",
+              "Guards the ID token",
+              "Echoed inside it."
+            ],
+            [
+              "PKCE",
+              "Guards the code",
+              "No verifier, no tokens."
+            ]
+          ],
+          "sfx": "stamp"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Next time, we check a token's seal for real, and meet services that sign in on their own. The lessons are at dunderquest dot com slash learn slash auth.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "outro",
+          "heading": "Next: validating tokens",
+          "detail": "Like & subscribe for episode three.",
+          "sfx": "goal"
+        }
+      ]
+    }
+  ]
+}
