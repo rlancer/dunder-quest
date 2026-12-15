@@ -176,7 +176,8 @@ Every episode folder must include `verify.ts` (run automatically by `render.ts`)
    python3 scripts/youtube_upload.py <slug> --dry-run
    python3 scripts/youtube_upload.py <slug> --yes
    ```
-   Uploads public to `@dunderquest` (Education category), sets the custom 1080p PNG thumbnail, adds the video to `["<Topic Playlist>", "Lessons"]`, verifies public visibility via oEmbed, and writes `youtube.video` and `youtube.published` directly into `video.json`.
+   Uploads public to `@dunderquest` (Education category), sets the custom 1080p PNG thumbnail, uploads `out/<slug>.srt` (from Step 7) as the English caption track, adds the video to `["<Topic Playlist>", "Lessons"]`, verifies public visibility via oEmbed, and writes `youtube.video` and `youtube.published` directly into `video.json`.
+   The captions are drawn into the picture already, but the caption track is what YouTube indexes for search and shows in the transcript panel, and its auto-captions garble terms like PKCE or kvno (Rob, 15 December 2026). For a video that's already up: `python3 scripts/youtube_upload.py <slug> --captions`. It needs the `youtube.force-ssl` scope on the YouTube token (see [Shorts](../decisions/shorts.md) for signing in).
 10. **Wire chapter cues into written lessons:** Add `video: { slug, start, label }` to every lesson in `content/lessons/<topic>.json` using the exact chapter timestamps from Step 7.
 11. **Add tests & run checks:** Update `site/pages/learn.test.ts` to assert episode count/ordering, `VideoObject` JSON-LD, search anchors, and lesson `data-yt-start` cues, then run:
     ```bash
