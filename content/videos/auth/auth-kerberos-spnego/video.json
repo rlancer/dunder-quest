@@ -110,7 +110,8 @@
         "",
         "Valid starting     Expires            Service principal",
         "12/15/26 18:26:30  12/16/26 18:26:30  krbtgt/ACME.TEST@ACME.TEST"
-      ]
+      ],
+      "nowrap": true
     },
     "kvno": {
       "card": "kvno",
@@ -126,7 +127,8 @@
         "Valid starting     Expires            Service principal",
         "12/15/26 18:26:30  12/16/26 18:26:30  krbtgt/ACME.TEST@ACME.TEST",
         "12/15/26 18:26:30  12/16/26 18:26:30  HTTP/intranet.acme.test@ACME.TEST"
-      ]
+      ],
+      "nowrap": true
     },
     "keytab": {
       "card": "keytab",
@@ -171,7 +173,8 @@
         "Password for alice@ACME.TEST:",
         "$ curl --negotiate -u : https://intranet.acme.test/",
         "hello alice@ACME.TEST"
-      ]
+      ],
+      "nowrap": true
     },
     "accept": {
       "card": "accept",

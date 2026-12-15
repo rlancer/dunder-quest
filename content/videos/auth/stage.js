@@ -29,11 +29,12 @@ function highlight(line) {
   const parts = line.split(/("[^"]*"|'[^']*'|`[^`]*`|\b(?:GET|POST|HTTP\/1\.1|const|function|async|await|return|if|throw|new|type|null|true|false|Bearer|Negotiate|Basic)\b|\b\d{3}\b)/g);
   return parts.map((part,i) => i%2 ? `<span class="${/^["'`]/.test(part)?'string':/^\d/.test(part)?'number':'keyword'}">${esc(part)}</span>` : esc(part)).join('');
 }
-// Largest font (38px down to 17px) at which the card fits the inspector.
-function fit(code, height) {
-  // Prefer no wrapping (tables like klist read badly wrapped) down to 22px; then wrap.
+// Largest font (38px down to 17px) at which the card fits the inspector, wrapping long
+// lines. A snippet marked "nowrap" (terminal tables like klist's, whose columns break
+// when wrapped) first tries to fit unwrapped, down to 22px.
+function fit(code, height, nowrap) {
   const longest = Math.max(...code.map(line => line.length));
-  for (let size = 38; size >= 22; size--) {
+  if (nowrap) for (let size = 38; size >= 22; size--) {
     if (longest <= Math.floor(1040 / (size * .6)) && code.length * size * 1.26 <= height) return size;
   }
   for (let size = 38; size > 17; size--) {
@@ -54,8 +55,8 @@ window.render = t => {
     <span>${esc(chapters[chapter].title)}</span><div class="meter">${chapters.map((_,i)=>`<i class="${i<=chapter?'lit':''}"></i>`).join('')}</div>`;
   let html;
   if(kind==='split') {
-    const {code,out,lang,title} = video.snippets[state.snippet];
-    const size = fit(code, out ? 560 : 660);
+    const {code,out,lang,title,nowrap} = video.snippets[state.snippet];
+    const size = fit(code, out ? 560 : 660, nowrap);
     html = `<div class="split">
       <div><div class="frame"><img src="${pic}"></div>
       <h2>${esc(heading)}</h2><p>${esc(detail)}</p></div>
