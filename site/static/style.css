@@ -103,6 +103,7 @@
 [data-topic="css"]        { --t-accent: #c299ff; --t-soft: rgba(194, 153, 255, 0.17); }
 [data-topic="mcp"]        { --t-accent: #6bd6ff; --t-soft: rgba(107, 214, 255, 0.17); }
 [data-topic="ai"]         { --t-accent: #ff7ad9; --t-soft: rgba(255, 122, 217, 0.17); }
+[data-topic="auth"]       { --t-accent: #a3e635; --t-soft: rgba(163, 230, 53, 0.17); }
 
 /* ==========================================================================
    Base & Typography
