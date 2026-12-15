@@ -258,3 +258,27 @@ describe("topics, game-less topic hubs, and MCP written lessons", () => {
     expect(teachers).not.toContain('href="../quiz/mcp/"');
   });
 });
+
+test("auth lessons cue The Glass Sea's published episodes at their real chapters", () => {
+  const course = topicVideos("auth");
+  expect(course.length).toBeGreaterThan(0);
+  expect(course.map(v => v.episode)).toEqual(course.map((_, i) => i + 1));
+  const hub = buildLearnTopic("auth", [], "../../");
+  expect(hub.match(/"@type":"VideoObject"/g)).toHaveLength(course.length);
+  const bank = topicLessons("auth")!;
+  const cued = new Set<string>();
+  bank.lessons.forEach((lesson, i) => {
+    if (!lesson.video) return;
+    const { slug, start, label } = lesson.video;
+    const episode = course.find(v => v.slug === slug)!;
+    expect(episode).toBeDefined();
+    cued.add(slug);
+    expect(episode.chapters).toContainEqual({ at: start!, title: label! });
+    expect(episode.youtube.description).toContain(`${start} ${label}`);
+    const html = buildTopicLesson("auth", bank, i, topicAccent("auth"), "../../../");
+    expect(html).toContain(`data-yt="${episode.youtube.video}"`);
+    const [m, s] = start!.split(":").map(Number);
+    if (m || s) expect(html).toContain(`data-yt-start="${60 * m + s}"`);
+  });
+  expect([...cued].sort()).toEqual(course.map(v => v.slug).sort());
+});
