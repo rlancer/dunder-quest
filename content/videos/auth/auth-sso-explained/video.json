@@ -1,0 +1,682 @@
+{
+  "episode": 1,
+  "series": "The Glass Sea",
+  "title": "OAuth 2.0, JWTs and SSO Explained — 401 vs 403, the Code Flow and Reading a Token",
+  "summary": "Authentication against authorization, OAuth 2.0's authorization code flow step by step with Keycloak, and what's really inside a JWT (and why decoding one proves nothing).",
+  "level": "beginner",
+  "duration": "4 min",
+  "durationIso": "PT3M57S",
+  "thumbnail": "videos/auth-sso-explained.png",
+  "thumbnailAlt": "Wren and Sealmaster Hale face the guarded black gate of a cold desert wall, with the Spire on the horizon.",
+  "thumb": [
+    "OAUTH, JWT",
+    "& SSO",
+    "401 vs 403 · code flow · tokens"
+  ],
+  "url": "dunderquest.com/learn/auth",
+  "fps": 30,
+  "tempo": 1.07,
+  "art": {
+    "start": "content/videos/auth/auth-sso-explained/art/start.jpg",
+    "middle": "content/videos/auth/auth-sso-explained/art/middle.jpg",
+    "finish": "content/videos/auth/auth-sso-explained/art/finish.jpg"
+  },
+  "music": {
+    "file": "games/who/assets/audio/music_foundry.ogg",
+    "gain_db": -25
+  },
+  "sfxFiles": {
+    "stamp": "games/grid/assets/audio/stamp.wav",
+    "card": "games/who/assets/audio/card.wav",
+    "buzz": "games/who/assets/audio/buzz.wav",
+    "goal": "games/who/assets/audio/win.wav"
+  },
+  "sfxGain": {
+    "stamp": -17,
+    "card": -19,
+    "buzz": -21,
+    "goal": -18
+  },
+  "cast": {
+    "wren": {
+      "name": "Wren",
+      "voice": "ZF6FPAbjXT4488VcRRnw"
+    },
+    "hale": {
+      "name": "Sealmaster Hale",
+      "voice": "G17SuINrv2H9FC6nvetn"
+    },
+    "augur": {
+      "name": "The Augur",
+      "voice": "bAq8AI9QURijOtmeFFqT"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "Authentication vs authorization"
+    },
+    {
+      "at": "1:06",
+      "title": "The OAuth authorization code flow"
+    },
+    {
+      "at": "2:22",
+      "title": "Inside a JWT"
+    },
+    {
+      "at": "3:12",
+      "title": "Decoding isn't verifying"
+    }
+  ],
+  "youtube": {
+    "title": "OAuth 2.0, JWTs and SSO Explained — 401 vs 403, the Code Flow and Reading a Token",
+    "description": "Authentication against authorization, OAuth 2.0's authorization code flow step by step with Keycloak, and what's really inside a JWT (and why decoding one proves nothing).\n\nThe Glass Sea • Enterprise auth and SSO course, episode 1 of 5. Wren, Sealmaster Hale and the Augur at the gates of a desert house. Every request and token on screen is a lesson card checked against a real Keycloak 26.8.3 server.\n\nChapters\n0:00 Authentication vs authorization\n1:06 The OAuth authorization code flow\n2:22 Inside a JWT\n3:12 Decoding isn't verifying\n\nRead the lessons and take the quick checks for free at https://dunderquest.com/learn/auth/\n\nLike and subscribe for more Dunder Quest coding lessons! #OAuth #JWT #SSO",
+    "tags": [
+      "oauth 2.0",
+      "oauth explained",
+      "jwt",
+      "jwt explained",
+      "sso",
+      "single sign-on",
+      "keycloak",
+      "401 vs 403",
+      "authorization code flow",
+      "openid connect",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Enterprise Auth and SSO",
+      "Lessons"
+    ],
+    "video": "IrF0Qc9yV80",
+    "published": "2026-12-15"
+  },
+  "snippets": {
+    "no-creds": {
+      "card": "401-no-credentials",
+      "lang": "HTTP",
+      "title": "401: who are you?",
+      "code": [
+        "GET /realms/acme/protocol/openid-connect/userinfo HTTP/1.1",
+        "Host: sso.acme.test",
+        "",
+        "HTTP/1.1 401 Unauthorized",
+        "WWW-Authenticate: Bearer realm=\"acme\""
+      ]
+    },
+    "guard": {
+      "card": "api-guard",
+      "lang": "TypeScript",
+      "title": "401 or 403: the guard in your API",
+      "code": [
+        "type Claims = { sub: string; realm_access?: { roles: string[] } };",
+        "",
+        "function guard(claims: Claims | null, role: string): Response | null {",
+        "  if (!claims) {",
+        "    return new Response(null, { status: 401, headers: { \"WWW-Authenticate\": 'Bearer realm=\"acme\"' } });",
+        "  }",
+        "  if (!claims.realm_access?.roles.includes(role)) {",
+        "    return new Response(null, { status: 403 });",
+        "  }",
+        "  return null; // allowed: carry on",
+        "}"
+      ]
+    },
+    "authorize": {
+      "card": "authorize-request",
+      "lang": "HTTP",
+      "title": "Step 1: send the browser to the authorization server",
+      "code": [
+        "GET /realms/acme/protocol/openid-connect/auth",
+        "    ?response_type=code",
+        "    &client_id=web",
+        "    &redirect_uri=https%3A%2F%2Fapp.acme.test%2Fcallback",
+        "    &scope=openid%20profile",
+        "    &state=af0ifjsldkj",
+        "    &nonce=n-0S6_WzA2Mj",
+        "    &code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
+        "    &code_challenge_method=S256 HTTP/1.1",
+        "Host: sso.acme.test"
+      ]
+    },
+    "callback": {
+      "card": "callback",
+      "lang": "HTTP",
+      "title": "Step 2: the browser comes back with a code",
+      "code": [
+        "HTTP/1.1 302 Found",
+        "Location: https://app.acme.test/callback?state=af0ifjsldkj&session_state=0lGq0MLfvNOXFUQzJIxjSZ-b&iss=https%3A%2F%2Fsso.acme.test%2Frealms%2Facme&code=8ec4d6ff-b8a3-cd93-7962-38abc1249456.0lGq0MLfvNOXFUQzJIxjSZ-b.8bdb0611-6be4-44b9-808e-fa7785f0fbb9"
+      ]
+    },
+    "redeem": {
+      "card": "token-request",
+      "lang": "HTTP",
+      "title": "Step 3: redeem the code on the back channel",
+      "code": [
+        "POST /realms/acme/protocol/openid-connect/token HTTP/1.1",
+        "Host: sso.acme.test",
+        "Content-Type: application/x-www-form-urlencoded",
+        "",
+        "grant_type=authorization_code&code=8ec4d6ff-b8a3-cd93-7962-38abc1249456.0lGq0MLfvNOXFUQzJIxjSZ-b.8bdb0611-6be4-44b9-808e-fa7785f0fbb9&redirect_uri=https%3A%2F%2Fapp.acme.test%2Fcallback&client_id=web&code_verifier=dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"
+      ]
+    },
+    "tokens": {
+      "card": "token-response",
+      "lang": "JSON",
+      "title": "What comes back",
+      "code": [
+        "{",
+        "  \"access_token\": \"eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6...\",",
+        "  \"expires_in\": 300,",
+        "  \"refresh_expires_in\": 1800,",
+        "  \"refresh_token\": \"eyJhbGciOiJIUzUxMiIsInR5cCIgOiAiSldUIiwia2lkIiA6...\",",
+        "  \"token_type\": \"Bearer\",",
+        "  \"id_token\": \"eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6...\",",
+        "  \"not-before-policy\": 0,",
+        "  \"session_state\": \"0lGq0MLfvNOXFUQzJIxjSZ-b\",",
+        "  \"scope\": \"openid email profile\"",
+        "}"
+      ]
+    },
+    "decode": {
+      "card": "decode-jwt",
+      "lang": "TypeScript",
+      "title": "Decoding is three splits and a base64url",
+      "code": [
+        "function base64urlBytes(part: string): Uint8Array {",
+        "  const b64 = part.replace(/-/g, \"+\").replace(/_/g, \"/\");",
+        "  return Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));",
+        "}",
+        "",
+        "function decodeJwt(token: string) {",
+        "  const [header, payload, signature] = token.split(\".\");",
+        "  const json = (part: string) => JSON.parse(new TextDecoder().decode(base64urlBytes(part)));",
+        "  return { header: json(header), payload: json(payload), signature };",
+        "}"
+      ]
+    },
+    "header": {
+      "card": "header",
+      "lang": "JSON",
+      "title": "The header: how it was signed, and with which key",
+      "code": [
+        "{",
+        "  \"alg\": \"RS256\",",
+        "  \"typ\": \"JWT\",",
+        "  \"kid\": \"17W3dVIFEHQ-ny5Le1Hd1QpxIYbKyK7wfUL1u0E5gtE\"",
+        "}"
+      ]
+    },
+    "payload": {
+      "card": "payload",
+      "lang": "JSON",
+      "title": "The payload: claims about the user",
+      "code": [
+        "{",
+        "  \"exp\": 1797360019,",
+        "  \"iat\": 1797359719,",
+        "  \"iss\": \"https://sso.acme.test/realms/acme\",",
+        "  \"aud\": \"account\",",
+        "  \"sub\": \"0116c17f-65da-40c5-bc2c-496aa3ad4559\",",
+        "  \"typ\": \"Bearer\",",
+        "  \"azp\": \"web\",",
+        "  \"scope\": \"openid email profile\",",
+        "  \"realm_access\": { \"roles\": [\"default-roles-acme\", \"offline_access\", \"auditor\", \"uma_authorization\"] },",
+        "  \"preferred_username\": \"alice\"",
+        "}"
+      ]
+    },
+    "forged": {
+      "card": "forged",
+      "lang": "TypeScript",
+      "title": "Anyone can make one",
+      "code": [
+        "const encode = (part: object) =>",
+        "  btoa(JSON.stringify(part)).replace(/=+$/, \"\").replace(/\\+/g, \"-\").replace(/\\//g, \"_\");",
+        "",
+        "const forged = `${encode({ alg: \"none\", typ: \"JWT\" })}.${encode({ sub: \"mallory\", realm_access: { roles: [\"admin\"] } })}.`;",
+        "",
+        "decodeJwt(forged).payload.realm_access.roles; // [\"admin\"]"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "who": "wren",
+      "text": "Sealmaster Hale, the gate guard turned me away twice today. First he asked who I was. Then he knew exactly who I was, and still said no.",
+      "chapter": "Authentication vs authorization",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "hero",
+          "heading": "Two different no's",
+          "detail": "Who are you?   /   What may you do?",
+          "sfx": "buzz"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Those are the two questions every system asks. Who are you is authentication. What may you do is authorization. On the web, they even get different status codes."
+    },
+    {
+      "who": "hale",
+      "text": "Ask the realm's userinfo endpoint with no credentials at all, and the answer is four oh one, Unauthorized, with a WWW-Authenticate header that says: bring a Bearer token.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "No credentials: 401",
+          "detail": "The header says how to prove who you are.",
+          "snippet": "no-creds",
+          "focus": [
+            4,
+            5
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "wren",
+      "text": "Unauthorized? It doesn't even know who I am yet."
+    },
+    {
+      "who": "hale",
+      "text": "Right. The name is old and misleading. Four oh one really means unauthenticated. Four oh three, Forbidden, is the one that means: I know you, and the answer is still no."
+    },
+    {
+      "who": "hale",
+      "text": "Here's that guard inside an API. No claims at all? Four oh one, and say how to authenticate.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "The guard in your API",
+          "detail": "No claims: 401, and say how to sign in.",
+          "snippet": "guard",
+          "focus": [
+            4,
+            5
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Claims, but without the role this route needs? Four oh three. Otherwise, carry on.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "The guard in your API",
+          "detail": "Known, but missing the role: 403.",
+          "snippet": "guard",
+          "focus": [
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "who": "augur",
+      "text": "Observation. Retrying a four oh three with the same token produces another four oh three. I have tested this eleven thousand times.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "diagram",
+          "heading": "Two questions, two answers",
+          "detail": "Authentication first, then authorization.",
+          "columns": [
+            [
+              "401",
+              "Who are you?",
+              "No token, or a bad one. Sign in."
+            ],
+            [
+              "403",
+              "Not you.",
+              "Known, but missing the role."
+            ]
+          ],
+          "sfx": "stamp"
+        }
+      ]
+    },
+    {
+      "who": "wren",
+      "text": "So who decides who I am? The guard?",
+      "chapter": "The OAuth authorization code flow",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "hero",
+          "heading": "Who vouches for you?",
+          "detail": "The app never sees your password.",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Not the guard, and not the app. One keeper vouches for everyone in the house: the Oracle in the Spire. In our examples, that's Keycloak, an identity provider."
+    },
+    {
+      "who": "augur",
+      "text": "I am the Augur. I speak for the Spire. Please enter your password on my page, and only on my page."
+    },
+    {
+      "who": "hale",
+      "text": "Step one. The app sends your browser to the Spire's authorize endpoint. Response type code. Client ID web. And the redirect URI, where to come back to.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "1. Off to the Spire",
+          "detail": "The browser carries the request.",
+          "snippet": "authorize",
+          "focus": [
+            2,
+            3,
+            4
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "It also sends a state, a nonce and a PKCE challenge. Hold on to those. Next episode is all about them.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "1. Off to the Spire",
+          "detail": "The browser carries the request.",
+          "snippet": "authorize",
+          "focus": [
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Step two. You sign in at the Spire, and it sends your browser back to the callback with a code. That code is a claim ticket, not a pass.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "2. Back with a code",
+          "detail": "A short-lived claim ticket, not a token.",
+          "snippet": "callback",
+          "focus": [
+            2
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Step three. The app's server redeems the code at the token endpoint, straight to the Spire, never through the browser. Same redirect URI, its client ID, and the PKCE verifier.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "3. Redeem it on the back channel",
+          "detail": "Server to server. The browser never sees the tokens.",
+          "snippet": "redeem",
+          "focus": [
+            1,
+            5
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "wren",
+      "text": "And what does the Spire hand back?"
+    },
+    {
+      "who": "hale",
+      "text": "An access token for calling APIs, good for three hundred seconds. A refresh token for getting new ones, good for thirty minutes.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "What comes back",
+          "detail": "Short-lived on purpose.",
+          "snippet": "tokens",
+          "focus": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "And because the scope included openid, an ID token, which says who signed in. That part is called OpenID Connect.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "What comes back",
+          "detail": "Short-lived on purpose.",
+          "snippet": "tokens",
+          "focus": [
+            7,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "who": "wren",
+      "text": "These tokens all start with E Y J. Is that the house motto?",
+      "chapter": "Inside a JWT",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "hero",
+          "heading": "Inside a JWT",
+          "detail": "header . payload . signature",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "It's how the start of a JSON object, a curly brace and a quote, comes out in base64. A JWT is three parts joined by dots: a header, a payload, and a signature."
+    },
+    {
+      "who": "hale",
+      "text": "Reading one takes three splits and some base64url. No key needed.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Decoding is easy",
+          "detail": "Split on the dots, then base64url.",
+          "snippet": "decode",
+          "focus": [
+            7,
+            8,
+            9
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "The header says how it was signed: R S two fifty-six, with the realm key whose ID is this kid.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "The header",
+          "detail": "Which algorithm, which key.",
+          "snippet": "header",
+          "focus": [
+            2,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "The payload holds the claims. Who issued it. Who it's about, the subject. When it expires. And the roles. Alice here is an auditor.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "The payload",
+          "detail": "Claims: issuer, subject, expiry, roles.",
+          "snippet": "payload",
+          "focus": [
+            2,
+            4,
+            6,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "who": "wren",
+      "text": "So it's like a house writ. Anyone can unroll it and read it."
+    },
+    {
+      "who": "hale",
+      "text": "Exactly. And the signature is the house seal. Only the holder of the signet can make one, but anyone with the house's public key can check it."
+    },
+    {
+      "who": "wren",
+      "text": "Then I'll write my own writ. Roles: admin.",
+      "chapter": "Decoding isn't verifying",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "hero",
+          "heading": "Anyone can write a writ",
+          "detail": "Only the signet makes the seal.",
+          "sfx": "stamp"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Go on. Encode a header that says alg none, a payload that says admin, and leave the signature empty.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "A forged token",
+          "detail": "alg none, roles admin, no signature.",
+          "snippet": "forged",
+          "focus": [
+            4
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "augur",
+      "text": "The forged token decodes perfectly. Roles: admin. Decoding is not verifying. Please do not give this person the treasury.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "split",
+          "heading": "A forged token",
+          "detail": "It decodes fine. That proves nothing.",
+          "snippet": "forged",
+          "focus": [
+            6
+          ],
+          "sfx": "buzz"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "Decoding tells you what a token claims. Only checking the signature against the realm's published keys tells you it's true. We'll do that properly in episode three."
+    },
+    {
+      "who": "wren",
+      "text": "So I prove who I am at the Spire, carry a sealed writ, and the guard checks the seal, not just the words.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "diagram",
+          "heading": "Episode one, in three lines",
+          "detail": "The whole of sign-in, from the gate.",
+          "columns": [
+            [
+              "Authenticate",
+              "Who are you?",
+              "The Spire signs you in."
+            ],
+            [
+              "Authorize",
+              "May you?",
+              "401 means sign in; 403 means no."
+            ],
+            [
+              "Verify",
+              "Is the seal real?",
+              "Never trust a decode."
+            ]
+          ],
+          "sfx": "goal"
+        }
+      ]
+    },
+    {
+      "who": "hale",
+      "text": "And next time, the messenger has to prove he's the one who asked. The lessons are at dunderquest dot com slash learn slash auth.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "outro",
+          "heading": "Next: OpenID Connect and PKCE",
+          "detail": "Like & subscribe for episode two.",
+          "sfx": "goal"
+        }
+      ]
+    }
+  ]
+}
