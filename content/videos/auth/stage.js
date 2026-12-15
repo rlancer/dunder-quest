@@ -29,8 +29,13 @@ function highlight(line) {
   const parts = line.split(/("[^"]*"|'[^']*'|`[^`]*`|\b(?:GET|POST|HTTP\/1\.1|const|function|async|await|return|if|throw|new|type|null|true|false|Bearer|Negotiate|Basic)\b|\b\d{3}\b)/g);
   return parts.map((part,i) => i%2 ? `<span class="${/^["'`]/.test(part)?'string':/^\d/.test(part)?'number':'keyword'}">${esc(part)}</span>` : esc(part)).join('');
 }
-// Largest font (38px down to 17px) at which the card, wrapped, fits the inspector.
+// Largest font (38px down to 17px) at which the card fits the inspector.
 function fit(code, height) {
+  // Prefer no wrapping (tables like klist read badly wrapped) down to 22px; then wrap.
+  const longest = Math.max(...code.map(line => line.length));
+  for (let size = 38; size >= 22; size--) {
+    if (longest <= Math.floor(1040 / (size * .6)) && code.length * size * 1.26 <= height) return size;
+  }
   for (let size = 38; size > 17; size--) {
     const per = Math.floor(1040 / (size * .6));
     const rows = code.reduce((n, line) => n + Math.max(1, Math.ceil(line.length / per)), 0);
