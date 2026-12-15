@@ -12,36 +12,43 @@ test("every game with a check.sh is found", () => {
 });
 
 test("a push runs everything", () => {
-  expect(pick("all", GAMES)).toEqual({ games: GAMES, desktop: true, quiz: true });
-  expect(pickForEvent("push", "all", GAMES)).toEqual({ games: GAMES, desktop: true, quiz: true });
+  expect(pick("all", GAMES)).toEqual({ games: GAMES, desktop: true, quiz: true, lessons: true });
+  expect(pickForEvent("push", "all", GAMES)).toEqual({ games: GAMES, desktop: true, quiz: true, lessons: true });
 });
 
 test("scheduled and manual site rebuilds skip game, desktop and quiz checks", () => {
-  expect(pickForEvent("schedule", "all", GAMES)).toEqual({ games: [], desktop: false, quiz: false });
-  expect(pickForEvent("workflow_dispatch", "all", GAMES)).toEqual({ games: [], desktop: false, quiz: false });
+  expect(pickForEvent("schedule", "all", GAMES)).toEqual({ games: [], desktop: false, quiz: false, lessons: false });
+  expect(pickForEvent("workflow_dispatch", "all", GAMES)).toEqual({ games: [], desktop: false, quiz: false, lessons: false });
 });
 
 test("a change to the site runs no game's check", () => {
-  expect(pick(["site/build.ts", "content/blog/2026-12-06-post.md", "AGENTS.md"], GAMES)).toEqual({ games: [], desktop: false, quiz: false });
+  expect(pick(["site/build.ts", "content/blog/2026-12-06-post.md", "AGENTS.md"], GAMES)).toEqual({ games: [], desktop: false, quiz: false, lessons: false });
 });
 
 test("a change to the quizzes runs their check", () => {
-  expect(pick(["content/quiz/curb.json"], GAMES)).toEqual({ games: [], desktop: false, quiz: true });
+  expect(pick(["content/quiz/curb.json"], GAMES)).toEqual({ games: [], desktop: false, quiz: true, lessons: false });
   expect(pick(["site/static/social/games.ts"], GAMES).quiz).toBe(true);
 });
 
+test("a change to the written lessons runs their check", () => {
+  expect(pick(["content/lessons/auth.json"], GAMES)).toEqual({ games: [], desktop: false, quiz: false, lessons: true });
+  expect(pick(["content/lessons/verify.ts"], GAMES).lessons).toBe(true);
+  expect(pick(["content/topics.json"], GAMES)).toEqual({ games: [], desktop: false, quiz: true, lessons: true });
+  expect(pick(["content/blog/2026-12-06-post.md", "site/pages/lessons.ts"], GAMES).lessons).toBe(false);
+});
+
 test("a change to a game runs that game's check", () => {
-  expect(pick(["games/who/data/episodes.json", "site/build.ts"], GAMES)).toEqual({ games: ["who"], desktop: false, quiz: false });
+  expect(pick(["games/who/data/episodes.json", "site/build.ts"], GAMES)).toEqual({ games: ["who"], desktop: false, quiz: false, lessons: false });
   expect(pick(["games/grid/css/css.gd", "games/curb/README.md"], GAMES).games).toEqual(["curb", "grid"]);
 });
 
 test("a game's settings for the site run the quizzes' check, not the game's", () => {
-  expect(pick(["games/who/game.json"], GAMES)).toEqual({ games: [], desktop: false, quiz: true });
-  expect(pick(["games/dunder-quest/game.json"], GAMES)).toEqual({ games: [], desktop: false, quiz: true });
+  expect(pick(["games/who/game.json"], GAMES)).toEqual({ games: [], desktop: false, quiz: true, lessons: false });
+  expect(pick(["games/dunder-quest/game.json"], GAMES)).toEqual({ games: [], desktop: false, quiz: true, lessons: false });
 });
 
 test("a game's notes for agents run nothing", () => {
-  expect(pick(["games/who/AGENTS.md", "games/grid/CLAUDE.md", "games/dunder-quest/AGENTS.md"], GAMES)).toEqual({ games: [], desktop: false, quiz: false });
+  expect(pick(["games/who/AGENTS.md", "games/grid/CLAUDE.md", "games/dunder-quest/AGENTS.md"], GAMES)).toEqual({ games: [], desktop: false, quiz: false, lessons: false });
 });
 
 test("a game's name at the start of another's doesn't count", () => {
@@ -49,12 +56,12 @@ test("a game's name at the start of another's doesn't count", () => {
 });
 
 test("a change to Dunder Quest exports the desktop builds", () => {
-  expect(pick(["games/dunder-quest/levels/one.tscn"], GAMES)).toEqual({ games: [], desktop: true, quiz: false });
+  expect(pick(["games/dunder-quest/levels/one.tscn"], GAMES)).toEqual({ games: [], desktop: true, quiz: false, lessons: false });
 });
 
 test("a change to CI or the shared scripts runs everything", () => {
-  expect(pick([".github/workflows/deploy.yml"], GAMES)).toEqual({ games: GAMES, desktop: true, quiz: true });
-  expect(pick(["scripts/godot_setup.sh"], GAMES)).toEqual({ games: GAMES, desktop: true, quiz: true });
+  expect(pick([".github/workflows/deploy.yml"], GAMES)).toEqual({ games: GAMES, desktop: true, quiz: true, lessons: true });
+  expect(pick(["scripts/godot_setup.sh"], GAMES)).toEqual({ games: GAMES, desktop: true, quiz: true, lessons: true });
 });
 
 test("a pull request too big for GitHub to list runs everything", () => {

@@ -9,9 +9,12 @@
 //                                          desktop builds are exported
 //                                        quiz=true  whether the quizzes'
 //                                          check (content/quiz/verify.ts) runs
+//                                        lessons=true  whether the written
+//                                          lessons' check against real servers
+//                                          (content/lessons/verify.ts) runs
 //   bun scripts/ci_checks.ts --wait    waits for this run's "check (<game>)"
-//                                      jobs (and "check (quiz)"), and fails
-//                                      if one of them did
+//                                      jobs (and "check (quiz)" and "check
+//                                      (lessons)"), and fails if one of them did
 //
 // A game has a check if it has games/<game>/tests/check.sh: a new game needs
 // nothing here. On a pull request ($PR is its number) a game's check runs
@@ -36,6 +39,8 @@ const SHARED = [".github/", "scripts/"];
 const DESKTOP = "games/dunder-quest/";
 /** The quizzes at /quiz/, and what their check leans on (each game's game.json names its topic, the quiz's address). */
 const QUIZ = ["content/quiz/", "content/topics.", "site/static/social/games.ts"];
+/** The written lessons, and the topics and levels they're checked against. */
+const LESSONS = ["content/lessons/", "content/topics.", "content/shorts/levels.ts"];
 const GAME_SETTINGS = /^games\/[^/]+\/game\.json$/;
 /** Files in a game's folder that its check never reads: its settings for the site, and its notes for agents. */
 const NOT_CHECKED = /^games\/[^/]+\/(game\.json|AGENTS\.md|CLAUDE\.md)$/;
@@ -45,7 +50,7 @@ const LISTED_AT_MOST = 3000;
 const WAIT_MINUTES = 30;
 const LOOK_EVERY_MS = 5000;
 
-export type Picked = { games: string[]; desktop: boolean; quiz: boolean };
+export type Picked = { games: string[]; desktop: boolean; quiz: boolean; lessons: boolean };
 
 export function gamesWithChecks(root = ROOT): string[] {
   const found = [...new Glob("games/*/tests/check.sh").scanSync({ cwd: root })];
@@ -54,12 +59,13 @@ export function gamesWithChecks(root = ROOT): string[] {
 
 export function pick(files: string[] | "all", games: string[]): Picked {
   if (files === "all" || files.length >= LISTED_AT_MOST || files.some((file) => SHARED.some((dir) => file.startsWith(dir)))) {
-    return { games, desktop: true, quiz: true };
+    return { games, desktop: true, quiz: true, lessons: true };
   }
   return {
     games: games.filter((game) => files.some((file) => file.startsWith(`games/${game}/`) && !NOT_CHECKED.test(file))),
     desktop: files.some((file) => file.startsWith(DESKTOP) && !NOT_CHECKED.test(file)),
     quiz: files.some((file) => QUIZ.some((path) => file.startsWith(path)) || GAME_SETTINGS.test(file)),
+    lessons: files.some((file) => LESSONS.some((path) => file.startsWith(path))),
   };
 }
 
@@ -119,7 +125,7 @@ async function changedFiles(pr: string): Promise<string[]> {
 
 export function pickForEvent(eventName: string, files: string[] | "all", games: string[]): Picked {
   if (eventName === "schedule" || eventName === "workflow_dispatch") {
-    return { games: [], desktop: false, quiz: false };
+    return { games: [], desktop: false, quiz: false, lessons: false };
   }
   return pick(files, games);
 }
@@ -164,13 +170,15 @@ async function wait(games: string[]): Promise<void> {
 }
 
 if (import.meta.main) {
-  const { games, desktop, quiz } = await picked();
+  const { games, desktop, quiz, lessons } = await picked();
   if (process.argv.includes("--wait")) {
-    // The quizzes' job is called "check (quiz)", so it's waited on like a game's.
-    await wait(quiz ? [...games, "quiz"] : games);
+    // The quizzes' and lessons' jobs are called "check (quiz)" and "check
+    // (lessons)", so they're waited on like a game's.
+    await wait([...games, ...(quiz ? ["quiz"] : []), ...(lessons ? ["lessons"] : [])]);
   } else {
     console.log(`games=${JSON.stringify(games)}`);
     console.log(`desktop=${desktop}`);
     console.log(`quiz=${quiz}`);
+    console.log(`lessons=${lessons}`);
   }
 }

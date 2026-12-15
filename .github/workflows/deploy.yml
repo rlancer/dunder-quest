@@ -33,6 +33,7 @@ jobs:
     outputs:
       games: ${{ steps.pick.outputs.games }}
       quiz: ${{ steps.pick.outputs.quiz }}
+      lessons: ${{ steps.pick.outputs.lessons }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -124,6 +125,60 @@ jobs:
       - name: Check every quiz answer against the real tools
         run: bun content/quiz/verify.ts --require
 
+  # The written lessons that need real servers to check (content/lessons/
+  # verify.ts): today the enterprise auth lessons, against Keycloak, an MIT
+  # Kerberos KDC, OpenLDAP, and curl --negotiate with python-gssapi, when a
+  # pull request touched the lessons and on every push. Named like a game's
+  # check, so a push waits for it before deploying.
+  lessons:
+    name: check (lessons)
+    needs: changes
+    if: needs.changes.outputs.lessons == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /content/lessons/
+            /content/topics.*
+            /content/shorts/levels.ts
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+
+      # Keycloak 26 runs on Java 21.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install Kerberos, OpenLDAP, faketime and python-gssapi
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq krb5-kdc krb5-admin-server krb5-user slapd ldap-utils libkrb5-dev faketime
+          # Ubuntu's AppArmor profile for slapd keeps it to /etc/ldap and
+          # /var/lib/ldap; verify.ts runs one from a scratch folder.
+          if [ -f /etc/apparmor.d/usr.sbin.slapd ]; then sudo apparmor_parser -R /etc/apparmor.d/usr.sbin.slapd || true; fi
+          python3 -m venv "$RUNNER_TEMP/gssapi"
+          "$RUNNER_TEMP/gssapi/bin/pip" install --quiet gssapi==1.12.0
+          echo "GSSAPI_PYTHON=$RUNNER_TEMP/gssapi/bin/python" >> "$GITHUB_ENV"
+
+      # The release tarball verify.ts downloads and checks the SHA-256 of.
+      - name: Cache Keycloak
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/keycloak/keycloak-*.tar.gz
+          key: keycloak-${{ hashFiles('content/lessons/verify.ts') }}
+          restore-keys: keycloak-
+
+      - name: Check the lessons against the real servers
+        run: bun content/lessons/verify.ts --require
+
   # Builds the site and every game, and deploys them: a pull request to
   # dev.dunderquest.com straight away, without waiting for the checks, and
   # a push to main to production once the checks have passed.
@@ -200,7 +255,7 @@ jobs:
           echo "JSONSCHEMA_PYTHON=$RUNNER_TEMP/jsonschema/bin/python" >> "$GITHUB_ENV"
 
       - name: Test live Shorts resolution and topic lessons
-        run: bun test site/pages/shorts.test.ts site/pages/learn.test.ts content/lessons/ai.test.ts
+        run: bun test site/pages/shorts.test.ts site/pages/learn.test.ts content/lessons/ai.test.ts content/lessons/auth.test.ts
 
       # What Godot made of each game last time, kept under the game's git
       # tree, so a game that hasn't changed isn't exported again
@@ -386,11 +441,11 @@ jobs:
   # The check the `main` ruleset requires, by this name. The game checks run
   # only for the games a pull request touched, so no one of them can be
   # required; this job always reports, and passes when `changes`, `deploy`
-  # and every game check and the quizzes' check passed (or were skipped
+  # and every game check, the quizzes' check and the lessons' check passed (or were skipped
   # because nothing needed them). Pull requests auto-merge on it (see AGENTS.md).
   ci:
     name: CI passed
-    needs: [changes, check, quiz, deploy]
+    needs: [changes, check, quiz, lessons, deploy]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -401,9 +456,11 @@ jobs:
           CHANGES: ${{ needs.changes.result }}
           CHECK: ${{ needs.check.result }}
           QUIZ: ${{ needs.quiz.result }}
+          LESSONS: ${{ needs.lessons.result }}
           DEPLOY: ${{ needs.deploy.result }}
         run: |
-          echo "changes: $CHANGES, game checks: $CHECK, quiz check: $QUIZ, deploy: $DEPLOY"
+          echo "changes: $CHANGES, game checks: $CHECK, quiz check: $QUIZ, lessons check: $LESSONS, deploy: $DEPLOY"
           [ "$CHANGES" = success ] && [ "$DEPLOY" = success ] || exit 1
           case "$CHECK" in success|skipped) ;; *) exit 1 ;; esac
           case "$QUIZ" in success|skipped) ;; *) exit 1 ;; esac
+          case "$LESSONS" in success|skipped) ;; *) exit 1 ;; esac
