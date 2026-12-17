@@ -1,4 +1,4 @@
-@font-face{font-family:Pixel;src:url(../../../games/greedy/assets/fonts/PixelifySans.ttf)}
+@font-face{font-family:Title;src:url(../../../games/shell/assets/fonts/BebasNeue.ttf)}
 @font-face{font-family:Libre;src:url(../../../games/curb/assets/fonts/LibreFranklin.ttf);font-weight:100 900}
 *{box-sizing:border-box;margin:0}
 body{background:#071318;color:#eef6f4;font:700 36px Libre;--a:#ffb15c;--c:#a5b4fc;overflow:hidden}
@@ -11,16 +11,16 @@ b,header{color:var(--c);letter-spacing:2px;font-size:29px}
 .meter{display:flex;gap:9px;margin-left:auto;width:300px}
 i{background:#43506c;height:12px;flex:1}
 .lit{background:var(--a)}
-h1,h2,footer{font-family:Pixel;line-height:1}
-h1{font-size:162px;letter-spacing:-6px;margin:50px 0 32px}
-h2{font-size:65px;margin:23px 0}
+h1,h2,footer{font-family:Title;font-weight:400;line-height:.95;letter-spacing:1px}
+h1{font-size:200px;margin:50px 0 32px}
+h2{font-size:82px;margin:23px 0}
 em{color:var(--a);font-style:normal}
 strong{color:var(--a);font-size:53px;display:block}
 .thumb{padding:136px 96px}
 .label,#caption b{display:inline-block;background:var(--c);color:#091328;font-size:33px;font-weight:900;letter-spacing:2px;padding:12px 24px}
-footer{font-size:54px;white-space:nowrap;letter-spacing:5px;position:absolute;bottom:90px}
+footer{font-size:64px;white-space:nowrap;letter-spacing:6px;position:absolute;bottom:90px}
 .hero{position:absolute;left:80px;bottom:233px;padding:46px 56px;background:#090f21ed;border-left:12px solid var(--a);max-width:1080px}
-.hero h2{font-size:93px}
+.hero h2{font-size:120px}
 .hero strong,.hero .label{margin-top:34px}
 p{color:#e2e5f5;line-height:1.35}
 div.split{position:absolute;inset:115px 68px 195px;display:grid;grid-template-columns:575px minmax(0,1fr);gap:56px;align-items:center}
@@ -39,10 +39,10 @@ pre div{padding-left:30px;border-left:6px solid transparent}
 .number{color:#e0afff}
 aside{display:flex;align-items:center;gap:34px;color:#bcf5af;font-size:34px;background:#122c33}
 div.diagram{text-align:center;padding:195px 85px 0}
-.diagram>h2{font-size:90px}
+.diagram>h2{font-size:114px}
 .columns{display:flex;gap:34px;margin-top:65px}
 .columns section{flex:1;padding:54px 12px;border-top:6px solid var(--c)}
-.columns h2{color:var(--a);font-size:71px}
+.columns h2{color:var(--a);font-size:88px}
 #caption{position:absolute;bottom:0;width:100%;height:205px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(transparent,#050714dd 48%);font-size:51px;font-weight:900;text-shadow:0 4px 1px black,-2px -2px 2px black,2px 2px 2px black}
 #caption b{font-size:24px;text-transform:uppercase;padding:7px 19px;text-shadow:none}
 #caption.vera b{background:var(--a)}
