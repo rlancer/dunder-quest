@@ -4,8 +4,8 @@
   "title": "How to Put Your App on Your Own Domain: DNS Records, Free HTTPS and Platforms That Run Your Server",
   "summary": "How to put your app on your own domain: A, CNAME and TXT records, why the bare domain can't have a CNAME, free HTTPS through ACME, and the platforms that run your server, as long as it listens on $PORT.",
   "level": "beginner",
-  "duration": "4 min",
-  "durationIso": "PT4M15S",
+  "duration": "5 min",
+  "durationIso": "PT4M31S",
   "thumbnail": "videos/hosting-domains-and-platforms.png",
   "thumbnailAlt": "Pixel art: Vera, a hosting consultant with a tool bag, points furiously outside a dog-grooming salon while Darlene the groomer clutches her cheeks.",
   "thumb": [
@@ -74,7 +74,7 @@
   "cast": {
     "vera": {
       "name": "Vera",
-      "voice": "gVOibprogMfmHVVyo5r6"
+      "voice": "0A5CalUEzbF6CGKcYlFc"
     },
     "darlene": {
       "name": "Darlene",
@@ -91,21 +91,21 @@
       "title": "The domain goes nowhere"
     },
     {
-      "at": "1:00",
+      "at": "1:04",
       "title": "No CNAME on the bare domain"
     },
     {
-      "at": "2:06",
+      "at": "2:15",
       "title": "It works on my laptop"
     },
     {
-      "at": "3:01",
+      "at": "3:13",
       "title": "Always on, for a price"
     }
   ],
   "youtube": {
     "title": "How to Put Your App on Your Own Domain: DNS Records, Free HTTPS and Platforms That Run Your Server",
-    "description": "How to put your app on your own domain: A, CNAME and TXT records, why the bare domain can't have a CNAME, free HTTPS through ACME, and the platforms that run your server, as long as it listens on $PORT.\n\nHosting Nightmares • Hosting and deployment course, episode 2 of 5. Vera, a hosting consultant who has opinions about everything, rescues Suds, a dog-grooming salon whose new domain goes nowhere and whose booking server can't be reached. Every snippet on screen is a lesson card checked against the real tool (named-checkzone, Docker, Bun), and every price is checked against the provider's own pricing page, dated 17 December 2026.\n\nChapters\n0:00 The domain goes nowhere\n1:00 No CNAME on the bare domain\n2:06 It works on my laptop\n3:01 Always on, for a price\n\nRead the lessons and take the quick checks for free at https://dunderquest.com/learn/hosting/\n\nLike and subscribe for more Dunder Quest coding lessons! #DNS #WebHosting #Docker",
+    "description": "How to put your app on your own domain: A, CNAME and TXT records, why the bare domain can't have a CNAME, free HTTPS through ACME, and the platforms that run your server, as long as it listens on $PORT.\n\nHosting Nightmares • Hosting and deployment course, episode 2 of 5. Vera, a hosting consultant who has opinions about everything, rescues Suds, a dog-grooming salon whose new domain goes nowhere and whose booking server can't be reached. Every snippet on screen is a lesson card checked against the real tool (named-checkzone, Docker, Bun), and every price is checked against the provider's own pricing page, dated 17 December 2026.\n\nChapters\n0:00 The domain goes nowhere\n1:04 No CNAME on the bare domain\n2:15 It works on my laptop\n3:13 Always on, for a price\n\nRead the lessons and take the quick checks for free at https://dunderquest.com/learn/hosting/\n\nLike and subscribe for more Dunder Quest coding lessons! #DNS #WebHosting #Docker",
     "tags": [
       "custom domain",
       "dns records explained",
