@@ -67,6 +67,7 @@ const TOPIC_GROUP: Partial<Record<TopicKey, "web" | "data" | "systems" | "ai">> 
   shell: "systems",
   docker: "systems",
   auth: "web",
+  hosting: "web",
   ai: "ai",
   mcp: "ai",
 };

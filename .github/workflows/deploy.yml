@@ -125,11 +125,13 @@ jobs:
       - name: Check every quiz answer against the real tools
         run: bun content/quiz/verify.ts --require
 
-  # The written lessons that need real servers to check (content/lessons/
-  # verify.ts): today the enterprise auth lessons, against Keycloak, an MIT
-  # Kerberos KDC, OpenLDAP, and curl --negotiate with python-gssapi, when a
-  # pull request touched the lessons and on every push. Named like a game's
-  # check, so a push waits for it before deploying.
+  # The written lessons that need real servers or tools to check: the
+  # enterprise auth lessons (content/lessons/verify.ts), against Keycloak, an
+  # MIT Kerberos KDC, OpenLDAP, and curl --negotiate with python-gssapi; and
+  # the hosting lessons (content/lessons/verify-hosting.ts), against Docker,
+  # Vite, Miniflare with D1, git, named-checkzone and the Railway CLI. Run
+  # when a pull request touched the lessons and on every push. Named like a
+  # game's check, so a push waits for it before deploying.
   lessons:
     name: check (lessons)
     needs: changes
@@ -157,10 +159,11 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Install Kerberos, OpenLDAP, faketime and python-gssapi
+      # bind9-utils is named-checkzone, for the hosting lessons' DNS cards.
+      - name: Install Kerberos, OpenLDAP, faketime, python-gssapi and named-checkzone
         run: |
           sudo apt-get update -qq
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq krb5-kdc krb5-admin-server krb5-user slapd ldap-utils libkrb5-dev faketime
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq krb5-kdc krb5-admin-server krb5-user slapd ldap-utils libkrb5-dev faketime bind9-utils
           # Ubuntu's AppArmor profile for slapd keeps it to /etc/ldap and
           # /var/lib/ldap; verify.ts runs one from a scratch folder.
           if [ -f /etc/apparmor.d/usr.sbin.slapd ]; then sudo apparmor_parser -R /etc/apparmor.d/usr.sbin.slapd || true; fi
@@ -178,6 +181,12 @@ jobs:
 
       - name: Check the lessons against the real servers
         run: bun content/lessons/verify.ts --require
+
+      # Docker comes with the runner; Miniflare, Vite and the Railway CLI are
+      # installed by the script at pinned versions. It also fails a pull
+      # request once the hosting prices are more than 90 days old.
+      - name: Check the hosting lessons against the real tools
+        run: bun content/lessons/verify-hosting.ts --require
 
   # Builds the site and every game, and deploys them: a pull request to
   # dev.dunderquest.com straight away, without waiting for the checks, and
@@ -255,7 +264,7 @@ jobs:
           echo "JSONSCHEMA_PYTHON=$RUNNER_TEMP/jsonschema/bin/python" >> "$GITHUB_ENV"
 
       - name: Test live Shorts resolution and topic lessons
-        run: bun test site/pages/shorts.test.ts site/pages/learn.test.ts content/lessons/ai.test.ts content/lessons/auth.test.ts
+        run: bun test site/pages/shorts.test.ts site/pages/learn.test.ts content/lessons/ai.test.ts content/lessons/auth.test.ts content/lessons/hosting.test.ts
 
       # What Godot made of each game last time, kept under the game's git
       # tree, so a game that hasn't changed isn't exported again

@@ -1,0 +1,1157 @@
+{
+  "topic": "hosting",
+  "intro": "Twelve lessons on getting the app you built with AI onto the internet, and knowing what it will cost: what your app is made of, keeping keys secret, static hosting, domains and HTTPS, Heroku-style platforms, serverless functions, where data lives, AWS, Google Cloud and Azure, reading a pricing page, when Cloudflare is cheapest, surprise bills, and launch day. The running example is Crumb, a bakery's pre-order app.",
+  "specNote": "Prices were checked on 17 December 2026 on each provider's own pricing page or price API, and every one is listed with its source in content/lessons/hosting/prices.json; prices change, so check the provider before you commit. The examples are checked against the real tools: Docker, Bun, Vite 7, Miniflare (Cloudflare's local Workers runtime) with D1, git and BIND's named-checkzone.",
+  "lessons": [
+    {
+      "slug": "what-are-you-deploying",
+      "level": "beginner",
+      "title": "Know what you're deploying",
+      "summary": "An app is static files, a server, a database or a mix of them, and that decides where it can live and what it costs.",
+      "intro": "Before you pick a host, find out what your app is made of. An AI app builder usually hands you a front end that builds to plain files, often an API that has to run somewhere, and usually data that has to be kept. Each piece has different homes and different bills. The running example is Crumb, a bakery's pre-order app.",
+      "cards": [
+        {
+          "id": "vite-build-is-static",
+          "kicker": "Shell",
+          "title": "A front end builds to plain files",
+          "lang": "Shell",
+          "code": [
+            "$ npm run build",
+            "$ ls dist",
+            "assets  index.html",
+            "$ ls dist/assets",
+            "index-B3x9QkLm.js"
+          ],
+          "insight": "Vite (what Lovable, Bolt and most React starters use) turns your app into files a browser downloads: an index.html and hashed JavaScript in assets/. The hash changes with every build. Nothing has to keep running to serve them, so any static host or CDN can, usually for free."
+        },
+        {
+          "id": "server-needs-a-process",
+          "kicker": "TypeScript",
+          "title": "A server has to keep running",
+          "lang": "TypeScript",
+          "code": [
+            "const port = Number(process.env.PORT ?? 3000);",
+            "Bun.serve({",
+            "  port,",
+            "  hostname: \"0.0.0.0\",",
+            "  fetch: () => new Response(\"Crumb is up\"),",
+            "});"
+          ],
+          "insight": "As soon as code has to run when a request arrives (checking a password, calling an AI model with a secret key, saving an order), something has to run it: a server that stays up, or a function the host starts for each request."
+        },
+        {
+          "id": "what-crumb-needs",
+          "kicker": "Map",
+          "title": "Crumb, piece by piece",
+          "lang": "Markdown",
+          "code": [
+            "| Piece                    | What it is                          | Needs                    |",
+            "| ------------------------ | ----------------------------------- | ------------------------ |",
+            "| Menu and order form      | React, built by Vite                | Static hosting           |",
+            "| /api/describe            | Calls an AI model with a secret key | A server or a function   |",
+            "| Orders                   | Rows that must survive a redeploy   | A database               |"
+          ],
+          "insight": "Most vibe-coded apps have this shape. The front end is the cheap, easy part; the API and the data decide where you host and what you pay."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Crumb's build writes dist/ with index.html and assets/. Which part of Crumb can a free static host serve with nothing else?",
+          "options": [
+            "The menu and the order form",
+            "The /api/describe endpoint",
+            "Saving orders",
+            "All three"
+          ],
+          "answer": 0,
+          "hint": "Which parts are only files a browser downloads?",
+          "explanation": "The built front end is plain files. The API needs code running on a server, and orders need somewhere to be kept."
+        },
+        {
+          "prompt": "Your app's only backend code is one call to an AI model with your secret key. What does it need?",
+          "options": [
+            "Nothing: put the call in the React code",
+            "A database",
+            "Somewhere server-side to run the call: a function or a server",
+            "A bigger CDN"
+          ],
+          "answer": 2,
+          "hint": "Who would see the key if the browser made the call?",
+          "explanation": "Anything in the React code ships to every visitor, key included. The call has to run on a server or in a function, where the key stays private."
+        },
+        {
+          "prompt": "Which is the sign that your app needs a database, not just a server?",
+          "options": [
+            "It calls an API",
+            "It has more than one page",
+            "It uses React",
+            "It must remember things between requests and deploys, like orders"
+          ],
+          "answer": 3,
+          "hint": "What has to survive a restart?",
+          "explanation": "A server can answer requests without a database. Once something has to be kept, like orders, accounts or uploads, it needs a home that outlives the server."
+        }
+      ]
+    },
+    {
+      "slug": "keep-keys-off-the-browser",
+      "level": "beginner",
+      "title": "Keep your keys off the browser",
+      "summary": "A VITE_ variable is shipped to every visitor, so secret keys belong in server-side code and in the host's secrets.",
+      "intro": "The most common way a vibe-coded app gets expensive is a leaked API key: someone finds it in the JavaScript and runs up your AI bill. This lesson shows where keys leak and the small change that keeps them on the server.",
+      "cards": [
+        {
+          "id": "vite-prefix-leaks",
+          "kicker": "Gotcha",
+          "title": "VITE_ means public",
+          "lang": "TypeScript",
+          "code": [
+            "// src/main.ts in a Vite app",
+            "const key = import.meta.env.VITE_ANTHROPIC_API_KEY; // copied into the bundle",
+            "const safe = import.meta.env.ANTHROPIC_API_KEY; // undefined in the browser",
+            "document.body.dataset.ready = String(Boolean(key || safe));"
+          ],
+          "insight": "Vite copies every variable whose name starts with VITE_ into the JavaScript it ships, where anyone can read it with View Source. Variables without the prefix never reach the browser. Next.js does the same with NEXT_PUBLIC_.",
+          "warning": "If a key was ever in a VITE_ variable on a live site, treat it as stolen: revoke it and make a new one."
+        },
+        {
+          "id": "worker-holds-the-key",
+          "kicker": "Pattern",
+          "title": "Put the call behind your own endpoint",
+          "lang": "TypeScript",
+          "code": [
+            "export default {",
+            "  async fetch(request: Request, env: { ANTHROPIC_API_KEY: string }) {",
+            "    const url = new URL(request.url);",
+            "    if (url.pathname !== \"/api/describe\") return new Response(\"Not found\", { status: 404 });",
+            "    const { cake } = await request.json();",
+            "    const upstream = await fetch(\"https://api.anthropic.com/v1/messages\", {",
+            "      method: \"POST\",",
+            "      headers: {",
+            "        \"x-api-key\": env.ANTHROPIC_API_KEY,",
+            "        \"anthropic-version\": \"2026-10-21\",",
+            "        \"content-type\": \"application/json\",",
+            "      },",
+            "      body: JSON.stringify({",
+            "        model: \"claude-haiku-5-5\",",
+            "        max_tokens: 100,",
+            "        messages: [{ role: \"user\", content: `Describe ${String(cake).slice(0, 40)} in one line.` }],",
+            "      }),",
+            "    });",
+            "    return new Response(upstream.body, { status: upstream.status });",
+            "  },",
+            "};"
+          ],
+          "insight": "This is a Cloudflare Worker. The browser calls /api/describe on your own site, and only the Worker, running on Cloudflare's servers, sees the key. The same shape works as a Vercel or Netlify function, or an Express route on any server.",
+          "warning": "The endpoint is public now: anyone can call it and spend your AI credits. Before launch, add a rate limit or sign-in."
+        },
+        {
+          "id": "secret-not-in-git",
+          "kicker": "Shell",
+          "title": ".env stays out of git",
+          "lang": "Shell",
+          "code": [
+            "$ cat .gitignore",
+            ".env",
+            "$ git check-ignore -v .env",
+            ".gitignore:1:.env\t.env",
+            "$ npx wrangler secret put ANTHROPIC_API_KEY"
+          ],
+          "insight": "On your machine, keys live in .env, which git ignores. In production, hand them to the host as secrets (wrangler secret put on Cloudflare, or the environment variables page on Vercel, Netlify, Render, Railway or Fly.io), so they're never in the repo."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "What happens to this key when Crumb is built with Vite and deployed?",
+          "code": [
+            "VITE_STRIPE_SECRET_KEY=sk_live_..."
+          ],
+          "lang": "Shell",
+          "options": [
+            "Vite keeps it on the server",
+            "It's copied into the JavaScript every visitor downloads",
+            "Vite refuses to build",
+            "It's encrypted in the bundle"
+          ],
+          "answer": 1,
+          "hint": "Look at the prefix.",
+          "explanation": "The VITE_ prefix tells Vite to put the value into the client bundle, in plain text. Secret keys must never have it."
+        },
+        {
+          "prompt": "Where should Crumb's AI key live in production?",
+          "options": [
+            "In a VITE_ variable",
+            "Hard-coded in a React component",
+            "In a private file in the repo",
+            "As a secret on the host, read by server-side code"
+          ],
+          "answer": 3,
+          "hint": "Somewhere neither the browser nor the repo can see.",
+          "explanation": "Hosts store secrets outside your code and give them only to server-side code, such as a Worker's env or process.env in a function."
+        },
+        {
+          "prompt": "You moved the AI call into /api/describe. What's still left to do before launch?",
+          "options": [
+            "Limit who can call it and how often: anyone can",
+            "Nothing: a safe key means a safe endpoint",
+            "Move the key back into the browser",
+            "Turn off HTTPS"
+          ],
+          "answer": 0,
+          "hint": "The key is hidden, but who can use the endpoint?",
+          "explanation": "Hiding the key stops it being stolen, but the endpoint still spends your credits for anyone who calls it. Rate limits or sign-in stop that."
+        }
+      ]
+    },
+    {
+      "slug": "static-hosting",
+      "level": "beginner",
+      "title": "Static hosting: free, until it isn't",
+      "summary": "Static files are the cheapest thing to host, but free plans differ in what they count and what happens when you go over.",
+      "intro": "If your app is only files, hosting can cost nothing. The free plans aren't the same, though: some count bandwidth, some count deploys, and they all do something different when a busy month runs out the allowance.",
+      "cards": [
+        {
+          "id": "spa-fallback",
+          "kicker": "Config",
+          "title": "Send every page to index.html",
+          "lang": "JSON",
+          "code": [
+            "{",
+            "  \"name\": \"crumb\",",
+            "  \"compatibility_date\": \"2026-08-01\",",
+            "  \"assets\": {",
+            "    \"directory\": \"./dist\",",
+            "    \"not_found_handling\": \"single-page-application\"",
+            "  }",
+            "}"
+          ],
+          "insight": "A React app with pages like /cakes/42 has only one real HTML file, index.html. Without a fallback, refreshing /cakes/42 is a 404. In a Cloudflare wrangler.json, this setting serves index.html for any page that isn't a file; on Netlify it's a _redirects line, /* /index.html 200."
+        },
+        {
+          "id": "netlify-credits",
+          "kicker": "Prices",
+          "title": "Netlify's free plan, in credits",
+          "lang": "TypeScript",
+          "code": [
+            "// Checked 17 Dec 2026: content/lessons/hosting/prices.json",
+            "const netlify = { free: 300, perProductionDeploy: 15, perPreviewDeploy: 0, perGbBandwidth: 20, per10kRequests: 2 };",
+            "",
+            "function netlifyCredits(deploys: number, gb: number, requests: number) {",
+            "  return deploys * netlify.perProductionDeploy + gb * netlify.perGbBandwidth + (requests / 10_000) * netlify.per10kRequests;",
+            "}",
+            "",
+            "netlifyCredits(20, 0, 0); // 300",
+            "netlifyCredits(4, 10, 300_000); // 320"
+          ],
+          "insight": "Netlify's free plan is 300 credits a month, and twenty production deploys use all of it before a single visitor arrives. Deploy previews and branch deploys cost nothing, so iterate on a branch and deploy to production less often.",
+          "warning": "When a free Netlify team runs out of credits, every one of its sites shows 'Site not available' until the next billing cycle, or an upgrade."
+        },
+        {
+          "id": "free-static-compared",
+          "kicker": "Compare",
+          "title": "Free static hosting, side by side",
+          "lang": "Markdown",
+          "code": [
+            "| Host                      | Free plan for static files                        | When you go over                  |",
+            "| ------------------------- | ------------------------------------------------- | --------------------------------- |",
+            "| Cloudflare                | Static asset requests free and unlimited, no egress charges | Nothing to go over        |",
+            "| Netlify                   | 300 credits a month: 20 a GB, 15 a production deploy | Every site paused to next cycle |",
+            "| Vercel Hobby              | 100 GB of Fast Data Transfer a month              | Paused; Hobby can't buy more      |",
+            "| Azure Static Web Apps     | 100 GB of bandwidth per subscription              | The site isn't served             |",
+            "| DigitalOcean App Platform | 3 static-site apps                                | $3 a month per extra static app   |"
+          ],
+          "insight": "For an app that's only files, Cloudflare's free plan is very hard to beat: requests for static assets are free and unlimited and nothing is charged for transfer. The others are generous until a busy month."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Crumb's menu loads, but refreshing on /cakes/42 shows a 404. What's missing?",
+          "options": [
+            "A database",
+            "HTTPS",
+            "A fallback that serves index.html for pages that aren't files",
+            "A bigger plan"
+          ],
+          "answer": 2,
+          "hint": "How many real HTML files does a React app have?",
+          "explanation": "There's no file at /cakes/42: the React router draws that page in the browser. The host has to serve index.html for it so the router can start."
+        },
+        {
+          "prompt": "You're on Netlify's free plan and deploy to production after every AI edit, about 25 times this month. What happens?",
+          "options": [
+            "Nothing: deploys are free",
+            "Netlify bills the overage to your card",
+            "Your sites pause once the 300 credits are gone, and 20 deploys use them all",
+            "Only deploy previews stop"
+          ],
+          "answer": 2,
+          "hint": "How many credits does one production deploy cost?",
+          "explanation": "Each production deploy costs 15 credits, so 20 of them use the whole 300. Then every site on the team is paused until the next cycle."
+        },
+        {
+          "prompt": "A static site serves 2 TB in a month. Which free plan charges nothing for that transfer and keeps serving?",
+          "options": [
+            "Cloudflare",
+            "Netlify Free",
+            "Vercel Hobby",
+            "Azure Static Web Apps Free"
+          ],
+          "answer": 0,
+          "hint": "Which one has no bandwidth allowance to run out of?",
+          "explanation": "Cloudflare doesn't charge for egress, and requests for static assets are free and unlimited. The other free plans cap bandwidth at 100 GB or less."
+        }
+      ]
+    },
+    {
+      "slug": "domains-dns-and-https",
+      "level": "intermediate",
+      "title": "Domains, DNS and HTTPS",
+      "summary": "Point the domain at the host with an A or CNAME record, and the host gets the HTTPS certificate for you.",
+      "intro": "Every host gives your app an address like crumb-7f3.pages.dev. Putting it on crumb.example takes two or three DNS records, and the rule that trips everyone up is about the bare domain.",
+      "cards": [
+        {
+          "id": "zone-records",
+          "kicker": "DNS",
+          "title": "The records you'll actually touch",
+          "lang": "DNS",
+          "code": [
+            "$TTL 300",
+            "@    IN SOA   ns1.crumb.example. admin.crumb.example. 1 7200 3600 1209600 300",
+            "@    IN NS    ns1.crumb.example.",
+            "ns1  IN A     203.0.113.53",
+            "@    IN A     203.0.113.10",
+            "www  IN CNAME crumb-7f3.pages.example.",
+            "@    IN TXT   \"verify=crumb-7f3\""
+          ],
+          "insight": "@ means the domain itself. An A record points a name at an IP address; a CNAME points a name at another name, which is what hosts usually ask for (www to your app's address); a TXT record proves you own the domain. Your DNS provider writes the SOA and NS lines for you."
+        },
+        {
+          "id": "apex-cname",
+          "kicker": "Gotcha",
+          "title": "No CNAME on the bare domain",
+          "lang": "Shell",
+          "code": [
+            "$ grep '^@.*CNAME' bad.zone",
+            "@    IN CNAME crumb-7f3.pages.example.",
+            "$ named-checkzone crumb.example bad.zone",
+            "dns_master_load: bad.zone:5: crumb.example: CNAME and other data",
+            "dns_master_load: bad.zone:5: crumb.example: CNAME and other data",
+            "dns_master_load: bad.zone:7: crumb.example: CNAME and other data",
+            "zone crumb.example/IN: loading from master file bad.zone failed: CNAME and other data",
+            "zone crumb.example/IN: not loaded due to errors."
+          ],
+          "insight": "The bare domain always has SOA and NS records, and a CNAME can't share its name with any other record. That's why hosts give you an A record (or ALIAS) for crumb.example and a CNAME for www, and why some DNS providers offer 'CNAME flattening', which looks the target up for you."
+        },
+        {
+          "id": "https-is-automatic",
+          "kicker": "HTTP",
+          "title": "HTTPS comes free with the host",
+          "lang": "HTTP",
+          "code": [
+            "GET /.well-known/acme-challenge/LoqXcYV8q5ONbJQxbmR7SCTNo3tiAXDfowyjxAjEuX0 HTTP/1.1",
+            "Host: crumb.example"
+          ],
+          "insight": "Every host in this topic gets and renews certificates for you, from an authority like Let's Encrypt, through the ACME protocol (RFC 8555). It proves it controls the domain, for example by answering a request like this one on port 80. Your part is to point DNS at the host and wait.",
+          "warning": "Changes take up to the record's TTL to reach everyone: 300 seconds here. Lower the TTL a day ahead when you move hosts."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Your host says: point www at crumb-7f3.pages.dev. Which record do you add?",
+          "options": [
+            "An A record",
+            "A CNAME record",
+            "A TXT record",
+            "An MX record"
+          ],
+          "answer": 1,
+          "hint": "You're pointing a name at another name.",
+          "explanation": "A CNAME makes www an alias of the host's name, so when the host changes its IP addresses, your domain follows."
+        },
+        {
+          "prompt": "Why does named-checkzone refuse @ IN CNAME crumb-7f3.pages.dev. on the bare domain?",
+          "options": [
+            "CNAMEs are only allowed on subdomains",
+            "CNAMEs don't work with HTTPS",
+            "The TTL is too low",
+            "The bare domain has SOA and NS records, and a CNAME can't share a name with other records"
+          ],
+          "answer": 3,
+          "hint": "What does the error say: CNAME and ...?",
+          "explanation": "'CNAME and other data': a CNAME must be the only record at its name, and the bare domain always has SOA and NS. Use an A record or your DNS provider's ALIAS or flattening instead."
+        },
+        {
+          "prompt": "The records are in. Who gets crumb.example its HTTPS certificate?",
+          "options": [
+            "You, by buying one",
+            "Your browser",
+            "The host, automatically, through ACME",
+            "Nobody: HTTPS needs a paid plan"
+          ],
+          "answer": 2,
+          "hint": "RFC 8555 automates it.",
+          "explanation": "Hosts request and renew certificates through ACME once DNS points at them. There's nothing to buy or upload."
+        }
+      ]
+    },
+    {
+      "slug": "git-push-platforms",
+      "level": "intermediate",
+      "title": "Platforms that run your server for you",
+      "summary": "Heroku-style platforms run your server from a git push or a Dockerfile, as long as it listens on $PORT on every interface.",
+      "intro": "Heroku, Render, Railway, Fly.io and DigitalOcean App Platform take your code, build it and keep it running. They all ask the same two things of your server, and their prices for a small always-on app are close.",
+      "cards": [
+        {
+          "id": "listen-on-port",
+          "kicker": "Contract",
+          "title": "Listen on $PORT, on 0.0.0.0",
+          "lang": "TypeScript",
+          "code": [
+            "const port = Number(process.env.PORT ?? 3000);",
+            "Bun.serve({",
+            "  port,",
+            "  hostname: \"0.0.0.0\", // not \"127.0.0.1\": that only answers from inside the container",
+            "  fetch: () => new Response(\"Crumb is up\"),",
+            "});"
+          ],
+          "insight": "These platforms start your app and say which port to use in the PORT variable, then reach it over the container's network. An app bound to 127.0.0.1 (localhost) works on your laptop and is unreachable there: the connection is refused or reset."
+        },
+        {
+          "id": "dockerfile",
+          "kicker": "Dockerfile",
+          "title": "One Dockerfile runs anywhere",
+          "lang": "Dockerfile",
+          "code": [
+            "FROM oven/bun:1.4-alpine",
+            "WORKDIR /app",
+            "COPY server.ts .",
+            "CMD [\"bun\", \"server.ts\"]"
+          ],
+          "insight": "Render, Railway, Fly.io, DigitalOcean, Google Cloud Run and Azure Container Apps all run a Dockerfile as it is. Most can also build without one by spotting your package.json, but a Dockerfile makes the build the same everywhere, and makes moving hosts easy."
+        },
+        {
+          "id": "paas-prices",
+          "kicker": "Prices",
+          "title": "The smallest always-on server, by platform",
+          "lang": "TypeScript",
+          "code": [
+            "// USD a month. Checked 17 Dec 2026: content/lessons/hosting/prices.json",
+            "const alwaysOn = {",
+            "  fly: 2.19, // shared-cpu-1x, 256 MB",
+            "  digitalocean: 5, // App Platform, 512 MiB",
+            "  render: 7, // 0.5 CPU, 512 MB",
+            "  heroku: 7, // Basic dyno",
+            "  railway: 5, // Hobby plan fee, which includes $5 of usage",
+            "};"
+          ],
+          "insight": "These are small boxes that never sleep. Railway is the odd one out: it bills what you use ($10 per GB of memory and $20 per vCPU a month), so a 0.5 GB app's memory alone is $5 a month, the usage the Hobby plan's fee includes, and its CPU is on top. The free tiers all sleep: Render's free web service spins down after 15 idle minutes and takes about a minute to wake; Heroku's $5 Eco dynos sleep after 30.",
+          "warning": "Fly.io's free plan ($5 of usage a month, with a card) isn't a cap: go over and the whole month is billed at standard rates."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Crumb works on your laptop, but Render's health check never reaches it. What's wrong?",
+          "code": [
+            "app.listen(3000, \"localhost\");"
+          ],
+          "lang": "TypeScript",
+          "options": [
+            "Render doesn't support Node",
+            "It ignores $PORT and listens only on localhost",
+            "It needs a database first",
+            "Port 3000 is reserved"
+          ],
+          "answer": 1,
+          "hint": "Two things in that one line.",
+          "explanation": "The platform tells the app which port to use in $PORT and connects over the network. An app on a fixed port, bound to localhost, can't be reached from outside its container."
+        },
+        {
+          "prompt": "Your demo is on Render's free plan. A client opens it after lunch and it takes about a minute to load. Why?",
+          "options": [
+            "The free instance spun down after 15 idle minutes and is starting up",
+            "DNS is slow",
+            "A build is running",
+            "Render slows down free bandwidth"
+          ],
+          "answer": 0,
+          "hint": "What do free instances do when nobody visits?",
+          "explanation": "Render spins a free web service down after 15 minutes without traffic, and waking it takes about a minute. Paid instances stay up."
+        },
+        {
+          "prompt": "Which of these bills by the memory and CPU you actually use, rather than a fixed instance price?",
+          "options": [
+            "Heroku Basic",
+            "Render's $7 instance",
+            "DigitalOcean's $5 container",
+            "Railway"
+          ],
+          "answer": 3,
+          "hint": "Which one's plan fee includes usage credit?",
+          "explanation": "Railway charges per second for memory and CPU used ($10 per GB and $20 per vCPU a month), with the plan fee covering the first $5."
+        }
+      ]
+    },
+    {
+      "slug": "serverless-and-the-edge",
+      "level": "intermediate",
+      "title": "Serverless functions: per request, no disk",
+      "summary": "Functions cost nothing when idle and forget everything between requests, and hosts bill the time they spend waiting very differently.",
+      "intro": "Instead of a server that's always up, a function runs only when a request comes in. That's ideal for a quiet app and a trap for one that waits a lot, because some hosts bill the waiting and some don't. Vibe-coded apps wait a lot: on AI models.",
+      "cards": [
+        {
+          "id": "wall-clock-vs-cpu",
+          "kicker": "Prices",
+          "title": "Waiting on an AI model: who bills for it?",
+          "lang": "TypeScript",
+          "code": [
+            "// Checked 17 Dec 2026: content/lessons/hosting/prices.json",
+            "const lambda = { freeRequests: 1_000_000, perMillionRequests: 0.2, freeGbSeconds: 400_000, perGbSecond: 0.0000166667 };",
+            "const workers = { monthly: 5, includedRequests: 10_000_000, perMillionRequests: 0.3, includedCpuMs: 30_000_000, perMillionCpuMs: 0.02 };",
+            "const cents = (usd: number) => Math.round(usd * 100) / 100;",
+            "",
+            "// AWS Lambda bills memory × wall-clock time, waiting included.",
+            "function lambdaBill(requests: number, memoryGb: number, seconds: number) {",
+            "  const gbSeconds = Math.max(0, requests * memoryGb * seconds - lambda.freeGbSeconds);",
+            "  const paidRequests = Math.max(0, requests - lambda.freeRequests);",
+            "  return cents(gbSeconds * lambda.perGbSecond + (paidRequests / 1e6) * lambda.perMillionRequests);",
+            "}",
+            "",
+            "// Cloudflare Workers bill CPU time: waiting on fetch() isn't counted.",
+            "function workersBill(requests: number, cpuMs: number) {",
+            "  const extraRequests = Math.max(0, requests - workers.includedRequests);",
+            "  const extraCpuMs = Math.max(0, requests * cpuMs - workers.includedCpuMs);",
+            "  return cents(workers.monthly + (extraRequests / 1e6) * workers.perMillionRequests + (extraCpuMs / 1e6) * workers.perMillionCpuMs);",
+            "}",
+            "",
+            "// 3 million requests a month, each waiting 4 s on the model and using 5 ms of CPU",
+            "lambdaBill(3_000_000, 0.5, 4); // 93.73",
+            "workersBill(3_000_000, 5); // 5"
+          ],
+          "insight": "An app that mostly waits on an AI model is Cloudflare's best case. Lambda, and any host that bills GB-seconds, charges for every second a function sits waiting; Workers charge CPU milliseconds, and Cloudflare's docs say waiting on network requests doesn't count. Vercel's Fluid compute is in between: its Active CPU stops during I/O, but provisioned memory keeps billing."
+        },
+        {
+          "id": "front-page-month",
+          "kicker": "Prices",
+          "title": "The same app in a front-page month",
+          "lang": "TypeScript",
+          "code": [
+            "// Ten times the traffic, with the functions above",
+            "lambdaBill(30_000_000, 0.5, 4); // 999.14",
+            "workersBill(30_000_000, 5); // 13.4"
+          ],
+          "insight": "Ten times the requests makes the Lambda bill about ten times bigger, because every request's waiting is billed. On Workers the $5 plan absorbs most of it, and only the requests and CPU milliseconds past the included 10 million and 30 million are charged."
+        },
+        {
+          "id": "functions-forget",
+          "kicker": "Limits",
+          "title": "Functions forget, and they stop",
+          "lang": "Markdown",
+          "code": [
+            "| Limit                       | AWS Lambda   | Vercel Functions             | Cloudflare Workers                     |",
+            "| --------------------------- | ------------ | ---------------------------- | -------------------------------------- |",
+            "| Files kept between requests | Not reliably | Not reliably                 | No disk                                |",
+            "| Longest run                 | 15 minutes   | 300 s on Hobby, 800 s on Pro | 30 s of CPU by default, 5 min at most  |"
+          ],
+          "insight": "A function starts for a request and may be gone after it, so anything it writes to disk is lost: orders go to a database. Long jobs, like rendering video or big AI batches, belong in a queue or on a server, not in a web request."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Crumb's /api/describe waits about 4 seconds on the AI model and uses 5 ms of CPU. On which host does the waiting itself cost nothing?",
+          "options": [
+            "AWS Lambda",
+            "Cloudflare Workers",
+            "All of them: waiting is always free",
+            "None: every host bills the waiting"
+          ],
+          "answer": 1,
+          "hint": "Which one bills CPU time rather than wall-clock time?",
+          "explanation": "Workers bill CPU milliseconds, and time spent waiting on fetch() isn't CPU time. Lambda bills memory for every second the function runs, waiting included."
+        },
+        {
+          "prompt": "A function saves each order to /tmp/orders.json. What happens to the orders?",
+          "options": [
+            "They're kept forever",
+            "The host backs them up every night",
+            "The deploy fails",
+            "They vanish when the instance is recycled, so use a database"
+          ],
+          "answer": 3,
+          "hint": "How long does a function's instance live?",
+          "explanation": "Instances come and go, and their disk goes with them. Anything that has to be kept goes to a database or storage service."
+        },
+        {
+          "prompt": "Which job doesn't belong in a single web request on Vercel's Hobby plan?",
+          "options": [
+            "Returning the menu",
+            "Saving an order",
+            "A 20-minute video render",
+            "Checking a password"
+          ],
+          "answer": 2,
+          "hint": "Compare it with the longest run.",
+          "explanation": "Hobby functions stop after 300 seconds. A 20-minute job needs a queue and a worker, or a server."
+        }
+      ]
+    },
+    {
+      "slug": "where-the-data-lives",
+      "level": "intermediate",
+      "title": "Where your data lives",
+      "summary": "A container's disk is wiped on every deploy, so data goes in a database or a volume, and free databases each have a catch.",
+      "intro": "An app builder often saves data to an SQLite file next to the code. That works on your laptop and loses every order on a platform. Here's why, and the places data can safely live.",
+      "cards": [
+        {
+          "id": "container-disk-resets",
+          "kicker": "Gotcha",
+          "title": "A deploy is a new disk",
+          "lang": "Shell",
+          "code": [
+            "$ docker run --name v1 crumb sh -c 'echo order-1 > /app/orders.txt; cat /app/orders.txt'",
+            "order-1",
+            "$ docker rm v1",
+            "v1",
+            "$ docker run --rm crumb sh -c 'cat /app/orders.txt'",
+            "cat: can't open '/app/orders.txt': No such file or directory"
+          ],
+          "insight": "Every deploy on Render, Railway, Fly.io, Heroku or Cloud Run starts a fresh container from your image, exactly like the second docker run here. An SQLite file written next to your code is gone with the old container."
+        },
+        {
+          "id": "volume-keeps-it",
+          "kicker": "Fix",
+          "title": "A volume outlives the container",
+          "lang": "Shell",
+          "code": [
+            "$ docker run --rm -v crumb-data:/data crumb sh -c 'echo order-1 >> /data/orders.txt'",
+            "$ docker run --rm -v crumb-data:/data crumb sh -c 'cat /data/orders.txt'",
+            "order-1"
+          ],
+          "insight": "A volume is a disk that survives deploys: Fly.io and Railway volumes, Render persistent disks. It's cheap ($0.15 per GB a month on Fly.io and Railway, $0.25 on Render), but it's attached to one machine, so you can't run two copies of the app side by side."
+        },
+        {
+          "id": "free-database-catches",
+          "kicker": "Compare",
+          "title": "Free databases and their catches",
+          "lang": "Markdown",
+          "code": [
+            "| Service          | Free plan                          | The catch                                         | Cheapest paid           |",
+            "| ---------------- | ---------------------------------- | ------------------------------------------------- | ----------------------- |",
+            "| Render Postgres  | One database, 1 GB                 | Expires 30 days after creation; deleted after 14 more | $6 a month          |",
+            "| Supabase         | 500 MB a project, 2 projects       | Paused after 1 week without activity              | Pro, $25 a month        |",
+            "| Neon             | 1 GB and 100 CU-hours a project    | Scales to zero after 5 idle minutes               | $0.106 a CU-hour        |",
+            "| Cloudflare D1    | 5 GB in all                        | 5 million rows read a day                          | Part of Workers Paid   |",
+            "| Heroku Postgres  | None                               |                                                   | Essential-0, $5 a month |"
+          ],
+          "insight": "A free database is fine for a demo and a risk for real orders: read the catch before customers arrive. A Neon database that scaled to zero wakes on the next query; a Render database past its grace period is deleted."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Crumb writes orders to orders.db (SQLite) next to its code on Render, with no disk attached. After the next deploy...",
+          "options": [
+            "The orders are all still there",
+            "The orders are gone: the new container starts from the image",
+            "Render merges the two files",
+            "The deploy fails"
+          ],
+          "answer": 1,
+          "hint": "What does each deploy start from?",
+          "explanation": "Each deploy starts a new container from the image, which doesn't have the orders. Keep them in a database, or on a persistent disk."
+        },
+        {
+          "prompt": "Which free database is deleted if you don't upgrade it?",
+          "options": [
+            "Neon's",
+            "Supabase's",
+            "Render's Postgres: 30 days after creation, plus a 14-day grace period",
+            "Cloudflare D1's"
+          ],
+          "answer": 2,
+          "hint": "One of them has an expiry date.",
+          "explanation": "Render's free Postgres expires 30 days after it's made, and is deleted 14 days later unless you upgrade. Supabase pauses idle projects; Neon scales to zero."
+        },
+        {
+          "prompt": "Why might a volume be the wrong home for Crumb's orders once it gets busy?",
+          "options": [
+            "Volumes are read-only",
+            "Volumes cost more than any database",
+            "It's attached to one machine, so you can't run two copies of the app",
+            "Volumes are wiped on deploy"
+          ],
+          "answer": 2,
+          "hint": "Think about scaling out.",
+          "explanation": "A volume belongs to one machine in one region. To run more than one copy of the app, the data has to be in a database they can all reach."
+        }
+      ]
+    },
+    {
+      "slug": "the-big-clouds",
+      "level": "intermediate",
+      "title": "AWS, Google Cloud and Azure",
+      "summary": "The big clouds run containers that scale to zero for a few dollars, and bill every gigabyte you send to the internet.",
+      "intro": "AWS, Google Cloud and Azure can host anything, which makes them hard to start with. For a vibe-coded app, a handful of their services matter, and two of them price containers almost identically.",
+      "cards": [
+        {
+          "id": "scale-to-zero-bill",
+          "kicker": "Prices",
+          "title": "Cloud Run and Container Apps, side by side",
+          "lang": "TypeScript",
+          "code": [
+            "// Request-based billing. Checked 17 Dec 2026: content/lessons/hosting/prices.json",
+            "const cloudRun = { perVcpuSecond: 0.000024, perGibSecond: 0.0000025, perMillionRequests: 0.4, freeVcpuSeconds: 180_000, freeGibSeconds: 360_000, freeRequests: 2_000_000 };",
+            "const containerApps = { perVcpuSecond: 0.000024, perGibSecond: 0.000003, perMillionRequests: 0.4, freeVcpuSeconds: 180_000, freeGibSeconds: 360_000, freeRequests: 2_000_000 };",
+            "const cents = (usd: number) => Math.round(usd * 100) / 100;",
+            "",
+            "// busySeconds: time an instance has at least one request in flight",
+            "function containerBill(p: typeof cloudRun, busySeconds: number, vcpu: number, gib: number, requests: number) {",
+            "  const cpu = Math.max(0, busySeconds * vcpu - p.freeVcpuSeconds) * p.perVcpuSecond;",
+            "  const memory = Math.max(0, busySeconds * gib - p.freeGibSeconds) * p.perGibSecond;",
+            "  const calls = (Math.max(0, requests - p.freeRequests) / 1e6) * p.perMillionRequests;",
+            "  return cents(cpu + memory + calls);",
+            "}",
+            "",
+            "// 1 vCPU and 0.5 GiB, busy 8 hours a day for 30 days, 3 million requests",
+            "containerBill(cloudRun, 8 * 3600 * 30, 1, 0.5, 3_000_000); // 17",
+            "containerBill(containerApps, 8 * 3600 * 30, 1, 0.5, 3_000_000); // 17.03",
+            "containerBill(cloudRun, 0, 1, 0.5, 0); // 0"
+          ],
+          "insight": "Google Cloud Run and Azure Container Apps run your Dockerfile and, with request-based billing, charge only while an instance is handling requests. No traffic, no bill. One instance serves many requests at once, so an app that waits on an AI model shares that waiting."
+        },
+        {
+          "id": "aws-map",
+          "kicker": "Map",
+          "title": "Where a small app goes on AWS",
+          "lang": "Markdown",
+          "code": [
+            "| Need             | AWS service                       | Note                                                    |",
+            "| ---------------- | --------------------------------- | ------------------------------------------------------- |",
+            "| Static site      | S3 and CloudFront, or Amplify     |                                                         |",
+            "| One small server | Lightsail                         | $5 a month: 0.5 GB of memory, 2 vCPUs, 1 TB of transfer |",
+            "| Functions        | Lambda                            | 1 million requests and 400,000 GB-seconds free a month  |",
+            "| Containers       | ECS Express Mode                  | App Runner stopped taking new customers on 30 April 2026 |"
+          ],
+          "insight": "Lightsail is AWS's closest thing to a fixed-price, Heroku-style box. A new free-plan account gets $100 of credits (up to $200 as you try services), and closes after 6 months or when the credits run out, unless you upgrade it to a paid plan.",
+          "warning": "The big clouds bill data sent to the internet. AWS gives 100 GB a month free across all its services, then charges $0.09 a GB in us-east-1."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Crumb on Cloud Run, with request-based billing, gets no traffic overnight. What do those hours cost?",
+          "options": [
+            "The full price of an instance",
+            "Nothing for CPU and memory: they're billed only while requests are handled",
+            "Half price",
+            "A flat $5"
+          ],
+          "answer": 1,
+          "hint": "What does request-based mean?",
+          "explanation": "With request-based billing, Cloud Run charges for CPU and memory only while an instance starts up or handles a request, so a quiet night costs nothing."
+        },
+        {
+          "prompt": "You want AWS's closest thing to a fixed-price Heroku box. Which service?",
+          "options": [
+            "Lambda",
+            "S3",
+            "App Runner",
+            "Lightsail"
+          ],
+          "answer": 3,
+          "hint": "Fixed monthly price, one server.",
+          "explanation": "Lightsail is one server for a fixed $5 a month at the smallest size, with transfer included."
+        },
+        {
+          "prompt": "Why isn't App Runner an option for a brand-new AWS account?",
+          "options": [
+            "It stopped accepting new customers on 30 April 2026",
+            "It's free only for 6 months",
+            "It only runs Python",
+            "It needs a VPN"
+          ],
+          "answer": 0,
+          "hint": "Read AWS's notice.",
+          "explanation": "AWS stopped taking new App Runner customers on 30 April 2026 and recommends ECS Express Mode for containers instead."
+        }
+      ]
+    },
+    {
+      "slug": "reading-a-pricing-page",
+      "level": "advanced",
+      "title": "Reading a pricing page",
+      "summary": "Hosts bill in requests, CPU-milliseconds, GB-seconds, vCPU-seconds, egress and instance-months, and which one applies decides your bill.",
+      "intro": "Every pricing page is in its own units. Once you can turn them into a monthly bill for your app's traffic, you can compare any two hosts, and see which one is cheapest for which kind of work.",
+      "cards": [
+        {
+          "id": "billing-units",
+          "kicker": "Units",
+          "title": "The units hosts bill in",
+          "lang": "Markdown",
+          "code": [
+            "| Unit            | Means                                          | Example                                |",
+            "| --------------- | ---------------------------------------------- | -------------------------------------- |",
+            "| Request         | One call to your app or function               | $0.30 a million (Workers)              |",
+            "| CPU-millisecond | Time the processor actually works              | $0.02 a million (Workers)              |",
+            "| GB-second       | Memory held × seconds running, waiting included | $0.0000166667 (Lambda)                |",
+            "| vCPU-second     | A virtual CPU allocated × seconds              | $0.000024 (Cloud Run)                  |",
+            "| Egress          | Gigabytes sent to visitors                     | $0.09 a GB after 100 GB (AWS)          |",
+            "| Instance-month  | A box that's always on                         | $7 (Render, 512 MB)                    |"
+          ],
+          "insight": "The first four grow with traffic; an instance-month doesn't, until the box is too small. Egress grows with the size of what you send: photos and video, not HTML."
+        },
+        {
+          "id": "busy-cpu-month",
+          "kicker": "Prices",
+          "title": "One CPU busy all month",
+          "lang": "TypeScript",
+          "code": [
+            "// Checked 17 Dec 2026: content/lessons/hosting/prices.json",
+            "const MONTH_SECONDS = 30 * 24 * 3600;",
+            "const cents = (usd: number) => Math.round(usd * 100) / 100;",
+            "const perCpuSecond = {",
+            "  workers: (0.02 / 1_000_000) * 1000, // $0.02 a million CPU-milliseconds",
+            "  railway: 0.00000772,",
+            "  cloudRun: 0.000024,",
+            "};",
+            "",
+            "function cpuMonth(host: keyof typeof perCpuSecond) {",
+            "  return cents(perCpuSecond[host] * MONTH_SECONDS);",
+            "}",
+            "",
+            "cpuMonth(\"workers\"); // 51.84",
+            "cpuMonth(\"railway\"); // 20.01",
+            "cpuMonth(\"cloudRun\"); // 62.21"
+          ],
+          "insight": "Second for second of real CPU work, Workers aren't the cheapest: a CPU kept busy all month costs more there than on Railway. Workers win when requests mostly wait, because waiting is free; a CPU-heavy job turns that around."
+        },
+        {
+          "id": "egress-bill",
+          "kicker": "Prices",
+          "title": "The egress line",
+          "lang": "TypeScript",
+          "code": [
+            "// Data sent to the internet, USD. Checked 17 Dec 2026: content/lessons/hosting/prices.json",
+            "const egress = {",
+            "  cloudflare: { freeGb: 0, perGb: 0 },",
+            "  aws: { freeGb: 100, perGb: 0.09 },",
+            "  fly: { freeGb: 0, perGb: 0.02 }, // North America and Europe",
+            "  railway: { freeGb: 0, perGb: 0.05 },",
+            "  render: { freeGb: 5, perGb: 0.15 }, // Hobby workspace",
+            "};",
+            "const cents = (usd: number) => Math.round(usd * 100) / 100;",
+            "",
+            "function egressBill(gb: number) {",
+            "  return Object.fromEntries(",
+            "    Object.entries(egress).map(([host, p]) => [host, cents(Math.max(0, gb - p.freeGb) * p.perGb)]),",
+            "  );",
+            "}",
+            "",
+            "egressBill(500); // {\"cloudflare\":0,\"aws\":36,\"fly\":10,\"railway\":25,\"render\":74.25}"
+          ],
+          "insight": "Transfer is where a photo-heavy app gets its surprise. Cloudflare doesn't charge for egress at all (nor does its R2 storage), which is its other big advantage beside CPU-time billing."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Which unit charges you while your code waits on a slow AI model?",
+          "options": [
+            "CPU-milliseconds",
+            "GB-seconds",
+            "Requests",
+            "Egress"
+          ],
+          "answer": 1,
+          "hint": "Which one counts seconds running, not seconds working?",
+          "explanation": "A GB-second is memory held for a second of running time, whether the code is working or waiting. CPU-milliseconds count only work."
+        },
+        {
+          "prompt": "A job keeps one CPU busy around the clock. With the prices in this lesson, which is cheapest?",
+          "options": [
+            "Workers",
+            "Cloud Run",
+            "Railway",
+            "They cost the same"
+          ],
+          "answer": 2,
+          "hint": "Run cpuMonth for each.",
+          "explanation": "A month of busy CPU costs $20.01 on Railway, $51.84 on Workers and $62.21 on Cloud Run."
+        },
+        {
+          "prompt": "Crumb serves 500 GB of cake photos this month. With these prices, what does Render's Hobby workspace charge for that transfer?",
+          "options": [
+            "$0",
+            "$36",
+            "$25",
+            "$74.25"
+          ],
+          "answer": 3,
+          "hint": "5 GB are included, then $0.15 a GB.",
+          "explanation": "495 GB past the included 5, at $0.15 a GB, is $74.25. The same month is $36 on AWS and $0 on Cloudflare."
+        }
+      ]
+    },
+    {
+      "slug": "when-cloudflare-is-cheapest",
+      "level": "advanced",
+      "title": "When Cloudflare is cheapest, and when it isn't",
+      "summary": "Cloudflare is hard to beat for apps that wait and send a lot, and gets expensive for CPU-heavy work and unindexed D1 queries.",
+      "intro": "Cloudflare's $5 Workers plan runs a lot of apps for $5 a month. It isn't always the cheapest, though, and the ways it gets expensive aren't the usual ones: it's CPU and database rows, not traffic.",
+      "cards": [
+        {
+          "id": "rows-read",
+          "kicker": "Gotcha",
+          "title": "D1 bills rows scanned, not rows returned",
+          "lang": "TypeScript",
+          "code": [
+            "// orders has 1,000 rows, and one of them is Ana's",
+            "const find = env.DB.prepare(\"SELECT * FROM orders WHERE email = ?\").bind(\"ana@crumb.example\");",
+            "(await find.all()).meta.rows_read; // 1000",
+            "await env.DB.exec(\"CREATE INDEX orders_email ON orders (email)\");",
+            "(await find.all()).meta.rows_read; // 2"
+          ],
+          "insight": "Run in Miniflare, Cloudflare's local copy of its runtime, the lookup reads all 1,000 rows without an index and 2 with one. D1's pricing page says the same thing: a query that filters on an unindexed column is billed for every row it has to scan."
+        },
+        {
+          "id": "rows-read-bill",
+          "kicker": "Prices",
+          "title": "What a missing index costs",
+          "lang": "TypeScript",
+          "code": [
+            "// D1 on Workers Paid. Checked 17 Dec 2026: content/lessons/hosting/prices.json",
+            "const d1 = { includedRowsRead: 25_000_000_000, perMillionRowsRead: 0.001 };",
+            "const cents = (usd: number) => Math.round(usd * 100) / 100;",
+            "",
+            "function rowsReadBill(queries: number, rowsPerQuery: number) {",
+            "  const extra = Math.max(0, queries * rowsPerQuery - d1.includedRowsRead);",
+            "  return cents((extra / 1e6) * d1.perMillionRowsRead);",
+            "}",
+            "",
+            "// 3 million lookups a month on a 1-million-row orders table",
+            "rowsReadBill(3_000_000, 1_000_000); // 2975",
+            "rowsReadBill(3_000_000, 2); // 0"
+          ],
+          "insight": "25 billion included rows sounds endless until every request scans the whole table. Index every column you filter on; the cost is one extra row written when you write that column."
+        },
+        {
+          "id": "cloudflare-fit",
+          "kicker": "Compare",
+          "title": "A good fit, and a poor one",
+          "lang": "Markdown",
+          "code": [
+            "| Cloudflare is cheapest when                       | Look elsewhere when                                    |",
+            "| ------------------------------------------------- | ------------------------------------------------------ |",
+            "| Requests mostly wait on other APIs                | Requests burn CPU: image resizing, PDFs, heavy maths   |",
+            "| You send a lot: no egress charges, free static assets | You need native Node add-ons or a long-running process |",
+            "| Traffic is spiky                                  | Your data must be in Postgres next to the code         |"
+          ],
+          "insight": "The $5 Workers Paid plan includes 10 million requests and 30 million CPU milliseconds a month, and charges nothing for egress or for static assets. The bill grows with CPU, D1 rows and add-on products, not with bytes. The free plan stops at 100,000 requests a day and 10 ms of CPU a request; past the daily limit, visitors get Error 1027 until midnight UTC.",
+          "warning": "Workers run JavaScript and WebAssembly in Cloudflare's own runtime, not Node.js. With the nodejs_compat flag much of Node's standard library works, but packages that ship compiled native add-ons can't load."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Which change to Crumb makes Cloudflare the wrong home for it?",
+          "options": [
+            "Adding an AI description endpoint",
+            "Serving 2 TB of photos",
+            "Resizing every uploaded photo on each request with a native image library",
+            "A traffic spike at 8 a.m."
+          ],
+          "answer": 2,
+          "hint": "Which one is CPU-heavy, or won't load at all?",
+          "explanation": "Image resizing burns CPU, which is what Workers bill for, and a native image library can't load in Workers. The other three are Cloudflare's strengths."
+        },
+        {
+          "prompt": "A D1 query returns 1 row, but its WHERE column has no index and the table has 1,000,000 rows. About how many rows read is it billed?",
+          "options": [
+            "1",
+            "About 1,000,000",
+            "None: reads are free",
+            "It depends on the size of the rows"
+          ],
+          "answer": 1,
+          "hint": "Scanned, not returned.",
+          "explanation": "Without an index, D1 scans every row to find the match, and bills every row scanned. Row size doesn't matter."
+        },
+        {
+          "prompt": "On the Workers Free plan, what happens to today's 100,001st request?",
+          "options": [
+            "It's billed at $0.30 a million",
+            "It's served as normal",
+            "It gets Error 1027 until midnight UTC",
+            "It's sent to a paid plan"
+          ],
+          "answer": 2,
+          "hint": "Free plans fail closed.",
+          "explanation": "The free plan allows 100,000 requests a day. Past that, Cloudflare answers Error 1027 until the limit resets at midnight UTC."
+        }
+      ]
+    },
+    {
+      "slug": "surprise-bills-and-spend-caps",
+      "level": "advanced",
+      "title": "Surprise bills and spend caps",
+      "summary": "Free plans usually stop your site when you go over and paid plans usually keep billing, so set a limit or a budget before launch.",
+      "intro": "The scary hosting stories are bills, not outages. Whether a busy month or a bug takes your site down or empties your bank account depends on the host and the plan, and on settings you can change today.",
+      "cards": [
+        {
+          "id": "caps-compared",
+          "kicker": "Compare",
+          "title": "Who stops the spending for you",
+          "lang": "Markdown",
+          "code": [
+            "| Host and plan            | Is there a hard stop?                                                         |",
+            "| ------------------------ | ----------------------------------------------------------------------------- |",
+            "| Cloudflare Workers Free  | Yes: Error 1027 past 100,000 requests a day                                    |",
+            "| Netlify Free             | Yes: every site paused once the 300 credits are gone                           |",
+            "| Vercel Hobby             | Yes: paused, and Hobby can't buy more usage                                   |",
+            "| Vercel Pro               | A $200 on-demand budget by default, with alerts; pausing at it is opt-in      |",
+            "| Railway                  | If you set one: a hard limit, $10 at least, takes every workload offline      |",
+            "| Supabase Pro             | A spend cap, on by default, that doesn't cover compute                        |",
+            "| Fly.io Free              | No: past $5 of usage the whole month is billed at standard rates              |",
+            "| AWS                      | Budgets alert; budget actions can apply IAM policies or target EC2 and RDS   |",
+            "| Neon                     | Alerts at 80% and 100%, no default hard cap                                   |"
+          ],
+          "insight": "Free plans mostly fail closed: the site goes down, the bill doesn't go up. Paid plans mostly fail open: the site stays up and the bill grows. Choose which you want before launch, not during a front-page day."
+        },
+        {
+          "id": "railway-limit",
+          "kicker": "Shell",
+          "title": "A hard limit on Railway",
+          "lang": "Shell",
+          "code": [
+            "$ railway usage limit set --target workspace --soft 75 --hard 125"
+          ],
+          "insight": "The soft limit only emails you. The hard limit takes every workload offline at $125, and Railway redeploys your services when you raise or remove it. Most hosts' budgets are alerts like the soft one, so read which kind yours is."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Which of these fail closed (the site goes down, the bill doesn't grow) on their free plans?",
+          "options": [
+            "Fly.io's free plan with a card",
+            "Netlify Free and Vercel Hobby",
+            "AWS with a budget",
+            "Railway with no limit set"
+          ],
+          "answer": 1,
+          "hint": "Which pause the site when the allowance runs out?",
+          "explanation": "Netlify pauses every site when the free credits are gone, and Vercel pauses a Hobby team over its limits. Fly.io bills the whole month instead."
+        },
+        {
+          "prompt": "You set a $50 AWS Budget. A bug makes Lambda loop all weekend. What does the budget do on its own?",
+          "options": [
+            "Stops Lambda at $50",
+            "Refunds what's over",
+            "Alerts you, and stops nothing unless you add a budget action",
+            "Deletes the function"
+          ],
+          "answer": 2,
+          "hint": "Budgets watch; actions act.",
+          "explanation": "An AWS Budget alerts. Budget actions can apply an IAM policy or a service control policy, or target EC2 and RDS instances, but only if you set them up."
+        },
+        {
+          "prompt": "On Vercel Pro your app goes viral. What happens at the default $200 on-demand budget?",
+          "options": [
+            "Projects pause by themselves",
+            "You're alerted, and projects keep running unless you turned on pausing",
+            "New deploys are blocked",
+            "The budget doubles"
+          ],
+          "answer": 1,
+          "hint": "Is pausing on by default?",
+          "explanation": "Vercel alerts at 50%, 75% and 100% of the budget. Pausing production deployments at the limit is a setting you have to turn on."
+        }
+      ]
+    },
+    {
+      "slug": "launch-day",
+      "level": "advanced",
+      "title": "Launch day: health checks, rollbacks and your own server",
+      "summary": "A health check stops a broken deploy taking over, a rehearsed rollback undoes one, and a small server of your own is the cheapest exit.",
+      "intro": "The last lesson is about the day it goes live, and the day it outgrows the platform. Three habits make deploys boring, and when the platform's price stops making sense, a small server of your own is cheaper than any of them.",
+      "cards": [
+        {
+          "id": "health-check",
+          "kicker": "TypeScript",
+          "title": "A health check the platform can ask",
+          "lang": "TypeScript",
+          "code": [
+            "Bun.serve({",
+            "  port: Number(process.env.PORT ?? 3000),",
+            "  hostname: \"0.0.0.0\",",
+            "  fetch(request) {",
+            "    const url = new URL(request.url);",
+            "    if (url.pathname === \"/healthz\") return new Response(\"ok\");",
+            "    return new Response(\"Crumb\");",
+            "  },",
+            "});"
+          ],
+          "insight": "Render, Railway, Fly.io and Cloud Run can each be given a health check path. A new version gets traffic only once it answers, so a deploy that crashes on start never replaces the one that works."
+        },
+        {
+          "id": "rollback",
+          "kicker": "Shell",
+          "title": "Undo a bad deploy",
+          "lang": "Shell",
+          "code": [
+            "$ npx wrangler rollback   # Cloudflare Workers: back to the previous version",
+            "$ heroku rollback         # Heroku: back to the previous release"
+          ],
+          "insight": "Every platform here keeps your previous deploys, and Netlify, Vercel, Render and Railway can roll back from their dashboards. Practise once before launch, while nothing is on fire. On Netlify, rolling back to an earlier production deploy costs no credits."
+        },
+        {
+          "id": "own-server",
+          "kicker": "Prices",
+          "title": "The exit: a server of your own",
+          "lang": "TypeScript",
+          "code": [
+            "// The cheapest small servers, a month (USD unless it says Eur). Checked 17 Dec 2026: content/lessons/hosting/prices.json",
+            "const servers = {",
+            "  digitaloceanDroplet: { monthly: 4, ramGb: 0.5, transferGib: 500 },",
+            "  lightsail: { monthly: 5, ramGb: 0.5, transferTb: 1 },",
+            "  hetzner: { monthlyEur: 5.49, ramGb: 1, transferTb: 20 }, // Helsinki, before VAT",
+            "};"
+          ],
+          "insight": "A small server is the cheapest home for a busy app, with far more transfer included, but you become the platform: updates, backups, HTTPS and restarts are yours. Open-source tools like Coolify and Kamal bring back git-push deploys on a box of your own. (Hetzner's cheapest server was listed as unavailable when these prices were checked.)"
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Your new version crashes on start, and the platform has a health check path. What do visitors see?",
+          "options": [
+            "The crash page",
+            "The previous version, still serving, because the new one never passed its check",
+            "A blank page",
+            "A DNS error"
+          ],
+          "answer": 1,
+          "hint": "When does a new version get traffic?",
+          "explanation": "With a health check, the platform sends traffic to the new version only once it answers, so the working version keeps serving."
+        },
+        {
+          "prompt": "What do you take on when you move Crumb to a $4 Droplet?",
+          "options": [
+            "Nothing: it's the same as Render",
+            "Only the DNS",
+            "Updates, backups, HTTPS and restarts",
+            "$0.09 a GB of egress"
+          ],
+          "answer": 2,
+          "hint": "What did the platform do for you?",
+          "explanation": "On your own server, the operating system, certificates, backups and keeping the app running are your job. Coolify or Kamal can take some of it back."
+        },
+        {
+          "prompt": "When is the best time to practise a rollback?",
+          "options": [
+            "Before launch, while nothing is broken",
+            "During the first outage",
+            "Never: platforms do it for you",
+            "After the first month"
+          ],
+          "answer": 0,
+          "hint": "When is it calm?",
+          "explanation": "Rolling back is quick once you've done it. The first time shouldn't be during an outage."
+        }
+      ]
+    }
+  ]
+}
