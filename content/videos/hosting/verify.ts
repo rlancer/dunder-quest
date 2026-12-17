@@ -27,6 +27,9 @@ export const VOICES: Record<string, string | string[]> = {
   vera: "RU8huomG1ebFQW6nNko3",
   theo: "Z750C5Od5qXCE2K3aYgR",
   darlene: "03vEurziQfq3V8WZhQvn",
+  barry: "xdiwAy0qLEm1dbmYpthk",
+  juno: "54Cze5LrTSyLgbO6Fhlc",
+  walt: "MKlLqCItoCkvdhrxgtLv",
   meter: "xZOJqW4KGiIUDbmeUtiQ",
 };
 /** The show it's a homage to, and its host, are never named (see the playbook's tracker row). */
