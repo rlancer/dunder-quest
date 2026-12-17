@@ -3,7 +3,7 @@
 // keyframes), so any frame renders the same on any worker.
 //
 // The picture is pixel art on a 480x270 grid shown at 4x: backgrounds are 528x297 so the camera can
-// pan, and the cast are separate sprites, so whoever is speaking bobs while the others breathe.
+// pan, and the cast are separate sprites, so they walk between spots, lean into their lines and breathe.
 // Motion is stepped at 12 fps, like the games it borrows its look from.
 const el = id => document.getElementById(id);
 const esc = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -50,7 +50,7 @@ function sprite(art, key, x, scale = 1, flip = false, lift = 0, extra = '') {
   const k = S * scale;
   const left = Math.round(x - w * scale / 2) * S;
   const top = (FLOOR - Math.round(h * scale) - lift) * S;
-  return `<img class="sprite" data-key="${key}" src="${art[key]}" style="left:${left}px;top:${top}px;width:${w*k}px;height:${h*k}px;${flip ? 'transform:scaleX(-1);' : ''}${extra}">`;
+  return `<img class="sprite" data-key="${key}" data-x="${x}" src="${art[key]}" style="left:${left}px;top:${top}px;width:${w*k}px;height:${h*k}px;${flip ? 'transform:scaleX(-1);' : ''}${extra}">`;
 }
 
 function highlight(line) {
@@ -156,16 +156,54 @@ window.render = t => {
     if (r) r.innerHTML = rain(t);
   }
 
-  // Cast: the speaker bobs at 12 fps, everyone else breathes; a hop when the shot cuts in.
-  for (const img of document.querySelectorAll('.sprite')) {
-    const key = img.dataset.key, who = key.split('_')[0];
+  // Cast (Rob, 17 December 2026: less bouncing, more moving). Everything is in whole art pixels.
+  // - Someone already in the last shot on the same background walks from their old spot to the new one;
+  //   anyone new to the shot steps in from the nearer side.
+  // - The speaker leans toward whoever they're talking to as the line starts, then moves a pixel at a
+  //   time with the speech, in a pattern that varies by line.
+  // - Listeners breathe, out of step with each other, and flinch away when Vera shouts.
+  const prev = actions[i - 1];
+  const sameSet = prev && prev.art === a.art && prev.kind !== 'split' && a.kind !== 'split';
+  const beatNo = beat ? beats.indexOf(beat) : -1;
+  const shouting = beatNo >= 0 && /^\[shouting\]/.test(video.beats[beatNo]?.say ?? '');
+  const lineAge = beat ? Math.max(0, t - beat.start) : 0;
+  const sprites = [...document.querySelectorAll('.sprite')];
+  const xs = sprites.map(img => Number(img.dataset.x));
+  const speakerX = xs[sprites.findIndex(img => img.dataset.key.split('_')[0] === speaking)];
+  sprites.forEach((img, n) => {
+    const key = img.dataset.key, who = key.split('_')[0], x = xs[n];
     const talking = who === speaking;
-    const bob = talking ? [0, -2, -3, -1][Math.floor(t * 10) % 4] : [0, -1][Math.floor(t * 2.2) % 2];
-    const hop = age < .3 ? -Math.round(Math.sin((age / .3) * Math.PI) * 6) : 0;
+    let dx = 0, dy = 0;
+    // Entrances: walk over from the last shot, or step in from the side.
+    const before = sameSet ? (prev.chars ?? []).find(c => c.who.split('_')[0] === who) : null;
+    const from = before ? (before.x ?? 264) : (a.kind === 'scene' || a.kind === 'outro') && age < .5 ? x + (x < 264 ? -22 : 22) : x;
+    const walk = clamp(step(age, 12) / (before ? .55 : .35));
+    if (from !== x && walk < 1) {
+      dx += Math.round((from - x) * (1 - easeOut(walk)));
+      dy -= Math.floor(age * 8) % 2;
+    }
+    if (talking) {
+      // Lean toward the listener (or the middle of the shot) as the line starts.
+      const toward = Math.sign(((sprites.length > 1 ? xs.find((_, k) => k !== n) : 264) ?? 264) - x) || 1;
+      const lean = lineAge < .5 ? Math.round(Math.sin(clamp(lineAge / .5) * Math.PI) * 3) : 0;
+      dx += toward * lean;
+      const pattern = [[0, -1, -1, 0, 0, 0, -1, 0], [0, 0, -1, -1, 0, -1, 0, 0], [-1, 0, 0, -1, -1, 0, 0, 0]][Math.max(0, beatNo) % 3];
+      dy += pattern[Math.floor(t * 7) % 8];
+      if (shouting && Math.floor(t * 7) % 8 === 2) dx += toward;
+    } else {
+      // Breathing, offset per character, and a flinch away from a shout.
+      dy -= Math.floor(t * 1.6 + n * .7) % 2;
+      if (shouting && speakerX !== undefined && lineAge < .45) {
+        const away = Math.sign(x - speakerX) || 1;
+        dx += away * Math.round(Math.sin(clamp(lineAge / .45) * Math.PI) * 4);
+        dy -= lineAge < .12 ? 1 : 0;
+      }
+    }
+    if (key === 'meter_alarm') dx += [0, 1, 0, -1][Math.floor(t * 12) % 4];
     const flash = key === 'meter_alarm' && Math.floor(t * 4) % 2 ? 'brightness(1.35) saturate(1.4)' : '';
-    img.style.translate = `0 ${(bob + hop) * S}px`;
+    img.style.translate = `${dx * S}px ${dy * S}px`;
     img.style.filter = `${talking || !speaking ? '' : 'brightness(.82)'} ${flash}`.trim() || 'none';
-  }
+  });
 
   // Title slam: punches in, holds, then shrinks to a corner chip so the scene gets the screen back.
   const slam = document.querySelector('.slam:not(.outro)'), chip = document.querySelector('.chip');
