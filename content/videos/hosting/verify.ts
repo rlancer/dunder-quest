@@ -21,9 +21,10 @@ import { topicLessons } from "../../lessons/lessons.ts";
 import { checkTopicVideo } from "../videos.ts";
 
 export const SERIES = "Hosting Nightmares";
-/** One Voice Library voice per character, kept across all five episodes. */
-export const VOICES: Record<string, string> = {
-  vera: "gVOibprogMfmHVVyo5r6",
+/** Each character's Voice Library voice. Vera's has a British accent from episode 2 on (Rob, 17 December
+ * 2026), so her episode 1 voice is listed too; everyone else keeps one voice across the series. */
+export const VOICES: Record<string, string | string[]> = {
+  vera: ["gVOibprogMfmHVVyo5r6", "0A5CalUEzbF6CGKcYlFc"],
   theo: "Z750C5Od5qXCE2K3aYgR",
   darlene: "03vEurziQfq3V8WZhQvn",
   meter: "xZOJqW4KGiIUDbmeUtiQ",
@@ -50,7 +51,7 @@ export async function verify(dir: string) {
   const v = await Bun.file(join(dir, "video.json")).json();
   const bank = topicLessons("hosting")!;
   assert.equal(v.series, SERIES);
-  for (const [who, member] of Object.entries<any>(v.cast)) assert.equal(member.voice, VOICES[who], `${who}'s voice`);
+  for (const [who, member] of Object.entries<any>(v.cast)) assert([VOICES[who]].flat().includes(member.voice), `${who}'s voice`);
 
   for (const [name, snippet] of Object.entries<any>(v.snippets)) {
     const card = cardIn(bank, snippet.card);
