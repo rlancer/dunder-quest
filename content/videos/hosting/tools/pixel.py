@@ -4,11 +4,12 @@ snaps them to the pixel grid). Run from the repo root:
 
   python3 content/videos/hosting/tools/pixel.py hosting-deploy-your-app            # every prompt below
   python3 content/videos/hosting/tools/pixel.py hosting-deploy-your-app bg_shop    # just one
+  python3 content/videos/hosting/tools/pixel.py hosting-domains-and-platforms      # episode 2's
 
 Raw images go to content/videos/hosting/<slug>/out/pixel_raw/ (git-ignored). Uses OpenRouter's image API
-(gpt-image, through the proxy; the key is a dummy). The PROMPTS below are episode 1's: a new episode adds
-its own bg_* sets and its owner's sheet_*, keeping PIX, BG and SHEET (the shared style) and VERA as written,
-so the series matches. Vera, Theo and the Meter's sprites already exist in content/videos/hosting/art/."""
+(gpt-image, through the proxy; the key is a dummy). EPISODES holds each episode's prompts: a new episode adds
+its own bg_* set and its owner's sheet_*, keeping PIX, BG and SHEET (the shared style) and VERA as written,
+so the series matches. Vera, the Meter and every owner so far already have sprites in content/videos/hosting/art/."""
 import base64, io, json, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -29,7 +30,9 @@ SHEET = PIX + ("A character sprite sheet on a fully transparent background: the 
 VERA = ("Vera, a sharp no-nonsense hosting consultant in her late forties: short dark hair streaked with silver, rolled-sleeve "
         "charcoal work shirt, dark jeans, boots, a worn olive canvas tool bag with a screwdriver and cables poking out over one shoulder")
 THEO = "Theo, a lanky young baker in his twenties: curly brown hair, flour-dusted cream apron over a grey shirt, dark trousers"
-PROMPTS = {
+DARLENE = ("Darlene, a big-hearted dog groomer in her fifties: warm brown skin, curly black hair streaked with grey tied up in "
+           "a teal bandana, a teal grooming smock with a towel over one shoulder, a dog brush in her smock pocket, rubber clogs")
+EP1 = {
     "bg_street": (BG + "Dawn on a rainy small-town high street, outside a tiny cosy bakery with a blank wooden sign, glowing fogged "
                   "shop windows full of bread, a green door, wet cobbled pavement with puddles, street lamps, purple-orange dawn sky.", "16:9"),
     "bg_office": (BG + "The cramped back office of a small bakery: a desk with a laptop showing abstract glowing blocks, a tangle of "
@@ -49,6 +52,25 @@ PROMPTS = {
                     "needle low. Pose 2: alarmed, needle slammed to the far side, red light on top flashing, little sparks. "
                     "Pose 3: serene and content, needle at zero, eyes closed peacefully.", "3:2"),
 }
+EP2 = {
+    "bg_street": (BG + "A drizzly evening on a small-town side street, outside a tiny cheerful dog-grooming salon with a blank "
+                  "teal awning, a big window with a fluffy white poodle sitting in it, a bone-shaped blank sign, a bicycle "
+                  "against the wall, wet pavement with puddles, street lamps, deep blue and pink dusk sky.", "16:9"),
+    "bg_office": (BG + "The cramped back room of a dog-grooming salon: a desk with a laptop showing abstract glowing blocks, a "
+                  "router with blinking lights, stacked dog crates, piles of folded towels, shampoo bottles, a pegboard of brushes "
+                  "and clippers, sticky notes, a lamp. No grooming tables, arms, poles or hanging loops. Warm light with a cold blue screen glow.", "16:9"),
+    "bg_shop": (BG + "Inside a bright, cheerful dog-grooming salon on a sunny morning: a low steel grooming table with no arm or loop, a big tiled dog "
+                "bath with a shower hose, a hanging dryer, shelves of colourful shampoo bottles, a front desk with a tablet "
+                "showing an abstract screen, paw-print floor tiles, big sunny windows, potted plants.", "16:9"),
+    "bg_confess": (BG + "A reality-TV interview corner: a dim corner of a dog-grooming salon with soft out-of-focus bokeh fairy "
+                   "lights, a single tall wooden stool in the centre, dog crates and towel shelves far behind in shadow, no grooming "
+                   "tables, arms, poles or hanging loops, moody teal and amber lighting.", "16:9"),
+    "sheet_darlene": (SHEET + f"{DARLENE}. Pose 1: standing nervously, hands clasped under her chin, worried smile. Pose 2: "
+                      "panicking, both hands pressed to her cheeks, mouth wide open. Pose 3: celebrating, one arm punching the "
+                      "air, the other hand on her hip, huge grin.", "3:2"),
+}
+EPISODES = {"hosting-deploy-your-app": EP1, "hosting-domains-and-platforms": EP2}
+PROMPTS = EPISODES[SLUG]
 
 def one(name):
     prompt, ratio = PROMPTS[name]

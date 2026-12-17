@@ -25,7 +25,8 @@ for raw in sorted(RAW.glob("bg_*.png")):
 
 SHEETS = {"sheet_vera": (["vera_fold", "vera_point", "vera_explain"], 168),
           "sheet_theo": (["theo_nervous", "theo_panic", "theo_cheer"], 172),
-          "sheet_meter": (["meter_calm", "meter_alarm", "meter_zen"], 112)}
+          "sheet_meter": (["meter_calm", "meter_alarm", "meter_zen"], 112),
+          "sheet_darlene": (["darlene_nervous", "darlene_panic", "darlene_cheer"], 166)}
 for sheet, (names, height) in SHEETS.items():
     if not (RAW / f"{sheet}.png").exists():
         continue

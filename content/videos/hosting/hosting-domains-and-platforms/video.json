@@ -1,0 +1,1203 @@
+{
+  "episode": 2,
+  "series": "Hosting Nightmares",
+  "title": "How to Put Your App on Your Own Domain: DNS Records, Free HTTPS and Platforms That Run Your Server",
+  "summary": "How to put your app on your own domain: A, CNAME and TXT records, why the bare domain can't have a CNAME, free HTTPS through ACME, and the platforms that run your server, as long as it listens on $PORT.",
+  "level": "beginner",
+  "duration": "4 min",
+  "durationIso": "PT4M15S",
+  "thumbnail": "videos/hosting-domains-and-platforms.png",
+  "thumbnailAlt": "Pixel art: Vera, a hosting consultant with a tool bag, points furiously outside a dog-grooming salon while Darlene the groomer clutches her cheeks.",
+  "thumb": [
+    "YOUR OWN DOMAIN",
+    "& A SERVER",
+    "DNS records · free HTTPS · $2.19 to $7 a month"
+  ],
+  "thumbArt": "street",
+  "thumbCast": [
+    [
+      "vera_point",
+      344
+    ],
+    [
+      "darlene_panic",
+      452
+    ]
+  ],
+  "url": "dunderquest.com/learn/hosting",
+  "fps": 30,
+  "tempo": 1.07,
+  "art": {
+    "street": "content/videos/hosting/hosting-domains-and-platforms/art/street.png",
+    "office": "content/videos/hosting/hosting-domains-and-platforms/art/office.png",
+    "shop": "content/videos/hosting/hosting-domains-and-platforms/art/shop.png",
+    "confess": "content/videos/hosting/hosting-domains-and-platforms/art/confess.png",
+    "vera_fold": "content/videos/hosting/art/vera_fold.png",
+    "vera_point": "content/videos/hosting/art/vera_point.png",
+    "vera_explain": "content/videos/hosting/art/vera_explain.png",
+    "darlene_nervous": "content/videos/hosting/art/darlene_nervous.png",
+    "darlene_panic": "content/videos/hosting/art/darlene_panic.png",
+    "darlene_cheer": "content/videos/hosting/art/darlene_cheer.png",
+    "meter_calm": "content/videos/hosting/art/meter_calm.png",
+    "meter_alarm": "content/videos/hosting/art/meter_alarm.png",
+    "meter_zen": "content/videos/hosting/art/meter_zen.png"
+  },
+  "music": {
+    "file": "content/videos/hosting/music_nightmares.ogg",
+    "gain_db": -8,
+    "duck": true
+  },
+  "sfxFiles": {
+    "sting": "content/videos/hosting/sfx/sting.ogg",
+    "whoosh": "content/videos/hosting/sfx/whoosh.ogg",
+    "slam": "content/videos/hosting/sfx/slam.ogg",
+    "scratch": "content/videos/hosting/sfx/scratch.ogg",
+    "alarm": "content/videos/hosting/sfx/alarm.ogg",
+    "till": "content/videos/hosting/sfx/till.ogg",
+    "sad": "content/videos/hosting/sfx/sad.ogg",
+    "cheer": "content/videos/hosting/sfx/cheer.ogg",
+    "blip": "content/videos/hosting/sfx/blip.ogg",
+    "type": "content/videos/hosting/sfx/type.ogg"
+  },
+  "sfxGain": {
+    "sting": -11,
+    "whoosh": -15,
+    "slam": -13,
+    "scratch": -13,
+    "alarm": -17,
+    "till": -13,
+    "sad": -11,
+    "cheer": -14,
+    "blip": -15,
+    "type": -17
+  },
+  "cast": {
+    "vera": {
+      "name": "Vera",
+      "voice": "gVOibprogMfmHVVyo5r6"
+    },
+    "darlene": {
+      "name": "Darlene",
+      "voice": "03vEurziQfq3V8WZhQvn"
+    },
+    "meter": {
+      "name": "The Meter",
+      "voice": "xZOJqW4KGiIUDbmeUtiQ"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "The domain goes nowhere"
+    },
+    {
+      "at": "1:00",
+      "title": "No CNAME on the bare domain"
+    },
+    {
+      "at": "2:06",
+      "title": "It works on my laptop"
+    },
+    {
+      "at": "3:01",
+      "title": "Always on, for a price"
+    }
+  ],
+  "youtube": {
+    "title": "How to Put Your App on Your Own Domain: DNS Records, Free HTTPS and Platforms That Run Your Server",
+    "description": "How to put your app on your own domain: A, CNAME and TXT records, why the bare domain can't have a CNAME, free HTTPS through ACME, and the platforms that run your server, as long as it listens on $PORT.\n\nHosting Nightmares • Hosting and deployment course, episode 2 of 5. Vera, a hosting consultant who has opinions about everything, rescues Suds, a dog-grooming salon whose new domain goes nowhere and whose booking server can't be reached. Every snippet on screen is a lesson card checked against the real tool (named-checkzone, Docker, Bun), and every price is checked against the provider's own pricing page, dated 17 December 2026.\n\nChapters\n0:00 The domain goes nowhere\n1:00 No CNAME on the bare domain\n2:06 It works on my laptop\n3:01 Always on, for a price\n\nRead the lessons and take the quick checks for free at https://dunderquest.com/learn/hosting/\n\nLike and subscribe for more Dunder Quest coding lessons! #DNS #WebHosting #Docker",
+    "tags": [
+      "custom domain",
+      "dns records explained",
+      "a record vs cname",
+      "cname on root domain",
+      "free https",
+      "lets encrypt",
+      "render free tier",
+      "railway pricing",
+      "fly.io",
+      "deploy a server",
+      "dockerfile",
+      "web hosting for beginners",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Hosting and Deployment",
+      "Lessons"
+    ],
+    "video": ""
+  },
+  "snippets": {
+    "zone": {
+      "card": "zone-records",
+      "lang": "DNS",
+      "title": "Crumb's zone: the records you touch",
+      "code": [
+        "$TTL 300",
+        "@    IN SOA   ns1.crumb.example. admin.crumb.example. 1 7200 3600 1209600 300",
+        "@    IN NS    ns1.crumb.example.",
+        "ns1  IN A     203.0.113.53",
+        "@    IN A     203.0.113.10",
+        "www  IN CNAME crumb-7f3.pages.example.",
+        "@    IN TXT   \"verify=crumb-7f3\""
+      ]
+    },
+    "apex": {
+      "card": "apex-cname",
+      "lang": "Shell",
+      "title": "No CNAME on the bare domain",
+      "code": [
+        "$ grep '^@.*CNAME' bad.zone",
+        "@    IN CNAME crumb-7f3.pages.example.",
+        "$ named-checkzone crumb.example bad.zone",
+        "dns_master_load: bad.zone:5: crumb.example: CNAME and other data",
+        "dns_master_load: bad.zone:5: crumb.example: CNAME and other data",
+        "dns_master_load: bad.zone:7: crumb.example: CNAME and other data",
+        "zone crumb.example/IN: loading from master file bad.zone failed: CNAME and other data",
+        "zone crumb.example/IN: not loaded due to errors."
+      ]
+    },
+    "acme": {
+      "card": "https-is-automatic",
+      "lang": "HTTP",
+      "title": "The host proves it owns the name",
+      "code": [
+        "GET /.well-known/acme-challenge/LoqXcYV8q5ONbJQxbmR7SCTNo3tiAXDfowyjxAjEuX0 HTTP/1.1",
+        "Host: crumb.example"
+      ]
+    },
+    "port": {
+      "card": "listen-on-port",
+      "lang": "TypeScript",
+      "title": "Listen on $PORT, on 0.0.0.0",
+      "code": [
+        "const port = Number(process.env.PORT ?? 3000);",
+        "Bun.serve({",
+        "  port,",
+        "  hostname: \"0.0.0.0\", // not \"127.0.0.1\": that only answers from inside the container",
+        "  fetch: () => new Response(\"Crumb is up\"),",
+        "});"
+      ]
+    },
+    "docker": {
+      "card": "dockerfile",
+      "lang": "Dockerfile",
+      "title": "One Dockerfile runs anywhere",
+      "code": [
+        "FROM oven/bun:1.4-alpine",
+        "WORKDIR /app",
+        "COPY server.ts .",
+        "CMD [\"bun\", \"server.ts\"]"
+      ]
+    },
+    "prices": {
+      "card": "paas-prices",
+      "lang": "TypeScript",
+      "title": "The smallest always-on server",
+      "code": [
+        "// USD a month. Checked 17 Dec 2026: content/lessons/hosting/prices.json",
+        "const alwaysOn = {",
+        "  fly: 2.19, // shared-cpu-1x, 256 MB",
+        "  digitalocean: 5, // App Platform, 512 MiB",
+        "  render: 7, // 0.5 CPU, 512 MB",
+        "  heroku: 7, // Basic dyno",
+        "  railway: 5, // Hobby plan fee, which includes $5 of usage",
+        "};"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "who": "darlene",
+      "text": "I'm Darlene. I run Suds, the dog-grooming salon. Theo from the bakery gave me Vera's number. And his code. All of it.",
+      "chapter": "The domain goes nowhere",
+      "do": [
+        {
+          "at": 0,
+          "art": "confess",
+          "kind": "confess",
+          "chars": [
+            {
+              "who": "darlene_nervous",
+              "x": 264,
+              "scale": 1.25,
+              "lift": 0
+            }
+          ],
+          "heading": "Darlene",
+          "detail": "Groomer. Runs Suds. Borrowed a bakery's code.",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Theo is giving out my number now? With his CODE? There's a poodle in your window judging me! Inside!",
+      "say": "[shouting] Theo is giving out my number now? With his CODE? There's a poodle in your window judging me! Inside!",
+      "do": [
+        {
+          "at": 0,
+          "art": "street",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 140
+            },
+            {
+              "who": "darlene_panic",
+              "x": 380
+            }
+          ],
+          "heading": "Suds can't be found",
+          "detail": "A dog salon's booking app, and a domain that goes nowhere.",
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "darlene",
+      "text": "I bought my own domain! I typed it in! And the whole internet says this site can't be reached!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "darlene_panic",
+              "x": 370
+            }
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Buying a name does NOTHING on its own! You point it at the host with DNS records. This is Crumb's zone. It works. The at sign means the domain itself!",
+      "say": "[shouting] Buying a name does NOTHING on its own! You point it at the host with D N S records. This is Crumb's zone. It works. The at sign means the domain itself!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "zone",
+          "chars": [
+            {
+              "who": "vera_point"
+            }
+          ],
+          "heading": "A name points nowhere on its own",
+          "detail": "DNS records point it at the host.",
+          "focus": [
+            5,
+            6,
+            7
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "An A record points a name at an IP address. A CNAME points a name at ANOTHER name. The host says point www at our address, so www gets a CNAME!",
+      "say": "[shouting] An A record points a name at an I P address. A C name points a name at ANOTHER name. The host says point double-u double-u double-u at our address, so double-u double-u double-u gets a C name!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "zone",
+          "chars": [
+            {
+              "who": "vera_explain"
+            }
+          ],
+          "heading": "A: name to IP. CNAME: name to name",
+          "detail": "Hosts usually ask for a CNAME on www.",
+          "focus": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "who": "darlene",
+      "text": "Like a dog who answers to two names?",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "darlene_nervous",
+              "x": 370
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "EXACTLY like that! And the TXT record proves you own the domain. Your DNS provider writes the SOA and NS lines. Do NOT touch them!",
+      "say": "[shouting] EXACTLY like that! And the T X T record proves you own the domain. Your D N S provider writes the S O A and N S lines. Do NOT touch them!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "zone",
+          "chars": [
+            {
+              "who": "vera_point"
+            }
+          ],
+          "heading": "TXT proves it's yours",
+          "detail": "Your DNS provider writes SOA and NS.",
+          "focus": [
+            2,
+            3,
+            7
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "Reading. Three records. Three jobs.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "diagram",
+          "chars": [
+            {
+              "who": "meter_calm",
+              "x": 462,
+              "lift": 16
+            }
+          ],
+          "heading": "The records you'll actually touch",
+          "detail": "Crumb's, and soon yours.",
+          "columns": [
+            [
+              "A",
+              "Name to IP address",
+              "crumb.example to 203.0.113.10"
+            ],
+            [
+              "CNAME",
+              "Name to another name",
+              "www to the host's address"
+            ],
+            [
+              "TXT",
+              "Proof you own it",
+              "verify=crumb-7f3"
+            ]
+          ],
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "darlene",
+      "text": "Theo warned me about the meter.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "darlene_nervous",
+              "x": 370
+            },
+            {
+              "who": "meter_calm",
+              "x": 462,
+              "lift": 16
+            }
+          ],
+          "sfx": "blip",
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "Theo was right to.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "darlene_nervous",
+              "x": 370
+            },
+            {
+              "who": "meter_calm",
+              "x": 462,
+              "lift": 16
+            }
+          ],
+          "sfx": "blip",
+          "zoom": 2
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "So what did YOU put in?",
+      "say": "[shouting] So what did YOU put in?",
+      "chapter": "No CNAME on the bare domain",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 150
+            },
+            {
+              "who": "darlene_nervous",
+              "x": 370
+            }
+          ],
+          "heading": "What did you put in?",
+          "detail": "The rule that trips everyone up.",
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "darlene",
+      "text": "The AI said use a CNAME. So I used a CNAME. On the bare domain. It sounded so professional.",
+      "say": "The AI said use a C name. So I used a C name. On the bare domain. It sounded so professional.",
+      "do": [
+        {
+          "at": 0,
+          "art": "confess",
+          "kind": "confess",
+          "chars": [
+            {
+              "who": "darlene_nervous",
+              "x": 264,
+              "scale": 1.25,
+              "lift": 0
+            }
+          ],
+          "heading": "Darlene",
+          "detail": "Put a CNAME on the bare domain.",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "A CNAME on the BARE domain? Put it through the checker!",
+      "say": "[shouting] A C name on the BARE domain? Put it through the checker!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "apex",
+          "chars": [
+            {
+              "who": "vera_point"
+            }
+          ],
+          "heading": "A CNAME on the bare domain",
+          "detail": "named-checkzone, on the zone she wrote.",
+          "focus": [
+            1,
+            2
+          ],
+          "sfx": "scratch"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "CNAME and other data! The bare domain ALWAYS has SOA and NS records, and a CNAME can't share its name with ANY other record! The whole zone won't load!",
+      "say": "[shouting] C name and other data! The bare domain ALWAYS has S O A and N S records, and a C name can't share its name with ANY other record! The whole zone won't load!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "apex",
+          "chars": [
+            {
+              "who": "vera_explain"
+            }
+          ],
+          "heading": "CNAME and other data",
+          "detail": "A CNAME must be alone at its name.",
+          "focus": [
+            4,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "who": "darlene",
+      "text": "So my salon's name is... not loaded?",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "darlene_panic",
+              "x": 370
+            }
+          ],
+          "sfx": "sad",
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "Reading. Zone not loaded. Dogs not booked. Moderate alarm.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 120
+            },
+            {
+              "who": "darlene_panic",
+              "x": 300
+            },
+            {
+              "who": "meter_alarm",
+              "x": 440,
+              "lift": 16
+            }
+          ],
+          "sfx": "alarm",
+          "shake": true
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "The bare domain gets an A record, or your DNS provider's ALIAS or CNAME flattening. www gets the CNAME. That's the WHOLE rule!",
+      "say": "[shouting] The bare domain gets an A record, or your D N S provider's alias or C name flattening. Double-u double-u double-u gets the C name. That's the WHOLE rule!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 150
+            },
+            {
+              "who": "darlene_nervous",
+              "x": 370
+            }
+          ],
+          "heading": "A on the bare domain",
+          "detail": "CNAME on www, or ALIAS and flattening.",
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "darlene",
+      "text": "And the little padlock? A man online tried to sell me a certificate.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "darlene_nervous",
+              "x": 370
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Do NOT buy it! Once DNS points at the host, the host gets the certificate for you, from an authority like Let's Encrypt, through ACME. It proves it controls the name by answering a request like this one!",
+      "say": "[shouting] Do NOT buy it! Once D N S points at the host, the host gets the certificate for you, from an authority like Let's Encrypt, through Acme. It proves it controls the name by answering a request like this one!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "acme",
+          "chars": [
+            {
+              "who": "vera_point"
+            }
+          ],
+          "heading": "HTTPS comes free with the host",
+          "detail": "It gets and renews the certificate through ACME.",
+          "focus": [
+            1,
+            2
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Then it RENEWS it. For you. Your whole job is to point DNS at the host and WAIT!",
+      "say": "[shouting] Then it RENEWS it. For you. Your whole job is to point D N S at the host and WAIT!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_explain",
+              "x": 150
+            },
+            {
+              "who": "darlene_nervous",
+              "x": 370
+            }
+          ],
+          "heading": "Point DNS, then wait",
+          "detail": "Nothing to buy, nothing to upload.",
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "darlene",
+      "text": "Waiting I can do. I wait for poodles to dry all day.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "darlene_cheer",
+              "x": 370
+            }
+          ],
+          "sfx": "blip",
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "The name works. So why does the booking page STILL not answer?",
+      "say": "[shouting] The name works. So why does the booking page STILL not answer?",
+      "chapter": "It works on my laptop",
+      "do": [
+        {
+          "at": 0,
+          "art": "street",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 140
+            },
+            {
+              "who": "darlene_nervous",
+              "x": 380
+            }
+          ],
+          "heading": "It works on my laptop",
+          "detail": "So why can't the platform reach it?",
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "darlene",
+      "text": "I put the server on Render. It worked on my laptop! Render said the health check failed. I said, whose health?",
+      "do": [
+        {
+          "at": 0,
+          "art": "confess",
+          "kind": "confess",
+          "chars": [
+            {
+              "who": "darlene_panic",
+              "x": 264,
+              "scale": 1.25,
+              "lift": 0
+            }
+          ],
+          "heading": "Darlene",
+          "detail": "Failed a health check. Felt fine.",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "And WHY does a dog salon's server say Crumb is up?",
+      "say": "[shouting] And WHY does a dog salon's server say Crumb is up?",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "port",
+          "chars": [
+            {
+              "who": "vera_point"
+            }
+          ],
+          "heading": "Whose server is this?",
+          "detail": "It still says Crumb.",
+          "focus": [
+            5
+          ],
+          "sfx": "scratch"
+        }
+      ]
+    },
+    {
+      "who": "darlene",
+      "text": "I copied Theo's server. Then the AI changed it to localhost and port 3000. For safety, it said.",
+      "say": "I copied Theo's server. Then the AI changed it to localhost and port three thousand. For safety, it said.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "darlene_nervous",
+              "x": 370
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Safety! These platforms tell your app which port to use in PORT, and connect over the container's network. Localhost only answers from INSIDE the container! Listen on 0.0.0.0, every interface!",
+      "say": "[shouting] Safety! These platforms tell your app which port to use in PORT, and connect over the container's network. Localhost only answers from INSIDE the container! Listen on zero dot zero dot zero dot zero, every interface!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "port",
+          "chars": [
+            {
+              "who": "vera_explain"
+            }
+          ],
+          "heading": "Listen on $PORT, on 0.0.0.0",
+          "detail": "Localhost only answers inside the container.",
+          "focus": [
+            1,
+            3,
+            4
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "Reading. Connection refused. Connection refused. Connection refused.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "darlene_nervous",
+              "x": 370
+            },
+            {
+              "who": "meter_alarm",
+              "x": 462,
+              "lift": 16
+            }
+          ],
+          "sfx": "alarm",
+          "zoom": 2
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Then add a Dockerfile. Four lines! Render, Railway, Fly.io, DigitalOcean, Cloud Run, they ALL run it as it is. The same build everywhere, and moving hosts gets EASY!",
+      "say": "[shouting] Then add a Dockerfile. Four lines! Render, Railway, Fly dot I O, DigitalOcean, Cloud Run, they ALL run it as it is. The same build everywhere, and moving hosts gets EASY!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "docker",
+          "chars": [
+            {
+              "who": "vera_point"
+            }
+          ],
+          "heading": "One Dockerfile runs anywhere",
+          "detail": "Same build on every platform.",
+          "focus": [
+            1,
+            4
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "darlene",
+      "text": "Four lines? My poodle's full name is longer than that.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "darlene_cheer",
+              "x": 370
+            }
+          ],
+          "sfx": "blip",
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Last thing. Which Render plan?",
+      "chapter": "Always on, for a price",
+      "do": [
+        {
+          "at": 0,
+          "art": "street",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 140
+            },
+            {
+              "who": "darlene_nervous",
+              "x": 380
+            }
+          ],
+          "heading": "Always on, for a price",
+          "detail": "Free plans go to sleep.",
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "darlene",
+      "text": "The free one.",
+      "do": [
+        {
+          "at": 0,
+          "art": "street",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 140
+            },
+            {
+              "who": "darlene_nervous",
+              "x": 380
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "The free one spins down after FIFTEEN idle minutes, and the next customer waits about a MINUTE for it to wake up!",
+      "say": "[shouting] The free one spins down after FIFTEEN idle minutes, and the next customer waits about a MINUTE for it to wake up!",
+      "do": [
+        {
+          "at": 0,
+          "art": "street",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 140
+            },
+            {
+              "who": "darlene_panic",
+              "x": 380
+            }
+          ],
+          "sfx": "scratch",
+          "shake": true
+        }
+      ]
+    },
+    {
+      "who": "darlene",
+      "text": "So my website sleeps more than the bulldogs.",
+      "do": [
+        {
+          "at": 0,
+          "art": "confess",
+          "kind": "confess",
+          "chars": [
+            {
+              "who": "darlene_nervous",
+              "x": 264,
+              "scale": 1.25,
+              "lift": 0
+            }
+          ],
+          "heading": "Darlene",
+          "detail": "Website sleeps more than the bulldogs.",
+          "sfx": "sad"
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "Reading. The smallest servers that never sleep, a month. Fly.io, $2.19. DigitalOcean, $5. Render, $7. Heroku, $7. Railway, the $5 Hobby fee, which includes $5 of usage.",
+      "say": "Reading. The smallest servers that never sleep, a month. Fly dot I O, two dollars nineteen. DigitalOcean, five dollars. Render, seven. Heroku, seven. Railway, the five dollar Hobby fee, which includes five dollars of usage.",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "split",
+          "snippet": "prices",
+          "chars": [
+            {
+              "who": "meter_calm"
+            }
+          ],
+          "heading": "The smallest always-on server",
+          "detail": "USD a month, checked 17 December 2026.",
+          "focus": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "sfx": "till"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Railway is the odd one! It bills what you USE: $10 per GB of memory and $20 per vCPU a month. Half a gig of memory alone is the $5 the plan includes, and the CPU is ON TOP!",
+      "say": "[shouting] Railway is the odd one! It bills what you USE: ten dollars per gig of memory and twenty dollars per V C P U a month. Half a gig of memory alone is the five dollars the plan includes, and the CPU is ON TOP!",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "split",
+          "snippet": "prices",
+          "chars": [
+            {
+              "who": "vera_explain"
+            }
+          ],
+          "heading": "Railway bills what you use",
+          "detail": "$10 per GB of memory, $20 per vCPU, a month.",
+          "focus": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "who": "darlene",
+      "text": "We're BOOKED! The padlock's on, the name works, and the site answers the first time!",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 120
+            },
+            {
+              "who": "darlene_cheer",
+              "x": 360
+            }
+          ],
+          "heading": "Suds reopens",
+          "detail": "One A record, one CNAME, one server on $PORT.",
+          "sfx": "cheer"
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "Reading. Certificate: free, and renewed for you. Server: awake. I am at peace.",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 120
+            },
+            {
+              "who": "darlene_cheer",
+              "x": 360
+            },
+            {
+              "who": "meter_zen",
+              "x": 470,
+              "lift": 16
+            }
+          ],
+          "sfx": "blip",
+          "zoom": 2
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Next, your bookings need a proper database, and maybe a function or two. That's next time.",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_explain",
+              "x": 130
+            },
+            {
+              "who": "darlene_nervous",
+              "x": 360
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "who": "darlene",
+      "text": "Theo said she'd shout. She shouted. Suds is open.",
+      "do": [
+        {
+          "at": 0,
+          "art": "confess",
+          "kind": "confess",
+          "chars": [
+            {
+              "who": "darlene_cheer",
+              "x": 264,
+              "scale": 1.25,
+              "lift": 0
+            }
+          ],
+          "heading": "Darlene",
+          "detail": "Still open. Slightly deafened.",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Don't thank me. And STOP COPYING BAKERIES! The lessons are at dunderquest dot com slash learn slash hosting.",
+      "say": "[shouting] Don't thank me. And STOP COPYING BAKERIES! The lessons are at dunderquest dot com slash learn slash hosting.",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "outro",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 130
+            },
+            {
+              "who": "darlene_cheer",
+              "x": 400
+            }
+          ],
+          "heading": "Next: functions and data",
+          "detail": "Like & subscribe for episode three.",
+          "sfx": "sting"
+        }
+      ]
+    }
+  ]
+}
