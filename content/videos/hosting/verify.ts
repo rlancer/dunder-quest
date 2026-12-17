@@ -21,10 +21,10 @@ import { topicLessons } from "../../lessons/lessons.ts";
 import { checkTopicVideo } from "../videos.ts";
 
 export const SERIES = "Hosting Nightmares";
-/** Each character's Voice Library voice. Vera's has a British accent from episode 2 on (Rob, 17 December
- * 2026), so her episode 1 voice is listed too; everyone else keeps one voice across the series. */
+/** One Voice Library voice per character, kept across all five episodes. Vera's is a Manchester voice
+ * (Rob, 17 December 2026), and episode 1 was re-voiced with it. */
 export const VOICES: Record<string, string | string[]> = {
-  vera: ["gVOibprogMfmHVVyo5r6", "RU8huomG1ebFQW6nNko3"],
+  vera: "RU8huomG1ebFQW6nNko3",
   theo: "Z750C5Od5qXCE2K3aYgR",
   darlene: "03vEurziQfq3V8WZhQvn",
   meter: "xZOJqW4KGiIUDbmeUtiQ",

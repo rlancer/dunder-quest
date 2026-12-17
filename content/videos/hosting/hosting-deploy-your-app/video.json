@@ -5,7 +5,7 @@
   "summary": "What a vibe-coded app is made of, why a VITE_ key is public and how to move it behind a Worker, and why free static hosting pauses your site: Netlify credits against Cloudflare's free plan.",
   "level": "beginner",
   "duration": "4 min",
-  "durationIso": "PT4M20S",
+  "durationIso": "PT4M26S",
   "thumbnail": "videos/hosting-deploy-your-app.png",
   "thumbnailAlt": "Pixel art: Vera, a hosting consultant with a tool bag, points furiously outside a rainy bakery while Theo the baker clutches his hair.",
   "thumb": [
@@ -74,7 +74,7 @@
   "cast": {
     "vera": {
       "name": "Vera",
-      "voice": "gVOibprogMfmHVVyo5r6"
+      "voice": "RU8huomG1ebFQW6nNko3"
     },
     "theo": {
       "name": "Theo",
@@ -91,21 +91,21 @@
       "title": "What are you deploying?"
     },
     {
-      "at": "1:05",
+      "at": "1:07",
       "title": "The key in the bundle"
     },
     {
-      "at": "2:23",
+      "at": "2:27",
       "title": "Free, until it isn't"
     },
     {
-      "at": "3:24",
+      "at": "3:30",
       "title": "Reopening day"
     }
   ],
   "youtube": {
     "title": "How to Deploy Your Vibe-Coded App: Static Files, Leaked API Keys and Free Hosting Limits",
-    "description": "What a vibe-coded app is made of, why a VITE_ key is public and how to move it behind a Worker, and why free static hosting pauses your site: Netlify credits against Cloudflare's free plan.\n\nHosting Nightmares • Hosting and deployment course, episode 1 of 5. Vera, a hosting consultant who has opinions about everything, rescues Crumb, a bakery's pre-order app that's down and leaking its AI key. Every snippet on screen is a lesson card run in the real tool (Vite, Miniflare, git), and every price is checked against the provider's own pricing page, dated 17 December 2026.\n\nChapters\n0:00 What are you deploying?\n1:05 The key in the bundle\n2:23 Free, until it isn't\n3:24 Reopening day\n\nRead the lessons and take the quick checks for free at https://dunderquest.com/learn/hosting/\n\nLike and subscribe for more Dunder Quest coding lessons! #VibeCoding #WebHosting #Cloudflare",
+    "description": "What a vibe-coded app is made of, why a VITE_ key is public and how to move it behind a Worker, and why free static hosting pauses your site: Netlify credits against Cloudflare's free plan.\n\nHosting Nightmares • Hosting and deployment course, episode 1 of 5. Vera, a hosting consultant who has opinions about everything, rescues Crumb, a bakery's pre-order app that's down and leaking its AI key. Every snippet on screen is a lesson card run in the real tool (Vite, Miniflare, git), and every price is checked against the provider's own pricing page, dated 17 December 2026.\n\nChapters\n0:00 What are you deploying?\n1:07 The key in the bundle\n2:27 Free, until it isn't\n3:30 Reopening day\n\nRead the lessons and take the quick checks for free at https://dunderquest.com/learn/hosting/\n\nLike and subscribe for more Dunder Quest coding lessons! #VibeCoding #WebHosting #Cloudflare",
     "tags": [
       "deploy vibe coded app",
       "vibe coding",
@@ -123,7 +123,7 @@
       "Hosting and Deployment",
       "Lessons"
     ],
-    "video": "kMjdigT6rFc",
+    "video": "HAcSRmJY1ms",
     "published": "2026-12-17"
   },
   "snippets": {
