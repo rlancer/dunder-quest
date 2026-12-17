@@ -1,0 +1,623 @@
+{
+  "episode": 1,
+  "series": "Hosting Nightmares",
+  "title": "How to Deploy Your Vibe-Coded App: Static Files, Leaked API Keys and Free Hosting Limits",
+  "summary": "What a vibe-coded app is made of, why a VITE_ key is public and how to move it behind a Worker, and why free static hosting pauses your site: Netlify credits against Cloudflare's free plan.",
+  "level": "beginner",
+  "duration": "4 min",
+  "durationIso": "PT3M54S",
+  "thumbnail": "videos/hosting-deploy-your-app.png",
+  "thumbnailAlt": "Vera, a hosting consultant with a tool bag, arrives at a rain-soaked bakery at dawn while Theo, the baker, holds up a phone flashing a red alert.",
+  "thumb": [
+    "DEPLOY YOUR",
+    "VIBE-CODED APP",
+    "leaked keys · free plans · $0 static hosting"
+  ],
+  "url": "dunderquest.com/learn/hosting",
+  "fps": 30,
+  "tempo": 1.07,
+  "art": {
+    "start": "content/videos/hosting/hosting-deploy-your-app/art/start.jpg",
+    "middle": "content/videos/hosting/hosting-deploy-your-app/art/middle.jpg",
+    "finish": "content/videos/hosting/hosting-deploy-your-app/art/finish.jpg"
+  },
+  "music": {
+    "file": "content/videos/hosting/music_nightmares.ogg",
+    "gain_db": -26
+  },
+  "sfxFiles": {
+    "stamp": "games/grid/assets/audio/stamp.wav",
+    "card": "games/who/assets/audio/card.wav",
+    "buzz": "games/who/assets/audio/buzz.wav",
+    "goal": "games/who/assets/audio/win.wav"
+  },
+  "sfxGain": {
+    "stamp": -17,
+    "card": -19,
+    "buzz": -21,
+    "goal": -18
+  },
+  "cast": {
+    "vera": {
+      "name": "Vera",
+      "voice": "gVOibprogMfmHVVyo5r6"
+    },
+    "theo": {
+      "name": "Theo",
+      "voice": "Z750C5Od5qXCE2K3aYgR"
+    },
+    "meter": {
+      "name": "The Meter",
+      "voice": "xZOJqW4KGiIUDbmeUtiQ"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "What are you deploying?"
+    },
+    {
+      "at": "0:58",
+      "title": "The key in the bundle"
+    },
+    {
+      "at": "2:09",
+      "title": "Free, until it isn't"
+    },
+    {
+      "at": "3:03",
+      "title": "Reopening day"
+    }
+  ],
+  "youtube": {
+    "title": "How to Deploy Your Vibe-Coded App: Static Files, Leaked API Keys and Free Hosting Limits",
+    "description": "What a vibe-coded app is made of, why a VITE_ key is public and how to move it behind a Worker, and why free static hosting pauses your site: Netlify credits against Cloudflare's free plan.\n\nHosting Nightmares • Hosting and deployment course, episode 1 of 5. Vera, a hosting consultant, rescues Crumb, a bakery's pre-order app that's down and leaking its AI key. Every snippet on screen is a lesson card run in the real tool (Vite, Miniflare, git), and every price is checked against the provider's own pricing page, dated 17 December 2026.\n\nChapters\n0:00 What are you deploying?\n0:58 The key in the bundle\n2:09 Free, until it isn't\n3:03 Reopening day\n\nRead the lessons and take the quick checks for free at https://dunderquest.com/learn/hosting/\n\nLike and subscribe for more Dunder Quest coding lessons! #VibeCoding #WebHosting #Cloudflare",
+    "tags": [
+      "deploy vibe coded app",
+      "vibe coding",
+      "how to deploy a react app",
+      "vite",
+      "vite env variables",
+      "api key leak",
+      "cloudflare workers",
+      "netlify free plan",
+      "free static hosting",
+      "web hosting for beginners",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Hosting and Deployment",
+      "Lessons"
+    ],
+    "video": "yT3O6c-VR14",
+    "published": "2026-12-17"
+  },
+  "snippets": {
+    "build": {
+      "card": "vite-build-is-static",
+      "lang": "Shell",
+      "title": "A front end builds to plain files",
+      "code": [
+        "$ npm run build",
+        "$ ls dist",
+        "assets  index.html",
+        "$ ls dist/assets",
+        "index-B3x9QkLm.js"
+      ]
+    },
+    "server": {
+      "card": "server-needs-a-process",
+      "lang": "TypeScript",
+      "title": "A server has to keep running",
+      "code": [
+        "const port = Number(process.env.PORT ?? 3000);",
+        "Bun.serve({",
+        "  port,",
+        "  hostname: \"0.0.0.0\",",
+        "  fetch: () => new Response(\"Crumb is up\"),",
+        "});"
+      ]
+    },
+    "leak": {
+      "card": "vite-prefix-leaks",
+      "lang": "TypeScript",
+      "title": "VITE_ means public",
+      "code": [
+        "// src/main.ts in a Vite app",
+        "const key = import.meta.env.VITE_ANTHROPIC_API_KEY; // copied into the bundle",
+        "const safe = import.meta.env.ANTHROPIC_API_KEY; // undefined in the browser",
+        "document.body.dataset.ready = String(Boolean(key || safe));"
+      ]
+    },
+    "worker": {
+      "card": "worker-holds-the-key",
+      "lang": "TypeScript",
+      "title": "The call behind your own endpoint",
+      "code": [
+        "export default {",
+        "  async fetch(request: Request, env: { ANTHROPIC_API_KEY: string }) {",
+        "    const url = new URL(request.url);",
+        "    if (url.pathname !== \"/api/describe\") return new Response(\"Not found\", { status: 404 });",
+        "    const { cake } = await request.json();",
+        "    const upstream = await fetch(\"https://api.anthropic.com/v1/messages\", {",
+        "      method: \"POST\",",
+        "      headers: {",
+        "        \"x-api-key\": env.ANTHROPIC_API_KEY,",
+        "        \"anthropic-version\": \"2026-10-21\",",
+        "        \"content-type\": \"application/json\",",
+        "      },"
+      ]
+    },
+    "secret": {
+      "card": "secret-not-in-git",
+      "lang": "Shell",
+      "title": ".env stays out of git",
+      "code": [
+        "$ cat .gitignore",
+        ".env",
+        "$ git check-ignore -v .env",
+        ".gitignore:1:.env\t.env",
+        "$ npx wrangler secret put ANTHROPIC_API_KEY"
+      ]
+    },
+    "credits": {
+      "card": "netlify-credits",
+      "lang": "TypeScript",
+      "title": "Netlify's free plan, in credits",
+      "code": [
+        "// Checked 17 Dec 2026: content/lessons/hosting/prices.json",
+        "const netlify = { free: 300, perProductionDeploy: 15, perPreviewDeploy: 0, perGbBandwidth: 20, per10kRequests: 2 };",
+        "",
+        "function netlifyCredits(deploys: number, gb: number, requests: number) {",
+        "  return deploys * netlify.perProductionDeploy + gb * netlify.perGbBandwidth + (requests / 10_000) * netlify.per10kRequests;",
+        "}",
+        "",
+        "netlifyCredits(20, 0, 0); // 300",
+        "netlifyCredits(4, 10, 300_000); // 320"
+      ]
+    },
+    "spa": {
+      "card": "spa-fallback",
+      "lang": "JSON",
+      "title": "Send every page to index.html",
+      "code": [
+        "{",
+        "  \"name\": \"crumb\",",
+        "  \"compatibility_date\": \"2026-08-01\",",
+        "  \"assets\": {",
+        "    \"directory\": \"./dist\",",
+        "    \"not_found_handling\": \"single-page-application\"",
+        "  }",
+        "}"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "who": "theo",
+      "chapter": "What are you deploying?",
+      "text": "You came! Crumb is down, and my AI bill alert went off at three in the morning. I built the whole app in a weekend with an AI builder.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "hero",
+          "heading": "Crumb is down",
+          "detail": "A bakery's pre-order app, built in a weekend.",
+          "sfx": "buzz"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Then let's see what you actually built. Before we pick a host, we find out what the app is made of. Run the build."
+    },
+    {
+      "who": "vera",
+      "text": "That's Vite. It turned your whole front end into plain files: one index.html, and JavaScript with a hash in its name that changes every build. Nothing has to keep running to serve them.",
+      "say": "That's veet. It turned your whole front end into plain files: one index dot html, and JavaScript with a hash in its name that changes every build. Nothing has to keep running to serve them.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "The menu is just files",
+          "detail": "Any static host or CDN can serve them.",
+          "snippet": "build",
+          "focus": [
+            3,
+            5
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "theo",
+      "text": "So the menu and the order form are just files?"
+    },
+    {
+      "who": "vera",
+      "text": "Just files. But the moment code has to run when a request arrives, like calling an AI model with your secret key, something has to run it: a server that stays up, or a function the host starts for each request.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Code that runs needs a home",
+          "detail": "A server that stays up, or a function per request.",
+          "snippet": "server",
+          "focus": [
+            2,
+            5
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "Reading. Three pieces. Three different homes.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "diagram",
+          "heading": "Crumb, piece by piece",
+          "detail": "The front end is the cheap, easy part.",
+          "columns": [
+            [
+              "Menu and order form",
+              "Static hosting",
+              "React, built by Vite"
+            ],
+            [
+              "/api/describe",
+              "A function",
+              "Calls an AI model with a secret key"
+            ],
+            [
+              "Orders",
+              "A database",
+              "Rows that must survive a redeploy"
+            ]
+          ],
+          "sfx": "stamp"
+        }
+      ]
+    },
+    {
+      "who": "theo",
+      "text": "Sorry, who is that? Why is there a meter in my bakery?"
+    },
+    {
+      "who": "vera",
+      "text": "Every app has one. It reads the bill out loud and has no opinions. By the end of today, I want it very quiet."
+    },
+    {
+      "who": "vera",
+      "chapter": "The key in the bundle",
+      "text": "Now. Your AI bill. Where does the key live?",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "hero",
+          "heading": "Where does the key live?",
+          "detail": "The most common surprise bill.",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "theo",
+      "text": "In a .env file, with VITE_ at the front of the name, like the builder told me.",
+      "say": "In a dot env file, with veet underscore at the front of the name, like the builder told me."
+    },
+    {
+      "who": "vera",
+      "text": "That prefix means public. Vite copies every VITE_ variable into the JavaScript it ships, where anyone can read it with View Source. Without the prefix, it's undefined in the browser.",
+      "say": "That prefix means public. Vite copies every veet underscore variable into the JavaScript it ships, where anyone can read it with View Source. Without the prefix, it's undefined in the browser.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "VITE_ means public",
+          "detail": "Anyone can read it with View Source.",
+          "snippet": "leak",
+          "focus": [
+            2,
+            3
+          ],
+          "sfx": "buzz"
+        }
+      ]
+    },
+    {
+      "who": "theo",
+      "text": "So anyone who opened the page could copy my key."
+    },
+    {
+      "who": "vera",
+      "text": "If a key was ever in a VITE_ variable on a live site, treat it as stolen. Revoke it today, and make a new one.",
+      "say": "If a key was ever in a veet underscore variable on a live site, treat it as stolen. Revoke it today, and make a new one.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "hero",
+          "heading": "Treat it as stolen",
+          "detail": "Revoke the key and make a new one.",
+          "sfx": "stamp"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Then the call moves behind your own endpoint. The browser asks /api/describe on your own site, and only this Worker, running on Cloudflare's servers, ever sees the key.",
+      "say": "Then the call moves behind your own endpoint. The browser asks slash A P I slash describe on your own site, and only this Worker, running on Cloudflare's servers, ever sees the key.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "The key stays on the server",
+          "detail": "The browser calls your endpoint, not the AI.",
+          "snippet": "worker",
+          "focus": [
+            4
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "The key arrives in env, as a secret. It's never in the code, and never in the browser.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "The key stays on the server",
+          "detail": "Only the Worker reads env.",
+          "snippet": "worker",
+          "focus": [
+            2,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "who": "theo",
+      "text": "And the new key goes back in my .env file?",
+      "say": "And the new key goes back in my dot env file?"
+    },
+    {
+      "who": "vera",
+      "text": "On your laptop, yes, and git ignores that file. In production, you hand it to the host as a secret, so it's never in the repo.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "split",
+          "heading": "Secrets go to the host",
+          "detail": "Never in the repo.",
+          "snippet": "secret",
+          "focus": [
+            4,
+            5
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "Note. The endpoint is public. Anyone can call it and spend your credits."
+    },
+    {
+      "who": "vera",
+      "text": "It's right. The key is hidden, but before launch that endpoint gets a rate limit or a sign-in.",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "hero",
+          "heading": "Hidden key, public endpoint",
+          "detail": "Add a rate limit or sign-in before launch.",
+          "sfx": "stamp"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "chapter": "Free, until it isn't",
+      "text": "So why is the site down? Where is it hosted?",
+      "do": [
+        {
+          "at": 0,
+          "art": "middle",
+          "kind": "hero",
+          "heading": "Why is the site down?",
+          "detail": "Free plans count different things.",
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "theo",
+      "text": "Netlify's free plan. Every time the AI changed something, I deployed to production. About twenty-five times this month."
+    },
+    {
+      "who": "vera",
+      "text": "Netlify's free plan is three hundred credits a month, and every production deploy costs fifteen. Twenty deploys use the lot before a single customer arrives.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Twenty deploys: 300 credits",
+          "detail": "Gone before a single visitor.",
+          "snippet": "credits",
+          "focus": [
+            2,
+            8
+          ],
+          "sfx": "buzz"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "When a free team runs out, every one of its sites says Site not available until the next cycle. Deploy previews cost nothing, so iterate on a branch.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "Previews are free",
+          "detail": "Iterate on a branch, deploy less often.",
+          "snippet": "credits",
+          "focus": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "who": "theo",
+      "text": "So it isn't broken. It's paused."
+    },
+    {
+      "who": "vera",
+      "text": "Paused. For an app that's only files, here's what the free plans do in a busy month.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "diagram",
+          "heading": "Free static hosting, side by side",
+          "detail": "What happens when a busy month runs out.",
+          "columns": [
+            [
+              "Cloudflare",
+              "Unlimited",
+              "Static asset requests free, no egress charges"
+            ],
+            [
+              "Netlify",
+              "300 credits",
+              "Every site paused to the next cycle"
+            ],
+            [
+              "Vercel Hobby",
+              "100 GB",
+              "Paused; Hobby can't buy more"
+            ]
+          ],
+          "sfx": "stamp"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Crumb moves to Cloudflare, with the Worker beside it. One setting matters: a React app has one real HTML file, so any page that isn't a file gets index.html. Without it, refreshing /cakes/42 is a 404.",
+      "say": "Crumb moves to Cloudflare, with the Worker beside it. One setting matters: a React app has one real HTML file, so any page that isn't a file gets index dot html. Without it, refreshing slash cakes slash forty two is a four oh four.",
+      "do": [
+        {
+          "at": 0,
+          "art": "start",
+          "kind": "split",
+          "heading": "One HTML file, every page",
+          "detail": "Pages that aren't files get index.html.",
+          "snippet": "spa",
+          "focus": [
+            4,
+            5,
+            6
+          ],
+          "sfx": "card"
+        }
+      ]
+    },
+    {
+      "who": "theo",
+      "chapter": "Reopening day",
+      "text": "We're open! Orders are coming in, and every page loads, even after a refresh.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "hero",
+          "heading": "Crumb reopens",
+          "detail": "Files on Cloudflare, the key behind a Worker.",
+          "sfx": "goal"
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "Reading. Static asset requests: free and unlimited. Egress: zero. Worker requests: free, while Crumb stays under one hundred thousand a day.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "diagram",
+          "heading": "The meter's reading",
+          "detail": "Cloudflare's free plan, for Crumb.",
+          "columns": [
+            [
+              "Static files",
+              "$0",
+              "Requests free and unlimited"
+            ],
+            [
+              "Egress",
+              "$0",
+              "No transfer charges"
+            ],
+            [
+              "Worker",
+              "Free plan",
+              "100,000 requests a day"
+            ]
+          ],
+          "sfx": "stamp"
+        }
+      ]
+    },
+    {
+      "who": "theo",
+      "text": "So hosting Crumb costs nothing?"
+    },
+    {
+      "who": "vera",
+      "text": "For files and one small Worker, Cloudflare is very hard to beat. It isn't always the cheapest: once your code burns real CPU or needs a big database, the sums change, and we'll do them."
+    },
+    {
+      "who": "vera",
+      "text": "Crumb still needs its own domain, with HTTPS, and a proper home for those orders. That's next time."
+    },
+    {
+      "who": "theo",
+      "text": "Thank you. Really. I thought I'd have to close."
+    },
+    {
+      "who": "vera",
+      "text": "Revoke that old key before I'm out the door. The lessons are at dunderquest dot com slash learn slash hosting.",
+      "do": [
+        {
+          "at": 0,
+          "art": "finish",
+          "kind": "outro",
+          "heading": "Next: domains, DNS and HTTPS",
+          "detail": "Like & subscribe for episode two.",
+          "sfx": "goal"
+        }
+      ]
+    }
+  ]
+}

@@ -9,6 +9,11 @@
       "title": "Know what you're deploying",
       "summary": "An app is static files, a server, a database or a mix of them, and that decides where it can live and what it costs.",
       "intro": "Before you pick a host, find out what your app is made of. An AI app builder usually hands you a front end that builds to plain files, often an API that has to run somewhere, and usually data that has to be kept. Each piece has different homes and different bills. The running example is Crumb, a bakery's pre-order app.",
+      "video": {
+        "slug": "hosting-deploy-your-app",
+        "start": "0:00",
+        "label": "What are you deploying?"
+      },
       "cards": [
         {
           "id": "vite-build-is-static",
@@ -99,6 +104,11 @@
       "title": "Keep your keys off the browser",
       "summary": "A VITE_ variable is shipped to every visitor, so secret keys belong in server-side code and in the host's secrets.",
       "intro": "The most common way a vibe-coded app gets expensive is a leaked API key: someone finds it in the JavaScript and runs up your AI bill. This lesson shows where keys leak and the small change that keeps them on the server.",
+      "video": {
+        "slug": "hosting-deploy-your-app",
+        "start": "0:58",
+        "label": "The key in the bundle"
+      },
       "cards": [
         {
           "id": "vite-prefix-leaks",
@@ -209,6 +219,11 @@
       "title": "Static hosting: free, until it isn't",
       "summary": "Static files are the cheapest thing to host, but free plans differ in what they count and what happens when you go over.",
       "intro": "If your app is only files, hosting can cost nothing. The free plans aren't the same, though: some count bandwidth, some count deploys, and they all do something different when a busy month runs out the allowance.",
+      "video": {
+        "slug": "hosting-deploy-your-app",
+        "start": "2:09",
+        "label": "Free, until it isn't"
+      },
       "cards": [
         {
           "id": "spa-fallback",
