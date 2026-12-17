@@ -1,0 +1,1037 @@
+{
+  "episode": 4,
+  "series": "Hosting Nightmares",
+  "title": "AWS, Google Cloud and Azure for Small Apps: Scale to Zero, Billing Units and the Egress Bill",
+  "summary": "AWS, Google Cloud and Azure for a small app, and how to read any pricing page: Lightsail, containers that scale to zero on Cloud Run and Container Apps, the units hosts bill in, and the egress line that surprises photo-heavy apps.",
+  "level": "intermediate",
+  "duration": "4 min",
+  "durationIso": "PT4M3S",
+  "thumbnail": "videos/hosting-big-clouds-and-pricing.png",
+  "thumbnailAlt": "Pixel art: Vera, a hosting consultant with a tool bag, points furiously outside a photography studio while Juno the photographer clutches her cheeks.",
+  "thumb": [
+    "THE BIG CLOUDS",
+    "& EGRESS FEES",
+    "Cloud Run · Lightsail · $0.09 a GB"
+  ],
+  "thumbArt": "street",
+  "thumbCast": [
+    [
+      "vera_point",
+      344
+    ],
+    [
+      "juno_panic",
+      452
+    ]
+  ],
+  "url": "dunderquest.com/learn/hosting",
+  "fps": 30,
+  "tempo": 1.07,
+  "art": {
+    "street": "content/videos/hosting/hosting-big-clouds-and-pricing/art/street.png",
+    "office": "content/videos/hosting/hosting-big-clouds-and-pricing/art/office.png",
+    "shop": "content/videos/hosting/hosting-big-clouds-and-pricing/art/shop.png",
+    "confess": "content/videos/hosting/hosting-big-clouds-and-pricing/art/confess.png",
+    "vera_fold": "content/videos/hosting/art/vera_fold.png",
+    "vera_point": "content/videos/hosting/art/vera_point.png",
+    "vera_explain": "content/videos/hosting/art/vera_explain.png",
+    "juno_nervous": "content/videos/hosting/art/juno_nervous.png",
+    "juno_panic": "content/videos/hosting/art/juno_panic.png",
+    "juno_cheer": "content/videos/hosting/art/juno_cheer.png",
+    "meter_calm": "content/videos/hosting/art/meter_calm.png",
+    "meter_alarm": "content/videos/hosting/art/meter_alarm.png",
+    "meter_zen": "content/videos/hosting/art/meter_zen.png"
+  },
+  "music": {
+    "file": "content/videos/hosting/music_nightmares.ogg",
+    "gain_db": -8,
+    "duck": true
+  },
+  "sfxFiles": {
+    "sting": "content/videos/hosting/sfx/sting.ogg",
+    "whoosh": "content/videos/hosting/sfx/whoosh.ogg",
+    "slam": "content/videos/hosting/sfx/slam.ogg",
+    "scratch": "content/videos/hosting/sfx/scratch.ogg",
+    "alarm": "content/videos/hosting/sfx/alarm.ogg",
+    "till": "content/videos/hosting/sfx/till.ogg",
+    "sad": "content/videos/hosting/sfx/sad.ogg",
+    "cheer": "content/videos/hosting/sfx/cheer.ogg",
+    "blip": "content/videos/hosting/sfx/blip.ogg",
+    "type": "content/videos/hosting/sfx/type.ogg"
+  },
+  "sfxGain": {
+    "sting": -11,
+    "whoosh": -15,
+    "slam": -13,
+    "scratch": -13,
+    "alarm": -17,
+    "till": -13,
+    "sad": -11,
+    "cheer": -14,
+    "blip": -15,
+    "type": -17
+  },
+  "cast": {
+    "vera": {
+      "name": "Vera",
+      "voice": "RU8huomG1ebFQW6nNko3"
+    },
+    "juno": {
+      "name": "Juno",
+      "voice": "54Cze5LrTSyLgbO6Fhlc"
+    },
+    "meter": {
+      "name": "The Meter",
+      "voice": "xZOJqW4KGiIUDbmeUtiQ"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "A big cloud for one"
+    },
+    {
+      "at": "1:08",
+      "title": "No traffic, no bill"
+    },
+    {
+      "at": "1:50",
+      "title": "Reading a pricing page"
+    },
+    {
+      "at": "2:51",
+      "title": "The egress line"
+    }
+  ],
+  "youtube": {
+    "title": "AWS, Google Cloud and Azure for Small Apps: Scale to Zero, Billing Units and the Egress Bill",
+    "description": "AWS, Google Cloud and Azure for a small app, and how to read any pricing page: Lightsail, containers that scale to zero on Cloud Run and Container Apps, the units hosts bill in, and the egress line that surprises photo-heavy apps.\n\nHosting Nightmares • Hosting and deployment course, episode 4 of 5. Vera, a hosting consultant who has opinions about everything, rescues Flashbulb, a wedding photographer's studio whose gallery app runs on a big cloud all night and sends every guest every photo. Every snippet on screen is a lesson card whose arithmetic is checked against each provider's prices, and every price is checked against the provider's own pricing page, dated 17 December 2026.\n\nChapters\n0:00 A big cloud for one\n1:08 No traffic, no bill\n1:50 Reading a pricing page\n2:51 The egress line\n\nRead the lessons and take the quick checks for free at https://dunderquest.com/learn/hosting/\n\nLike and subscribe for more Dunder Quest coding lessons! #AWS #CloudComputing #WebHosting",
+    "tags": [
+      "aws for beginners",
+      "google cloud run",
+      "azure container apps",
+      "aws lightsail",
+      "app runner",
+      "scale to zero",
+      "cloud pricing explained",
+      "egress fees",
+      "gb-seconds",
+      "cloudflare r2",
+      "web hosting for beginners",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Hosting and Deployment",
+      "Lessons"
+    ],
+    "video": ""
+  },
+  "snippets": {
+    "scale": {
+      "card": "scale-to-zero-bill",
+      "lang": "TypeScript",
+      "title": "Busy 8 hours a day, or not at all",
+      "code": [
+        "// 1 vCPU and 0.5 GiB, busy 8 hours a day for 30 days, 3 million requests",
+        "containerBill(cloudRun, 8 * 3600 * 30, 1, 0.5, 3_000_000); // 17",
+        "containerBill(containerApps, 8 * 3600 * 30, 1, 0.5, 3_000_000); // 17.03",
+        "containerBill(cloudRun, 0, 1, 0.5, 0); // 0"
+      ]
+    },
+    "busy": {
+      "card": "busy-cpu-month",
+      "lang": "TypeScript",
+      "title": "One CPU busy all month",
+      "code": [
+        "cpuMonth(\"workers\"); // 51.84",
+        "cpuMonth(\"railway\"); // 20.01",
+        "cpuMonth(\"cloudRun\"); // 62.21"
+      ]
+    },
+    "egress": {
+      "card": "egress-bill",
+      "lang": "TypeScript",
+      "title": "Data sent to the internet",
+      "code": [
+        "const egress = {",
+        "  cloudflare: { freeGb: 0, perGb: 0 },",
+        "  aws: { freeGb: 100, perGb: 0.09 },",
+        "  fly: { freeGb: 0, perGb: 0.02 }, // North America and Europe",
+        "  railway: { freeGb: 0, perGb: 0.05 },",
+        "  render: { freeGb: 5, perGb: 0.15 }, // Hobby workspace",
+        "};"
+      ]
+    },
+    "photos": {
+      "card": "egress-bill",
+      "lang": "TypeScript",
+      "title": "500 GB of photos in a month",
+      "code": [
+        "egressBill(500); // {\"cloudflare\":0,\"aws\":36,\"fly\":10,\"railway\":25,\"render\":74.25}"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "who": "juno",
+      "text": "I'm Juno. I photograph weddings, at Flashbulb. Barry the florist does the flowers. He gave me Vera's number. He said she'd shout.",
+      "chapter": "A big cloud for one",
+      "do": [
+        {
+          "at": 0,
+          "art": "confess",
+          "kind": "confess",
+          "chars": [
+            {
+              "who": "juno_nervous",
+              "x": 264,
+              "scale": 1.25,
+              "lift": 0
+            }
+          ],
+          "heading": "Juno",
+          "detail": "Wedding photographer. Runs Flashbulb. Has heard about the shouting.",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "A wedding photographer! Let me guess. The AI told you to use a BIG cloud. For a studio of ONE!",
+      "say": "[shouting] A wedding photographer! Let me guess. The AI told you to use a BIG cloud. For a studio of ONE!",
+      "do": [
+        {
+          "at": 0,
+          "art": "street",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 140
+            },
+            {
+              "who": "juno_panic",
+              "x": 380
+            }
+          ],
+          "heading": "Flashbulb is overexposed",
+          "detail": "One photographer, one gallery app, one enormous cloud.",
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "juno",
+      "text": "It said enterprise-grade. I'm one person with a camera. But I did like the word.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "juno_nervous",
+              "x": 370
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "AWS, Google Cloud and Azure can host ANYTHING. That's the problem! For a small app, a HANDFUL of their services matter. Here's AWS's!",
+      "say": "[shouting] A W S, Google Cloud and Azure can host ANYTHING. That's the problem! For a small app, a HANDFUL of their services matter. Here's A W S's!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "diagram",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 100
+            }
+          ],
+          "heading": "Where a small app goes on AWS",
+          "detail": "A handful of services, not hundreds.",
+          "columns": [
+            [
+              "Static site",
+              "S3",
+              "And CloudFront, or Amplify"
+            ],
+            [
+              "One small server",
+              "Lightsail",
+              "A fixed price a month"
+            ],
+            [
+              "Functions",
+              "Lambda",
+              "1 million requests free a month"
+            ],
+            [
+              "Containers",
+              "ECS",
+              "Express Mode"
+            ]
+          ],
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "juno",
+      "text": "I tried App Runner. It wouldn't let me in. Like a wedding I wasn't booked for.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "juno_panic",
+              "x": 370
+            }
+          ],
+          "sfx": "sad",
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "App Runner stopped taking new customers on the thirtieth of April, 2026! For containers, AWS points you at ECS Express Mode now!",
+      "say": "[shouting] App Runner stopped taking new customers on the thirtieth of April, twenty twenty-six! For containers, A W S points you at E C S Express Mode now!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 150
+            },
+            {
+              "who": "juno_panic",
+              "x": 370
+            }
+          ],
+          "heading": "App Runner is closed",
+          "detail": "No new customers since 30 April 2026.",
+          "sfx": "scratch"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Want a fixed-price box, like Heroku? That's Lightsail. $5 a month for half a gig of memory, two vCPUs and a terabyte of transfer.",
+      "say": "Want a fixed-price box, like Heroku? That's Lightsail. Five dollars a month for half a gig of memory, two V C P Us and a terabyte of transfer.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_explain",
+              "x": 150
+            },
+            {
+              "who": "juno_nervous",
+              "x": 370
+            }
+          ],
+          "heading": "Lightsail: $5 a month",
+          "detail": "0.5 GB of memory, 2 vCPUs, 1 TB of transfer.",
+          "sfx": "till"
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "Reading. A new free-plan account: $100 of credits, up to $200. It closes after six months, unless you upgrade.",
+      "say": "Reading. A new free-plan account: a hundred dollars of credits, up to two hundred. It closes after six months, unless you upgrade.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "juno_nervous",
+              "x": 370
+            },
+            {
+              "who": "meter_calm",
+              "x": 462,
+              "lift": 16
+            }
+          ],
+          "sfx": "till",
+          "zoom": 2
+        }
+      ]
+    },
+    {
+      "who": "juno",
+      "text": "So the free cloud is a free trial with a ticking clock. Romantic.",
+      "do": [
+        {
+          "at": 0,
+          "art": "confess",
+          "kind": "confess",
+          "chars": [
+            {
+              "who": "juno_nervous",
+              "x": 264,
+              "scale": 1.25,
+              "lift": 0
+            }
+          ],
+          "heading": "Juno",
+          "detail": "Free cloud. Ticking clock.",
+          "sfx": "sad"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "So what's running your gallery app right NOW?",
+      "say": "[shouting] So what's running your gallery app right NOW?",
+      "chapter": "No traffic, no bill",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 150
+            },
+            {
+              "who": "juno_nervous",
+              "x": 370
+            }
+          ],
+          "heading": "No traffic, no bill",
+          "detail": "What runs at three in the morning?",
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "juno",
+      "text": "A server. All night. Nobody books a wedding photographer at three in the morning. Except one man, once. It went badly.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "juno_nervous",
+              "x": 370
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Google Cloud Run and Azure Container Apps run your Dockerfile, and with request-based billing they charge ONLY while an instance is handling requests!",
+      "say": "[shouting] Google Cloud Run and Azure Container Apps run your Dockerfile, and with request-based billing they charge ONLY while an instance is handling requests!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "scale",
+          "chars": [
+            {
+              "who": "vera_point"
+            }
+          ],
+          "heading": "Billed only while it's busy",
+          "detail": "Cloud Run and Container Apps, request-based.",
+          "focus": [
+            1
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Busy eight hours a day, for a month, with three million requests? The two cost almost EXACTLY the same!",
+      "say": "[shouting] Busy eight hours a day, for a month, with three million requests? The two cost almost EXACTLY the same!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "scale",
+          "chars": [
+            {
+              "who": "vera_explain"
+            }
+          ],
+          "heading": "Two clouds, almost one price",
+          "detail": "The same price per vCPU-second.",
+          "focus": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "Reading. No requests. No bill. Zero.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "scale",
+          "chars": [
+            {
+              "who": "meter_zen"
+            }
+          ],
+          "heading": "No traffic, no bill",
+          "detail": "A quiet night costs nothing.",
+          "focus": [
+            4
+          ],
+          "sfx": "blip"
+        }
+      ]
+    },
+    {
+      "who": "juno",
+      "text": "A bill that sleeps when I sleep. Finally, something in this business with boundaries.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "juno_cheer",
+              "x": 370
+            }
+          ],
+          "sfx": "blip",
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "And one instance serves MANY requests at once, so an app that waits on an AI model SHARES the waiting!",
+      "say": "[shouting] And one instance serves MANY requests at once, so an app that waits on an AI model SHARES the waiting!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_explain",
+              "x": 150
+            },
+            {
+              "who": "juno_nervous",
+              "x": 370
+            }
+          ],
+          "heading": "One instance, many requests",
+          "detail": "They share the waiting.",
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "juno",
+      "text": "Then I opened a pricing page. It's in a language I don't speak.",
+      "chapter": "Reading a pricing page",
+      "do": [
+        {
+          "at": 0,
+          "art": "confess",
+          "kind": "confess",
+          "chars": [
+            {
+              "who": "juno_panic",
+              "x": 264,
+              "scale": 1.25,
+              "lift": 0
+            }
+          ],
+          "heading": "Juno",
+          "detail": "Opened a pricing page. Closed it again.",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "SIX units, and that's all of them! Requests: one call to your app. CPU milliseconds: the time the processor actually WORKS!",
+      "say": "[shouting] SIX units, and that's all of them! Requests: one call to your app. C P U milliseconds: the time the processor actually WORKS!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "diagram",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 100
+            }
+          ],
+          "heading": "The units hosts bill in",
+          "detail": "Every pricing page uses these.",
+          "columns": [
+            [
+              "Request",
+              "One call",
+              "$0.30 a million on Workers"
+            ],
+            [
+              "CPU-millisecond",
+              "Real work",
+              "$0.02 a million on Workers"
+            ]
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "GB-seconds: memory held, times seconds running, WAITING INCLUDED! vCPU-seconds: a CPU set aside for you, times seconds!",
+      "say": "[shouting] G B seconds: memory held, times seconds running, WAITING INCLUDED! V C P U seconds: a C P U set aside for you, times seconds!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "diagram",
+          "chars": [
+            {
+              "who": "vera_explain",
+              "x": 100
+            }
+          ],
+          "heading": "Seconds running, not seconds working",
+          "detail": "GB-seconds bill the waiting.",
+          "columns": [
+            [
+              "GB-second",
+              "Memory × time",
+              "Waiting included, on Lambda"
+            ],
+            [
+              "vCPU-second",
+              "CPU × time",
+              "$0.000024 on Cloud Run"
+            ]
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Egress: gigabytes sent to your visitors. And the instance-month: a box that's always on, like Render's $7 one.",
+      "say": "Egress: gigabytes sent to your visitors. And the instance-month: a box that's always on, like Render's seven dollar one.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "diagram",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 100
+            }
+          ],
+          "heading": "Egress and the instance-month",
+          "detail": "One grows with bytes; one doesn't grow, until the box is too small.",
+          "columns": [
+            [
+              "Egress",
+              "GB sent out",
+              "$0.09 a GB after 100 GB, on AWS"
+            ],
+            [
+              "Instance-month",
+              "Always on",
+              "$7 on Render"
+            ]
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "Reading. One CPU, busy all month. Railway: least. Workers: more. Cloud Run: most. No waiting was involved.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "busy",
+          "chars": [
+            {
+              "who": "meter_calm"
+            }
+          ],
+          "heading": "One CPU busy all month",
+          "detail": "USD, checked 17 December 2026.",
+          "focus": [
+            1,
+            2,
+            3
+          ],
+          "sfx": "till"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Second for second of REAL work, Workers aren't the cheapest! They win when requests mostly WAIT. Burn CPU all day, and it turns right AROUND!",
+      "say": "[shouting] Second for second of REAL work, Workers aren't the cheapest! They win when requests mostly WAIT. Burn CPU all day, and it turns right AROUND!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "busy",
+          "chars": [
+            {
+              "who": "vera_explain"
+            }
+          ],
+          "heading": "Workers win at waiting",
+          "detail": "A CPU-heavy job turns it around.",
+          "focus": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "who": "juno",
+      "text": "So the cheapest host depends on what my app actually does all day.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "juno_nervous",
+              "x": 370
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "FINALLY! Somebody who LISTENS!",
+      "say": "[shouting] FINALLY! Somebody who LISTENS!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 150
+            },
+            {
+              "who": "juno_cheer",
+              "x": 370
+            }
+          ],
+          "sfx": "cheer",
+          "zoom": 0,
+          "shake": true
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Now. How big is ONE wedding gallery?",
+      "say": "[shouting] Now. How big is ONE wedding gallery?",
+      "chapter": "The egress line",
+      "do": [
+        {
+          "at": 0,
+          "art": "street",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 140
+            },
+            {
+              "who": "juno_nervous",
+              "x": 380
+            }
+          ],
+          "heading": "The egress line",
+          "detail": "Where a photo-heavy app gets its surprise.",
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "juno",
+      "text": "Eight hundred photos, full size. And every guest downloads all of them. Even the uncle who wasn't invited.",
+      "do": [
+        {
+          "at": 0,
+          "art": "street",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 140
+            },
+            {
+              "who": "juno_nervous",
+              "x": 380
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "That's EGRESS! Every gigabyte you send out! AWS gives you a hundred gigs a month free, then charges $0.09 a GB!",
+      "say": "[shouting] That's EGRESS! Every gigabyte you send out! A W S gives you a hundred gigs a month free, then charges nine cents a gig!",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "split",
+          "snippet": "egress",
+          "chars": [
+            {
+              "who": "vera_point"
+            }
+          ],
+          "heading": "What a GB sent out costs",
+          "detail": "USD, checked 17 December 2026.",
+          "focus": [
+            3
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "Reading. Five hundred gigabytes of photos. Cloudflare: $0. Render: the largest number on this card. Alarm.",
+      "say": "Reading. Five hundred gigabytes of photos. Cloudflare: zero dollars. Render: the largest number on this card. Alarm.",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "split",
+          "snippet": "photos",
+          "chars": [
+            {
+              "who": "meter_alarm"
+            }
+          ],
+          "heading": "500 GB of photos in a month",
+          "detail": "The same month, five hosts.",
+          "focus": [
+            1
+          ],
+          "sfx": "alarm"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Cloudflare doesn't charge for egress AT ALL! Nor does its R2 storage. For a studio that sends photos all day, that is the WHOLE GAME!",
+      "say": "[shouting] Cloudflare doesn't charge for egress AT ALL! Nor does its R 2 storage. For a studio that sends photos all day, that is the WHOLE GAME!",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "split",
+          "snippet": "egress",
+          "chars": [
+            {
+              "who": "vera_explain"
+            }
+          ],
+          "heading": "No egress charges at all",
+          "detail": "Cloudflare, and its R2 storage.",
+          "focus": [
+            2
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "juno",
+      "text": "The galleries load, the server sleeps when I do, and the photos cost nothing to send. I'm almost smiling.",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 120
+            },
+            {
+              "who": "juno_cheer",
+              "x": 360
+            }
+          ],
+          "heading": "Flashbulb reopens",
+          "detail": "A container that sleeps, photos with no egress bill.",
+          "sfx": "cheer"
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "Reading. Idle: free. Egress: free. I am at peace.",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 120
+            },
+            {
+              "who": "juno_cheer",
+              "x": 360
+            },
+            {
+              "who": "meter_zen",
+              "x": 470,
+              "lift": 16
+            }
+          ],
+          "sfx": "blip",
+          "zoom": 2
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Next time: Cloudflare's own catches, surprise bills, and launch day. The finale!",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_explain",
+              "x": 130
+            },
+            {
+              "who": "juno_nervous",
+              "x": 360
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "who": "juno",
+      "text": "Barry said she'd shout. He undersold it. Flashbulb is open.",
+      "do": [
+        {
+          "at": 0,
+          "art": "confess",
+          "kind": "confess",
+          "chars": [
+            {
+              "who": "juno_cheer",
+              "x": 264,
+              "scale": 1.25,
+              "lift": 0
+            }
+          ],
+          "heading": "Juno",
+          "detail": "Still open. Ears ringing.",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Don't thank me. And set a SPEND LIMIT on something! The lessons are at dunderquest dot com slash learn slash hosting.",
+      "say": "[shouting] Don't thank me. And set a SPEND LIMIT on something! The lessons are at dunderquest dot com slash learn slash hosting.",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "outro",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 130
+            },
+            {
+              "who": "juno_cheer",
+              "x": 400
+            }
+          ],
+          "heading": "Next: the finale",
+          "detail": "Like & subscribe for episode five.",
+          "sfx": "sting"
+        }
+      ]
+    }
+  ]
+}

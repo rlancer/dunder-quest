@@ -1,0 +1,1108 @@
+{
+  "episode": 5,
+  "series": "Hosting Nightmares",
+  "title": "Launch Day Without a Surprise Bill: Cloudflare's Catches, Spend Caps, Health Checks and Rollbacks",
+  "summary": "When Cloudflare is cheapest and when it isn't, why a missing D1 index costs you, which hosts stop the spending and which keep billing, and launch day: health checks, rollbacks and a small server of your own.",
+  "level": "advanced",
+  "duration": "4 min",
+  "durationIso": "PT3M43S",
+  "thumbnail": "videos/hosting-cloudflare-and-launch-day.png",
+  "thumbnailAlt": "Pixel art: Vera, a hosting consultant with a tool bag, points furiously outside a record shop while Walt, its owner, throws his arms wide.",
+  "thumb": [
+    "LAUNCH DAY",
+    "& BILL SHOCK",
+    "Spend caps · rollbacks · $4 servers"
+  ],
+  "thumbArt": "street",
+  "thumbCast": [
+    [
+      "vera_point",
+      344
+    ],
+    [
+      "walt_panic",
+      452
+    ]
+  ],
+  "url": "dunderquest.com/learn/hosting",
+  "fps": 30,
+  "tempo": 1.07,
+  "art": {
+    "street": "content/videos/hosting/hosting-cloudflare-and-launch-day/art/street.png",
+    "office": "content/videos/hosting/hosting-cloudflare-and-launch-day/art/office.png",
+    "shop": "content/videos/hosting/hosting-cloudflare-and-launch-day/art/shop.png",
+    "confess": "content/videos/hosting/hosting-cloudflare-and-launch-day/art/confess.png",
+    "vera_fold": "content/videos/hosting/art/vera_fold.png",
+    "vera_point": "content/videos/hosting/art/vera_point.png",
+    "vera_explain": "content/videos/hosting/art/vera_explain.png",
+    "walt_nervous": "content/videos/hosting/art/walt_nervous.png",
+    "walt_panic": "content/videos/hosting/art/walt_panic.png",
+    "walt_cheer": "content/videos/hosting/art/walt_cheer.png",
+    "theo_nervous": "content/videos/hosting/art/theo_nervous.png",
+    "theo_panic": "content/videos/hosting/art/theo_panic.png",
+    "theo_cheer": "content/videos/hosting/art/theo_cheer.png",
+    "darlene_nervous": "content/videos/hosting/art/darlene_nervous.png",
+    "darlene_cheer": "content/videos/hosting/art/darlene_cheer.png",
+    "meter_calm": "content/videos/hosting/art/meter_calm.png",
+    "meter_alarm": "content/videos/hosting/art/meter_alarm.png",
+    "meter_zen": "content/videos/hosting/art/meter_zen.png"
+  },
+  "music": {
+    "file": "content/videos/hosting/music_nightmares.ogg",
+    "gain_db": -8,
+    "duck": true
+  },
+  "sfxFiles": {
+    "sting": "content/videos/hosting/sfx/sting.ogg",
+    "whoosh": "content/videos/hosting/sfx/whoosh.ogg",
+    "slam": "content/videos/hosting/sfx/slam.ogg",
+    "scratch": "content/videos/hosting/sfx/scratch.ogg",
+    "alarm": "content/videos/hosting/sfx/alarm.ogg",
+    "till": "content/videos/hosting/sfx/till.ogg",
+    "sad": "content/videos/hosting/sfx/sad.ogg",
+    "cheer": "content/videos/hosting/sfx/cheer.ogg",
+    "blip": "content/videos/hosting/sfx/blip.ogg",
+    "type": "content/videos/hosting/sfx/type.ogg"
+  },
+  "sfxGain": {
+    "sting": -11,
+    "whoosh": -15,
+    "slam": -13,
+    "scratch": -13,
+    "alarm": -17,
+    "till": -13,
+    "sad": -11,
+    "cheer": -14,
+    "blip": -15,
+    "type": -17
+  },
+  "cast": {
+    "vera": {
+      "name": "Vera",
+      "voice": "RU8huomG1ebFQW6nNko3"
+    },
+    "walt": {
+      "name": "Walt",
+      "voice": "MKlLqCItoCkvdhrxgtLv"
+    },
+    "theo": {
+      "name": "Theo",
+      "voice": "Z750C5Od5qXCE2K3aYgR"
+    },
+    "darlene": {
+      "name": "Darlene",
+      "voice": "03vEurziQfq3V8WZhQvn"
+    },
+    "meter": {
+      "name": "The Meter",
+      "voice": "xZOJqW4KGiIUDbmeUtiQ"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "Cheapest, until it isn't"
+    },
+    {
+      "at": "1:17",
+      "title": "Who stops the spending?"
+    },
+    {
+      "at": "2:01",
+      "title": "Launch day"
+    },
+    {
+      "at": "2:57",
+      "title": "The bill"
+    }
+  ],
+  "youtube": {
+    "title": "Launch Day Without a Surprise Bill: Cloudflare's Catches, Spend Caps, Health Checks and Rollbacks",
+    "description": "When Cloudflare is cheapest and when it isn't, why a missing D1 index costs you, which hosts stop the spending and which keep billing, and launch day: health checks, rollbacks and a small server of your own.\n\nHosting Nightmares • Hosting and deployment course, episode 5 of 5, the finale. Vera, a hosting consultant who has opinions about everything, rescues Groove, a record shop on Cloudflare whose search reads the whole database and whose launch has no spending limit, and the whole street turns up for the bill. Every snippet on screen is a lesson card checked against the real tool (Miniflare with D1, Bun, the Railway CLI), and every price is checked against the provider's own pricing page, dated 17 December 2026.\n\nChapters\n0:00 Cheapest, until it isn't\n1:17 Who stops the spending?\n2:01 Launch day\n2:57 The bill\n\nRead the lessons and take the quick checks for free at https://dunderquest.com/learn/hosting/\n\nLike and subscribe for more Dunder Quest coding lessons! #Cloudflare #WebHosting #DevOps",
+    "tags": [
+      "cloudflare workers pricing",
+      "cloudflare d1",
+      "database index",
+      "spend cap",
+      "surprise cloud bill",
+      "vercel spend management",
+      "railway usage limit",
+      "health check",
+      "rollback deploy",
+      "vps hosting",
+      "launch day checklist",
+      "web hosting for beginners",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Hosting and Deployment",
+      "Lessons"
+    ],
+    "video": ""
+  },
+  "snippets": {
+    "rows": {
+      "card": "rows-read",
+      "lang": "TypeScript",
+      "title": "D1 bills rows scanned, not rows returned",
+      "code": [
+        "// orders has 1,000 rows, and one of them is Ana's",
+        "const find = env.DB.prepare(\"SELECT * FROM orders WHERE email = ?\").bind(\"ana@crumb.example\");",
+        "(await find.all()).meta.rows_read; // 1000",
+        "await env.DB.exec(\"CREATE INDEX orders_email ON orders (email)\");",
+        "(await find.all()).meta.rows_read; // 2"
+      ]
+    },
+    "bill": {
+      "card": "rows-read-bill",
+      "lang": "TypeScript",
+      "title": "What a missing index costs",
+      "code": [
+        "// 3 million lookups a month on a 1-million-row orders table",
+        "rowsReadBill(3_000_000, 1_000_000); // 2975",
+        "rowsReadBill(3_000_000, 2); // 0"
+      ]
+    },
+    "railway": {
+      "card": "railway-limit",
+      "lang": "Shell",
+      "title": "A hard limit on Railway",
+      "code": [
+        "$ railway usage limit set --target workspace --soft 75 --hard 125"
+      ]
+    },
+    "health": {
+      "card": "health-check",
+      "lang": "TypeScript",
+      "title": "A health check the platform can ask",
+      "code": [
+        "Bun.serve({",
+        "  port: Number(process.env.PORT ?? 3000),",
+        "  hostname: \"0.0.0.0\",",
+        "  fetch(request) {",
+        "    const url = new URL(request.url);",
+        "    if (url.pathname === \"/healthz\") return new Response(\"ok\");",
+        "    return new Response(\"Crumb\");",
+        "  },",
+        "});"
+      ]
+    },
+    "rollback": {
+      "card": "rollback",
+      "lang": "Shell",
+      "title": "Undo a bad deploy",
+      "code": [
+        "$ npx wrangler rollback   # Cloudflare Workers: back to the previous version",
+        "$ heroku rollback         # Heroku: back to the previous release"
+      ]
+    },
+    "own": {
+      "card": "own-server",
+      "lang": "TypeScript",
+      "title": "The cheapest small servers, a month",
+      "code": [
+        "const servers = {",
+        "  digitaloceanDroplet: { monthly: 4, ramGb: 0.5, transferGib: 500 },",
+        "  lightsail: { monthly: 5, ramGb: 0.5, transferTb: 1 },",
+        "  hetzner: { monthlyEur: 5.49, ramGb: 1, transferTb: 20 }, // Helsinki, before VAT",
+        "};"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "who": "walt",
+      "text": "Walt. I've sold records on this street for forty years. I don't need help. My granddaughter made me call.",
+      "chapter": "Cheapest, until it isn't",
+      "do": [
+        {
+          "at": 0,
+          "art": "confess",
+          "kind": "confess",
+          "chars": [
+            {
+              "who": "walt_nervous",
+              "x": 264,
+              "scale": 1.25,
+              "lift": 0
+            }
+          ],
+          "heading": "Walt",
+          "detail": "Runs Groove, the record shop. Doesn't need help.",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "A record shop! On Cloudflare! GOOD choice! So why does your face look like a scratched B-side?",
+      "say": "[shouting] A record shop! On Cloudflare! GOOD choice! So why does your face look like a scratched B-side?",
+      "do": [
+        {
+          "at": 0,
+          "art": "street",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 140
+            },
+            {
+              "who": "walt_panic",
+              "x": 380
+            }
+          ],
+          "heading": "Groove is skipping",
+          "detail": "A record shop's app, a launch next week, and no spending limit.",
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "walt",
+      "text": "Juno, the photographer, said Cloudflare was cheap. It said $5. Then it said a great deal more than $5.",
+      "say": "Juno, the photographer, said Cloudflare was cheap. It said five dollars. Then it said a great deal more than five dollars.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "walt_panic",
+              "x": 370
+            }
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Cloudflare IS cheap, for the right app! Requests that wait on other APIs, lots of data sent, spiky traffic. It gets EXPENSIVE when you burn CPU, or forget your database!",
+      "say": "[shouting] Cloudflare IS cheap, for the right app! Requests that wait on other A P Is, lots of data sent, spiky traffic. It gets EXPENSIVE when you burn C P U, or forget your database!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "diagram",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 100
+            }
+          ],
+          "heading": "When Cloudflare is cheapest",
+          "detail": "The bill grows with CPU and database rows, not bytes.",
+          "columns": [
+            [
+              "Waiting on APIs",
+              "Cheap",
+              "Waiting isn't CPU time"
+            ],
+            [
+              "Sending a lot",
+              "Cheap",
+              "No egress charges"
+            ],
+            [
+              "Burning CPU",
+              "Not cheap",
+              "Image resizing, PDFs, heavy maths"
+            ]
+          ],
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "walt",
+      "text": "I don't burn anything. People search the shop for a record. That's all.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "walt_nervous",
+              "x": 370
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Search by WHAT? Here's the same search on a thousand orders, and ONE match. D1 says rows read: one THOUSAND! It scanned every row to find one!",
+      "say": "[shouting] Search by WHAT? Here's the same search on a thousand orders, and ONE match. D 1 says rows read: one THOUSAND! It scanned every row to find one!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "rows",
+          "chars": [
+            {
+              "who": "vera_point"
+            }
+          ],
+          "heading": "No index: it reads every row",
+          "detail": "Miniflare, Cloudflare's local runtime.",
+          "focus": [
+            2,
+            3
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Add an INDEX, and it reads TWO! D1 bills the rows it SCANS, not the rows it returns!",
+      "say": "[shouting] Add an INDEX, and it reads TWO! D 1 bills the rows it SCANS, not the rows it returns!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "rows",
+          "chars": [
+            {
+              "who": "vera_explain"
+            }
+          ],
+          "heading": "With an index: 2 rows",
+          "detail": "Billed for rows scanned, not rows returned.",
+          "focus": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "Reading. Three million lookups on a million-row table. Without an index: I would rather not say it out loud. With one: zero.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "bill",
+          "chars": [
+            {
+              "who": "meter_alarm"
+            }
+          ],
+          "heading": "What a missing index costs",
+          "detail": "D1 on Workers Paid, checked 17 December 2026.",
+          "focus": [
+            1,
+            2
+          ],
+          "sfx": "alarm"
+        }
+      ]
+    },
+    {
+      "who": "walt",
+      "text": "So every time somebody wanted jazz, I paid to read the whole shop.",
+      "do": [
+        {
+          "at": 0,
+          "art": "confess",
+          "kind": "confess",
+          "chars": [
+            {
+              "who": "walt_panic",
+              "x": 264,
+              "scale": 1.25,
+              "lift": 0
+            }
+          ],
+          "heading": "Walt",
+          "detail": "Paid to read the whole shop.",
+          "sfx": "sad"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Index EVERY column you filter on! It costs one extra row written when you write that column. That's IT!",
+      "say": "[shouting] Index EVERY column you filter on! It costs one extra row written when you write that column. That's IT!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "bill",
+          "chars": [
+            {
+              "who": "vera_point"
+            }
+          ],
+          "heading": "Index what you filter on",
+          "detail": "25 billion included rows go fast without one.",
+          "focus": [
+            3
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Launch is next WEEK. If a bug loops all night, who stops the spending?",
+      "say": "[shouting] Launch is next WEEK. If a bug loops all night, who stops the spending?",
+      "chapter": "Who stops the spending?",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 150
+            },
+            {
+              "who": "walt_nervous",
+              "x": 370
+            }
+          ],
+          "heading": "Who stops the spending?",
+          "detail": "Before launch, not during a front-page day.",
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "walt",
+      "text": "The bank, I'd imagine. Eventually.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "walt_nervous",
+              "x": 370
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Free plans mostly fail CLOSED! The site goes down, and the bill DOESN'T go up!",
+      "say": "[shouting] Free plans mostly fail CLOSED! The site goes down, and the bill DOESN'T go up!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "diagram",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 100
+            }
+          ],
+          "heading": "Free plans fail closed",
+          "detail": "The site stops. The bill doesn't grow.",
+          "columns": [
+            [
+              "Workers Free",
+              "Error 1027",
+              "Past 100,000 requests a day"
+            ],
+            [
+              "Netlify Free",
+              "Paused",
+              "Once the 300 credits are gone"
+            ],
+            [
+              "Vercel Hobby",
+              "Paused",
+              "Hobby can't buy more usage"
+            ]
+          ],
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Paid plans mostly fail OPEN! The site stays up and the bill GROWS! Vercel Pro alerts you at a $200 budget, and keeps going, unless YOU turned pausing on!",
+      "say": "[shouting] Paid plans mostly fail OPEN! The site stays up and the bill GROWS! Vercel Pro alerts you at a two hundred dollar budget, and keeps going, unless YOU turned pausing on!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "diagram",
+          "chars": [
+            {
+              "who": "vera_explain",
+              "x": 100
+            }
+          ],
+          "heading": "Paid plans fail open",
+          "detail": "The site stays up. The bill grows.",
+          "columns": [
+            [
+              "Vercel Pro",
+              "$200",
+              "Default budget: alerts, pausing is opt-in"
+            ],
+            [
+              "Fly.io Free",
+              "Billed",
+              "Past $5 of usage, the whole month"
+            ],
+            [
+              "AWS Budgets",
+              "Alerts",
+              "They act only if you add actions"
+            ]
+          ],
+          "sfx": "alarm"
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "Reading. A budget is not a brake. It is a strongly worded email.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "walt_nervous",
+              "x": 370
+            },
+            {
+              "who": "meter_calm",
+              "x": 462,
+              "lift": 16
+            }
+          ],
+          "sfx": "blip",
+          "zoom": 2
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "On Railway, set a HARD limit, $10 at the least! The soft one only emails you. The hard one takes every workload OFFLINE. Choose which you want BEFORE launch!",
+      "say": "[shouting] On Railway, set a HARD limit, ten dollars at the least! The soft one only emails you. The hard one takes every workload OFFLINE. Choose which you want BEFORE launch!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "railway",
+          "chars": [
+            {
+              "who": "vera_point"
+            }
+          ],
+          "heading": "A soft limit emails. A hard one stops.",
+          "detail": "Railway's usage limits.",
+          "focus": [
+            1
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "walt",
+      "text": "Offline's fine. I close for lunch anyway.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "walt_cheer",
+              "x": 370
+            }
+          ],
+          "sfx": "blip",
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "LAUNCH DAY! And today, we make deploys BORING!",
+      "say": "[shouting] LAUNCH DAY! And today, we make deploys BORING!",
+      "chapter": "Launch day",
+      "do": [
+        {
+          "at": 0,
+          "art": "street",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 140
+            },
+            {
+              "who": "walt_nervous",
+              "x": 380
+            }
+          ],
+          "heading": "Launch day",
+          "detail": "Three habits that make deploys boring.",
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "walt",
+      "text": "Boring I can do. Ask my wife.",
+      "do": [
+        {
+          "at": 0,
+          "art": "street",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 140
+            },
+            {
+              "who": "walt_nervous",
+              "x": 380
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "A health check! The platform asks slash healthz, and a new version gets traffic ONLY once it answers. A deploy that crashes on start never replaces the one that WORKS!",
+      "say": "[shouting] A health check! The platform asks slash health Z, and a new version gets traffic ONLY once it answers. A deploy that crashes on start never replaces the one that WORKS!",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "split",
+          "snippet": "health",
+          "chars": [
+            {
+              "who": "vera_point"
+            }
+          ],
+          "heading": "A health check the platform can ask",
+          "detail": "Render, Railway, Fly.io and Cloud Run take a path.",
+          "focus": [
+            6
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "And if a bad one gets through anyway, roll it BACK. One command. Practise it once BEFORE launch, while nothing is on FIRE!",
+      "say": "[shouting] And if a bad one gets through anyway, roll it BACK. One command. Practise it once BEFORE launch, while nothing is on FIRE!",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "split",
+          "snippet": "rollback",
+          "chars": [
+            {
+              "who": "vera_explain"
+            }
+          ],
+          "heading": "Undo a bad deploy",
+          "detail": "Practise once, while nothing's on fire.",
+          "focus": [
+            1,
+            2
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "walt",
+      "text": "A fire drill. For records.",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 130
+            },
+            {
+              "who": "walt_nervous",
+              "x": 370
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "And when you outgrow the platform? A server of your OWN. A DigitalOcean Droplet, $4 a month. Lightsail, $5. Hetzner, €5.49 before VAT. With far more transfer included!",
+      "say": "And when you outgrow the platform? A server of your OWN. A DigitalOcean Droplet, four dollars a month. Lightsail, five. Hetzner, five euros forty-nine before VAT. With far more transfer included!",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "split",
+          "snippet": "own",
+          "chars": [
+            {
+              "who": "vera_point"
+            }
+          ],
+          "heading": "The exit: a server of your own",
+          "detail": "A month, checked 17 December 2026.",
+          "focus": [
+            2,
+            3,
+            4
+          ],
+          "sfx": "till"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "But then YOU are the platform! Updates, backups, HTTPS, restarts. ALL yours! Coolify and Kamal bring back git-push deploys on a box of your own.",
+      "say": "[shouting] But then YOU are the platform! Updates, backups, H T T P S, restarts. ALL yours! Coolify and Kamal bring back git-push deploys on a box of your own.",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_explain",
+              "x": 130
+            },
+            {
+              "who": "walt_panic",
+              "x": 370
+            }
+          ],
+          "heading": "You become the platform",
+          "detail": "Updates, backups, HTTPS and restarts.",
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "walt",
+      "text": "I'll stay on the platform. I've got records to sell.",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 130
+            },
+            {
+              "who": "walt_nervous",
+              "x": 370
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "theo",
+      "text": "Did somebody say launch day?",
+      "chapter": "The bill",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 110
+            },
+            {
+              "who": "theo_cheer",
+              "x": 200
+            },
+            {
+              "who": "darlene_cheer",
+              "x": 290
+            },
+            {
+              "who": "walt_nervous",
+              "x": 400
+            }
+          ],
+          "heading": "The bill",
+          "detail": "Everybody's back for the finale.",
+          "sfx": "cheer"
+        }
+      ]
+    },
+    {
+      "who": "darlene",
+      "text": "Theo brought bread. I brought the dogs.",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 110
+            },
+            {
+              "who": "theo_cheer",
+              "x": 200
+            },
+            {
+              "who": "darlene_cheer",
+              "x": 290
+            },
+            {
+              "who": "walt_panic",
+              "x": 400
+            }
+          ],
+          "sfx": "blip",
+          "zoom": 2
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "THEO! You gave your code to the whole STREET!",
+      "say": "[shouting] THEO! You gave your code to the whole STREET!",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 110
+            },
+            {
+              "who": "theo_panic",
+              "x": 200
+            },
+            {
+              "who": "darlene_nervous",
+              "x": 290
+            },
+            {
+              "who": "walt_nervous",
+              "x": 400
+            }
+          ],
+          "sfx": "scratch",
+          "zoom": 0,
+          "shake": true
+        }
+      ]
+    },
+    {
+      "who": "theo",
+      "text": "And it works now, doesn't it?",
+      "do": [
+        {
+          "at": 0,
+          "art": "confess",
+          "kind": "confess",
+          "chars": [
+            {
+              "who": "theo_nervous",
+              "x": 264,
+              "scale": 1.25,
+              "lift": 0
+            }
+          ],
+          "heading": "Theo",
+          "detail": "Gave his code to the whole street.",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "Reading. The bill. Workers Paid: $5. Rows read: indexed. Egress: free. Hard limit: set. I am at peace.",
+      "say": "Reading. The bill. Workers Paid: five dollars. Rows read: indexed. Egress: free. Hard limit: set. I am at peace.",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 110
+            },
+            {
+              "who": "theo_cheer",
+              "x": 200
+            },
+            {
+              "who": "darlene_cheer",
+              "x": 290
+            },
+            {
+              "who": "meter_zen",
+              "x": 420,
+              "lift": 16
+            }
+          ],
+          "sfx": "till",
+          "zoom": 3
+        }
+      ]
+    },
+    {
+      "who": "walt",
+      "text": "Groove is open. Searches are cheap, deploys are boring, and the bill stops where I say it stops.",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 120
+            },
+            {
+              "who": "walt_cheer",
+              "x": 360
+            }
+          ],
+          "heading": "Groove reopens",
+          "detail": "Indexed, capped, health-checked.",
+          "sfx": "cheer"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Five shops. Five apps. All still open. Don't thank me.",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_explain",
+              "x": 130
+            },
+            {
+              "who": "walt_cheer",
+              "x": 370
+            }
+          ],
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "walt",
+      "text": "She shouted at me for an hour. Best hour I've had all year.",
+      "do": [
+        {
+          "at": 0,
+          "art": "confess",
+          "kind": "confess",
+          "chars": [
+            {
+              "who": "walt_cheer",
+              "x": 264,
+              "scale": 1.25,
+              "lift": 0
+            }
+          ],
+          "heading": "Walt",
+          "detail": "Didn't need help. Got some anyway.",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Now go and SHIP something! The whole course is at dunderquest dot com slash learn slash hosting.",
+      "say": "[shouting] Now go and SHIP something! The whole course is at dunderquest dot com slash learn slash hosting.",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "outro",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 110
+            },
+            {
+              "who": "theo_cheer",
+              "x": 200
+            },
+            {
+              "who": "darlene_cheer",
+              "x": 290
+            },
+            {
+              "who": "walt_cheer",
+              "x": 400
+            }
+          ],
+          "heading": "That's the series",
+          "detail": "Like & subscribe for more lessons.",
+          "sfx": "sting"
+        }
+      ]
+    }
+  ]
+}

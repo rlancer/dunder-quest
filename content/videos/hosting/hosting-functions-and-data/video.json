@@ -1,0 +1,1103 @@
+{
+  "episode": 3,
+  "series": "Hosting Nightmares",
+  "title": "Serverless Functions and Where Your Data Lives: Lambda vs Cloudflare Workers, Lost Files and Free Databases",
+  "summary": "Serverless functions and where your data lives: why AWS Lambda bills the seconds your code waits on an AI model and Cloudflare Workers don't, why files vanish from functions and containers, and the catch in every free database.",
+  "level": "intermediate",
+  "duration": "4 min",
+  "durationIso": "PT4M19S",
+  "thumbnail": "videos/hosting-functions-and-data.png",
+  "thumbnailAlt": "Pixel art: Vera, a hosting consultant with a tool bag, points furiously outside a florist while Barry the florist clutches his bald head.",
+  "thumb": [
+    "PAYING TO WAIT",
+    "& LOST ORDERS",
+    "Lambda vs Workers · free databases"
+  ],
+  "thumbArt": "street",
+  "thumbCast": [
+    [
+      "vera_point",
+      344
+    ],
+    [
+      "barry_panic",
+      452
+    ]
+  ],
+  "url": "dunderquest.com/learn/hosting",
+  "fps": 30,
+  "tempo": 1.07,
+  "art": {
+    "street": "content/videos/hosting/hosting-functions-and-data/art/street.png",
+    "office": "content/videos/hosting/hosting-functions-and-data/art/office.png",
+    "shop": "content/videos/hosting/hosting-functions-and-data/art/shop.png",
+    "confess": "content/videos/hosting/hosting-functions-and-data/art/confess.png",
+    "vera_fold": "content/videos/hosting/art/vera_fold.png",
+    "vera_point": "content/videos/hosting/art/vera_point.png",
+    "vera_explain": "content/videos/hosting/art/vera_explain.png",
+    "barry_nervous": "content/videos/hosting/art/barry_nervous.png",
+    "barry_panic": "content/videos/hosting/art/barry_panic.png",
+    "barry_cheer": "content/videos/hosting/art/barry_cheer.png",
+    "meter_calm": "content/videos/hosting/art/meter_calm.png",
+    "meter_alarm": "content/videos/hosting/art/meter_alarm.png",
+    "meter_zen": "content/videos/hosting/art/meter_zen.png"
+  },
+  "music": {
+    "file": "content/videos/hosting/music_nightmares.ogg",
+    "gain_db": -8,
+    "duck": true
+  },
+  "sfxFiles": {
+    "sting": "content/videos/hosting/sfx/sting.ogg",
+    "whoosh": "content/videos/hosting/sfx/whoosh.ogg",
+    "slam": "content/videos/hosting/sfx/slam.ogg",
+    "scratch": "content/videos/hosting/sfx/scratch.ogg",
+    "alarm": "content/videos/hosting/sfx/alarm.ogg",
+    "till": "content/videos/hosting/sfx/till.ogg",
+    "sad": "content/videos/hosting/sfx/sad.ogg",
+    "cheer": "content/videos/hosting/sfx/cheer.ogg",
+    "blip": "content/videos/hosting/sfx/blip.ogg",
+    "type": "content/videos/hosting/sfx/type.ogg"
+  },
+  "sfxGain": {
+    "sting": -11,
+    "whoosh": -15,
+    "slam": -13,
+    "scratch": -13,
+    "alarm": -17,
+    "till": -13,
+    "sad": -11,
+    "cheer": -14,
+    "blip": -15,
+    "type": -17
+  },
+  "cast": {
+    "vera": {
+      "name": "Vera",
+      "voice": "RU8huomG1ebFQW6nNko3"
+    },
+    "barry": {
+      "name": "Barry",
+      "voice": "xdiwAy0qLEm1dbmYpthk"
+    },
+    "meter": {
+      "name": "The Meter",
+      "voice": "xZOJqW4KGiIUDbmeUtiQ"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "Paying a function to wait"
+    },
+    {
+      "at": "1:25",
+      "title": "Functions forget"
+    },
+    {
+      "at": "2:14",
+      "title": "A deploy is a new disk"
+    },
+    {
+      "at": "3:02",
+      "title": "Free databases, with catches"
+    }
+  ],
+  "youtube": {
+    "title": "Serverless Functions and Where Your Data Lives: Lambda vs Cloudflare Workers, Lost Files and Free Databases",
+    "description": "Serverless functions and where your data lives: why AWS Lambda bills the seconds your code waits on an AI model and Cloudflare Workers don't, why files vanish from functions and containers, and the catch in every free database.\n\nHosting Nightmares • Hosting and deployment course, episode 3 of 5. Vera, a hosting consultant who has opinions about everything, rescues Stems, a florist whose AI bouquet poems run up a bill while they wait and whose orders vanish on every deploy. Every snippet on screen is a lesson card checked against the real tool (Docker, and the bill arithmetic run against each provider's prices), and every price is checked against the provider's own pricing page, dated 17 December 2026.\n\nChapters\n0:00 Paying a function to wait\n1:25 Functions forget\n2:14 A deploy is a new disk\n3:02 Free databases, with catches\n\nRead the lessons and take the quick checks for free at https://dunderquest.com/learn/hosting/\n\nLike and subscribe for more Dunder Quest coding lessons! #Serverless #WebHosting #Databases",
+    "tags": [
+      "serverless explained",
+      "aws lambda pricing",
+      "cloudflare workers",
+      "lambda vs workers",
+      "serverless functions",
+      "where to store data",
+      "docker volume",
+      "sqlite on render",
+      "free postgres",
+      "supabase free tier",
+      "neon database",
+      "web hosting for beginners",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Hosting and Deployment",
+      "Lessons"
+    ],
+    "video": ""
+  },
+  "snippets": {
+    "wait": {
+      "card": "wall-clock-vs-cpu",
+      "lang": "TypeScript",
+      "title": "3 million requests, 4 s waiting on the model",
+      "code": [
+        "// 3 million requests a month, each waiting 4 s on the model and using 5 ms of CPU",
+        "lambdaBill(3_000_000, 0.5, 4); // 93.73",
+        "workersBill(3_000_000, 5); // 5"
+      ]
+    },
+    "front": {
+      "card": "front-page-month",
+      "lang": "TypeScript",
+      "title": "Ten times the traffic",
+      "code": [
+        "// Ten times the traffic, with the functions above",
+        "lambdaBill(30_000_000, 0.5, 4); // 999.14",
+        "workersBill(30_000_000, 5); // 13.4"
+      ]
+    },
+    "disk": {
+      "card": "container-disk-resets",
+      "lang": "Shell",
+      "title": "A deploy is a new disk",
+      "code": [
+        "$ docker run --name v1 crumb sh -c 'echo order-1 > /app/orders.txt; cat /app/orders.txt'",
+        "order-1",
+        "$ docker rm v1",
+        "v1",
+        "$ docker run --rm crumb sh -c 'cat /app/orders.txt'",
+        "cat: can't open '/app/orders.txt': No such file or directory"
+      ]
+    },
+    "volume": {
+      "card": "volume-keeps-it",
+      "lang": "Shell",
+      "title": "A volume outlives the container",
+      "code": [
+        "$ docker run --rm -v crumb-data:/data crumb sh -c 'echo order-1 >> /data/orders.txt'",
+        "$ docker run --rm -v crumb-data:/data crumb sh -c 'cat /data/orders.txt'",
+        "order-1"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "who": "barry",
+      "text": "G'day. I'm Barry, I run Stems, the florist. Darlene from the dog salon gave me Vera's number. And Theo's code. Third-hand.",
+      "chapter": "Paying a function to wait",
+      "do": [
+        {
+          "at": 0,
+          "art": "confess",
+          "kind": "confess",
+          "chars": [
+            {
+              "who": "barry_nervous",
+              "x": 264,
+              "scale": 1.25,
+              "lift": 0
+            }
+          ],
+          "heading": "Barry",
+          "detail": "Florist. Runs Stems. Code via a dog salon, via a bakery.",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "THIRD-HAND bakery code? Is every shop on this street running Crumb? Inside! Before the tulips hear this!",
+      "say": "[shouting] THIRD-HAND bakery code? Is every shop on this street running Crumb? Inside! Before the tulips hear this!",
+      "do": [
+        {
+          "at": 0,
+          "art": "street",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 140
+            },
+            {
+              "who": "barry_panic",
+              "x": 380
+            }
+          ],
+          "heading": "Stems is wilting",
+          "detail": "A florist's order app, and a bill that grows while it waits.",
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "The app's brilliant! You upload a photo of your bouquet and an AI writes a little poem about it. But the bill keeps going up, and nobody's buying more flowers!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "barry_panic",
+              "x": 370
+            }
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "And where does the poem function RUN?",
+      "say": "[shouting] And where does the poem function RUN?",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "barry_nervous",
+              "x": 370
+            }
+          ],
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "AWS Lambda. The AI said it's serverless, so there's no server to pay for.",
+      "say": "A W S Lambda. The AI said it's serverless, so there's no server to pay for.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "barry_cheer",
+              "x": 370
+            }
+          ],
+          "sfx": "blip",
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Serverless means no server to MANAGE, not nothing to PAY! Lambda bills memory for every second your function runs. Yours sits there four seconds waiting on the AI model. You are paying it to WAIT!",
+      "say": "[shouting] Serverless means no server to MANAGE, not nothing to PAY! Lambda bills memory for every second your function runs. Yours sits there four seconds waiting on the AI model. You are paying it to WAIT!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "wait",
+          "chars": [
+            {
+              "who": "vera_point"
+            }
+          ],
+          "heading": "Lambda bills the waiting",
+          "detail": "Memory × every second it runs, waiting included.",
+          "focus": [
+            1,
+            2
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "Reading. Three million poems a month. Four seconds of waiting each. Lambda: see card. Workers: $5. One of these numbers is larger.",
+      "say": "Reading. Three million poems a month. Four seconds of waiting each. Lambda: see card. Workers: five dollars. One of these numbers is larger.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "wait",
+          "chars": [
+            {
+              "who": "meter_calm"
+            }
+          ],
+          "heading": "Same app, two bills",
+          "detail": "USD a month, checked 17 December 2026.",
+          "focus": [
+            2,
+            3
+          ],
+          "sfx": "till"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Cloudflare Workers bill CPU milliseconds, and waiting on fetch ISN'T CPU time! Five milliseconds of real work a poem, and the $5 plan covers the LOT!",
+      "say": "[shouting] Cloudflare Workers bill CPU milliseconds, and waiting on fetch ISN'T CPU time! Five milliseconds of real work a poem, and the five dollar plan covers the LOT!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "wait",
+          "chars": [
+            {
+              "who": "vera_explain"
+            }
+          ],
+          "heading": "Workers bill CPU, not waiting",
+          "detail": "Waiting on another API is free.",
+          "focus": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "So I've been paying a function to stand around. Like my nephew on Saturdays.",
+      "do": [
+        {
+          "at": 0,
+          "art": "confess",
+          "kind": "confess",
+          "chars": [
+            {
+              "who": "barry_nervous",
+              "x": 264,
+              "scale": 1.25,
+              "lift": 0
+            }
+          ],
+          "heading": "Barry",
+          "detail": "Paid a function to stand around.",
+          "sfx": "sad"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "And if Stems makes the front page? TEN times the traffic, and Lambda's bill gets about ten times bigger. On Workers, the plan soaks up most of it!",
+      "say": "[shouting] And if Stems makes the front page? TEN times the traffic, and Lambda's bill gets about ten times bigger. On Workers, the plan soaks up most of it!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "front",
+          "chars": [
+            {
+              "who": "vera_point"
+            }
+          ],
+          "heading": "A front-page month",
+          "detail": "Every request's waiting is billed on Lambda.",
+          "focus": [
+            2,
+            3
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "Reading. Valentine's Day. Moderate alarm.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 120
+            },
+            {
+              "who": "barry_panic",
+              "x": 300
+            },
+            {
+              "who": "meter_alarm",
+              "x": 440,
+              "lift": 16
+            }
+          ],
+          "sfx": "alarm",
+          "shake": true
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Now. Where does the poem function save the ORDERS?",
+      "say": "[shouting] Now. Where does the poem function save the ORDERS?",
+      "chapter": "Functions forget",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 150
+            },
+            {
+              "who": "barry_nervous",
+              "x": 370
+            }
+          ],
+          "heading": "Functions forget",
+          "detail": "So where do the orders go?",
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "In a file. In slash tmp. The AI said tmp is short for temporary, which sounded fine at the time.",
+      "say": "In a file. In slash temp. The AI said temp is short for temporary, which sounded fine at the time.",
+      "do": [
+        {
+          "at": 0,
+          "art": "confess",
+          "kind": "confess",
+          "chars": [
+            {
+              "who": "barry_nervous",
+              "x": 264,
+              "scale": 1.25,
+              "lift": 0
+            }
+          ],
+          "heading": "Barry",
+          "detail": "Kept the orders in /tmp.",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "TEMPORARY! A function starts for a request and may be GONE after it, and its disk goes WITH it! Lambda, not reliably. Vercel, not reliably. Workers don't even HAVE a disk!",
+      "say": "[shouting] TEMPORARY! A function starts for a request and may be GONE after it, and its disk goes WITH it! Lambda, not reliably. Vercel, not reliably. Workers don't even HAVE a disk!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "diagram",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 100
+            }
+          ],
+          "heading": "Files kept between requests",
+          "detail": "Instances come and go, and so does their disk.",
+          "columns": [
+            [
+              "AWS Lambda",
+              "Not reliably",
+              "Anything it writes can go"
+            ],
+            [
+              "Vercel Functions",
+              "Not reliably",
+              "The same"
+            ],
+            [
+              "Cloudflare Workers",
+              "No disk",
+              "Nothing to write to"
+            ]
+          ],
+          "sfx": "scratch"
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "So the orders...",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "barry_panic",
+              "x": 370
+            }
+          ],
+          "sfx": "sad",
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "Reading. Orders: evaporated. Roses: unclaimed.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 120
+            },
+            {
+              "who": "barry_panic",
+              "x": 300
+            },
+            {
+              "who": "meter_calm",
+              "x": 440,
+              "lift": 16
+            }
+          ],
+          "sfx": "blip",
+          "zoom": 2
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "And functions STOP! Lambda after fifteen minutes. Vercel Hobby after three hundred seconds. Workers after thirty seconds of CPU by default. Long jobs go in a QUEUE, or on a server!",
+      "say": "[shouting] And functions STOP! Lambda after fifteen minutes. Vercel Hobby after three hundred seconds. Workers after thirty seconds of CPU by default. Long jobs go in a QUEUE, or on a server!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "diagram",
+          "chars": [
+            {
+              "who": "vera_explain",
+              "x": 100
+            }
+          ],
+          "heading": "And they stop",
+          "detail": "Long jobs go in a queue, or on a server.",
+          "columns": [
+            [
+              "AWS Lambda",
+              "15 min",
+              "The longest run"
+            ],
+            [
+              "Vercel Functions",
+              "300 s",
+              "On Hobby; 800 s on Pro"
+            ],
+            [
+              "Cloudflare Workers",
+              "30 s CPU",
+              "By default; 5 min at most"
+            ]
+          ],
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "Fair enough. My longest job is de-thorning roses, and I do that by hand.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "barry_cheer",
+              "x": 370
+            }
+          ],
+          "sfx": "blip",
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "So you moved the orders somewhere SAFE. Right?",
+      "say": "[shouting] So you moved the orders somewhere SAFE. Right?",
+      "chapter": "A deploy is a new disk",
+      "do": [
+        {
+          "at": 0,
+          "art": "street",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 140
+            },
+            {
+              "who": "barry_nervous",
+              "x": 380
+            }
+          ],
+          "heading": "A deploy is a new disk",
+          "detail": "So he moved the orders. Where to?",
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "Yep! Into an SQLite file, right next to the code, on Render. Then I deployed a new font, and every order vanished.",
+      "say": "Yep! Into an S Q Lite file, right next to the code, on Render. Then I deployed a new font, and every order vanished.",
+      "do": [
+        {
+          "at": 0,
+          "art": "street",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 140
+            },
+            {
+              "who": "barry_panic",
+              "x": 380
+            }
+          ],
+          "sfx": "scratch",
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Watch. This container writes order one to a file, next to the code. And there it is. Order one!",
+      "say": "[shouting] Watch. This container writes order one to a file, next to the code. And there it is. Order one!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "disk",
+          "chars": [
+            {
+              "who": "vera_point"
+            }
+          ],
+          "heading": "Write an order in one container",
+          "detail": "A file next to the code.",
+          "focus": [
+            1,
+            2
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Now a NEW container, from the same image. No such file! Every deploy starts FRESH from your image, and your SQLite file goes out with the old container!",
+      "say": "[shouting] Now a NEW container, from the same image. No such file! Every deploy starts FRESH from your image, and your S Q Lite file goes out with the old container!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "disk",
+          "chars": [
+            {
+              "who": "vera_explain"
+            }
+          ],
+          "heading": "The next container starts from the image",
+          "detail": "And the image never had the orders.",
+          "focus": [
+            5,
+            6
+          ],
+          "sfx": "scratch"
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "I lost forty wedding orders. For a FONT.",
+      "do": [
+        {
+          "at": 0,
+          "art": "confess",
+          "kind": "confess",
+          "chars": [
+            {
+              "who": "barry_panic",
+              "x": 264,
+              "scale": 1.25,
+              "lift": 0
+            }
+          ],
+          "heading": "Barry",
+          "detail": "Lost forty wedding orders to a font.",
+          "sfx": "sad"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "A volume is a disk that SURVIVES deploys! Fly.io and Railway charge $0.15 per GB a month, Render $0.25. Cheap!",
+      "say": "[shouting] A volume is a disk that SURVIVES deploys! Fly dot I O and Railway charge fifteen cents a gig a month, Render twenty-five cents. Cheap!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "volume",
+          "chars": [
+            {
+              "who": "vera_point"
+            }
+          ],
+          "heading": "A volume outlives the container",
+          "detail": "Fly.io and Railway volumes, Render disks.",
+          "focus": [
+            2,
+            3
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "But it's bolted to ONE machine. Want two copies of your app side by side? Then the orders go in a DATABASE they can both reach!",
+      "say": "[shouting] But it's bolted to ONE machine. Want two copies of your app side by side? Then the orders go in a DATABASE they can both reach!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_explain",
+              "x": 150
+            },
+            {
+              "who": "barry_nervous",
+              "x": 370
+            }
+          ],
+          "heading": "One volume, one machine",
+          "detail": "Two copies of the app need a database.",
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "A database! The AI found me a free one!",
+      "chapter": "Free databases, with catches",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 130
+            },
+            {
+              "who": "barry_cheer",
+              "x": 370
+            }
+          ],
+          "heading": "Free databases, with catches",
+          "detail": "Read the catch before customers arrive.",
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Which one? Because EVERY free database has a catch! Render's free Postgres EXPIRES thirty days after you make it, and it's DELETED fourteen days later unless you upgrade!",
+      "say": "[shouting] Which one? Because EVERY free database has a catch! Render's free Postgres EXPIRES thirty days after you make it, and it's DELETED fourteen days later unless you upgrade!",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "diagram",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 100
+            }
+          ],
+          "heading": "Every free database has a catch",
+          "detail": "Fine for a demo. Read the catch before real orders.",
+          "columns": [
+            [
+              "Render Postgres",
+              "30 days",
+              "Then deleted 14 days later"
+            ],
+            [
+              "Supabase",
+              "1 week",
+              "Without activity, then paused"
+            ],
+            [
+              "Neon",
+              "5 min",
+              "Idle, then it scales to zero"
+            ]
+          ],
+          "sfx": "scratch"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Supabase pauses a free project after a week without activity. Neon scales to zero after five idle minutes, and wakes up on the next query.",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_explain",
+              "x": 130
+            },
+            {
+              "who": "barry_nervous",
+              "x": 370
+            }
+          ],
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "Reading. The cheapest paid plans, a month. Heroku Postgres, $5. Render Postgres, $6. Supabase Pro, $25.",
+      "say": "Reading. The cheapest paid plans, a month. Heroku Postgres, five dollars. Render Postgres, six dollars. Supabase Pro, twenty-five dollars.",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "diagram",
+          "chars": [
+            {
+              "who": "meter_calm",
+              "x": 462,
+              "lift": 16
+            }
+          ],
+          "heading": "The cheapest paid plans",
+          "detail": "USD a month, checked 17 December 2026.",
+          "columns": [
+            [
+              "Heroku Postgres",
+              "$5",
+              "Essential-0"
+            ],
+            [
+              "Render Postgres",
+              "$6",
+              "The paid plan"
+            ],
+            [
+              "Supabase",
+              "$25",
+              "Pro"
+            ]
+          ],
+          "sfx": "till"
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "So free is fine for a demo, and real orders get a real database.",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 130
+            },
+            {
+              "who": "barry_nervous",
+              "x": 370
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "EXACTLY! Read the catch BEFORE the customers arrive!",
+      "say": "[shouting] EXACTLY! Read the catch BEFORE the customers arrive!",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 130
+            },
+            {
+              "who": "barry_cheer",
+              "x": 370
+            }
+          ],
+          "sfx": "blip",
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "We're back! The poems are cheap, the orders stay put, and nobody's paying a function to stand around!",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 120
+            },
+            {
+              "who": "barry_cheer",
+              "x": 360
+            }
+          ],
+          "heading": "Stems reopens",
+          "detail": "Poems on Workers, orders in a database.",
+          "sfx": "cheer"
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "Reading. Waiting: free. Orders: kept. I am at peace.",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 120
+            },
+            {
+              "who": "barry_cheer",
+              "x": 360
+            },
+            {
+              "who": "meter_zen",
+              "x": 470,
+              "lift": 16
+            }
+          ],
+          "sfx": "blip",
+          "zoom": 2
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Next, the big clouds, and how to read a pricing page without crying.",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_explain",
+              "x": 130
+            },
+            {
+              "who": "barry_nervous",
+              "x": 360
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "who": "barry",
+      "text": "She shouted at my server, my database and a tulip. Stems is open.",
+      "do": [
+        {
+          "at": 0,
+          "art": "confess",
+          "kind": "confess",
+          "chars": [
+            {
+              "who": "barry_cheer",
+              "x": 264,
+              "scale": 1.25,
+              "lift": 0
+            }
+          ],
+          "heading": "Barry",
+          "detail": "Still open. The tulips are fine.",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Don't thank me. And somebody tell Theo to STOP SHARING HIS CODE! The lessons are at dunderquest dot com slash learn slash hosting.",
+      "say": "[shouting] Don't thank me. And somebody tell Theo to STOP SHARING HIS CODE! The lessons are at dunderquest dot com slash learn slash hosting.",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "outro",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 130
+            },
+            {
+              "who": "barry_cheer",
+              "x": 400
+            }
+          ],
+          "heading": "Next: the big clouds",
+          "detail": "Like & subscribe for episode four.",
+          "sfx": "sting"
+        }
+      ]
+    }
+  ]
+}
