@@ -106,7 +106,7 @@
       "intro": "The most common way a vibe-coded app gets expensive is a leaked API key: someone finds it in the JavaScript and runs up your AI bill. This lesson shows where keys leak and the small change that keeps them on the server.",
       "video": {
         "slug": "hosting-deploy-your-app",
-        "start": "0:58",
+        "start": "1:05",
         "label": "The key in the bundle"
       },
       "cards": [
@@ -221,7 +221,7 @@
       "intro": "If your app is only files, hosting can cost nothing. The free plans aren't the same, though: some count bandwidth, some count deploys, and they all do something different when a busy month runs out the allowance.",
       "video": {
         "slug": "hosting-deploy-your-app",
-        "start": "2:09",
+        "start": "2:23",
         "label": "Free, until it isn't"
       },
       "cards": [

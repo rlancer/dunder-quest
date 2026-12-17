@@ -28,7 +28,7 @@ export const VOICES: Record<string, string> = {
   meter: "xZOJqW4KGiIUDbmeUtiQ",
 };
 /** The show it's a homage to, and its host, are never named (see the playbook's tracker row). */
-const BANNED = /kitchen nightmares|ramsay|gordon|\bchef\b|idiot\s+sandwich|it'?s raw|shut it down/i;
+const BANNED = /kitchen nightmares|rams[ae]y|gordon|\bchef\b|idiot\s+sandwich|it'?s raw|shut it down/i;
 
 const root = join(import.meta.dir, "../../..");
 let unitChecked = false;
@@ -65,6 +65,7 @@ export async function verify(dir: string) {
     seen.push(beat.text, beat.say ?? "");
     for (const action of beat.do ?? []) {
       assert(v.art[action.art], `art ${action.art}`);
+      for (const c of action.chars ?? []) assert(v.art[c.who], `sprite ${c.who}`);
       seen.push(action.heading ?? "", action.detail ?? "", ...(action.columns ?? []).flat());
       if (action.kind === "split") {
         const code = v.snippets[action.snippet]?.code;
@@ -74,6 +75,7 @@ export async function verify(dir: string) {
       if (action.sfx) assert(v.sfxFiles[action.sfx], `sfx ${action.sfx}`);
     }
   }
+  for (const [key] of v.thumbCast ?? []) assert(v.art[key], `thumbnail sprite ${key}`);
   for (const text of seen) assert(!BANNED.test(text), `homage limit: "${text}"`);
 
   const prices = priceSet();
