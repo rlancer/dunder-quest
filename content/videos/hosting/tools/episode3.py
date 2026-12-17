@@ -164,7 +164,7 @@ summary = ("Serverless functions and where your data lives: why AWS Lambda bills
 desc_chapters = "\n".join(f"{c['at']} {c['title']}" for c in chapters)
 SPRITES = ["vera_fold", "vera_point", "vera_explain", "barry_nervous", "barry_panic", "barry_cheer", "meter_calm", "meter_alarm", "meter_zen"]
 SFX = {"sting": -11, "whoosh": -15, "slam": -13, "scratch": -13, "alarm": -17, "till": -13, "sad": -11, "cheer": -14, "blip": -15, "type": -17}
-TITLE = "Serverless Functions and Where Your Data Lives: Lambda vs Cloudflare Workers, Lost Files and Free Databases"
+TITLE = "Serverless Functions and Where Your Data Lives: Lambda vs Cloudflare Workers and Free Databases"
 video = {
     "episode": 3,
     "series": "Hosting Nightmares",

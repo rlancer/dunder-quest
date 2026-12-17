@@ -617,7 +617,12 @@
           "hint": "Compare it with the longest run.",
           "explanation": "Hobby functions stop after 300 seconds. A 20-minute job needs a queue and a worker, or a server."
         }
-      ]
+      ],
+      "video": {
+        "slug": "hosting-functions-and-data",
+        "start": "0:00",
+        "label": "Paying a function to wait"
+      }
     },
     {
       "slug": "where-the-data-lives",
@@ -707,7 +712,12 @@
           "hint": "Think about scaling out.",
           "explanation": "A volume belongs to one machine in one region. To run more than one copy of the app, the data has to be in a database they can all reach."
         }
-      ]
+      ],
+      "video": {
+        "slug": "hosting-functions-and-data",
+        "start": "2:14",
+        "label": "A deploy is a new disk"
+      }
     },
     {
       "slug": "the-big-clouds",
@@ -796,7 +806,12 @@
           "hint": "Read AWS's notice.",
           "explanation": "AWS stopped taking new App Runner customers on 30 April 2026 and recommends ECS Express Mode for containers instead."
         }
-      ]
+      ],
+      "video": {
+        "slug": "hosting-big-clouds-and-pricing",
+        "start": "0:00",
+        "label": "A big cloud for one"
+      }
     },
     {
       "slug": "reading-a-pricing-page",
@@ -911,7 +926,12 @@
           "hint": "5 GB are included, then $0.15 a GB.",
           "explanation": "495 GB past the included 5, at $0.15 a GB, is $74.25. The same month is $36 on AWS and $0 on Cloudflare."
         }
-      ]
+      ],
+      "video": {
+        "slug": "hosting-big-clouds-and-pricing",
+        "start": "1:50",
+        "label": "Reading a pricing page"
+      }
     },
     {
       "slug": "when-cloudflare-is-cheapest",

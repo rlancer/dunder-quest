@@ -1,7 +1,7 @@
 {
   "episode": 3,
   "series": "Hosting Nightmares",
-  "title": "Serverless Functions and Where Your Data Lives: Lambda vs Cloudflare Workers, Lost Files and Free Databases",
+  "title": "Serverless Functions and Where Your Data Lives: Lambda vs Cloudflare Workers and Free Databases",
   "summary": "Serverless functions and where your data lives: why AWS Lambda bills the seconds your code waits on an AI model and Cloudflare Workers don't, why files vanish from functions and containers, and the catch in every free database.",
   "level": "intermediate",
   "duration": "4 min",
@@ -104,7 +104,7 @@
     }
   ],
   "youtube": {
-    "title": "Serverless Functions and Where Your Data Lives: Lambda vs Cloudflare Workers, Lost Files and Free Databases",
+    "title": "Serverless Functions and Where Your Data Lives: Lambda vs Cloudflare Workers and Free Databases",
     "description": "Serverless functions and where your data lives: why AWS Lambda bills the seconds your code waits on an AI model and Cloudflare Workers don't, why files vanish from functions and containers, and the catch in every free database.\n\nHosting Nightmares • Hosting and deployment course, episode 3 of 5. Vera, a hosting consultant who has opinions about everything, rescues Stems, a florist whose AI bouquet poems run up a bill while they wait and whose orders vanish on every deploy. Every snippet on screen is a lesson card checked against the real tool (Docker, and the bill arithmetic run against each provider's prices), and every price is checked against the provider's own pricing page, dated 17 December 2026.\n\nChapters\n0:00 Paying a function to wait\n1:25 Functions forget\n2:14 A deploy is a new disk\n3:02 Free databases, with catches\n\nRead the lessons and take the quick checks for free at https://dunderquest.com/learn/hosting/\n\nLike and subscribe for more Dunder Quest coding lessons! #Serverless #WebHosting #Databases",
     "tags": [
       "serverless explained",
@@ -125,7 +125,8 @@
       "Hosting and Deployment",
       "Lessons"
     ],
-    "video": ""
+    "video": "AtcZ4INjEZA",
+    "published": "2026-12-17"
   },
   "snippets": {
     "wait": {
