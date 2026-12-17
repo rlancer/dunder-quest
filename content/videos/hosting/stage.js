@@ -211,17 +211,5 @@ window.render = t => {
   el('hud').innerHTML = `<b>HOSTING NIGHTMARES &nbsp; / &nbsp; EPISODE ${video.episode}</b>
     <span>${esc(chapters[Math.max(0, chapter)].title)}</span><div class="meter">${chapters.map((_, n) => `<i class="${n <= chapter ? 'lit' : ''}"></i>`).join('')}</div>`;
 
-  if (!beat) { el('caption').innerHTML = ''; return; }
-  const words = (beat.sentences.findLast(s => s.start <= t) || beat.sentences[0]).words;
-  const active = Math.max(0, words.findLastIndex(w => w.start <= t));
-  // Break long sentences into short, stable groups before highlighting the spoken word.
-  let start = 0, end = 0;
-  while (end <= active) {
-    start = end;
-    let n = 0;
-    while (end < words.length && n + words[end].text.length < 51) n += words[end++].text.length + 1;
-    if (start === end) end++;
-  }
-  el('caption').className = beat.who;
-  el('caption').innerHTML = `<b>${esc(cast[beat.who].name)}</b><span>${words.slice(start, end).map((w, n) => n + start === active ? `<em>${esc(w.text)}</em>` : esc(w.text)).join(' ')}</span>`;
+  // No burned-in captions (Rob, 17 December 2026): the upload carries a CC track from render.ts's .srt.
 };
