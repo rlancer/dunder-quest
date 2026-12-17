@@ -312,14 +312,23 @@ const parts: string[] = [
 ];
 const mix = ["[m]"];
 const clips = [
-  ...voices.map((v) => ({ f: v.path, at: v.at, gain: 0 })),
-  ...sfx.map((s) => ({ f: sfxFile(s.name), at: s.at, gain: video.sfxGain?.[s.name] ?? -10 })),
+  ...voices.map((v) => ({ f: v.path, at: v.at, gain: 0, voice: true })),
+  ...sfx.map((s) => ({ f: sfxFile(s.name), at: s.at, gain: video.sfxGain?.[s.name] ?? -10, voice: false })),
 ];
 clips.forEach((c, i) => {
   inputs.push("-i", c.f);
   parts.push(`[${i + 2}]aformat=sample_rates=48000:channel_layouts=stereo,volume=${c.gain}dB,adelay=${Math.round(c.at * 1000)}:all=1[a${i}]`);
   mix.push(`[a${i}]`);
 });
+// "music": { "duck": true } plays the music louder and pulls it down under every line of dialogue
+// (a sidechain compressor keyed by the voices), so it carries the gaps without fighting the words.
+if (video.music.duck) {
+  const voiceIdx = clips.flatMap((c, i) => (c.voice ? [i] : []));
+  const voiceTags = voiceIdx.map((i) => `[a${i}]`);
+  parts.push(`${voiceTags.join("")}amix=inputs=${voiceTags.length}:normalize=0:duration=longest,apad=whole_dur=${T},asplit=2[vbus][vkey]`);
+  parts.push(`[m][vkey]sidechaincompress=threshold=0.05:ratio=3:attack=20:release=450[mduck]`);
+  mix.splice(0, mix.length, "[mduck]", "[vbus]", ...clips.flatMap((c, i) => (c.voice ? [] : [`[a${i}]`])));
+}
 parts.push(`${mix.join("")}amix=inputs=${mix.length}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[out]`);
 const final = join(OUT, `${id}.mp4`);
 run("ffmpeg", [

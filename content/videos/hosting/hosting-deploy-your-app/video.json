@@ -5,37 +5,71 @@
   "summary": "What a vibe-coded app is made of, why a VITE_ key is public and how to move it behind a Worker, and why free static hosting pauses your site: Netlify credits against Cloudflare's free plan.",
   "level": "beginner",
   "duration": "4 min",
-  "durationIso": "PT3M54S",
+  "durationIso": "PT4M20S",
   "thumbnail": "videos/hosting-deploy-your-app.png",
-  "thumbnailAlt": "Vera, a hosting consultant with a tool bag, arrives at a rain-soaked bakery at dawn while Theo, the baker, holds up a phone flashing a red alert.",
+  "thumbnailAlt": "Pixel art: Vera, a hosting consultant with a tool bag, points furiously outside a rainy bakery while Theo the baker clutches his hair.",
   "thumb": [
     "DEPLOY YOUR",
     "VIBE-CODED APP",
     "leaked keys · free plans · $0 static hosting"
   ],
+  "thumbArt": "street",
+  "thumbCast": [
+    [
+      "vera_point",
+      344
+    ],
+    [
+      "theo_panic",
+      452
+    ]
+  ],
   "url": "dunderquest.com/learn/hosting",
   "fps": 30,
   "tempo": 1.07,
   "art": {
-    "start": "content/videos/hosting/hosting-deploy-your-app/art/start.jpg",
-    "middle": "content/videos/hosting/hosting-deploy-your-app/art/middle.jpg",
-    "finish": "content/videos/hosting/hosting-deploy-your-app/art/finish.jpg"
+    "street": "content/videos/hosting/hosting-deploy-your-app/art/street.png",
+    "office": "content/videos/hosting/hosting-deploy-your-app/art/office.png",
+    "shop": "content/videos/hosting/hosting-deploy-your-app/art/shop.png",
+    "confess": "content/videos/hosting/hosting-deploy-your-app/art/confess.png",
+    "vera_fold": "content/videos/hosting/art/vera_fold.png",
+    "vera_point": "content/videos/hosting/art/vera_point.png",
+    "vera_explain": "content/videos/hosting/art/vera_explain.png",
+    "theo_nervous": "content/videos/hosting/art/theo_nervous.png",
+    "theo_panic": "content/videos/hosting/art/theo_panic.png",
+    "theo_cheer": "content/videos/hosting/art/theo_cheer.png",
+    "meter_calm": "content/videos/hosting/art/meter_calm.png",
+    "meter_alarm": "content/videos/hosting/art/meter_alarm.png",
+    "meter_zen": "content/videos/hosting/art/meter_zen.png"
   },
   "music": {
     "file": "content/videos/hosting/music_nightmares.ogg",
-    "gain_db": -26
+    "gain_db": -8,
+    "duck": true
   },
   "sfxFiles": {
-    "stamp": "games/grid/assets/audio/stamp.wav",
-    "card": "games/who/assets/audio/card.wav",
-    "buzz": "games/who/assets/audio/buzz.wav",
-    "goal": "games/who/assets/audio/win.wav"
+    "sting": "content/videos/hosting/sfx/sting.ogg",
+    "whoosh": "content/videos/hosting/sfx/whoosh.ogg",
+    "slam": "content/videos/hosting/sfx/slam.ogg",
+    "scratch": "content/videos/hosting/sfx/scratch.ogg",
+    "alarm": "content/videos/hosting/sfx/alarm.ogg",
+    "till": "content/videos/hosting/sfx/till.ogg",
+    "sad": "content/videos/hosting/sfx/sad.ogg",
+    "cheer": "content/videos/hosting/sfx/cheer.ogg",
+    "blip": "content/videos/hosting/sfx/blip.ogg",
+    "type": "content/videos/hosting/sfx/type.ogg"
   },
   "sfxGain": {
-    "stamp": -17,
-    "card": -19,
-    "buzz": -21,
-    "goal": -18
+    "sting": -11,
+    "whoosh": -15,
+    "slam": -13,
+    "scratch": -13,
+    "alarm": -17,
+    "till": -13,
+    "sad": -11,
+    "cheer": -14,
+    "blip": -15,
+    "type": -17
   },
   "cast": {
     "vera": {
@@ -57,21 +91,21 @@
       "title": "What are you deploying?"
     },
     {
-      "at": "0:58",
+      "at": "1:05",
       "title": "The key in the bundle"
     },
     {
-      "at": "2:09",
+      "at": "2:23",
       "title": "Free, until it isn't"
     },
     {
-      "at": "3:03",
+      "at": "3:24",
       "title": "Reopening day"
     }
   ],
   "youtube": {
     "title": "How to Deploy Your Vibe-Coded App: Static Files, Leaked API Keys and Free Hosting Limits",
-    "description": "What a vibe-coded app is made of, why a VITE_ key is public and how to move it behind a Worker, and why free static hosting pauses your site: Netlify credits against Cloudflare's free plan.\n\nHosting Nightmares • Hosting and deployment course, episode 1 of 5. Vera, a hosting consultant, rescues Crumb, a bakery's pre-order app that's down and leaking its AI key. Every snippet on screen is a lesson card run in the real tool (Vite, Miniflare, git), and every price is checked against the provider's own pricing page, dated 17 December 2026.\n\nChapters\n0:00 What are you deploying?\n0:58 The key in the bundle\n2:09 Free, until it isn't\n3:03 Reopening day\n\nRead the lessons and take the quick checks for free at https://dunderquest.com/learn/hosting/\n\nLike and subscribe for more Dunder Quest coding lessons! #VibeCoding #WebHosting #Cloudflare",
+    "description": "What a vibe-coded app is made of, why a VITE_ key is public and how to move it behind a Worker, and why free static hosting pauses your site: Netlify credits against Cloudflare's free plan.\n\nHosting Nightmares • Hosting and deployment course, episode 1 of 5. Vera, a hosting consultant who has opinions about everything, rescues Crumb, a bakery's pre-order app that's down and leaking its AI key. Every snippet on screen is a lesson card run in the real tool (Vite, Miniflare, git), and every price is checked against the provider's own pricing page, dated 17 December 2026.\n\nChapters\n0:00 What are you deploying?\n1:05 The key in the bundle\n2:23 Free, until it isn't\n3:24 Reopening day\n\nRead the lessons and take the quick checks for free at https://dunderquest.com/learn/hosting/\n\nLike and subscribe for more Dunder Quest coding lessons! #VibeCoding #WebHosting #Cloudflare",
     "tags": [
       "deploy vibe coded app",
       "vibe coding",
@@ -195,63 +229,143 @@
   "beats": [
     {
       "who": "theo",
+      "text": "I built Crumb in one weekend. The AI said ship it, so I shipped it. Then my phone went off at three in the morning. AI bill alert.",
       "chapter": "What are you deploying?",
-      "text": "You came! Crumb is down, and my AI bill alert went off at three in the morning. I built the whole app in a weekend with an AI builder.",
       "do": [
         {
           "at": 0,
-          "art": "start",
-          "kind": "hero",
-          "heading": "Crumb is down",
-          "detail": "A bakery's pre-order app, built in a weekend.",
-          "sfx": "buzz"
+          "art": "confess",
+          "kind": "confess",
+          "chars": [
+            {
+              "who": "theo_nervous",
+              "x": 264,
+              "scale": 1.25,
+              "lift": 0
+            }
+          ],
+          "heading": "Theo",
+          "detail": "Baker. Built Crumb in one weekend.",
+          "sfx": "whoosh"
         }
       ]
     },
     {
       "who": "vera",
-      "text": "Then let's see what you actually built. Before we pick a host, we find out what the app is made of. Run the build."
-    },
-    {
-      "who": "vera",
-      "text": "That's Vite. It turned your whole front end into plain files: one index.html, and JavaScript with a hash in its name that changes every build. Nothing has to keep running to serve them.",
-      "say": "That's veet. It turned your whole front end into plain files: one index dot html, and JavaScript with a hash in its name that changes every build. Nothing has to keep running to serve them.",
+      "text": "Your site is DOWN, your bill is UP, and you're standing in the rain staring at your phone? Inside. Show me what you built!",
+      "say": "[shouting] Your site is DOWN, your bill is UP, and you're standing in the rain staring at your phone? Inside. Show me what you built!",
       "do": [
         {
           "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "The menu is just files",
-          "detail": "Any static host or CDN can serve them.",
-          "snippet": "build",
-          "focus": [
-            3,
-            5
+          "art": "street",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 140
+            },
+            {
+              "who": "theo_panic",
+              "x": 380
+            }
           ],
-          "sfx": "card"
+          "heading": "Crumb is down",
+          "detail": "A bakery's pre-order app, built in a weekend.",
+          "sfx": "slam"
         }
       ]
     },
     {
       "who": "theo",
-      "text": "So the menu and the order form are just files?"
-    },
-    {
-      "who": "vera",
-      "text": "Just files. But the moment code has to run when a request arrives, like calling an AI model with your secret key, something has to run it: a server that stays up, or a function the host starts for each request.",
+      "text": "It's React, I think? The AI picked it. I mostly pressed the button.",
       "do": [
         {
           "at": 0,
-          "art": "start",
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "theo_nervous",
+              "x": 370
+            }
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Run the build. There. That's Vite. It turned your whole front end into plain files: one index.html, and JavaScript with a hash in its name. Nothing has to keep running to serve them!",
+      "say": "Run the build. There. That's veet. It turned your whole front end into plain files: one index dot html, and JavaScript with a hash in its name. Nothing has to keep running to serve them!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
           "kind": "split",
+          "snippet": "build",
+          "chars": [
+            {
+              "who": "vera_point"
+            }
+          ],
+          "heading": "The menu is just files",
+          "detail": "Any static host or CDN can serve them.",
+          "focus": [
+            3,
+            5
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "theo",
+      "text": "So my menu is just... files?",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "theo_nervous",
+              "x": 370
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "FILES! Any static host can serve files! But the moment code runs when a request arrives, like calling an AI model with your secret key, something has to RUN it. A server that stays up, or a function the host starts for each request.",
+      "say": "[shouting] FILES! Any static host can serve files! But the moment code runs when a request arrives, like calling an AI model with your secret key, something has to RUN it. A server that stays up, or a function the host starts for each request.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "split",
+          "snippet": "server",
+          "chars": [
+            {
+              "who": "vera_explain"
+            }
+          ],
           "heading": "Code that runs needs a home",
           "detail": "A server that stays up, or a function per request.",
-          "snippet": "server",
           "focus": [
             2,
             5
           ],
-          "sfx": "card"
+          "sfx": "whoosh"
         }
       ]
     },
@@ -261,8 +375,15 @@
       "do": [
         {
           "at": 0,
-          "art": "start",
+          "art": "office",
           "kind": "diagram",
+          "chars": [
+            {
+              "who": "meter_calm",
+              "x": 462,
+              "lift": 16
+            }
+          ],
           "heading": "Crumb, piece by piece",
           "detail": "The front end is the cheap, easy part.",
           "columns": [
@@ -282,107 +403,286 @@
               "Rows that must survive a redeploy"
             ]
           ],
-          "sfx": "stamp"
+          "sfx": "slam"
         }
       ]
     },
     {
       "who": "theo",
-      "text": "Sorry, who is that? Why is there a meter in my bakery?"
-    },
-    {
-      "who": "vera",
-      "text": "Every app has one. It reads the bill out loud and has no opinions. By the end of today, I want it very quiet."
-    },
-    {
-      "who": "vera",
-      "chapter": "The key in the bundle",
-      "text": "Now. Your AI bill. Where does the key live?",
+      "text": "Sorry, why is there a meter in my bakery?",
       "do": [
         {
           "at": 0,
-          "art": "middle",
-          "kind": "hero",
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "theo_nervous",
+              "x": 370
+            },
+            {
+              "who": "meter_calm",
+              "x": 462,
+              "lift": 16
+            }
+          ],
+          "sfx": "blip",
+          "zoom": 2
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "EVERY app has a meter! It reads the bill out loud! It has NO opinions!",
+      "say": "[shouting] EVERY app has a meter! It reads the bill out loud! It has NO opinions!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 150
+            },
+            {
+              "who": "theo_nervous",
+              "x": 330
+            },
+            {
+              "who": "meter_calm",
+              "x": 462,
+              "lift": 16
+            }
+          ],
+          "sfx": "slam",
+          "shake": true
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "Correction. I have one opinion.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "theo_nervous",
+              "x": 370
+            },
+            {
+              "who": "meter_calm",
+              "x": 462,
+              "lift": 16
+            }
+          ],
+          "sfx": "blip",
+          "zoom": 2
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Now. Your AI bill. Where. Does. The key. LIVE?",
+      "say": "[shouting] Now. Your AI bill. Where. Does. The key. LIVE?",
+      "chapter": "The key in the bundle",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 150
+            },
+            {
+              "who": "theo_nervous",
+              "x": 370
+            }
+          ],
           "heading": "Where does the key live?",
           "detail": "The most common surprise bill.",
-          "sfx": "card"
+          "sfx": "slam"
         }
       ]
     },
     {
       "who": "theo",
-      "text": "In a .env file, with VITE_ at the front of the name, like the builder told me.",
-      "say": "In a dot env file, with veet underscore at the front of the name, like the builder told me."
-    },
-    {
-      "who": "vera",
-      "text": "That prefix means public. Vite copies every VITE_ variable into the JavaScript it ships, where anyone can read it with View Source. Without the prefix, it's undefined in the browser.",
-      "say": "That prefix means public. Vite copies every veet underscore variable into the JavaScript it ships, where anyone can read it with View Source. Without the prefix, it's undefined in the browser.",
+      "text": "In a .env file! With VITE_ at the front. Vite is French for fast, so I figured it was a speed thing.",
+      "say": "In a dot env file! With veet underscore at the front. Veet is French for fast, so I figured it was a speed thing.",
       "do": [
         {
           "at": 0,
-          "art": "middle",
+          "art": "confess",
+          "kind": "confess",
+          "chars": [
+            {
+              "who": "theo_nervous",
+              "x": 264,
+              "scale": 1.25,
+              "lift": 0
+            }
+          ],
+          "heading": "Theo",
+          "detail": "Thought VITE_ was a speed setting.",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "It means PUBLIC! Vite copies every VITE_ variable into the JavaScript it ships! Anyone can read it with View Source! Without the prefix, it's undefined in the browser!",
+      "say": "[shouting] It means PUBLIC! Veet copies every veet underscore variable into the JavaScript it ships! Anyone can read it with View Source! Without the prefix, it's undefined in the browser!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
           "kind": "split",
+          "snippet": "leak",
+          "chars": [
+            {
+              "who": "vera_point"
+            }
+          ],
           "heading": "VITE_ means public",
           "detail": "Anyone can read it with View Source.",
-          "snippet": "leak",
           "focus": [
             2,
             3
           ],
-          "sfx": "buzz"
+          "sfx": "scratch"
         }
       ]
     },
     {
       "who": "theo",
-      "text": "So anyone who opened the page could copy my key."
-    },
-    {
-      "who": "vera",
-      "text": "If a key was ever in a VITE_ variable on a live site, treat it as stolen. Revoke it today, and make a new one.",
-      "say": "If a key was ever in a veet underscore variable on a live site, treat it as stolen. Revoke it today, and make a new one.",
+      "text": "So anyone who opened the menu could copy my key?",
       "do": [
         {
           "at": 0,
-          "art": "middle",
-          "kind": "hero",
-          "heading": "Treat it as stolen",
-          "detail": "Revoke the key and make a new one.",
-          "sfx": "stamp"
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "theo_panic",
+              "x": 370
+            }
+          ],
+          "sfx": "sting",
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "Reading. Alarm. Alarm. Moderate alarm.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 120
+            },
+            {
+              "who": "theo_panic",
+              "x": 300
+            },
+            {
+              "who": "meter_alarm",
+              "x": 440,
+              "lift": 16
+            }
+          ],
+          "sfx": "alarm",
+          "shake": true
         }
       ]
     },
     {
       "who": "vera",
-      "text": "Then the call moves behind your own endpoint. The browser asks /api/describe on your own site, and only this Worker, running on Cloudflare's servers, ever sees the key.",
-      "say": "Then the call moves behind your own endpoint. The browser asks slash A P I slash describe on your own site, and only this Worker, running on Cloudflare's servers, ever sees the key.",
+      "text": "If a key was EVER in a VITE_ variable on a live site, it is STOLEN. Revoke it. Today. Make a new one!",
+      "say": "[shouting] If a key was EVER in a veet underscore variable on a live site, it is STOLEN. Revoke it. Today. Make a new one!",
       "do": [
         {
           "at": 0,
-          "art": "middle",
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 150
+            },
+            {
+              "who": "theo_panic",
+              "x": 370
+            }
+          ],
+          "heading": "Treat it as stolen",
+          "detail": "Revoke the key and make a new one.",
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Then the call moves behind YOUR endpoint. The browser asks /api/describe on your own site, and only this Worker, on Cloudflare's servers, ever sees the key.",
+      "say": "Then the call moves behind YOUR endpoint. The browser asks slash A P I slash describe on your own site, and only this Worker, on Cloudflare's servers, ever sees the key.",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
           "kind": "split",
+          "snippet": "worker",
+          "chars": [
+            {
+              "who": "vera_explain"
+            }
+          ],
           "heading": "The key stays on the server",
           "detail": "The browser calls your endpoint, not the AI.",
-          "snippet": "worker",
           "focus": [
             4
           ],
-          "sfx": "card"
+          "sfx": "whoosh"
         }
       ]
     },
     {
       "who": "vera",
-      "text": "The key arrives in env, as a secret. It's never in the code, and never in the browser.",
+      "text": "The key arrives in env, as a secret. Not in the code. Not in the browser. NOWHERE a customer can see it!",
+      "say": "[shouting] The key arrives in env, as a secret. Not in the code. Not in the browser. NOWHERE a customer can see it!",
       "do": [
         {
           "at": 0,
-          "art": "middle",
+          "art": "office",
           "kind": "split",
+          "snippet": "worker",
+          "chars": [
+            {
+              "who": "vera_point"
+            }
+          ],
           "heading": "The key stays on the server",
           "detail": "Only the Worker reads env.",
-          "snippet": "worker",
           "focus": [
             2,
             9
@@ -393,94 +693,196 @@
     {
       "who": "theo",
       "text": "And the new key goes back in my .env file?",
-      "say": "And the new key goes back in my dot env file?"
-    },
-    {
-      "who": "vera",
-      "text": "On your laptop, yes, and git ignores that file. In production, you hand it to the host as a secret, so it's never in the repo.",
+      "say": "And the new key goes back in my dot env file?",
       "do": [
         {
           "at": 0,
-          "art": "middle",
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "theo_nervous",
+              "x": 370
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "On your laptop, yes, and git ignores it. In production, you hand it to the host as a secret. NEVER in the repo!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
           "kind": "split",
+          "snippet": "secret",
+          "chars": [
+            {
+              "who": "vera_explain"
+            }
+          ],
           "heading": "Secrets go to the host",
           "detail": "Never in the repo.",
-          "snippet": "secret",
           "focus": [
             4,
             5
           ],
-          "sfx": "card"
+          "sfx": "type"
         }
       ]
     },
     {
       "who": "meter",
-      "text": "Note. The endpoint is public. Anyone can call it and spend your credits."
-    },
-    {
-      "who": "vera",
-      "text": "It's right. The key is hidden, but before launch that endpoint gets a rate limit or a sign-in.",
+      "text": "Note. The endpoint is public. Anyone can call it and spend your credits.",
       "do": [
         {
           "at": 0,
-          "art": "middle",
-          "kind": "hero",
-          "heading": "Hidden key, public endpoint",
-          "detail": "Add a rate limit or sign-in before launch.",
-          "sfx": "stamp"
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "theo_nervous",
+              "x": 370
+            },
+            {
+              "who": "meter_calm",
+              "x": 462,
+              "lift": 16
+            }
+          ],
+          "sfx": "blip",
+          "zoom": 2
         }
       ]
     },
     {
       "who": "vera",
-      "chapter": "Free, until it isn't",
-      "text": "So why is the site down? Where is it hosted?",
+      "text": "It's RIGHT. I HATE that it's right. Rate limit or sign-in, before launch!",
+      "say": "[shouting] It's RIGHT. I HATE that it's right. Rate limit or sign-in, before launch!",
       "do": [
         {
           "at": 0,
-          "art": "middle",
-          "kind": "hero",
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 150
+            },
+            {
+              "who": "theo_nervous",
+              "x": 370
+            },
+            {
+              "who": "meter_calm",
+              "x": 462,
+              "lift": 16
+            }
+          ],
+          "heading": "Hidden key, public endpoint",
+          "detail": "Add a rate limit or sign-in before launch.",
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "And WHY is the site down? Where is it hosted?",
+      "say": "[shouting] And WHY is the site down? Where is it hosted?",
+      "chapter": "Free, until it isn't",
+      "do": [
+        {
+          "at": 0,
+          "art": "street",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 140
+            },
+            {
+              "who": "theo_nervous",
+              "x": 380
+            }
+          ],
           "heading": "Why is the site down?",
           "detail": "Free plans count different things.",
-          "sfx": "card"
+          "sfx": "slam"
         }
       ]
     },
     {
       "who": "theo",
-      "text": "Netlify's free plan. Every time the AI changed something, I deployed to production. About twenty-five times this month."
-    },
-    {
-      "who": "vera",
-      "text": "Netlify's free plan is three hundred credits a month, and every production deploy costs fifteen. Twenty deploys use the lot before a single customer arrives.",
+      "text": "Netlify's free plan. Every time the AI changed something, I deployed. Button blue, deploy. Button green again, deploy. About twenty-five times.",
       "do": [
         {
           "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Twenty deploys: 300 credits",
-          "detail": "Gone before a single visitor.",
-          "snippet": "credits",
-          "focus": [
-            2,
-            8
+          "art": "confess",
+          "kind": "confess",
+          "chars": [
+            {
+              "who": "theo_nervous",
+              "x": 264,
+              "scale": 1.25,
+              "lift": 0
+            }
           ],
-          "sfx": "buzz"
+          "heading": "Theo",
+          "detail": "Deployed about 25 times this month.",
+          "sfx": "whoosh"
         }
       ]
     },
     {
       "who": "vera",
-      "text": "When a free team runs out, every one of its sites says Site not available until the next cycle. Deploy previews cost nothing, so iterate on a branch.",
+      "text": "Netlify's free plan is THREE HUNDRED credits a month, and every production deploy costs FIFTEEN! Twenty deploys and it's GONE before a single customer walks in!",
+      "say": "[shouting] Netlify's free plan is THREE HUNDRED credits a month, and every production deploy costs FIFTEEN! Twenty deploys and it's GONE before a single customer walks in!",
       "do": [
         {
           "at": 0,
-          "art": "start",
+          "art": "street",
           "kind": "split",
+          "snippet": "credits",
+          "chars": [
+            {
+              "who": "vera_point"
+            }
+          ],
+          "heading": "Twenty deploys: 300 credits",
+          "detail": "Gone before a single visitor.",
+          "focus": [
+            2,
+            8
+          ],
+          "sfx": "scratch"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "When a free team runs out, every one of its sites says Site not available until the next cycle. Deploy previews cost nothing. Iterate on a branch.",
+      "do": [
+        {
+          "at": 0,
+          "art": "street",
+          "kind": "split",
+          "snippet": "credits",
+          "chars": [
+            {
+              "who": "vera_explain"
+            }
+          ],
           "heading": "Previews are free",
           "detail": "Iterate on a branch, deploy less often.",
-          "snippet": "credits",
           "focus": [
             2
           ]
@@ -489,16 +891,37 @@
     },
     {
       "who": "theo",
-      "text": "So it isn't broken. It's paused."
-    },
-    {
-      "who": "vera",
-      "text": "Paused. For an app that's only files, here's what the free plans do in a busy month.",
+      "text": "So it's not broken. It's... napping.",
       "do": [
         {
           "at": 0,
-          "art": "start",
+          "art": "street",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 140
+            },
+            {
+              "who": "theo_nervous",
+              "x": 380
+            }
+          ],
+          "sfx": "sad",
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "NAPPING. For an app that's only files, here's what the free plans do in a busy month.",
+      "say": "[shouting] NAPPING. For an app that's only files, here's what the free plans do in a busy month.",
+      "do": [
+        {
+          "at": 0,
+          "art": "street",
           "kind": "diagram",
+          "chars": [],
           "heading": "Free static hosting, side by side",
           "detail": "What happens when a busy month runs out.",
           "columns": [
@@ -518,43 +941,105 @@
               "Paused; Hobby can't buy more"
             ]
           ],
-          "sfx": "stamp"
+          "sfx": "slam"
         }
       ]
     },
     {
       "who": "vera",
-      "text": "Crumb moves to Cloudflare, with the Worker beside it. One setting matters: a React app has one real HTML file, so any page that isn't a file gets index.html. Without it, refreshing /cakes/42 is a 404.",
-      "say": "Crumb moves to Cloudflare, with the Worker beside it. One setting matters: a React app has one real HTML file, so any page that isn't a file gets index dot html. Without it, refreshing slash cakes slash forty two is a four oh four.",
+      "text": "Crumb moves to Cloudflare, Worker and all. One setting matters: React has one real HTML file, so any page that isn't a file gets index.html. Without it, refresh /cakes/42 and you get a 404!",
+      "say": "Crumb moves to Cloudflare, Worker and all. One setting matters: React has one real HTML file, so any page that isn't a file gets index dot html. Without it, refresh slash cakes slash forty two and you get a four oh four!",
       "do": [
         {
           "at": 0,
-          "art": "start",
+          "art": "office",
           "kind": "split",
+          "snippet": "spa",
+          "chars": [
+            {
+              "who": "vera_explain"
+            }
+          ],
           "heading": "One HTML file, every page",
           "detail": "Pages that aren't files get index.html.",
-          "snippet": "spa",
           "focus": [
             4,
             5,
             6
           ],
-          "sfx": "card"
+          "sfx": "whoosh"
         }
       ]
     },
     {
       "who": "theo",
-      "chapter": "Reopening day",
-      "text": "We're open! Orders are coming in, and every page loads, even after a refresh.",
+      "text": "The lemon drizzle page doesn't EXIST?",
       "do": [
         {
           "at": 0,
-          "art": "finish",
-          "kind": "hero",
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 150
+            },
+            {
+              "who": "theo_panic",
+              "x": 370
+            }
+          ],
+          "sfx": "sting",
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Not as a FILE!",
+      "say": "[shouting] Not as a FILE!",
+      "do": [
+        {
+          "at": 0,
+          "art": "office",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 150
+            },
+            {
+              "who": "theo_panic",
+              "x": 370
+            }
+          ],
+          "sfx": "slam",
+          "shake": true
+        }
+      ]
+    },
+    {
+      "who": "theo",
+      "text": "We're OPEN! Orders are coming in, and every page loads, even after a refresh!",
+      "chapter": "Reopening day",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 120
+            },
+            {
+              "who": "theo_cheer",
+              "x": 360
+            }
+          ],
           "heading": "Crumb reopens",
           "detail": "Files on Cloudflare, the key behind a Worker.",
-          "sfx": "goal"
+          "sfx": "cheer"
         }
       ]
     },
@@ -564,8 +1049,15 @@
       "do": [
         {
           "at": 0,
-          "art": "finish",
+          "art": "shop",
           "kind": "diagram",
+          "chars": [
+            {
+              "who": "meter_zen",
+              "x": 300,
+              "lift": 16
+            }
+          ],
           "heading": "The meter's reading",
           "detail": "Cloudflare's free plan, for Crumb.",
           "columns": [
@@ -585,37 +1077,145 @@
               "100,000 requests a day"
             ]
           ],
-          "sfx": "stamp"
+          "sfx": "till"
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "I have nothing to read. I am at peace. That was my opinion.",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 120
+            },
+            {
+              "who": "theo_cheer",
+              "x": 360
+            },
+            {
+              "who": "meter_zen",
+              "x": 470,
+              "lift": 16
+            }
+          ],
+          "sfx": "blip",
+          "zoom": 2
         }
       ]
     },
     {
       "who": "theo",
-      "text": "So hosting Crumb costs nothing?"
-    },
-    {
-      "who": "vera",
-      "text": "For files and one small Worker, Cloudflare is very hard to beat. It isn't always the cheapest: once your code burns real CPU or needs a big database, the sums change, and we'll do them."
-    },
-    {
-      "who": "vera",
-      "text": "Crumb still needs its own domain, with HTTPS, and a proper home for those orders. That's next time."
-    },
-    {
-      "who": "theo",
-      "text": "Thank you. Really. I thought I'd have to close."
-    },
-    {
-      "who": "vera",
-      "text": "Revoke that old key before I'm out the door. The lessons are at dunderquest dot com slash learn slash hosting.",
+      "text": "So hosting Crumb costs nothing?",
       "do": [
         {
           "at": 0,
-          "art": "finish",
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 120
+            },
+            {
+              "who": "theo_nervous",
+              "x": 360
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "For files and one small Worker, Cloudflare is very hard to beat. It is NOT always the cheapest. Once your code burns real CPU or needs a big database, the sums change, and we'll do them.",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_explain",
+              "x": 130
+            },
+            {
+              "who": "theo_nervous",
+              "x": 360
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Crumb still needs its own domain, with HTTPS, and a proper home for those orders. That's next time.",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "vera_fold",
+              "x": 130
+            },
+            {
+              "who": "theo_cheer",
+              "x": 360
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "who": "theo",
+      "text": "Thank you. Really. I thought I'd have to close.",
+      "do": [
+        {
+          "at": 0,
+          "art": "confess",
+          "kind": "confess",
+          "chars": [
+            {
+              "who": "theo_cheer",
+              "x": 264,
+              "scale": 1.25,
+              "lift": 0
+            }
+          ],
+          "heading": "Theo",
+          "detail": "Still open.",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Don't thank me. REVOKE THAT OLD KEY! The lessons are at dunderquest dot com slash learn slash hosting.",
+      "say": "[shouting] Don't thank me. REVOKE THAT OLD KEY! The lessons are at dunderquest dot com slash learn slash hosting.",
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
           "kind": "outro",
+          "chars": [
+            {
+              "who": "vera_point",
+              "x": 130
+            },
+            {
+              "who": "theo_cheer",
+              "x": 400
+            }
+          ],
           "heading": "Next: domains, DNS and HTTPS",
           "detail": "Like & subscribe for episode two.",
-          "sfx": "goal"
+          "sfx": "sting"
         }
       ]
     }
