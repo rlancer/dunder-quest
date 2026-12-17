@@ -407,7 +407,12 @@
           "hint": "RFC 8555 automates it.",
           "explanation": "Hosts request and renew certificates through ACME once DNS points at them. There's nothing to buy or upload."
         }
-      ]
+      ],
+      "video": {
+        "slug": "hosting-domains-and-platforms",
+        "start": "0:00",
+        "label": "The domain goes nowhere"
+      }
     },
     {
       "slug": "git-push-platforms",
@@ -504,7 +509,12 @@
           "hint": "Which one's plan fee includes usage credit?",
           "explanation": "Railway charges per second for memory and CPU used ($10 per GB and $20 per vCPU a month), with the plan fee covering the first $5."
         }
-      ]
+      ],
+      "video": {
+        "slug": "hosting-domains-and-platforms",
+        "start": "2:11",
+        "label": "It works on my laptop"
+      }
     },
     {
       "slug": "serverless-and-the-edge",

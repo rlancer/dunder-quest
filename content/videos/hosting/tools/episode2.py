@@ -188,7 +188,7 @@ video = {
     "sfxFiles": {k: f"content/videos/hosting/sfx/{k}.ogg" for k in SFX},
     "sfxGain": SFX,
     "cast": {
-        "vera": {"name": "Vera", "voice": "0A5CalUEzbF6CGKcYlFc"},
+        "vera": {"name": "Vera", "voice": "RU8huomG1ebFQW6nNko3"},
         "darlene": {"name": "Darlene", "voice": "03vEurziQfq3V8WZhQvn"},
         "meter": {"name": "The Meter", "voice": "xZOJqW4KGiIUDbmeUtiQ"},
     },
