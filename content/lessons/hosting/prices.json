@@ -1,0 +1,234 @@
+{
+  "checked": "2026-12-17",
+  "about": "Every price the hosting lessons (content/lessons/hosting.json) quote, in USD unless a key says otherwise, as the provider's own page or price API gave it on the date above. content/lessons/hosting.test.ts holds every price object in the lessons' code and every dollar figure in their text to this file; content/lessons/verify-hosting.ts fails a pull request once it is more than 90 days old. To recheck: open each source, change what moved, update the lessons' stated results the test reports, and set checked to today.",
+  "cloudflare": {
+    "workers": {
+      "monthly": 5,
+      "includedRequests": 10000000,
+      "perMillionRequests": 0.3,
+      "includedCpuMs": 30000000,
+      "perMillionCpuMs": 0.02,
+      "source": "https://developers.cloudflare.com/workers/platform/pricing/"
+    },
+    "egress": {
+      "freeGb": 0,
+      "perGb": 0,
+      "source": "https://developers.cloudflare.com/workers/platform/pricing/"
+    },
+    "workersFree": {
+      "requestsPerDay": 100000,
+      "cpuMsPerRequest": 10,
+      "source": "https://developers.cloudflare.com/workers/platform/limits/"
+    },
+    "d1": {
+      "includedRowsRead": 25000000000,
+      "perMillionRowsRead": 0.001,
+      "freeRowsReadPerDay": 5000000,
+      "freeStorageGb": 5,
+      "source": "https://developers.cloudflare.com/d1/platform/pricing/"
+    }
+  },
+  "aws": {
+    "lambda": {
+      "freeRequests": 1000000,
+      "perMillionRequests": 0.2,
+      "freeGbSeconds": 400000,
+      "perGbSecond": 0.0000166667,
+      "source": "https://aws.amazon.com/lambda/pricing/"
+    },
+    "egress": {
+      "freeGb": 100,
+      "perGb": 0.09,
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/current/us-east-1/index.json"
+    },
+    "lightsail": {
+      "monthly": 5,
+      "ramGb": 0.5,
+      "vcpus": 2,
+      "transferTb": 1,
+      "source": "https://aws.amazon.com/lightsail/pricing/"
+    },
+    "freePlan": {
+      "startingCredits": 100,
+      "maxCredits": 200,
+      "months": 6,
+      "source": "https://aws.amazon.com/free/"
+    }
+  },
+  "gcp": {
+    "cloudRun": {
+      "perVcpuSecond": 0.000024,
+      "perGibSecond": 0.0000025,
+      "perMillionRequests": 0.4,
+      "freeVcpuSeconds": 180000,
+      "freeGibSeconds": 360000,
+      "freeRequests": 2000000,
+      "source": "https://cloud.google.com/run/pricing"
+    }
+  },
+  "azure": {
+    "containerApps": {
+      "perVcpuSecond": 0.000024,
+      "perGibSecond": 0.000003,
+      "perMillionRequests": 0.4,
+      "freeVcpuSeconds": 180000,
+      "freeGibSeconds": 360000,
+      "freeRequests": 2000000,
+      "source": "https://prices.azure.com/api/retail/prices?$filter=serviceName eq 'Azure Container Apps' and armRegionName eq 'eastus'"
+    },
+    "staticWebAppsFree": {
+      "bandwidthGb": 100,
+      "source": "https://azure.microsoft.com/en-us/pricing/details/app-service/static/"
+    }
+  },
+  "vercel": {
+    "hobby": {
+      "fastDataTransferGb": 100,
+      "maxDurationSeconds": 300,
+      "source": "https://vercel.com/pricing"
+    },
+    "pro": {
+      "monthlyPerSeat": 20,
+      "usageCredit": 20,
+      "defaultBudget": 200,
+      "source": "https://vercel.com/pricing"
+    }
+  },
+  "netlify": {
+    "credits": {
+      "free": 300,
+      "personal": 1000,
+      "pro": 3000,
+      "perProductionDeploy": 15,
+      "perPreviewDeploy": 0,
+      "perGbBandwidth": 20,
+      "per10kRequests": 2,
+      "source": "https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/how-credits-work/"
+    },
+    "plans": {
+      "personalMonthly": 9,
+      "proMonthly": 20,
+      "source": "https://www.netlify.com/pricing/"
+    }
+  },
+  "render": {
+    "instance": {
+      "monthly": 7,
+      "ramGb": 0.5,
+      "cpu": 0.5,
+      "source": "https://render.com/pricing"
+    },
+    "free": {
+      "spinDownMinutes": 15,
+      "postgresExpiresDays": 30,
+      "postgresGraceDays": 14,
+      "source": "https://render.com/docs/free"
+    },
+    "postgres": {
+      "monthly": 6,
+      "source": "https://render.com/pricing"
+    },
+    "disk": {
+      "perGbMonth": 0.25,
+      "source": "https://render.com/pricing"
+    },
+    "egress": {
+      "freeGb": 5,
+      "perGb": 0.15,
+      "source": "https://render.com/pricing"
+    }
+  },
+  "railway": {
+    "hobby": {
+      "monthly": 5,
+      "includedUsage": 5,
+      "source": "https://railway.com/pricing"
+    },
+    "usage": {
+      "perGbRamMonth": 10,
+      "perVcpuMonth": 20,
+      "perVcpuSecond": 0.00000772,
+      "perGbVolumeMonth": 0.15,
+      "source": "https://railway.com/pricing"
+    },
+    "egress": {
+      "freeGb": 0,
+      "perGb": 0.05,
+      "source": "https://railway.com/pricing"
+    },
+    "hardLimit": {
+      "minimum": 10,
+      "source": "https://docs.railway.com/pricing/cost-control"
+    }
+  },
+  "fly": {
+    "machine": {
+      "monthly": 2.19,
+      "ramGb": 0.25,
+      "source": "https://docs.fly.io/about/pricing"
+    },
+    "volume": {
+      "perGbMonth": 0.15,
+      "source": "https://docs.fly.io/about/pricing"
+    },
+    "egress": {
+      "freeGb": 0,
+      "perGb": 0.02,
+      "source": "https://docs.fly.io/about/pricing"
+    },
+    "freePlan": {
+      "monthlyUsage": 5,
+      "source": "https://docs.fly.io/about/free-plan"
+    }
+  },
+  "heroku": {
+    "eco": {
+      "monthly": 5,
+      "hours": 1000,
+      "sleepsAfterMinutes": 30,
+      "source": "https://devcenter.heroku.com/articles/eco-dyno-hours"
+    },
+    "basic": {
+      "monthly": 7,
+      "source": "https://www.heroku.com/pricing"
+    },
+    "postgres": {
+      "monthly": 5,
+      "source": "https://elements.heroku.com/addons/heroku-postgresql"
+    }
+  },
+  "digitalocean": {
+    "appPlatform": {
+      "monthly": 5,
+      "freeStaticSites": 3,
+      "extraStaticSiteMonthly": 3,
+      "source": "https://www.digitalocean.com/pricing/app-platform"
+    },
+    "droplet": {
+      "monthly": 4,
+      "ramGb": 0.5,
+      "transferGib": 500,
+      "source": "https://www.digitalocean.com/pricing/droplets"
+    }
+  },
+  "hetzner": {
+    "cloud": {
+      "monthlyEur": 5.49,
+      "ramGb": 1,
+      "transferTb": 20,
+      "source": "https://www.hetzner.com/cloud/regular-performance/"
+    }
+  },
+  "supabase": {
+    "pro": {
+      "monthly": 25,
+      "source": "https://supabase.com/pricing"
+    }
+  },
+  "neon": {
+    "launch": {
+      "perCuHour": 0.106,
+      "source": "https://neon.com/pricing"
+    }
+  }
+}
