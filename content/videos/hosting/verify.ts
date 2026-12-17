@@ -25,6 +25,7 @@ export const SERIES = "Hosting Nightmares";
 export const VOICES: Record<string, string> = {
   vera: "gVOibprogMfmHVVyo5r6",
   theo: "Z750C5Od5qXCE2K3aYgR",
+  darlene: "03vEurziQfq3V8WZhQvn",
   meter: "xZOJqW4KGiIUDbmeUtiQ",
 };
 /** The show it's a homage to, and its host, are never named (see the playbook's tracker row). */
