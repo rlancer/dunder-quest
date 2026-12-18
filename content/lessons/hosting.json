@@ -1028,7 +1028,12 @@
           "hint": "Free plans fail closed.",
           "explanation": "The free plan allows 100,000 requests a day. Past that, Cloudflare answers Error 1027 until the limit resets at midnight UTC."
         }
-      ]
+      ],
+      "video": {
+        "slug": "hosting-cloudflare-and-launch-day",
+        "start": "0:00",
+        "label": "Cheapest, until it isn't"
+      }
     },
     {
       "slug": "surprise-bills-and-spend-caps",
@@ -1105,7 +1110,12 @@
           "hint": "Is pausing on by default?",
           "explanation": "Vercel alerts at 50%, 75% and 100% of the budget. Pausing production deployments at the limit is a setting you have to turn on."
         }
-      ]
+      ],
+      "video": {
+        "slug": "hosting-cloudflare-and-launch-day",
+        "start": "1:17",
+        "label": "Who stops the spending?"
+      }
     },
     {
       "slug": "launch-day",
@@ -1196,7 +1206,12 @@
           "hint": "When is it calm?",
           "explanation": "Rolling back is quick once you've done it. The first time shouldn't be during an outage."
         }
-      ]
+      ],
+      "video": {
+        "slug": "hosting-cloudflare-and-launch-day",
+        "start": "2:01",
+        "label": "Launch day"
+      }
     }
   ]
 }
