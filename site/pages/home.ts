@@ -5,7 +5,9 @@
 import { gameIcon, gamePage } from "../static/social/bar.ts";
 import { clubJoinHtml } from "../static/social/club_button.ts";
 import { GAMES, RELEASED, type GameKey, isNew } from "../static/social/games.ts";
+import { allTopicLessons } from "../../content/lessons/lessons.ts";
 import { playground } from "../../content/try/try.ts";
+import { allTopicVideos } from "../../content/videos/videos.ts";
 import { type Post } from "../../deploy/src/post.ts";
 import { CURB, FLATMATES, LIEUTENANT, PRINCE, QUEST, QUEST_PAGE, SITE_PAGE, SITE_URL, esc, page, resumePanel, topic } from "../lib.ts";
 import { learnTopics, topicFilterHtml, topicGridHtml } from "./learn.ts";
@@ -90,6 +92,8 @@ export function buildSplash(_posts: Post[], prefix = ""): string {
   const playgrounds = topics.filter((key) => Boolean(playground(key)));
   const quizzes = allQuizzes();
   const shorts = allShorts();
+  const writtenLessons = [...allTopicLessons().values()].reduce((n, bank) => n + bank.lessons.length, 0);
+  const publishedVideos = allTopicVideos().filter((v) => v.youtube.video && v.youtube.published).length;
   const levels = RELEASED.reduce((n, key) => n + GAMES[key].levels.length, 0);
 
   const arcadeCards = [...RELEASED].reverse().map((key) => {
@@ -135,13 +139,13 @@ export function buildSplash(_posts: Post[], prefix = ""): string {
     <div class="home-hero-copy">
       <p class="home-eyebrow">Free · In your browser · No&nbsp;sign&#8209;up</p>
       <h1 id="home-h">What do you want to learn?</h1>
-      <p class="home-sub">Pick a subject to jump into a free playable game, a live browser code editor, a 3-minute quiz, or one-minute character-acted lessons.</p>
+      <p class="home-sub">Pick a subject to jump into a free playable game, a live browser code editor, step-by-step written lessons, video courses, a 3-minute quiz, or one-minute Shorts.</p>
     </div>
     <div class="home-hero-tools">
       <form class="home-search" action="${prefix}search/" method="get" role="search">
         <svg class="home-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <label class="sr" for="home-q">Search a programming concept</label>
-        <input id="home-q" type="search" name="q" placeholder="Search Python, JOIN, git…">
+        <input id="home-q" type="search" name="q" placeholder="Search JOIN, git, SQL…">
         <button class="btn btn-small" type="submit">Search</button>
       </form>
       <div class="starter-paths">
@@ -198,16 +202,16 @@ ${cast.top ? `<div class="diorama-section"><div class="diorama-frame">${cast.top
     </li>
     <li>
       <span class="how-num" aria-hidden="true">03</span>
-      <h3>Watch 1-minute lessons</h3>
-      <p>Quick character-acted videos: the common trap first, then the fix, shown working with copyable code.</p>
-      <a href="${prefix}shorts/">Browse ${shorts.length} lessons →</a>
+      <h3>Courses, lessons &amp; 1-min Shorts</h3>
+      <p>${publishedVideos} chaptered video episodes, ${writtenLessons} written lessons with quick checks, and ${shorts.length} one-minute Shorts with copyable code.</p>
+      <a href="${prefix}shorts/">Browse ${shorts.length} Shorts →</a>
     </li>
   </ol>
   <div class="tools-strip">
     <p class="tools-strip-label">Checked automatically in:</p>
     <ul class="tools-pills">${VERIFIED_TOOLS.map((t) => `<li>${t}</li>`).join("")}</ul>
   </div>
-  <p class="fine home-proof"><b>${topics.length}</b> topics · <b>${levels}</b> playable game levels · <b>${playgrounds.length}</b> live playgrounds · <b>${shorts.length}</b> one-minute lessons.</p>
+  <p class="fine home-proof"><b>${topics.length}</b> topics · <b>${levels}</b> playable game levels · <b>${playgrounds.length}</b> live playgrounds · <b>${writtenLessons}</b> written lessons · <b>${publishedVideos}</b> video episodes · <b>${shorts.length}</b> Shorts</p>
 </section>
 
 <section class="section" aria-labelledby="club-end-h">

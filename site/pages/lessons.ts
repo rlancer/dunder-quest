@@ -20,9 +20,9 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
 export function topicLessonsListHtml(key: TopicKey, bank: TopicLessonBank, accent: string, prefix: string): string {
   const published = new Set(topicVideos(key).map(video => video.slug));
   const items = bank.lessons.map((lesson, i) => `
-    <li style="--tint:${accent}">
+    <li style="--tint:${accent}" data-lesson-slug="${esc(lesson.slug)}">
       <a href="${topicLessonUrl(key, lesson.slug, prefix)}">
-        <span class="li-stage">Lesson ${i + 1} · <span class="short-level short-level-${lesson.level}">${esc(LEVEL_LABELS[lesson.level])}</span></span>
+        <span class="li-stage">Lesson ${i + 1} · <span class="short-level short-level-${lesson.level}">${esc(LEVEL_LABELS[lesson.level])}</span><span class="li-done" hidden></span></span>
         <span class="li-topic">${esc(lesson.title)}</span>
         <span class="li-scrolls">${esc(lesson.summary)}</span>
         <span class="li-meta">${count(lesson.cards.length, "concept", "concepts")} · ${count(lesson.checks.length, "quick check", "quick checks")}${lesson.video && published.has(lesson.video.slug) ? " · Video" : ""}</span>
@@ -30,18 +30,38 @@ export function topicLessonsListHtml(key: TopicKey, bank: TopicLessonBank, accen
     </li>`).join("");
   return `
   <p class="lede">${esc(bank.intro)}</p>
-  <ol class="lesson-list topic-lesson-list">${items}
+  <div class="lesson-progress" data-lesson-progress="${esc(key)}" style="--accent:${accent}" hidden role="status"></div>
+  <ol class="lesson-list topic-lesson-list" data-topic-lessons="${esc(key)}" data-lesson-total="${bank.lessons.length}">${items}
   </ol>
   <p class="fine topic-spec-note">${esc(bank.specNote)}</p>`;
 }
 
+/** Parse a pure Markdown pipe table into headers and body rows, or return null if not a pure table. */
+export function parseMarkdownTable(lines: string[]): { headers: string[]; rows: string[][] } | null {
+  const trimmed = lines.map((line) => line.trim()).filter(Boolean);
+  if (trimmed.length < 3) return null;
+  if (!trimmed.every((line) => line.startsWith("|") && line.endsWith("|"))) return null;
+  if (!/^\|\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|$/.test(trimmed[1])) return null;
+  const splitRow = (line: string) => line.slice(1, -1).split("|").map((cell) => cell.trim());
+  const headers = splitRow(trimmed[0]);
+  const sepCols = splitRow(trimmed[1]);
+  if (headers.length < 2 || sepCols.length !== headers.length) return null;
+  const rows = trimmed.slice(2).map(splitRow);
+  if (rows.some((row) => row.length !== headers.length)) return null;
+  return { headers, rows };
+}
+
 function conceptCardHtml(card: LessonCard): string {
   const warn = card.warning ? `<p class="raises">${esc(card.warning)}</p>` : "";
+  const table = card.lang === "Markdown" ? parseMarkdownTable(card.code) : null;
+  const content = table
+    ? `<div class="table-wrap lesson-table-wrap"><table class="lesson-table"><thead><tr>${table.headers.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${table.rows.map((row) => `<tr>${row.map((cell, ci) => (ci === 0 ? `<th scope="row">${esc(cell)}</th>` : `<td>${esc(cell)}</td>`)).join("")}</tr>`).join("")}</tbody></table></div>`
+    : `<figure class="code"><figcaption class="code-bar"><span>${card.kicker.trim().toLowerCase() === card.lang.trim().toLowerCase() ? "" : esc(card.lang)}</span><button type="button" class="code-copy" hidden>Copy</button></figcaption><pre><code>${esc(card.code.join("\n"))}</code></pre></figure>`;
   return `
     <article class="scroll topic-scroll" id="${esc(card.id)}">
       <p class="scroll-kick">${esc(card.kicker)}</p>
       <h3>${esc(card.title)}</h3>
-      <figure class="code"><figcaption>${esc(card.lang)}</figcaption><pre><code>${esc(card.code.join("\n"))}</code></pre></figure>
+      ${content}
       <p class="insight">${esc(card.insight)}</p>${warn}
     </article>`;
 }
@@ -49,7 +69,7 @@ function conceptCardHtml(card: LessonCard): string {
 function checkItemHtml(chk: LessonCheck, index: number, total: number): string {
   const letters = "ABCD";
   const code = chk.code
-    ? `<figure class="code">${chk.lang ? `<figcaption>${esc(chk.lang)}</figcaption>` : ""}<pre><code>${esc(chk.code.join("\n"))}</code></pre></figure>`
+    ? `<figure class="code"><figcaption class="code-bar"><span>${chk.lang ? esc(chk.lang) : ""}</span><button type="button" class="code-copy" hidden>Copy</button></figcaption><pre><code>${esc(chk.code.join("\n"))}</code></pre></figure>`
     : "";
   const options = chk.options.map((opt) => `<li>${esc(opt)}</li>`).join("");
   return `
@@ -125,8 +145,8 @@ export function buildTopicLesson(
   const body = `
 <article class="lesson topic-lesson" style="--tint:${accent};--accent:${accent}">
   <header class="lesson-head">
-    <p class="kicker"><a href="${prefix}learn/${key}/">← Learn ${esc(TOPICS[key].name)}</a> · Lesson ${index + 1} of ${bank.lessons.length} · <span class="short-level short-level-${lesson.level}">${esc(LEVEL_LABELS[lesson.level])}</span></p>
-    <h1 class="learn-head"><img src="${topicIcon(key, prefix)}" alt="" width="44" height="44">${esc(lesson.title)}</h1>
+    <p class="kicker"><a href="${prefix}learn/${key}/">← Learn ${esc(TOPICS[key].name)}</a> · <span class="lesson-pos">Lesson ${index + 1} of ${bank.lessons.length}</span> · <span class="short-level short-level-${lesson.level}">${esc(LEVEL_LABELS[lesson.level])}</span></p>
+    <h1 class="learn-head"><span class="learn-mark"><img src="${topicIcon(key, prefix)}" alt="" width="38" height="38"></span>${esc(lesson.title)}</h1>
     <p class="lede">${esc(lesson.intro)}</p>
     <p class="fine">${esc(bank.specNote)}${key === "python" ? ` <a href="${prefix}learn/python/#try">Open the Python playground</a>` : ""}</p>
   </header>
@@ -142,9 +162,12 @@ ${videoBlock}
     <p class="kicker">Quick check</p>
     <h2 id="check-h">Test yourself</h2>
     <p class="lede">${count(lesson.checks.length, "quick question", "quick questions")} on this lesson. Pick an answer to check it right away, or open a hint if you want a nudge.</p>
-    <ol class="check-list" data-lesson-checks>${checks}
+    <ol class="check-list" data-lesson-checks data-lesson-topic="${esc(key)}" data-lesson-slug="${esc(lesson.slug)}">${checks}
     </ol>
-    <p class="check-score" data-check-score hidden role="status"></p>
+    <div class="check-foot" data-check-foot hidden>
+      <p class="check-score" data-check-score role="status"></p>
+      <button type="button" class="btn btn-small btn-ghost check-retry" data-check-retry hidden>Try again</button>
+    </div>
   </section>
   ${pager}
 </article>`;

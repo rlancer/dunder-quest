@@ -224,19 +224,19 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
       <span class="learn-path-kick">Experiment with code</span>
       <b>Live ${esc(word)} playground</b>
       <p>Run real ${esc(word)} right on this page with zero setup.</p>
-      <div class="learn-path-act"><a class="learn-path-link" href="#try">Jump to playground ↓</a></div>
+      <div class="learn-path-act"><a class="btn btn-small btn-ghost" href="#try">Open playground ↓</a></div>
     </li>` : "",
     all.quiz.length ? `<li class="learn-path${!lead && !leadVideo && !all.lessons && !all.play ? " learn-path-main" : ""}">
       <span class="learn-path-kick">Test what you know</span>
       <b>Take the 3-minute quiz</b>
       <p>10 real-tool-verified questions with instant explanations.</p>
-      <div class="learn-path-act"><a class="learn-path-link" href="${prefix}quiz/${key}/">Start quiz →</a></div>
+      <div class="learn-path-act"><a class="btn btn-small btn-ghost" href="${prefix}quiz/${key}/">Start quiz →</a></div>
     </li>` : "",
     all.shorts.length ? `<li class="learn-path${!lead && !leadVideo && !all.lessons && !all.play && !all.quiz.length ? " learn-path-main" : ""}">
       <span class="learn-path-kick">Only have a minute?</span>
-      <b>${count(all.shorts.length, "one-minute lesson", "one-minute lessons")}</b>
+      <b>${count(all.shorts.length, "one-minute Short", "one-minute Shorts")}</b>
       <p>Beginner to advanced: the trap first, then the fix, with copyable code.</p>
-      <div class="learn-path-act"><a class="learn-path-link" href="#learn-shorts">Browse lessons ↓</a></div>
+      <div class="learn-path-act"><a class="btn btn-small btn-ghost" href="#learn-shorts">Browse Shorts ↓</a></div>
     </li>` : "",
   ].filter(Boolean);
 
@@ -252,11 +252,26 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
     </li>`);
   }
   const paths = pathItems.join("");
+  const pathCols = pathItems.length === 1 ? " learn-paths-1"
+    : (pathItems.length === 2 || pathItems.length === 4 ? " learn-paths-2" : " learn-paths-3");
+
+  const jumpLinks = [
+    all.play ? { href: "#try", label: "Playground" } : null,
+    all.games.length ? { href: "#learn-games", label: all.games.length === 1 ? "Game" : `Games (${all.games.length})` } : null,
+    all.videos.length ? { href: "#learn-video", label: all.videos.length === 1 ? "Video" : `Videos (${all.videos.length})` } : null,
+    all.shorts.length ? { href: "#learn-shorts", label: `Shorts (${all.shorts.length})` } : null,
+    all.lessons ? { href: "#learn-lessons", label: `Lessons (${all.lessons.lessons.length})` } : null,
+    all.posts.length ? { href: "#learn-posts", label: `Blog (${all.posts.length})` } : null,
+  ].filter((x): x is { href: string; label: string } => Boolean(x));
+  const jumpNav = jumpLinks.length >= 3
+    ? `<nav class="learn-jump" aria-label="Jump to section"><span>On this page</span><ul>${jumpLinks.map((j) => `<li><a href="${j.href}">${esc(j.label)}</a></li>`).join("")}</ul></nav>`
+    : "";
 
   const chapterSeconds = (at: string) => {
     const [m, s] = at.split(":").map(Number);
     return (m || 0) * 60 + (s || 0);
   };
+  const isMultiVideo = all.videos.length > 1;
   const videoCard = (v: TopicVideo) => {
     const vid = v.youtube.video;
     const chapters = v.chapters.map((ch) => {
@@ -264,15 +279,18 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
       return `<li><a href="https://www.youtube.com/watch?v=${vid}&amp;t=${t}s" target="_blank" rel="noopener"><code>${esc(ch.at)}</code><span>${esc(ch.title)}</span></a></li>`;
     }).join("");
     const epLabel = v.episode ? `Episode ${v.episode} · ` : "";
+    const chapterBlock = isMultiVideo
+      ? `<details class="video-chapters-fold"><summary>${count(v.chapters.length, "chapter", "chapters")}</summary><ol class="video-chapters">${chapters}</ol></details>`
+      : `<ol class="video-chapters">${chapters}</ol>`;
     return `
     <article class="video-lesson" id="${esc(v.slug)}">
       <div class="video-lesson-head">
-        <h3>${esc(v.title)}</h3>
         <span class="video-lesson-meta">${esc(v.series)} · ${epLabel}${esc(v.duration)}</span>
+        <h3>${esc(v.title)}</h3>
       </div>
       ${trailerPlayer(vid, `${prefix}static/img/${v.thumbnail}`, v.thumbnailAlt, v.title)}
       <p class="video-lesson-summary">${esc(v.summary)}</p>
-      <ol class="video-chapters">${chapters}</ol>
+      ${chapterBlock}
       <div class="cta"><a class="btn btn-small btn-ghost" href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
     </article>`;
   };
@@ -301,8 +319,8 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
     return `<li><a href="${prefix}learn/${other}/" data-topic="${other}" style="--accent:${topicAccent(other)}">${esc(TOPICS[other].word)}</a></li>`;
   }).join("");
   const videoSection = all.videos.length
-    ? section("video", "Video lesson", all.videos.length === 1 ? `Watch the ${word} walkthrough` : `${word} video lessons`, `
-  <div class="video-lessons">${all.videos.map(videoCard).join("")}
+    ? section("video", isMultiVideo ? "Video course" : "Video lesson", isMultiVideo ? `${word} video course (${all.videos.length} episodes)` : `Watch the ${word} walkthrough`, `
+  <div class="video-lessons${isMultiVideo ? " video-lessons-multi" : ""}">${all.videos.map(videoCard).join("")}
   </div>`)
     : "";
   const gameGuides = key === "python" ? `
@@ -341,10 +359,11 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
   ].map((raw) => `<script type="application/ld+json">${raw.replace(/</g, "\\u003c")}</script>`).join("\n");
   const body = `
 <section class="section page-head learn" data-topic="${key}" style="--accent:${accent}">
-  <p class="kicker"><a href="${prefix}">← All topics</a>${key === "sql" ? ` / <a href="${prefix}learn/databases/">Databases</a>` : ""}</p>
+  <p class="kicker"><a href="${prefix}learn/">← All topics</a>${key === "sql" ? ` / <a href="${prefix}learn/databases/">Databases</a>` : ""}</p>
   <h1 class="learn-head"><span class="learn-mark"><img src="${topicIcon(key, prefix)}" alt="" width="38" height="38"></span>Learn ${esc(TOPICS[key].name)}</h1>
   <p class="lede">${esc(TOPICS[key].tagline)} — free in your browser, no sign-up.</p>
-  <ul class="learn-paths">${paths}</ul>
+  <ul class="learn-paths${pathCols}">${paths}</ul>
+  ${jumpNav}
 </section>
 ${all.play ? playgroundSection(all.play, prefix) : ""}
 ${all.games.length ? section("games", all.games.length === 1 ? "The game" : "The games", "What you'll build and learn", `
@@ -391,6 +410,7 @@ ${all.posts.length ? section("posts", "From the blog", "Behind the scenes", `
   const scripts = [
     all.play ? `<script src="${prefix}static/try.js" defer></script>` : "",
     all.videos.length ? `<script src="${prefix}static/trailer.js" defer></script>` : "",
+    all.lessons ? `<script src="${prefix}static/lesson-check.js" defer></script>` : "",
   ].filter(Boolean).join("\n");
   return page(`Learn ${title}`, body, prefix, {
     description: pageDesc,
