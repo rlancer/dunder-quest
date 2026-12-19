@@ -7,6 +7,7 @@ import { clubJoinHtml } from "../static/social/club_button.ts";
 import { GAMES, RELEASED } from "../static/social/games.ts";
 import { TOPICS, topicTitle } from "../../content/topics.ts";
 import { topicLessons } from "../../content/lessons/lessons.ts";
+import { topicVideos } from "../../content/videos/videos.ts";
 import { playground } from "../../content/try/try.ts";
 import { SITE_PAGE, esc, page } from "../lib.ts";
 import { learnTopics } from "./learn.ts";
@@ -20,6 +21,7 @@ export function buildTeachers(prefix: string): string {
     const games = RELEASED.filter((g) => GAMES[g].topic === key);
     const primary = games.length ? GAMES[games[0]] : null;
     const lessons = topicLessons(key);
+    const videos = topicVideos(key);
     const concepts = primary
       ? primary.levels.map((l) => esc(l.lesson)).join(" · ")
       : lessons
@@ -30,16 +32,19 @@ export function buildTeachers(prefix: string): string {
     const nShorts = shorts.filter((s) => s.topic === key).length;
     const tools = [
       primary ? `<a href="${prefix}${primary.play.slice(1)}">Game (${primary.levels.length} ${primary.unit[1]})</a>` : "",
+      videos.length ? `<a href="${prefix}learn/${key}/#learn-video">${videos.length} ${videos.length === 1 ? "video" : "videos"}</a>` : "",
       lessons ? `<a href="${prefix}learn/${key}/#learn-lessons">${lessons.lessons.length} lessons</a>` : "",
       hasPlay ? `<a href="${prefix}learn/${key}/#try">Live playground</a>` : "",
       hasQuiz ? `<a href="${prefix}quiz/${key}/">Quiz</a>` : "",
       nShorts ? `<a href="${prefix}shorts/${key}/">${nShorts} Shorts</a>` : "",
     ].filter(Boolean).join(" · ") || `<a href="${prefix}learn/${key}/">Topic hub</a>`;
-    const gameCell = primary ? `<a href="${gamePage(games[0], prefix)}">${esc(primary.name)}</a>` : (lessons ? "Written lessons" : "In progress");
+    const gameCell = primary
+      ? `<a href="${gamePage(games[0], prefix)}">${esc(primary.name)}</a>`
+      : (videos.length && lessons ? "Video course & lessons" : (lessons ? "Written lessons" : "In progress"));
     return `
       <tr>
         <th scope="row"><a href="${prefix}learn/${key}/">${esc(topicTitle(key))}</a></th>
-        <td data-label="Game">${gameCell}</td>
+        <td data-label="Format">${gameCell}</td>
         <td data-label="What it covers">${concepts}</td>
         <td data-label="Resources">${tools}</td>
       </tr>`;
@@ -49,7 +54,7 @@ export function buildTeachers(prefix: string): string {
 <section class="section page-head teachers-page">
   <p class="kicker">For teachers &amp; classrooms</p>
   <h1>Use Dunder Quest in your class</h1>
-  <p class="lede">Every game, live playground, quiz and one-minute lesson on Dunder Quest is free, runs in the browser with nothing to install, and asks students for zero personal information.</p>
+  <p class="lede">Every game, live playground, video course, written lesson, quiz and one-minute Short on Dunder Quest is free, runs in the browser with nothing to install, and asks students for zero personal information.</p>
 
   <ul class="teachers-pillars">
     <li>
@@ -67,13 +72,13 @@ export function buildTeachers(prefix: string): string {
   </ul>
 
   <h2>Curriculum map</h2>
-  <p class="lede">Every topic currently on the site, in order. Pick a topic to see its game, playground, ten-question quiz and one-minute lessons together.</p>
+  <p class="lede">Every topic currently on the site, in order. Pick a topic to see its game, video course, written lessons, playground, ten-question quiz and one-minute Shorts together.</p>
   <div class="table-wrap">
     <table class="controls teachers-table">
       <thead>
         <tr>
           <th scope="col">Topic</th>
-          <th scope="col">Game</th>
+          <th scope="col">Game / course</th>
           <th scope="col">Concepts covered</th>
           <th scope="col">Classroom links</th>
         </tr>

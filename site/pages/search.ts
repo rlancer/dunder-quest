@@ -16,7 +16,7 @@ import { allTopicVideos } from "../../content/videos/videos.ts";
 import { allQuizzes, quizSlug } from "./quiz.ts";
 import { allShorts, shortUrl } from "./shorts.ts";
 
-export type SearchKind = "topic" | "game" | "short" | "quiz" | "lesson" | "blog";
+export type SearchKind = "topic" | "game" | "video" | "short" | "quiz" | "lesson" | "blog";
 
 export type SearchEntry = {
   kind: SearchKind;
@@ -96,7 +96,7 @@ export function buildSearchIndex(posts: Post[], bank: Record<string, { topic: st
       title: s.title,
       url: shortUrl(s, "/"),
       sub: s.lesson,
-      meta: `1-min lesson · ${TOPICS[s.topic].word} · ${LEVEL_LABELS[s.level]}`,
+      meta: `1-min Short · ${TOPICS[s.topic].word} · ${LEVEL_LABELS[s.level]}`,
       accent: g ? g.accent : topicAccent(s.topic),
       terms: `${s.name} ${s.topic} ${TOPICS[s.topic].name} ${s.level} ${g ? g.name : (s.series ?? "")} ${codeText}`,
     });
@@ -139,7 +139,7 @@ export function buildSearchIndex(posts: Post[], bank: Record<string, { topic: st
     const word = TOPICS[v.topic].word;
     const chapters = v.chapters.map((c) => c.title).join(" ");
     entries.push({
-      kind: "lesson",
+      kind: "video",
       title: v.title,
       url: `/learn/${v.topic}/#${v.slug}`,
       sub: v.summary,
@@ -165,16 +165,17 @@ export function buildSearchIndex(posts: Post[], bank: Record<string, { topic: st
   return entries;
 }
 
-const EXAMPLES = ["LEFT JOIN", "center a div", "git revert", "borrow checker", "Dockerfile", "MCP", "regex", "playground"];
+const EXAMPLES = ["LEFT JOIN", "center a div", "git revert", "borrow checker", "Dockerfile", "MCP", "OAuth", "pricing"];
 
 export function buildSearch(totalEntries: number, prefix: string): string {
   const filters = [
     ["all", "Everything"],
     ["topic", "Topics"],
     ["game", "Games"],
-    ["short", "1-min lessons"],
-    ["quiz", "Quizzes"],
+    ["video", "Video courses"],
     ["lesson", "Written lessons"],
+    ["short", "1-min Shorts"],
+    ["quiz", "Quizzes"],
     ["blog", "Blog"],
   ].map(([value, label], i) =>
     `<label><input type="radio" name="kind" value="${value}"${i ? "" : " checked"}><span>${label}</span></label>`).join("");
@@ -183,29 +184,32 @@ export function buildSearch(totalEntries: number, prefix: string): string {
 <section class="section page-head search-page">
   <p class="kicker">Search</p>
   <h1>Find a topic, lesson or game</h1>
-  <p class="lede">Search across all ${totalEntries} topics, games, level concepts, one-minute lessons, quizzes and blog posts. Everything runs right in your browser.</p>
+  <p class="lede">Search across all ${totalEntries} topics, games, video courses, written lessons, one-minute Shorts, quizzes and blog posts. Everything runs right in your browser.</p>
   <form class="search-form" id="dq-search-form" role="search">
     <label class="sr" for="dq-search-q">Search Dunder Quest</label>
-    <input id="dq-search-q" name="q" type="search" placeholder="Try LEFT JOIN, flex-wrap, git revert, lifetimes, Dockerfile…" autocomplete="off" autofocus>
+    <input id="dq-search-q" name="q" type="search" placeholder="Try LEFT JOIN, flex-wrap, git revert, lifetimes, OAuth…" autocomplete="off" autofocus>
     <button type="submit" class="btn btn-small">Search</button>
   </form>
   <div class="search-picks" aria-label="Example searches"><span>Try:</span>${picks}</div>
   <form class="post-filter search-filter" id="dq-search-filter" aria-label="Filter by kind">${filters}</form>
   <p class="search-status fine" id="dq-search-status" role="status"></p>
   <ul class="search-results" id="dq-search-results"></ul>
+  <div class="search-more" id="dq-search-more" hidden>
+    <button type="button" class="btn btn-small btn-ghost" id="dq-search-more-btn">Show more results</button>
+  </div>
   <noscript>
     <p class="lede">Search needs JavaScript. You can still browse every corner of the site directly:</p>
     <ul class="chips">
       <li><a href="${prefix}learn/">Learn by topic</a></li>
       <li><a href="${prefix}#games">All games</a></li>
-      <li><a href="${prefix}shorts/">One-minute lessons</a></li>
+      <li><a href="${prefix}shorts/">One-minute Shorts</a></li>
       <li><a href="${prefix}quiz/">Quizzes</a></li>
       <li><a href="${prefix}blog/">Blog</a></li>
     </ul>
   </noscript>
 </section>`;
   return page("Search", body, prefix, {
-    description: "Search across every Dunder Quest topic, game, live playground, quiz, one-minute lesson and blog post.",
+    description: "Search across every Dunder Quest topic, game, video course, written lesson, live playground, quiz, one-minute Short and blog post.",
     path: "search/", active: "search/", ...SITE_PAGE, social: true,
     fullTitle: "Search · Dunder Quest",
     scripts: `<script src="${prefix}static/search.js" defer></script>`,

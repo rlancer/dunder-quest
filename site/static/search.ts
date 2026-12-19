@@ -17,16 +17,23 @@ const input = document.getElementById("dq-search-q") as HTMLInputElement | null;
 const filterForm = document.getElementById("dq-search-filter") as HTMLFormElement | null;
 const statusEl = document.getElementById("dq-search-status");
 const listEl = document.getElementById("dq-search-results");
+const moreWrap = document.getElementById("dq-search-more");
+const moreBtn = document.getElementById("dq-search-more-btn") as HTMLButtonElement | null;
 
 if (form && input && filterForm && statusEl && listEl) {
   let index: Indexed[] = [];
   let loaded = false;
+  let pageLimit = 24;
 
   const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
   function activeKind(): string {
     const checked = filterForm!.querySelector<HTMLInputElement>("input[name=kind]:checked");
     return checked?.value || "all";
+  }
+
+  function resetLimit(): void {
+    pageLimit = input!.value.trim() ? 40 : 24;
   }
 
   function score(item: Indexed, words: string[], phrase: string): number {
@@ -45,6 +52,7 @@ if (form && input && filterForm && statusEl && listEl) {
     }
     if (item.kind === "topic") pts += 10;
     else if (item.kind === "game") pts += 8;
+    else if (item.kind === "video") pts += 6;
     else if (item.kind === "short") pts += 5;
     return pts;
   }
@@ -64,14 +72,15 @@ if (form && input && filterForm && statusEl && listEl) {
     }
     if (words.length) hits.sort((a, b) => b.pts - a.pts);
 
-    const shown = words.length ? hits.slice(0, 60) : hits.slice(0, 24);
+    const shown = hits.slice(0, pageLimit);
     if (!hits.length) {
       statusEl!.textContent = raw ? `No matches for “${raw}”. Try a broader word like python, sql, flex, git or docker.` : "Nothing in this category yet.";
       listEl!.innerHTML = "";
+      if (moreWrap) moreWrap.hidden = true;
       return;
     }
     statusEl!.textContent = raw
-      ? `${hits.length} ${hits.length === 1 ? "result" : "results"} for “${raw}”${hits.length > shown.length ? ` (showing top ${shown.length})` : ""}.`
+      ? `${hits.length} ${hits.length === 1 ? "result" : "results"} for “${raw}”${hits.length > shown.length ? ` (showing ${shown.length})` : ""}.`
       : `Showing ${shown.length} of ${hits.length} items. Type above to search everything.`;
 
     listEl!.innerHTML = shown.map(({ item }) => `
@@ -82,31 +91,63 @@ if (form && input && filterForm && statusEl && listEl) {
           <span class="search-sub">${esc(item.sub)}</span>
         </a>
       </li>`).join("");
+
+    if (moreWrap && moreBtn) {
+      const remaining = hits.length - shown.length;
+      if (remaining > 0) {
+        moreBtn.textContent = `Show more (${remaining} left)`;
+        moreWrap.hidden = false;
+      } else {
+        moreWrap.hidden = true;
+      }
+    }
   }
 
   function syncUrl(): void {
+    const params = new URLSearchParams();
     const q = input!.value.trim();
-    const url = q ? `${location.pathname}?q=${encodeURIComponent(q)}` : location.pathname;
-    history.replaceState(null, "", url);
+    const kind = activeKind();
+    if (q) params.set("q", q);
+    if (kind !== "all") params.set("kind", kind);
+    const qs = params.toString();
+    history.replaceState(null, "", qs ? `${location.pathname}?${qs}` : location.pathname);
   }
 
-  const initial = new URLSearchParams(location.search).get("q");
-  if (initial) input.value = initial;
+  const initialParams = new URLSearchParams(location.search);
+  const initialQ = initialParams.get("q");
+  const initialKind = initialParams.get("kind");
+  if (initialQ) input.value = initialQ;
+  if (initialKind) {
+    const radio = filterForm.querySelector<HTMLInputElement>(`input[name=kind][value="${CSS.escape(initialKind)}"]`);
+    if (radio) radio.checked = true;
+  }
+  resetLimit();
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
+    resetLimit();
     syncUrl();
     render();
   });
   input.addEventListener("input", () => {
+    resetLimit();
     syncUrl();
     render();
   });
-  filterForm.addEventListener("change", render);
+  filterForm.addEventListener("change", () => {
+    resetLimit();
+    syncUrl();
+    render();
+  });
+  moreBtn?.addEventListener("click", () => {
+    pageLimit += 40;
+    render();
+  });
 
   for (const btn of document.querySelectorAll<HTMLButtonElement>(".search-pick")) {
     btn.addEventListener("click", () => {
       input.value = btn.dataset.q || "";
+      resetLimit();
       syncUrl();
       render();
       input.focus();

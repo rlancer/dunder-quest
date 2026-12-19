@@ -7,8 +7,8 @@ import { topicVideos } from "../../content/videos/videos.ts";
 import { ROOT } from "../lib.ts";
 import { orderedTopics, siteNav } from "../static/social/bar.ts";
 import { buildLearnIndex, buildLearnTopic, learnTopics, topicAccent, topicGridHtml } from "./learn.ts";
-import { buildTopicLesson } from "./lessons.ts";
-import { buildSearchIndex } from "./search.ts";
+import { buildTopicLesson, parseMarkdownTable } from "./lessons.ts";
+import { buildSearch, buildSearchIndex } from "./search.ts";
 import { buildTeachers } from "./teachers.ts";
 
 for (const [topic, count] of [["python", 6], ["databases", 5]] as const) {
@@ -285,3 +285,64 @@ for (const [topic, series] of [["auth", "The Glass Sea"], ["hosting", "Hosting N
     expect([...cued].sort()).toEqual(course.map(v => v.slug).sort());
   });
 }
+
+describe("site UX improvements", () => {
+  test("pure Markdown pipe tables render as semantic HTML tables while Markdown code blocks stay preformatted", () => {
+    const parsed = parseMarkdownTable([
+      "| Piece | What it is | Needs |",
+      "| --- | --- | --- |",
+      "| Menu | React | Static hosting |",
+    ]);
+    expect(parsed).toEqual({
+      headers: ["Piece", "What it is", "Needs"],
+      rows: [["Menu", "React", "Static hosting"]],
+    });
+    expect(parseMarkdownTable(["# Title", "Some prose", "| a | b |"])).toBeNull();
+
+    const hostingBank = topicLessons("hosting")!;
+    const hostingLesson1 = buildTopicLesson("hosting", hostingBank, 0, topicAccent("hosting"), "../../../");
+    expect(hostingLesson1).toContain('<table class="lesson-table">');
+    expect(hostingLesson1).toContain('<th scope="col">Needs</th>');
+    expect(hostingLesson1).toContain('class="code-copy"');
+    expect(hostingLesson1).toContain('data-lesson-topic="hosting"');
+    expect(hostingLesson1).toContain('data-check-retry');
+
+    const aiBank = topicLessons("ai")!;
+    const skillIdx = aiBank.lessons.findIndex((l) => l.slug === "agent-skills");
+    expect(skillIdx).toBeGreaterThanOrEqual(0);
+    const skillHtml = buildTopicLesson("ai", aiBank, skillIdx, topicAccent("ai"), "../../../");
+    expect(skillHtml).not.toContain('<table class="lesson-table">');
+  });
+
+  test("topic hubs include section-jump nav, balanced starter grids, compact multi-episode video grids, and progress hooks", () => {
+    const pyHub = buildLearnTopic("python", [], "../../");
+    expect(pyHub).toContain('class="learn-paths learn-paths-3"');
+    expect(pyHub).toContain('class="learn-jump"');
+    expect(pyHub).toContain('class="video-lessons video-lessons-multi"');
+    expect(pyHub).toContain('class="video-chapters-fold"');
+    expect(pyHub).toContain('data-topic-lessons="python"');
+    expect(pyHub).toContain("static/lesson-check.js");
+
+    const rustHub = buildLearnTopic("rust", [], "../../");
+    expect(rustHub).not.toContain("video-lessons-multi");
+    expect(rustHub).not.toContain("video-chapters-fold");
+  });
+
+  test("search separates video courses from written lessons and includes pagination", () => {
+    const entries = buildSearchIndex([], {});
+    const videoEntries = entries.filter((e) => e.kind === "video");
+    const lessonEntries = entries.filter((e) => e.kind === "lesson");
+    expect(videoEntries.length).toBeGreaterThan(10);
+    expect(lessonEntries.every((e) => !e.meta.startsWith("Video lesson"))).toBe(true);
+
+    const searchPage = buildSearch(entries.length, "../");
+    expect(searchPage).toContain('value="video"');
+    expect(searchPage).toContain('id="dq-search-more-btn"');
+  });
+
+  test("teachers curriculum table links to video courses", () => {
+    const teachers = buildTeachers("../");
+    expect(teachers).toContain('href="../learn/hosting/#learn-video"');
+    expect(teachers).toContain('href="../learn/python/#learn-video"');
+  });
+});
