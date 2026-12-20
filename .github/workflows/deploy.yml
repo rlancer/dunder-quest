@@ -263,8 +263,8 @@ jobs:
           "$RUNNER_TEMP/jsonschema/bin/pip" install --quiet jsonschema==4.26.0
           echo "JSONSCHEMA_PYTHON=$RUNNER_TEMP/jsonschema/bin/python" >> "$GITHUB_ENV"
 
-      - name: Test live Shorts resolution and topic lessons
-        run: bun test site/pages/shorts.test.ts site/pages/learn.test.ts content/lessons/ai.test.ts content/lessons/auth.test.ts content/lessons/hosting.test.ts
+      - name: Test live Shorts resolution, daily code reviews and topic lessons
+        run: bun test site/pages/shorts.test.ts site/pages/learn.test.ts site/pages/daily.test.ts content/lessons/ai.test.ts content/lessons/auth.test.ts content/lessons/hosting.test.ts
 
       # What Godot made of each game last time, kept under the game's git
       # tree, so a game that hasn't changed isn't exported again
