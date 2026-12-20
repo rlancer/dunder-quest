@@ -75,6 +75,13 @@ export function buildSearchIndex(posts: Post[], bank: Record<string, { topic: st
     });
   }
 
+  entries.push({
+    kind: "quiz", title: "Daily code review", url: "/daily/",
+    sub: "Review an AI suggestion, predict which test fails and check the fix.",
+    meta: "Quiz · 2 minutes", accent: "#3de092",
+    terms: "daily quiz lesson AI code review practice debugging testing Python JavaScript SQL",
+  });
+
   for (const quiz of allQuizzes()) {
     const g = GAMES[quiz.game];
     entries.push({
