@@ -173,6 +173,9 @@ export function check(): string[] {
             if (topic === "rust" && name === "curb-rewrite-python-index" && json.game === "curb") {
               returningCast.set(`Curb Your Oxidation:${who}`, `${info.name}:${voice}`);
             }
+            if (topic === "hosting" && json.series === "Hosting Nightmares" && !usedVoices.has(voice)) {
+              returningCast.set(`${json.series}:${who}`, `${info.name}:${voice}`);
+            }
             if (!usedVoices.has(voice)) usedVoices.set(voice, `${topic}/${name}.${who}`);
           }
         }
