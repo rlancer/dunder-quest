@@ -14,7 +14,7 @@ import { postCard, postTopics } from "./blog.ts";
 import { allQuizzes } from "./quiz.ts";
 import { allShorts, shortCard, shortLevelFilter, sortShortsByLevel } from "./shorts.ts";
 import { topicLessons } from "../../content/lessons/lessons.ts";
-import { topicLessonUrl, topicLessonsListHtml } from "./lessons.ts";
+import { courseData, topicLessonUrl, topicLessonsListHtml } from "./lessons.ts";
 import { type TopicVideo, topicVideos } from "../../content/videos/videos.ts";
 import { playground } from "../../content/try/try.ts";
 import { playgroundSection } from "./try.ts";
@@ -118,7 +118,7 @@ export function topicGridHtml(prefix: string): string {
     const group = TOPIC_GROUP[key] ?? "systems";
     return `
     <li class="topic-card" data-topic="${key}" data-group="${group}" data-has-play="${hasPlay}" style="--accent:${accent}">
-      <a href="${prefix}learn/${key}/">
+      <a class="topic-hub" href="${prefix}learn/${key}/">
         <span class="topic-card-top">
           <span class="topic-mark"><img src="${topicIcon(key, prefix)}" alt="" width="28" height="28"></span>
           ${pill}
@@ -131,6 +131,10 @@ export function topicGridHtml(prefix: string): string {
           <span class="topic-go" aria-hidden="true">→</span>
         </span>
       </a>
+      ${lessons ? `<a class="topic-resume" ${courseData(lessons)} hidden>
+        <span class="sr">${esc(TOPICS[key].word)} · </span><span data-resume-label></span>
+        <span data-resume-count></span>
+      </a>` : ""}
     </li>`;
   }).join("");
 }
@@ -170,6 +174,7 @@ export function buildLearnIndex(_posts: Post[], prefix: string): string {
 </section>`;
   return page("Topics", body, prefix, {
     description: LEARN_DESC, path: "learn/", active: "learn/", ...SITE_PAGE, social: true,
+    scripts: `<script src="${prefix}static/lesson-check.js" defer></script>`,
     fullTitle: "Learn to code by topic: Python, JavaScript, Rust, Git, SQL, MCP and more · Dunder Quest",
   });
 }
@@ -205,9 +210,9 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
     all.lessons ? `<li class="learn-path${lead || leadVideo ? "" : " learn-path-main"}">
       <span class="learn-path-kick">${lead || leadVideo ? "Read the lessons" : "Start from scratch"}</span>
       <b>${count(all.lessons.lessons.length, "step-by-step lesson", "step-by-step lessons")}</b>
-      <p>Work through short examples and test your predictions with quick checks.</p>
+      <p data-course-summary>Work through short examples and test your predictions with quick checks.</p>
       <div class="learn-path-act">
-        <a class="btn btn-small" href="${topicLessonUrl(key, all.lessons.lessons[0].slug, prefix)}">Start Lesson 1</a>
+        <a class="btn btn-small" data-course-start href="${topicLessonUrl(key, all.lessons.lessons[0].slug, prefix)}">Start Lesson 1</a>
         <a class="learn-path-link" href="#learn-lessons">Browse syllabus ↓</a>
       </div>
     </li>` : "",
