@@ -16,6 +16,28 @@ export const topicLessonUrl = (key: TopicKey, slug: string, prefix: string): str
 
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
+// The picker, syllabus and lesson map all follow the published order. Only
+// send the fields needed to match this browser's saved quick-check scores.
+export function courseData(bank: TopicLessonBank): string {
+  const checks = bank.lessons.map(l => [l.slug, l.checks.length]);
+  return `data-topic-lessons="${esc(bank.topic)}" data-check-counts="${esc(JSON.stringify(checks))}"`;
+}
+
+function lessonMap(bank: TopicLessonBank, index: number, prefix: string): string {
+  const links = bank.lessons.map((lesson, i) => `
+      <li><a href="${topicLessonUrl(bank.topic, lesson.slug, prefix)}"${i === index ? ' aria-current="page"' : ""}>
+        <span class="map-number">${i + 1}</span><span>${esc(lesson.title)}</span><span class="li-done" hidden></span>
+      </a></li>`).join("");
+  return `
+    <details class="lesson-map">
+      <summary>Lesson map <span data-map-progress></span></summary>
+      <nav aria-label="${esc(TOPICS[bank.topic].word)} syllabus">
+        <ol ${courseData(bank)}>${links}
+        </ol>
+      </nav>
+    </details>`;
+}
+
 /** Ordered syllabus list shown on /learn/<topic>/. */
 export function topicLessonsListHtml(key: TopicKey, bank: TopicLessonBank, accent: string, prefix: string): string {
   const published = new Set(topicVideos(key).map(video => video.slug));
@@ -30,8 +52,12 @@ export function topicLessonsListHtml(key: TopicKey, bank: TopicLessonBank, accen
     </li>`).join("");
   return `
   <p class="lede">${esc(bank.intro)}</p>
-  <div class="lesson-progress" data-lesson-progress="${esc(key)}" style="--accent:${accent}" hidden role="status"></div>
-  <ol class="lesson-list topic-lesson-list" data-topic-lessons="${esc(key)}" data-lesson-total="${bank.lessons.length}">${items}
+  <div class="lesson-progress" data-lesson-progress hidden>
+    <span class="lesson-progress-text" role="status"></span>
+    <progress aria-label="Lessons completed" max="${bank.lessons.length}" value="0"></progress>
+    <a data-lesson-review hidden></a>
+  </div>
+  <ol class="lesson-list topic-lesson-list" ${courseData(bank)}>${items}
   </ol>
   <p class="fine topic-spec-note">${esc(bank.specNote)}</p>`;
 }
@@ -127,7 +153,7 @@ export function buildTopicLesson(
       : `<a href="${prefix}learn/${key}/" rel="prev"><small>All ${esc(word)} lessons</small>Back to Learn ${esc(TOPICS[key].name)}</a>`)
     + (next
       ? `<a href="${topicLessonUrl(key, next.slug, prefix)}" rel="next"><small>Next · Lesson ${index + 2}</small>${esc(next.title)}</a>`
-      : `<a href="${prefix}learn/${key}/" rel="next"><small>Finished all ${bank.lessons.length} lessons</small>Back to Learn ${esc(TOPICS[key].name)}</a>`)
+      : `<a href="${prefix}learn/${key}/#learn-lessons" rel="next"><small>End of the course</small>Back to the ${esc(word)} syllabus</a>`)
     + `</nav>`;
 
   const ld = `<script type="application/ld+json">${JSON.stringify({
@@ -143,12 +169,21 @@ export function buildTopicLesson(
   }).replace(/</g, "\\u003c")}</script>`;
 
   const body = `
-<article class="lesson topic-lesson" style="--tint:${accent};--accent:${accent}">
+<article class="lesson topic-lesson" data-topic="${esc(key)}" style="--tint:${accent};--accent:${accent}">
   <header class="lesson-head">
     <p class="kicker"><a href="${prefix}learn/${key}/">← Learn ${esc(TOPICS[key].name)}</a> · <span class="lesson-pos">Lesson ${index + 1} of ${bank.lessons.length}</span> · <span class="short-level short-level-${lesson.level}">${esc(LEVEL_LABELS[lesson.level])}</span></p>
     <h1 class="learn-head"><span class="learn-mark"><img src="${topicIcon(key, prefix)}" alt="" width="38" height="38"></span>${esc(lesson.title)}</h1>
     <p class="lede">${esc(lesson.intro)}</p>
     <p class="fine">${esc(bank.specNote)}${key === "python" ? ` <a href="${prefix}learn/python/#try">Open the Python playground</a>` : ""}</p>
+    <nav class="learn-jump" aria-label="In this lesson">
+      <span>Jump to</span>
+      <ul>
+        ${companion ? '<li><a href="#watch">Video</a></li>' : ""}
+        <li><a href="#concepts-h">Concepts (${lesson.cards.length})</a></li>
+        <li><a href="#check">Quick check (${lesson.checks.length})</a></li>
+      </ul>
+    </nav>
+    ${lessonMap(bank, index, prefix)}
   </header>
 ${videoBlock}
   <section class="section" aria-labelledby="concepts-h">
@@ -166,7 +201,8 @@ ${videoBlock}
     </ol>
     <div class="check-foot" data-check-foot hidden>
       <p class="check-score" data-check-score role="status"></p>
-      <button type="button" class="btn btn-small btn-ghost check-retry" data-check-retry hidden>Try again</button>
+      <button type="button" class="btn btn-small check-retry" data-check-missed hidden>Retry missed checks</button>
+      <button type="button" class="btn btn-small btn-ghost check-retry" data-check-retry hidden>Retry all</button>
     </div>
   </section>
   ${pager}

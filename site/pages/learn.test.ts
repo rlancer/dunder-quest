@@ -6,10 +6,65 @@ import { TOPICS } from "../../content/topics.ts";
 import { topicVideos } from "../../content/videos/videos.ts";
 import { ROOT } from "../lib.ts";
 import { orderedTopics, siteNav } from "../static/social/bar.ts";
+import { courseProgress, loadSaved, saveResult } from "../static/lessons/progress.ts";
 import { buildLearnIndex, buildLearnTopic, learnTopics, topicAccent, topicGridHtml } from "./learn.ts";
 import { buildTopicLesson, parseMarkdownTable } from "./lessons.ts";
 import { buildSearch, buildSearchIndex } from "./search.ts";
 import { buildTeachers } from "./teachers.ts";
+
+describe("written lesson progress", () => {
+  test("the picker, syllabus and map use the same order and check counts for each course", () => {
+    const picker = buildLearnIndex([], "../");
+    expect(picker).toContain("static/lesson-check.js");
+    for (const [topic, bank] of allTopicLessons()) {
+      const hub = buildLearnTopic(topic, [], "../../");
+      const lesson = buildTopicLesson(topic, bank, 0, topicAccent(topic), "../../../");
+      const expected = bank.lessons.map(l => [l.slug, l.checks.length]);
+      for (const html of [picker, hub, lesson]) {
+        const encoded = html.match(new RegExp(`data-topic-lessons="${topic}" data-check-counts="([^"]+)"`))![1];
+        expect(JSON.parse(encoded.replaceAll("&quot;", '"'))).toEqual(expected);
+      }
+      const map = lesson.split('class="lesson-map"')[1].split("</details>")[0];
+      expect([...map.matchAll(/href="([^"]+)"/g)].map(match => match[1]))
+        .toEqual(bank.lessons.map(l => `../../../learn/${topic}/${l.slug}/`));
+      expect(map.match(/aria-current="page"/g)).toHaveLength(1);
+      expect(lesson).toContain("data-check-missed hidden");
+      expect(hub).toContain("Start Lesson 1");
+    }
+  });
+
+  test("resume fills gaps before review, preserves best scores and ignores invalid saves", () => {
+    const previous = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+    const entries = new Map<string, string>();
+    const storage = {
+      getItem: (key: string) => entries.get(key) ?? null,
+      setItem: (key: string, value: string) => entries.set(key, value),
+    };
+    const progress = () => courseProgress("python", [["first", 2], ["second", 3], ["third", 2]]);
+    Object.defineProperty(globalThis, "localStorage", { configurable: true, value: storage });
+    try {
+      entries.set("dq-lesson:python:first", '{"best":0,"total":2}');
+      entries.set("dq-lesson:python:second", '{"best":4,"total":3}');
+      entries.set("dq-lesson:python:third", "{");
+      expect(progress()).toMatchObject({ done: 1, target: 1, review: 0 });
+      saveResult("python", "third", 2, 2);
+      expect(progress()).toMatchObject({ done: 2, label: "Continue lesson 2" });
+      saveResult("python", "second", 3, 3);
+      expect(progress()).toMatchObject({ done: 3, label: "Review lesson 1" });
+      saveResult("python", "first", 2, 2);
+      saveResult("python", "first", 1, 2);
+      expect(progress()).toMatchObject({ done: 3, target: -1, label: "Course complete" });
+      expect(loadSaved("python", "first", 3)).toBeNull();
+      expect(loadSaved("mcp", "first", 2)).toBeNull();
+      Object.defineProperty(globalThis, "localStorage", { get() { throw new Error("blocked"); } });
+      expect(progress().done).toBe(0);
+      expect(saveResult("python", "first", 2, 2)).toBe(false);
+    } finally {
+      if (previous) Object.defineProperty(globalThis, "localStorage", previous);
+      else Reflect.deleteProperty(globalThis, "localStorage");
+    }
+  });
+});
 
 for (const [topic, count] of [["python", 6], ["databases", 5]] as const) {
   test(`${topic} lessons cue real chapters and list published episodes in order`, () => {

@@ -233,6 +233,6 @@ ${cast.parade ? `<div class="diorama-section"><div class="diorama-frame">${cast.
     description: `What do you want to learn? Free pixel-art games, live playgrounds, quizzes and one-minute lessons teaching ${topicsInGames(RELEASED)}.`,
     path: "", ...SITE_PAGE, fullTitle: "Dunder Quest · Learn Python, JavaScript, SQL, Git, Rust, CSS & more",
     head: ld,
-    scripts: `${old}\n<script src="${prefix}static/cameo.js" defer></script>`, social: true,
+    scripts: `${old}\n<script src="${prefix}static/cameo.js" defer></script>\n<script src="${prefix}static/lesson-check.js" defer></script>`, social: true,
   });
 }

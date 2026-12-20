@@ -1,33 +1,74 @@
-// Progressive enhancement for written lessons (site/pages/lessons.ts):
-// 1. Copy buttons on code blocks (hidden without JS or clipboard support).
-// 2. Interactive quick checks with immediate grading, clear progress wording,
-//    a Try again button, and local-only completion tracking (localStorage).
-// 3. Syllabus completion badges and progress bar on /learn/<topic>/.
+// Enhance the topic picker, syllabus and lessons without a sign-in or network request.
+import { courseProgress, loadSaved, saveResult } from "./lessons/progress.ts";
+
+function bindCourse(course: HTMLElement) {
+  const topic = course.dataset.topicLessons!;
+  const checks: [string, number][] = JSON.parse(course.dataset.checkCounts!);
+  if (course instanceof HTMLAnchorElement) {
+    const hub = course.closest(".topic-card")!.querySelector<HTMLAnchorElement>(".topic-hub")!;
+    return () => {
+      const { done, next, target, label } = courseProgress(topic, checks);
+      course.hidden = !done;
+      if (!done) return;
+      const path = target < 0 ? "#learn-lessons" : checks[target][0] + (next < 0 ? "/#check" : "/");
+      course.href = hub.href + path;
+      course.querySelector("[data-resume-label]")!.textContent = label;
+      course.querySelector("[data-resume-count]")!.textContent = `${done}/${checks.length}`;
+    };
+  }
+
+  const links = Array.from(course.querySelectorAll<HTMLAnchorElement>("li > a"));
+  const start = document.querySelector<HTMLAnchorElement>("[data-course-start]");
+  const summary = document.querySelector<HTMLElement>("[data-course-summary]");
+  const intro = summary?.textContent;
+  const bar = document.querySelector<HTMLElement>("[data-lesson-progress]");
+  const map = document.querySelector<HTMLElement>("[data-map-progress]");
+
+  return () => {
+    const { scores, done, next, review, target, label } = courseProgress(topic, checks);
+    const status = `${done} of ${checks.length} completed in this browser`;
+    links.forEach((link, i) => {
+      const score = scores[i];
+      const badge = link.querySelector<HTMLElement>(".li-done")!;
+      link.parentElement!.classList.toggle("is-done", !!score);
+      badge.hidden = !score;
+      if (score) {
+        const perfect = score.best === score.total;
+        badge.classList.toggle("needs-review", !perfect);
+        badge.textContent = `${perfect ? "✓" : "Review"} ${score.best}/${score.total}`;
+      }
+    });
+    if (map) map.textContent = done ? status : "";
+    if (!bar || !start || !summary) return;
+    bar.hidden = !done;
+    bar.querySelector(".lesson-progress-text")!.textContent = status;
+    bar.querySelector("progress")!.value = done;
+    const retry = bar.querySelector<HTMLAnchorElement>("[data-lesson-review]")!;
+    retry.hidden = review < 0;
+    if (review >= 0) {
+      retry.href = links[review].href + "#check";
+      retry.textContent = `Review lesson ${review + 1} →`;
+    }
+
+    if (!done) {
+      start.href = links[0].href;
+      start.textContent = "Start Lesson 1";
+      summary.textContent = intro ?? "";
+    } else if (target < 0) {
+      start.href = links[0].href;
+      start.textContent = "Revisit lesson 1";
+      summary.textContent = "Course complete! Full marks on every quick check in this browser.";
+    } else {
+      start.href = links[target].href + (next < 0 ? "#check" : "");
+      start.textContent = label;
+      summary.textContent = `${done} of ${checks.length} complete · ${links[target].querySelector(".li-topic")!.textContent}`;
+    }
+  };
+}
+
 (function () {
-  type SavedLesson = { best: number; total: number };
-  const STORAGE_KEY = (topic: string, slug: string) => `dq-lesson:${topic}:${slug}`;
 
-  function loadSaved(topic: string, slug: string): SavedLesson | null {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY(topic, slug));
-      return raw ? (JSON.parse(raw) as SavedLesson) : null;
-    } catch {
-      return null;
-    }
-  }
-
-  function saveResult(topic: string, slug: string, right: number, total: number): SavedLesson {
-    const prev = loadSaved(topic, slug);
-    const next: SavedLesson = { best: Math.max(right, prev?.best ?? 0), total };
-    try {
-      localStorage.setItem(STORAGE_KEY(topic, slug), JSON.stringify(next));
-    } catch {
-      /* private mode: fine */
-    }
-    return next;
-  }
-
-  // 1. Code copy buttons on written lesson pages.
+  // Code copy buttons on written lesson pages.
   if (navigator.clipboard) {
     document.querySelectorAll<HTMLButtonElement>(".code .code-copy").forEach((button) => {
       const code = button.closest(".code")?.querySelector("code");
@@ -48,45 +89,16 @@
     });
   }
 
-  // 2. Syllabus completion progress on /learn/<topic>/.
-  document.querySelectorAll<HTMLOListElement>("[data-topic-lessons]").forEach((syllabus) => {
-    const topic = syllabus.dataset.topicLessons;
-    const total = Number(syllabus.dataset.lessonTotal) || 0;
-    if (!topic || !total) return;
-    let doneCount = 0;
-    syllabus.querySelectorAll<HTMLLIElement>("[data-lesson-slug]").forEach((li) => {
-      const slug = li.dataset.lessonSlug;
-      if (!slug) return;
-      const saved = loadSaved(topic, slug);
-      if (!saved) return;
-      doneCount += 1;
-      li.classList.add("is-done");
-      const badge = li.querySelector<HTMLElement>(".li-done");
-      if (badge) {
-        badge.textContent = `✓ ${saved.best}/${saved.total}`;
-        badge.hidden = false;
-      }
-    });
-    const bar = document.querySelector<HTMLElement>(`[data-lesson-progress="${topic}"]`);
-    if (bar && doneCount > 0) {
-      const pct = Math.round((doneCount / total) * 100);
-      const label = document.createElement("span");
-      label.className = "lesson-progress-text";
-      label.textContent = doneCount === total
-        ? `All ${total} lessons completed on this device`
-        : `${doneCount} of ${total} lessons completed on this device`;
-      const track = document.createElement("span");
-      track.className = "lesson-progress-track";
-      track.setAttribute("aria-hidden", "true");
-      const fill = document.createElement("i");
-      fill.style.width = `${pct}%`;
-      track.append(fill);
-      bar.replaceChildren(label, track);
-      bar.hidden = false;
-    }
+  // A lesson can be completed in a second tab or just before pressing Back.
+  const courses = Array.from(document.querySelectorAll<HTMLElement>("[data-topic-lessons][data-check-counts]"), bindCourse);
+  function refreshCourses() { courses.forEach(refresh => refresh()); }
+  refreshCourses();
+  window.addEventListener("pageshow", event => { if (event.persisted) refreshCourses(); });
+  window.addEventListener("storage", event => {
+    if (!event.key || event.key.startsWith("dq-lesson:")) refreshCourses();
   });
 
-  // 3. Interactive quick checks on /learn/<topic>/<slug>/.
+  // Interactive quick checks on /learn/<topic>/<slug>/.
   const list = document.querySelector<HTMLElement>("[data-lesson-checks]");
   if (!list) return;
   const items = Array.from(list.querySelectorAll<HTMLElement>(".check-item"));
@@ -96,6 +108,7 @@
   const footEl = document.querySelector<HTMLElement>("[data-check-foot]");
   const scoreEl = document.querySelector<HTMLElement>("[data-check-score]");
   const retryBtn = document.querySelector<HTMLButtonElement>("[data-check-retry]");
+  const missedBtn = document.querySelector<HTMLButtonElement>("[data-check-missed]");
   const LETTERS = ["A", "B", "C", "D"];
 
   let answered = 0;
@@ -104,19 +117,22 @@
 
   function showInitialSaved(): void {
     if (!topic || !slug || !scoreEl || !footEl) return;
-    const prev = loadSaved(topic, slug);
-    if (!prev) return;
-    footEl.hidden = false;
-    scoreEl.textContent = `Completed earlier on this device (best: ${prev.best} of ${prev.total}).`;
+    const prev = loadSaved(topic, slug, items.length);
+    footEl.hidden = !prev;
+    scoreEl.textContent = prev ? `Best in this browser · ${prev.best} of ${prev.total} right` : "";
   }
 
   function updateScore(): void {
     if (!scoreEl || !footEl) return;
     footEl.hidden = false;
     if (answered === items.length) {
-      scoreEl.textContent = `Done: ${right} of ${items.length} checks right${right === items.length ? " ✓" : "."}`;
+      scoreEl.textContent = `${right} of ${items.length} right${right === items.length ? " ✓" : "."}`;
       if (retryBtn) retryBtn.hidden = false;
-      if (topic && slug) saveResult(topic, slug, right, items.length);
+      if (missedBtn) missedBtn.hidden = right === 0 || right === items.length;
+      if (topic && slug) {
+        if (saveResult(topic, slug, right, items.length)) refreshCourses();
+        else scoreEl.textContent += " Score couldn’t be saved in this browser.";
+      }
     } else {
       scoreEl.textContent = `${answered} of ${items.length} answered · ${right} right`;
     }
@@ -148,8 +164,8 @@
 
       btn.append(letter, text);
       btn.addEventListener("click", () => {
-        if (item.dataset.done === "1") return;
-        item.dataset.done = "1";
+        if (item.dataset.done) return;
+        item.dataset.done = index === answer ? "right" : "wrong";
         answered += 1;
         if (index === answer) {
           right += 1;
@@ -159,7 +175,11 @@
           buttons[answer]?.classList.add("right");
         }
         for (const b of buttons) b.disabled = true;
-        if (why) why.open = true;
+        if (why) {
+          why.querySelector("summary")!.textContent = index === answer
+            ? "Correct! Here’s why" : `You chose ${LETTERS[index]}. ${LETTERS[answer]} is correct.`;
+          why.open = true;
+        }
         updateScore();
       });
 
@@ -169,24 +189,34 @@
     allControls.push({ item, buttons, why, hint });
   }
 
-  if (retryBtn) {
-    retryBtn.addEventListener("click", () => {
-      answered = 0;
-      right = 0;
-      for (const ctrl of allControls) {
-        delete ctrl.item.dataset.done;
-        for (const b of ctrl.buttons) {
-          b.disabled = false;
-          b.classList.remove("right", "wrong");
-        }
-        if (ctrl.why) ctrl.why.open = false;
-        if (ctrl.hint) ctrl.hint.open = false;
+  function retry(missedOnly: boolean) {
+    const reset = allControls.filter(ctrl => !missedOnly || ctrl.item.dataset.done === "wrong");
+    if (!reset.length) return;
+    if (!missedOnly) right = 0;
+    answered = right;
+    for (const ctrl of reset) {
+      delete ctrl.item.dataset.done;
+      for (const b of ctrl.buttons) {
+        b.disabled = false;
+        b.classList.remove("right", "wrong");
       }
-      retryBtn.hidden = true;
-      if (scoreEl) scoreEl.textContent = "Ready to try again.";
-      allControls[0]?.buttons[0]?.focus({ preventScroll: true });
-    });
+      if (ctrl.why) {
+        ctrl.why.open = false;
+        ctrl.why.querySelector("summary")!.textContent = "Show the answer";
+      }
+      if (ctrl.hint) ctrl.hint.open = false;
+    }
+    if (retryBtn) retryBtn.hidden = true;
+    if (missedBtn) missedBtn.hidden = true;
+    if (scoreEl) scoreEl.textContent = missedOnly
+      ? `${right} correct · ${reset.length} left to retry` : "Ready to try again.";
+    reset[0].buttons[0].focus({ preventScroll: true });
+    reset[0].item.scrollIntoView({ block: "start" });
   }
 
+  retryBtn?.addEventListener("click", () => retry(false));
+  missedBtn?.addEventListener("click", () => retry(true));
+
+  courses.push(() => { if (!answered) showInitialSaved(); });
   showInitialSaved();
 })();
