@@ -1,0 +1,291 @@
+{
+  "title": "Free static hosting tier list for vibe coders",
+  "series": "Hosting Nightmares",
+  "level": "beginner",
+  "url": "dunderquest.com",
+  "youtube": {
+    "title": "Free static hosting tier list for vibe coders #vibecoding #webdev",
+    "description": "Five free hosts for a static site. The host serves files with no backend to run. Theo has one static sales page with a Buy button linking to an external checkout. Vera grades the free plans for this job by commercial eligibility, ease of launch and traffic limits. These are her picks for this storefront. Checkout fees, domains and backend compute are separate.\n\nF · Vercel Hobby — Personal or non-commercial\nF · GitHub Pages — No e-commerce sites\nB · Render Static — Git deploys · bandwidth limit\nA · Netlify Free — Drag & drop · credit limit\nS · Cloudflare — Unlimited static requests\n\nLike and subscribe for more one-minute coding lessons. Learn free at https://dunderquest.com/learn/hosting/\n\nPlan details\nhttps://vercel.com/legal/terms\nhttps://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits\nhttps://render.com/docs/static-sites\nhttps://www.netlify.com/pricing/\nhttps://docs.netlify.com/deploy/create-deploys/\nhttps://developers.cloudflare.com/workers/static-assets/billing-and-limitations/",
+    "tags": [
+      "free static hosting",
+      "vibe coding",
+      "hosting tier list",
+      "deploy AI app",
+      "Vercel Hobby",
+      "GitHub Pages",
+      "Cloudflare Workers static assets",
+      "Render static sites",
+      "Netlify Drop",
+      "Hosting Nightmares",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Hosting Nightmares"
+    ],
+    "video": "iMe3TNCeWA0",
+    "published": ""
+  },
+  "lesson": [
+    {
+      "label": "Free hosting for a static storefront with external checkout",
+      "code": [
+        "F · Vercel Hobby — Personal or non-commercial",
+        "F · GitHub Pages — No e-commerce sites",
+        "B · Render Static — Git deploys · bandwidth limit",
+        "A · Netlify Free — Drag & drop · credit limit",
+        "S · Cloudflare — Unlimited static requests"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.12,
+  "background": "content/videos/hosting/hosting-deploy-your-app/art/shop.png",
+  "music": {
+    "file": "content/videos/hosting/music_nightmares.ogg",
+    "gain_db": -13
+  },
+  "sfx": "content/videos/hosting/sfx",
+  "sfxGain": {
+    "sting": -12,
+    "whoosh": -15,
+    "slam": -11,
+    "scratch": -12,
+    "alarm": -18,
+    "till": -10,
+    "sad": -14,
+    "cheer": -14,
+    "blip": -14,
+    "type": -14
+  },
+  "cast": {
+    "vera": {
+      "name": "Vera",
+      "voice": "RU8huomG1ebFQW6nNko3"
+    },
+    "theo": {
+      "name": "Theo",
+      "voice": "Z750C5Od5qXCE2K3aYgR"
+    },
+    "meter": {
+      "name": "The Meter",
+      "voice": "xZOJqW4KGiIUDbmeUtiQ"
+    }
+  },
+  "beats": [
+    {
+      "who": "theo",
+      "text": "Vercel in F tier?!",
+      "say": "[shocked] Vercel in F tier?!",
+      "scene": "hook",
+      "do": [
+        {
+          "at": 0,
+          "kind": "shot",
+          "sfx": "scratch"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "We're ranking free hosts for static sites. Just files, no backend. What's that button?",
+      "say": "[animated] We're ranking free hosts for static sites. [explaining] Just files, no back end. [suspicious] What's that button?",
+      "scene": "button",
+      "do": [
+        {
+          "at": 0,
+          "kind": "shot",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "theo",
+      "text": "Buy now. My cake shop links to a separate checkout.",
+      "say": "[sheepishly] Buy now. My cake shop links to a separate checkout.",
+      "scene": "buy",
+      "do": [
+        {
+          "at": 0,
+          "kind": "shot",
+          "sfx": "till"
+        }
+      ],
+      "hold": 0.45
+    },
+    {
+      "who": "vera",
+      "text": "Exactly! Vercel Hobby is for personal or non-commercial use. F for this shop.",
+      "say": "[shouting] Exactly! [firmly] Vercel Hobby is for personal or non-commercial use. F for this shop.",
+      "scene": "vercel",
+      "do": [
+        {
+          "at": 0,
+          "kind": "shot",
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "theo",
+      "text": "GitHub Pages?",
+      "say": "[hopeful] GitHub Pages?",
+      "scene": "ask",
+      "do": [
+        {
+          "at": 0,
+          "kind": "shot",
+          "sfx": "blip"
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "Also F. No e-commerce sites.",
+      "say": "[deadpan] Also F. No e-commerce sites.",
+      "scene": "github",
+      "do": [
+        {
+          "at": 0,
+          "kind": "shot",
+          "sfx": "sad"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Render gets a B. Push to Git and it updates your site. Watch the bandwidth limit.",
+      "say": "[upbeat] Render gets a B. Push to Git and it updates your site. Watch the bandwidth limit.",
+      "scene": "render",
+      "do": [
+        {
+          "at": 0,
+          "kind": "shot",
+          "sfx": "blip"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Netlify, A. Drag your folder in. Run out of free credits and your site pauses.",
+      "say": "[briskly] Netlify, A. Drag your folder in. [warning] Run out of free credits and your site pauses.",
+      "scene": "netlify",
+      "do": [
+        {
+          "at": 0,
+          "kind": "shot",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "theo",
+      "text": "What if a million people click?",
+      "say": "[excited] What if a million people click?",
+      "scene": "viral",
+      "do": [
+        {
+          "at": 0,
+          "kind": "shot",
+          "sfx": "alarm"
+        }
+      ]
+    },
+    {
+      "who": "vera",
+      "text": "Cloudflare. S tier! Requests for static files are free and unlimited.",
+      "say": "[triumphant] Cloudflare. S tier! Requests for static files are free and unlimited.",
+      "scene": "cloudflare",
+      "do": [
+        {
+          "at": 0,
+          "kind": "shot",
+          "sfx": "cheer"
+        }
+      ]
+    },
+    {
+      "who": "meter",
+      "text": "Visitors today? One.",
+      "say": "[deadpan] Visitors today? [pause] One.",
+      "scene": "one",
+      "do": [
+        {
+          "at": 0,
+          "kind": "shot",
+          "sfx": "blip"
+        }
+      ]
+    },
+    {
+      "who": "theo",
+      "text": "Thanks, Mum.",
+      "say": "[sighs] Thanks, Mum.",
+      "scene": "mum",
+      "do": [
+        {
+          "at": 0,
+          "kind": "shot",
+          "sfx": "till"
+        }
+      ],
+      "hold": 0.45
+    },
+    {
+      "who": "vera",
+      "text": "Like and subscribe for more one-minute coding lessons. Learn free at dunderquest.com.",
+      "say": "[warmly] Like and subscribe for more one-minute coding lessons. Learn free at dunder quest dot com.",
+      "scene": "end",
+      "do": [
+        {
+          "at": 0,
+          "end": true,
+          "sfx": "sting"
+        }
+      ]
+    }
+  ],
+  "providers": [
+    {
+      "name": "Vercel Hobby",
+      "grade": "F",
+      "reason": "Personal or non-commercial",
+      "sources": [
+        "https://vercel.com/legal/terms"
+      ]
+    },
+    {
+      "name": "GitHub Pages",
+      "grade": "F",
+      "reason": "No e-commerce sites",
+      "sources": [
+        "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits"
+      ]
+    },
+    {
+      "name": "Render Static",
+      "grade": "B",
+      "reason": "Git deploys · bandwidth limit",
+      "sources": [
+        "https://render.com/docs/static-sites"
+      ]
+    },
+    {
+      "name": "Netlify Free",
+      "grade": "A",
+      "reason": "Drag & drop · credit limit",
+      "sources": [
+        "https://www.netlify.com/pricing/",
+        "https://docs.netlify.com/deploy/create-deploys/"
+      ]
+    },
+    {
+      "name": "Cloudflare",
+      "grade": "S",
+      "reason": "Unlimited static requests",
+      "sources": [
+        "https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/"
+      ]
+    }
+  ]
+}
