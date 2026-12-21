@@ -46,7 +46,7 @@ export async function verify(dir: string) {
     seen.push(beat.text, beat.say ?? "");
     for (const action of beat.do ?? []) {
       assert(v.art[action.art], `art ${action.art}`);
-      for (const c of action.chars ?? [])
+      for (const c of [...(action.chars ?? []), ...(action.panels ?? []).filter((p: any) => p.who)])
         for (const pose of [c.who, ...(c.cues ?? []).flatMap((q: any) => q.pose ?? [])])
           assert(v.rig[pose] && v.art[`act/${pose}_b0`], `sprite ${pose}`);
       for (const p of action.panels ?? []) {

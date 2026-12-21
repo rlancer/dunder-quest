@@ -47,12 +47,15 @@ def act(kind, art, **k):
     a = {"at": 0, "art": art, "kind": kind}
     a.update({key: v for key, v in k.items() if v is not None})
     return [a]
+def to(*steps):
+    """Pose changes: to((1.2, "fingers_shrug"), (2.5, "max_explain", "wag")). Seconds from the start of the shot."""
+    return [cue(at, pose, **({"wag": True} if "wag" in rest else {"type": False} if "still" in rest else {})) for at, pose, *rest in steps]
 def scene(art, chars, heading=None, detail=None, sfx=None, zoom=None, shake=None, freeze=None, slam=None):
     return act("scene", art, chars=chars, heading=heading, detail=detail, sfx=sfx, zoom=zoom, shake=shake, freeze=freeze, slam=slam)
 def panels(art, items, heading=None, sfx="whoosh"):
     return act("panels", art, panels=items, heading=heading, sfx=sfx)
-def split(snippet, who, heading, detail, focus, sfx=None, art="van"):
-    return act("split", art, snippet=snippet, chars=[{"who": who}], heading=heading, detail=detail, focus=focus, sfx=sfx)
+def split(snippet, who, heading, detail, focus, sfx=None, art="van", cues=None):
+    return act("split", art, snippet=snippet, chars=[{"who": who, **({"cues": cues} if cues else {})}], heading=heading, detail=detail, focus=focus, sfx=sfx)
 def diagram(art, heading, detail, columns, sfx="stamp"):
     return act("diagram", art, heading=heading, detail=detail, columns=columns, sfx=sfx)
 def beat(who, text, do=None, say=None, chapter=None, hold=None):
@@ -68,32 +71,38 @@ C1, C2, C3, C4 = "How a model API call works", "Tokens and what they cost", "JSO
 beats = [
     # 1. How a model API call works (lesson 1)
     beat("max", "Tonight, we walk into the Casino Grande, and take back what is ours.", chapter=C1,
-         do=scene("street", [F("radio", 290)], "Token's Eleven", "Episode 1: The Man in the Van", "sting")),
+         do=scene("street", [F("radio", 205, cues=[cue(2.9, x=290)])], "Token's Eleven", "Episode 1: The Man in the Van", "sting")),
     beat("max", "The brass bell, from our own bicycle shop.", hold=.5, do=scene("shop", [], sfx="bell")),
-    beat("fingers", "Great. You coming in?", do=scene("van", [F("fold"), M("smooth"), P("type")], sfx="door")),
+    beat("fingers", "Great. You coming in?", do=scene("van", [F("fold", cues=to((.75, "fingers_shrug"))), M("smooth"), P("type")], sfx="door")),
     beat("max", "I never leave this van. I don't do doors, Fingers. I do ideas.",
-         do=scene("van", [F("fold"), M("smooth"), P("type")], zoom=1)),
+         do=scene("van", [F("shrug", cues=to((.7, "fingers_fold"))),
+                          M("smooth", cues=to((2.3, "max_explain", "wag"), (3.7, "max_explain"), (4.6, "max_smooth"))),
+                          P("type")], zoom=1)),
     beat("penny", "There are three of us. Why are we called Token's Eleven?",
          do=panels("van", [{"who": "max_smooth", "name": "Max Tokens", "note": "The model. Has ideas."},
-                           {"who": "fingers_fold", "name": "Fingers", "note": "Your code. Does the work.", "art": "street"},
+                           {"who": "fingers_fold", "name": "Fingers", "note": "Your code. Does the work.", "art": "street",
+                            "cues": to((1.7, "fingers_shrug"))},
                            {"who": "penny_look", "name": "Penny Ledger", "note": "The bill. Counts everything.", "art": "doors"}])),
-    beat("fingers", "That's the budget. Eleven dollars.", hold=.5, do=scene("van", [F("fold"), M("smooth"), P("look")], zoom=0)),
+    beat("fingers", "That's the budget. Eleven dollars.", hold=.5, do=scene("van", [F("fold", cues=to((1.15, "fingers_shrug"))), M("smooth"), P("look")], zoom=0)),
     beat("fingers", "Okay, a customer. We're a bike shop, stay in character. To ask Max anything, I send a request: which model, a cap on the reply, a system prompt that says who he is tonight, and a list of messages.",
-         do=split("request", "fingers_radio", "A request", "A model, a cap, a role and some messages.", [2, 3, 4, 6], "radio")),
+         do=split("request", "fingers_radio", "A request", "A model, a cap, a role and some messages.", [2, 3, 4, 6], "radio",
+                  cues=to((3.4, "fingers_explain"), (8.8, "fingers_fold"), (10.5, "fingers_explain")))),
     beat("max", "Yes. Presta tubeless valves, in forty-four and sixty millimeters.",
-         do=split("response", "max_explain", "The reply", "A list of content blocks.", [2])),
+         do=split("response", "max_smooth", "The reply", "A list of content blocks.", [2],
+                  cues=to((1.1, "max_explain"), (4.0, "max_smooth")))),
     beat("fingers", "And that's the reply. A list of content blocks, and a stop reason. End turn means he finished.",
-         do=split("response", "fingers_explain", "Why did he stop?", "end_turn: he was done.", [4])),
-    beat("fingers", "Nice. Which length fits a forty millimeter deep rim?", do=scene("van", [F("radio"), M("smooth"), P("type")])),
+         do=split("response", "fingers_explain", "Why did he stop?", "end_turn: he was done.", [4], cues=to((2.9, "fingers_fold"), (4.7, "fingers_shrug")))),
+    beat("fingers", "Nice. Which length fits a forty millimeter deep rim?", do=scene("van", [F("radio"), M("smooth", cues=to((3.0, "max_baffled"))), P("type")])),
     beat("max", "Which length of what? Who are you? Why am I wearing velvet?", hold=.6,
-         do=scene("van", [F("fold"), M("baffled"), P("look")], zoom=1, sfx="cut")),
+         do=scene("van", [F("fold", cues=to((2.4, "fingers_shrug"))), M("baffled", cues=to((1.4, "max_explain"), (2.5, "max_baffled"))), P("look")], zoom=1, sfx="cut")),
     beat("fingers", "Every call starts blank. He only knows what's in the request. So I send the whole conversation again: the question, his answer, and then the new question.",
-         do=split("stateless", "fingers_explain", "He remembers nothing", "Your code is the memory.", [5, 6, 7], "whoosh")),
-    beat("max", "Ah, Fingers! It's as if I never left.", do=scene("van", [F("fold"), M("smooth"), P("type")], zoom=1)),
+         do=split("stateless", "fingers_explain", "He remembers nothing", "Your code is the memory.", [5, 6, 7], "whoosh",
+                  cues=to((1.4, "fingers_shrug"), (3.8, "fingers_explain"), (7.6, "fingers_fold")))),
+    beat("max", "Ah, Fingers! It's as if I never left.", do=scene("van", [F("fold"), M("baffled", cues=to((.25, "max_explain"), (1.2, "max_smooth"))), P("type")], zoom=1)),
 
     # 2. Tokens and what they cost (lesson 2)
     beat("penny", "Everything he reads, and everything he says, is counted in tokens. Pieces of words. I count them all.", chapter=C2,
-         do=scene("van", [F("fold"), M("smooth"), P("type")], "Pieces of words", "Everything in, everything out.", "tape")),
+         do=scene("van", [F("fold"), M("smooth"), P("type", cues=to((2.9, "penny_look"), (4.2, "penny_type"), (5.6, "penny_look")))], "Pieces of words", "Everything in, everything out.", "tape")),
     beat("max", "And now, the single most important part of the plan. Whatever happens in there, whatever you do, never, ever touch the",
          say="And now, the single most important part of the plan. Whatever happens in there, whatever you do, never, EVER touch the...",
          hold=1.3, do=scene("van", [F("fold"), M("smooth", cues=[cue(.8, "max_explain"), cue(7.35, wag=True)]),
@@ -109,54 +118,73 @@ beats = [
                   "max_tokens", "He hit the cap on his reply.", "stamp", freeze="max", slam=1.7)),
     beat("penny", "Claude Opus 5.5, December 2026. $4 per million tokens in. $20 per million out. Two hundred thousand in and ten thousand out is one dollar.",
          say="Clawed Opus five point five. December, twenty twenty-six. Four dollars per million tokens in. Twenty dollars per million out. Two hundred thousand in, and ten thousand out, is one dollar.",
-         do=split("cost", "penny_type", "What a call costs", "Prices as of December 2026.", [2, 8], "tape")),
-    beat("fingers", "So we've got loads of budget.", do=scene("van", [F("explain"), M("smooth"), P("type")], zoom=0)),
+         do=split("cost", "penny_type", "What a call costs", "Prices as of December 2026.", [2, 8], "tape",
+                  cues=to((7.3, "penny_look"), (9.7, "penny_type"), (11.5, "penny_look")))),
+    beat("fingers", "So we've got loads of budget.", do=scene("van", [F("fold", cues=to((.55, "fingers_shrug"))), M("smooth"), P("type")], zoom=0)),
     beat("penny", "You resend the history every turn. After ten turns the history is only 16,500 tokens. We are billed for reading 97,500.",
          say="You resend the history, every turn. After ten turns, the history is only sixteen and a half thousand tokens. We are billed for reading ninety-seven thousand, five hundred.",
-         do=split("growth", "penny_look", "The history adds up", "Every turn rereads everything before it.", [5, 6, 8], "tape")),
-    beat("fingers", "Talk less, Max.", hold=.4, do=scene("van", [F("fold"), M("baffled"), P("type")], zoom=0)),
+         do=split("growth", "penny_look", "The history adds up", "Every turn rereads everything before it.", [5, 6, 8], "tape",
+                  cues=to((3.2, "penny_type"), (7.8, "penny_look")))),
+    beat("fingers", "Talk less, Max.", hold=.4, do=scene("van", [F("shrug", cues=to((.45, "fingers_fold"))), M("smooth", cues=to((1.0, "max_baffled"))), P("type")], zoom=0)),
 
     # 3. JSON Schema (lesson 3)
     beat("max", "I need to know the weather. Bring me weather.", chapter=C3,
-         do=scene("van", [F("fold"), M("explain"), P("type")], "Bring me weather", "Vague in, vague out.", "whoosh")),
+         do=scene("van", [F("fold"), M("smooth", cues=to((.5, "max_explain"), (1.75, "max_baffled"))),
+                          P("type", cues=to((2.1, "penny_look")))], "Bring me weather", "Vague in, vague out.", "whoosh", slam=1.5)),
     beat("fingers", "Last time you asked for a vehicle, I came back with a pedal boat. We're using a form.",
-         do=scene("van", [F("explain"), M("smooth"), P("look")], zoom=0)),
+         do=scene("van", [F("fold", cues=to((1.7, "fingers_shrug"), (3.5, "fingers_explain"))), M("smooth"), P("look")], zoom=0)),
     beat("fingers", "JSON Schema. City is text, and it's required. Unit is Celsius or Fahrenheit, nothing else. Days is a whole number. And no extra fields.",
          say="Jason skeema. City is text, and it's required. Unit is Celsius or Fahrenheit, nothing else. Days is a whole number. And no extra fields.",
-         do=split("schema", "fingers_explain", "The form", "Types, required fields, allowed values.", [4, 5, 6, 8, 9], "whoosh")),
+         do=split("schema", "fingers_explain", "The form", "Types, required fields, allowed values.", [4, 5, 6, 8, 9], "whoosh",
+                  cues=to((5.5, "fingers_fold"), (6.7, "fingers_explain"), (8.6, "fingers_fold")))),
     beat("penny", "Five forms came in. Which ones pass?", hold=3,
-         do=split("pass", "penny_look", "Which ones pass?", "Take a guess.", [], "tape")),
+         do=split("pass", "penny_type", "Which ones pass?", "Take a guess.", [], "tape",
+                  cues=to((1.3, "penny_look"), (3.4, "penny_type"), (5.4, "penny_stamp")))),
     beat("penny", "The first two. That is all.",
-         do=split("pass", "penny_stamp", "Two pass", "Leaving out an optional field is fine.", [2, 3], "stamp")),
+         do=split("pass", "penny_type", "Two pass", "Leaving out an optional field is fine.", [2, 3], "stamp",
+                  cues=[cue(0, type=False), *to((.85, "penny_look"), (1.8, "penny_stamp"))])),
     beat("penny", "This one has no city. This one wants two and a half days. And this one added a country.",
-         do=split("pass", "penny_stamp", "Three rejected", "No city. Not a whole number. An extra field.", [4, 5, 6], "stamp")),
-    beat("max", "I was being thorough.", do=scene("van", [F("fold"), M("smooth"), P("look")], zoom=1)),
-    beat("penny", "Rejected.", hold=.5, do=scene("van", [F("fold"), M("baffled"), P("stamp")], zoom=2, shake=True, sfx="stamp")),
+         do=[  # one stamp per reject: the arm goes up, and comes down with the sound
+             {**split("pass", start, "Three rejected", "No city. Not a whole number. An extra field.", lines, "stamp", cues=to(*steps))[0],
+              "at": at, "sfxAt": down}
+             for at, start, lines, down, steps in (
+                 (0, "penny_stamp", [4], 1.15, [(1.15, "penny_type", "still")]),
+                 (1.35, "penny_look", [4, 5], 2.4, [(1.4, "penny_stamp"), (2.4, "penny_type", "still")]),
+                 (4.0, "penny_look", [4, 5, 6], 1.85, [(.95, "penny_stamp"), (1.85, "penny_type", "still")]))]),
+    beat("max", "I was being thorough.", do=scene("van", [F("fold"), M("smooth", cues=to((.5, "max_explain"))), P("look", cues=to((1.5, "penny_stamp")))], zoom=1)),
+    beat("penny", "Rejected.", hold=.5, do=scene("van", [F("fold"), M("baffled"), P("type", cues=[cue(0, type=False), cue(.45, "penny_look")])], zoom=2, shake=True, sfx="stamp")),
 
     # 4. Your first tool call (lesson 4)
     beat("fingers", "Real question, Max. Do I need a jacket in Lisbon today?", chapter=C4,
-         do=scene("doors", [F("radio", 230)], "The front door", "Do I need a jacket in Lisbon today?", "radio")),
-    beat("max", "I can't see outside. This van has no windows.", do=scene("van", [M("baffled", 250), P("type")], zoom=0, sfx="radio")),
+         do=scene("doors", [F("radio", 230)], "The front door", "Do I need a jacket in Lisbon today?", "radio", slam=1.7)),
+    beat("max", "I can't see outside. This van has no windows.", do=scene("van", [M("smooth", 250, cues=to((.2, "max_baffled"), (1.5, "max_explain", "wag"), (2.7, "max_baffled"))),
+                          P("type", cues=to((2.9, "penny_look")))], zoom=0, sfx="radio")),
     beat("fingers", "So I give him a tool, in the request. A name, a description that says when to use it, and the form.",
-         do=split("tool", "fingers_explain", "Offer him a tool", "A name, when to use it, and the form.", [1, 2, 3], "whoosh")),
+         do=split("tool", "fingers_fold", "Offer him a tool", "A name, when to use it, and the form.", [1, 2, 3], "whoosh",
+                  cues=to((.9, "fingers_explain"), (3.7, "fingers_shrug"), (5.2, "fingers_explain")))),
     beat("max", "Then get weather! For Lisbon! In Celsius!",
-         do=split("tooluse", "max_explain", "He asks for it", "A tool_use block, with the form filled in.", [6, 8, 9], "radio")),
+         do=split("tooluse", "max_smooth", "He asks for it", "A tool_use block, with the form filled in.", [6, 8, 9], "radio",
+                  cues=to((.3, "max_explain"), (1.45, "max_baffled"), (2.6, "max_explain", "wag")))),
     beat("fingers", "Notice what he did. Nothing. He asked. Stop reason: tool use. My code decides whether to run it, and my code runs it.",
-         do=split("tooluse", "fingers_fold", "He asked. That's all.", "Your code decides, and your code runs it.", [12])),
+         do=split("tooluse", "fingers_fold", "He asked. That's all.", "Your code decides, and your code runs it.", [12],
+                  cues=to((1.3, "fingers_shrug"), (2.7, "fingers_fold"), (4.7, "fingers_explain")))),
     beat("fingers", "Nineteen degrees. Light wind. No rain.",
-         do=scene("street", [F("explain", 260)], "19°C, light wind, no rain", "get_weather, run by Fingers.", "door")),
+         do=scene("street", [F("shrug", 260, cues=to((1.35, "fingers_explain"), (2.4, "fingers_radio")))], "19°C, light wind, no rain", "get_weather, run by Fingers.", "door", slam=1.8)),
     beat("fingers", "I send that back as a tool result, with the same ID as his request. Every request needs its result, or the API rejects the lot.",
-         do=split("result", "fingers_radio", "Send the result back", "The ID says which request it answers.", [5, 6, 7], "radio")),
+         do=split("result", "fingers_radio", "Send the result back", "The ID says which request it answers.", [5, 6, 7], "radio",
+                  cues=to((2.3, "fingers_explain"), (4.3, "fingers_fold"), (6.2, "fingers_shrug")))),
     beat("max", "Nineteen, with a light wind. A light jacket, Fingers. Preferably velvet.",
-         do=scene("van", [M("smooth", 250), P("type")], zoom=0)),
+         do=scene("van", [M("smooth", 250, cues=to((2.1, "max_explain"), (3.8, "max_smooth"))), P("type", cues=to((3.9, "penny_look")))], zoom=0)),
     beat("fingers", "That's the whole trick. The model asks, your code acts, and the result goes back in.",
-         do=panels("van", [{"who": "max_explain", "name": "He asks", "note": "tool_use"},
-                           {"who": "fingers_explain", "name": "You run it", "note": "your code decides", "art": "street"},
-                           {"who": "max_smooth", "name": "He answers", "note": "using the tool_result"}])),
+         do=panels("van", [{"who": "max_smooth", "name": "He asks", "note": "tool_use", "cues": to((1.6, "max_explain"))},
+                           {"who": "fingers_fold", "name": "You run it", "note": "your code decides", "art": "street",
+                            "cues": to((2.5, "fingers_explain"))},
+                           {"who": "max_baffled", "name": "He answers", "note": "using the tool_result", "cues": to((3.5, "max_smooth"))}])),
     beat("penny", "We have been here four hours. We have checked the weather.", hold=.7,
-         do=scene("van", [F("fold"), M("smooth"), P("look")], zoom=2)),
+         do=scene("van", [F("fold"), M("smooth"), P("type", cues=to((.35, "penny_look"), (3.4, "penny_type")))], zoom=2)),
     beat("fingers", "Next time, we let him ask for more than one thing. The lessons are at dunderquest dot com slash learn slash A I.",
-         do=act("outro", "van", chars=[F("explain", 88), M("smooth", 448)], heading="The Walkthrough", detail="The agent loop: one errand becomes many.", sfx="sting")),
+         do=act("outro", "van", chars=[F("fold", 88, cues=to((.6, "fingers_explain"), (8.9, "fingers_shrug"))),
+                                       M("smooth", 448, cues=to((7.5, "max_explain"), (8.8, "max_baffled")))], heading="The Walkthrough", detail="The agent loop: one errand becomes many.", sfx="sting")),
     beat("max", "Excellent. And who are you?"),
 ]
 
