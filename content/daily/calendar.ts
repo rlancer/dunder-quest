@@ -28,3 +28,14 @@ export function dateLabel(day: number): string {
 }
 
 export const reviewPath = (day: number) => `/daily/${isoDay(day)}/`;
+
+/** The number players see: the first review is #1. */
+export const reviewNumber = (day: number) => day + 1;
+
+/** When the review after `now`'s opens: midnight Eastern, at whichever offset is in force then. */
+export function nextRelease(now: Date): Date {
+  const next = releaseDay(now) + 1;
+  const utcMidnight = launch + next * msPerDay;
+  const edt = new Date(utcMidnight + 4 * 3600000);
+  return releaseDay(edt) === next ? edt : new Date(utcMidnight + 5 * 3600000);
+}

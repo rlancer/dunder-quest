@@ -77,8 +77,8 @@ export function buildSearchIndex(posts: Post[], bank: Record<string, { topic: st
 
   entries.push({
     kind: "quiz", title: "Daily code review", url: "/daily/",
-    sub: "Review an AI suggestion, predict which test fails and check the fix.",
-    meta: "Quiz · 2 minutes", accent: "#3de092",
+    sub: "Does this AI’s code work? Find its mistake, if there is one, in three quick questions.",
+    meta: "Quiz · 3 questions a day", accent: "#3de092",
     terms: "daily quiz lesson AI code review practice debugging testing Python JavaScript SQL",
   });
 

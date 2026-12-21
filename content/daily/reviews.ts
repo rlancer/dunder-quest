@@ -1,8 +1,15 @@
-// The third value is what a failing test actually returns. The test suite
-// runs the suggestions and fixes against all three examples, including SQL
+// Each review is three questions:
+//   1. Check: which of the three examples (`tests`) does the code get wrong, if any?
+//   2. Choose: which version gets all three right? The right one is `fix`, or
+//      `rewrite` when the suggestion was already correct; `wrong` has the others.
+//   3. Predict: what does the right version return for one more input?
+// A test's third value is what the suggestion really returns when it fails.
+// daily.test.ts runs every version against every input here, including SQL
 // fixtures (the rows of a VALUES clause for the named table).
-type Result = string | number | boolean | null | number[];
+export type Result = string | number | boolean | null | (string | number | boolean)[];
 type Example = [input: string, expected: Result, actual?: Result];
+/** A version that doesn't work, the first test it fails and what it returns there. */
+type Wrong = [code: string, test: number, actual: Result];
 export type Review = {
   id: string;
   title: string;
@@ -10,8 +17,10 @@ export type Review = {
   code: string;
   tests: [Example, Example, Example];
   why: string;
-  fix?: string;
-} & ({ topic: "python" | "javascript" } | { topic: "sql"; table: string });
+  wrong: [Wrong, Wrong];
+  next: { input: string; answer: Result; decoys: [Result, Result]; why: string };
+} & ({ fix: string; rewrite?: never } | { rewrite: string; fix?: never })
+  & ({ topic: "python" | "javascript" } | { topic: "sql"; table: string });
 
 export const reviews: Review[] = [
   {
@@ -21,6 +30,12 @@ export const reviews: Review[] = [
     tests: [["retries({})", 3], ["retries({limit: 0})", 0, 3], ["retries({limit: 5})", 5]],
     why: "Zero is falsy, so || silently turns retries back on. When a default matters, test a valid value that looks empty. The ?? operator falls back only for null or undefined.",
     fix: "function retries(config) {\n  return config.limit ?? 3;\n}",
+    wrong: [
+      ["function retries(config) {\n  return config.limit > 0 ? config.limit : 3;\n}", 1, 3],
+      ["function retries(config) {\n  return Math.min(config.limit ?? 3, 3);\n}", 2, 3],
+    ],
+    next: { input: "retries({limit: false})", answer: false, decoys: [3, 0],
+      why: "?? falls back only for null and undefined, so false passes straight through. If a setting must be a number, check its type where it’s read." },
   },
   {
     id: "checks", topic: "python", title: "Gate a release",
@@ -29,6 +44,12 @@ export const reviews: Review[] = [
     tests: [["ready([])", false, true], ["ready([True])", true], ["ready([True, False])", false]],
     why: "all looks for a failing item. With no checks it finds none and returns True. Test what happens when discovery returns an empty list.",
     fix: "def ready(checks):\n    return bool(checks) and all(checks)",
+    wrong: [
+      ["def ready(checks):\n    return any(checks)", 2, true],
+      ["def ready(checks):\n    return all(checks) is True", 0, true],
+    ],
+    next: { input: "ready([True, None])", answer: false, decoys: [true, null],
+      why: "None is falsy, so a check that never reported counts as a failure. all always returns a bool, never the item that stopped it." },
   },
   {
     id: "conversion", topic: "sql", table: "visits(bought)", title: "Report conversion",
@@ -37,6 +58,12 @@ export const reviews: Review[] = [
     tests: [["(1), (1)", 1], ["(0)", 0], ["(1), (0)", 0.5, 0]],
     why: "SQLite divides two integers with integer arithmetic. An all-or-nothing sample hides the truncation. AVG of a 0/1 column gives the fraction directly.",
     fix: "SELECT AVG(bought) FROM visits;",
+    wrong: [
+      ["SELECT SUM(bought) / COUNT(bought) FROM visits;", 2, 0],
+      ["SELECT CAST(SUM(bought) / COUNT(*) AS REAL)\nFROM visits;", 2, 0],
+    ],
+    next: { input: "(1), (NULL)", answer: 1, decoys: [0.5, null],
+      why: "AVG leaves NULL out of the sum and out of the count, so the unknown visit disappears from the denominator. If it should count as no purchase, say so with COALESCE." },
   },
   {
     id: "merge", topic: "javascript", title: "Apply workspace settings",
@@ -45,6 +72,12 @@ export const reviews: Review[] = [
     tests: [["size({size: 50})", 50, 20], ["size({})", 20], ["size({size: 20})", 20]],
     why: "Later properties win when object keys collide. A test that sets the default value explicitly will pass in either order. Choose a distinct override.",
     fix: "function size(workspace) {\n  return {size: 20, ...workspace}.size;\n}",
+    wrong: [
+      ["function size(workspace) {\n  return Object.assign({}, workspace, {size: 20}).size;\n}", 0, 20],
+      ["function size(workspace) {\n  return {size: 20, workspace}.size;\n}", 0, 20],
+    ],
+    next: { input: "size({size: null})", answer: null, decoys: [20, 0],
+      why: "Spread copies every own property, even one set to null or undefined. The key is present, so it replaces the default." },
   },
   {
     id: "workers", topic: "python", title: "Keep worker queues separate",
@@ -53,6 +86,12 @@ export const reviews: Review[] = [
     tests: [["lengths(1)", [1]], ["lengths(2)", [1, 0], [1, 1]], ["lengths(3)[0]", 1]],
     why: "Multiplying a list copies references. Every slot points to the same queue. After writing to one slot, check a different slot to detect shared state.",
     fix: "def lengths(n):\n    queues = [[] for _ in range(n)]\n    queues[0].append(7)\n    return [len(q) for q in queues]",
+    wrong: [
+      ["def lengths(n):\n    queues = list([[]] * n)\n    queues[0].append(7)\n    return [len(q) for q in queues]", 1, [1, 1]],
+      ["def lengths(n):\n    queues = [[]] * n\n    queues[0] += [7]\n    return [len(q) for q in queues]", 1, [1, 1]],
+    ],
+    next: { input: "sum(lengths(5))", answer: 1, decoys: [5, 7],
+      why: "One job went in, so the lengths add up to one. Shared queues would report five. Checking that a total is conserved is a cheap way to catch aliasing." },
   },
   {
     id: "buyers", topic: "sql", table: "sales(buyer)", title: "Count returning customers once",
@@ -60,6 +99,13 @@ export const reviews: Review[] = [
     code: "SELECT COUNT(DISTINCT buyer) FROM sales;",
     tests: [["(1), (1), (2)", 2], ["(NULL), (NULL)", 0], ["(0), (NULL), (0)", 1]],
     why: "DISTINCT collapses repeated IDs and COUNT ignores NULL. The ID zero still counts. If guest visits should count individually later, add a separate count for those rows.",
+    rewrite: "SELECT COUNT(*) FROM (\n  SELECT DISTINCT buyer FROM sales\n  WHERE buyer IS NOT NULL);",
+    wrong: [
+      ["SELECT COUNT(*) FROM (\n  SELECT DISTINCT buyer FROM sales);", 1, 1],
+      ["SELECT COUNT(buyer) FROM sales;", 0, 3],
+    ],
+    next: { input: "(1), ('1')", answer: 2, decoys: [1, 0],
+      why: "SQLite treats the integer 1 and the text '1' as different values here, so one customer counts twice. A declared column type can convert them on the way in." },
   },
   {
     id: "parse", topic: "javascript", title: "Import decimal IDs",
@@ -68,6 +114,12 @@ export const reviews: Review[] = [
     tests: [['ids(["42"])', [42]], ["ids([])", []], ['ids(["3", "4", "10"])[2]', 10, 2]],
     why: "map passes the index as the second argument, which parseInt reads as the radix. At index 2 it parses 10 in binary. Check callback signatures before passing a function by name.",
     fix: "function ids(lines) {\n  return lines.map(line => parseInt(line, 10));\n}",
+    wrong: [
+      ["function ids(lines) {\n  return lines.map(parseInt, 10);\n}", 2, 2],
+      ["function ids(lines) {\n  return lines.map((line, i) => parseInt(line, i || 10));\n}", 2, 2],
+    ],
+    next: { input: 'ids(["1e3"])', answer: [1], decoys: [[1000], [13]],
+      why: "parseInt reads digits until the first character that isn’t one, then quietly ignores the rest. Number(\"1e3\") would give 1000. Validate input before parsing it." },
   },
   {
     id: "tail", topic: "python", title: "Limit the log preview",
@@ -76,6 +128,12 @@ export const reviews: Review[] = [
     tests: [["tail([1, 2], 1)", [2]], ["tail([7], 3)", [7]], ["tail([5, 6], 0)", [], [5, 6]]],
     why: "Negative zero is still zero. A slice starting at zero includes the entire list. Always check a zero limit when reviewing a slice from the end.",
     fix: "def tail(ids, n):\n    return ids[-n:] if n else []",
+    wrong: [
+      ["def tail(ids, n):\n    return ids[-n:] or []", 2, [5, 6]],
+      ["def tail(ids, n):\n    return ids[:n]", 0, [1]],
+    ],
+    next: { input: "tail([1, 2, 3], 5)", answer: [1, 2, 3], decoys: [[2, 3], []],
+      why: "A slice that starts before the list is clamped to its beginning. Computing the start as len(ids) - n looks equivalent but gives -2 here, which returns only [2, 3]." },
   },
   {
     id: "pending", topic: "sql", table: "jobs(id, finished)", title: "Count the backlog",
@@ -84,6 +142,12 @@ export const reviews: Review[] = [
     tests: [["(1, NULL), (2, 42)", 1, 0], ["(1, 20)", 0], ["(1, 0), (2, 10)", 0]],
     why: "The filter selects pending jobs, then COUNT(finished) skips every one because that column is NULL. COUNT(*) counts rows regardless of missing fields.",
     fix: "SELECT COUNT(*) FROM jobs\nWHERE finished IS NULL;",
+    wrong: [
+      ["SELECT COUNT(*) FROM jobs\nWHERE finished = NULL;", 0, 0],
+      ["SELECT COUNT(*) FROM jobs\nWHERE COALESCE(finished, 0) = 0;", 2, 1],
+    ],
+    next: { input: "(1, ''), (2, NULL)", answer: 1, decoys: [2, 0],
+      why: "In SQLite an empty string is a value, not NULL. An import that writes '' for a missing time would hide that job from the backlog." },
   },
   {
     id: "labels", topic: "javascript", title: "Deduplicate labels",
@@ -91,6 +155,13 @@ export const reviews: Review[] = [
     code: "function labels(ids) {\n  return [...new Set(ids)];\n}",
     tests: [["labels([9, 2, 9])", [9, 2]], ["labels([])", []], ["labels([0, 0, 1])", [0, 1]]],
     why: "Set iterates in insertion order. Adding 9 a second time leaves it in its original position. If IDs become objects, test two distinct objects with the same fields since Set compares objects by identity.",
+    rewrite: "function labels(ids) {\n  return ids.filter((id, i) => ids.indexOf(id) === i);\n}",
+    wrong: [
+      ["function labels(ids) {\n  return ids.filter((id, i) => ids.lastIndexOf(id) === i);\n}", 0, [2, 9]],
+      ["function labels(ids) {\n  return ids.filter((id, i) => id !== ids[i - 1]);\n}", 0, [9, 2, 9]],
+    ],
+    next: { input: 'labels([1, "1"])', answer: [1, "1"], decoys: [[1], ["1"]],
+      why: "Neither Set nor indexOf converts types, so the number and the string are two labels. Normalize IDs to one type before removing duplicates." },
   },
   {
     id: "batches", topic: "python", title: "Schedule the last batch",
@@ -99,6 +170,12 @@ export const reviews: Review[] = [
     tests: [["requests(1)", 1], ["requests(200)", 2, 3], ["requests(201)", 3]],
     why: "A full last batch leaves no remainder. Adding one unconditionally schedules an empty request. Check exact multiples and the values on either side when reviewing pagination.",
     fix: "def requests(n):\n    return (n + 99) // 100",
+    wrong: [
+      ["def requests(n):\n    return round(n / 100)", 0, 0],
+      ["def requests(n):\n    return max(1, n // 100)", 2, 2],
+    ],
+    next: { input: "requests(0)", answer: 0, decoys: [1, 99],
+      why: "Nothing to send means no request: 99 // 100 is 0. The AI’s code would have sent an empty one." },
   },
   {
     id: "pairs", topic: "sql", table: "logs(id, host)", title: "Count duplicate pairs",
@@ -107,6 +184,12 @@ export const reviews: Review[] = [
     tests: [["(1, 'a'), (2, 'a')", 1, 2], ["(1, 'a')", 0], ["(1, 'a'), (2, 'b')", 0]],
     why: "A self-join produces both (1, 2) and (2, 1). Requiring the first ID to be smaller picks exactly one ordering and also excludes self-pairs.",
     fix: "SELECT COUNT(*) FROM logs a JOIN logs b\nON a.host = b.host AND a.id < b.id;",
+    wrong: [
+      ["SELECT COUNT(*) FROM logs a JOIN logs b\nON a.host = b.host AND a.id <= b.id;", 0, 3],
+      ["SELECT COUNT(*) / 2 FROM logs a JOIN logs b\nON a.host = b.host;", 0, 2],
+    ],
+    next: { input: "(1, 'a'), (2, 'a'), (3, 'a')", answer: 3, decoys: [2, 6],
+      why: "Three logs make three pairs: n(n − 1) / 2. That grows fast. A host with 1,000 logs makes 499,500 pairs, so watch the size of a self-join." },
   },
   {
     id: "unicode", topic: "javascript", title: "Measure a display name",
@@ -115,6 +198,12 @@ export const reviews: Review[] = [
     tests: [['size("Zoë")', 3], ['size("A🚀")', 2, 3], ['size("")', 0]],
     why: "JavaScript length counts UTF-16 code units. The rocket takes two units but one code point. String iteration counts code points. A visible symbol can still contain several code points.",
     fix: "function size(name) {\n  return [...name].length;\n}",
+    wrong: [
+      ["function size(name) {\n  return name.split(\"\").length;\n}", 1, 3],
+      ["function size(name) {\n  return new TextEncoder().encode(name).length;\n}", 0, 4],
+    ],
+    next: { input: 'size("👍🏽")', answer: 2, decoys: [1, 4],
+      why: "It looks like one symbol but it’s two code points: a thumbs up and a skin tone. To count what a person sees, use Intl.Segmenter." },
   },
   {
     id: "routing", topic: "python", title: "Resolve a route",
@@ -122,6 +211,13 @@ export const reviews: Review[] = [
     code: 'def route(routes, key):\n    return routes.get(key, -1)',
     tests: [['route({"a": 0}, "a")', 0], ['route({}, "b")', -1], ['route({"x": 2}, "x")', 2]],
     why: "dict.get uses its fallback only for an absent key. A stored zero survives. When reviewing a lookup, distinguish a missing key from a present key with a falsy value.",
+    rewrite: "def route(routes, key):\n    return routes[key] if key in routes else -1",
+    wrong: [
+      ["def route(routes, key):\n    return routes.get(key) or -1", 0, -1],
+      ["def route(routes, key):\n    return max(routes.get(key, -1), 1)", 0, 1],
+    ],
+    next: { input: 'route({"a": None}, "a")', answer: null, decoys: [-1, 0],
+      why: "The key is present, so there’s no fallback, even though its value is None. A missing key and an empty value are different states." },
   },
   {
     id: "refunds", topic: "sql", table: "refunds(cents)", title: "Total the refunds",
@@ -130,6 +226,12 @@ export const reviews: Review[] = [
     tests: [["(40), (20)", 60], ["(40), (40)", 80, 40], ["(0), (90)", 90]],
     why: "DISTINCT applies to the amount. Two different refunds can have the same price. If the feed can repeat a transaction, deduplicate by transaction ID before summing.",
     fix: "SELECT SUM(cents) FROM refunds;",
+    wrong: [
+      ["SELECT SUM(cents) FROM (\n  SELECT cents FROM refunds UNION SELECT 0);", 1, 40],
+      ["SELECT MAX(cents) * COUNT(*) FROM refunds;", 0, 80],
+    ],
+    next: { input: "(50), (NULL)", answer: 50, decoys: [null, 0],
+      why: "SUM skips NULL. Adding the values yourself wouldn’t: 50 + NULL is NULL." },
   },
   {
     id: "latency", topic: "javascript", title: "Find the slowest request",
@@ -138,6 +240,12 @@ export const reviews: Review[] = [
     tests: [["slowest([9, 100])", 100, 9], ["slowest([15, 21])", 21], ["slowest([0])", 0]],
     why: "Default sort compares strings, so 9 comes after 100. Include values with different digit counts. A single pass also avoids sorting or changing the caller’s array.",
     fix: "function slowest(ms) {\n  return ms.reduce((a, b) => Math.max(a, b));\n}",
+    wrong: [
+      ["function slowest(ms) {\n  return ms.toSorted().at(-1);\n}", 0, 9],
+      ["function slowest(ms) {\n  return ms.sort((a, b) => b - a).at(-1);\n}", 0, 9],
+    ],
+    next: { input: "slowest([-5, -20])", answer: -5, decoys: [0, -20],
+      why: "Without a starting value, reduce begins with the first item. Starting from 0 would return 0 here, a reading that isn’t in the list. Clock skew really can make a duration negative." },
   },
   {
     id: "callbacks", topic: "python", title: "Build deferred jobs",
@@ -146,6 +254,12 @@ export const reviews: Review[] = [
     tests: [["run([])", []], ["run([5, 5])", [5, 5]], ["run([1, 2])", [1, 2], [2, 2]]],
     why: "Each callback looks up the same loop variable when it runs. Repeated IDs hide the problem. Binding the current ID as a default argument captures it when the callback is built.",
     fix: "def run(ids):\n    jobs = [lambda i=i: i for i in ids]\n    return [job() for job in jobs]",
+    wrong: [
+      ["def run(ids):\n    jobs = []\n    for i in ids:\n        jobs.append(lambda: i)\n    return [job() for job in jobs]", 2, [2, 2]],
+      ["def run(ids):\n    jobs = [lambda: i for i in list(ids)]\n    return [job() for job in jobs]", 2, [2, 2]],
+    ],
+    next: { input: "run(range(3))", answer: [0, 1, 2], decoys: [[2, 2, 2], [3, 3, 3]],
+      why: "Each callback keeps its own ID. The AI’s code would return [2, 2, 2], because range(3) ends at 2 and every callback would read that last value." },
   },
   {
     id: "priority", topic: "sql", table: "tickets(team, urgent, overdue)", title: "Scope the on-call queue",
@@ -154,6 +268,12 @@ export const reviews: Review[] = [
     tests: [["(2, 0, 1)", 0, 1], ["(1, 1, 0)", 1], ["(2, 1, 0), (1, 0, 1)", 1]],
     why: "AND binds more tightly than OR. Any overdue ticket slips through the last condition. Test an out-of-scope row against each branch of an OR.",
     fix: "SELECT COUNT(*) FROM tickets\nWHERE team = 1 AND (urgent = 1 OR overdue = 1);",
+    wrong: [
+      ["SELECT COUNT(*) FROM tickets\nWHERE (team = 1 AND urgent = 1) OR overdue = 1;", 0, 1],
+      ["SELECT COUNT(*) FROM tickets\nWHERE team = 1 AND urgent = 1 AND overdue = 1;", 1, 0],
+    ],
+    next: { input: "(1, 1, 1)", answer: 1, decoys: [2, 0],
+      why: "WHERE keeps or drops each row once, however many conditions it meets. Adding an urgent count to an overdue count would have counted this ticket twice." },
   },
   {
     id: "patch", topic: "javascript", title: "Preview a settings change",
@@ -162,6 +282,12 @@ export const reviews: Review[] = [
     tests: [["saved(500, 500)", 500], ["saved(200, 500)", 200, 500], ["saved(100)", 100]],
     why: "Object spread copies only the outer object. The HTTP settings still belong to both versions. Use different old and new values to expose unintended mutation.",
     fix: "function saved(ms, next) {\n  const config = {http: {timeout: ms}};\n  const preview = {...config, http: {...config.http}};\n  if (next != null) preview.http.timeout = next;\n  return config.http.timeout;\n}",
+    wrong: [
+      ["function saved(ms, next) {\n  const config = {http: {timeout: ms}};\n  const preview = Object.assign({}, config);\n  if (next != null) preview.http.timeout = next;\n  return config.http.timeout;\n}", 1, 500],
+      ["function saved(ms, next) {\n  const config = Object.freeze({http: {timeout: ms}});\n  const preview = {...config};\n  if (next != null) preview.http.timeout = next;\n  return config.http.timeout;\n}", 1, 500],
+    ],
+    next: { input: "saved(200, 0)", answer: 200, decoys: [0, null],
+      why: "Zero isn’t null, so the preview really does change to 0. The saved config has its own http object and stays at 200." },
   },
   {
     id: "uploads", topic: "python", title: "Clean up upload names",
@@ -170,6 +296,12 @@ export const reviews: Review[] = [
     tests: [['clean("tmp_report")', "report"], ['clean("draft")', "draft"], ['clean("tmp_map")', "map", "ap"]],
     why: "lstrip takes a set of characters. It keeps eating t, m, p and _ until it hits something else. Try a name that starts with one of those letters after the prefix.",
     fix: 'def clean(name):\n    return name.removeprefix("tmp_")',
+    wrong: [
+      ["def clean(name):\n    return name.strip(\"tmp_\")", 0, "repor"],
+      ["def clean(name):\n    return name[4:]", 1, "t"],
+    ],
+    next: { input: 'clean("tmp_a_tmp_b")', answer: "a_tmp_b", decoys: ["a_b", "b"],
+      why: "removeprefix takes one copy off the front and stops. name.replace(\"tmp_\", \"\") also gets all three examples right, but it would return a_b here." },
   },
   {
     id: "gaps", topic: "sql", table: "samples(value)", title: "Average known readings",
@@ -178,6 +310,12 @@ export const reviews: Review[] = [
     tests: [["(0), (2)", 1], ["(4), (4)", 4], ["(8), (NULL)", 8, 4]],
     why: "Replacing a missing sample with zero increases the denominator. AVG already skips NULL. Test a gap alongside a nonzero reading so the difference is visible.",
     fix: "SELECT AVG(value) FROM samples;",
+    wrong: [
+      ["SELECT SUM(value) / COUNT(*) FROM samples;", 2, 4],
+      ["SELECT AVG(NULLIF(value, 0)) FROM samples;", 0, 2],
+    ],
+    next: { input: "(NULL), (NULL)", answer: null, decoys: [0, 2],
+      why: "With no known values there’s no mean, so AVG returns NULL. Whatever reads this has to handle it, rather than show a sensor reading of zero." },
   },
   {
     id: "balance", topic: "javascript", title: "Reconcile an account",
@@ -185,6 +323,13 @@ export const reviews: Review[] = [
     code: "function net(cents) {\n  return cents.reduce((sum, n) => sum + n, 0);\n}",
     tests: [["net([])", 0], ["net([-25, 25])", 0], ["net([-1])", -1]],
     why: "The initial zero gives reduce an answer even for an empty list. Remove that argument and an account with no transactions would throw a TypeError.",
+    rewrite: "function net(cents) {\n  let sum = 0;\n  for (const n of cents) sum += n;\n  return sum;\n}",
+    wrong: [
+      ["function net(cents) {\n  let sum = 0;\n  for (const n in cents) sum += n;\n  return sum;\n}", 1, "001"],
+      ["function net(cents) {\n  return cents.reduce((sum, n) => sum + Math.abs(n), 0);\n}", 1, 50],
+    ],
+    next: { input: 'net([10, "5"])', answer: "105", decoys: [15, 10],
+      why: "One string turns + into joining: 10 + \"5\" is \"105\". Convert amounts to numbers where they arrive, before any arithmetic." },
   },
   {
     id: "mismatch", topic: "python", title: "Verify replica contents",
@@ -193,6 +338,12 @@ export const reviews: Review[] = [
     tests: [["match([1], [1, 2])", false, true], ["match([3], [4])", false], ["match([], [])", true]],
     why: "zip stops as soon as either input ends. A replica that is missing the last record can still pass. Direct list equality checks both length and order.",
     fix: "def match(a, b):\n    return a == b",
+    wrong: [
+      ["def match(a, b):\n    return len(a) == len(b)", 1, true],
+      ["def match(a, b):\n    return all(x in b for x in a)", 0, true],
+    ],
+    next: { input: "[match([1, 2], [2, 1]), match([1], [1.0])]", answer: [false, true], decoys: [[true, true], [false, false]],
+      why: "List equality compares in order, so swapped IDs don’t match. It compares items with ==, and in Python 1 == 1.0 is True." },
   },
   {
     id: "latest", topic: "sql", table: "builds(id, done)", title: "Pick the latest build",
@@ -201,6 +352,12 @@ export const reviews: Review[] = [
     tests: [["(7, 90), (8, 80)", 7, 8], ["(4, 20)", 4], ["(1, 5), (2, 7)", 2]],
     why: "A larger ID can belong to a faster build that finished earlier. Sort by the event the requirement names. Test two rows where creation order and finish order disagree.",
     fix: "SELECT id FROM builds ORDER BY done DESC LIMIT 1;",
+    wrong: [
+      ["SELECT id FROM builds ORDER BY done LIMIT 1;", 0, 8],
+      ["SELECT MAX(done) FROM builds;", 0, 90],
+    ],
+    next: { input: "(3, 50), (9, NULL)", answer: 3, decoys: [9, null],
+      why: "SQLite sorts NULL below every number, so in descending order the unfinished build comes last. PostgreSQL puts NULLs first in DESC and would pick 9. Filter them out if the query has to travel." },
   },
   {
     id: "flags", topic: "javascript", title: "Read a feature flag",
@@ -209,6 +366,12 @@ export const reviews: Review[] = [
     tests: [["enabled()", false], ['enabled("true")', true], ['enabled("false")', false, true]],
     why: "Both strings are nonempty, so both are truthy. At configuration boundaries, test the actual text the process receives.",
     fix: 'function enabled(value) {\n  return value === "true";\n}',
+    wrong: [
+      ["function enabled(value) {\n  return !!value;\n}", 2, true],
+      ["function enabled(value) {\n  return value !== \"false\";\n}", 0, true],
+    ],
+    next: { input: '[enabled("TRUE"), enabled(true)]', answer: [false, false], decoys: [[false, true], [true, true]],
+      why: "=== matches one exact string. A different case is off, and so is a real boolean, since it isn’t a string. Safe by default, but worth documenting." },
   },
   {
     id: "iterator", topic: "python", title: "Sum a stream of events",
@@ -217,6 +380,12 @@ export const reviews: Review[] = [
     tests: [["total(iter([]))", 0], ["total(iter([2, 3]))", 5, 3], ["total(iter([-5, 3]))", 3]],
     why: "any consumes values up to and including the first truthy item. Losing a negative value goes unnoticed here, but losing a positive one changes the sum. sum already handles an empty stream.",
     fix: "def total(events):\n    return sum(x for x in events if x > 0)",
+    wrong: [
+      ["def total(events):\n    if next(events, None):\n        return sum(x for x in events if x > 0)\n    return 0", 1, 3],
+      ["def total(events):\n    return sum(events)", 2, -2],
+    ],
+    next: { input: "total(iter([0, 4, -1, 6]))", answer: 10, decoys: [6, 9],
+      why: "4 + 6 is 10. The AI’s code would return 6: any skips the 0, stops at the 4, and both are gone by the time sum starts." },
   },
   {
     id: "window", topic: "sql", table: "events(tick)", title: "Split the event stream",
@@ -224,6 +393,13 @@ export const reviews: Review[] = [
     code: "SELECT COUNT(*) FROM events\nWHERE tick >= 10 AND tick < 20;",
     tests: [["(10), (19), (20)", 2], ["(20), (21)", 0], ["(9), (10), (10)", 2]],
     why: "The lower bound includes tick 10 and the upper bound leaves tick 20 to the next worker. Test both edges when two workers divide a range. BETWEEN would include both endpoints.",
+    rewrite: "SELECT COUNT(*) FROM events\nWHERE NOT (tick < 10 OR tick >= 20);",
+    wrong: [
+      ["SELECT COUNT(*) FROM events\nWHERE tick BETWEEN 10 AND 20;", 0, 3],
+      ["SELECT COUNT(*) FROM events\nWHERE NOT (tick < 10 AND tick >= 20);", 0, 3],
+    ],
+    next: { input: "(9.5), (10), (19.5)", answer: 2, decoys: [1, 3],
+      why: "A half-open range leaves no gap, so 19.5 belongs to this worker. BETWEEN 10 AND 19 gets the same three examples right and would lose it." },
   },
   {
     id: "versions", topic: "javascript", title: "Find a release tag",
@@ -231,6 +407,13 @@ export const reviews: Review[] = [
     code: "function has(tags, tag) {\n  return tags.indexOf(tag) >= 0;\n}",
     tests: [['has(["v1"], "v1")', true], ['has([], "v1")', false], ['has(["v10", "v1"], "v1")', true]],
     why: "The first position is zero and a miss is −1. The explicit comparison handles both. A truthiness check on the index would reverse those two results.",
+    rewrite: "function has(tags, tag) {\n  return tags.includes(tag);\n}",
+    wrong: [
+      ["function has(tags, tag) {\n  return Boolean(tags.indexOf(tag));\n}", 0, false],
+      ["function has(tags, tag) {\n  return tags.indexOf(tag) > 0;\n}", 0, false],
+    ],
+    next: { input: '[has(["v10"], "v1"), has(["v1"], "V1")]', answer: [false, false], decoys: [[true, false], [true, true]],
+      why: "On an array, indexOf and includes compare whole items exactly. On a string they look for a piece of it, so \"v10\".includes(\"v1\") is true. Check which one you have." },
   },
   {
     id: "csv", topic: "python", title: "Read the last field",
@@ -239,6 +422,12 @@ export const reviews: Review[] = [
     tests: [['last("a b")', "b"], ['last("a  c")', "c"], ['last("a ")', "", "a"]],
     why: "Without a separator, split collapses whitespace and drops trailing empty fields. Specify a literal space when a trailing separator represents data.",
     fix: 'def last(line):\n    return line.split(" ")[-1]',
+    wrong: [
+      ["def last(line):\n    return line.split(None)[-1]", 2, "a"],
+      ["def last(line):\n    return line.strip().split(\" \")[-1]", 2, "a"],
+    ],
+    next: { input: 'last("")', answer: "", decoys: [null, " "],
+      why: "Splitting an empty string on a space gives one empty field. The AI’s split() gives no fields at all, so [-1] would raise an IndexError on a blank line." },
   },
   {
     id: "patterns", topic: "sql", table: "files(name)", title: "Find draft exports",
@@ -247,5 +436,11 @@ export const reviews: Review[] = [
     tests: [["('tmp_x')", 1], ["('tmp2'), ('tmp_a')", 1, 2], ["('tmp')", 0]],
     why: "In LIKE, an underscore matches any one character. Mark it as literal with an escape character and test a similar name with a digit in its place.",
     fix: "SELECT COUNT(*) FROM files\nWHERE name LIKE 'tmp!_%' ESCAPE '!';",
+    wrong: [
+      ["SELECT COUNT(*) FROM files\nWHERE name LIKE 'tmp\\_%';", 0, 0],
+      ["SELECT COUNT(*) FROM files\nWHERE name LIKE 'tmp[_]%';", 0, 0],
+    ],
+    next: { input: "('TMP_x'), ('tmp_')", answer: 2, decoys: [1, 0],
+      why: "SQLite’s LIKE ignores case for ASCII letters, and % also matches nothing at all. The brief promised lowercase names. If that could change, GLOB 'tmp_*' is case-sensitive." },
   },
 ];

@@ -1211,7 +1211,7 @@ a.short-player::before { content: ""; position: absolute; inset: 0; background: 
 }
 .quiz .kicker a { color: inherit; text-decoration: none; }
 .daily-invite { margin: 14px 0; color: var(--ink-2); }
-.daily-invite a, .daily-result a { color: var(--emerald); font-weight: 700; }
+.daily-invite a, .daily-end a:not(.dq-share-btn) { color: var(--emerald); font-weight: 700; }
 .daily { padding-top: 32px; }
 .daily h1 { font-size: clamp(2rem, 5vw, 3rem); }
 .daily .lede { margin-bottom: 14px; }
@@ -1226,15 +1226,64 @@ a.short-player::before { content: ""; position: absolute; inset: 0; background: 
 .daily .quiz-q { --accent: var(--cobalt); }
 .daily .quiz-n, .daily-expected { color: var(--cobalt); }
 .daily h3 { margin-bottom: 4px; font-size: 1.15rem; }
-.daily-hint { color: var(--ink-2); margin: 0 0 10px; font-size: 0.93rem; }
-.daily .quiz-text { font: 0.94rem/1.45 var(--mono); min-width: 0; }
+.daily h4 { margin: 0 0 4px; font-size: 1.05rem; }
+.daily-track { list-style: none; display: flex; gap: 8px; margin: 0 0 20px; padding: 0; }
+.daily-track li {
+  flex: 1; border-top: 5px solid var(--rule-strong); padding-top: 6px;
+  font: 600 0.76rem var(--mono); color: var(--ink-3);
+}
+.daily-track [aria-current] { border-color: var(--cobalt); color: var(--ink); }
+.daily-track .daily-hit { border-color: var(--emerald); color: var(--emerald); }
+.daily-track .daily-miss { border-color: var(--amber); color: var(--amber); }
+.daily-track .daily-hit span::after { content: " ✓"; }
+.daily-track .daily-miss span::after { content: " ✗"; }
+.daily-step + .daily-step { border-top: 1px solid var(--rule-strong); margin-top: 24px; padding-top: 22px; }
+.daily-tag { display: block; color: var(--cobalt); font: 600 0.76rem var(--mono); margin-bottom: 4px; }
+.daily-label { margin: 0 0 4px; font: 600 0.76rem var(--mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; }
+.daily-call i { font: 0.94rem var(--body); color: var(--ink-2); }
+.daily-hint { color: var(--ink-2); margin: 0 0 10px; font-size: 0.93rem; overflow-wrap: anywhere; }
+.daily .daily-call { font: 0.94rem/1.45 var(--mono); min-width: 0; }
 .daily .quiz-choice { padding: 9px 12px; gap: 10px; }
 .daily .quiz-choice:disabled { opacity: 0.8; }
 .daily .quiz-choice:is(.quiz-right, .quiz-wrong) { opacity: 1; }
-.daily-result { --accent: var(--emerald); margin-top: 20px; scroll-margin-top: 90px; }
-.daily-result h3 { color: var(--amber); }
-.daily-result p { margin: 8px 0 16px; }
-.daily-result p:last-child { margin-bottom: 0; }
+.daily-patch { flex: 1; min-width: 0; margin: 0; font: 0.86rem/1.55 var(--mono); }
+.daily-line { display: block; padding: 0 8px 0 calc(8px + 5ch); text-indent: -5ch; border-left: 3px solid transparent; }
+.daily .quiz-q pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.daily-new { border-left-color: var(--cobalt); background: var(--cobalt-soft); }
+.daily-plain { white-space: pre-wrap; }
+.daily .daily-note { margin: 5px 0 6px 14px; color: var(--ink-2); font-size: 0.93rem; }
+.daily-reveal {
+  border-left: 3.5px solid var(--emerald); padding: 4px 0 4px 16px; margin-top: 16px; scroll-margin-top: 90px;
+}
+.daily-reveal:focus { outline: none; }
+.daily-reveal h4 { color: var(--emerald); }
+.daily-reveal.daily-missed { border-color: var(--amber); }
+.daily-reveal.daily-missed h4 { color: var(--amber); }
+.daily-reveal p { margin: 0 0 8px; }
+.daily-report {
+  list-style: none; margin: 10px 0 0; padding: 12px 14px; display: grid; gap: 8px;
+  background: var(--carbon); border: 1px solid var(--carbon-rule); border-radius: 11px;
+  font: 0.86rem/1.5 var(--mono); color: var(--carbon-ink);
+}
+.daily-report li { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); gap: 10px; margin: 0; overflow-wrap: anywhere; }
+.daily-pass b { color: var(--emerald); }
+.daily-fail b { color: var(--crimson); }
+.daily-end { border-top: 1px solid var(--rule-strong); margin-top: 24px; padding-top: 22px; }
+.daily-squares { font-size: 2rem; letter-spacing: 6px; margin: 0; }
+.daily .daily-end h3 { font-size: 1.7rem; }
+.daily-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0; }
+.daily-stats div { display: flex; flex-direction: column-reverse; background: var(--paper); border-radius: 11px; padding: 10px; text-align: center; }
+.daily-stats dt { font-size: 0.8rem; color: var(--ink-2); }
+.daily-stats dd { margin: 0; font: 700 1.6rem/1.2 var(--display); }
+@media (max-width: 560px) {
+  .daily-stats { grid-template-columns: repeat(2, 1fr); }
+  .daily .quiz-choice:has(.daily-patch) { flex-wrap: wrap; gap: 6px 10px; }
+  .daily-patch { order: 1; flex: 0 0 100%; font-size: 0.78rem; }
+  .daily .daily-archive em { flex: 0 0 100%; text-align: left; }
+}
+.daily-countdown { font: 600 1rem var(--mono); font-variant-numeric: tabular-nums; }
+.daily-more { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.daily-post { white-space: pre-line; background: var(--paper); border-radius: 11px; padding: 12px 14px; }
 .daily > .fine { margin-top: 16px; }
 .daily-nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 16px 0; }
 .daily-nav a, .daily-archive a { color: var(--cobalt); font-weight: 600; text-decoration: none; }
@@ -1250,7 +1299,10 @@ a.short-player::before { content: ""; position: absolute; inset: 0; background: 
 }
 .daily-archive time { min-width: 11em; font-weight: 400; color: var(--ink-2); }
 .daily-archive strong { flex: 1 1 14em; color: var(--ink); }
+.daily-archive b { min-width: 2.6em; font: 600 0.85rem var(--mono); color: var(--ink-3); }
 .daily-archive span { font: 600 0.85rem var(--mono); }
+.daily-archive em { min-width: 7.5em; text-align: right; font: 0.85rem var(--mono); color: var(--ink-2); }
+.daily-totals { font: 600 0.9rem var(--mono); color: var(--ink-2); }
 .quiz h1 { font-size: clamp(2rem, 4.6vw, 3rem); }
 .quiz-blurb { font-size: 1.08rem; color: var(--ink-2); }
 .quiz-blurb b { color: var(--ink); font-weight: 700; }
