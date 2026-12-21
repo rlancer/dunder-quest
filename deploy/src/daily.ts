@@ -1,4 +1,5 @@
 import { dateLabel, isoDay, publishedDay, releaseDay, reviewNumber, reviewPath } from "../../content/daily/calendar";
+import { reminderFile, reminderTime } from "../../content/daily/reminder";
 import { reviews } from "../../content/daily/reviews";
 import { dailyBody, language } from "../../site/pages/daily";
 import { esc, html, png, shell } from "./pages";
@@ -78,6 +79,15 @@ export async function dailyResponse(url: URL, now: Date): Promise<Response> {
   if (today < 0) return unavailable();
   const path = url.pathname.replace(/\/$/, "");
   if (path === "/daily/archive") return archive(url, today);
+
+  if (path === "/daily/reminder.ics") {
+    const at = reminderTime(url.searchParams.get("at"));
+    if (!at) return unavailable();
+    return new Response(reminderFile(url.origin, today, at, now), { headers: {
+      "Content-Type": "text/calendar; charset=utf-8", "Cache-Control": "no-store",
+      "Content-Disposition": 'attachment; filename="daily-code-review.ics"',
+    } });
+  }
 
   // Validate the date before looking up any review, including image requests.
   const match = /^\/daily\/(\d{4}-\d{2}-\d{2})(?:\/(solved|missed|review|[01]{3})(\.png)?)?$/.exec(path);

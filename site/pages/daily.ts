@@ -4,6 +4,8 @@ import { esc } from "../../deploy/src/pages.ts";
 
 export const language = { javascript: "JavaScript", python: "Python", sql: "SQLite" };
 const letters = "ABCD";
+// CHANNEL in site/lib.ts, which the Worker can't import: it reads files.
+export const youtube = "https://www.youtube.com/@dunderquest";
 const steps = ["Check", "Choose", "Predict"];
 
 /** A value as its own language writes it. */
@@ -139,6 +141,16 @@ export function reviewCard(review: Review): string {
       <p class="daily-countdown" data-countdown hidden></p>
       <p class="daily-more"><a data-unplayed hidden></a>
         <a href="/learn/${topic}/#try">Try it in the ${language[topic]} playground →</a></p>
+      <div class="daily-remind" role="group" aria-labelledby="daily-remind-h">
+        <h4 id="daily-remind-h">Get a daily reminder</h4>
+        <p>Add the review to your calendar at a time that suits you. No sign-up, and you can delete it whenever you like.</p>
+        <p class="daily-remind-row">
+          <label>Every day at <input type="time" value="09:00" required data-remind-time></label>
+          <a class="btn btn-small" target="_blank" rel="noopener" data-remind="google">Google Calendar</a>
+          <a class="btn btn-small btn-ghost" data-remind="file">Apple, Outlook or other</a>
+        </p>
+        <p class="fine">Or <a href="${youtube}?sub_confirmation=1" target="_blank" rel="noopener">subscribe on YouTube</a> for our one-minute coding lessons.</p>
+      </div>
       <div class="daily-share" role="group" aria-label="Share result">
         <h4>Challenge a friend</h4>
         <p class="daily-post" data-message></p>
