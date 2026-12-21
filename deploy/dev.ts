@@ -94,7 +94,7 @@ export function assets(root: string): Fetcher {
 }
 
 /** The paths the Worker sees first, the same list as cloudflare.config.ts. */
-export const WORKER_FIRST = [/^\/api\//, /^\/[ucs]\//];
+export const WORKER_FIRST = [/^\/api\//, /^\/[ucs]\//, /^\/daily(\/|$)/];
 
 if (import.meta.main) {
   const args = process.argv.slice(2);

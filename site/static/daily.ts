@@ -1,94 +1,179 @@
-import { releaseDay, reviewPath } from "../../content/daily/calendar.ts";
-import { loadChoice, saveChoice } from "./lessons/daily.ts";
+import { nextRelease, releaseDay, reviewNumber, reviewPath } from "../../content/daily/calendar.ts";
+import { dailyStats, loadPlay, type Play, QUESTIONS, savePlay, unplayedDay } from "./lessons/daily.ts";
 import { shareButtons } from "./social/share.ts";
 import { copyText, wireShareRows } from "./social/ui.ts";
 
 const root = document.querySelector<HTMLElement>("#daily")!;
 const day = Number(root.dataset.day);
 const today = Number(root.dataset.today);
+const live = root.dataset.live === "true";
 const card = root.querySelector<HTMLElement>("[data-review]")!;
 const id = card.dataset.review!;
-const result = card.querySelector<HTMLElement>(".daily-result")!;
-const buttons = card.querySelectorAll<HTMLButtonElement>(".quiz-choice");
+const answers = card.dataset.answers!.split(",").map(Number);
+const questions = [...card.querySelectorAll<HTMLElement>(".daily-step")];
+const track = card.querySelector<HTMLElement>(".daily-track")!;
+const end = card.querySelector<HTMLElement>(".daily-end")!;
+const find = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
 
-function showWeek(): void {
-  const week = root.querySelector<HTMLElement>(".daily-week")!;
-  const days = week.querySelector(".daily-days")!;
-  days.replaceChildren();
-  let count = 0;
-  for (let d = today - 6; d <= today; d++) {
-    const tick = document.createElement("i");
-    if (d === day ? !result.hidden : d >= 0 && loadChoice(d) !== null) {
-      tick.className = "practiced";
-      count++;
-    }
-    days.append(tick);
-  }
-  week.querySelector("[data-progress]")!.textContent = `Last 7 days · ${count} of 7 reviewed`;
-  week.hidden = false;
-}
-
-function share(correct: boolean): void {
-  const date = root.querySelector("time")!.textContent;
-  const language = card.querySelector(".quiz-n")!.textContent;
-  const text = `Dunder Quest · ${language} code review for ${date} — ${correct ? "I got it right! 🟩" : "This one got me! 🟧"} Can you predict which test fails?`;
-  const url = `${location.origin}${reviewPath(day)}${correct ? "solved" : "missed"}/`;
-  result.querySelector("[data-message]")!.textContent = text;
-  result.querySelector("[data-buttons]")!.innerHTML = shareButtons(text, url, {
-    networks: ["linkedin", "x", "bluesky", "whatsapp", "email"],
-  });
-  wireShareRows(result);
-  result.querySelector<HTMLButtonElement>("[data-copy]")!.onclick = async () => {
-    const post = `${text} ${url}`;
-    result.querySelector("[data-status]")!.textContent = await copyText(post) ? "Result and link copied!" : post;
-  };
-}
-
-function reveal(choice: number, saved: boolean, focus: boolean): void {
-  const correct = Number(card.dataset.answer);
-  buttons.forEach((button, i) => {
-    button.disabled = true;
-    button.classList.toggle("quiz-right", i === correct);
-    button.classList.toggle("quiz-wrong", i === choice && choice !== correct);
-  });
-  result.querySelector("h3")!.textContent = choice === correct
-    ? "You called it." : `You chose ${"ABCD"[choice]}. The answer is ${"ABCD"[correct]}.`;
-  result.querySelector("[data-save]")!.textContent = saved
-    ? "Review complete. Saved on this device."
-    : "Review complete. This browser couldn’t save your answer.";
-  result.hidden = false;
-  showWeek();
-  share(choice === correct);
-  if (focus) result.focus();
-}
-
-buttons.forEach((button, i) => {
-  button.onclick = () => {
-    const existing = loadChoice(day, id);
-    const saved = existing !== null || saveChoice(day, id, i);
-    reveal(existing ?? i, saved, true);
-  };
-});
-card.querySelector<HTMLElement>(".quiz-choices")!.hidden = false;
-
-// Only the live page rolls over. A dated link always stays on its own review.
 // Estimate server time from elapsed time. The Worker decides what is public.
 const offset = Number(root.dataset.now) - Date.now();
-function refresh(): void {
-  if (root.dataset.live === "true" && releaseDay(new Date(Date.now() + offset)) > today) {
+const serverNow = () => new Date(Date.now() + offset);
+
+let play: Play = { picks: [], marks: "", on: today };
+let saved = true;
+const marksOf = (picks: number[]) => picks.map((pick, i) => pick === answers[i] ? "1" : "0").join("");
+// Keeps this page's round in the totals when the browser couldn't store it.
+const load = (d: number) => d === day && play.picks.length ? play : loadPlay(d);
+
+function showWeek(): void {
+  const days = find(".daily-days");
+  days.replaceChildren();
+  for (let d = today - 6; d <= today; d++) {
+    const tick = document.createElement("i");
+    if (d >= 0 && load(d)) tick.className = "practiced";
+    days.append(tick);
+  }
+  const { streak } = dailyStats(today, load);
+  find("[data-progress]").textContent = !streak ? "Play today to start a streak"
+    : `🔥 ${streak}-day streak${load(today)?.on === today ? "" : " · play today to keep it"}`;
+  find(".daily-week").hidden = false;
+}
+
+/** Marks a question's options and opens what it reveals. */
+function reveal(n: number): void {
+  const pick = play.picks[n];
+  const right = answers[n];
+  const box = questions[n];
+  box.querySelectorAll<HTMLButtonElement>(".quiz-choice").forEach((button, i) => {
+    button.disabled = true;
+    button.classList.toggle("quiz-right", i === right);
+    button.classList.toggle("quiz-wrong", i === pick && pick !== right);
+  });
+  for (const note of box.querySelectorAll<HTMLElement>(".daily-note")) note.hidden = false;
+  const panel = box.querySelector<HTMLElement>(".daily-reveal")!;
+  panel.classList.toggle("daily-missed", pick !== right);
+  panel.querySelector("h4")!.textContent = pick === right
+    ? "You called it." : `You chose ${"ABCD"[pick]}. The answer is ${"ABCD"[right]}.`;
+  panel.hidden = false;
+}
+
+function showEnd(): void {
+  const squares = [...play.marks].map(m => m === "1" ? "🟩" : "🟧").join("");
+  const score = [...play.marks].filter(m => m === "1").length;
+  find(".daily-squares").textContent = squares;
+  find("#daily-score").textContent = `${score} out of ${QUESTIONS}`;
+  find("[data-rank]").textContent = [
+    "A tough one. The explanations above are worth a second read.",
+    "One caught. The next review is a fresh start.",
+    "Nearly. Only one slipped past you.",
+    "Spotted, patched and predicted. Merge it.",
+  ][score];
+  const stats = dailyStats(today, load);
+  for (const box of end.querySelectorAll<HTMLElement>("[data-stat]")) {
+    box.textContent = String(stats[box.dataset.stat as keyof typeof stats]);
+  }
+
+  const more = find<HTMLAnchorElement>("[data-unplayed]");
+  const other = unplayedDay(today, day, load);
+  more.hidden = other === null;
+  if (other !== null) {
+    more.href = other === today ? "/daily/" : reviewPath(other);
+    more.textContent = other === today ? "Play today’s review →" : `Play review #${reviewNumber(other)} next →`;
+  }
+
+  const language = card.querySelector(".quiz-n")!.textContent;
+  const streak = day === today && stats.streak > 1 ? ` · 🔥 ${stats.streak}-day streak` : "";
+  const text = `Dunder Quest Daily #${reviewNumber(day)} · ${language}\n${squares} ${score}/${QUESTIONS}${streak}\nWould you merge this AI’s code?`;
+  const url = `${location.origin}${reviewPath(day)}${play.marks}/`;
+  find("[data-message]").textContent = text;
+  find("[data-buttons]").innerHTML = shareButtons(text, url, { networks: ["linkedin", "x", "bluesky", "whatsapp", "email"] });
+  wireShareRows(end);
+  find<HTMLButtonElement>("[data-copy]").onclick = async () => {
+    const post = `${text}\n${url}`;
+    find("[data-status]").textContent = await copyText(post) ? "Result and link copied!" : post;
+  };
+  find("[data-save]").textContent = saved ? "Saved on this device." : "This browser couldn’t save your answers.";
+  end.hidden = false;
+  tick();
+}
+
+/** Draws everything answered so far, and the next question. */
+function render(): void {
+  const done = play.picks.length;
+  play.picks.forEach((_, n) => reveal(n));
+  questions.forEach((box, n) => { box.hidden = n > done; });
+  [...track.children].forEach((item, n) => {
+    item.className = n < done ? (play.marks[n] === "1" ? "daily-hit" : "daily-miss") : "";
+    if (n === done) item.setAttribute("aria-current", "step");
+    else item.removeAttribute("aria-current");
+  });
+  track.hidden = false;
+  showWeek();
+  if (done === QUESTIONS) showEnd();
+}
+
+/** Takes up a round saved here before, or further along in another tab. */
+function resume(): void {
+  const stored = loadPlay(day, id);
+  if (stored && stored.picks.length > play.picks.length) {
+    play = { ...stored, marks: marksOf(stored.picks) };
+    // An entry from before there were marks gets them, for the archive.
+    if (!stored.marks) saved = savePlay(day, id, play);
+  }
+}
+
+questions.forEach((box, n) => {
+  box.querySelectorAll<HTMLButtonElement>(".quiz-choice").forEach((button, i) => {
+    button.onclick = () => {
+      resume();
+      if (play.picks.length === n) {
+        const picks = [...play.picks, i];
+        play = { picks, marks: marksOf(picks), on: n === 0 ? releaseDay(serverNow()) : play.on };
+        saved = savePlay(day, id, play);
+      }
+      render();
+      box.querySelector<HTMLElement>(".daily-reveal")!.focus();
+    };
+  });
+});
+
+function tick(): void {
+  const box = find("[data-countdown]");
+  box.hidden = day !== today || end.hidden;
+  if (box.hidden) return;
+  const now = serverNow();
+  if (releaseDay(now) > today) {
+    if (!box.querySelector("a")) box.innerHTML = '<a href="/daily/">The next review is open. Play it →</a>';
+    return;
+  }
+  const seconds = Math.max(0, Math.ceil((nextRelease(now).getTime() - now.getTime()) / 1000));
+  const pad = (n: number) => String(n).padStart(2, "0");
+  box.textContent = `Next review in ${pad(Math.floor(seconds / 3600))}:${pad(Math.floor(seconds / 60) % 60)}:${pad(seconds % 60)}`;
+}
+
+// Only the live page rolls over: a dated link always stays on its own review.
+// It never reloads under someone partway through, or reading their result,
+// but does when they come back to a finished one.
+function refresh(returning: boolean): void {
+  resume();
+  const done = play.picks.length;
+  if (live && releaseDay(serverNow()) > today && (done === 0 || returning && done === QUESTIONS)) {
     location.reload();
     return;
   }
-  const choice = loadChoice(day, id);
-  if (choice !== null && result.hidden) reveal(choice, true, false);
-  else showWeek();
+  render();
 }
-refresh();
-if (root.dataset.live === "true") window.setInterval(refresh, 30000);
-window.addEventListener("pageshow", refresh);
+refresh(false);
+window.setInterval(tick, 1000);
+if (live) {
+  window.setInterval(() => {
+    if (!play.picks.length && releaseDay(serverNow()) > today) location.reload();
+  }, 30000);
+}
+window.addEventListener("pageshow", event => { if (event.persisted) refresh(true); });
 window.addEventListener("storage", event => {
-  if (event.key?.startsWith("dq-daily:")) refresh();
+  if (event.key?.startsWith("dq-daily:")) refresh(false);
 });
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) refresh();
+  if (!document.hidden) refresh(true);
 });

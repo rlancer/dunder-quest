@@ -4,9 +4,17 @@ Decisions made with Rob, most with when they were made and what asked for them. 
 
 ## Daily code review
 
-In December 2026 Rob asked for daily practice for engineers who use AI. At `/daily/` the reader reviews a proposed change, predicts which test fails or whether all three pass, then sees the result and a short lesson. Add cases in `content/daily/reviews.ts`. Give each case a stable ID, three tests and, for buggy suggestions, the actual output of the failing test and a fix. `bun test site/pages/daily.test.ts` runs the suggestions and fixes in Bun, Python and SQLite.
+In December 2026 Rob asked for daily practice for engineers who use AI. At `/daily/` the reader reviews an AI's proposed change. The same month he asked for it to be vastly improved, so each review is now a round of three questions, whether or not the suggestion has a bug:
 
-Rob also asked for dated reviews, sharing and access to previous days only. The Worker (`deploy/src/daily.ts`) releases a review at midnight Eastern time, starting December 20, 2026. It checks dates before rendering a page or image. Keep the bank out of static assets. `/daily/archive/` links to published dates at `/daily/YYYY-MM-DD/`. The 30 cases repeat in order. Keep previous dates stable if expanding the rotation. Each date remembers the reader’s choice on their device. The optional `solved/` and `missed/` share links show the outcome and let friends play the same review without revealing the answer or identifying the player.
+1. **Spot**: which of three tests fails, or do all three pass?
+2. **Patch**: which of three versions passes them all? (For a correct suggestion, which rewrite is safe?)
+3. **Predict**: what does the right version return for one more input?
+
+Add cases in `content/daily/reviews.ts`, whose header explains the fields. `bun test site/pages/daily.test.ts` runs every version, right and wrong, in Bun, Python and SQLite, and holds the page to what they return. Choose an extra input that teaches something new, not one the explanation has already given away.
+
+Rob also asked for dated reviews, sharing and access to previous days only. The Worker (`deploy/src/daily.ts`) releases a review at midnight Eastern time, starting December 20, 2026 (review #1). It checks dates before rendering a page or image. Keep the bank out of static assets. `/daily/archive/` links to published dates at `/daily/YYYY-MM-DD/`. The 30 cases repeat in order. Keep previous dates stable if expanding the rotation, and don't change a review's `id`: it also fixes the order of its options, which saved answers refer to.
+
+Answers stay on the device (`site/static/lessons/daily.ts`), and nothing is sent. A round can be left and taken up again. A streak counts days whose review was started on the day itself; catching up from the archive counts as played but not towards a streak. A shared link ends in how the three questions went (`/daily/2026-12-20/101/`), never what was chosen, and lets friends play the same review. Links from before there were three questions (`solved/`, `missed/`) must keep working, and so must answers saved then, which resume at the second question.
 
 ## The quizzes are at /quiz/, and every answer is run
 

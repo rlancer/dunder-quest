@@ -22,7 +22,7 @@ export function buildPrivacy(prefix: string): string {
   <p>The site counts visits with Cloudflare Web Analytics, which doesn't use cookies or follow you across sites. Trailers are YouTube videos embedded from youtube-nocookie.com, and the pages use Google Fonts.</p>
   <h2>Written lessons and daily code reviews</h2>
   <p>When you finish a lesson’s quick checks, this browser keeps your best score in local storage so you can pick up where you left off. These scores stay in this browser, even if you sign in. Clearing site storage removes them.</p>
-  <p>Daily code reviews save your choices by date in this browser’s local storage so you can revisit them. If you share a result, the link shows the date and whether you got it right. Your chosen answer stays on this device.</p>
+  <p>Daily code reviews save your answers by date in this browser’s local storage so you can revisit them and see your streak. If you share a result, the link shows the date and which of the three questions you got right. The answers you chose stay on this device.</p>
   <h2 id="playgrounds">The playgrounds</h2>
   <p>The places to try code on the <a href="${prefix}learn/">Learn</a> pages run in your browser and keep nothing: what you type is gone when you leave the page. They send nothing anywhere, except Rust's: pressing Run there sends the code in its box to the Rust Playground (play.rust-lang.org), the Rust project's own service, which compiles and runs it and sends back what it printed. Nothing else goes with it from us.</p>
   <h2 id="youtube">YouTube</h2>

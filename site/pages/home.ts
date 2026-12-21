@@ -140,7 +140,7 @@ export function buildSplash(_posts: Post[], prefix = ""): string {
       <p class="home-eyebrow">Free · In your browser · No&nbsp;sign&#8209;up</p>
       <h1 id="home-h">What do you want to learn?</h1>
       <p class="home-sub">Pick a subject to jump into a free playable game, a live browser code editor, step-by-step written lessons, video courses, a 3-minute quiz, or one-minute Shorts.</p>
-      <p class="daily-invite">Code with AI? <a href="${prefix}daily/">Try today’s 2-minute code review →</a></p>
+      <p class="daily-invite">Daily code review: <a href="${prefix}daily/">Would you merge today’s AI suggestion? →</a></p>
     </div>
     <div class="home-hero-tools">
       <form class="home-search" action="${prefix}search/" method="get" role="search">
