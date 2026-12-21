@@ -20,7 +20,7 @@ Every puzzle is a ticket (the lines that must reach the pass, in order) with the
 
 It's scored by fires (the leaderboard's "tries"), with a star for each ticket sent in the fewest chips possible.
 
-It's a spoof of the frantic restaurant-kitchen drama (the inherited sandwich shop, the chef home from fine dining with a system, everybody calling everybody Chef, the ticket machine that won't stop, the critic at table one), with the same limits as the other homages: homage names only (Ash Bourne, Michelle "Shell" Tee, Uncle Awk, Dev Null, Regina Root; the restaurant is the Standard Inn), no verbatim lines or catchphrases from any show, no recreation of any show's music, and don't name any show, its characters or its actors in anything players see.
+It's a spoof of the frantic restaurant-kitchen drama (the inherited sandwich shop, the chef home from fine dining with a system, everybody calling everybody Chef, the ticket machine that won't stop, the critic at table one), with the same limits as the other homages: homage names only (Ash Bourne, Michelle "Shell" Tee, Uncle Awk, Dev Null, Regina Root; the restaurant is the Standard Inn), no verbatim lines or catchphrases from any show, no recreation of any show's music, and it's fine to name the show when saying what this spoofs ([Parodies](../../docs/decisions/parodies.md)), but its characters and actors aren't ours to use.
 
 Keep it distinct from the other games: no quiz duels, no script run by someone else, no plan rehearsed in a head, no platforming, no query spelled clause by clause, no line-up to catch or free.
 

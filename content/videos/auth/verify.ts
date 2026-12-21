@@ -26,7 +26,7 @@ export const VOICES: Record<string, string> = {
   augur: "bAq8AI9QURijOtmeFFqT",
 };
 /** Dune's own names and terms never appear in anything viewers see (see the playbook's tracker row). */
-const BANNED = /arrakis|\bdune\b(?!s)|atreides|harkonnen|fremen|gesserit|mentat|kwisatz|haderach|shai|hulud|\bspice\b|melange|stillsuit|sardaukar|caladan|mind-killer|must flow|muad|lisan|crysknife|thumper/i;
+const BANNED = /arrakis|atreides|harkonnen|fremen|gesserit|mentat|kwisatz|haderach|shai|hulud|\bspice\b|melange|stillsuit|sardaukar|caladan|mind-killer|must flow|muad|lisan|crysknife|thumper/i;
 
 const root = join(import.meta.dir, "../../..");
 let unitChecked = false;
