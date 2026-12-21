@@ -1,19 +1,11 @@
-// Count local calendar days, including 23- and 25-hour days.
-export function dayNumber(date: Date): number {
-  return (Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(2026, 11, 20)) / 86400000;
-}
+// One key per published date so playing an old review can't overwrite today.
+// Days 0 through 6 keep the launch week's original storage keys.
+const key = (day: number) => `dq-daily:${day}`;
 
-export function reviewIndex(day: number, count: number): number {
-  return ((day % count) + count) % count;
-}
-
-// Rotate seven slots. A different review or a new cycle starts unanswered.
-const key = (day: number) => `dq-daily:${reviewIndex(day, 7)}`;
-
-export function loadChoice(day: number, id: string): number | null {
+export function loadChoice(day: number, id?: string): number | null {
   try {
     const entry = JSON.parse(localStorage.getItem(key(day)) ?? "null");
-    if (entry?.day === day && entry.id === id && Number.isInteger(entry.choice)
+    if (entry?.day === day && (id === undefined || entry.id === id) && Number.isInteger(entry.choice)
       && entry.choice >= 0 && entry.choice <= 3) return entry.choice;
   } catch { /* Malformed data or storage disabled. */ }
   return null;

@@ -4,7 +4,9 @@ Decisions made with Rob, most with when they were made and what asked for them. 
 
 ## Daily code review
 
-In December 2026 Rob asked for daily practice for engineers who use AI. At `/daily/` the reader reviews a proposed change, predicts which test fails or whether all three pass, then sees the result and a short lesson. Add cases in `content/daily/reviews.ts`. Give each case a stable ID, three tests and, for buggy suggestions, the actual output of the failing test and a fix. `bun test site/pages/daily.test.ts` runs the suggestions and fixes in Bun, Python and SQLite. The browser picks a review by local calendar date and keeps seven days of choices on the device. The rotation repeats after the last case.
+In December 2026 Rob asked for daily practice for engineers who use AI. At `/daily/` the reader reviews a proposed change, predicts which test fails or whether all three pass, then sees the result and a short lesson. Add cases in `content/daily/reviews.ts`. Give each case a stable ID, three tests and, for buggy suggestions, the actual output of the failing test and a fix. `bun test site/pages/daily.test.ts` runs the suggestions and fixes in Bun, Python and SQLite.
+
+Rob also asked for dated reviews, sharing and access to previous days only. The Worker (`deploy/src/daily.ts`) releases a review at midnight Eastern time, starting December 20, 2026. It checks dates before rendering a page or image. Keep the bank out of static assets. `/daily/archive/` links to published dates at `/daily/YYYY-MM-DD/`. The 30 cases repeat in order. Keep previous dates stable if expanding the rotation. Each date remembers the reader’s choice on their device. The optional `solved/` and `missed/` share links show the outcome and let friends play the same review without revealing the answer or identifying the player.
 
 ## The quizzes are at /quiz/, and every answer is run
 

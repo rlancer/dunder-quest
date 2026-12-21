@@ -1,9 +1,10 @@
 // The site's Worker. Static files (every page, every game) are served
 // straight from the assets and never reach this code; only the paths listed
 // in `runWorkerFirst` in cloudflare.config.ts do: the social API under /api/,
-// and the pages about one player, /u/, /c/ and /s/.
+// daily code reviews under /daily/ and the pages about one player.
 
 import { handleApi, json } from "./api";
+import { dailyResponse } from "./daily";
 import { type Env, ensureSchema } from "./db";
 import { certPage, certPng, profileImage, profilePage, shotImage, shotPage } from "./pages";
 
@@ -14,6 +15,11 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
     try {
+      if (path === "/daily" || path.startsWith("/daily/")) {
+        if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405 });
+        const response = await dailyResponse(url, new Date());
+        return request.method === "HEAD" ? new Response(null, response) : response;
+      }
       if (path.startsWith("/api/")) {
         await ensureSchema(env.DB);
         return await handleApi(request, env, url);

@@ -2,7 +2,7 @@
 
 `cf deploy` puts `build/site` on Cloudflare (`cloudflare.config.ts`): `--mode dev` is dev.dunderquest.com, `--mode production` is dunderquest.com. CI does both (see `.github/workflows/deploy.yml`).
 
-The site is static, except for the paths in `runWorkerFirst` (`/api/*`, `/u/*`, `/c/*`, `/s/*`), which go to the Worker in `src/`: the social layer.
+The site is static except for the paths in `runWorkerFirst`. The Worker in `src/` serves the social layer (`/api/*`, `/u/*`, `/c/*`, `/s/*`) and the dated reviews, archive and share images under `/daily/`. Use the Worker to preview daily reviews locally.
 
 ## The social layer
 

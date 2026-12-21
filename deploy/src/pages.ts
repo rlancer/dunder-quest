@@ -19,7 +19,7 @@ export function esc(text: unknown): string {
 
 type Meta = { title: string; description: string; url: string; image: string; imageAlt: string; width?: number; height?: number; type?: string };
 
-function shell(origin: string, meta: Meta, body: string, data: Record<string, string> = {}): string {
+export function shell(origin: string, meta: Meta, body: string, data: Record<string, string> = {}): string {
   const attrs = Object.entries(data).map(([k, v]) => ` data-${k}="${esc(v)}"`).join("");
   return `<!doctype html>
 <html lang="en">
@@ -78,11 +78,11 @@ ${menuScript("/")}
 `;
 }
 
-function html(text: string, status = 200, cache = "public, max-age=60"): Response {
+export function html(text: string, status = 200, cache = "public, max-age=60"): Response {
   return new Response(text, { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": cache } });
 }
 
-function png(bytes: Uint8Array, cache = "public, max-age=86400"): Response {
+export function png(bytes: Uint8Array, cache = "public, max-age=86400"): Response {
   return new Response(bytes, { headers: { "Content-Type": "image/png", "Cache-Control": cache } });
 }
 
