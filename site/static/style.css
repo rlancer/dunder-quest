@@ -1239,6 +1239,8 @@ a.short-player::before { content: ""; position: absolute; inset: 0; background: 
 .daily-track .daily-miss span::after { content: " ✗"; }
 .daily-step + .daily-step { border-top: 1px solid var(--rule-strong); margin-top: 24px; padding-top: 22px; }
 .daily-tag { display: block; color: var(--cobalt); font: 600 0.76rem var(--mono); margin-bottom: 4px; }
+.daily-label { margin: 0 0 4px; font: 600 0.76rem var(--mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; }
+.daily-call i { font: 0.94rem var(--body); color: var(--ink-2); }
 .daily-hint { color: var(--ink-2); margin: 0 0 10px; font-size: 0.93rem; overflow-wrap: anywhere; }
 .daily .daily-call { font: 0.94rem/1.45 var(--mono); min-width: 0; }
 .daily .quiz-choice { padding: 9px 12px; gap: 10px; }
@@ -1246,6 +1248,7 @@ a.short-player::before { content: ""; position: absolute; inset: 0; background: 
 .daily .quiz-choice:is(.quiz-right, .quiz-wrong) { opacity: 1; }
 .daily-patch { flex: 1; min-width: 0; margin: 0; font: 0.86rem/1.55 var(--mono); }
 .daily-line { display: block; padding: 0 8px 0 calc(8px + 5ch); text-indent: -5ch; border-left: 3px solid transparent; }
+.daily .quiz-q pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .daily-new { border-left-color: var(--cobalt); background: var(--cobalt-soft); }
 .daily-plain { white-space: pre-wrap; }
 .daily .daily-note { margin: 5px 0 6px 14px; color: var(--ink-2); font-size: 0.93rem; }

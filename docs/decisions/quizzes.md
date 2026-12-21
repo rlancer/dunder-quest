@@ -6,9 +6,11 @@ Decisions made with Rob, most with when they were made and what asked for them. 
 
 In December 2026 Rob asked for daily practice for engineers who use AI. At `/daily/` the reader reviews an AI's proposed change. The same month he asked for it to be vastly improved, so each review is now a round of three questions, whether or not the suggestion has a bug:
 
-1. **Spot**: which of three tests fails, or do all three pass?
-2. **Patch**: which of three versions passes them all? (For a correct suggestion, which rewrite is safe?)
-3. **Predict**: what does the right version return for one more input?
+1. **Check**: which of three examples does the AI's code get wrong, or does it get them all right?
+2. **Choose**: which of three versions gets them all right?
+3. **Predict**: what will the correct version return for a new input?
+
+Rob found wording like "which test fails" confusing, so the page speaks plainly: *examples* the code gets *right* or *wrong*, what it *should return*, the *correct version*. Avoid "test case", "patch" and "merge", and say what to do in each question's hint.
 
 Add cases in `content/daily/reviews.ts`, whose header explains the fields. `bun test site/pages/daily.test.ts` runs every version, right and wrong, in Bun, Python and SQLite, and holds the page to what they return. Choose an extra input that teaches something new, not one the explanation has already given away.
 

@@ -53,7 +53,7 @@ function reveal(n: number): void {
   const panel = box.querySelector<HTMLElement>(".daily-reveal")!;
   panel.classList.toggle("daily-missed", pick !== right);
   panel.querySelector("h4")!.textContent = pick === right
-    ? "You called it." : `You chose ${"ABCD"[pick]}. The answer is ${"ABCD"[right]}.`;
+    ? "Correct." : `You chose ${"ABCD"[pick]}. The answer is ${"ABCD"[right]}.`;
   panel.hidden = false;
 }
 
@@ -64,9 +64,9 @@ function showEnd(): void {
   find("#daily-score").textContent = `${score} out of ${QUESTIONS}`;
   find("[data-rank]").textContent = [
     "A tough one. The explanations above are worth a second read.",
-    "One caught. The next review is a fresh start.",
+    "One right. The next review is a fresh start.",
     "Nearly. Only one slipped past you.",
-    "Spotted, patched and predicted. Merge it.",
+    "Perfect. Nothing got past you.",
   ][score];
   const stats = dailyStats(today, load);
   for (const box of end.querySelectorAll<HTMLElement>("[data-stat]")) {
@@ -83,7 +83,7 @@ function showEnd(): void {
 
   const language = card.querySelector(".quiz-n")!.textContent;
   const streak = day === today && stats.streak > 1 ? ` · 🔥 ${stats.streak}-day streak` : "";
-  const text = `Dunder Quest Daily #${reviewNumber(day)} · ${language}\n${squares} ${score}/${QUESTIONS}${streak}\nWould you merge this AI’s code?`;
+  const text = `Dunder Quest Daily #${reviewNumber(day)} · ${language}\n${squares} ${score}/${QUESTIONS}${streak}\nDoes this AI’s code work?`;
   const url = `${location.origin}${reviewPath(day)}${play.marks}/`;
   find("[data-message]").textContent = text;
   find("[data-buttons]").innerHTML = shareButtons(text, url, { networks: ["linkedin", "x", "bluesky", "whatsapp", "email"] });

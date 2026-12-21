@@ -1,6 +1,6 @@
 // Each review is three questions:
-//   1. Spot: which of the three tests fails, or do they all pass?
-//   2. Patch: which version passes all three? The right one is `fix`, or
+//   1. Check: which of the three examples (`tests`) does the code get wrong, if any?
+//   2. Choose: which version gets all three right? The right one is `fix`, or
 //      `rewrite` when the suggestion was already correct; `wrong` has the others.
 //   3. Predict: what does the right version return for one more input?
 // A test's third value is what the suggestion really returns when it fails.
@@ -175,7 +175,7 @@ export const reviews: Review[] = [
       ["def requests(n):\n    return max(1, n // 100)", 2, 2],
     ],
     next: { input: "requests(0)", answer: 0, decoys: [1, 99],
-      why: "Nothing to send means no request: 99 // 100 is 0. The original would have sent an empty one." },
+      why: "Nothing to send means no request: 99 // 100 is 0. The AI’s code would have sent an empty one." },
   },
   {
     id: "pairs", topic: "sql", table: "logs(id, host)", title: "Count duplicate pairs",
@@ -259,7 +259,7 @@ export const reviews: Review[] = [
       ["def run(ids):\n    jobs = [lambda: i for i in list(ids)]\n    return [job() for job in jobs]", 2, [2, 2]],
     ],
     next: { input: "run(range(3))", answer: [0, 1, 2], decoys: [[2, 2, 2], [3, 3, 3]],
-      why: "Each callback keeps its own ID. The original would return [2, 2, 2], because range(3) ends at 2 and every callback would read that last value." },
+      why: "Each callback keeps its own ID. The AI’s code would return [2, 2, 2], because range(3) ends at 2 and every callback would read that last value." },
   },
   {
     id: "priority", topic: "sql", table: "tickets(team, urgent, overdue)", title: "Scope the on-call queue",
@@ -301,7 +301,7 @@ export const reviews: Review[] = [
       ["def clean(name):\n    return name[4:]", 1, "t"],
     ],
     next: { input: 'clean("tmp_a_tmp_b")', answer: "a_tmp_b", decoys: ["a_b", "b"],
-      why: "removeprefix takes one copy off the front and stops. name.replace(\"tmp_\", \"\") also passes all three tests, but it would return a_b here." },
+      why: "removeprefix takes one copy off the front and stops. name.replace(\"tmp_\", \"\") also gets all three examples right, but it would return a_b here." },
   },
   {
     id: "gaps", topic: "sql", table: "samples(value)", title: "Average known readings",
@@ -385,7 +385,7 @@ export const reviews: Review[] = [
       ["def total(events):\n    return sum(events)", 2, -2],
     ],
     next: { input: "total(iter([0, 4, -1, 6]))", answer: 10, decoys: [6, 9],
-      why: "4 + 6 is 10. The original would return 6: any skips the 0, stops at the 4, and both are gone by the time sum starts." },
+      why: "4 + 6 is 10. The AI’s code would return 6: any skips the 0, stops at the 4, and both are gone by the time sum starts." },
   },
   {
     id: "window", topic: "sql", table: "events(tick)", title: "Split the event stream",
@@ -399,7 +399,7 @@ export const reviews: Review[] = [
       ["SELECT COUNT(*) FROM events\nWHERE NOT (tick < 10 AND tick >= 20);", 0, 3],
     ],
     next: { input: "(9.5), (10), (19.5)", answer: 2, decoys: [1, 3],
-      why: "A half-open range leaves no gap, so 19.5 belongs to this worker. BETWEEN 10 AND 19 passes the same three tests and would lose it." },
+      why: "A half-open range leaves no gap, so 19.5 belongs to this worker. BETWEEN 10 AND 19 gets the same three examples right and would lose it." },
   },
   {
     id: "versions", topic: "javascript", title: "Find a release tag",
@@ -427,7 +427,7 @@ export const reviews: Review[] = [
       ["def last(line):\n    return line.strip().split(\" \")[-1]", 2, "a"],
     ],
     next: { input: 'last("")', answer: "", decoys: [null, " "],
-      why: "Splitting an empty string on a space gives one empty field. The original split() gives no fields at all, so [-1] would raise an IndexError on a blank line." },
+      why: "Splitting an empty string on a space gives one empty field. The AI’s split() gives no fields at all, so [-1] would raise an IndexError on a blank line." },
   },
   {
     id: "patterns", topic: "sql", table: "files(name)", title: "Find draft exports",

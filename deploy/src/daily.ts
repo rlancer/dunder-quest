@@ -56,13 +56,13 @@ async function preview(day: number, outcome: string): Promise<Response> {
   const marks = /^[01]{3}$/.test(outcome) ? [...outcome] : [];
   const good = outcome === "solved" || outcome === "111";
   const accent = good ? "#3de092" : outcome === "review" ? "#58b8ff" : "#ffc233";
-  const headline = resultLine(outcome) || "Would you merge this?";
+  const headline = resultLine(outcome) || "Does this AI’s code work?";
   p.rect(12, 12, 576, 291, "#1b1e26");
   p.frame(17, 17, 566, 281, 2, accent);
   p.text(`DUNDER QUEST  /  DAILY CODE REVIEW #${reviewNumber(day)}`, 38, 35, accent, 2);
   p.text(dateLabel(day), 38, 72, "#f8f5ec", 2);
   p.text(headline, 38, 104, accent, p.fit(headline, 524, 4));
-  ["SPOT", "PATCH", "PREDICT"].forEach((step, i) => {
+  ["CHECK", "CHOOSE", "PREDICT"].forEach((step, i) => {
     const x = 38 + i * 132;
     if (marks.length) p.rect(x, 168, 120, 30, marks[i] === "1" ? "#3de092" : "#ffc233");
     else p.frame(x, 168, 120, 30, 2, accent);
@@ -94,10 +94,10 @@ export async function dailyResponse(url: URL, now: Date): Promise<Response> {
   const base = url.origin + reviewPath(day);
   const meta = {
     title: `${result ? result + " " : ""}${title} · Dunder Quest`,
-    description: `Would you merge this AI’s ${language[review.topic]}? Find the failing test, pick the version to merge and predict what it returns.`,
+    description: `Does this AI’s ${language[review.topic]} code work? Find its mistake, if there is one, in three quick questions.`,
     url: base + (result ? outcome + "/" : ""),
     image: base + outcome + ".png",
-    imageAlt: `${title} · ${language[review.topic]} · ${result || "Would you merge this?"}`,
+    imageAlt: `${title} · ${language[review.topic]} · ${result || "Does this AI’s code work?"}`,
   };
   const body = dailyBody(review, day, today, live, now.getTime(), result);
   const response = html(shell(url.origin, meta, body), 200, "no-store");

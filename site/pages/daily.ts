@@ -4,7 +4,7 @@ import { esc } from "../../deploy/src/pages.ts";
 
 export const language = { javascript: "JavaScript", python: "Python", sql: "SQLite" };
 const letters = "ABCD";
-const steps = ["Spot", "Patch", "Predict"];
+const steps = ["Check", "Choose", "Predict"];
 
 /** A value as its own language writes it. */
 export function literal(topic: Review["topic"], value: Result): string {
@@ -63,37 +63,37 @@ export function reviewCard(review: Review): string {
   const { topic, tests } = review;
   const { answers, patches, values } = round(review);
   const show = (value: Result) => `<code>${esc(literal(topic, value))}</code>`;
-  const block = (source: string) => source.split("\n").map(line => highlight(topic, line)).join("\n");
+  const block = (source: string) => source.split("\n").map(line => `<span class="daily-line">${highlight(topic, line)}</span>`).join("");
   const original = new Set(review.code.split("\n"));
   // The lines a patch changed are marked, so three versions can be compared at a glance.
   const patchCode = (source: string) => source.split("\n").map(line =>
     `<span class="daily-line${original.has(line) ? "" : " daily-new"}">${highlight(topic, line)}</span>`).join("");
 
   const failed = answers[0];
-  const verdict = failed === 3 ? "All three tests pass. The suggestion is right."
-    : `Test ${letters[failed]} fails.`;
+  const verdict = failed === 3 ? "The AI’s code gets all three examples right."
+    : `The AI’s code gets example ${letters[failed]} wrong.`;
   const report = tests.map(([input, expected, actual], i) => {
     const pass = actual === undefined;
-    return `<li class="${pass ? "daily-pass" : "daily-fail"}"><b>${pass ? "✓ pass" : "✗ fail"}</b>
-      <span><span class="sr">Test </span>${letters[i]} · ${esc(input)}<br>${pass ? `returned ${show(expected)}`
-        : `expected ${show(expected)}, got ${show(actual!)}`}</span></li>`;
+    return `<li class="${pass ? "daily-pass" : "daily-fail"}"><b>${pass ? "✓ right" : "✗ wrong"}</b>
+      <span>${letters[i]} · ${esc(input)}<br>${pass ? `returned ${show(expected)}`
+        : `should return ${show(expected)}, but returned ${show(actual!)}`}</span></li>`;
   }).join("");
   const outcome = ({ wrong }: Patch) => wrong
-    ? `Fails test ${letters[wrong[1]]}: expected ${show(tests[wrong[1]][1])}, got ${show(wrong[2])}.`
-    : "Passes all three tests.";
+    ? `✗ Wrong for <code>${esc(tests[wrong[1]][0])}</code>: should return ${show(tests[wrong[1]][1])}, but returns ${show(wrong[2])}.`
+    : "✓ Right for all three examples.";
 
   const spot = [...tests.map(([input, expected]) =>
-    `${esc(input)} <span class="daily-expected">→ ${esc(literal(topic, expected))}</span>`), "All three pass"];
+    `${esc(input)} <span class="daily-expected"><i>should return</i> ${esc(literal(topic, expected))}</span>`),
+    "<i>None. It gets all three right.</i>"];
   const patch = patches.map(p => patchCode(p.code));
   const predict = values.map(v => esc(literal(topic, v)));
   const sql = topic === "sql";
-  const given = sql ? `The table is <code>${esc(review.table)}</code>. Each option is its rows → the expected result.`
-    : "Each option is a call → the expected result.";
-  const patchPrompt = failed === 3 ? "It works. Which rewrite is safe to merge?" : "Which patch fixes it?";
-  const patchHint = failed === 3 ? "Two of these tidy-ups break a test. Changed lines are marked."
-    : "Only one passes all three tests. Changed lines are marked.";
+  const given = `Here are three examples${sql ? ` of rows in the table <code>${esc(review.table)}</code>` : ""}, each with the result it should give. Pick the one where the AI’s code gives a different result, or D if it gets them all right.`;
+  const patchPrompt = failed === 3 ? "The code works. Which rewrite works too?" : "Which version fixes the code?";
+  const patchHint = failed === 3 ? "Here are three other ways to write it. Only one still gets all three examples right. Highlighted lines differ from the AI’s code."
+    : "Only one gets all three examples right. Highlighted lines differ from the AI’s code.";
   const input = `<code>${esc(review.next.input)}</code>`;
-  const nextHint = sql ? `The merged query runs on the rows ${input}.` : `Someone calls the merged version with ${input}.`;
+  const nextHint = sql ? `Take the correct version from question 2 and run it on new rows: ${input}` : `Take the correct version from question 2 and run ${input}`;
 
   const options = (list: string[], kind: string, notes?: string[]) => `<ol class="quiz-choices" type="A">${list.map((option, i) =>
     `<li><button class="quiz-choice" type="button"><span class="quiz-letter">${letters[i]}</span><span class="quiz-text ${kind}">${option}</span></button>${
@@ -111,20 +111,21 @@ export function reviewCard(review: Review): string {
     <ol class="daily-track" aria-label="Progress" hidden>${steps.map(s => `<li><span>${s}</span></li>`).join("")}</ol>
     <p class="quiz-n">${language[topic]}</p>
     <h2>${esc(review.title)}</h2>
+    <p class="daily-label">What the code should do</p>
     <p>${esc(review.task)}</p>
-    <figure class="code"><figcaption>AI suggestion</figcaption><pre><code>${block(review.code)}</code></pre></figure>
+    <figure class="code"><figcaption>What the AI wrote</figcaption><pre><code>${block(review.code)}</code></pre></figure>
     <noscript>
-      <h3>1. Which test fails?</h3><p>${given}</p>${plain(spot)}
+      <h3>1. Which example does the AI’s code get wrong?</h3><p>${given}</p>${plain(spot)}
       <details><summary>Show the answer</summary><p>${verdict}</p><ul class="daily-report">${report}</ul>
         <h3>2. ${patchPrompt}</h3>${plain(patch)}</details>
-      <details><summary>Show the right version</summary><p>${letters[answers[1]]}. ${esc(review.why)}</p>
-        <h3>3. What does it return?</h3><p>${nextHint}</p>${plain(predict)}</details>
+      <details><summary>Show the correct version</summary><p>${letters[answers[1]]}. ${esc(review.why)}</p>
+        <h3>3. What will the correct version return?</h3><p>${nextHint}</p>${plain(predict)}</details>
       <details><summary>Show what it returns</summary><p>${show(review.next.answer)}. ${esc(review.next.why)}</p></details>
     </noscript>
-    ${question(0, "Which test fails?", given, options(spot, "daily-call"),
+    ${question(0, "Which example does the AI’s code get wrong?", given, options(spot, "daily-call"),
       `<p>${verdict}</p><ul class="daily-report">${report}</ul>`)}
     ${question(1, patchPrompt, patchHint, options(patch, "code daily-patch", patches.map(outcome)), `<p>${esc(review.why)}</p>`)}
-    ${question(2, "One more input. What comes back?", nextHint, options(predict, "daily-call"), `<p>${esc(review.next.why)}</p>`)}
+    ${question(2, "What will the correct version return?", nextHint, options(predict, "daily-call"), `<p>${esc(review.next.why)}</p>`)}
     <section class="daily-end" aria-labelledby="daily-score" hidden>
       <p class="daily-squares" aria-hidden="true"></p>
       <h3 id="daily-score"></h3>
@@ -154,8 +155,8 @@ export function dailyBody(review: Review, day: number, today: number, live: bool
   return `
 <section class="section quiz daily" id="daily" data-day="${day}" data-today="${today}" data-now="${now}" data-live="${live}">
   <p class="kicker">Daily code review #${reviewNumber(day)} · <time datetime="${isoDay(day)}">${dateLabel(day)}</time></p>
-  <h1>Would you merge this?</h1>
-  <p class="lede">An AI assistant wrote the code. Find the test that fails, if one does. Pick the version to merge, then predict what it returns.</p>
+  <h1>Does this AI’s code work?</h1>
+  <p class="lede">Read what the code should do and what the AI wrote, then answer three quick questions. Some days there’s a mistake, and some days there isn’t.</p>
   ${result ? `<p class="daily-challenge">Shared result · <strong>${esc(result)}</strong> Your turn to try it.</p>` : ""}
   <div class="daily-week" hidden>
     <span class="daily-days" aria-hidden="true"></span><span data-progress></span>
