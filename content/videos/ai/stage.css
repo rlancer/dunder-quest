@@ -24,7 +24,7 @@ p{color:#e6e3fb;line-height:1.3}
 
 /* Title slam: a chunky pixel-bordered card, centred, that punches in and then shrinks away to a chip. */
 .slam{position:absolute;left:50%;top:44%;padding:40px 64px 46px;background:#0c1436f2;border:8px solid #000;box-shadow:0 0 0 6px var(--a),16px 16px 0 6px #000a;text-align:center;max-width:1500px;transform-origin:center}
-.slam h2{font-size:120px;color:#fff;margin:12px 0 4px;text-shadow:6px 6px 0 #000}
+.slam h2{font-size:120px;color:#fff;margin:12px 0 26px;text-shadow:6px 6px 0 #000}
 .slam p{font-size:40px}
 .slam.outro strong{margin-top:26px}
 .slam.outro .label{margin-top:22px}

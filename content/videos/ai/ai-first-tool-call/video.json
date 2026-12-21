@@ -741,7 +741,7 @@
     {
       "who": "penny",
       "text": "Claude Opus 5.5, December 2026. $4 per million tokens in. $20 per million out. Two hundred thousand in and ten thousand out is one dollar.",
-      "say": "Claude Opus five point five. December, twenty twenty-six. Four dollars per million tokens in. Twenty dollars per million out. Two hundred thousand in, and ten thousand out, is one dollar.",
+      "say": "Clawed Opus five point five. December, twenty twenty-six. Four dollars per million tokens in. Twenty dollars per million out. Two hundred thousand in, and ten thousand out, is one dollar.",
       "do": [
         {
           "at": 0,
@@ -900,7 +900,7 @@
     {
       "who": "fingers",
       "text": "JSON Schema. City is text, and it's required. Unit is Celsius or Fahrenheit, nothing else. Days is a whole number. And no extra fields.",
-      "say": "Jason Schema. City is text, and it's required. Unit is Celsius or Fahrenheit, nothing else. Days is a whole number. And no extra fields.",
+      "say": "Jason skeema. City is text, and it's required. Unit is Celsius or Fahrenheit, nothing else. Days is a whole number. And no extra fields.",
       "do": [
         {
           "at": 0,
