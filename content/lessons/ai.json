@@ -9,6 +9,11 @@
       "title": "How a model API call works",
       "summary": "One HTTP request in, one message out: roles, the system prompt, content blocks, stop_reason and usage.",
       "intro": "Every AI feature, from a chatbot to a coding agent, is built on the same small loop: send a list of messages over HTTPS, get one message back. Learn the shape of that request and response first, because tools, structured outputs, RAG and agents are all additions to it.",
+      "video": {
+        "slug": "ai-first-tool-call",
+        "start": "0:00",
+        "label": "How a model API call works"
+      },
       "cards": [
         {
           "id": "the-request",
@@ -119,6 +124,11 @@
       "title": "Tokens, context windows & cost",
       "summary": "What a token is, how to count tokens properly, how a context window fills up, and why agent loops get expensive.",
       "intro": "Models read and write tokens, pieces of words, not characters or words. Tokens decide three things you'll care about: whether a prompt fits in the model's context window, how long a reply can be, and what each call costs.",
+      "video": {
+        "slug": "ai-first-tool-call",
+        "start": "1:08",
+        "label": "Tokens and what they cost"
+      },
       "cards": [
         {
           "id": "count-tokens",
@@ -222,6 +232,11 @@
       "title": "JSON Schema: the contract for tools and outputs",
       "summary": "type, properties, required, enum and additionalProperties: the five JSON Schema keywords behind tool inputs and structured outputs.",
       "intro": "Tool definitions, structured outputs and MCP tools all describe their data in JSON Schema. It tells the model what shape to produce, and it tells your code what to accept. A handful of keywords covers almost everything you'll write.",
+      "video": {
+        "slug": "ai-first-tool-call",
+        "start": "2:05",
+        "label": "JSON Schema"
+      },
       "cards": [
         {
           "id": "weather-schema",
@@ -332,6 +347,11 @@
       "title": "Tool use: letting a model call your code",
       "summary": "Defining tools with input_schema, reading tool_use blocks, and sending back tool_result blocks matched by id.",
       "intro": "On its own, a model can only produce text. Tool use (also called function calling) lets it ask your program to do something, such as look up an order, query a database or check the weather, and then read the result. The model never runs anything itself: it asks, and your code decides and acts.",
+      "video": {
+        "slug": "ai-first-tool-call",
+        "start": "2:41",
+        "label": "Your first tool call"
+      },
       "cards": [
         {
           "id": "define-tool",
