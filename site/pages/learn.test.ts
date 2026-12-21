@@ -308,13 +308,14 @@ describe("topics, game-less topic hubs, and MCP written lessons", () => {
 
     const teachers = buildTeachers("../");
     expect(teachers).toContain('href="../learn/mcp/"');
-    expect(teachers).toContain("Written lessons");
+    // Every topic with lessons has a video too, since AI engineering's first episode.
+    expect(teachers).toMatch(/Video course &(amp;)? lessons/);
     expect(teachers).toContain("12 lessons");
     expect(teachers).not.toContain('href="../quiz/mcp/"');
   });
 });
 
-for (const [topic, series] of [["auth", "The Glass Sea"], ["hosting", "Hosting Nightmares"]] as const) {
+for (const [topic, series] of [["auth", "The Glass Sea"], ["hosting", "Hosting Nightmares"], ["ai", "Token's Eleven"]] as const) {
   test(`${topic} lessons cue ${series}'s published episodes at their real chapters`, () => {
     const course = topicVideos(topic);
     expect(course.length).toBeGreaterThan(0);
