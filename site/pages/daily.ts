@@ -1,10 +1,11 @@
-import { reviews, type Review } from "../../content/daily/reviews.ts";
-import { SITE_PAGE, esc, page } from "../lib.ts";
+import type { Review } from "../../content/daily/reviews.ts";
+import { dateLabel, isoDay, reviewPath } from "../../content/daily/calendar.ts";
+import { esc } from "../../deploy/src/pages.ts";
 
-const language = { javascript: "JavaScript", python: "Python", sql: "SQLite" };
+export const language = { javascript: "JavaScript", python: "Python", sql: "SQLite" };
 const letters = "ABCD";
 
-function reviewCard(review: Review, prefix: string, sample = false): string {
+export function reviewCard(review: Review): string {
   const { topic, tests, code, fix } = review;
   const format = (value: unknown) => {
     if (topic === "python" && typeof value === "boolean") return value ? "True" : "False";
@@ -19,43 +20,51 @@ function reviewCard(review: Review, prefix: string, sample = false): string {
   const choices = tests.map(([input, expected]) =>
     `<span class="quiz-text">${esc(input)} <span class="daily-expected">→ ${format(expected)}</span></span>`);
   choices.push("All three pass");
-  const options = choices.map((choice, i) => sample ? `<li>${choice}</li>` :
+  const options = choices.map((choice, i) =>
     `<li><button class="quiz-choice" type="button"><span class="quiz-letter">${letters[i]}</span>${choice}</button></li>`).join("");
   const lesson = `<p><strong>${verdict}</strong></p><p>${esc(review.why)}</p>
     ${fix ? snippet("Fix · passes all three tests", fix) : ""}
-    <a href="${prefix}learn/${topic}/#try">Try it in the ${language[topic]} playground →</a>`;
-  return `<article class="quiz-q" data-review="${esc(review.id)}" data-answer="${answer}"${sample ? "" : " hidden"}>
-    <p class="quiz-n">${language[topic]} · ${sample ? "Sample review" : '<span data-date></span>'}</p>
+    <a href="/learn/${topic}/#try">Try it in the ${language[topic]} playground →</a>`;
+  return `<article class="quiz-q" data-review="${esc(review.id)}" data-answer="${answer}">
+    <p class="quiz-n">${language[topic]}</p>
     <h2>${esc(review.title)}</h2>
     <p>${esc(review.task)}</p>
     ${snippet("AI suggestion", code)}
     <h3>Which test fails?</h3>
     <p class="daily-hint">${topic === "sql" ? `Rows in <code>${esc(review.table)}</code>` : "Call"} → expected result</p>
-    <ol class="quiz-choices" type="A">${options}</ol>
-    ${sample ? `<details class="quiz-why"><summary>Show the answer</summary>${lesson}</details>`
-      : `<div class="daily-result" hidden tabindex="-1"><h3></h3>${lesson}
-        <p class="fine" data-save></p></div>`}
+    <noscript><ol type="A">${choices.map(c => `<li>${c}</li>`).join("")}</ol>
+      <details><summary>Show the answer</summary>${lesson}</details></noscript>
+    <ol class="quiz-choices" type="A" hidden>${options}</ol>
+    <div class="daily-result" hidden tabindex="-1"><h3></h3>${lesson}
+      <p class="fine" data-save></p>
+      <section class="daily-share" aria-label="Share result">
+        <h3>Challenge a friend</h3>
+        <p data-message></p>
+        <div data-buttons></div>
+        <button class="btn btn-small" type="button" data-copy>Copy result</button>
+        <p class="fine" role="status" data-status></p>
+      </section>
+    </div>
   </article>`;
 }
 
-export function buildDaily(prefix: string): string {
-  return page("Daily code review", `
-<section class="section quiz daily">
-  <p class="kicker">2-minute practice · Python, JavaScript &amp; SQL</p>
-  <h1>Daily code review</h1>
+export function dailyBody(review: Review, day: number, today: number, live: boolean, now: number, result: string): string {
+  return `
+<section class="section quiz daily" id="daily" data-day="${day}" data-today="${today}" data-now="${now}" data-live="${live}">
+  <p class="kicker">Daily code review · 2-minute practice</p>
+  <h1>Code review for <time datetime="${isoDay(day)}">${dateLabel(day)}</time></h1>
+  <nav class="daily-nav" aria-label="Choose a review">
+    ${day > 0 ? `<a href="${reviewPath(day - 1)}">← Previous day</a>` : ""}
+    <a href="/daily/archive/">Review archive</a>
+    ${day < today ? `<a href="${reviewPath(day + 1)}">Next day →</a> <a href="/daily/">Today</a>` : ""}
+  </nav>
+  ${result ? `<p class="daily-challenge">Shared result · <strong>${esc(result)}</strong> Your turn to try it.</p>` : ""}
   <p class="lede">Your AI assistant proposed a change. Which test would catch a bug? Make your call, then compare it with the results from running the code.</p>
-  <noscript><p>Turn on JavaScript for today’s review and your practice history, or try this sample.</p>
-    ${reviewCard(reviews[0], prefix, true)}</noscript>
   <div class="daily-week" hidden>
     <span data-progress></span><span class="daily-days" aria-hidden="true"></span>
   </div>
-  <div class="quiz-on" id="daily">
-    ${reviews.map(review => reviewCard(review, prefix)).join("\n")}
-  </div>
-  <p class="fine">Changes at local midnight · ${reviews.length} reviews in rotation · Your answers stay in this browser.</p>
-</section>`, prefix, {
-    ...SITE_PAGE, path: "daily/", active: "quiz/", social: true,
-    description: "Keep your code review skills sharp when you work with AI. Predict a failing test and check your reasoning in two minutes a day.",
-    scripts: `<script src="${prefix}static/daily.js" defer></script>`,
-  });
+  <div class="quiz-on">${reviewCard(review)}</div>
+  <p class="fine">New review at midnight Eastern time · Choices saved on this device · Share without revealing the answer</p>
+</section>
+<script src="/static/daily.js" defer></script>`;
 }

@@ -30,13 +30,13 @@ export default defineConfig(({ mode }) => {
       compatibilityDate: "2026-10-19",
       observability: { enabled: true },
       workersDev: true,
-      // The social layer: the API, and the pages about one player. Every
+      // Daily reviews, the social API and the pages about one player. Every
       // other request is a static file and never runs the Worker.
       entrypoint: "./src/worker.ts",
       assets: {
         notFoundHandling: "404-page",
         htmlHandling: "auto-trailing-slash",
-        runWorkerFirst: ["/api/*", "/u/*", "/c/*", "/s/*"],
+        runWorkerFirst: ["/api/*", "/u/*", "/c/*", "/s/*", "/daily", "/daily/*"],
       },
       env: {
         ASSETS: bindings.assets(),

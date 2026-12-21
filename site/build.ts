@@ -34,7 +34,6 @@ import { CURB, FLATMATES, GREEDY, GRID, LIEUTENANT, NOTHING, PRINCE, QUEST, QUES
 import { FONTS, IMAGES, SHOTS, STAGES, buildGuide, buildHome, buildLesson, buildLessonsIndex, tagPlayPage } from "./pages/dunder-quest/page.ts";
 import { CAMEO_SCENES, CAMEO_SHEETS, buildSplash } from "./pages/home.ts";
 import { buildAbout } from "./pages/about.ts";
-import { buildDaily } from "./pages/daily.ts";
 import { buildSearch, buildSearchIndex } from "./pages/search.ts";
 import { buildTeachers } from "./pages/teachers.ts";
 import { buildClub, buildClubConfirm, buildClubLeave, buildFeedback, buildLeaderboards, buildMe } from "./pages/social.ts";
@@ -220,7 +219,7 @@ async function main(): Promise<void> {
   mkdirSync(join(statics, "img", "og", "quiz"), { recursive: true });
   writeFileSync(join(statics, "img", "og", "quiz", "index.png"), await quizIndexPng(quizzes));
   write(join(out, "quiz", "index.html"), buildQuizIndex(quizzes, "../"));
-  write(join(out, "daily", "index.html"), buildDaily("../"));
+  // /daily/ is rendered by the Worker. Never copy unreleased reviews to assets.
   for (const quiz of quizzes) {
     const slug = quizSlug(quiz);
     write(join(out, "quiz", slug, "index.html"), buildQuiz(quiz, quizzes, "../../"));
