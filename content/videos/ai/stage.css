@@ -1,0 +1,78 @@
+@font-face{font-family:Title;src:url(../../../games/nothing/assets/fonts/Righteous.ttf)}
+@font-face{font-family:Libre;src:url(../../../games/curb/assets/fonts/LibreFranklin.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+body{background:#070b20;color:#f3f1ff;font:700 36px Libre;--a:#ff8a2b;--c:#7fb2ff;--g:#f5b83d;overflow:hidden;width:1920px;height:1080px}
+img{image-rendering:pixelated}
+#bg{display:none}
+#scene,#cam{position:absolute;inset:0;overflow:hidden}
+#world,#mini{position:absolute;left:0;top:0;width:2112px;height:1188px}
+#world .bg,#mini .bg{position:absolute;left:0;top:0;height:auto}
+.sprite{position:absolute}
+#rain{position:absolute;inset:0;pointer-events:none}
+.drop{position:absolute;width:4px;height:16px;background:#c7d4ff70}
+#hud{position:absolute;top:0;width:100%;display:flex;align-items:center;gap:52px;padding:22px 70px;background:#0a1030e8;font-size:31px;border-bottom:4px solid #000}
+#hud:empty,#caption:empty{display:none}
+b,header{color:var(--c);letter-spacing:2px;font-size:29px}
+.meter{display:flex;gap:9px;margin-left:auto;width:300px}
+.meter i{background:#2c3a70;height:12px;flex:1}
+.meter .lit{background:var(--a)}
+h1,h2,h3,footer{font-family:Title;font-weight:400;line-height:.95;letter-spacing:1px}
+em{color:var(--a);font-style:normal}
+strong{color:var(--a);font-size:53px;display:block}
+p{color:#e6e3fb;line-height:1.3}
+.label,#caption b{display:inline-block;background:var(--c);color:#100d2a;font-size:33px;font-weight:900;letter-spacing:2px;padding:12px 24px}
+
+/* Title slam: a chunky pixel-bordered card, centred, that punches in and then shrinks away to a chip. */
+.slam{position:absolute;left:50%;top:44%;padding:40px 64px 46px;background:#0c1436f2;border:8px solid #000;box-shadow:0 0 0 6px var(--a),16px 16px 0 6px #000a;text-align:center;max-width:1500px;transform-origin:center}
+.slam h2{font-size:120px;color:#fff;margin:12px 0 4px;text-shadow:6px 6px 0 #000}
+.slam p{font-size:40px}
+.slam.outro strong{margin-top:26px}
+.slam.outro .label{margin-top:22px}
+.chip{position:absolute;left:58px;top:112px;padding:10px 26px 6px;background:#0c1436e8;border:5px solid #000;box-shadow:0 0 0 4px var(--a);opacity:0}
+.chip h3{font-size:44px;color:#fff}
+
+/* Split screen: slanted panels, a gold rule between them. */
+.panels{position:absolute;inset:0;background:#f5b83d}
+.panel{position:absolute;top:0;height:1080px;overflow:hidden;clip-path:polygon(76px 0,100% 0,calc(100% - 76px) 100%,0 100%)}
+.panel .inner{position:absolute;top:0;width:2112px;height:1188px}
+.panel .bg{position:absolute;left:0;top:0}
+.tag{position:absolute;left:0;right:0;bottom:0;padding:26px 90px 40px 60px;background:#0a1030f0;border-top:8px solid var(--a);text-align:center}
+.tag h3{font-size:64px;color:var(--g)}
+.tag p{font-size:33px;margin-top:8px}
+.banner{position:absolute;left:50%;top:130px;padding:20px 56px 26px;background:var(--a);border:8px solid #000;box-shadow:12px 12px 0 #000a}
+.banner h2{font-size:104px;color:#0a1030;white-space:nowrap}
+
+/* Code: the speaker in a pixel monitor on the left, the lesson card on the right. */
+#scene.split{background:#0a1030}
+div.split{position:absolute;inset:112px 60px 70px;display:grid;grid-template-columns:600px minmax(0,1fr);gap:50px;align-items:center}
+.monitor{position:relative;width:600px;height:400px;overflow:hidden;border:8px solid #000;box-shadow:0 0 0 6px var(--a),12px 12px 0 6px #000a}
+#mini{transform-origin:0 0}
+div.split h2{color:var(--a);font-size:60px;margin:34px 0 10px}
+div.split p{font-size:34px}
+section{border:6px solid #000;background:#0d1638;box-shadow:0 0 0 4px #3d57a8,14px 14px 0 4px #000a;min-width:0}
+header{display:block;padding:17px 35px;background:#1a2658}
+pre{font-family:Consolas,monospace;line-height:1.26;font-weight:600}
+section>pre{padding:22px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+pre div{padding-left:30px;border-left:8px solid transparent}
+.current{border-color:var(--a);background:#27386f}
+.string{color:#ffcb7a}
+.keyword{color:#9cf0ff}
+.number{color:#ffb0e6}
+
+/* Diagram: a board over the dimmed, still-panning scene. */
+#scene.diagram #cam{filter:brightness(.38) saturate(.7)}
+div.diagram{position:absolute;inset:0;text-align:center;padding:170px 85px 0}
+.diagram>h2{font-size:92px;text-shadow:6px 6px 0 #000}
+.diagram>p{font-size:38px;margin-top:10px}
+.columns{display:flex;gap:40px;margin-top:56px}
+.columns section{flex:1;padding:44px 16px 50px;border-top:12px solid var(--c);transform-origin:center bottom}
+.columns h3{color:var(--a);font-size:66px;margin:14px 0}
+.columns p{font-size:31px}
+
+/* Thumbnail */
+#scene.thumbnail{background:#000}
+.thumb{position:absolute;inset:0;padding:120px 96px;background:linear-gradient(90deg,#0a1030f5 0%,#0a1030d0 38%,transparent 66%)}
+.thumb h1{font-size:156px;margin:46px 0 26px;text-shadow:8px 8px 0 #000}
+.thumb strong{text-shadow:4px 4px 0 #000}
+footer{font-size:64px;white-space:nowrap;letter-spacing:6px;position:absolute;bottom:84px}
+

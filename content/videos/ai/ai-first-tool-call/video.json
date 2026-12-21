@@ -1,0 +1,1323 @@
+{
+  "episode": 1,
+  "series": "Token's Eleven",
+  "title": "How AI Tool Calling Works: API Calls, Tokens, JSON Schema and Your First Tool",
+  "summary": "How an AI model calls your code: what an API request and reply look like, why the model forgets everything between calls, what tokens cost, JSON Schema, and your first tool call from start to finish.",
+  "level": "beginner",
+  "duration": "4 min",
+  "durationIso": "PT3M47S",
+  "thumbnail": "videos/ai-first-tool-call.png",
+  "thumbnailAlt": "Pixel art: Max, a silver-haired mastermind in a velvet suit, holds court from an armchair in a van full of dials while Fingers, in a tangerine jumpsuit, folds her arms.",
+  "thumb": [
+    "HOW AI",
+    "CALLS TOOLS",
+    "API · tokens · JSON Schema"
+  ],
+  "thumbArt": "van",
+  "thumbCast": [
+    [
+      "max_explain",
+      374
+    ],
+    [
+      "fingers_fold",
+      460
+    ]
+  ],
+  "url": "dunderquest.com/learn/ai",
+  "fps": 30,
+  "tempo": 1.07,
+  "art": {
+    "street": "content/videos/ai/ai-first-tool-call/art/street.png",
+    "van": "content/videos/ai/ai-first-tool-call/art/van.png",
+    "shop": "content/videos/ai/ai-first-tool-call/art/shop.png",
+    "doors": "content/videos/ai/ai-first-tool-call/art/doors.png",
+    "max_explain": "content/videos/ai/art/max_explain.png",
+    "max_baffled": "content/videos/ai/art/max_baffled.png",
+    "max_smooth": "content/videos/ai/art/max_smooth.png",
+    "fingers_fold": "content/videos/ai/art/fingers_fold.png",
+    "fingers_explain": "content/videos/ai/art/fingers_explain.png",
+    "fingers_radio": "content/videos/ai/art/fingers_radio.png",
+    "penny_type": "content/videos/ai/art/penny_type.png",
+    "penny_look": "content/videos/ai/art/penny_look.png",
+    "penny_stamp": "content/videos/ai/art/penny_stamp.png"
+  },
+  "music": {
+    "file": "content/videos/ai/music_caper.ogg",
+    "gain_db": -9,
+    "duck": true
+  },
+  "sfxFiles": {
+    "sting": "content/videos/ai/sfx/sting.ogg",
+    "whoosh": "content/videos/ai/sfx/whoosh.ogg",
+    "tape": "content/videos/ai/sfx/tape.ogg",
+    "stamp": "content/videos/ai/sfx/stamp.ogg",
+    "radio": "content/videos/ai/sfx/radio.ogg",
+    "bell": "content/videos/ai/sfx/bell.ogg",
+    "cut": "content/videos/ai/sfx/cut.ogg",
+    "door": "content/videos/ai/sfx/door.ogg"
+  },
+  "sfxGain": {
+    "sting": -11,
+    "whoosh": -17,
+    "tape": -9,
+    "stamp": -10,
+    "radio": -18,
+    "bell": -13,
+    "cut": -11,
+    "door": -17
+  },
+  "cast": {
+    "max": {
+      "name": "Max Tokens",
+      "voice": "ktrGUw7rURIQyMrQZqCu"
+    },
+    "fingers": {
+      "name": "Fingers",
+      "voice": "a1OczCXSqtrzJryFHE6V"
+    },
+    "penny": {
+      "name": "Penny Ledger",
+      "voice": "jVMsZEw3hfmEAe9OUUtS"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "How a model API call works"
+    },
+    {
+      "at": "1:08",
+      "title": "Tokens and what they cost"
+    },
+    {
+      "at": "2:05",
+      "title": "JSON Schema"
+    },
+    {
+      "at": "2:41",
+      "title": "Your first tool call"
+    }
+  ],
+  "youtube": {
+    "title": "How AI Tool Calling Works: API Calls, Tokens, JSON Schema and Your First Tool",
+    "description": "How an AI model calls your code: what an API request and reply look like, why the model forgets everything between calls, what tokens cost, JSON Schema, and your first tool call from start to finish.\n\nToken's Eleven • AI engineering course, episode 1 of 5. A parody of Ocean's Eleven in which the mastermind is an AI model: Max plans everything, can't leave the van, and forgets who everyone is between calls. Fingers is your code, and Penny counts the tokens. The snippets on screen come from our checked lesson cards; they follow the Claude Messages API, with prices as of December 2026. Not affiliated with or endorsed by the makers of Ocean's Eleven.\n\nChapters\n0:00 How a model API call works\n1:08 Tokens and what they cost\n2:05 JSON Schema\n2:41 Your first tool call\n\nRead the lessons and take the quick checks for free at https://dunderquest.com/learn/ai/\n\nLike and subscribe for more Dunder Quest coding lessons! #AI #ToolCalling #LLM",
+    "tags": [
+      "ai tool calling",
+      "function calling",
+      "llm tool use",
+      "how ai agents work",
+      "llm api",
+      "claude api",
+      "json schema",
+      "llm tokens explained",
+      "max tokens",
+      "ai engineering",
+      "ai for beginners",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "AI Engineering",
+      "Lessons"
+    ],
+    "video": ""
+  },
+  "snippets": {
+    "request": {
+      "card": "the-request",
+      "lang": "HTTP",
+      "title": "What you send",
+      "code": [
+        "{",
+        "  \"model\": \"claude-opus-5-5\",",
+        "  \"max_tokens\": 1024,",
+        "  \"system\": \"You are a terse assistant for a bicycle shop.\",",
+        "  \"messages\": [",
+        "    { \"role\": \"user\", \"content\": \"Do you sell tubeless valves?\" }",
+        "  ]",
+        "}"
+      ]
+    },
+    "response": {
+      "card": "the-response",
+      "lang": "JSON",
+      "title": "What comes back",
+      "code": [
+        "  \"content\": [",
+        "    { \"type\": \"text\", \"text\": \"Yes: Presta tubeless valves in 44 mm and 60 mm.\" }",
+        "  ],",
+        "  \"stop_reason\": \"end_turn\",",
+        "  \"stop_sequence\": null,",
+        "  \"usage\": { \"input_tokens\": 31, \"output_tokens\": 18 }"
+      ]
+    },
+    "stateless": {
+      "card": "stateless",
+      "lang": "JSON",
+      "title": "Send the whole conversation, every time",
+      "code": [
+        "{",
+        "  \"model\": \"claude-opus-5-5\",",
+        "  \"max_tokens\": 1024,",
+        "  \"messages\": [",
+        "    { \"role\": \"user\", \"content\": \"Do you sell tubeless valves?\" },",
+        "    { \"role\": \"assistant\", \"content\": \"Yes: Presta tubeless valves in 44 mm and 60 mm.\" },",
+        "    { \"role\": \"user\", \"content\": \"Which length fits a 40 mm deep rim?\" }",
+        "  ]",
+        "}"
+      ]
+    },
+    "cost": {
+      "card": "cost",
+      "lang": "TypeScript",
+      "title": "Price a call from its usage",
+      "code": [
+        "// US dollars per million tokens, Claude Opus 5.5 (December 2026).",
+        "const PRICE = { input: 4, output: 20 };",
+        "",
+        "function costUsd(usage: { input_tokens: number; output_tokens: number }): number {",
+        "  return (usage.input_tokens * PRICE.input + usage.output_tokens * PRICE.output) / 1_000_000;",
+        "}",
+        "",
+        "costUsd({ input_tokens: 200_000, output_tokens: 10_000 }); // 1"
+      ]
+    },
+    "growth": {
+      "card": "agent-loop-growth",
+      "lang": "TypeScript",
+      "title": "Ten turns of resending the history",
+      "code": [
+        "// An agent loop resends the whole conversation every turn.",
+        "let history = 3_000;   // system prompt + tool definitions + first question",
+        "let billedInput = 0;",
+        "for (let turn = 1; turn <= 10; turn++) {",
+        "  billedInput += history;",
+        "  history += 1_500;    // each turn adds a tool call and its result",
+        "}",
+        "billedInput; // 97500"
+      ]
+    },
+    "schema": {
+      "card": "weather-schema",
+      "lang": "JSON",
+      "title": "The form",
+      "code": [
+        "{",
+        "  \"type\": \"object\",",
+        "  \"properties\": {",
+        "    \"city\": { \"type\": \"string\", \"description\": \"City name, e.g. Lisbon\" },",
+        "    \"unit\": { \"type\": \"string\", \"enum\": [\"celsius\", \"fahrenheit\"] },",
+        "    \"days\": { \"type\": \"integer\" }",
+        "  },",
+        "  \"required\": [\"city\"],",
+        "  \"additionalProperties\": false",
+        "}"
+      ]
+    },
+    "pass": {
+      "card": "which-pass",
+      "lang": "JSON",
+      "title": "Which of these match?",
+      "code": [
+        "[",
+        "  { \"city\": \"Lisbon\" },",
+        "  { \"city\": \"Lisbon\", \"unit\": \"celsius\", \"days\": 3 },",
+        "  { \"unit\": \"celsius\" },",
+        "  { \"city\": \"Lisbon\", \"days\": 2.5 },",
+        "  { \"city\": \"Lisbon\", \"country\": \"PT\" }",
+        "]"
+      ]
+    },
+    "tool": {
+      "card": "define-tool",
+      "lang": "JSON",
+      "title": "Offer a tool in the request",
+      "code": [
+        "      \"name\": \"get_weather\",",
+        "      \"description\": \"Get the current weather for a city. Call this whenever the user asks about weather or what to wear outside.\",",
+        "      \"input_schema\": {",
+        "        \"type\": \"object\",",
+        "        \"properties\": {",
+        "          \"city\": { \"type\": \"string\", \"description\": \"City name, e.g. Lisbon\" },",
+        "          \"unit\": { \"type\": \"string\", \"enum\": [\"celsius\", \"fahrenheit\"] }",
+        "        },",
+        "        \"required\": [\"city\"]",
+        "      }"
+      ]
+    },
+    "tooluse": {
+      "card": "tool-use-block",
+      "lang": "JSON",
+      "title": "The model asks",
+      "code": [
+        "{",
+        "  \"role\": \"assistant\",",
+        "  \"content\": [",
+        "    { \"type\": \"text\", \"text\": \"I'll check the weather in Lisbon.\" },",
+        "    {",
+        "      \"type\": \"tool_use\",",
+        "      \"id\": \"toolu_01A09q90qw90lq917835lq9\",",
+        "      \"name\": \"get_weather\",",
+        "      \"input\": { \"city\": \"Lisbon\", \"unit\": \"celsius\" }",
+        "    }",
+        "  ],",
+        "  \"stop_reason\": \"tool_use\"",
+        "}"
+      ]
+    },
+    "result": {
+      "card": "tool-result-block",
+      "lang": "JSON",
+      "title": "Your code answers",
+      "code": [
+        "{",
+        "  \"role\": \"user\",",
+        "  \"content\": [",
+        "    {",
+        "      \"type\": \"tool_result\",",
+        "      \"tool_use_id\": \"toolu_01A09q90qw90lq917835lq9\",",
+        "      \"content\": \"19°C, light wind, no rain\"",
+        "    }",
+        "  ]",
+        "}"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "who": "max",
+      "text": "Tonight, we walk into the Casino Grande, and take back what is ours.",
+      "chapter": "How a model API call works",
+      "do": [
+        {
+          "at": 0,
+          "art": "street",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_radio",
+              "x": 290
+            }
+          ],
+          "heading": "Token's Eleven",
+          "detail": "Episode 1: The Man in the Van",
+          "sfx": "sting"
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "The brass bell, from our own bicycle shop.",
+      "hold": 0.5,
+      "do": [
+        {
+          "at": 0,
+          "art": "shop",
+          "kind": "scene",
+          "chars": [],
+          "sfx": "bell"
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Great. You coming in?",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_smooth",
+              "x": 264
+            },
+            {
+              "who": "penny_type",
+              "x": 400
+            }
+          ],
+          "sfx": "door"
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "I never leave this van. I don't do doors, Fingers. I do ideas.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_smooth",
+              "x": 264
+            },
+            {
+              "who": "penny_type",
+              "x": 400
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "There are three of us. Why are we called Token's Eleven?",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "panels",
+          "panels": [
+            {
+              "who": "max_smooth",
+              "name": "Max Tokens",
+              "note": "The model. Has ideas."
+            },
+            {
+              "who": "fingers_fold",
+              "name": "Fingers",
+              "note": "Your code. Does the work.",
+              "art": "street"
+            },
+            {
+              "who": "penny_look",
+              "name": "Penny Ledger",
+              "note": "The bill. Counts everything.",
+              "art": "doors"
+            }
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "That's the budget. Eleven dollars.",
+      "hold": 0.5,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_smooth",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Okay, a customer. We're a bike shop, stay in character. To ask Max anything, I send a request: which model, a cap on the reply, a system prompt that says who he is tonight, and a list of messages.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "request",
+          "chars": [
+            {
+              "who": "fingers_radio"
+            }
+          ],
+          "heading": "A request",
+          "detail": "A model, a cap, a role and some messages.",
+          "focus": [
+            2,
+            3,
+            4,
+            6
+          ],
+          "sfx": "radio"
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "Yes. Presta tubeless valves, in forty-four and sixty millimeters.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "response",
+          "chars": [
+            {
+              "who": "max_explain"
+            }
+          ],
+          "heading": "The reply",
+          "detail": "A list of content blocks.",
+          "focus": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "And that's the reply. A list of content blocks, and a stop reason. End turn means he finished.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "response",
+          "chars": [
+            {
+              "who": "fingers_explain"
+            }
+          ],
+          "heading": "Why did he stop?",
+          "detail": "end_turn: he was done.",
+          "focus": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Nice. Which length fits a forty millimeter deep rim?",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_radio",
+              "x": 130
+            },
+            {
+              "who": "max_smooth",
+              "x": 264
+            },
+            {
+              "who": "penny_type",
+              "x": 400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "Which length of what? Who are you? Why am I wearing velvet?",
+      "hold": 0.6,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_baffled",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "sfx": "cut",
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Every call starts blank. He only knows what's in the request. So I send the whole conversation again: the question, his answer, and then the new question.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "stateless",
+          "chars": [
+            {
+              "who": "fingers_explain"
+            }
+          ],
+          "heading": "He remembers nothing",
+          "detail": "Your code is the memory.",
+          "focus": [
+            5,
+            6,
+            7
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "Ah, Fingers! It's as if I never left.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_smooth",
+              "x": 264
+            },
+            {
+              "who": "penny_type",
+              "x": 400
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "Everything he reads, and everything he says, is counted in tokens. Pieces of words. I count them all.",
+      "chapter": "Tokens and what they cost",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_smooth",
+              "x": 264
+            },
+            {
+              "who": "penny_type",
+              "x": 400
+            }
+          ],
+          "heading": "Pieces of words",
+          "detail": "Everything in, everything out.",
+          "sfx": "tape"
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "And now, the single most important part of the plan. Whatever happens in there, whatever you do, never, ever touch the",
+      "say": "And now, the single most important part of the plan. Whatever happens in there, whatever you do, never, EVER touch the...",
+      "hold": 1.3,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_explain",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "zoom": 1
+        },
+        {
+          "at": "end",
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_explain",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "zoom": 1,
+          "freeze": "max",
+          "sfx": "cut"
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Touch the what? Max? Touch the what?",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_radio",
+              "x": 130
+            },
+            {
+              "who": "max_explain",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "freeze": "max"
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "Stop reason: max tokens. He hit the cap on his reply. It is literally his name.",
+      "hold": 0.5,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_explain",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "heading": "max_tokens",
+          "detail": "He hit the cap on his reply.",
+          "sfx": "stamp",
+          "freeze": "max"
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "Claude Opus 5.5, December 2026. $4 per million tokens in. $20 per million out. Two hundred thousand in and ten thousand out is one dollar.",
+      "say": "Claude Opus five point five. December, twenty twenty-six. Four dollars per million tokens in. Twenty dollars per million out. Two hundred thousand in, and ten thousand out, is one dollar.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "cost",
+          "chars": [
+            {
+              "who": "penny_type"
+            }
+          ],
+          "heading": "What a call costs",
+          "detail": "Prices as of December 2026.",
+          "focus": [
+            2,
+            8
+          ],
+          "sfx": "tape"
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "So we've got loads of budget.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_explain",
+              "x": 130
+            },
+            {
+              "who": "max_smooth",
+              "x": 264
+            },
+            {
+              "who": "penny_type",
+              "x": 400
+            }
+          ],
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "You resend the history every turn. After ten turns the history is only 16,500 tokens. We are billed for reading 97,500.",
+      "say": "You resend the history, every turn. After ten turns, the history is only sixteen and a half thousand tokens. We are billed for reading ninety-seven thousand, five hundred.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "growth",
+          "chars": [
+            {
+              "who": "penny_look"
+            }
+          ],
+          "heading": "The history adds up",
+          "detail": "Every turn rereads everything before it.",
+          "focus": [
+            5,
+            6,
+            8
+          ],
+          "sfx": "tape"
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Talk less, Max.",
+      "hold": 0.4,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_baffled",
+              "x": 264
+            },
+            {
+              "who": "penny_type",
+              "x": 400
+            }
+          ],
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "I need to know the weather. Bring me weather.",
+      "chapter": "JSON Schema",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_explain",
+              "x": 264
+            },
+            {
+              "who": "penny_type",
+              "x": 400
+            }
+          ],
+          "heading": "Bring me weather",
+          "detail": "Vague in, vague out.",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Last time you asked for a vehicle, I came back with a pedal boat. We're using a form.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_explain",
+              "x": 130
+            },
+            {
+              "who": "max_smooth",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "JSON Schema. City is text, and it's required. Unit is Celsius or Fahrenheit, nothing else. Days is a whole number. And no extra fields.",
+      "say": "Jason Schema. City is text, and it's required. Unit is Celsius or Fahrenheit, nothing else. Days is a whole number. And no extra fields.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "schema",
+          "chars": [
+            {
+              "who": "fingers_explain"
+            }
+          ],
+          "heading": "The form",
+          "detail": "Types, required fields, allowed values.",
+          "focus": [
+            4,
+            5,
+            6,
+            8,
+            9
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "Five forms came in. Which ones pass?",
+      "hold": 3,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "pass",
+          "chars": [
+            {
+              "who": "penny_look"
+            }
+          ],
+          "heading": "Which ones pass?",
+          "detail": "Take a guess.",
+          "focus": [],
+          "sfx": "tape"
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "The first two. That is all.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "pass",
+          "chars": [
+            {
+              "who": "penny_stamp"
+            }
+          ],
+          "heading": "Two pass",
+          "detail": "Leaving out an optional field is fine.",
+          "focus": [
+            2,
+            3
+          ],
+          "sfx": "stamp"
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "This one has no city. This one wants two and a half days. And this one added a country.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "pass",
+          "chars": [
+            {
+              "who": "penny_stamp"
+            }
+          ],
+          "heading": "Three rejected",
+          "detail": "No city. Not a whole number. An extra field.",
+          "focus": [
+            4,
+            5,
+            6
+          ],
+          "sfx": "stamp"
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "I was being thorough.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_smooth",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "Rejected.",
+      "hold": 0.5,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_baffled",
+              "x": 264
+            },
+            {
+              "who": "penny_stamp",
+              "x": 400
+            }
+          ],
+          "sfx": "stamp",
+          "zoom": 2,
+          "shake": true
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Real question, Max. Do I need a jacket in Lisbon today?",
+      "chapter": "Your first tool call",
+      "do": [
+        {
+          "at": 0,
+          "art": "doors",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_radio",
+              "x": 230
+            }
+          ],
+          "heading": "The front door",
+          "detail": "Do I need a jacket in Lisbon today?",
+          "sfx": "radio"
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "I can't see outside. This van has no windows.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "max_baffled",
+              "x": 250
+            },
+            {
+              "who": "penny_type",
+              "x": 400
+            }
+          ],
+          "sfx": "radio",
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "So I give him a tool, in the request. A name, a description that says when to use it, and the form.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "tool",
+          "chars": [
+            {
+              "who": "fingers_explain"
+            }
+          ],
+          "heading": "Offer him a tool",
+          "detail": "A name, when to use it, and the form.",
+          "focus": [
+            1,
+            2,
+            3
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "Then get weather! For Lisbon! In Celsius!",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "tooluse",
+          "chars": [
+            {
+              "who": "max_explain"
+            }
+          ],
+          "heading": "He asks for it",
+          "detail": "A tool_use block, with the form filled in.",
+          "focus": [
+            6,
+            8,
+            9
+          ],
+          "sfx": "radio"
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Notice what he did. Nothing. He asked. Stop reason: tool use. My code decides whether to run it, and my code runs it.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "tooluse",
+          "chars": [
+            {
+              "who": "fingers_fold"
+            }
+          ],
+          "heading": "He asked. That's all.",
+          "detail": "Your code decides, and your code runs it.",
+          "focus": [
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Nineteen degrees. Light wind. No rain.",
+      "do": [
+        {
+          "at": 0,
+          "art": "street",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_explain",
+              "x": 260
+            }
+          ],
+          "heading": "19°C, light wind, no rain",
+          "detail": "get_weather, run by Fingers.",
+          "sfx": "door"
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "I send that back as a tool result, with the same ID as his request. Every request needs its result, or the API rejects the lot.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "result",
+          "chars": [
+            {
+              "who": "fingers_radio"
+            }
+          ],
+          "heading": "Send the result back",
+          "detail": "The ID says which request it answers.",
+          "focus": [
+            5,
+            6,
+            7
+          ],
+          "sfx": "radio"
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "Nineteen, with a light wind. A light jacket, Fingers. Preferably velvet.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "max_smooth",
+              "x": 250
+            },
+            {
+              "who": "penny_type",
+              "x": 400
+            }
+          ],
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "That's the whole trick. The model asks, your code acts, and the result goes back in.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "panels",
+          "panels": [
+            {
+              "who": "max_explain",
+              "name": "He asks",
+              "note": "tool_use"
+            },
+            {
+              "who": "fingers_explain",
+              "name": "You run it",
+              "note": "your code decides",
+              "art": "street"
+            },
+            {
+              "who": "max_smooth",
+              "name": "He answers",
+              "note": "using the tool_result"
+            }
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "We have been here four hours. We have checked the weather.",
+      "hold": 0.7,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_smooth",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "zoom": 2
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Next time, we let him ask for more than one thing. The lessons are at dunderquest dot com slash learn slash A I.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "outro",
+          "chars": [
+            {
+              "who": "fingers_explain",
+              "x": 88
+            },
+            {
+              "who": "max_smooth",
+              "x": 448
+            }
+          ],
+          "heading": "The Walkthrough",
+          "detail": "The agent loop: one errand becomes many.",
+          "sfx": "sting"
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "Excellent. And who are you?"
+    }
+  ]
+}
