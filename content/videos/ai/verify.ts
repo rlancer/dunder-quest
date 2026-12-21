@@ -46,7 +46,9 @@ export async function verify(dir: string) {
     seen.push(beat.text, beat.say ?? "");
     for (const action of beat.do ?? []) {
       assert(v.art[action.art], `art ${action.art}`);
-      for (const c of action.chars ?? []) assert(v.art[c.who], `sprite ${c.who}`);
+      for (const c of action.chars ?? [])
+        for (const pose of [c.who, ...(c.cues ?? []).flatMap((q: any) => q.pose ?? [])])
+          assert(v.rig[pose] && v.art[`act/${pose}_b0`], `sprite ${pose}`);
       for (const p of action.panels ?? []) {
         assert(v.art[p.art ?? action.art] && (!p.who || v.art[p.who]), `panel ${p.name}`);
         seen.push(p.name, p.note);
@@ -60,7 +62,7 @@ export async function verify(dir: string) {
       if (action.sfx) assert(v.sfxFiles[action.sfx], `sfx ${action.sfx}`);
     }
   }
-  for (const [key] of v.thumbCast ?? []) assert(v.art[key], `thumbnail sprite ${key}`);
+  for (const [key] of v.thumbCast ?? []) assert(v.rig[key], `thumbnail sprite ${key}`);
   for (const text of seen) assert(!BANNED.test(text), `homage limit: "${text}"`);
 
   for (const path of [...Object.values<string>(v.art), ...Object.values<string>(v.sfxFiles), v.music.file]) {

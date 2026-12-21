@@ -7,6 +7,7 @@
 //   ... --thumb             render the 1920x1080 PNG thumbnail to site/static/img/<thumbnail>
 //   ... --at 12.5 88        render specific timestamps as PNGs
 //   ... --audio-only        remix sound onto the existing out/picture.mp4
+//   ... --clip 76 96         just the picture from 76 s to 96 s, to out/clip.mp4, with the sound of the last full render
 //   ... --workers 4         parallel Chromium capture pages
 
 import { spawnSync } from "node:child_process";
@@ -87,6 +88,23 @@ function tighten(clip: string) {
   return { path: dest, d, talk };
 }
 
+// How open a mouth is, 12 times a second: 0 closed, 1 half open, 2 open, from how loud the voice is just then
+// compared with the rest of its line. Only for a video with "lipsync": true (its page draws the mouths).
+const MOUTH_FPS = 12;
+function mouths(clip: string): number[] {
+  const RATE = 12000;
+  const r = spawnSync("ffmpeg", ["-loglevel", "error", "-i", clip, "-f", "s16le", "-ac", "1", "-ar", String(RATE), "-"], { maxBuffer: 1 << 28 });
+  if (r.status !== 0) throw new Error(`ffmpeg failed:\n${r.stderr}`);
+  const pcm = new Int16Array(r.stdout.buffer, r.stdout.byteOffset, r.stdout.byteLength >> 1);
+  const win = RATE / MOUTH_FPS;
+  const rms = Array.from({ length: Math.ceil(pcm.length / win) }, (_, i) => {
+    const s = pcm.subarray(i * win, (i + 1) * win);
+    return Math.sqrt(s.reduce((n, x) => n + x * x, 0) / Math.max(1, s.length));
+  });
+  const loud = [...rms].sort((a, b) => a - b)[Math.floor(rms.length * .9)] || 1;
+  return rms.map((x) => (x < loud * .2 ? 0 : x < loud * .62 ? 1 : 2));
+}
+
 function captions(text: string, start: number, talk: [number, number][]) {
   const spoken = talk.reduce((s, [a, b]) => s + b - a, 0);
   const toClip = (x: number) => {
@@ -163,6 +181,7 @@ for (const beat of video.beats) {
     start,
     end,
     sentences: captions(beat.text, start, clip.talk),
+    ...(video.lipsync ? { mouth: mouths(clip.path) } : {}),
   });
   voices.push({ path: clip.path, at: start });
   for (const a of beat.do ?? []) {
@@ -237,7 +256,9 @@ if (ats.length) {
   process.exit(0);
 }
 
-const silent = join(OUT, "picture.mp4");
+const clipIdx = args.indexOf("--clip");
+const clipAt = clipIdx >= 0 ? [Number(args[clipIdx + 1]), Number(args[clipIdx + 2])] : null;
+const silent = join(OUT, clipAt ? "clip_picture.mp4" : "picture.mp4");
 if (!args.includes("--audio-only")) {
   const t0 = Date.now();
   const usePng = args.includes("--png");
@@ -245,7 +266,8 @@ if (!args.includes("--audio-only")) {
   const workersIdx = args.indexOf("--workers");
   const defaultWorkers = Math.min(4, Math.max(2, cpus().length));
   const workers = workersIdx >= 0 && args[workersIdx + 1] ? Math.max(1, parseInt(args[workersIdx + 1], 10) || 1) : defaultWorkers;
-  const frames = Math.ceil(T * FPS);
+  const first = clipAt ? Math.round(clipAt[0] * FPS) : 0;
+  const frames = clipAt ? Math.round((clipAt[1] - clipAt[0]) * FPS) : Math.ceil(T * FPS);
   const ext = usePng ? "png" : "jpg";
   const canDedup = !noDedup && await page.evaluate(() =>
     !document.querySelector("canvas") &&
@@ -270,7 +292,7 @@ if (!args.includes("--audio-only")) {
         const html = await p.evaluate(({ x, check }) => {
           (window as any).render(x);
           return check ? document.body.outerHTML : null;
-        }, { x: f / FPS, check: canDedup });
+        }, { x: (first + f) / FPS, check: canDedup });
         if (canDedup && html !== null && html === prevHtml && prevPath) {
           linkSync(prevPath, dest);
           deduped++;
@@ -298,6 +320,13 @@ if (!args.includes("--audio-only")) {
   }
 }
 await browser.close();
+if (clipAt) {
+  const [from, to] = clipAt;
+  run("ffmpeg", ["-y", "-loglevel", "error", "-i", silent, "-ss", String(from), "-t", String(to - from), "-i", join(OUT, `${id}.mp4`),
+    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", join(OUT, "clip.mp4")]);
+  console.log(`wrote ${join(OUT, "clip.mp4")}`);
+  process.exit(0);
+}
 
 // Audio mix: subtle looped music bed under voices + crisp UI SFX, normalized to -14 LUFS.
 const sfxFile = (name: string) => {

@@ -35,6 +35,7 @@ window.setupThumb = async cfg => {
   const {video, art} = cfg;
   await loadArt(art);
   const [top, bottom, tag] = video.thumb;
+  RIG = video.rig;
   const sprites = video.thumbCast ?? [];
   el('scene').className = 'thumbnail';
   el('scene').innerHTML = `<div id="world" style="transform:translate(${-24*S}px,${-14*S}px)">
@@ -43,6 +44,7 @@ window.setupThumb = async cfg => {
     <div class="thumb"><div class="label">AI COURSE &nbsp; / &nbsp; EPISODE ${video.episode}</div>
     <h1>${esc(top)}<br><em>${esc(bottom)}</em></h1>
     <strong>${esc(tag)}</strong><footer>DUNDER QUEST</footer></div>`;
+  document.querySelectorAll('.sprite').forEach(el => place(el, layers(art, el.dataset.key, 0, el.dataset.key === 'max_explain' ? 2 : 0, false, 0, 0, 0), el.dataset.key, Number(el.dataset.x)));
 };
 
 window.setup = async tl => {
@@ -51,13 +53,18 @@ window.setup = async tl => {
   render(0);
 };
 
-function sprite(art, key, x, scale = 1, flip = false, lift = 0, extra = '', floor = 282) {
-  const [w, h] = dims[key] ?? [100, 150];
-  const k = S * scale;
-  const left = Math.round(x - w * scale / 2) * S;
-  const top = (floor - Math.round(h * scale) - lift) * S;
-  return `<img class="sprite" data-key="${key}" data-x="${x}" src="${art[key]}" style="left:${left}px;top:${top}px;width:${w*k}px;height:${h*k}px;${flip ? 'transform:scaleX(-1);' : ''}${extra}">`;
+// One of the cast: an empty slot that act() fills with layers from art/act/ (see tools/act.py). `x` is the spot
+// they stand on; video.rig says how far left of it each pose starts, so feet and chairs stay put between poses.
+function sprite(art, key, x, scale = 1, flip = false, lift = 0, extra = '', floor = 282, cues = null) {
+  return `<div class="sprite" data-key="${key}" data-x="${x}" data-scale="${scale}" data-floor="${floor - lift}" data-cues="${cues ? esc(JSON.stringify(cues)).replaceAll('"', '&quot;') : ''}" style="${extra}"></div>`;
 }
+function layers(art, pose, body, mouth, shut, tape, headX, headY) {
+  const r = timeline?.video.rig[pose] ?? RIG[pose];
+  const img = (name, dx = 0, dy = 0) => `<img src="${art[`act/${name}`]}" style="left:${dx * S}px;top:${dy * S}px;width:${r.w * S}px;height:${r.h * S}px">`;
+  if (pose.includes('walk')) return img(`${pose}_b0`);
+  return img(`${pose}_b${body}`) + img(`${pose}_m${mouth}e${shut && r.blink ? 1 : 0}`, headX, headY) + (r.tape ? img(`${pose}_t${tape}`) : '');
+}
+let RIG = {};
 
 function highlight(line) {
   const parts = line.split(/("[^"]*"|'[^']*'|`[^`]*`|\b(?:const|function|async|await|return|if|new|export|default|null|true|false|npm|git|npx|ls|cat)\b|\b\d{3}\b)/g);
@@ -86,7 +93,7 @@ function build(i) {
   const chars = a.chars ?? [];
   if (kind === 'scene' || kind === 'confess' || kind === 'diagram' || kind === 'outro') {
     html += `<div id="cam"><div id="world"><img class="bg" src="${art[a.art]}" style="width:${BG_W*S}px">
-      ${chars.map(c => sprite(art, c.who, c.x ?? 264, c.scale ?? 1, c.flip, c.lift ?? 0, '', floorOf(a.art))).join('')}</div></div>`;
+      ${chars.map(c => sprite(art, c.who, c.x ?? 264, c.scale ?? 1, c.flip, c.lift ?? 0, '', floorOf(a.art), c.cues)).join('')}</div></div>`;
   }
   if (kind === 'scene' && a.heading) {
     html += `<div class="slam"><b>TOKEN'S ELEVEN &nbsp; / &nbsp; EPISODE ${video.episode}</b><h2>${esc(a.heading)}</h2>${a.detail ? `<p>${esc(a.detail)}</p>` : ''}</div>
@@ -129,6 +136,66 @@ function build(i) {
   el('scene').innerHTML = html;
 }
 
+// Put a character's layers in their slot. Only touches the page when something changed, so still frames stay identical.
+function place(slot, html, pose, x) {
+  const r = timeline?.video.rig[pose] ?? RIG[pose], scale = Number(slot.dataset.scale);
+  if (slot.dataset.html !== html) { slot.innerHTML = html; slot.dataset.html = html; }
+  slot.style.left = `${(x + r.left * scale) * S}px`;
+  slot.style.top = `${(Number(slot.dataset.floor) - Math.round(r.h * scale)) * S}px`;
+  slot.style.transform = scale === 1 ? '' : `scale(${scale})`;
+}
+
+// The acting (Rob, 21 December 2026: the bouncing looked weird). Nobody's whole picture moves unless they walk.
+// - The speaker's mouth follows the loudness of their voice (beats[].mouth, from render.ts), and only their head
+//   moves: a nod as a sentence starts, a small tilt now and then.
+// - Everyone blinks, each on their own clock. Fingers breathes. Penny types when she isn't looking up, and her
+//   paper tape feeds while she does.
+// - `cues` on a character change what they do mid-shot: {at, pose, x, wag, type}, `at` in seconds from the start of
+//   the shot. A new x is walked to, in real steps, at WALK art pixels a second.
+const WALK = 74;
+const hash = s => [...s].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 997, 7);
+function act(t, i) {
+  const {video, art, beats, actions} = timeline;
+  const a = actions[i], age = Math.max(0, t - a.t), clock = Math.floor(t * 12 + 1e-6);
+  const beatNo = beats.findLastIndex(b => t >= b.start && t <= b.end);
+  const beat = beats[beatNo];
+  document.querySelectorAll('.sprite').forEach(slot => {
+    let pose = slot.dataset.key, x = Number(slot.dataset.x), wag = false, type = null, walking = null;
+    const who = pose.split('_')[0], seed = hash(who);
+    for (const c of slot.dataset.cues ? JSON.parse(slot.dataset.cues) : []) {
+      if (age < c.at) break;
+      if (c.x !== undefined && c.x !== x) {
+        const need = Math.abs(c.x - x) / WALK, gone = Math.floor((age - c.at) * 12) / 12;
+        if (gone < need) { walking = Math.floor(gone * 8) % 4; x += Math.sign(c.x - x) * Math.round(gone * WALK); break; }
+        x = c.x;
+      }
+      if (c.pose) pose = c.pose;
+      wag = !!c.wag; type = c.type ?? null;
+    }
+    if (walking !== null) { place(slot, layers(art, `fingers_walk${walking}`), `fingers_walk${walking}`, x); slot.style.filter = 'none'; return; }
+    const r = video.rig[pose], frozen = a.freeze === who, talking = beat?.who === who && !frozen;
+    // Mouth, blink, head.
+    const mouth = frozen ? 2 : talking ? beat.mouth[Math.min(beat.mouth.length - 1, Math.floor((t - beat.start) * 12))] : 0;
+    const every = 34 + seed % 17, inBlink = (clock + seed) % every;
+    const shut = !frozen && (inBlink < 2 || (inBlink >= 4 && inBlink < 6 && Math.floor((clock + seed) / every) % 4 === 0));
+    let hx = 0, hy = 0;
+    if (talking) {
+      const s = beat.sentences.findLast(q => t >= q.start) ?? beat.sentences[0], into = t - s.start;
+      const n = beat.sentences.indexOf(s) + beatNo;
+      if (into < .22) hy = 1;                                   // a nod into the sentence
+      else hx = [0, 1, 0, -1][(n + Math.floor(into / 1.1)) % 4];  // then a slow tilt from side to side
+    }
+    // Body.
+    let body = 0, tape = 0;
+    if (r.breath) { const b = (clock + seed) % 32 < 14; if (b) { body = 1; hy -= 1; } }
+    if (wag) body = [1, 0, 2, 0][Math.floor(clock / 2) % 4];
+    const typing = pose === 'penny_type' && (type ?? true) && !(talking && mouth === 0);
+    if (typing) { body = [1, 0, 2, 1, 2, 0][clock % 6]; tape = Math.floor(clock / 2) % 3; }
+    place(slot, layers(art, pose, frozen ? 0 : body, mouth, shut, tape, hx, hy), pose, x);
+    slot.style.filter = frozen ? 'grayscale(1) brightness(1.15)' : talking || !beat ? 'none' : 'brightness(.86)';
+  });
+}
+
 window.render = t => {
   const {video, beats, actions, chapters, cast} = timeline;
   let i = actions.findLastIndex(a => a.t <= t);
@@ -155,68 +222,22 @@ window.render = t => {
     world.style.transform = `translate(${(-pan + sx) * S}px,${(-(CAM_Y[a.art] ?? 14) + sy) * S}px)`;
     if (a.zoom !== undefined) {
       const c = (a.chars ?? [])[a.zoom];
-      const z = 1 + .55 * easeOut(age / .22);
+      // Already zoomed in on them in the last shot? Stay there.
+      const before = actions[i - 1], same = before && before.art === a.art && before.zoom !== undefined && before.chars?.[before.zoom]?.who.split('_')[0] === c?.who.split('_')[0];
+      const z = 1 + .55 * (same ? 1 : easeOut(age / .22));
       const fx = ((c?.x ?? 264) - pan) * S, fy = (floorOf(a.art) - 118 - (CAM_Y[a.art] ?? 14)) * S;
       cam.style.transformOrigin = `${fx}px ${fy}px`;
       cam.style.transform = `scale(${z.toFixed(3)})`;
     }
   }
 
-  // Cast (Rob, 17 December 2026: less bouncing, more moving). Everything is in whole art pixels.
-  // - Someone already in the last shot on the same background walks from their old spot to the new one;
-  //   anyone new to the shot steps in from the nearer side.
-  // - The speaker leans toward whoever they're talking to as the line starts, then moves a pixel at a
-  //   time with the speech, in a pattern that varies by line.
-  // - Listeners breathe, out of step with each other, and flinch away from a [shouting] line.
-  const prev = actions[i - 1];
-  const sameSet = prev && prev.art === a.art && prev.kind !== 'split' && a.kind !== 'split';
-  const beatNo = beat ? beats.indexOf(beat) : -1;
-  const shouting = beatNo >= 0 && /^\[shouting\]/.test(video.beats[beatNo]?.say ?? '');
-  const lineAge = beat ? Math.max(0, t - beat.start) : 0;
-  const sprites = [...document.querySelectorAll('.sprite')];
-  const xs = sprites.map(img => Number(img.dataset.x));
-  const speakerX = xs[sprites.findIndex(img => img.dataset.key.split('_')[0] === speaking)];
-  sprites.forEach((img, n) => {
-    const key = img.dataset.key, who = key.split('_')[0], x = xs[n];
-    const talking = who === speaking;
-    let dx = 0, dy = 0;
-    // Entrances: walk over from the last shot, or step in from the side.
-    const before = sameSet ? (prev.chars ?? []).find(c => c.who.split('_')[0] === who) : null;
-    const from = before ? (before.x ?? 264) : (a.kind === 'scene' || a.kind === 'outro') && a.freeze !== who && age < .5 ? x + (x < 264 ? -22 : 22) : x;
-    const walk = clamp(step(age, 12) / (before ? .55 : .35));
-    if (from !== x && walk < 1) {
-      dx += Math.round((from - x) * (1 - easeOut(walk)));
-      dy -= Math.floor(age * 8) % 2;
-    }
-    if (talking) {
-      // Lean toward the listener (or the middle of the shot) as the line starts.
-      const toward = Math.sign(((sprites.length > 1 ? xs.find((_, k) => k !== n) : 264) ?? 264) - x) || 1;
-      const lean = lineAge < .5 ? Math.round(Math.sin(clamp(lineAge / .5) * Math.PI) * 3) : 0;
-      dx += toward * lean;
-      const pattern = [[0, -1, -1, 0, 0, 0, -1, 0], [0, 0, -1, -1, 0, -1, 0, 0], [-1, 0, 0, -1, -1, 0, 0, 0]][Math.max(0, beatNo) % 3];
-      dy += pattern[Math.floor(t * 7) % 8];
-      if (shouting && Math.floor(t * 7) % 8 === 2) dx += toward;
-    } else {
-      // Breathing, offset per character, and a flinch away from a shout.
-      dy -= Math.floor(t * 1.6 + n * .7) % 2;
-      if (shouting && speakerX !== undefined && lineAge < .45) {
-        const away = Math.sign(x - speakerX) || 1;
-        dx += away * Math.round(Math.sin(clamp(lineAge / .45) * Math.PI) * 4);
-        dy -= lineAge < .12 ? 1 : 0;
-      }
-    }
-    // Cut off by max_tokens: perfectly still, and drained of colour.
-    const frozen = a.freeze === who;
-    if (frozen) dx = dy = 0;
-    img.style.translate = `${dx * S}px ${dy * S}px`;
-    img.style.filter = frozen ? 'grayscale(1) brightness(1.15)' : talking || !speaking ? 'none' : 'brightness(.82)';
-  });
+  act(t, i);
 
   // Title slam: punches in, holds, then shrinks to a corner chip so the scene gets the screen back.
   const slam = document.querySelector('.slam:not(.outro)'), chip = document.querySelector('.chip');
   if (slam) {
     const sa = step(age, 30);
-    const hold = Math.min(2.6, span - .4);
+    const hold = Math.min(a.slam ?? 2.6, span - .4);
     const inS = 2.1 - 1.1 * backOut(sa / .28);
     const out = clamp((sa - hold) / .25);
     slam.style.opacity = sa < hold + .25 ? String(clamp(sa / .08)) : '0';
