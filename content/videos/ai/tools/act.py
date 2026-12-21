@@ -9,8 +9,9 @@ variant, such as a wagging finger, typing hands or a breath in), <pose>_m<mouth>
 closed, 1 half open, 2 open) and <pose>_t<n>.png (Penny's paper tape, three steps). act/rig.json says what each pose
 has, and how far to shift it so that feet, chair and table stay put when the pose changes.
 
-Mouths and eyelids are drawn here, pixel by pixel, over the sprite as it is, so nobody's face drifts. A patch is
-(row, first column, letters); the letters are colours (see INK) and '.' leaves a pixel alone."""
+Mouths and eyelids are drawn here, over the sprite as it is, so nobody's face drifts. A patch is
+(row, first column, letters); the letters are colours (see INK) and '.' leaves a pixel alone. Every number here is in the stage's art pixels; the sprites have K = 2 pixels to
+each (see snap.py), so patches are doubled with their corners rounded off."""
 import json
 from pathlib import Path
 import numpy as np
@@ -64,17 +65,41 @@ RIG = {
     "penny_stamp": {"head": [(14, 49, 20, 51), (49, 54, 24, 41)], "tape": True, "m0": [], "m1": [(52, 30, "kkk")], "m2": [(52, 30, "kkk"), (53, 30, "kkk")]},
 }
 
+K = 2
+def double(g):
+    """Scale2x: twice the size, with diagonal steps smoothed."""
+    p = np.pad(g, 1, constant_values=".")
+    up, left, right, down, c = p[:-2, 1:-1], p[1:-1, :-2], p[1:-1, 2:], p[2:, 1:-1], g
+    out = np.repeat(np.repeat(g, 2, 0), 2, 1)
+    ok = (up != down) & (left != right)
+    for dy, dx, v, h in ((0, 0, up, left), (0, 1, up, right), (1, 0, down, left), (1, 1, down, right)):
+        out[dy::2, dx::2] = np.where(ok & (v == h), v, c)
+    return out
+
 def patch(a, rows, ink):
     a = a.copy()
+    g = np.full((a.shape[0] // K, a.shape[1] // K), ".")
     for y, x, letters in rows:
         for i, c in enumerate(letters):
-            if c != "." and a[y, x + i, 3]:
-                a[y, x + i, :3] = ink[c]
+            if c != ".": g[y, x + i] = c
+    g = double(g)
+    for c in set(g.flat) - {"."}: a[(g == c) & (a[:, :, 3] > 0), :3] = ink[c]
     return a
+
+def local(ink, a):
+    """INK's colours, matched to the ones this sprite's face really uses."""
+    px = a[: a.shape[0] // 3][a[: a.shape[0] // 3, :, 3] > 0][:, :3].astype(int)
+    out = {}
+    for c, want in ink.items():
+        near = px[np.abs(px - want).sum(1) < 60]
+        vals, n = np.unique(near, axis=0, return_counts=True) if len(near) else ([want], np.array([1]))
+        out[c] = tuple(int(v) for v in vals[n.argmax()])
+    return out
 
 def shift(a, box, dx, dy):
     """Move a box of pixels, leaving what was under it (so a hand pressed down leaves no hole)."""
-    x0, y0, x1, y1 = box
+    x0, y0, x1, y1 = (K * v for v in box)
+    dx, dy = K * dx, K * dy
     out, part = a.copy(), a[y0:y1, x0:x1]
     if dx: out[y0:y1, x0:x1] = 0  # a finger tilts against empty air
     for y in range(part.shape[0]):
@@ -87,7 +112,7 @@ def load(pose): return np.array(Image.open(ART / f"{pose}.png").convert("RGBA"))
 
 def align(a, ref):
     """How far right to move pose `a` so its lower part (boots, chair, table) sits on ref's."""
-    rows = 40
+    a, ref, rows = a[::K, ::K], ref[::K, ::K], 40
     A, B = a[-rows:, :, 3] > 0, ref[-rows:, :, 3] > 0
     best = max(range(-50, 51), key=lambda d: sum(np.logical_and(A[:, x], B[:, x + d]).sum() for x in range(A.shape[1]) if 0 <= x + d < B.shape[1]))
     return best
@@ -97,16 +122,16 @@ for old in OUT.glob("*.png"): old.unlink()
 rig = {}
 for pose, r in RIG.items():
     who = pose.split("_")[0]
-    a, ink = load(pose), INK[who]
+    a = load(pose); ink = local(INK[who], a)
     mask = np.zeros(a.shape[:2], bool)
-    for y0, y1, x0, x1 in r["head"]: mask[y0:y1, x0:x1] = True
-    neck = max(y1 for _, y1, _, _ in r["head"])
+    for y0, y1, x0, x1 in r["head"]: mask[K * y0:K * y1, K * x0:K * x1] = True
+    neck = K * max(y1 for _, y1, _, _ in r["head"])
     head = a.copy(); head[~mask] = 0
-    body = a.copy(); body[mask & (np.arange(a.shape[0])[:, None] < neck - 2)] = 0  # two rows of neck stay, under the head
+    body = a.copy(); body[mask & (np.arange(a.shape[0])[:, None] < neck - 2 * K)] = 0  # two rows of neck stay, under the head
     bodies = [body]
     if r.get("breath"):  # chest and shoulders rise a pixel; the belt row stretches to cover it
-        up, y = body.copy(), r["breath"]
-        up[: y - 1] = body[1:y]
+        up, y = body.copy(), K * r["breath"]
+        up[: y - K] = body[K:y]
         bodies.append(up)
     if r.get("fps_wag"):
         for d in (-1, 1):
@@ -116,26 +141,34 @@ for pose, r in RIG.items():
     for k, b in enumerate(bodies): save(b, f"{pose}_b{k}")
     for m in range(3):
         for e in range(2 if r.get("shut") else 1):
-            save(patch(patch(head, r[f"m{m}"], ink), r["shut"] if e else [], ink), f"{pose}_m{m}e{e}")
+            h = patch(head, r[f"m{m}"], ink)
+            if e:
+                if who != "penny":  # no sliver of eye white round a shut lid (Penny's glasses are that colour)
+                    ys, xs = [y for y, _, _ in r["shut"]], [x + i for _, x, s in r["shut"] for i in range(len(s))]
+                    eye = np.zeros(h.shape[:2], bool)
+                    eye[K * (min(ys) - 1):K * (max(ys) + 2), K * (min(xs) - 1):K * (max(xs) + 2)] = True
+                    h[eye & (h[:, :, 2] > 95) & (h[:, :, 3] > 0), :3] = ink["s"]
+                h = patch(h, r["shut"], ink)
+            save(h, f"{pose}_m{m}e{e}")
     if r.get("tape"):
         rgb = a[:, :, :3].astype(int)
         cream = (rgb[:, :, 0] > 215) & (rgb[:, :, 1] > 185) & (rgb[:, :, 2] > 120) & (a[:, :, 3] > 0)
-        cream[:49] = False; cream[:, :46] = False
+        cream[: 49 * K] = False; cream[:, : 46 * K] = False
         for n in range(3):
             line = np.zeros_like(a)
-            on = cream & (((np.arange(a.shape[0])[:, None] - 2 * n) % 6) == 0)
+            on = cream & (((np.arange(a.shape[0])[:, None] - 2 * K * n) % (6 * K)) < K)
             line[on] = (190, 150, 96, 255)
             save(line, f"{pose}_t{n}")
-    rig[pose] = {"w": a.shape[1], "h": a.shape[0], "bodies": len(bodies), "breath": bool(r.get("breath")), "blink": bool(r.get("shut")), "tape": bool(r.get("tape"))}
+    rig[pose] = {"w": a.shape[1] // K, "h": a.shape[0] // K, "bodies": len(bodies), "breath": bool(r.get("breath")), "blink": bool(r.get("shut")), "tape": bool(r.get("tape"))}
 for n in range(4):
     a = load(f"fingers_walk{n}")
     save(a, f"fingers_walk{n}_b0")
-    rig[f"fingers_walk{n}"] = {"w": a.shape[1], "h": a.shape[0], "bodies": 1}
+    rig[f"fingers_walk{n}"] = {"w": a.shape[1] // K, "h": a.shape[0] // K, "bodies": 1}
 REF = {"max": "max_explain", "fingers": "fingers_fold", "penny": "penny_type"}
 for pose, r in rig.items():
     ref = REF[pose.split("_")[0]]
     # Left edge, in pixels from the spot the character stands on.
-    r["left"] = align(load(pose), load(ref)) - load(ref).shape[1] // 2
-    if "walk" in pose: r["left"] = -round(np.where(load(pose)[60:80, :, 3].any(0))[0].mean())
+    r["left"] = align(load(pose), load(ref)) - load(ref).shape[1] // K // 2
+    if "walk" in pose: r["left"] = -round(np.where(load(pose)[60 * K:80 * K, :, 3].any(0))[0].mean() / K)
 (OUT / "rig.json").write_text(json.dumps(rig, indent=1) + "\n")
 print(len(list(OUT.glob("*.png"))), "layers;", {p: r["left"] for p, r in rig.items()})

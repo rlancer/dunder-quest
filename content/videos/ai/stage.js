@@ -122,9 +122,11 @@ function build(i) {
     // The caper's split screen: one slanted panel per crew member (or idea), each with its own backdrop.
     const n = a.panels.length, pw = VIEW_W / n;
     html += `<div class="panels">${a.panels.map((p, k) => {
-      const x = p.x ?? 264, scale = p.scale ?? 1.25;
+      const x = p.x ?? 264, scale = p.scale ?? 1.5;
+      // Low enough that nobody's hair goes under the bar at the top; their feet go behind the name instead.
+      const ground = p.art ?? a.art, floor = Math.max(floorOf(ground), (CAM_Y[ground] ?? 14) + 28 + (p.who ? Math.round(video.rig[p.who].h * scale) : 0));
       return `<div class="panel" style="left:${k * pw * S - 40}px;width:${pw * S + 80}px"><div class="inner" style="left:${Math.round((pw / 2 + 10 - x) * S)}px">
-        <img class="bg" src="${art[p.art ?? a.art]}" style="width:${BG_W * S}px">${p.who ? sprite(art, p.who, x, scale, p.flip, 0, '', floorOf(p.art ?? a.art), p.cues) : ''}</div>
+        <img class="bg" src="${art[p.art ?? a.art]}" style="width:${BG_W * S}px">${p.who ? sprite(art, p.who, x, scale, p.flip, 0, '', floor, p.cues) : ''}</div>
         <div class="tag"><h3>${esc(p.name)}</h3><p>${esc(p.note)}</p></div></div>`;
     }).join('')}</div>${a.heading ? `<div class="banner"><h2>${esc(a.heading)}</h2></div>` : ''}`;
   }
@@ -224,7 +226,8 @@ window.render = t => {
       const c = (a.chars ?? [])[a.zoom];
       // Already zoomed in on them in the last shot? Stay there.
       const before = actions[i - 1], same = before && before.art === a.art && before.zoom !== undefined && before.chars?.[before.zoom]?.who.split('_')[0] === c?.who.split('_')[0];
-      const z = 1 + .55 * (same ? 1 : easeOut(age / .22));
+      // 1.5 keeps every art pixel exactly 3 screen pixels (2 in a wide shot).
+      const z = 1 + .5 * (same ? 1 : easeOut(age / .22));
       const fx = ((c?.x ?? 264) - pan) * S, fy = (floorOf(a.art) - 118 - (CAM_Y[a.art] ?? 14)) * S;
       cam.style.transformOrigin = `${fx}px ${fy}px`;
       cam.style.transform = `scale(${z.toFixed(3)})`;

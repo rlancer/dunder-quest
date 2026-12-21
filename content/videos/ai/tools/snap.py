@@ -1,6 +1,9 @@
 """Snap pixel.py's raw art to a true pixel grid: every bg_<name>.png becomes the episode's art/<name>.png
-at 528x297 (72 colours, no dither), and each sheet in SHEETS is cut into its pose sprites in
+at 1056x594 (128 colours, no dither), and each sheet in SHEETS is cut into its pose sprites in
 content/videos/ai/art/ (shared by every episode; Fingers stands 172 px tall, Max sits at 154 with his chair).
+
+The stage counts in 480x270 art pixels, but the art is drawn at K = 2 pixels for each of those: at 1 the close-ups were
+made of 6-pixel blocks and Max's gold cravat was gone (Rob, 21 December 2026: "it gets all pixelated").
 
   python3 content/videos/ai/tools/snap.py ai-first-tool-call
 
@@ -15,13 +18,15 @@ RAW = REPO / SLUG / "out/pixel_raw"
 EP = REPO / SLUG / "art"; EP.mkdir(exist_ok=True)
 SPR = REPO / "art"; SPR.mkdir(exist_ok=True)
 
+K = 2
+
 def quant(im, colors):
-    return im.quantize(colors=colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
+    return im.quantize(colors=colors, method=Image.Quantize.MEDIANCUT, kmeans=3, dither=Image.Dither.NONE).convert("RGB")
 
 for raw in sorted(RAW.glob("bg_*.png")):
     out = raw.stem[3:]
-    im = Image.open(raw).convert("RGB").resize((528, 297), Image.LANCZOS)
-    quant(im, 72).save(EP / f"{out}.png", optimize=True)
+    im = Image.open(raw).convert("RGB").resize((528 * K, 297 * K), Image.LANCZOS)
+    quant(im, 128).save(EP / f"{out}.png", optimize=True)
 
 SHEETS = {"sheet_max": (["max_explain", "max_baffled", "max_smooth"], 154),
           "sheet_fingers": (["fingers_fold", "fingers_explain", "fingers_radio"], 172),
@@ -50,8 +55,13 @@ for sheet, (names, height) in SHEETS.items():
     for nm, (x0, y0, x1, y1) in zip(names, boxes):
         crop = im.crop((x0, y0, x1, y1))
         w, h = max(1, round(crop.width * k)), max(1, round(crop.height * k))
-        small = crop.resize((w, h), Image.LANCZOS)
-        rgb = quant(small.convert("RGB"), 40)
+        small = crop.resize((w * K, h * K), Image.LANCZOS)
+        # Colours are picked from the character only, so what's behind them doesn't use any up.
+        solid = np.array(small)[:, :, 3] > 110
+        px = np.array(small.convert("RGB"))
+        pal = quant(Image.fromarray(px[solid][None]), 96)
+        px[solid] = np.array(pal)[0]
+        rgb = Image.fromarray(px)
         alpha = small.getchannel("A").point(lambda v: 255 if v > 110 else 0)
         rgb.putalpha(alpha)
         rgb.save(SPR / f"{nm}.png", optimize=True)
