@@ -109,7 +109,7 @@ function build(i) {
     const sameCard = prev && prev.kind === 'split' && prev.snippet === a.snippet;
     html += `<div class="split${sameCard ? ' same' : ''}">
       <div class="left"><div class="monitor"><div id="mini"><img class="bg" src="${art[a.art]}" style="width:${BG_W*S}px">
-        ${who ? sprite(art, who.who, 170, who.scale ?? 1, who.flip, 0, '', floorOf(a.art)) : ''}</div></div>
+        ${who ? sprite(art, who.who, 170, who.scale ?? 1, who.flip, 0, '', floorOf(a.art), who.cues) : ''}</div></div>
         <h2>${esc(a.heading)}</h2><p>${esc(a.detail ?? '')}</p></div>
       <section><header>${esc(lang)} &nbsp; / &nbsp; ${esc(title)}</header>
       <pre style="font-size:${size}px">${code.map((line, n) => `<div class="${[].concat(a.focus ?? []).includes(n+1) ? 'current' : ''}">${highlight(line) || ' '}</div>`).join('')}</pre></section></div>`;
@@ -124,7 +124,7 @@ function build(i) {
     html += `<div class="panels">${a.panels.map((p, k) => {
       const x = p.x ?? 264, scale = p.scale ?? 1.25;
       return `<div class="panel" style="left:${k * pw * S - 40}px;width:${pw * S + 80}px"><div class="inner" style="left:${Math.round((pw / 2 + 10 - x) * S)}px">
-        <img class="bg" src="${art[p.art ?? a.art]}" style="width:${BG_W * S}px">${p.who ? sprite(art, p.who, x, scale, p.flip, 0, '', floorOf(p.art ?? a.art)) : ''}</div>
+        <img class="bg" src="${art[p.art ?? a.art]}" style="width:${BG_W * S}px">${p.who ? sprite(art, p.who, x, scale, p.flip, 0, '', floorOf(p.art ?? a.art), p.cues) : ''}</div>
         <div class="tag"><h3>${esc(p.name)}</h3><p>${esc(p.note)}</p></div></div>`;
     }).join('')}</div>${a.heading ? `<div class="banner"><h2>${esc(a.heading)}</h2></div>` : ''}`;
   }
@@ -252,7 +252,7 @@ window.render = t => {
   if (plate) plate.style.transform = `translateX(${Math.round(-900 * (1 - easeOut(step(age, 30) / .35)))}px)`;
 
   // Code: the inspector slides in (unless it's the same card as the last shot), lines type in fast.
-  const split = document.querySelector('.split');
+  const split = document.querySelector('#scene .split');  // not #scene itself, which has the class too
   if (split) {
     const sa = step(age, 30);
     const sec = split.querySelector('section');
