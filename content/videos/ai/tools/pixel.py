@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Pixel art for Token's Eleven: empty backgrounds and character pose sheets, raw (snap.py then snaps them to
-the pixel grid). Run from the repo root; name prompts to make only those:
+the pixel grid). Run from the repo root; name prompts to make only those (the FROM_SHEET poses are only made
+when named):
 
   python3 content/videos/ai/tools/pixel.py ai-first-tool-call
   python3 content/videos/ai/tools/pixel.py ai-first-tool-call bg_van sheet_max
@@ -33,6 +34,11 @@ FINGERS = ("Fingers, a wiry woman in her thirties with brown skin, a short black
 PENNY = ("Penny, a tiny, stern, deadpan elderly East Asian woman with a silver bun, square black glasses, a mustard cardigan and "
          "dark trousers, always seated on a stool behind the same small wooden table with a brass adding machine, with blank "
          "paper tape spilling from it to the floor (table, stool and machine are part of the sprite in every pose)")
+# Extra poses, drawn from a sheet we already have, so the character stays the same: name -> (reference sheet, prompt).
+FROM_SHEET = {
+    "sheet_fingers_walk": ("sheet_fingers", PIX + """A walk-cycle sprite sheet on a fully transparent background: exactly the character in the reference image (same face, afro with pencil, tangerine jumpsuit, brown boots, same proportions, same pixel size, same palette), walking to the right, body in side view, drawn exactly FOUR times side by side with wide clear empty gaps: contact (right leg forward, left leg back), passing (legs together, one knee bent), contact (left leg forward, right leg back), passing (other knee bent). Arms swing naturally and stay close to the body, hands empty. Head at the same height in every frame. No ground, no shadow, no labels."""),
+    "sheet_fingers_wave": ("sheet_fingers", PIX + """A sprite sheet on a fully transparent background: exactly the character in the reference image (same face, afro with pencil, tangerine jumpsuit, brown boots, same proportions, same pixel size, same palette), standing facing right in three-quarter view, drawn exactly THREE times side by side with wide clear empty gaps. Pose 1: leaning slightly forward, one arm stretched out to the right at face height, palm open, fingers up, as if waving a hand in front of someone's face. Pose 2: the same, the outstretched hand tilted the other way in the wave. Pose 3: turned to the viewer, both palms up in a baffled shrug. Feet identical in poses 1 and 2. No ground, no shadow, no labels."""),
+}
 EPISODES = {"ai-first-tool-call": {
     "bg_street": (BG + "Night on a steep cobbled Lisbon street with tiled houses and tram tracks. On the left, a parked midnight-blue "
                   "van with bicycle wheels on its roof, closed doors. On the right across the street, a grand glowing golden casino "
@@ -56,9 +62,12 @@ EPISODES = {"ai-first-tool-call": {
                     "slam it down, face still deadpan.", "3:2"),
 }}
 
-def one(name, prompt, ratio, raw):
+def one(name, prompt, ratio, raw, ref=None):
     body = {"model": "openai/gpt-image-2.5-flare", "prompt": prompt, "n": 1, "aspect_ratio": ratio, "quality": "high",
             "background": "transparent" if name.startswith("sheet") else "opaque"}
+    if ref:
+        url = "data:image/png;base64," + base64.b64encode((raw / f"{ref}.png").read_bytes()).decode()
+        body["input_references"] = [{"type": "image_url", "image_url": {"url": url}}]
     req = urllib.request.Request("https://openrouter.ai/api/v1/images", data=json.dumps(body).encode(), method="POST",
         headers={"Authorization": "Bearer dummy", "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=600) as r:
@@ -73,5 +82,6 @@ if __name__ == "__main__":
     raw.mkdir(parents=True, exist_ok=True)
     prompts = EPISODES[slug]
     names = sys.argv[2:] or list(prompts)
+    make = lambda n: one(n, FROM_SHEET[n][1], "3:2", raw, FROM_SHEET[n][0]) if n in FROM_SHEET else one(n, *prompts[n], raw)
     with ThreadPoolExecutor(7) as ex:
-        for r in ex.map(lambda n: one(n, *prompts[n], raw), names): print(r, flush=True)
+        for r in ex.map(make, names): print(r, flush=True)

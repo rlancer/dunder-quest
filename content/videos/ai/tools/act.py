@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Turn the pose sprites in content/videos/ai/art/ into a rig the stage can act with. Run from the repo root after
+snap.py:
+
+  python3 content/videos/ai/tools/act.py
+
+For every pose in RIG it writes layers the size of the sprite to art/act/: <pose>_b<k>.png (the body: k is a
+variant, such as a wagging finger, typing hands or a breath in), <pose>_m<mouth>e<shut>.png (the head: mouth 0
+closed, 1 half open, 2 open) and <pose>_t<n>.png (Penny's paper tape, three steps). act/rig.json says what each pose
+has, and how far to shift it so that feet, chair and table stay put when the pose changes.
+
+Mouths and eyelids are drawn here, pixel by pixel, over the sprite as it is, so nobody's face drifts. A patch is
+(row, first column, letters); the letters are colours (see INK) and '.' leaves a pixel alone."""
+import json
+from pathlib import Path
+import numpy as np
+from PIL import Image
+
+ART = Path(__file__).resolve().parents[1] / "art"
+OUT = ART / "act"
+INK = {
+    "max": {"s": (255, 146, 73), "d": (196, 114, 53), "k": (30, 10, 20), "m": (112, 100, 110)},
+    "fingers": {"s": (192, 76, 22), "d": (120, 40, 22), "k": (40, 14, 24), "t": (240, 205, 160), "l": (146, 40, 18)},
+    "penny": {"s": (255, 148, 56), "d": (196, 104, 24), "k": (56, 18, 20)},
+}
+# head: rows (from, to) -> columns (from, to) that belong to the head.
+RIG = {
+    "max_explain": {"head": [(0, 28, 17, 50), (28, 38, 19, 42)], "fps_wag": True,
+        "m0": [(30, 31, "mmmm"), (31, 31, "sdkkd"), (32, 31, "sssss"), (33, 31, "sssss"), (34, 31, "ssssd")],
+        "m1": [(30, 31, "mmmm"), (31, 31, "dkkkd"), (32, 31, "sdkds"), (33, 31, "sssss"), (34, 31, "ssssd")], "m2": [],
+        "shut": [(20, 29, "sss"), (21, 30, "dddds"), (22, 30, "kkkkd"), (22, 37, "ss"), (23, 38, "kk")]},
+    "max_smooth": {"head": [(0, 38, 20, 51)], "m0": [], "m1": [(33, 33, "kkk"), (34, 33, "sds")],
+        "m2": [(33, 32, "kkkk"), (34, 33, "kkk"), (35, 33, "dds")],
+        "shut": [(22, 30, "dddd"), (23, 30, "skkkk"), (24, 39, "dkkk"), (25, 40, "s")]},
+    "max_baffled": {"head": [(0, 38, 24, 54)], "m0": [(34, 46, "ssdd"), (35, 46, "sssd")], "m1": [],
+        "m2": [(33, 47, "kk"), (34, 46, "kkkk"), (35, 46, "kkkk"), (36, 47, "kk")],
+        "shut": [(22, 39, "sssss"), (23, 39, "sddds"), (24, 39, "kkkkk"), (25, 40, "ssss"), (21, 47, "sss"), (22, 47, "sss"), (23, 47, "kkk")]},
+    "fingers_fold": {"head": [(0, 35, 5, 44)], "breath": 82, "m0": [], "m1": [(30, 31, "dkkkd"), (31, 32, "kkk"), (32, 32, "lll")],
+        "m2": [(29, 32, "kkk"), (30, 31, "dtttd"), (31, 31, "dkkkd"), (32, 32, "kkk"), (33, 32, "lll")],
+        "shut": [(23, 24, "ddddd"), (24, 24, "sssss"), (25, 24, "skkkks"), (21, 34, "sss"), (22, 34, "ddd"), (23, 34, "kkk")]},
+    "fingers_radio": {"head": [(0, 22, 7, 44), (22, 28, 8, 44), (28, 30, 12, 44), (30, 31, 13, 44), (31, 35, 14, 40), (35, 36, 17, 30)], "breath": 82,
+        "m0": [(30, 16, "sdddd"), (31, 16, "dkkkd"), (32, 16, "sllls")], "m1": [],
+        "m2": [(30, 16, "dkkkd"), (31, 16, "ktttk"), (32, 16, "kkkkk"), (33, 17, "lll")],
+        "shut": [(23, 21, "ddddd"), (24, 21, "sssss"), (25, 21, "kkkkk"), (24, 15, "ddd"), (25, 15, "kkk")]},
+    "fingers_explain": {"head": [(0, 36, 34, 71)], "breath": 82,
+        "m0": [(29, 44, "sssss"), (30, 44, "dkkkd"), (31, 44, "sllls"), (32, 45, "sss")], "m1": [],
+        "m2": [(29, 44, "dkkkd"), (30, 44, "ktttk"), (31, 44, "kkkkk"), (32, 45, "lll")],
+        "shut": [(22, 49, "dddddd"), (23, 50, "sssss"), (24, 50, "sssss"), (25, 50, "kkkkk"), (22, 42, "dd"), (23, 42, "ss"), (24, 42, "kk")]},
+    "fingers_wave0": {"head": [(0, 35, 22, 61)], "m0": [], "m1": [(31, 51, "kkkk"), (32, 51, "lll")],
+        "m2": [(30, 51, "kkkk"), (31, 51, "kttk"), (32, 51, "kkkk"), (33, 51, "lll")],
+        "shut": [(24, 44, "ddddds"), (25, 44, "ssssss"), (26, 45, "kkkkk"), (23, 54, "ddd"), (24, 54, "kkk")]},
+    "fingers_wave1": {"head": [(0, 36, 24, 64)], "m0": [], "m1": [(32, 54, "kkkk"), (33, 54, "lll")],
+        "m2": [(31, 54, "kkkk"), (32, 54, "kttk"), (33, 54, "kkkk"), (34, 54, "lll")],
+        "shut": [(25, 47, "dddddd"), (26, 48, "kkkkk"), (23, 57, "dd"), (24, 57, "kk")]},
+    "fingers_shrug": {"head": [(0, 37, 20, 65)], "breath": 82,
+        "m0": [(32, 39, "ssssss"), (33, 39, "dkkkkd"), (34, 40, "llll")], "m1": [],
+        "m2": [(32, 39, "dkkkkd"), (33, 39, "kttttk"), (34, 39, "kkkkkk"), (35, 40, "llll")],
+        "shut": [(25, 34, "dddd"), (26, 34, "ssss"), (27, 34, "kkkk"), (24, 43, "ddddd"), (25, 43, "sssss"), (26, 43, "kkkkk")]},
+    "penny_type": {"head": [(0, 31, 19, 55), (31, 34, 25, 50), (34, 40, 30, 50)], "tape": True,
+        "hands": [(26, 53, 39, 61), (41, 50, 51, 57)], "m0": [], "m1": [(39, 36, "kkk")], "m2": [(38, 36, "kkk"), (39, 36, "kkk")]},
+    "penny_look": {"head": [(0, 35, 11, 45), (35, 37, 20, 37), (37, 38, 21, 36), (38, 40, 23, 35)], "tape": True,
+        "m0": [], "m1": [(37, 27, "kkkk")], "m2": [(37, 27, "kkkk"), (38, 27, "dkkd")],
+        "shut": [(28, 21, "ddddd"), (28, 32, "ddddd")]},
+    "penny_stamp": {"head": [(14, 49, 20, 51), (49, 54, 24, 41)], "tape": True, "m0": [], "m1": [(52, 30, "kkk")], "m2": [(52, 30, "kkk"), (53, 30, "kkk")]},
+}
+
+def patch(a, rows, ink):
+    a = a.copy()
+    for y, x, letters in rows:
+        for i, c in enumerate(letters):
+            if c != "." and a[y, x + i, 3]:
+                a[y, x + i, :3] = ink[c]
+    return a
+
+def shift(a, box, dx, dy):
+    """Move a box of pixels, leaving what was under it (so a hand pressed down leaves no hole)."""
+    x0, y0, x1, y1 = box
+    out, part = a.copy(), a[y0:y1, x0:x1]
+    if dx: out[y0:y1, x0:x1] = 0  # a finger tilts against empty air
+    for y in range(part.shape[0]):
+        for x in range(part.shape[1]):
+            if part[y, x, 3]: out[y0 + y + dy, x0 + x + dx] = part[y, x]
+    return out
+
+def save(a, name): Image.fromarray(a, "RGBA").save(OUT / f"{name}.png", optimize=True)
+def load(pose): return np.array(Image.open(ART / f"{pose}.png").convert("RGBA"))
+
+def align(a, ref):
+    """How far right to move pose `a` so its lower part (boots, chair, table) sits on ref's."""
+    rows = 40
+    A, B = a[-rows:, :, 3] > 0, ref[-rows:, :, 3] > 0
+    best = max(range(-50, 51), key=lambda d: sum(np.logical_and(A[:, x], B[:, x + d]).sum() for x in range(A.shape[1]) if 0 <= x + d < B.shape[1]))
+    return best
+
+OUT.mkdir(exist_ok=True)
+for old in OUT.glob("*.png"): old.unlink()
+rig = {}
+for pose, r in RIG.items():
+    who = pose.split("_")[0]
+    a, ink = load(pose), INK[who]
+    mask = np.zeros(a.shape[:2], bool)
+    for y0, y1, x0, x1 in r["head"]: mask[y0:y1, x0:x1] = True
+    neck = max(y1 for _, y1, _, _ in r["head"])
+    head = a.copy(); head[~mask] = 0
+    body = a.copy(); body[mask & (np.arange(a.shape[0])[:, None] < neck - 2)] = 0  # two rows of neck stay, under the head
+    bodies = [body]
+    if r.get("breath"):  # chest and shoulders rise a pixel; the belt row stretches to cover it
+        up, y = body.copy(), r["breath"]
+        up[: y - 1] = body[1:y]
+        bodies.append(up)
+    if r.get("fps_wag"):
+        for d in (-1, 1):
+            b = shift(body, (12, 36, 19, 40), d, 0)
+            bodies.append(shift(b, (11, 30, 20, 36), 2 * d, 0))
+    for box in r.get("hands", []): bodies.append(shift(body, box, 0, 1))
+    for k, b in enumerate(bodies): save(b, f"{pose}_b{k}")
+    for m in range(3):
+        for e in range(2 if r.get("shut") else 1):
+            save(patch(patch(head, r[f"m{m}"], ink), r["shut"] if e else [], ink), f"{pose}_m{m}e{e}")
+    if r.get("tape"):
+        rgb = a[:, :, :3].astype(int)
+        cream = (rgb[:, :, 0] > 215) & (rgb[:, :, 1] > 185) & (rgb[:, :, 2] > 120) & (a[:, :, 3] > 0)
+        cream[:49] = False; cream[:, :46] = False
+        for n in range(3):
+            line = np.zeros_like(a)
+            on = cream & (((np.arange(a.shape[0])[:, None] - 2 * n) % 6) == 0)
+            line[on] = (190, 150, 96, 255)
+            save(line, f"{pose}_t{n}")
+    rig[pose] = {"w": a.shape[1], "h": a.shape[0], "bodies": len(bodies), "breath": bool(r.get("breath")), "blink": bool(r.get("shut")), "tape": bool(r.get("tape"))}
+for n in range(4):
+    a = load(f"fingers_walk{n}")
+    save(a, f"fingers_walk{n}_b0")
+    rig[f"fingers_walk{n}"] = {"w": a.shape[1], "h": a.shape[0], "bodies": 1}
+REF = {"max": "max_explain", "fingers": "fingers_fold", "penny": "penny_type"}
+for pose, r in rig.items():
+    ref = REF[pose.split("_")[0]]
+    # Left edge, in pixels from the spot the character stands on.
+    r["left"] = align(load(pose), load(ref)) - load(ref).shape[1] // 2
+    if "walk" in pose: r["left"] = -round(np.where(load(pose)[60:80, :, 3].any(0))[0].mean())
+(OUT / "rig.json").write_text(json.dumps(rig, indent=1) + "\n")
+print(len(list(OUT.glob("*.png"))), "layers;", {p: r["left"] for p, r in rig.items()})

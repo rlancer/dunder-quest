@@ -41,3 +41,7 @@ The video course for [AI engineering](../../lessons/ai.json), five episodes. Rob
 `tools/pixel.py` (art prompts), `tools/snap.py` (the pixel grid and sprite cutting), `tools/sound.py` (the theme and sound effects) and `tools/episode1.py` (script, shots and the YouTube form; copy it for the next one). Then follow the [playbook](../../../docs/playbooks/topic-lessons.md) from its verify step. The episodes share `stage.js`, `stage.css` and `verify.ts`, which grew out of Hosting Nightmares'. New here: the split-screen `panels` shot, and `freeze`, which drains Max of colour when he hits `max_tokens`. No burned-in captions; the CC track carries them.
 
 Max only ever appears inside the van. Outside it, he's a voice on Fingers' radio.
+
+### How the cast move
+
+No bouncing: Rob found it weird (21 December 2026). Nobody's whole picture moves unless they walk. `tools/act.py` cuts each pose into layers (`art/act/`: bodies, heads with three mouths and shut eyes, Penny's paper tape) and writes `rig.json`; run it after `tools/snap.py` whenever a pose changes. `act()` in `stage.js` puts them together: the mouth follows how loud the voice is (`"lipsync": true` makes `render.ts` measure it), heads nod and tilt, everyone blinks, Fingers breathes and Penny types. `cues` on a character in `episode1.py` time the gestures to the words: a pose, a walk to a new `x`, or Max's finger wag. To try a change on a few seconds, `bun content/videos/render.ts ai-first-tool-call --clip 76 96.6` writes `out/clip.mp4`, with the sound of the last full render.

@@ -38,12 +38,17 @@ def M(pose, x=264, **k): return {"who": f"max_{pose}", "x": x, **k}
 def F(pose, x=130, **k): return {"who": f"fingers_{pose}", "x": x, **k}
 def P(pose, x=400, **k): return {"who": f"penny_{pose}", "x": x, **k}
 
+# What each pose can do (tools/act.py), and every layer it's made of.
+RIG = json.loads((REPO / "content/videos/ai/art/act/rig.json").read_text())
+LAYERS = sorted(p.stem for p in (REPO / "content/videos/ai/art/act").glob("*.png"))
+def cue(at, pose=None, **k): return {"at": at, **({"pose": pose} if pose else {}), **k}
+
 def act(kind, art, **k):
     a = {"at": 0, "art": art, "kind": kind}
     a.update({key: v for key, v in k.items() if v is not None})
     return [a]
-def scene(art, chars, heading=None, detail=None, sfx=None, zoom=None, shake=None, freeze=None):
-    return act("scene", art, chars=chars, heading=heading, detail=detail, sfx=sfx, zoom=zoom, shake=shake, freeze=freeze)
+def scene(art, chars, heading=None, detail=None, sfx=None, zoom=None, shake=None, freeze=None, slam=None):
+    return act("scene", art, chars=chars, heading=heading, detail=detail, sfx=sfx, zoom=zoom, shake=shake, freeze=freeze, slam=slam)
 def panels(art, items, heading=None, sfx="whoosh"):
     return act("panels", art, panels=items, heading=heading, sfx=sfx)
 def split(snippet, who, heading, detail, focus, sfx=None, art="van"):
@@ -91,12 +96,17 @@ beats = [
          do=scene("van", [F("fold"), M("smooth"), P("type")], "Pieces of words", "Everything in, everything out.", "tape")),
     beat("max", "And now, the single most important part of the plan. Whatever happens in there, whatever you do, never, ever touch the",
          say="And now, the single most important part of the plan. Whatever happens in there, whatever you do, never, EVER touch the...",
-         hold=1.3, do=scene("van", [F("fold"), M("explain"), P("look")], zoom=1)
+         hold=1.3, do=scene("van", [F("fold"), M("smooth", cues=[cue(.8, "max_explain"), cue(7.35, wag=True)]),
+                                  P("type", cues=[cue(4.6, "penny_look")])], zoom=1)
          + [{"at": "end", "art": "van", "kind": "scene", "chars": [F("fold"), M("explain"), P("look")], "zoom": 1, "freeze": "max", "sfx": "cut"}]),
     beat("fingers", "Touch the what? Max? Touch the what?",
-         do=scene("van", [F("radio"), M("explain"), P("look")], freeze="max")),
+         do=scene("van", [M("explain"), P("look", cues=[cue(2.95, "penny_stamp")]),
+                          F("fold", cues=[cue(0, x=192), cue(.85, "fingers_wave0"), cue(1.05, "fingers_wave1"), cue(1.25, "fingers_wave0"),
+                                          cue(1.45, "fingers_wave1"), cue(1.65, "fingers_wave0"), cue(1.85, "fingers_shrug")])], freeze="max")),
     beat("penny", "Stop reason: max tokens. He hit the cap on his reply. It is literally his name.", hold=.5,
-         do=scene("van", [F("fold"), M("explain"), P("look")], "max_tokens", "He hit the cap on his reply.", "stamp", freeze="max")),
+         do=scene("van", [M("explain"), F("shrug", 192, cues=[cue(2.2, "fingers_fold")]),
+                          P("type", cues=[cue(0, type=False), cue(.9, "penny_look"), cue(2.3, "penny_type"), cue(4.5, "penny_look")])],
+                  "max_tokens", "He hit the cap on his reply.", "stamp", freeze="max", slam=1.7)),
     beat("penny", "Claude Opus 5.5, December 2026. $4 per million tokens in. $20 per million out. Two hundred thousand in and ten thousand out is one dollar.",
          say="Clawed Opus five point five. December, twenty twenty-six. Four dollars per million tokens in. Twenty dollars per million out. Two hundred thousand in, and ten thousand out, is one dollar.",
          do=split("cost", "penny_type", "What a call costs", "Prices as of December 2026.", [2, 8], "tape")),
@@ -177,8 +187,11 @@ video = {
     "url": "dunderquest.com/learn/ai",
     "fps": 30,
     "tempo": 1.07,
+    "lipsync": True,
+    "rig": RIG,
     "art": {**{k: f"content/videos/ai/{SLUG}/art/{k}.png" for k in ("street", "van", "shop", "doors")},
-            **{k: f"content/videos/ai/art/{k}.png" for k in SPRITES}},
+            **{k: f"content/videos/ai/art/{k}.png" for k in SPRITES},
+            **{f"act/{k}": f"content/videos/ai/art/act/{k}.png" for k in LAYERS}},
     "music": {"file": "content/videos/ai/music_caper.ogg", "gain_db": -9, "duck": True},
     "sfxFiles": {k: f"content/videos/ai/sfx/{k}.ogg" for k in SFX},
     "sfxGain": SFX,

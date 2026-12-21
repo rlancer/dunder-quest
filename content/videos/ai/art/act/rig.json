@@ -1,0 +1,134 @@
+{
+ "max_explain": {
+  "w": 76,
+  "h": 153,
+  "bodies": 3,
+  "breath": false,
+  "blink": true,
+  "tape": false,
+  "left": -38
+ },
+ "max_smooth": {
+  "w": 75,
+  "h": 154,
+  "bodies": 1,
+  "breath": false,
+  "blink": true,
+  "tape": false,
+  "left": -37
+ },
+ "max_baffled": {
+  "w": 93,
+  "h": 153,
+  "bodies": 1,
+  "breath": false,
+  "blink": true,
+  "tape": false,
+  "left": -47
+ },
+ "fingers_fold": {
+  "w": 52,
+  "h": 172,
+  "bodies": 2,
+  "breath": true,
+  "blink": true,
+  "tape": false,
+  "left": -26
+ },
+ "fingers_radio": {
+  "w": 62,
+  "h": 172,
+  "bodies": 2,
+  "breath": true,
+  "blink": true,
+  "tape": false,
+  "left": -37
+ },
+ "fingers_explain": {
+  "w": 82,
+  "h": 172,
+  "bodies": 2,
+  "breath": true,
+  "blink": true,
+  "tape": false,
+  "left": -58
+ },
+ "fingers_wave0": {
+  "w": 89,
+  "h": 170,
+  "bodies": 1,
+  "breath": false,
+  "blink": true,
+  "tape": false,
+  "left": -27
+ },
+ "fingers_wave1": {
+  "w": 89,
+  "h": 171,
+  "bodies": 1,
+  "breath": false,
+  "blink": true,
+  "tape": false,
+  "left": -29
+ },
+ "fingers_shrug": {
+  "w": 86,
+  "h": 172,
+  "bodies": 2,
+  "breath": true,
+  "blink": true,
+  "tape": false,
+  "left": -53
+ },
+ "penny_type": {
+  "w": 81,
+  "h": 127,
+  "bodies": 3,
+  "breath": false,
+  "blink": false,
+  "tape": true,
+  "left": -40
+ },
+ "penny_look": {
+  "w": 81,
+  "h": 128,
+  "bodies": 1,
+  "breath": false,
+  "blink": true,
+  "tape": true,
+  "left": -40
+ },
+ "penny_stamp": {
+  "w": 72,
+  "h": 138,
+  "bodies": 1,
+  "breath": false,
+  "blink": false,
+  "tape": true,
+  "left": -31
+ },
+ "fingers_walk0": {
+  "w": 83,
+  "h": 172,
+  "bodies": 1,
+  "left": -34
+ },
+ "fingers_walk1": {
+  "w": 61,
+  "h": 172,
+  "bodies": 1,
+  "left": -28
+ },
+ "fingers_walk2": {
+  "w": 85,
+  "h": 172,
+  "bodies": 1,
+  "left": -36
+ },
+ "fingers_walk3": {
+  "w": 64,
+  "h": 172,
+  "bodies": 1,
+  "left": -28
+ }
+}

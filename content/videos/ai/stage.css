@@ -7,7 +7,8 @@ img{image-rendering:pixelated}
 #scene,#cam{position:absolute;inset:0;overflow:hidden}
 #world,#mini{position:absolute;left:0;top:0;width:2112px;height:1188px}
 #world .bg,#mini .bg{position:absolute;left:0;top:0;height:auto}
-.sprite{position:absolute}
+.sprite{position:absolute;transform-origin:0 0}
+.sprite img{position:absolute;left:0;top:0}
 #rain{position:absolute;inset:0;pointer-events:none}
 .drop{position:absolute;width:4px;height:16px;background:#c7d4ff70}
 #hud{position:absolute;top:0;width:100%;display:flex;align-items:center;gap:52px;padding:22px 70px;background:#0a1030e8;font-size:31px;border-bottom:4px solid #000}

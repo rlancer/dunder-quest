@@ -27,6 +27,141 @@
   "url": "dunderquest.com/learn/ai",
   "fps": 30,
   "tempo": 1.07,
+  "lipsync": true,
+  "rig": {
+    "max_explain": {
+      "w": 76,
+      "h": 153,
+      "bodies": 3,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -38
+    },
+    "max_smooth": {
+      "w": 75,
+      "h": 154,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -37
+    },
+    "max_baffled": {
+      "w": 93,
+      "h": 153,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -47
+    },
+    "fingers_fold": {
+      "w": 52,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -26
+    },
+    "fingers_radio": {
+      "w": 62,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -37
+    },
+    "fingers_explain": {
+      "w": 82,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -58
+    },
+    "fingers_wave0": {
+      "w": 89,
+      "h": 170,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -27
+    },
+    "fingers_wave1": {
+      "w": 89,
+      "h": 171,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -29
+    },
+    "fingers_shrug": {
+      "w": 86,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -53
+    },
+    "penny_type": {
+      "w": 81,
+      "h": 127,
+      "bodies": 3,
+      "breath": false,
+      "blink": false,
+      "tape": true,
+      "left": -40
+    },
+    "penny_look": {
+      "w": 81,
+      "h": 128,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": true,
+      "left": -40
+    },
+    "penny_stamp": {
+      "w": 72,
+      "h": 138,
+      "bodies": 1,
+      "breath": false,
+      "blink": false,
+      "tape": true,
+      "left": -31
+    },
+    "fingers_walk0": {
+      "w": 83,
+      "h": 172,
+      "bodies": 1,
+      "left": -34
+    },
+    "fingers_walk1": {
+      "w": 61,
+      "h": 172,
+      "bodies": 1,
+      "left": -28
+    },
+    "fingers_walk2": {
+      "w": 85,
+      "h": 172,
+      "bodies": 1,
+      "left": -36
+    },
+    "fingers_walk3": {
+      "w": 64,
+      "h": 172,
+      "bodies": 1,
+      "left": -28
+    }
+  },
   "art": {
     "street": "content/videos/ai/ai-first-tool-call/art/street.png",
     "van": "content/videos/ai/ai-first-tool-call/art/van.png",
@@ -40,7 +175,106 @@
     "fingers_radio": "content/videos/ai/art/fingers_radio.png",
     "penny_type": "content/videos/ai/art/penny_type.png",
     "penny_look": "content/videos/ai/art/penny_look.png",
-    "penny_stamp": "content/videos/ai/art/penny_stamp.png"
+    "penny_stamp": "content/videos/ai/art/penny_stamp.png",
+    "act/fingers_explain_b0": "content/videos/ai/art/act/fingers_explain_b0.png",
+    "act/fingers_explain_b1": "content/videos/ai/art/act/fingers_explain_b1.png",
+    "act/fingers_explain_m0e0": "content/videos/ai/art/act/fingers_explain_m0e0.png",
+    "act/fingers_explain_m0e1": "content/videos/ai/art/act/fingers_explain_m0e1.png",
+    "act/fingers_explain_m1e0": "content/videos/ai/art/act/fingers_explain_m1e0.png",
+    "act/fingers_explain_m1e1": "content/videos/ai/art/act/fingers_explain_m1e1.png",
+    "act/fingers_explain_m2e0": "content/videos/ai/art/act/fingers_explain_m2e0.png",
+    "act/fingers_explain_m2e1": "content/videos/ai/art/act/fingers_explain_m2e1.png",
+    "act/fingers_fold_b0": "content/videos/ai/art/act/fingers_fold_b0.png",
+    "act/fingers_fold_b1": "content/videos/ai/art/act/fingers_fold_b1.png",
+    "act/fingers_fold_m0e0": "content/videos/ai/art/act/fingers_fold_m0e0.png",
+    "act/fingers_fold_m0e1": "content/videos/ai/art/act/fingers_fold_m0e1.png",
+    "act/fingers_fold_m1e0": "content/videos/ai/art/act/fingers_fold_m1e0.png",
+    "act/fingers_fold_m1e1": "content/videos/ai/art/act/fingers_fold_m1e1.png",
+    "act/fingers_fold_m2e0": "content/videos/ai/art/act/fingers_fold_m2e0.png",
+    "act/fingers_fold_m2e1": "content/videos/ai/art/act/fingers_fold_m2e1.png",
+    "act/fingers_radio_b0": "content/videos/ai/art/act/fingers_radio_b0.png",
+    "act/fingers_radio_b1": "content/videos/ai/art/act/fingers_radio_b1.png",
+    "act/fingers_radio_m0e0": "content/videos/ai/art/act/fingers_radio_m0e0.png",
+    "act/fingers_radio_m0e1": "content/videos/ai/art/act/fingers_radio_m0e1.png",
+    "act/fingers_radio_m1e0": "content/videos/ai/art/act/fingers_radio_m1e0.png",
+    "act/fingers_radio_m1e1": "content/videos/ai/art/act/fingers_radio_m1e1.png",
+    "act/fingers_radio_m2e0": "content/videos/ai/art/act/fingers_radio_m2e0.png",
+    "act/fingers_radio_m2e1": "content/videos/ai/art/act/fingers_radio_m2e1.png",
+    "act/fingers_shrug_b0": "content/videos/ai/art/act/fingers_shrug_b0.png",
+    "act/fingers_shrug_b1": "content/videos/ai/art/act/fingers_shrug_b1.png",
+    "act/fingers_shrug_m0e0": "content/videos/ai/art/act/fingers_shrug_m0e0.png",
+    "act/fingers_shrug_m0e1": "content/videos/ai/art/act/fingers_shrug_m0e1.png",
+    "act/fingers_shrug_m1e0": "content/videos/ai/art/act/fingers_shrug_m1e0.png",
+    "act/fingers_shrug_m1e1": "content/videos/ai/art/act/fingers_shrug_m1e1.png",
+    "act/fingers_shrug_m2e0": "content/videos/ai/art/act/fingers_shrug_m2e0.png",
+    "act/fingers_shrug_m2e1": "content/videos/ai/art/act/fingers_shrug_m2e1.png",
+    "act/fingers_walk0_b0": "content/videos/ai/art/act/fingers_walk0_b0.png",
+    "act/fingers_walk1_b0": "content/videos/ai/art/act/fingers_walk1_b0.png",
+    "act/fingers_walk2_b0": "content/videos/ai/art/act/fingers_walk2_b0.png",
+    "act/fingers_walk3_b0": "content/videos/ai/art/act/fingers_walk3_b0.png",
+    "act/fingers_wave0_b0": "content/videos/ai/art/act/fingers_wave0_b0.png",
+    "act/fingers_wave0_m0e0": "content/videos/ai/art/act/fingers_wave0_m0e0.png",
+    "act/fingers_wave0_m0e1": "content/videos/ai/art/act/fingers_wave0_m0e1.png",
+    "act/fingers_wave0_m1e0": "content/videos/ai/art/act/fingers_wave0_m1e0.png",
+    "act/fingers_wave0_m1e1": "content/videos/ai/art/act/fingers_wave0_m1e1.png",
+    "act/fingers_wave0_m2e0": "content/videos/ai/art/act/fingers_wave0_m2e0.png",
+    "act/fingers_wave0_m2e1": "content/videos/ai/art/act/fingers_wave0_m2e1.png",
+    "act/fingers_wave1_b0": "content/videos/ai/art/act/fingers_wave1_b0.png",
+    "act/fingers_wave1_m0e0": "content/videos/ai/art/act/fingers_wave1_m0e0.png",
+    "act/fingers_wave1_m0e1": "content/videos/ai/art/act/fingers_wave1_m0e1.png",
+    "act/fingers_wave1_m1e0": "content/videos/ai/art/act/fingers_wave1_m1e0.png",
+    "act/fingers_wave1_m1e1": "content/videos/ai/art/act/fingers_wave1_m1e1.png",
+    "act/fingers_wave1_m2e0": "content/videos/ai/art/act/fingers_wave1_m2e0.png",
+    "act/fingers_wave1_m2e1": "content/videos/ai/art/act/fingers_wave1_m2e1.png",
+    "act/max_baffled_b0": "content/videos/ai/art/act/max_baffled_b0.png",
+    "act/max_baffled_m0e0": "content/videos/ai/art/act/max_baffled_m0e0.png",
+    "act/max_baffled_m0e1": "content/videos/ai/art/act/max_baffled_m0e1.png",
+    "act/max_baffled_m1e0": "content/videos/ai/art/act/max_baffled_m1e0.png",
+    "act/max_baffled_m1e1": "content/videos/ai/art/act/max_baffled_m1e1.png",
+    "act/max_baffled_m2e0": "content/videos/ai/art/act/max_baffled_m2e0.png",
+    "act/max_baffled_m2e1": "content/videos/ai/art/act/max_baffled_m2e1.png",
+    "act/max_explain_b0": "content/videos/ai/art/act/max_explain_b0.png",
+    "act/max_explain_b1": "content/videos/ai/art/act/max_explain_b1.png",
+    "act/max_explain_b2": "content/videos/ai/art/act/max_explain_b2.png",
+    "act/max_explain_m0e0": "content/videos/ai/art/act/max_explain_m0e0.png",
+    "act/max_explain_m0e1": "content/videos/ai/art/act/max_explain_m0e1.png",
+    "act/max_explain_m1e0": "content/videos/ai/art/act/max_explain_m1e0.png",
+    "act/max_explain_m1e1": "content/videos/ai/art/act/max_explain_m1e1.png",
+    "act/max_explain_m2e0": "content/videos/ai/art/act/max_explain_m2e0.png",
+    "act/max_explain_m2e1": "content/videos/ai/art/act/max_explain_m2e1.png",
+    "act/max_smooth_b0": "content/videos/ai/art/act/max_smooth_b0.png",
+    "act/max_smooth_m0e0": "content/videos/ai/art/act/max_smooth_m0e0.png",
+    "act/max_smooth_m0e1": "content/videos/ai/art/act/max_smooth_m0e1.png",
+    "act/max_smooth_m1e0": "content/videos/ai/art/act/max_smooth_m1e0.png",
+    "act/max_smooth_m1e1": "content/videos/ai/art/act/max_smooth_m1e1.png",
+    "act/max_smooth_m2e0": "content/videos/ai/art/act/max_smooth_m2e0.png",
+    "act/max_smooth_m2e1": "content/videos/ai/art/act/max_smooth_m2e1.png",
+    "act/penny_look_b0": "content/videos/ai/art/act/penny_look_b0.png",
+    "act/penny_look_m0e0": "content/videos/ai/art/act/penny_look_m0e0.png",
+    "act/penny_look_m0e1": "content/videos/ai/art/act/penny_look_m0e1.png",
+    "act/penny_look_m1e0": "content/videos/ai/art/act/penny_look_m1e0.png",
+    "act/penny_look_m1e1": "content/videos/ai/art/act/penny_look_m1e1.png",
+    "act/penny_look_m2e0": "content/videos/ai/art/act/penny_look_m2e0.png",
+    "act/penny_look_m2e1": "content/videos/ai/art/act/penny_look_m2e1.png",
+    "act/penny_look_t0": "content/videos/ai/art/act/penny_look_t0.png",
+    "act/penny_look_t1": "content/videos/ai/art/act/penny_look_t1.png",
+    "act/penny_look_t2": "content/videos/ai/art/act/penny_look_t2.png",
+    "act/penny_stamp_b0": "content/videos/ai/art/act/penny_stamp_b0.png",
+    "act/penny_stamp_m0e0": "content/videos/ai/art/act/penny_stamp_m0e0.png",
+    "act/penny_stamp_m1e0": "content/videos/ai/art/act/penny_stamp_m1e0.png",
+    "act/penny_stamp_m2e0": "content/videos/ai/art/act/penny_stamp_m2e0.png",
+    "act/penny_stamp_t0": "content/videos/ai/art/act/penny_stamp_t0.png",
+    "act/penny_stamp_t1": "content/videos/ai/art/act/penny_stamp_t1.png",
+    "act/penny_stamp_t2": "content/videos/ai/art/act/penny_stamp_t2.png",
+    "act/penny_type_b0": "content/videos/ai/art/act/penny_type_b0.png",
+    "act/penny_type_b1": "content/videos/ai/art/act/penny_type_b1.png",
+    "act/penny_type_b2": "content/videos/ai/art/act/penny_type_b2.png",
+    "act/penny_type_m0e0": "content/videos/ai/art/act/penny_type_m0e0.png",
+    "act/penny_type_m1e0": "content/videos/ai/art/act/penny_type_m1e0.png",
+    "act/penny_type_m2e0": "content/videos/ai/art/act/penny_type_m2e0.png",
+    "act/penny_type_t0": "content/videos/ai/art/act/penny_type_t0.png",
+    "act/penny_type_t1": "content/videos/ai/art/act/penny_type_t1.png",
+    "act/penny_type_t2": "content/videos/ai/art/act/penny_type_t2.png"
   },
   "music": {
     "file": "content/videos/ai/music_caper.ogg",
@@ -648,12 +882,28 @@
               "x": 130
             },
             {
-              "who": "max_explain",
-              "x": 264
+              "who": "max_smooth",
+              "x": 264,
+              "cues": [
+                {
+                  "at": 0.8,
+                  "pose": "max_explain"
+                },
+                {
+                  "at": 7.35,
+                  "wag": true
+                }
+              ]
             },
             {
-              "who": "penny_look",
-              "x": 400
+              "who": "penny_type",
+              "x": 400,
+              "cues": [
+                {
+                  "at": 4.6,
+                  "pose": "penny_look"
+                }
+              ]
             }
           ],
           "zoom": 1
@@ -692,16 +942,52 @@
           "kind": "scene",
           "chars": [
             {
-              "who": "fingers_radio",
-              "x": 130
-            },
-            {
               "who": "max_explain",
               "x": 264
             },
             {
               "who": "penny_look",
-              "x": 400
+              "x": 400,
+              "cues": [
+                {
+                  "at": 2.95,
+                  "pose": "penny_stamp"
+                }
+              ]
+            },
+            {
+              "who": "fingers_fold",
+              "x": 130,
+              "cues": [
+                {
+                  "at": 0,
+                  "x": 192
+                },
+                {
+                  "at": 0.85,
+                  "pose": "fingers_wave0"
+                },
+                {
+                  "at": 1.05,
+                  "pose": "fingers_wave1"
+                },
+                {
+                  "at": 1.25,
+                  "pose": "fingers_wave0"
+                },
+                {
+                  "at": 1.45,
+                  "pose": "fingers_wave1"
+                },
+                {
+                  "at": 1.65,
+                  "pose": "fingers_wave0"
+                },
+                {
+                  "at": 1.85,
+                  "pose": "fingers_shrug"
+                }
+              ]
             }
           ],
           "freeze": "max"
@@ -719,22 +1005,47 @@
           "kind": "scene",
           "chars": [
             {
-              "who": "fingers_fold",
-              "x": 130
-            },
-            {
               "who": "max_explain",
               "x": 264
             },
             {
-              "who": "penny_look",
-              "x": 400
+              "who": "fingers_shrug",
+              "x": 192,
+              "cues": [
+                {
+                  "at": 2.2,
+                  "pose": "fingers_fold"
+                }
+              ]
+            },
+            {
+              "who": "penny_type",
+              "x": 400,
+              "cues": [
+                {
+                  "at": 0,
+                  "type": false
+                },
+                {
+                  "at": 0.9,
+                  "pose": "penny_look"
+                },
+                {
+                  "at": 2.3,
+                  "pose": "penny_type"
+                },
+                {
+                  "at": 4.5,
+                  "pose": "penny_look"
+                }
+              ]
             }
           ],
           "heading": "max_tokens",
           "detail": "He hit the cap on his reply.",
           "sfx": "stamp",
-          "freeze": "max"
+          "freeze": "max",
+          "slam": 1.7
         }
       ]
     },
