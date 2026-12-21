@@ -147,7 +147,7 @@ bun content/shorts/render.ts <short>
    - Follow `docs/playbooks/linkedin.md` to attach the `< 10 MB` `.mp4` natively in Rob's Chrome (intercepting `click`/`showPicker` before clicking Media) and **never click Post without Rob's approval**.
    - Type the body **after** attaching the video so the URL doesn't replace the video with a link preview card.
    - Structure: 1-line trap hook -> 2-line explanation -> debate question -> clickable `Try it live in your browser: https://dunderquest.com/learn/<topic>/#try` (or game URL) + 3 hashtags.
-   - *Homage note:* For `Curb Your Oxidation` only, `games/curb/AGENTS.md` allows Rob's own personal LinkedIn posts to say "inspired by Curb Your Enthusiasm" (no network implication). All other games keep homage names only.
+   - *Parody note:* posts may name what a game spoofs ("a parody of ..."), with nothing implying its makers are involved ([Parodies](../decisions/parodies.md)).
 2. **TikTok (9:16 native, sound-on + burned-in captions)**
    - Upload `out/<short>.mp4` directly. Use the YouTube title as the first caption line + 3–4 tags (`#programming #coding #<topic> #learntocode`).
    - Put `https://dunderquest.com/learn/` in the profile bio and mention `dunderquest.com/learn/<topic>` in the first comment.
@@ -200,7 +200,7 @@ Play Yes, Shell! free in your browser (checked against real bash in CI): https:/
 
 ## 5. Ready-to-review launch & outreach copy
 
-All copy below obeys `AGENTS.md`: homage names only (no real shows/actors/characters behind the 9 spoofs), exact Rob facts only (dyslexic, dad's BASIC spelling game, 100 on every test, kids 5 and 2), and exact repo counts (10 browser games, 57 levels, 6 live playgrounds, 10 quizzes, 80 one-minute Shorts). **Review with Rob before submitting or posting anywhere.**
+All copy below obeys `AGENTS.md`: the spoofed show, film or game may be named, its characters and actors not, exact Rob facts only (dyslexic, dad's BASIC spelling game, 100 on every test, kids 5 and 2), and exact repo counts (10 browser games, 57 levels, 6 live playgrounds, 10 quizzes, 80 one-minute Shorts). **Review with Rob before submitting or posting anywhere.**
 
 ### Updated Show HN post (the full 10-game + 6-playground + 80-lesson platform)
 

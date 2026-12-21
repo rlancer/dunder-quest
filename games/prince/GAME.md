@@ -1,6 +1,6 @@
 # Prince of Versions: design
 
-A cinematic pixel-art platformer that teaches **Git**. It's a spoof of a certain late-80s palace-run platformer and its time-rewinding sequel: a nimble prince, deadly palace rooms, a scheming vizier, a countdown, and a dagger that turns back the sands. Here the dagger is version control. Homage names only, original rooms, sprites and music, and the original series is never named in anything players see (see `AGENTS.md`).
+A cinematic pixel-art platformer that teaches **Git**. It's a spoof of a certain late-80s palace-run platformer and its time-rewinding sequel: a nimble prince, deadly palace rooms, a scheming vizier, a countdown, and a dagger that turns back the sands. Here the dagger is version control. Homage names only, original rooms, sprites and music, and the original series may be named as what this spoofs (see `AGENTS.md`).
 
 ## The one idea
 

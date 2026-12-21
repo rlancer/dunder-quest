@@ -32,8 +32,8 @@ export const VOICES: Record<string, string | string[]> = {
   walt: "MKlLqCItoCkvdhrxgtLv",
   meter: "xZOJqW4KGiIUDbmeUtiQ",
 };
-/** The show it's a homage to, and its host, are never named (see the playbook's tracker row). */
-const BANNED = /kitchen nightmares|rams[ae]y|gordon|\bchef\b|idiot\s+sandwich|it'?s raw|shut it down/i;
+/** The show may be named as what this spoofs (docs/decisions/parodies.md); its host and his lines are never used. */
+const BANNED = /rams[ae]y|gordon|idiot\s+sandwich|it'?s raw|shut it down/i;
 
 const root = join(import.meta.dir, "../../..");
 let unitChecked = false;

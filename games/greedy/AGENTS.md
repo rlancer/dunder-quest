@@ -22,7 +22,7 @@ It's scored by draws (the leaderboard's "tries"), with a star for each poster wr
 
 It's a spoof of the spaghetti western and of the western comedies that send the genre up (the band playing the score out in the desert, the campfire and the beans, the toll gate standing alone in open country, the decoy town of painted fronts, the frontier gibberish, the town where everybody has one surname, the sheriff the welcome party wasn't expecting).
 
-Rob asked for nods to one 1974 western comedy in particular: keep them as tropes like those, with the same limits as the other homages: homage names only (Sheriff Reg Exley, the Lazy Kid, Dot Starr, Mayor Hobson, Gibber Hobson, Big Backtrack; the town is Backslash Ridge and its people are all Hobsons), no verbatim lines or catchphrases, no recreation of any film's music, and don't name any film, its characters or its actors in anything players see.
+Rob asked for nods to one 1974 western comedy in particular: keep them as tropes like those, with the same limits as the other homages: homage names only (Sheriff Reg Exley, the Lazy Kid, Dot Starr, Mayor Hobson, Gibber Hobson, Big Backtrack; the town is Backslash Ridge and its people are all Hobsons), no verbatim lines or catchphrases, no recreation of any film's music, and it's fine to name the films when saying what this spoofs ([Parodies](../../docs/decisions/parodies.md)), but its characters and actors aren't ours to use.
 
 Keep it distinct from the other games: no quiz duels, no script run by someone else, no plan rehearsed in a head, no platforming, no query spelled clause by clause.
 
