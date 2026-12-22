@@ -1,4 +1,5 @@
 import { nextRelease, releaseDay, reviewNumber, reviewPath } from "../../content/daily/calendar.ts";
+import { googleReminder, reminderTime } from "../../content/daily/reminder.ts";
 import { dailyStats, loadPlay, type Play, QUESTIONS, savePlay, unplayedDay } from "./lessons/daily.ts";
 import { shareButtons } from "./social/share.ts";
 import { copyText, wireShareRows } from "./social/ui.ts";
@@ -93,9 +94,20 @@ function showEnd(): void {
     find("[data-status]").textContent = await copyText(post) ? "Result and link copied!" : post;
   };
   find("[data-save]").textContent = saved ? "Saved on this device." : "This browser couldn’t save your answers.";
+  showReminder();
   end.hidden = false;
   tick();
 }
+
+/** Points the calendar buttons at the time in the box, or at the last good one while it's being typed. */
+function showReminder(): void {
+  const at = reminderTime(find<HTMLInputElement>("[data-remind-time]").value);
+  if (!at) return;
+  const from = releaseDay(serverNow());
+  find<HTMLAnchorElement>('[data-remind="google"]').href = googleReminder(location.origin, from, at);
+  find<HTMLAnchorElement>('[data-remind="file"]').href = `/daily/reminder.ics?at=${at}`;
+}
+find("[data-remind-time]").addEventListener("input", showReminder);
 
 /** Draws everything answered so far, and the next question. */
 function render(): void {

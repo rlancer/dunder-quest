@@ -4,7 +4,8 @@ import { reviews, type Review } from "../../content/daily/reviews.ts";
 import { dailyStats, loadPlay, type Play, savePlay, unplayedDay } from "../static/lessons/daily.ts";
 import { isoDay, nextRelease, releaseDay, reviewPath } from "../../content/daily/calendar.ts";
 import { dailyResponse } from "../../deploy/src/daily.ts";
-import { literal, reviewCard, round } from "./daily.ts";
+import { literal, reviewCard, round, youtube } from "./daily.ts";
+import { googleReminder, reminderTime } from "../../content/daily/reminder.ts";
 import { buildSearchIndex } from "./search.ts";
 
 // Only run trusted, checked-in snippets, never player input. Use the exact
@@ -159,6 +160,28 @@ describe("daily code review", () => {
       expect([bytes.getUint32(16), bytes.getUint32(20)]).toEqual([1200, 630]);
     }
     for (const bad of ["11", "1111", "102"]) expect((await get(`/daily/2026-12-20/${bad}/`)).status).toBe(404);
+  });
+
+  test("the reminder is one daily event from tomorrow, at the player's own time", async () => {
+    const response = await get("/daily/reminder.ics?at=23:58");
+    expect(response.headers.get("content-type")).toContain("text/calendar");
+    const file = await response.text();
+    const lines = file.split("\r\n");
+    expect(file.replaceAll("\r\n", "")).not.toMatch(/[\r\n]/);
+    for (const line of lines) expect(line.length).toBeLessThanOrEqual(75);
+    // No Z and no TZID: the calendar's own time zone.
+    for (const line of ["DTSTART:20261222T235800", "RRULE:FREQ=DAILY", "DTSTAMP:20261222T045959Z", "URL:https://dunderquest.test/daily/"]) {
+      expect(lines).toContain(line);
+    }
+    const google = new URL(googleReminder("https://dunderquest.test", 1, "23:58")).searchParams;
+    expect(google.get("dates")).toBe("20261222T235800/20261223T000300");
+    expect(google.get("recur")).toBe("RRULE:FREQ=DAILY");
+    expect(google.get("details")).toContain("https://dunderquest.test/daily/");
+    for (const bad of ["", "?at=", "?at=24:00", "?at=9:00", "?at=09:00%0D%0AX:1"]) {
+      expect((await get(`/daily/reminder.ics${bad}`)).status).toBe(404);
+    }
+    expect(reminderTime("09:00")).toBe("09:00");
+    expect(await Bun.file(new URL("../lib.ts", import.meta.url)).text()).toContain(`CHANNEL = "${youtube}"`);
   });
 
   test("streaks count reviews played on their own day", () => {
