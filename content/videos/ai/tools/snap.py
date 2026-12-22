@@ -7,7 +7,7 @@ made of 6-pixel blocks and Max's gold cravat was gone (Rob, 21 December 2026: "i
 
   python3 content/videos/ai/tools/snap.py ai-first-tool-call
 
-Add a new character's sheet to SHEETS (sheet name, the three pose names, height) before running it."""
+Add a new character's sheet to SHEETS (sheet name, the pose names, height) before running it."""
 from pathlib import Path
 from PIL import Image
 import numpy as np
@@ -32,7 +32,11 @@ SHEETS = {"sheet_max": (["max_explain", "max_baffled", "max_smooth"], 154),
           "sheet_fingers": (["fingers_fold", "fingers_explain", "fingers_radio"], 172),
           "sheet_penny": (["penny_type", "penny_look", "penny_stamp"], 138),
           "sheet_fingers_walk": (["fingers_walk0", "fingers_walk1", "fingers_walk2", "fingers_walk3"], 172),
-          "sheet_fingers_wave": (["fingers_wave0", "fingers_wave1", "fingers_shrug"], 172)}
+          "sheet_fingers_wave": (["fingers_wave0", "fingers_wave1", "fingers_shrug"], 172),
+          "sheet_duarte": (["duarte_book", "duarte_refuse", "duarte_bow"], 184),
+          # Heights for each pose where they differ: tired is bent over, and the last one only lends its pigeon (below).
+          "sheet_fingers_errand": (["fingers_carry", "fingers_tired", "fingers_pigeon"], (168, 139, 190)),
+          "sheet_max_orders": (["max_point", "max_form"], 154)}
 for sheet, (names, height) in SHEETS.items():
     if not (RAW / f"{sheet}.png").exists():
         continue
@@ -51,8 +55,8 @@ for sheet, (names, height) in SHEETS.items():
     for x0, x1 in runs:
         rows = np.where(a[:, x0:x1].any(axis=1))[0]
         boxes.append((x0, rows[0], x1, rows[-1] + 1))
-    k = height / max(b[3] - b[1] for b in boxes)
-    for nm, (x0, y0, x1, y1) in zip(names, boxes):
+    for i, (nm, (x0, y0, x1, y1)) in enumerate(zip(names, boxes)):
+        k = height[i] / (y1 - y0) if isinstance(height, tuple) else height / max(b[3] - b[1] for b in boxes)
         crop = im.crop((x0, y0, x1, y1))
         w, h = max(1, round(crop.width * k)), max(1, round(crop.height * k))
         small = crop.resize((w * K, h * K), Image.LANCZOS)
@@ -66,3 +70,16 @@ for sheet, (names, height) in SHEETS.items():
         rgb.putalpha(alpha)
         rgb.save(SPR / f"{nm}.png", optimize=True)
         print(nm, rgb.size)
+
+# The drawn Fingers with a pigeon came out with a bigger head, so her pigeon is put on the pose we have: PIGEON is the
+# bird's part of that picture, and its feet go on top of her hair.
+if (RAW / "sheet_fingers_errand.png").exists():
+    drawn, fold = Image.open(SPR / "fingers_pigeon.png"), Image.open(SPR / "fingers_fold.png")
+    PIGEON = (0, 0, 128, 42)
+    bird = drawn.crop(PIGEON); bird = bird.crop(bird.getbbox())
+    up = 19 * K
+    out = Image.new("RGBA", (fold.width, fold.height + up))
+    out.alpha_composite(fold, (0, up))
+    out.alpha_composite(bird, (56 - bird.width // 2, up + 6 - bird.height))
+    out.save(SPR / "fingers_pigeon.png", optimize=True)
+    print("fingers_pigeon", out.size)

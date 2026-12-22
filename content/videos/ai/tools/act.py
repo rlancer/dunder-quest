@@ -22,6 +22,7 @@ OUT = ART / "act"
 INK = {
     "max": {"s": (255, 146, 73), "d": (196, 114, 53), "k": (30, 10, 20), "m": (112, 100, 110)},
     "fingers": {"s": (192, 76, 22), "d": (120, 40, 22), "k": (40, 14, 24), "t": (240, 205, 160), "l": (146, 40, 18)},
+    "duarte": {"s": (214, 130, 64), "d": (166, 90, 40), "k": (22, 12, 14)},
     "penny": {"s": (255, 148, 56), "d": (196, 104, 24), "k": (56, 18, 20)},
 }
 # head: rows (from, to) -> columns (from, to) that belong to the head.
@@ -57,6 +58,29 @@ RIG = {
         "m0": [(32, 39, "ssssss"), (33, 39, "dkkkkd"), (34, 40, "llll")], "m1": [],
         "m2": [(32, 39, "dkkkkd"), (33, 39, "kttttk"), (34, 39, "kkkkkk"), (35, 40, "llll")],
         "shut": [(25, 34, "dddd"), (26, 34, "ssss"), (27, 34, "kkkk"), (24, 43, "ddddd"), (25, 43, "sssss"), (26, 43, "kkkkk")]},
+    "fingers_carry": {"head": [(0, 27, 6, 46), (27, 36, 6, 43)], "breath": 78, "m0": [], "m1": [(31, 32, "kkkk"), (32, 32, "llll")],
+        "m2": [(30, 32, "kkkk"), (31, 32, "kttk"), (32, 32, "kkkk"), (33, 33, "ll")],
+        "shut": [(23, 24, "ddddd"), (24, 23, "ssssss"), (25, 23, "sssssss"), (26, 24, "kkkkk"), (27, 25, "ssss"),
+                 (22, 35, "sss"), (23, 34, "ssss"), (24, 34, "kkkk"), (25, 35, "ss")]},
+    "fingers_tired": {"head": [(0, 30, 0, 38), (30, 34, 9, 25)], "breath": 60, "m0": [(31, 14, "ssss"), (32, 14, "kkkk"), (33, 14, "llll")], "m1": [],
+        "m2": [(30, 14, "dkkd"), (31, 14, "kttk"), (32, 14, "kkkk"), (33, 14, "kllk")],
+        "shut": [(23, 9, "ddddd"), (24, 9, "sssss"), (25, 9, "kkkkk"), (26, 10, "sss"),
+                 (22, 19, "dddd"), (23, 18, "ssssss"), (24, 18, "ssssss"), (25, 18, "kkkkkk"), (26, 18, "ssss")]},
+    "max_point": {"head": [(0, 32, 44, 76), (32, 38, 52, 66)],
+        "m0": [(31, 59, "dk"), (32, 60, "dkkkkd"), (33, 60, "ssssss"), (34, 61, "ssss")], "m1": [],
+        "m2": [(33, 61, "kkkkk"), (34, 61, "kkkk"), (35, 62, "kk")],
+        "shut": [(21, 58, "dddd"), (22, 57, "ssssss"), (23, 58, "kkkkk"), (24, 58, "ssss"), (22, 66, "sss"), (23, 66, "kkk"), (24, 66, "ss")]},
+    "max_form": {"head": [(0, 32, 18, 48), (32, 38, 26, 42)], "m0": [], "m1": [(34, 34, "kkkk"), (35, 34, "dddd")],
+        "m2": [(34, 34, "kkkk"), (35, 34, "kkkk"), (36, 35, "dd")],
+        "shut": [(y, x, "skkkkks" if y == 24 else "sssssss") for y in range(20, 27) for x in (29, 36)]},
+    "duarte_book": {"head": [(0, 29, 22, 46), (29, 32, 29, 40)], "breath": 72, "m0": [], "m1": [(22, 39, "kkk"), (23, 39, "ddd")],
+        "m2": [(21, 39, "kkkk"), (22, 39, "kkkk"), (23, 40, "dd")],
+        "shut": [(13, 32, "sssss"), (14, 32, "kkkkk"), (15, 32, "ssss"), (13, 40, "kkk"), (14, 40, "ss")]},
+    "duarte_refuse": {"head": [(0, 25, 10, 34), (25, 29, 13, 34), (29, 32, 18, 28)], "breath": 72, "m0": [], "m1": [(23, 27, "kkk"), (24, 27, "ddd")],
+        "m2": [(22, 27, "kkkk"), (23, 27, "kkkk"), (24, 28, "dd")]},
+    "duarte_bow": {"head": [(0, 29, 12, 38), (29, 32, 20, 31)], "breath": 72, "m0": [], "m1": [(22, 31, "kkk"), (23, 31, "ddd")],
+        "m2": [(22, 30, "kkkk"), (23, 31, "kkk"), (24, 31, "dd")],
+        "shut": [(13, 23, "ssssss"), (14, 24, "kkkkk"), (15, 24, "sss"), (12, 32, "sss"), (13, 32, "kkk"), (14, 32, "ss")]},
     "penny_type": {"head": [(0, 31, 19, 55), (31, 34, 25, 50), (34, 40, 30, 50)], "tape": True,
         "hands": [(26, 53, 39, 61), (41, 50, 51, 57)], "m0": [], "m1": [(39, 36, "kkk")], "m2": [(38, 36, "kkk"), (39, 36, "kkk")]},
     "penny_look": {"head": [(0, 35, 11, 45), (35, 37, 20, 37), (37, 38, 21, 36), (38, 40, 23, 35)], "tape": True,
@@ -64,6 +88,11 @@ RIG = {
         "shut": [(28, 21, "ddddd"), (28, 32, "ddddd")]},
     "penny_stamp": {"head": [(14, 49, 20, 51), (49, 54, 24, 41)], "tape": True, "m0": [], "m1": [(52, 30, "kkk")], "m2": [(52, 30, "kkk"), (53, 30, "kkk")]},
 }
+
+# Fingers with a pigeon on her head is her folded-arms pose, 19 rows lower (snap.py's LIFT); the pigeon nods with her.
+down = lambda rows: [(y + 19, x, c) for y, x, c in rows]
+_f = RIG["fingers_fold"]
+RIG["fingers_pigeon"] = {"head": [(0, 54, 5, 44)], "breath": _f["breath"] + 19, **{k: down(_f[k]) for k in ("m0", "m1", "m2", "shut")}}
 
 K = 2
 def double(g):
@@ -164,7 +193,7 @@ for n in range(4):
     a = load(f"fingers_walk{n}")
     save(a, f"fingers_walk{n}_b0")
     rig[f"fingers_walk{n}"] = {"w": a.shape[1] // K, "h": a.shape[0] // K, "bodies": 1}
-REF = {"max": "max_explain", "fingers": "fingers_fold", "penny": "penny_type"}
+REF = {"max": "max_explain", "fingers": "fingers_fold", "penny": "penny_type", "duarte": "duarte_book"}
 for pose, r in rig.items():
     ref = REF[pose.split("_")[0]]
     # Left edge, in pixels from the spot the character stands on.

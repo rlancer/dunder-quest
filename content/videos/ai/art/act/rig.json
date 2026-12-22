@@ -80,6 +80,69 @@
   "tape": false,
   "left": -53
  },
+ "fingers_carry": {
+  "w": 56,
+  "h": 168,
+  "bodies": 2,
+  "breath": true,
+  "blink": true,
+  "tape": false,
+  "left": -26
+ },
+ "fingers_tired": {
+  "w": 54,
+  "h": 139,
+  "bodies": 2,
+  "breath": true,
+  "blink": true,
+  "tape": false,
+  "left": -31
+ },
+ "max_point": {
+  "w": 106,
+  "h": 154,
+  "bodies": 1,
+  "breath": false,
+  "blink": true,
+  "tape": false,
+  "left": -68
+ },
+ "max_form": {
+  "w": 70,
+  "h": 151,
+  "bodies": 1,
+  "breath": false,
+  "blink": true,
+  "tape": false,
+  "left": -35
+ },
+ "duarte_book": {
+  "w": 55,
+  "h": 183,
+  "bodies": 2,
+  "breath": true,
+  "blink": true,
+  "tape": false,
+  "left": -27
+ },
+ "duarte_refuse": {
+  "w": 54,
+  "h": 184,
+  "bodies": 2,
+  "breath": true,
+  "blink": false,
+  "tape": false,
+  "left": -18
+ },
+ "duarte_bow": {
+  "w": 88,
+  "h": 184,
+  "bodies": 2,
+  "breath": true,
+  "blink": true,
+  "tape": false,
+  "left": -21
+ },
  "penny_type": {
   "w": 81,
   "h": 127,
@@ -106,6 +169,15 @@
   "blink": false,
   "tape": true,
   "left": -31
+ },
+ "fingers_pigeon": {
+  "w": 52,
+  "h": 191,
+  "bodies": 2,
+  "breath": true,
+  "blink": true,
+  "tape": false,
+  "left": -26
  },
  "fingers_walk0": {
   "w": 83,

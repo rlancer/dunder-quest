@@ -2,7 +2,7 @@
 
 The video course for [AI engineering](../../lessons/ai.json), five episodes. Rob picked it from three pitches on 21 December 2026 (the others were *Mementoken*, an amnesia thriller, and *I Dream of JSON*, a genie sitcom).
 
-**Status:** episode 1 is live on YouTube (`RDx-Nm3ra1A`, 21 December 2026) and cued on lessons 1 to 4. Its script and shots are in [tools/episode1.py](tools/episode1.py).
+**Status:** episode 1 is live on YouTube (`RDx-Nm3ra1A`, 21 December 2026) and cued on lessons 1 to 4. Its script and shots are in [tools/episode1.py](tools/episode1.py). Episode 2, `ai-agent-loop`, is made ([tools/episode2.py](tools/episode2.py)) but not uploaded: it waits for Rob to watch it, and once it's up it gets cued on lessons 5 and 6.
 
 **The premise.** A slick casino heist, except the mastermind can't leave the van. Max is a model: he plans everything, touches nothing, and forgets the whole job between radio calls. The crew are the code around him. They want back the brass bell from their own bicycle shop, which the Casino Grande in Lisbon won't return. Nobody gets hurt, and nothing is taken that isn't theirs.
 
@@ -17,6 +17,7 @@ The video course for [AI engineering](../../lessons/ai.json), five episodes. Rob
 | **Max Tokens** | the model | Suave, silver-haired smooth talker in a sharp midnight-blue velvet suit. Certain of everything, remembers nothing. Stops dead when he hits his cap. | `ktrGUw7rURIQyMrQZqCu`: velvety, measured, British |
 | **Fingers** | your code | Quick, practical safecracker in a tangerine jumpsuit. Does all the actual work. | `a1OczCXSqtrzJryFHE6V`: quick, dry, American |
 | **Penny Ledger** | usage and cost | Tiny, deadpan accountant with an adding machine. Counts every token out loud. | `jVMsZEw3hfmEAe9OUUtS`: crisp, elderly, deadpan |
+| **Senhor Duarte** (from episode 2) | a tool with a strict form | The casino restaurant's maître d': very tall, burgundy tailcoat, unimpressed. Takes a date, a time and a number, and nothing else. | `uKrIE6rRnTbWQegQc2T4`: deep, dignified, Portuguese |
 
 ## Limits
 
@@ -36,9 +37,15 @@ The video course for [AI engineering](../../lessons/ai.json), five episodes. Rob
 | 4 · The Playbook | Folders of know-how, and the same briefing every call. | 9–10: Agent Skills, prompt caching |
 | 5 · The Inside Note | Rehearsals in a mock vault, then a forged note on the real night. | 11–12: evals, prompt injection, approvals |
 
+**Threads to pick up.** The bell sits on a pedestal in the casino's dining room, where they ring it for dessert, and table nine is the closest to it (episode 2). Max has booked it for three, at 21:00. Fingers has a pigeon, because Max asked for one and she wrote a handler.
+
 ## Making an episode
 
-`tools/pixel.py` (art prompts), `tools/snap.py` (the pixel grid and sprite cutting), `tools/sound.py` (the theme and sound effects) and `tools/episode1.py` (script, shots and the YouTube form; copy it for the next one). Then follow the [playbook](../../../docs/playbooks/topic-lessons.md) from its verify step. The episodes share `stage.js`, `stage.css` and `verify.ts`, which grew out of Hosting Nightmares'. New here: the split-screen `panels` shot, and `freeze`, which drains Max of colour when he hits `max_tokens`. No burned-in captions; the CC track carries them.
+`tools/pixel.py` (art prompts), `tools/snap.py` (the pixel grid and sprite cutting), `tools/sound.py` (the theme and sound effects) and `tools/episode2.py` (script, shots and the YouTube form; copy the latest for the next one). Then follow the [playbook](../../../docs/playbooks/topic-lessons.md) from its verify step. The episodes share `stage.js`, `stage.css` and `verify.ts`, which grew out of Hosting Nightmares'. New here: the split-screen `panels` shot, and `freeze`, which drains Max of colour when he hits `max_tokens`. No burned-in captions; the CC track carries them.
+
+New in episode 2, for any scene: `turns` (a turn counter that goes orange at `cap`), `lookAt` (zoom on a spot in the background, given its x) and `speed` on a walking cue. A walk to the left faces left.
+
+New poses are drawn from the committed sprites: `pixel.py` puts the sheets in its `SPRITES` list back together as the reference picture, since the raw sheets are git-ignored. A pose that comes back with other proportions is better built from one we have, as the pigeon was (`snap.py`). Something on top of a character's head needs a wide shot, as a close-up puts it behind the top bar.
 
 Max only ever appears inside the van. Outside it, he's a voice on Fingers' radio.
 
