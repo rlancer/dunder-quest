@@ -73,7 +73,7 @@ BACKS = {"street": "ai-first-tool-call", "van": "ai-first-tool-call", "shop": "a
          "mock": "ai-evals-safety", "dining_bare": "ai-evals-safety"}
 PARODY = ("A parody of Ocean's Eleven in which the mastermind is an AI model: ")
 
-def write(slug, episode, beats, snippets, title, summary, story, thumb, thumb_cast, thumb_alt, tags, hashtags, level, thumb_art="van"):
+def write(slug, episode, beats, snippets, title, summary, story, thumb, thumb_cast, thumb_alt, tags, hashtags, level, thumb_art="van", music_db=-9):
     """Writes the episode's video.json. Chapter times, duration and the YouTube ID already in it are kept: run
     render.ts --stills, then times.py, then this again."""
     out = AI / slug / "video.json"
@@ -92,7 +92,7 @@ def write(slug, episode, beats, snippets, title, summary, story, thumb, thumb_ca
         "art": {**{k: f"content/videos/ai/{BACKS[k]}/art/{k}.png" for k in backs},
                 **{k: f"content/videos/ai/art/{k}.png" for k in sprites},
                 **{f"act/{k}": f"content/videos/ai/art/act/{k}.png" for k in LAYERS}},
-        "music": {"file": "content/videos/ai/music_caper.ogg", "gain_db": -9, "duck": True},
+        "music": {"file": "content/videos/ai/music_caper.ogg", "gain_db": music_db, "duck": True},
         "sfxFiles": {k: f"content/videos/ai/sfx/{k}.ogg" for k in SFX}, "sfxGain": SFX,
         "cast": {k: v for k, v in CAST.items() if any(b["who"] == k for b in beats)},
         "chapters": chapters,

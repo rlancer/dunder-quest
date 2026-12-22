@@ -662,7 +662,7 @@
   },
   "music": {
     "file": "content/videos/ai/music_caper.ogg",
-    "gain_db": -9,
+    "gain_db": -14,
     "duck": true
   },
   "sfxFiles": {

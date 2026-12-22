@@ -104,4 +104,4 @@ write("ai-embeddings-rag", 3, beats, snippets,
                 "archive, beside Fingers, whose arms are full of rolled-up blueprints.",
       tags=["rag explained", "retrieval augmented generation", "embeddings explained", "vector search", "cosine similarity", "chunking",
             "llm citations", "vector database", "semantic search", "claude api", "ai engineering", "Dunder Quest"],
-      hashtags="#AI #RAG #Embeddings", level="intermediate")
+      hashtags="#AI #RAG #Embeddings", level="intermediate", music_db=-14)  # quieter: Dona Graça whispers
