@@ -123,6 +123,7 @@ func _run() -> void:
 		await _say(line)
 	dialogue.visible = false
 	Progress.mark_cleared(episode_id, takes, stars)
+	Social.cleared(episode_id, takes)
 	state = "end"
 	_dim.visible = true
 	_show_overlay(true)

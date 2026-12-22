@@ -1,12 +1,15 @@
 # Dunder Quest admin
 
-The admin area at `dunderquest.com/admin`: anonymous play stats from the game, the feedback inbox, the Dunder Club's newsletter, and the dev notes (debug shortcuts, the save file, test scenes, builds). Only the owner can open it. The brand kit (logo, colors, trailer and social cards) is public, at `dunderquest.com/brand/`. The ops Exuvia hub sits at `exuvia.dunderquest.com` behind the same Cloudflare Access login.
+The admin area at `dunderquest.com/admin`: anonymous play stats from the games, the feedback inbox, the Dunder Club's newsletter, and the dev notes (debug shortcuts, the save file, test scenes, builds). Only the owner can open it. The brand kit (logo, colors, trailer and social cards) is public, at `dunderquest.com/brand/`. The ops Exuvia hub sits at `exuvia.dunderquest.com` behind the same Cloudflare Access login.
 
-- **Game side:** `common/telemetry.gd` queues events (stage start, clear, quit, deaths, scrolls read, duel answers and hints) and posts them in batches to `/api/events`. A player is a random install id and nothing else. Players can switch stats off on the title screen. Only exported release builds report; editor and debug runs stay quiet unless `EMBER_TELEMETRY_URL` is set.
+- **The other games' side:** each one's `Social` autoload (`core/social.gd`) tells its page when a level is started, cleared (with the tries, where the game counts them) or left, and `site/static/social/stats.ts` sends those to `/api/events` with the game's key and the time spent in the level. Closing the tab mid-level counts as leaving it; starting the level over doesn't. Only the live site reports: not dev.dunderquest.com, localhost or an automated browser. Players switch it off in the panel behind their name in the toolbar, once for all of these games. The random id is its own, never the player's, and Dunder Quest's is separate again, so someone who plays both counts once in each.
+- **Dunder Quest's side:** `common/telemetry.gd` queues events (stage start, clear, quit, deaths, scrolls read, duel answers and hints) and posts them in batches to `/api/events`. A player is a random install id and nothing else. Players can switch stats off on the title screen. Only exported release builds report; editor and debug runs stay quiet unless `EMBER_TELEMETRY_URL` is set.
 - **Server side:** one Cloudflare Worker, built with TanStack Start (Router, Query, Table, Charts) and backed by D1.
   - `dunderquest.com/admin` reaches it through a path route, which takes precedence over the game site on the same host. The app is built with `base: "/admin/"`.
   - `stats.dunderquest.com` is kept for `/api/events`, which shipped game builds post to. Anything else there redirects to `/admin`.
   - `src/server.ts` lets `/api/events` through and requires a Cloudflare Access sign-in for everything else.
+
+Every event has a `game`; a batch that doesn't name one is Dunder Quest's (its desktop builds are already out there). The Overview compares the games, and shows the one picked level by level. The stage pages and Duel questions are Dunder Quest's alone. `bun test test` (CI runs it) takes events from the page's code through the endpoint to what the Overview shows.
 
 ## Feedback
 

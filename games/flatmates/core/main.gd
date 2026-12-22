@@ -15,4 +15,6 @@ static func play_stage(tree: SceneTree, id: int) -> void:
 		return
 	Progress.current_stage = id
 	tree.paused = false
-	tree.change_scene_to_node(script.new() as Node)
+	var node := script.new() as Node
+	tree.change_scene_to_node(node)
+	Social.entered(node, id)

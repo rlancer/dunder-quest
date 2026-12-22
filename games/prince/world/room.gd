@@ -316,6 +316,7 @@ func _clear() -> void:
 	state = "clear"
 	hud.sign_text = ""
 	Progress.clear(level_id, elapsed)
+	Social.cleared(level_id)
 	Sfx.play(self, "clear")
 	hud.clear_card()
 

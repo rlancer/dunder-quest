@@ -16,6 +16,7 @@ static func play(tree: SceneTree, id: int) -> void:
 	var node := Room.new()
 	node.level_id = id
 	tree.change_scene_to_node(node)
+	Social.entered(node, id)
 
 
 static func title(tree: SceneTree) -> void:

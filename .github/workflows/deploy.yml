@@ -401,7 +401,7 @@ jobs:
 
       - name: Check the stats app
         working-directory: stats
-        run: bun --bun run typecheck && bun --bun run build
+        run: bun --bun run typecheck && bun test test && bun --bun run build
 
       - name: Publish desktop downloads
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

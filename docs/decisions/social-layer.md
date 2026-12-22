@@ -13,3 +13,7 @@ Decisions made with Rob, most with when they were made and what asked for them. 
 ## Players can send feedback, to a private inbox
 
 (November 2026, Rob's design canvas). The speech bubble in every play page's toolbar opens the form over the game, with the game and the level the player is up to filled in; `/feedback/` has it too, and every page's footer links there. No sign-up: guests can send it. Players never see each other's: Rob reads it at `/admin/feedback` in the stats app, which binds the social D1 databases. Spam defence is the honeypot, the per-IP `WRITE_LIMITER` and Cloudflare Turnstile (optional until its widget is set up; see `deploy/README.md`). No AI moderation yet: AI triage is deferred to issue #114, which would add status and score columns. Keep /privacy/ true to what the `feedback` table keeps.
+
+## Every game sends anonymous play stats
+
+(December 2026; Rob asked for them after a review found only Dunder Quest reported where players stop.) They answer one question: where does each game lose people? So the nine web games send only a level started, cleared or left, with the time and the tries, under a random id that's never tied to the player, the save or a Google account. On by default like Dunder Quest's, with a switch in the toolbar's "you" panel. Only the live site reports, so reviewing on dev.dunderquest.com doesn't muddy the numbers. How it works is in [stats/README.md](../../stats/README.md); keep /privacy/ true to what's sent.

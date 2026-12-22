@@ -7,6 +7,7 @@
 //   DQSocial.boot(game, localSaveText) -> text to write over the local save, or ""
 //   DQSocial.attach(game, saveText)     the same, when the page was too late for boot()
 //   DQSocial.saved(game, saveText)      the save changed; back it up and score it
+//   DQSocial.track(step, level, tries)  a level started, was cleared or was left (stats.ts)
 //   DQSocial.screenshot()               open the composer (a key in the game)
 //
 // Progress is merged, never replaced: a save from another device adds its
@@ -21,6 +22,7 @@ import {
 import { openComposer } from "./composer.ts";
 import { openFeedback, progressLine } from "./feedback.ts";
 import { icon } from "./share.ts";
+import { startStats, type Step } from "./stats.ts";
 import { dialog, h, plural, toast } from "./ui.ts";
 
 /** What PUT /api/saves/<game> answers. */
@@ -34,6 +36,7 @@ interface SaveResult extends CloudSave {
 // path is the fallback. Either way it's a key of GAMES only if def is set.
 const game = (new URL(import.meta.url).searchParams.get("game") || guessGame()) as GameKey;
 const def: GameDef = GAMES[game];
+const stats = def ? startStats(game) : null;
 
 function guessGame(): string {
   const first = location.pathname.split("/").filter(Boolean)[0];
@@ -284,6 +287,11 @@ function certificateEarned(cert: { id: string; name: string }): void {
   }
 }
 
+/** The game went into a level, cleared it or left it. */
+function track(step: string, level: number, tries: number): void {
+  stats?.track(step as Step, level, tries);
+}
+
 // ---- The toolbar ----
 
 let chip: HTMLButtonElement | undefined;
@@ -390,6 +398,13 @@ async function openAccount(): Promise<void> {
       if (!ok) google.remove();
     }).catch(() => google.remove());
   }
+  if (stats) {
+    const box = h("input", { type: "checkbox" });
+    box.addEventListener("change", () => stats.setEnabled(box.checked));
+    box.checked = stats.enabled;
+    body.append(h("label.dq-check", {}, box, h("span", {}, "Send anonymous play stats (levels started, cleared and left), so we can see where the games get too hard. ",
+      h("a", { href: "/privacy/#stats", target: "_blank" }, "What's sent"))));
+  }
   body.append(h("div.dq-actions", {},
     h("a.dq-btn", { href: "/me/", target: "_blank" }, player ? "Your progress" : "Use a save key"),
     player ? h("a.dq-btn", { href: `/u/${player.id}`, target: "_blank" }, "Public profile") : null,
@@ -452,6 +467,6 @@ function toolbar(): void {
 }
 
 if (def) {
-  window.DQSocial = { boot: bootWithRestore, attach, saved, screenshot, version: 1 };
+  window.DQSocial = { boot: bootWithRestore, attach, saved, screenshot, track, version: 1 };
   toolbar();
 }

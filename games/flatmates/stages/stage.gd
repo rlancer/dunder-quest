@@ -469,6 +469,7 @@ func _clear() -> void:
 	var at := _exit.global_position if _exit != null else active.global_position
 	Fx.sparks(self, at + Vector2(0, -20), Palette.JS, 18, 90.0)
 	var best := Progress.mark_cleared(stage_id, _biscuits, _elapsed)
+	Social.cleared(stage_id)
 	await get_tree().create_timer(0.6).timeout
 	hud.show_results(_clear_line(), [
 		["Time", Progress.format_time(_elapsed) + ("  best!" if best else "")],

@@ -18,6 +18,7 @@ static func play_case(tree: SceneTree, id: int) -> void:
 	var node := SCENE.new() as CaseScene
 	node.case_id = id
 	tree.change_scene_to_node(node)
+	Social.entered(node, id)
 
 
 ## The prologue, and then case `then` (0 goes back to the title).

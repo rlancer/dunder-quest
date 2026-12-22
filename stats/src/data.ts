@@ -2,6 +2,7 @@ import { queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
 import * as v from "valibot";
 import { SITES, STATUSES } from "./feedback";
+import { DUNDER_QUEST, GAME_KEYS, type GameKey } from "./games";
 import { club, deleteMailing, removeMember, saveMailing, sendNext, sendTest } from "./server/club.server";
 import { inbox, newCount, setStatus } from "./server/feedback.server";
 import { overview, questions, stageDetail } from "./server/stats.server";
@@ -10,11 +11,13 @@ import { overview, questions, stageDetail } from "./server/stats.server";
 export const RANGES = [7, 30, 90, 0] as const;
 export type Days = (typeof RANGES)[number];
 export const Range = v.fallback(v.picklist(RANGES), 30);
+/** The game the overview is about, in the URL as ?game=. */
+export const Game = v.fallback(v.picklist(GAME_KEYS), DUNDER_QUEST);
 export const RangeSearch = v.object({ days: v.optional(Range, 30) });
 
 const getOverview = createServerFn({ method: "GET" })
-  .validator(v.object({ days: Range }))
-  .handler(({ data }) => overview(data.days));
+  .validator(v.object({ game: Game, days: Range }))
+  .handler(({ data }) => overview(data.game, data.days));
 
 const getStage = createServerFn({ method: "GET" })
   .validator(v.object({ stage: v.pipe(v.number(), v.integer(), v.minValue(1)), days: Range }))
@@ -27,8 +30,8 @@ const getQuestions = createServerFn({ method: "GET" })
 // Players report every few seconds; a minute keeps the page fresh without churning D1.
 const staleTime = 60_000;
 
-export const overviewQuery = (days: Days) =>
-  queryOptions({ queryKey: ["overview", days], queryFn: () => getOverview({ data: { days } }), staleTime });
+export const overviewQuery = (game: GameKey, days: Days) =>
+  queryOptions({ queryKey: ["overview", game, days], queryFn: () => getOverview({ data: { game, days } }), staleTime });
 
 export const stageQuery = (stage: number, days: Days) =>
   queryOptions({ queryKey: ["stage", stage, days], queryFn: () => getStage({ data: { stage, days } }), staleTime });
