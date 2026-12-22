@@ -184,10 +184,21 @@ for (const beat of video.beats) {
     ...(video.lipsync ? { mouth: mouths(clip.path) } : {}),
   });
   voices.push({ path: clip.path, at: start });
+  // A time can be a word of the line instead of a number: "tart" is when "tart" is said ("tart#2" the second time).
+  const words = beats[beats.length - 1].sentences.flatMap((s: any) => s.words);
+  const plain = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  const said = (word: string) => {
+    const [key, nth = "1"] = word.split("#");
+    const hit = words.filter((w: any) => plain(w.text) === plain(key))[Number(nth) - 1];
+    if (!hit) throw new Error(`no word "${word}" in "${beat.text}"`);
+    return Math.max(start, hit.start - 0.08);
+  };
   for (const a of beat.do ?? []) {
-    const at = when(a.at);
-    actions.push({ ...a, t: at });
-    if (a.sfx) sfx.push({ name: a.sfx, at: at + (a.sfxAt ?? 0) });
+    const at = typeof a.at === "string" && a.at.startsWith("@") ? said(a.at.slice(1)) : when(a.at);
+    const rel = (x: number | string) => (typeof x === "string" ? Math.max(0, said(x) - at) : x);
+    const timed = (c: any) => (c.cues ? { ...c, cues: c.cues.map((q: any) => ({ ...q, at: rel(q.at) })) } : c);
+    actions.push({ ...a, t: at, ...(a.chars ? { chars: a.chars.map(timed) } : {}), ...(a.panels ? { panels: a.panels.map(timed) } : {}) });
+    if (a.sfx) sfx.push({ name: a.sfx, at: at + rel(a.sfxAt ?? 0) });
   }
   t = end + Math.max(GAP, beat.hold ?? 0);
 }

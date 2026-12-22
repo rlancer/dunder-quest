@@ -23,6 +23,7 @@ INK = {
     "max": {"s": (255, 146, 73), "d": (196, 114, 53), "k": (30, 10, 20), "m": (112, 100, 110)},
     "fingers": {"s": (192, 76, 22), "d": (120, 40, 22), "k": (40, 14, 24), "t": (240, 205, 160), "l": (146, 40, 18)},
     "duarte": {"s": (214, 130, 64), "d": (166, 90, 40), "k": (22, 12, 14)},
+    "graca": {"s": (255, 158, 78), "d": (200, 96, 36), "k": (40, 14, 10)},
     "penny": {"s": (255, 148, 56), "d": (196, 104, 24), "k": (56, 18, 20)},
 }
 # head: rows (from, to) -> columns (from, to) that belong to the head.
@@ -81,6 +82,51 @@ RIG = {
     "duarte_bow": {"head": [(0, 29, 12, 38), (29, 32, 20, 31)], "breath": 72, "m0": [], "m1": [(22, 31, "kkk"), (23, 31, "ddd")],
         "m2": [(22, 30, "kkkk"), (23, 31, "kkk"), (24, 31, "dd")],
         "shut": [(13, 23, "ssssss"), (14, 24, "kkkkk"), (15, 24, "sss"), (12, 32, "sss"), (13, 32, "kkk"), (14, 32, "ss")]},
+    # Episodes 3 to 5.
+    "graca_hush": {"head": [(0, 50, 0, 55)], "m0": [], "m1": [], "m2": []},
+    "graca_point": {"head": [(0, 43, 0, 50), (43, 46, 0, 46), (46, 50, 19, 41)], "m0": [], "m1": [(44, 34, "kkkk"), (45, 35, "dd")],
+        "m2": [(43, 34, "kkkkk"), (44, 34, "kkkkk"), (45, 35, "kkk")],
+        "shut": [(y, 23, "k" * 10 if y == 38 else "s" * 10) for y in range(33, 42)] + [(y, 38, "k" * 5 if y == 36 else "s" * 5) for y in range(32, 39)]},
+    "graca_offer": {"head": [(0, 43, 0, 50), (43, 46, 8, 44), (46, 50, 16, 38)], "m0": [], "m1": [(44, 31, "kkkk"), (45, 32, "dd")],
+        "m2": [(43, 31, "kkkkk"), (44, 31, "kkkkk"), (45, 32, "kkk")],
+        "shut": [(y, 20, "k" * 9 if y == 38 else "s" * 9) for y in range(34, 42)] + [(y, 35, "k" * 5 if y == 36 else "s" * 5) for y in range(32, 39)]},
+    "fingers_plans": {"head": [(0, 16, 7, 44), (16, 24, 7, 41), (24, 35, 7, 38)], "breath": 82, "m0": [], "m1": [(29, 30, "kkkk"), (30, 30, "llll")],
+        "m2": [(28, 30, "kkkk"), (29, 29, "dkttkd"), (30, 30, "kkkk"), (31, 31, "ll")],
+        "shut": [(22, 23, "dddd"), (23, 22, "sssssss"), (24, 23, "kkkkkk"), (25, 24, "sssss"), (20, 34, "sss"), (21, 33, "ssss"), (22, 33, "kkkk"), (23, 34, "sss")]},
+    "fingers_scissors": {"head": [(0, 35, 20, 60)], "breath": 82, "m0": [], "m1": [(30, 32, "kkkk"), (31, 32, "llll")],
+        "m2": [(29, 32, "kkkk"), (30, 31, "dkttkd"), (31, 32, "kkkk"), (32, 33, "ll")],
+        "shut": [(21, 28, "ddd"), (22, 28, "ssss"), (23, 28, "kkkkk"), (24, 29, "sss"), (22, 37, "dddd"), (23, 36, "ssssss"), (24, 36, "kkkkkk"), (25, 37, "sssss")]},
+    "fingers_reading": {"head": [(0, 36, 17, 60)], "breath": 82, "m0": [], "m1": [(32, 35, "kkkk"), (33, 35, "llll")],
+        "m2": [(31, 35, "kkkk"), (32, 34, "dkttkd"), (33, 35, "kkkk"), (34, 36, "ll")],
+        "shut": [(24, 30, "dddd"), (25, 30, "sssss"), (26, 30, "kkkkk"), (27, 31, "ssss"), (23, 40, "dddd"), (24, 39, "ssssss"), (25, 39, "kkkkkk"), (26, 39, "sssss")]},
+    "fingers_waiter": {"head": [(0, 30, 8, 43), (30, 35, 8, 38)], "breath": 82, "m0": [], "m1": [(29, 32, "kkkk"), (30, 32, "llll")],
+        "m2": [(28, 32, "kkkk"), (29, 31, "dkttkd"), (30, 32, "kkkk"), (31, 33, "ll")],
+        "shut": [(22, 24, "ddddd"), (23, 23, "ssssss"), (24, 23, "kkkkkk"), (25, 25, "ssss"), (20, 34, "sss"), (21, 33, "ssss"), (22, 33, "kkkk"), (23, 34, "ss")]},
+    "fingers_folder": {"head": [(0, 36, 1, 45)], "breath": 82, "m0": [(32, 20, "dkkd"), (33, 20, "ssss"), (34, 20, "ssss")], "m1": [],
+        "m2": [(31, 20, "kkkk"), (32, 19, "dkttkd"), (33, 20, "kkkk"), (34, 20, "llll")],
+        "shut": [(24, 14, "dddd"), (25, 14, "sssss"), (26, 14, "kkkkk"), (27, 15, "sss"), (28, 15, "sss"), (24, 24, "dddd"), (25, 23, "ssssss"), (26, 23, "kkkkkk"), (27, 23, "ssss")]},
+    "max_read": {"head": [(0, 30, 20, 54), (30, 37, 26, 43)], "m0": [], "m1": [(33, 34, "kkkk")], "m2": [(33, 34, "kkkk"), (34, 34, "kkkk"), (35, 35, "dd")],
+        "shut": [(21, 32, "dddd"), (22, 32, "sssss"), (23, 32, "kkkkk"), (24, 33, "ssss"), (23, 40, "sss"), (24, 40, "kkk"), (25, 40, "ss")]},
+    "max_note": {"head": [(0, 32, 14, 46), (32, 37, 27, 43)], "m0": [], "m1": [(32, 36, "kkkk"), (33, 36, "dddd")],
+        "m2": [(31, 36, "kkkk"), (32, 36, "kkkk"), (33, 37, "kk")],
+        "shut": [(21, 30, "sssss"), (22, 30, "sssss"), (23, 30, "kkkkk"), (24, 31, "ssss"), (20, 37, "sss"), (21, 37, "kkk"), (22, 38, "ss")]},
+    "max_triumph": {"head": [(0, 33, 23, 53), (33, 39, 29, 54), (39, 45, 37, 51)], "m0": [], "m1": [(39, 44, "kkkk"), (40, 44, "dddd")],
+        "m2": [(38, 44, "kkkk"), (39, 44, "kkkk"), (40, 45, "kk")],
+        "shut": [(27, 38, "ssss"), (28, 38, "ssss"), (29, 37, "kkkkk"), (30, 38, "ssss"), (31, 38, "sss"), (27, 46, "sss"), (28, 46, "kkk"), (29, 46, "ss")]},
+    "fingers_bell": {"head": [(0, 29, 14, 52), (29, 36, 14, 50)], "breath": 82, "m0": [], "m1": [(30, 36, "kkkk"), (31, 36, "llll")],
+        "m2": [(29, 36, "kkkk"), (30, 35, "dkttkd"), (31, 36, "kkkk"), (32, 37, "ll")],
+        "shut": [(23, 30, "ddddd"), (24, 29, "ssssss"), (25, 30, "kkkkk"), (26, 31, "ssss"), (21, 41, "sss"), (22, 40, "ssss"), (23, 40, "kkkk"), (24, 41, "ss")]},
+    "fingers_receipt": {"head": [(0, 37, 25, 68)], "breath": 82, "m0": [], "m1": [(33, 43, "kkkk"), (34, 43, "llll")],
+        "m2": [(32, 43, "kkkk"), (33, 42, "dkttkd"), (34, 43, "kkkk"), (35, 44, "ll")],
+        "shut": [(24, 38, "dddd"), (25, 38, "ssss"), (26, 38, "kkkkk"), (27, 39, "sss"), (24, 48, "dddd"), (25, 47, "ssssss"), (26, 47, "kkkkkk"), (27, 47, "ssss")]},
+    "duarte_bell": {"head": [(0, 28, 10, 37), (28, 31, 20, 30)], "breath": 72, "m0": [], "m1": [(22, 30, "kkk"), (23, 30, "ddd")],
+        "m2": [(21, 30, "kkk"), (22, 29, "kkkk"), (23, 30, "dd")]},
+    "duarte_receipt": {"head": [(0, 28, 10, 37), (28, 31, 20, 30)], "breath": 72, "m0": [], "m1": [(22, 29, "kkk"), (23, 29, "ddd")],
+        "m2": [(21, 29, "kkk"), (22, 29, "kkkk"), (23, 30, "dd")],
+        "shut": [(13, 22, "sssss"), (14, 22, "kkkkk"), (15, 22, "sss"), (12, 29, "sss"), (13, 29, "kkk")]},
+    "fingers_flambe": {"head": [(0, 34, 54, 94)], "breath": 82, "m0": [(29, 64, "ssss"), (30, 64, "dkkd")], "m1": [],
+        "m2": [(29, 64, "kkkk"), (30, 64, "kttk"), (31, 64, "kkkk")],
+        "shut": [(y, 61, "kkkkk" if y == 23 else "sssss") for y in range(20, 26)] + [(y, 69, "kkkkkk" if y == 25 else "ssssss") for y in range(21, 28)]},
     "penny_type": {"head": [(0, 31, 19, 55), (31, 34, 25, 50), (34, 40, 30, 50)], "tape": True,
         "hands": [(26, 53, 39, 61), (41, 50, 51, 57)], "m0": [], "m1": [(39, 36, "kkk")], "m2": [(38, 36, "kkk"), (39, 36, "kkk")]},
     "penny_look": {"head": [(0, 35, 11, 45), (35, 37, 20, 37), (37, 38, 21, 36), (38, 40, 23, 35)], "tape": True,
@@ -193,7 +239,7 @@ for n in range(4):
     a = load(f"fingers_walk{n}")
     save(a, f"fingers_walk{n}_b0")
     rig[f"fingers_walk{n}"] = {"w": a.shape[1] // K, "h": a.shape[0] // K, "bodies": 1}
-REF = {"max": "max_explain", "fingers": "fingers_fold", "penny": "penny_type", "duarte": "duarte_book"}
+REF = {"max": "max_explain", "fingers": "fingers_fold", "penny": "penny_type", "duarte": "duarte_book", "graca": "graca_offer"}
 for pose, r in rig.items():
     ref = REF[pose.split("_")[0]]
     # Left edge, in pixels from the spot the character stands on.

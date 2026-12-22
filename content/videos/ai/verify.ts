@@ -20,6 +20,7 @@ export const VOICES: Record<string, string> = {
   fingers: "a1OczCXSqtrzJryFHE6V",
   penny: "jVMsZEw3hfmEAe9OUUtS",
   duarte: "uKrIE6rRnTbWQegQc2T4",
+  graca: "cyD08lEy76q03ER1jZ7y",
 };
 /** The film may be named as what this spoofs (docs/decisions/parodies.md); its characters, actors and casinos aren't used. */
 const BANNED = /\bdanny\b|\bocean\b(?!'s eleven)|\brusty\b|\blinus\b|benedict|tishkoff|saul bloom|basher|bellagio|clooney|\bpitt\b|\bdamon\b|sinatra|las vegas/i;

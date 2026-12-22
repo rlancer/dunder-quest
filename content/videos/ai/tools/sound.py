@@ -24,6 +24,8 @@ SFX = {
     "coo": ("A single plump pigeon cooing close up, comedic, dry", 1.3),
     "steps": ("Quick running footsteps in work boots on a wooden floor, passing by", 1.6),
     "rain": ("Heavy rain on cobblestones, short burst, no thunder", 2.0),
+    "snip": ("Big scissors cutting thick paper, two crisp snips", 0.9),
+    "flames": ("Sudden whoosh of a pan catching fire, flames crackle briefly, comedic", 1.6),
     "door": ("Van sliding door opens with a clunk, then distant city night air", 1.2),
 }
 def post(path, body):
