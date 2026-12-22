@@ -18,3 +18,4 @@ static func play_scene(tree: SceneTree, id: int) -> void:
 	var node := SCENE.new() as CurbScene
 	node.scene_id = id
 	tree.change_scene_to_node(node)
+	Social.entered(node, id)

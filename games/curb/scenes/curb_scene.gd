@@ -325,6 +325,7 @@ func _ending() -> void:
 	await get_tree().create_timer(1.2 * maxf(pace, 0.05), true).timeout
 	hud.closeup("", 0)
 	Progress.mark_cleared(scene_id, tries)
+	Social.cleared(scene_id, tries)
 	state = "cleared"
 	var plural := "try" if tries == 1 else "tries"
 	await hud.end_card([str(data.get("title", "")), "Today's lesson: %s" % data.get("lesson", ""), "%d %s" % [tries, plural]])

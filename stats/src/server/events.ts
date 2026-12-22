@@ -1,6 +1,7 @@
 import * as v from "valibot";
+import { DUNDER_QUEST, GAME_KEYS } from "../games";
 
-/** Every event the game sends, and the fields each one may carry. */
+/** Every event the games send (all but the stage and session ones are Dunder Quest's), and the fields each one may carry. */
 export const EVENT_TYPES = [
   "session_start",
   "stage_start",
@@ -33,10 +34,13 @@ const Event = v.object({
 });
 
 export const Batch = v.object({
+  // Dunder Quest's builds, some already downloaded, send a version and no
+  // game. The other games' page (site/static/social/stats.ts) sends its game.
+  game: v.optional(v.picklist(GAME_KEYS), DUNDER_QUEST),
   install_id: Id,
   session_id: Id,
   platform: Label,
-  version: Label,
+  version: v.optional(Label, ""),
   events: v.pipe(v.array(Event), v.minLength(1), v.maxLength(50)),
 });
 
@@ -84,8 +88,8 @@ export async function handleEvents(request: Request, env: Env): Promise<Response
   const batch = parsed.output;
   const now = Date.now();
   const insert = env.DB.prepare(
-    `INSERT INTO events (received_at, install_id, session_id, platform, version, type, stage, at, data)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO events (received_at, install_id, session_id, platform, version, type, stage, at, data, game)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   );
   await env.DB.batch(
     batch.events.map((event) =>
@@ -100,6 +104,7 @@ export async function handleEvents(request: Request, env: Env): Promise<Response
         // Game clocks drift; a time far from now is replaced by the arrival time.
         Math.abs(event.at - now) < 86_400_000 ? event.at : now,
         JSON.stringify(event.data),
+        batch.game,
       ),
     ),
   );

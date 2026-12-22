@@ -27,6 +27,7 @@ interface DQSocialBridge {
   boot(game: string, local: string): string;
   attach(game: string, local: string): void;
   saved(game: string, text: string): void;
+  track(step: string, level: number, tries: number): void;
   screenshot(): void;
   version: number;
 }

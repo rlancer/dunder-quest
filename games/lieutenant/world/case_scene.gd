@@ -366,6 +366,7 @@ func _ending() -> void:
 	StageAudio.play(get_tree(), preload("res://assets/audio/sting.wav"))
 	await get_tree().create_timer(1.6 * maxf(pace, 0.05), true).timeout
 	Progress.mark_cleared(case_id, calls)
+	Social.cleared(case_id, calls)
 	state = "cleared"
 	var lines := PackedStringArray(["Tonight's SQL: %s" % data.get("lesson", ""), "%d %s to Records" % [calls, "call" if calls == 1 else "calls"]])
 	if case_id == Story.count():

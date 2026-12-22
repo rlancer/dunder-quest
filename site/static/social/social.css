@@ -119,6 +119,9 @@ h1, h2, h3, .kicker, [class*="dq-"], [class*="dq-"] * { font-variant-ligatures: 
 .dq-status { min-height: 1.4em; color: var(--dq-green); font-size: 0.95rem; margin: 6px 0 0 !important; }
 .dq-fine { color: var(--dq-dim); font-size: 0.85rem; }
 .dq-label { display: block; color: var(--dq-dim); font-size: 0.85rem; margin: 0 0 4px; }
+.dq-check { display: flex; gap: 8px; align-items: baseline; margin: 12px 0; color: var(--dq-dim); font-size: 0.85rem; cursor: pointer; }
+.dq-check input { flex: none; }
+.dq-check a { color: var(--dq-gold); }
 .dq-inline { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin: 8px 0; }
 .dq-inline label { display: flex; flex-direction: column; gap: 4px; color: var(--dq-dim); font-size: 0.85rem; flex: 1 1 220px; }
 .dq-dialog input, .dq-dialog textarea, .dq-page input, .dq-page textarea, .dq-rename input {
