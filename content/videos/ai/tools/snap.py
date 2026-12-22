@@ -36,7 +36,13 @@ SHEETS = {"sheet_max": (["max_explain", "max_baffled", "max_smooth"], 154),
           "sheet_duarte": (["duarte_book", "duarte_refuse", "duarte_bow"], 184),
           # Heights for each pose where they differ: tired is bent over, and the last one only lends its pigeon (below).
           "sheet_fingers_errand": (["fingers_carry", "fingers_tired", "fingers_pigeon"], (168, 139, 190)),
-          "sheet_max_orders": (["max_point", "max_form"], 154)}
+          "sheet_max_orders": (["max_point", "max_form"], 154),
+          "sheet_graca": (["graca_hush", "graca_point", "graca_offer"], 128),
+          "sheet_fingers_plans": (["fingers_plans", "fingers_scissors", "fingers_reading"], 172),
+          "sheet_fingers_waiter": (["fingers_waiter", "fingers_flambe", "fingers_folder"], 172),
+          "sheet_max_papers": (["max_read", "max_note", "max_triumph"], (154, 154, 162)),
+          "sheet_fingers_bell": (["fingers_bell", "fingers_receipt"], 172),
+          "sheet_duarte_bell": (["duarte_bell", "duarte_receipt"], 184)}
 for sheet, (names, height) in SHEETS.items():
     if not (RAW / f"{sheet}.png").exists():
         continue

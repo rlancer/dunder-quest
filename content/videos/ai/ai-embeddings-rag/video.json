@@ -1,0 +1,2166 @@
+{
+  "episode": 3,
+  "series": "Token's Eleven",
+  "title": "RAG and Embeddings Explained: Similarity Search, Chunking, Answers With Sources",
+  "summary": "How an AI answers from your documents: embeddings turn text into numbers, cosine similarity finds the closest pieces, chunks overlap so no fact is cut in half, and RAG makes the model answer from what it found, with citations.",
+  "level": "intermediate",
+  "duration": "3 min",
+  "durationIso": "PT3M4S",
+  "thumbnail": "videos/ai-embeddings-rag.png",
+  "thumbnailAlt": "Pixel art: Dona Graça, a tiny archivist with huge round glasses and blueprints in her hair, points with a ruler in a vast archive, beside Fingers, whose arms are full of rolled-up blueprints.",
+  "thumb": [
+    "RAG &",
+    "EMBEDDINGS",
+    "search by meaning"
+  ],
+  "thumbArt": "archive",
+  "thumbCast": [
+    [
+      "graca_point",
+      330
+    ],
+    [
+      "fingers_plans",
+      456
+    ]
+  ],
+  "url": "dunderquest.com/learn/ai",
+  "fps": 30,
+  "tempo": 1.07,
+  "lipsync": true,
+  "rig": {
+    "max_explain": {
+      "w": 76,
+      "h": 153,
+      "bodies": 3,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -38
+    },
+    "max_smooth": {
+      "w": 75,
+      "h": 154,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -37
+    },
+    "max_baffled": {
+      "w": 93,
+      "h": 153,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -47
+    },
+    "fingers_fold": {
+      "w": 52,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -26
+    },
+    "fingers_radio": {
+      "w": 62,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -37
+    },
+    "fingers_explain": {
+      "w": 82,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -58
+    },
+    "fingers_wave0": {
+      "w": 89,
+      "h": 170,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -27
+    },
+    "fingers_wave1": {
+      "w": 89,
+      "h": 171,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -29
+    },
+    "fingers_shrug": {
+      "w": 86,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -53
+    },
+    "fingers_carry": {
+      "w": 56,
+      "h": 168,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -26
+    },
+    "fingers_tired": {
+      "w": 54,
+      "h": 139,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -31
+    },
+    "max_point": {
+      "w": 106,
+      "h": 154,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -68
+    },
+    "max_form": {
+      "w": 70,
+      "h": 151,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -35
+    },
+    "duarte_book": {
+      "w": 55,
+      "h": 183,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -27
+    },
+    "duarte_refuse": {
+      "w": 54,
+      "h": 184,
+      "bodies": 2,
+      "breath": true,
+      "blink": false,
+      "tape": false,
+      "left": -18
+    },
+    "duarte_bow": {
+      "w": 88,
+      "h": 184,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -21
+    },
+    "graca_hush": {
+      "w": 55,
+      "h": 127,
+      "bodies": 1,
+      "breath": false,
+      "blink": false,
+      "tape": false,
+      "left": -30
+    },
+    "graca_point": {
+      "w": 93,
+      "h": 128,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -33
+    },
+    "graca_offer": {
+      "w": 61,
+      "h": 127,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -30
+    },
+    "fingers_plans": {
+      "w": 72,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -27
+    },
+    "fingers_scissors": {
+      "w": 80,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -46
+    },
+    "fingers_reading": {
+      "w": 80,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -48
+    },
+    "fingers_waiter": {
+      "w": 73,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -26
+    },
+    "fingers_folder": {
+      "w": 59,
+      "h": 171,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -34
+    },
+    "max_read": {
+      "w": 78,
+      "h": 154,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -37
+    },
+    "max_note": {
+      "w": 80,
+      "h": 154,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -40
+    },
+    "max_triumph": {
+      "w": 95,
+      "h": 162,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -50
+    },
+    "fingers_bell": {
+      "w": 70,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -29
+    },
+    "fingers_receipt": {
+      "w": 83,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -57
+    },
+    "duarte_bell": {
+      "w": 50,
+      "h": 184,
+      "bodies": 2,
+      "breath": true,
+      "blink": false,
+      "tape": false,
+      "left": -18
+    },
+    "duarte_receipt": {
+      "w": 61,
+      "h": 184,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -18
+    },
+    "fingers_flambe": {
+      "w": 102,
+      "h": 168,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -76
+    },
+    "penny_type": {
+      "w": 81,
+      "h": 127,
+      "bodies": 3,
+      "breath": false,
+      "blink": false,
+      "tape": true,
+      "left": -40
+    },
+    "penny_look": {
+      "w": 81,
+      "h": 128,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": true,
+      "left": -40
+    },
+    "penny_stamp": {
+      "w": 72,
+      "h": 138,
+      "bodies": 1,
+      "breath": false,
+      "blink": false,
+      "tape": true,
+      "left": -31
+    },
+    "fingers_pigeon": {
+      "w": 52,
+      "h": 191,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -26
+    },
+    "fingers_walk0": {
+      "w": 83,
+      "h": 172,
+      "bodies": 1,
+      "left": -34
+    },
+    "fingers_walk1": {
+      "w": 61,
+      "h": 172,
+      "bodies": 1,
+      "left": -28
+    },
+    "fingers_walk2": {
+      "w": 85,
+      "h": 172,
+      "bodies": 1,
+      "left": -36
+    },
+    "fingers_walk3": {
+      "w": 64,
+      "h": 172,
+      "bodies": 1,
+      "left": -29
+    }
+  },
+  "art": {
+    "archive": "content/videos/ai/ai-embeddings-rag/art/archive.png",
+    "street": "content/videos/ai/ai-first-tool-call/art/street.png",
+    "van": "content/videos/ai/ai-first-tool-call/art/van.png",
+    "fingers_plans": "content/videos/ai/art/fingers_plans.png",
+    "graca_offer": "content/videos/ai/art/graca_offer.png",
+    "max_read": "content/videos/ai/art/max_read.png",
+    "act/duarte_bell_b0": "content/videos/ai/art/act/duarte_bell_b0.png",
+    "act/duarte_bell_b1": "content/videos/ai/art/act/duarte_bell_b1.png",
+    "act/duarte_bell_m0e0": "content/videos/ai/art/act/duarte_bell_m0e0.png",
+    "act/duarte_bell_m1e0": "content/videos/ai/art/act/duarte_bell_m1e0.png",
+    "act/duarte_bell_m2e0": "content/videos/ai/art/act/duarte_bell_m2e0.png",
+    "act/duarte_book_b0": "content/videos/ai/art/act/duarte_book_b0.png",
+    "act/duarte_book_b1": "content/videos/ai/art/act/duarte_book_b1.png",
+    "act/duarte_book_m0e0": "content/videos/ai/art/act/duarte_book_m0e0.png",
+    "act/duarte_book_m0e1": "content/videos/ai/art/act/duarte_book_m0e1.png",
+    "act/duarte_book_m1e0": "content/videos/ai/art/act/duarte_book_m1e0.png",
+    "act/duarte_book_m1e1": "content/videos/ai/art/act/duarte_book_m1e1.png",
+    "act/duarte_book_m2e0": "content/videos/ai/art/act/duarte_book_m2e0.png",
+    "act/duarte_book_m2e1": "content/videos/ai/art/act/duarte_book_m2e1.png",
+    "act/duarte_bow_b0": "content/videos/ai/art/act/duarte_bow_b0.png",
+    "act/duarte_bow_b1": "content/videos/ai/art/act/duarte_bow_b1.png",
+    "act/duarte_bow_m0e0": "content/videos/ai/art/act/duarte_bow_m0e0.png",
+    "act/duarte_bow_m0e1": "content/videos/ai/art/act/duarte_bow_m0e1.png",
+    "act/duarte_bow_m1e0": "content/videos/ai/art/act/duarte_bow_m1e0.png",
+    "act/duarte_bow_m1e1": "content/videos/ai/art/act/duarte_bow_m1e1.png",
+    "act/duarte_bow_m2e0": "content/videos/ai/art/act/duarte_bow_m2e0.png",
+    "act/duarte_bow_m2e1": "content/videos/ai/art/act/duarte_bow_m2e1.png",
+    "act/duarte_receipt_b0": "content/videos/ai/art/act/duarte_receipt_b0.png",
+    "act/duarte_receipt_b1": "content/videos/ai/art/act/duarte_receipt_b1.png",
+    "act/duarte_receipt_m0e0": "content/videos/ai/art/act/duarte_receipt_m0e0.png",
+    "act/duarte_receipt_m0e1": "content/videos/ai/art/act/duarte_receipt_m0e1.png",
+    "act/duarte_receipt_m1e0": "content/videos/ai/art/act/duarte_receipt_m1e0.png",
+    "act/duarte_receipt_m1e1": "content/videos/ai/art/act/duarte_receipt_m1e1.png",
+    "act/duarte_receipt_m2e0": "content/videos/ai/art/act/duarte_receipt_m2e0.png",
+    "act/duarte_receipt_m2e1": "content/videos/ai/art/act/duarte_receipt_m2e1.png",
+    "act/duarte_refuse_b0": "content/videos/ai/art/act/duarte_refuse_b0.png",
+    "act/duarte_refuse_b1": "content/videos/ai/art/act/duarte_refuse_b1.png",
+    "act/duarte_refuse_m0e0": "content/videos/ai/art/act/duarte_refuse_m0e0.png",
+    "act/duarte_refuse_m1e0": "content/videos/ai/art/act/duarte_refuse_m1e0.png",
+    "act/duarte_refuse_m2e0": "content/videos/ai/art/act/duarte_refuse_m2e0.png",
+    "act/fingers_bell_b0": "content/videos/ai/art/act/fingers_bell_b0.png",
+    "act/fingers_bell_b1": "content/videos/ai/art/act/fingers_bell_b1.png",
+    "act/fingers_bell_m0e0": "content/videos/ai/art/act/fingers_bell_m0e0.png",
+    "act/fingers_bell_m0e1": "content/videos/ai/art/act/fingers_bell_m0e1.png",
+    "act/fingers_bell_m1e0": "content/videos/ai/art/act/fingers_bell_m1e0.png",
+    "act/fingers_bell_m1e1": "content/videos/ai/art/act/fingers_bell_m1e1.png",
+    "act/fingers_bell_m2e0": "content/videos/ai/art/act/fingers_bell_m2e0.png",
+    "act/fingers_bell_m2e1": "content/videos/ai/art/act/fingers_bell_m2e1.png",
+    "act/fingers_carry_b0": "content/videos/ai/art/act/fingers_carry_b0.png",
+    "act/fingers_carry_b1": "content/videos/ai/art/act/fingers_carry_b1.png",
+    "act/fingers_carry_m0e0": "content/videos/ai/art/act/fingers_carry_m0e0.png",
+    "act/fingers_carry_m0e1": "content/videos/ai/art/act/fingers_carry_m0e1.png",
+    "act/fingers_carry_m1e0": "content/videos/ai/art/act/fingers_carry_m1e0.png",
+    "act/fingers_carry_m1e1": "content/videos/ai/art/act/fingers_carry_m1e1.png",
+    "act/fingers_carry_m2e0": "content/videos/ai/art/act/fingers_carry_m2e0.png",
+    "act/fingers_carry_m2e1": "content/videos/ai/art/act/fingers_carry_m2e1.png",
+    "act/fingers_explain_b0": "content/videos/ai/art/act/fingers_explain_b0.png",
+    "act/fingers_explain_b1": "content/videos/ai/art/act/fingers_explain_b1.png",
+    "act/fingers_explain_m0e0": "content/videos/ai/art/act/fingers_explain_m0e0.png",
+    "act/fingers_explain_m0e1": "content/videos/ai/art/act/fingers_explain_m0e1.png",
+    "act/fingers_explain_m1e0": "content/videos/ai/art/act/fingers_explain_m1e0.png",
+    "act/fingers_explain_m1e1": "content/videos/ai/art/act/fingers_explain_m1e1.png",
+    "act/fingers_explain_m2e0": "content/videos/ai/art/act/fingers_explain_m2e0.png",
+    "act/fingers_explain_m2e1": "content/videos/ai/art/act/fingers_explain_m2e1.png",
+    "act/fingers_flambe_b0": "content/videos/ai/art/act/fingers_flambe_b0.png",
+    "act/fingers_flambe_b1": "content/videos/ai/art/act/fingers_flambe_b1.png",
+    "act/fingers_flambe_m0e0": "content/videos/ai/art/act/fingers_flambe_m0e0.png",
+    "act/fingers_flambe_m0e1": "content/videos/ai/art/act/fingers_flambe_m0e1.png",
+    "act/fingers_flambe_m1e0": "content/videos/ai/art/act/fingers_flambe_m1e0.png",
+    "act/fingers_flambe_m1e1": "content/videos/ai/art/act/fingers_flambe_m1e1.png",
+    "act/fingers_flambe_m2e0": "content/videos/ai/art/act/fingers_flambe_m2e0.png",
+    "act/fingers_flambe_m2e1": "content/videos/ai/art/act/fingers_flambe_m2e1.png",
+    "act/fingers_fold_b0": "content/videos/ai/art/act/fingers_fold_b0.png",
+    "act/fingers_fold_b1": "content/videos/ai/art/act/fingers_fold_b1.png",
+    "act/fingers_fold_m0e0": "content/videos/ai/art/act/fingers_fold_m0e0.png",
+    "act/fingers_fold_m0e1": "content/videos/ai/art/act/fingers_fold_m0e1.png",
+    "act/fingers_fold_m1e0": "content/videos/ai/art/act/fingers_fold_m1e0.png",
+    "act/fingers_fold_m1e1": "content/videos/ai/art/act/fingers_fold_m1e1.png",
+    "act/fingers_fold_m2e0": "content/videos/ai/art/act/fingers_fold_m2e0.png",
+    "act/fingers_fold_m2e1": "content/videos/ai/art/act/fingers_fold_m2e1.png",
+    "act/fingers_folder_b0": "content/videos/ai/art/act/fingers_folder_b0.png",
+    "act/fingers_folder_b1": "content/videos/ai/art/act/fingers_folder_b1.png",
+    "act/fingers_folder_m0e0": "content/videos/ai/art/act/fingers_folder_m0e0.png",
+    "act/fingers_folder_m0e1": "content/videos/ai/art/act/fingers_folder_m0e1.png",
+    "act/fingers_folder_m1e0": "content/videos/ai/art/act/fingers_folder_m1e0.png",
+    "act/fingers_folder_m1e1": "content/videos/ai/art/act/fingers_folder_m1e1.png",
+    "act/fingers_folder_m2e0": "content/videos/ai/art/act/fingers_folder_m2e0.png",
+    "act/fingers_folder_m2e1": "content/videos/ai/art/act/fingers_folder_m2e1.png",
+    "act/fingers_pigeon_b0": "content/videos/ai/art/act/fingers_pigeon_b0.png",
+    "act/fingers_pigeon_b1": "content/videos/ai/art/act/fingers_pigeon_b1.png",
+    "act/fingers_pigeon_m0e0": "content/videos/ai/art/act/fingers_pigeon_m0e0.png",
+    "act/fingers_pigeon_m0e1": "content/videos/ai/art/act/fingers_pigeon_m0e1.png",
+    "act/fingers_pigeon_m1e0": "content/videos/ai/art/act/fingers_pigeon_m1e0.png",
+    "act/fingers_pigeon_m1e1": "content/videos/ai/art/act/fingers_pigeon_m1e1.png",
+    "act/fingers_pigeon_m2e0": "content/videos/ai/art/act/fingers_pigeon_m2e0.png",
+    "act/fingers_pigeon_m2e1": "content/videos/ai/art/act/fingers_pigeon_m2e1.png",
+    "act/fingers_plans_b0": "content/videos/ai/art/act/fingers_plans_b0.png",
+    "act/fingers_plans_b1": "content/videos/ai/art/act/fingers_plans_b1.png",
+    "act/fingers_plans_m0e0": "content/videos/ai/art/act/fingers_plans_m0e0.png",
+    "act/fingers_plans_m0e1": "content/videos/ai/art/act/fingers_plans_m0e1.png",
+    "act/fingers_plans_m1e0": "content/videos/ai/art/act/fingers_plans_m1e0.png",
+    "act/fingers_plans_m1e1": "content/videos/ai/art/act/fingers_plans_m1e1.png",
+    "act/fingers_plans_m2e0": "content/videos/ai/art/act/fingers_plans_m2e0.png",
+    "act/fingers_plans_m2e1": "content/videos/ai/art/act/fingers_plans_m2e1.png",
+    "act/fingers_radio_b0": "content/videos/ai/art/act/fingers_radio_b0.png",
+    "act/fingers_radio_b1": "content/videos/ai/art/act/fingers_radio_b1.png",
+    "act/fingers_radio_m0e0": "content/videos/ai/art/act/fingers_radio_m0e0.png",
+    "act/fingers_radio_m0e1": "content/videos/ai/art/act/fingers_radio_m0e1.png",
+    "act/fingers_radio_m1e0": "content/videos/ai/art/act/fingers_radio_m1e0.png",
+    "act/fingers_radio_m1e1": "content/videos/ai/art/act/fingers_radio_m1e1.png",
+    "act/fingers_radio_m2e0": "content/videos/ai/art/act/fingers_radio_m2e0.png",
+    "act/fingers_radio_m2e1": "content/videos/ai/art/act/fingers_radio_m2e1.png",
+    "act/fingers_reading_b0": "content/videos/ai/art/act/fingers_reading_b0.png",
+    "act/fingers_reading_b1": "content/videos/ai/art/act/fingers_reading_b1.png",
+    "act/fingers_reading_m0e0": "content/videos/ai/art/act/fingers_reading_m0e0.png",
+    "act/fingers_reading_m0e1": "content/videos/ai/art/act/fingers_reading_m0e1.png",
+    "act/fingers_reading_m1e0": "content/videos/ai/art/act/fingers_reading_m1e0.png",
+    "act/fingers_reading_m1e1": "content/videos/ai/art/act/fingers_reading_m1e1.png",
+    "act/fingers_reading_m2e0": "content/videos/ai/art/act/fingers_reading_m2e0.png",
+    "act/fingers_reading_m2e1": "content/videos/ai/art/act/fingers_reading_m2e1.png",
+    "act/fingers_receipt_b0": "content/videos/ai/art/act/fingers_receipt_b0.png",
+    "act/fingers_receipt_b1": "content/videos/ai/art/act/fingers_receipt_b1.png",
+    "act/fingers_receipt_m0e0": "content/videos/ai/art/act/fingers_receipt_m0e0.png",
+    "act/fingers_receipt_m0e1": "content/videos/ai/art/act/fingers_receipt_m0e1.png",
+    "act/fingers_receipt_m1e0": "content/videos/ai/art/act/fingers_receipt_m1e0.png",
+    "act/fingers_receipt_m1e1": "content/videos/ai/art/act/fingers_receipt_m1e1.png",
+    "act/fingers_receipt_m2e0": "content/videos/ai/art/act/fingers_receipt_m2e0.png",
+    "act/fingers_receipt_m2e1": "content/videos/ai/art/act/fingers_receipt_m2e1.png",
+    "act/fingers_scissors_b0": "content/videos/ai/art/act/fingers_scissors_b0.png",
+    "act/fingers_scissors_b1": "content/videos/ai/art/act/fingers_scissors_b1.png",
+    "act/fingers_scissors_m0e0": "content/videos/ai/art/act/fingers_scissors_m0e0.png",
+    "act/fingers_scissors_m0e1": "content/videos/ai/art/act/fingers_scissors_m0e1.png",
+    "act/fingers_scissors_m1e0": "content/videos/ai/art/act/fingers_scissors_m1e0.png",
+    "act/fingers_scissors_m1e1": "content/videos/ai/art/act/fingers_scissors_m1e1.png",
+    "act/fingers_scissors_m2e0": "content/videos/ai/art/act/fingers_scissors_m2e0.png",
+    "act/fingers_scissors_m2e1": "content/videos/ai/art/act/fingers_scissors_m2e1.png",
+    "act/fingers_shrug_b0": "content/videos/ai/art/act/fingers_shrug_b0.png",
+    "act/fingers_shrug_b1": "content/videos/ai/art/act/fingers_shrug_b1.png",
+    "act/fingers_shrug_m0e0": "content/videos/ai/art/act/fingers_shrug_m0e0.png",
+    "act/fingers_shrug_m0e1": "content/videos/ai/art/act/fingers_shrug_m0e1.png",
+    "act/fingers_shrug_m1e0": "content/videos/ai/art/act/fingers_shrug_m1e0.png",
+    "act/fingers_shrug_m1e1": "content/videos/ai/art/act/fingers_shrug_m1e1.png",
+    "act/fingers_shrug_m2e0": "content/videos/ai/art/act/fingers_shrug_m2e0.png",
+    "act/fingers_shrug_m2e1": "content/videos/ai/art/act/fingers_shrug_m2e1.png",
+    "act/fingers_tired_b0": "content/videos/ai/art/act/fingers_tired_b0.png",
+    "act/fingers_tired_b1": "content/videos/ai/art/act/fingers_tired_b1.png",
+    "act/fingers_tired_m0e0": "content/videos/ai/art/act/fingers_tired_m0e0.png",
+    "act/fingers_tired_m0e1": "content/videos/ai/art/act/fingers_tired_m0e1.png",
+    "act/fingers_tired_m1e0": "content/videos/ai/art/act/fingers_tired_m1e0.png",
+    "act/fingers_tired_m1e1": "content/videos/ai/art/act/fingers_tired_m1e1.png",
+    "act/fingers_tired_m2e0": "content/videos/ai/art/act/fingers_tired_m2e0.png",
+    "act/fingers_tired_m2e1": "content/videos/ai/art/act/fingers_tired_m2e1.png",
+    "act/fingers_waiter_b0": "content/videos/ai/art/act/fingers_waiter_b0.png",
+    "act/fingers_waiter_b1": "content/videos/ai/art/act/fingers_waiter_b1.png",
+    "act/fingers_waiter_m0e0": "content/videos/ai/art/act/fingers_waiter_m0e0.png",
+    "act/fingers_waiter_m0e1": "content/videos/ai/art/act/fingers_waiter_m0e1.png",
+    "act/fingers_waiter_m1e0": "content/videos/ai/art/act/fingers_waiter_m1e0.png",
+    "act/fingers_waiter_m1e1": "content/videos/ai/art/act/fingers_waiter_m1e1.png",
+    "act/fingers_waiter_m2e0": "content/videos/ai/art/act/fingers_waiter_m2e0.png",
+    "act/fingers_waiter_m2e1": "content/videos/ai/art/act/fingers_waiter_m2e1.png",
+    "act/fingers_walk0_b0": "content/videos/ai/art/act/fingers_walk0_b0.png",
+    "act/fingers_walk1_b0": "content/videos/ai/art/act/fingers_walk1_b0.png",
+    "act/fingers_walk2_b0": "content/videos/ai/art/act/fingers_walk2_b0.png",
+    "act/fingers_walk3_b0": "content/videos/ai/art/act/fingers_walk3_b0.png",
+    "act/fingers_wave0_b0": "content/videos/ai/art/act/fingers_wave0_b0.png",
+    "act/fingers_wave0_m0e0": "content/videos/ai/art/act/fingers_wave0_m0e0.png",
+    "act/fingers_wave0_m0e1": "content/videos/ai/art/act/fingers_wave0_m0e1.png",
+    "act/fingers_wave0_m1e0": "content/videos/ai/art/act/fingers_wave0_m1e0.png",
+    "act/fingers_wave0_m1e1": "content/videos/ai/art/act/fingers_wave0_m1e1.png",
+    "act/fingers_wave0_m2e0": "content/videos/ai/art/act/fingers_wave0_m2e0.png",
+    "act/fingers_wave0_m2e1": "content/videos/ai/art/act/fingers_wave0_m2e1.png",
+    "act/fingers_wave1_b0": "content/videos/ai/art/act/fingers_wave1_b0.png",
+    "act/fingers_wave1_m0e0": "content/videos/ai/art/act/fingers_wave1_m0e0.png",
+    "act/fingers_wave1_m0e1": "content/videos/ai/art/act/fingers_wave1_m0e1.png",
+    "act/fingers_wave1_m1e0": "content/videos/ai/art/act/fingers_wave1_m1e0.png",
+    "act/fingers_wave1_m1e1": "content/videos/ai/art/act/fingers_wave1_m1e1.png",
+    "act/fingers_wave1_m2e0": "content/videos/ai/art/act/fingers_wave1_m2e0.png",
+    "act/fingers_wave1_m2e1": "content/videos/ai/art/act/fingers_wave1_m2e1.png",
+    "act/graca_hush_b0": "content/videos/ai/art/act/graca_hush_b0.png",
+    "act/graca_hush_m0e0": "content/videos/ai/art/act/graca_hush_m0e0.png",
+    "act/graca_hush_m1e0": "content/videos/ai/art/act/graca_hush_m1e0.png",
+    "act/graca_hush_m2e0": "content/videos/ai/art/act/graca_hush_m2e0.png",
+    "act/graca_offer_b0": "content/videos/ai/art/act/graca_offer_b0.png",
+    "act/graca_offer_m0e0": "content/videos/ai/art/act/graca_offer_m0e0.png",
+    "act/graca_offer_m0e1": "content/videos/ai/art/act/graca_offer_m0e1.png",
+    "act/graca_offer_m1e0": "content/videos/ai/art/act/graca_offer_m1e0.png",
+    "act/graca_offer_m1e1": "content/videos/ai/art/act/graca_offer_m1e1.png",
+    "act/graca_offer_m2e0": "content/videos/ai/art/act/graca_offer_m2e0.png",
+    "act/graca_offer_m2e1": "content/videos/ai/art/act/graca_offer_m2e1.png",
+    "act/graca_point_b0": "content/videos/ai/art/act/graca_point_b0.png",
+    "act/graca_point_m0e0": "content/videos/ai/art/act/graca_point_m0e0.png",
+    "act/graca_point_m0e1": "content/videos/ai/art/act/graca_point_m0e1.png",
+    "act/graca_point_m1e0": "content/videos/ai/art/act/graca_point_m1e0.png",
+    "act/graca_point_m1e1": "content/videos/ai/art/act/graca_point_m1e1.png",
+    "act/graca_point_m2e0": "content/videos/ai/art/act/graca_point_m2e0.png",
+    "act/graca_point_m2e1": "content/videos/ai/art/act/graca_point_m2e1.png",
+    "act/max_baffled_b0": "content/videos/ai/art/act/max_baffled_b0.png",
+    "act/max_baffled_m0e0": "content/videos/ai/art/act/max_baffled_m0e0.png",
+    "act/max_baffled_m0e1": "content/videos/ai/art/act/max_baffled_m0e1.png",
+    "act/max_baffled_m1e0": "content/videos/ai/art/act/max_baffled_m1e0.png",
+    "act/max_baffled_m1e1": "content/videos/ai/art/act/max_baffled_m1e1.png",
+    "act/max_baffled_m2e0": "content/videos/ai/art/act/max_baffled_m2e0.png",
+    "act/max_baffled_m2e1": "content/videos/ai/art/act/max_baffled_m2e1.png",
+    "act/max_explain_b0": "content/videos/ai/art/act/max_explain_b0.png",
+    "act/max_explain_b1": "content/videos/ai/art/act/max_explain_b1.png",
+    "act/max_explain_b2": "content/videos/ai/art/act/max_explain_b2.png",
+    "act/max_explain_m0e0": "content/videos/ai/art/act/max_explain_m0e0.png",
+    "act/max_explain_m0e1": "content/videos/ai/art/act/max_explain_m0e1.png",
+    "act/max_explain_m1e0": "content/videos/ai/art/act/max_explain_m1e0.png",
+    "act/max_explain_m1e1": "content/videos/ai/art/act/max_explain_m1e1.png",
+    "act/max_explain_m2e0": "content/videos/ai/art/act/max_explain_m2e0.png",
+    "act/max_explain_m2e1": "content/videos/ai/art/act/max_explain_m2e1.png",
+    "act/max_form_b0": "content/videos/ai/art/act/max_form_b0.png",
+    "act/max_form_m0e0": "content/videos/ai/art/act/max_form_m0e0.png",
+    "act/max_form_m0e1": "content/videos/ai/art/act/max_form_m0e1.png",
+    "act/max_form_m1e0": "content/videos/ai/art/act/max_form_m1e0.png",
+    "act/max_form_m1e1": "content/videos/ai/art/act/max_form_m1e1.png",
+    "act/max_form_m2e0": "content/videos/ai/art/act/max_form_m2e0.png",
+    "act/max_form_m2e1": "content/videos/ai/art/act/max_form_m2e1.png",
+    "act/max_note_b0": "content/videos/ai/art/act/max_note_b0.png",
+    "act/max_note_m0e0": "content/videos/ai/art/act/max_note_m0e0.png",
+    "act/max_note_m0e1": "content/videos/ai/art/act/max_note_m0e1.png",
+    "act/max_note_m1e0": "content/videos/ai/art/act/max_note_m1e0.png",
+    "act/max_note_m1e1": "content/videos/ai/art/act/max_note_m1e1.png",
+    "act/max_note_m2e0": "content/videos/ai/art/act/max_note_m2e0.png",
+    "act/max_note_m2e1": "content/videos/ai/art/act/max_note_m2e1.png",
+    "act/max_point_b0": "content/videos/ai/art/act/max_point_b0.png",
+    "act/max_point_m0e0": "content/videos/ai/art/act/max_point_m0e0.png",
+    "act/max_point_m0e1": "content/videos/ai/art/act/max_point_m0e1.png",
+    "act/max_point_m1e0": "content/videos/ai/art/act/max_point_m1e0.png",
+    "act/max_point_m1e1": "content/videos/ai/art/act/max_point_m1e1.png",
+    "act/max_point_m2e0": "content/videos/ai/art/act/max_point_m2e0.png",
+    "act/max_point_m2e1": "content/videos/ai/art/act/max_point_m2e1.png",
+    "act/max_read_b0": "content/videos/ai/art/act/max_read_b0.png",
+    "act/max_read_m0e0": "content/videos/ai/art/act/max_read_m0e0.png",
+    "act/max_read_m0e1": "content/videos/ai/art/act/max_read_m0e1.png",
+    "act/max_read_m1e0": "content/videos/ai/art/act/max_read_m1e0.png",
+    "act/max_read_m1e1": "content/videos/ai/art/act/max_read_m1e1.png",
+    "act/max_read_m2e0": "content/videos/ai/art/act/max_read_m2e0.png",
+    "act/max_read_m2e1": "content/videos/ai/art/act/max_read_m2e1.png",
+    "act/max_smooth_b0": "content/videos/ai/art/act/max_smooth_b0.png",
+    "act/max_smooth_m0e0": "content/videos/ai/art/act/max_smooth_m0e0.png",
+    "act/max_smooth_m0e1": "content/videos/ai/art/act/max_smooth_m0e1.png",
+    "act/max_smooth_m1e0": "content/videos/ai/art/act/max_smooth_m1e0.png",
+    "act/max_smooth_m1e1": "content/videos/ai/art/act/max_smooth_m1e1.png",
+    "act/max_smooth_m2e0": "content/videos/ai/art/act/max_smooth_m2e0.png",
+    "act/max_smooth_m2e1": "content/videos/ai/art/act/max_smooth_m2e1.png",
+    "act/max_triumph_b0": "content/videos/ai/art/act/max_triumph_b0.png",
+    "act/max_triumph_m0e0": "content/videos/ai/art/act/max_triumph_m0e0.png",
+    "act/max_triumph_m0e1": "content/videos/ai/art/act/max_triumph_m0e1.png",
+    "act/max_triumph_m1e0": "content/videos/ai/art/act/max_triumph_m1e0.png",
+    "act/max_triumph_m1e1": "content/videos/ai/art/act/max_triumph_m1e1.png",
+    "act/max_triumph_m2e0": "content/videos/ai/art/act/max_triumph_m2e0.png",
+    "act/max_triumph_m2e1": "content/videos/ai/art/act/max_triumph_m2e1.png",
+    "act/penny_look_b0": "content/videos/ai/art/act/penny_look_b0.png",
+    "act/penny_look_m0e0": "content/videos/ai/art/act/penny_look_m0e0.png",
+    "act/penny_look_m0e1": "content/videos/ai/art/act/penny_look_m0e1.png",
+    "act/penny_look_m1e0": "content/videos/ai/art/act/penny_look_m1e0.png",
+    "act/penny_look_m1e1": "content/videos/ai/art/act/penny_look_m1e1.png",
+    "act/penny_look_m2e0": "content/videos/ai/art/act/penny_look_m2e0.png",
+    "act/penny_look_m2e1": "content/videos/ai/art/act/penny_look_m2e1.png",
+    "act/penny_look_t0": "content/videos/ai/art/act/penny_look_t0.png",
+    "act/penny_look_t1": "content/videos/ai/art/act/penny_look_t1.png",
+    "act/penny_look_t2": "content/videos/ai/art/act/penny_look_t2.png",
+    "act/penny_stamp_b0": "content/videos/ai/art/act/penny_stamp_b0.png",
+    "act/penny_stamp_m0e0": "content/videos/ai/art/act/penny_stamp_m0e0.png",
+    "act/penny_stamp_m1e0": "content/videos/ai/art/act/penny_stamp_m1e0.png",
+    "act/penny_stamp_m2e0": "content/videos/ai/art/act/penny_stamp_m2e0.png",
+    "act/penny_stamp_t0": "content/videos/ai/art/act/penny_stamp_t0.png",
+    "act/penny_stamp_t1": "content/videos/ai/art/act/penny_stamp_t1.png",
+    "act/penny_stamp_t2": "content/videos/ai/art/act/penny_stamp_t2.png",
+    "act/penny_type_b0": "content/videos/ai/art/act/penny_type_b0.png",
+    "act/penny_type_b1": "content/videos/ai/art/act/penny_type_b1.png",
+    "act/penny_type_b2": "content/videos/ai/art/act/penny_type_b2.png",
+    "act/penny_type_m0e0": "content/videos/ai/art/act/penny_type_m0e0.png",
+    "act/penny_type_m1e0": "content/videos/ai/art/act/penny_type_m1e0.png",
+    "act/penny_type_m2e0": "content/videos/ai/art/act/penny_type_m2e0.png",
+    "act/penny_type_t0": "content/videos/ai/art/act/penny_type_t0.png",
+    "act/penny_type_t1": "content/videos/ai/art/act/penny_type_t1.png",
+    "act/penny_type_t2": "content/videos/ai/art/act/penny_type_t2.png"
+  },
+  "music": {
+    "file": "content/videos/ai/music_caper.ogg",
+    "gain_db": -14,
+    "duck": true
+  },
+  "sfxFiles": {
+    "sting": "content/videos/ai/sfx/sting.ogg",
+    "whoosh": "content/videos/ai/sfx/whoosh.ogg",
+    "tape": "content/videos/ai/sfx/tape.ogg",
+    "stamp": "content/videos/ai/sfx/stamp.ogg",
+    "radio": "content/videos/ai/sfx/radio.ogg",
+    "bell": "content/videos/ai/sfx/bell.ogg",
+    "cut": "content/videos/ai/sfx/cut.ogg",
+    "door": "content/videos/ai/sfx/door.ogg",
+    "coo": "content/videos/ai/sfx/coo.ogg",
+    "steps": "content/videos/ai/sfx/steps.ogg",
+    "rain": "content/videos/ai/sfx/rain.ogg",
+    "snip": "content/videos/ai/sfx/snip.ogg",
+    "flames": "content/videos/ai/sfx/flames.ogg"
+  },
+  "sfxGain": {
+    "sting": -11,
+    "whoosh": -17,
+    "tape": -9,
+    "stamp": -10,
+    "radio": -18,
+    "bell": -13,
+    "cut": -11,
+    "door": -17,
+    "coo": -13,
+    "steps": -20,
+    "rain": -18,
+    "snip": -12,
+    "flames": -14
+  },
+  "cast": {
+    "max": {
+      "name": "Max Tokens",
+      "voice": "ktrGUw7rURIQyMrQZqCu"
+    },
+    "fingers": {
+      "name": "Fingers",
+      "voice": "a1OczCXSqtrzJryFHE6V"
+    },
+    "penny": {
+      "name": "Penny Ledger",
+      "voice": "jVMsZEw3hfmEAe9OUUtS"
+    },
+    "graca": {
+      "name": "Dona Graça",
+      "voice": "cyD08lEy76q03ER1jZ7y"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "Embeddings: meaning as numbers"
+    },
+    {
+      "at": "0:48",
+      "title": "Similarity search"
+    },
+    {
+      "at": "1:25",
+      "title": "Chunking documents"
+    },
+    {
+      "at": "1:53",
+      "title": "RAG: answers with sources"
+    }
+  ],
+  "youtube": {
+    "title": "RAG and Embeddings Explained: Similarity Search, Chunking, Answers With Sources",
+    "description": "How an AI answers from your documents: embeddings turn text into numbers, cosine similarity finds the closest pieces, chunks overlap so no fact is cut in half, and RAG makes the model answer from what it found, with citations.\n\nToken's Eleven • AI engineering course, episode 3 of 5. A parody of Ocean's Eleven in which the mastermind is an AI model: Max can only read what fits through the van window, Fingers is your code and does the searching, and Dona Graça files ten thousand blueprints by what they mean. The snippets on screen come from our checked lesson cards; they follow the Claude Messages API. Not affiliated with or endorsed by the makers of Ocean's Eleven.\n\nChapters\n0:00 Embeddings: meaning as numbers\n0:48 Similarity search\n1:25 Chunking documents\n1:53 RAG: answers with sources\n\nRead the lessons and take the quick checks for free at https://dunderquest.com/learn/ai/\n\nLike and subscribe for more Dunder Quest coding lessons! #AI #RAG #Embeddings",
+    "tags": [
+      "rag explained",
+      "retrieval augmented generation",
+      "embeddings explained",
+      "vector search",
+      "cosine similarity",
+      "chunking",
+      "llm citations",
+      "vector database",
+      "semantic search",
+      "claude api",
+      "ai engineering",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "AI Engineering",
+      "Lessons"
+    ],
+    "video": ""
+  },
+  "snippets": {
+    "cosine": {
+      "card": "cosine",
+      "lang": "TypeScript",
+      "title": "Do they point the same way?",
+      "code": [
+        "function cosine(a: number[], b: number[]): number {",
+        "  let dot = 0, na = 0, nb = 0;",
+        "  for (let i = 0; i < a.length; i++) {",
+        "    dot += a[i] * b[i];",
+        "    na += a[i] * a[i];",
+        "    nb += b[i] * b[i];",
+        "  }",
+        "  return dot / (Math.sqrt(na) * Math.sqrt(nb));",
+        "}",
+        "",
+        "cosine([1, 2, 3], [2, 4, 6]); // ≈ 1   (same direction)",
+        "cosine([1, 0], [0, 1]);       // 0     (unrelated)",
+        "cosine([1, 2], [-1, -2]);     // ≈ -1  (opposite)"
+      ]
+    },
+    "topk": {
+      "card": "top-k",
+      "lang": "TypeScript",
+      "title": "Score every plan, keep the best",
+      "code": [
+        "type Doc = { id: string; text: string; vector: number[] };",
+        "",
+        "function topK(query: number[], docs: Doc[], k: number): Doc[] {",
+        "  return docs",
+        "    .map((doc) => ({ doc, score: cosine(query, doc.vector) }))",
+        "    .sort((x, y) => y.score - x.score)",
+        "    .slice(0, k)",
+        "    .map((hit) => hit.doc);",
+        "}"
+      ]
+    },
+    "chunk": {
+      "card": "chunk",
+      "lang": "TypeScript",
+      "title": "Overlapping pieces",
+      "code": [
+        "function chunk(words: string[], size: number, overlap: number): string[][] {",
+        "  const chunks: string[][] = [];",
+        "  for (let start = 0; start < words.length; start += size - overlap) {",
+        "    chunks.push(words.slice(start, start + size));",
+        "    if (start + size >= words.length) break;",
+        "  }",
+        "  return chunks;",
+        "}",
+        "",
+        "chunk(\"a b c d e f g h\".split(\" \"), 4, 1);",
+        "// [[\"a\",\"b\",\"c\",\"d\"], [\"d\",\"e\",\"f\",\"g\"], [\"g\",\"h\"]]"
+      ]
+    },
+    "pipeline": {
+      "card": "pipeline",
+      "lang": "TypeScript",
+      "title": "Retrieve, then answer",
+      "code": [
+        "async function answer(question: string) {",
+        "  const hits = topK(await embed(question), docs, 3);",
+        "  return client.messages.create({",
+        "    model: \"claude-opus-5-5\",",
+        "    max_tokens: 1024,",
+        "    system: \"Answer only from the documents. If they don't contain the answer, say so.\",",
+        "    messages: [{",
+        "      role: \"user\",",
+        "      content: [",
+        "        ...hits.map((doc) => ({",
+        "          type: \"document\",",
+        "          source: { type: \"text\", media_type: \"text/plain\", data: doc.text },",
+        "          title: doc.id,",
+        "          citations: { enabled: true },",
+        "        })),",
+        "        { type: \"text\", text: question },",
+        "      ],",
+        "    }],",
+        "  });",
+        "}"
+      ]
+    },
+    "cited": {
+      "card": "cited-answer",
+      "lang": "JSON",
+      "title": "An answer with its source",
+      "code": [
+        "{",
+        "  \"type\": \"text\",",
+        "  \"text\": \"No: returns are accepted within 30 days.\",",
+        "  \"citations\": [",
+        "    {",
+        "      \"type\": \"char_location\",",
+        "      \"cited_text\": \"Returns are accepted within 30 days with a receipt.\",",
+        "      \"document_index\": 0,",
+        "      \"document_title\": \"returns-policy\",",
+        "      \"start_char_index\": 0,",
+        "      \"end_char_index\": 51",
+        "    }",
+        "  ]",
+        "}"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "who": "penny",
+      "text": "Previously. A table for three, right beside our own stolen bell.",
+      "chapter": "Embeddings: meaning as numbers",
+      "do": [
+        {
+          "at": 0,
+          "art": "street",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 190,
+              "cues": [
+                {
+                  "at": "beside",
+                  "x": 330
+                }
+              ]
+            }
+          ],
+          "heading": "Token's Eleven",
+          "detail": "Episode 3: The Blueprint Room",
+          "sfx": "sting"
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "The bell leaves on the dessert trolley! We only need to know which door the trolley uses.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_explain",
+              "x": 264,
+              "cues": [
+                {
+                  "at": "dessert",
+                  "pose": "max_point"
+                },
+                {
+                  "at": "only",
+                  "pose": "max_smooth"
+                },
+                {
+                  "at": "door",
+                  "pose": "max_explain",
+                  "wag": true
+                }
+              ]
+            },
+            {
+              "who": "penny_type",
+              "x": 400
+            }
+          ],
+          "sfx": "door"
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "The city keeps the building plans. There are ten thousand.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130,
+              "cues": [
+                {
+                  "at": "There",
+                  "pose": "fingers_shrug"
+                }
+              ]
+            },
+            {
+              "who": "max_smooth",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "Bring me all of them.",
+      "hold": 0.4,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_smooth",
+              "x": 264,
+              "cues": [
+                {
+                  "at": "all",
+                  "pose": "max_triumph"
+                }
+              ]
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "They don't fit through the van window.",
+      "hold": 0.3,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_plans",
+              "x": 130
+            },
+            {
+              "who": "max_smooth",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "sfx": "steps",
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "It's called a context window. He can only read what fits. And I pay for every page.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_plans",
+              "x": 130
+            },
+            {
+              "who": "max_baffled",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400,
+              "cues": [
+                {
+                  "at": "only",
+                  "pose": "penny_type"
+                },
+                {
+                  "at": "pay",
+                  "pose": "penny_look"
+                }
+              ]
+            }
+          ],
+          "sfx": "tape",
+          "zoom": 2
+        }
+      ]
+    },
+    {
+      "who": "graca",
+      "text": "Shh. I am Dona Graça. I keep the plans.",
+      "say": "[whispering] Shh. I am Dona Grassa. I keep the plans.",
+      "do": [
+        {
+          "at": 0,
+          "art": "archive",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 170
+            },
+            {
+              "who": "graca_hush",
+              "x": 340,
+              "cues": [
+                {
+                  "at": "Dona",
+                  "pose": "graca_offer"
+                }
+              ]
+            }
+          ],
+          "heading": "The archive",
+          "detail": "Ten thousand blueprints.",
+          "sfx": "whoosh",
+          "slam": 1.1
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Great. Where's D, for dessert?",
+      "do": [
+        {
+          "at": 0,
+          "art": "archive",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_explain",
+              "x": 170
+            },
+            {
+              "who": "graca_offer",
+              "x": 340
+            }
+          ],
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "graca",
+      "text": "We do not file by name here. We file by meaning. The dessert trolley is beside the cake lift. The pigeon loft is over there.",
+      "say": "[whispering] We do not file by name here. We file by meaning. The dessert trolley is beside the cake lift. The pigeon loft is over there.",
+      "do": [
+        {
+          "at": 0,
+          "art": "archive",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 170,
+              "cues": [
+                {
+                  "at": "meaning",
+                  "pose": "fingers_shrug"
+                },
+                {
+                  "at": "dessert",
+                  "pose": "fingers_fold"
+                }
+              ]
+            },
+            {
+              "who": "graca_offer",
+              "x": 340,
+              "cues": [
+                {
+                  "at": "dessert",
+                  "pose": "graca_offer"
+                },
+                {
+                  "at": "pigeon",
+                  "pose": "graca_point"
+                }
+              ]
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "She turns each plan into a list of numbers. Plans that mean similar things get numbers that point the same way. That list is called an embedding.",
+      "do": [
+        {
+          "at": 0,
+          "art": "archive",
+          "kind": "diagram",
+          "heading": "Filed by meaning",
+          "detail": "An embedding is a direction.",
+          "columns": [
+            [
+              "dessert trolley",
+              "This way",
+              "a list of numbers"
+            ],
+            [
+              "cake lift",
+              "Same way",
+              "similar meaning"
+            ],
+            [
+              "pigeon loft",
+              "Elsewhere",
+              "not related"
+            ]
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "graca",
+      "text": "To compare two plans, I ask only one thing. Do they point the same way?",
+      "say": "[whispering] To compare two plans, I ask only one thing. Do they point the same way?",
+      "chapter": "Similarity search",
+      "do": [
+        {
+          "at": 0,
+          "art": "archive",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 170
+            },
+            {
+              "who": "graca_offer",
+              "x": 340,
+              "cues": [
+                {
+                  "at": "point",
+                  "pose": "graca_point"
+                }
+              ]
+            }
+          ],
+          "heading": "The same way?",
+          "detail": "Cosine similarity.",
+          "sfx": "whoosh",
+          "slam": 1.4
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Cosine similarity. The same direction scores one. Unrelated scores zero. Opposite scores minus one.",
+      "do": [
+        {
+          "at": 0,
+          "art": "archive",
+          "kind": "split",
+          "snippet": "cosine",
+          "chars": [
+            {
+              "who": "fingers_explain",
+              "cues": [
+                {
+                  "at": "Unrelated",
+                  "pose": "fingers_shrug"
+                },
+                {
+                  "at": "Opposite",
+                  "pose": "fingers_fold"
+                }
+              ]
+            }
+          ],
+          "heading": "Compare directions",
+          "detail": "Only the direction counts, not the size.",
+          "focus": [
+            8
+          ]
+        },
+        {
+          "at": "@same",
+          "art": "archive",
+          "kind": "split",
+          "snippet": "cosine",
+          "chars": [
+            {
+              "who": "fingers_explain"
+            }
+          ],
+          "heading": "Compare directions",
+          "detail": "1 is the same way, 0 is unrelated.",
+          "focus": [
+            11
+          ]
+        },
+        {
+          "at": "@Unrelated",
+          "art": "archive",
+          "kind": "split",
+          "snippet": "cosine",
+          "chars": [
+            {
+              "who": "fingers_shrug"
+            }
+          ],
+          "heading": "Compare directions",
+          "detail": "1 is the same way, 0 is unrelated.",
+          "focus": [
+            12
+          ]
+        },
+        {
+          "at": "@Opposite",
+          "art": "archive",
+          "kind": "split",
+          "snippet": "cosine",
+          "chars": [
+            {
+              "who": "fingers_fold"
+            }
+          ],
+          "heading": "Compare directions",
+          "detail": "-1 is the opposite way.",
+          "focus": [
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "I have always scored one.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "max_smooth",
+              "x": 250
+            },
+            {
+              "who": "penny_type",
+              "x": 400,
+              "cues": [
+                {
+                  "at": "scored",
+                  "pose": "penny_look"
+                }
+              ]
+            }
+          ],
+          "sfx": "radio",
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "Against yourself.",
+      "hold": 0.6,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "max_smooth",
+              "x": 250,
+              "cues": [
+                {
+                  "at": "yourself",
+                  "pose": "max_baffled"
+                }
+              ]
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "So I turn my question into numbers too. Then I score every plan against it, sort them, and keep the best three.",
+      "do": [
+        {
+          "at": 0,
+          "art": "archive",
+          "kind": "split",
+          "snippet": "topk",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "cues": [
+                {
+                  "at": "numbers",
+                  "pose": "fingers_explain"
+                }
+              ]
+            }
+          ],
+          "heading": "Search by meaning",
+          "detail": "Score, sort, slice.",
+          "focus": [
+            3
+          ],
+          "sfx": "whoosh"
+        },
+        {
+          "at": "@score",
+          "art": "archive",
+          "kind": "split",
+          "snippet": "topk",
+          "chars": [
+            {
+              "who": "fingers_explain"
+            }
+          ],
+          "heading": "Search by meaning",
+          "detail": "Score, sort, slice.",
+          "focus": [
+            5
+          ]
+        },
+        {
+          "at": "@sort",
+          "art": "archive",
+          "kind": "split",
+          "snippet": "topk",
+          "chars": [
+            {
+              "who": "fingers_explain",
+              "cues": [
+                {
+                  "at": "best",
+                  "pose": "fingers_fold"
+                }
+              ]
+            }
+          ],
+          "heading": "Search by meaning",
+          "detail": "Score, sort, slice.",
+          "focus": [
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "who": "graca",
+      "text": "And the same model makes both lists. Two models are two different maps. You will get lost, and I will find your bones.",
+      "say": "[whispering] And the same model makes both lists. Two models are two different maps. You will get lost, and I will find your bones.",
+      "do": [
+        {
+          "at": 0,
+          "art": "archive",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 170,
+              "cues": [
+                {
+                  "at": "bones",
+                  "pose": "fingers_shrug"
+                }
+              ]
+            },
+            {
+              "who": "graca_offer",
+              "x": 340,
+              "cues": [
+                {
+                  "at": "different",
+                  "pose": "graca_point"
+                },
+                {
+                  "at": "lost",
+                  "pose": "graca_offer"
+                }
+              ]
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "Ten thousand plans in. Three plans out. I like her.",
+      "hold": 0.3,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "max_smooth",
+              "x": 250
+            },
+            {
+              "who": "penny_type",
+              "x": 400,
+              "cues": [
+                {
+                  "at": "Three",
+                  "pose": "penny_look"
+                }
+              ]
+            }
+          ],
+          "sfx": "tape",
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "One plan is still enormous. So I cut each one into pieces, and file the pieces.",
+      "chapter": "Chunking documents",
+      "do": [
+        {
+          "at": 0,
+          "art": "archive",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_scissors",
+              "x": 170
+            },
+            {
+              "who": "graca_offer",
+              "x": 340
+            }
+          ],
+          "heading": "Cut it up",
+          "detail": "Chunking.",
+          "sfx": "snip",
+          "slam": 1.2
+        }
+      ]
+    },
+    {
+      "who": "graca",
+      "text": "You CUT my PLANS?",
+      "say": "[gasps] You... cut... my plans?!",
+      "hold": 0.2,
+      "do": [
+        {
+          "at": 0,
+          "art": "archive",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_scissors",
+              "x": 170
+            },
+            {
+              "who": "graca_point",
+              "x": 340
+            }
+          ],
+          "sfx": "stamp",
+          "zoom": 1,
+          "shake": true
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Copies! I cut copies.",
+      "hold": 0.3,
+      "do": [
+        {
+          "at": 0,
+          "art": "archive",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_scissors",
+              "x": 170,
+              "cues": [
+                {
+                  "at": "cut",
+                  "pose": "fingers_shrug"
+                }
+              ]
+            },
+            {
+              "who": "graca_hush",
+              "x": 340
+            }
+          ],
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "Aha! This piece says, the dessert trolley leaves by the.",
+      "say": "Aha! This piece says: the dessert trolley leaves by the...",
+      "hold": 0.5,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "max_read",
+              "x": 250,
+              "cues": [
+                {
+                  "at": "by",
+                  "pose": "max_baffled"
+                }
+              ]
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "sfx": "radio",
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "I cut right through the middle of the fact. So now the pieces overlap. The end of one is the start of the next.",
+      "do": [
+        {
+          "at": 0,
+          "art": "archive",
+          "kind": "split",
+          "snippet": "chunk",
+          "chars": [
+            {
+              "who": "fingers_scissors",
+              "cues": [
+                {
+                  "at": "So",
+                  "pose": "fingers_explain"
+                }
+              ]
+            }
+          ],
+          "heading": "Let them overlap",
+          "detail": "A fact on the edge stays whole somewhere.",
+          "focus": [
+            3,
+            4
+          ],
+          "sfx": "snip"
+        },
+        {
+          "at": "@end",
+          "art": "archive",
+          "kind": "split",
+          "snippet": "chunk",
+          "chars": [
+            {
+              "who": "fingers_explain"
+            }
+          ],
+          "heading": "Let them overlap",
+          "detail": "d ends one piece and starts the next.",
+          "focus": [
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "We file the letter D twice. It is cheaper than being wrong once.",
+      "hold": 0.3,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "max_smooth",
+              "x": 250
+            },
+            {
+              "who": "penny_type",
+              "x": 400,
+              "cues": [
+                {
+                  "at": "cheaper",
+                  "pose": "penny_look"
+                }
+              ]
+            }
+          ],
+          "sfx": "tape",
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "Who needs plans? The trolley leaves by the roof. In a balloon.",
+      "chapter": "RAG: answers with sources",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_smooth",
+              "x": 264,
+              "cues": [
+                {
+                  "at": "roof",
+                  "pose": "max_explain"
+                },
+                {
+                  "at": "balloon",
+                  "pose": "max_triumph"
+                }
+              ]
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "heading": "Which door?",
+          "detail": "Ask him from memory.",
+          "sfx": "whoosh",
+          "slam": 1.1
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "He made that up. And he said it beautifully.",
+      "hold": 0.3,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_shrug",
+              "x": 130,
+              "cues": [
+                {
+                  "at": "beautifully",
+                  "pose": "fingers_fold"
+                }
+              ]
+            },
+            {
+              "who": "max_smooth",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "So first I find the best three pieces. I put them in the request, ahead of the question. And I give him one rule. Answer only from the documents. If it's not in there, say so.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "pipeline",
+          "chars": [
+            {
+              "who": "fingers_explain"
+            }
+          ],
+          "heading": "Retrieve, then answer",
+          "detail": "That's RAG: retrieval-augmented generation.",
+          "focus": [
+            2
+          ],
+          "sfx": "whoosh"
+        },
+        {
+          "at": "@put",
+          "art": "van",
+          "kind": "split",
+          "snippet": "pipeline",
+          "chars": [
+            {
+              "who": "fingers_reading"
+            }
+          ],
+          "heading": "Retrieve, then answer",
+          "detail": "The pieces go in ahead of the question.",
+          "focus": [
+            10,
+            11,
+            12,
+            16
+          ]
+        },
+        {
+          "at": "@rule",
+          "art": "van",
+          "kind": "split",
+          "snippet": "pipeline",
+          "chars": [
+            {
+              "who": "fingers_explain",
+              "cues": [
+                {
+                  "at": "not",
+                  "pose": "fingers_fold"
+                }
+              ]
+            }
+          ],
+          "heading": "One rule",
+          "detail": "Answer only from the documents.",
+          "focus": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Max. Which door does the trolley use?",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_reading",
+              "x": 130
+            },
+            {
+              "who": "max_read",
+              "x": 264
+            },
+            {
+              "who": "penny_type",
+              "x": 400
+            }
+          ],
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "The kitchen door. It says so, right here.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_reading",
+              "x": 130
+            },
+            {
+              "who": "max_read",
+              "x": 264,
+              "cues": [
+                {
+                  "at": "says",
+                  "pose": "max_smooth"
+                }
+              ]
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "And with citations on, he shows you where. Here's one from our own returns policy. The exact words, which document, and where they start and end.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "cited",
+          "chars": [
+            {
+              "who": "fingers_explain",
+              "cues": [
+                {
+                  "at": "exact",
+                  "pose": "fingers_fold"
+                }
+              ]
+            }
+          ],
+          "heading": "Show your source",
+          "detail": "So a person can check it.",
+          "focus": [
+            3
+          ],
+          "sfx": "whoosh"
+        },
+        {
+          "at": "@exact",
+          "art": "van",
+          "kind": "split",
+          "snippet": "cited",
+          "chars": [
+            {
+              "who": "fingers_fold"
+            }
+          ],
+          "heading": "Show your source",
+          "detail": "So a person can check it.",
+          "focus": [
+            7
+          ]
+        },
+        {
+          "at": "@which",
+          "art": "van",
+          "kind": "split",
+          "snippet": "cited",
+          "chars": [
+            {
+              "who": "fingers_explain"
+            }
+          ],
+          "heading": "Show your source",
+          "detail": "So a person can check it.",
+          "focus": [
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "And what's the chef's favourite colour?",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130,
+              "cues": [
+                {
+                  "at": "favourite",
+                  "pose": "fingers_shrug"
+                }
+              ]
+            },
+            {
+              "who": "max_read",
+              "x": 264
+            },
+            {
+              "who": "penny_type",
+              "x": 400
+            }
+          ],
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "The documents don't say.",
+      "say": "The documents... don't say.",
+      "hold": 0.5,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_read",
+              "x": 264,
+              "cues": [
+                {
+                  "at": "don't",
+                  "pose": "max_baffled"
+                }
+              ]
+            },
+            {
+              "who": "penny_type",
+              "x": 400,
+              "cues": [
+                {
+                  "at": "say",
+                  "pose": "penny_look"
+                }
+              ]
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "He didn't know something, and he said so. Write down the date.",
+      "hold": 0.4,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_baffled",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400,
+              "cues": [
+                {
+                  "at": "Write",
+                  "pose": "penny_type"
+                }
+              ]
+            }
+          ],
+          "sfx": "tape",
+          "zoom": 2,
+          "sfxAt": "Write"
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "So. Turn the text into numbers. Find the closest pieces. Then answer from those, and show where it came from.",
+      "do": [
+        {
+          "at": 0,
+          "art": "archive",
+          "kind": "panels",
+          "panels": [
+            {
+              "who": "graca_offer",
+              "name": "Embed",
+              "note": "meaning as numbers",
+              "cues": [
+                {
+                  "at": "Turn",
+                  "pose": "graca_point"
+                }
+              ]
+            },
+            {
+              "who": "fingers_plans",
+              "name": "Retrieve",
+              "note": "the closest pieces",
+              "cues": [
+                {
+                  "at": "closest",
+                  "pose": "fingers_reading"
+                }
+              ]
+            },
+            {
+              "who": "max_read",
+              "name": "Answer",
+              "note": "with the source",
+              "art": "van"
+            }
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "graca",
+      "text": "The plans come back on Friday. Or I will come to your van. And I will whisper.",
+      "say": "[whispering] The plans come back on Friday. Or I will come to your van. And I will whisper.",
+      "hold": 0.6,
+      "do": [
+        {
+          "at": 0,
+          "art": "archive",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_plans",
+              "x": 170
+            },
+            {
+              "who": "graca_offer",
+              "x": 340,
+              "cues": [
+                {
+                  "at": "van",
+                  "pose": "graca_point"
+                },
+                {
+                  "at": "whisper",
+                  "pose": "graca_offer"
+                }
+              ]
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Next time: the kitchen needs a waiter, and I have never carried a plate. The lessons are at dunderquest dot com slash learn slash A I.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "outro",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 88,
+              "cues": [
+                {
+                  "at": "never",
+                  "pose": "fingers_shrug"
+                },
+                {
+                  "at": "lessons",
+                  "pose": "fingers_explain"
+                }
+              ]
+            },
+            {
+              "who": "max_smooth",
+              "x": 448
+            }
+          ],
+          "heading": "The Playbook",
+          "detail": "Agent Skills and prompt caching.",
+          "sfx": "sting"
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "The kitchen door! Marvellous. Where are we going?"
+    }
+  ]
+}

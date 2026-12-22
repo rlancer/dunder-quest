@@ -143,6 +143,150 @@
   "tape": false,
   "left": -21
  },
+ "graca_hush": {
+  "w": 55,
+  "h": 127,
+  "bodies": 1,
+  "breath": false,
+  "blink": false,
+  "tape": false,
+  "left": -30
+ },
+ "graca_point": {
+  "w": 93,
+  "h": 128,
+  "bodies": 1,
+  "breath": false,
+  "blink": true,
+  "tape": false,
+  "left": -33
+ },
+ "graca_offer": {
+  "w": 61,
+  "h": 127,
+  "bodies": 1,
+  "breath": false,
+  "blink": true,
+  "tape": false,
+  "left": -30
+ },
+ "fingers_plans": {
+  "w": 72,
+  "h": 172,
+  "bodies": 2,
+  "breath": true,
+  "blink": true,
+  "tape": false,
+  "left": -27
+ },
+ "fingers_scissors": {
+  "w": 80,
+  "h": 172,
+  "bodies": 2,
+  "breath": true,
+  "blink": true,
+  "tape": false,
+  "left": -46
+ },
+ "fingers_reading": {
+  "w": 80,
+  "h": 172,
+  "bodies": 2,
+  "breath": true,
+  "blink": true,
+  "tape": false,
+  "left": -48
+ },
+ "fingers_waiter": {
+  "w": 73,
+  "h": 172,
+  "bodies": 2,
+  "breath": true,
+  "blink": true,
+  "tape": false,
+  "left": -26
+ },
+ "fingers_folder": {
+  "w": 59,
+  "h": 171,
+  "bodies": 2,
+  "breath": true,
+  "blink": true,
+  "tape": false,
+  "left": -34
+ },
+ "max_read": {
+  "w": 78,
+  "h": 154,
+  "bodies": 1,
+  "breath": false,
+  "blink": true,
+  "tape": false,
+  "left": -37
+ },
+ "max_note": {
+  "w": 80,
+  "h": 154,
+  "bodies": 1,
+  "breath": false,
+  "blink": true,
+  "tape": false,
+  "left": -40
+ },
+ "max_triumph": {
+  "w": 95,
+  "h": 162,
+  "bodies": 1,
+  "breath": false,
+  "blink": true,
+  "tape": false,
+  "left": -50
+ },
+ "fingers_bell": {
+  "w": 70,
+  "h": 172,
+  "bodies": 2,
+  "breath": true,
+  "blink": true,
+  "tape": false,
+  "left": -29
+ },
+ "fingers_receipt": {
+  "w": 83,
+  "h": 172,
+  "bodies": 2,
+  "breath": true,
+  "blink": true,
+  "tape": false,
+  "left": -57
+ },
+ "duarte_bell": {
+  "w": 50,
+  "h": 184,
+  "bodies": 2,
+  "breath": true,
+  "blink": false,
+  "tape": false,
+  "left": -18
+ },
+ "duarte_receipt": {
+  "w": 61,
+  "h": 184,
+  "bodies": 2,
+  "breath": true,
+  "blink": true,
+  "tape": false,
+  "left": -18
+ },
+ "fingers_flambe": {
+  "w": 102,
+  "h": 168,
+  "bodies": 2,
+  "breath": true,
+  "blink": true,
+  "tape": false,
+  "left": -76
+ },
  "penny_type": {
   "w": 81,
   "h": 127,

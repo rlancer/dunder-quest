@@ -10,10 +10,10 @@ const el = id => document.getElementById(id);
 const esc = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const S = 4, VIEW_W = 480, VIEW_H = 270, BG_W = 528, BG_H = 297;
 // Where feet touch the ground in each background, in art pixels.
-const FLOORS = {van: 242, street: 272, shop: 284, doors: 268, dining: 262, porto: 274};
+const FLOORS = {van: 242, street: 272, shop: 284, doors: 268, dining: 262, porto: 274, archive: 272, kitchen: 272, mock: 272, dining_bare: 262};
 const floorOf = a => FLOORS[a] ?? 282;
 // How far down the camera sits on each background (0 to 27).
-const CAM_Y = {van: 6, street: 8, shop: 24, doors: 12, dining: 14, porto: 12};
+const CAM_Y = {van: 6, street: 8, shop: 24, doors: 12, dining: 14, porto: 12, archive: 16, kitchen: 16, mock: 14, dining_bare: 14};
 const step = (t, fps = 12) => Math.floor(t * fps) / fps;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
@@ -133,7 +133,7 @@ function build(i) {
     }).join('')}</div>${a.heading ? `<div class="banner"><h2>${esc(a.heading)}</h2></div>` : ''}`;
   }
   if (kind === 'outro') {
-    html += `<div class="slam outro"><b>NEXT TIME ON TOKEN'S ELEVEN</b><h2>${esc(a.heading)}</h2><p>${esc(a.detail ?? '')}</p>
+    html += `<div class="slam outro"><b>${esc(a.kicker ?? "NEXT TIME ON TOKEN'S ELEVEN")}</b><h2>${esc(a.heading)}</h2><p>${esc(a.detail ?? '')}</p>
       <strong>${video.url}</strong><div class="label">LIKE &amp; SUBSCRIBE</div></div>`;
   }
   el('scene').className = kind;

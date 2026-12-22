@@ -1,0 +1,1999 @@
+{
+  "episode": 4,
+  "series": "Token's Eleven",
+  "title": "Agent Skills and Prompt Caching Explained: SKILL.md, cache_control, Cheaper Calls",
+  "summary": "Two ways to stop repeating yourself to an AI model: Agent Skills, folders of know-how it opens only when a job needs them, and prompt caching, which reuses the part of your prompt that never changes.",
+  "level": "advanced",
+  "duration": "3 min",
+  "durationIso": "PT3M24S",
+  "thumbnail": "videos/ai-skills-caching.png",
+  "thumbnailAlt": "Pixel art: Fingers, in a white waiter's jacket over a tangerine jumpsuit, holds a flaming pan at arm's length in a grand casino kitchen.",
+  "thumb": [
+    "AGENT SKILLS",
+    "& CACHING",
+    "SKILL.md · cache_control"
+  ],
+  "thumbArt": "kitchen",
+  "thumbCast": [
+    [
+      "fingers_flambe",
+      440
+    ]
+  ],
+  "url": "dunderquest.com/learn/ai",
+  "fps": 30,
+  "tempo": 1.07,
+  "lipsync": true,
+  "rig": {
+    "max_explain": {
+      "w": 76,
+      "h": 153,
+      "bodies": 3,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -38
+    },
+    "max_smooth": {
+      "w": 75,
+      "h": 154,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -37
+    },
+    "max_baffled": {
+      "w": 93,
+      "h": 153,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -47
+    },
+    "fingers_fold": {
+      "w": 52,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -26
+    },
+    "fingers_radio": {
+      "w": 62,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -37
+    },
+    "fingers_explain": {
+      "w": 82,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -58
+    },
+    "fingers_wave0": {
+      "w": 89,
+      "h": 170,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -27
+    },
+    "fingers_wave1": {
+      "w": 89,
+      "h": 171,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -29
+    },
+    "fingers_shrug": {
+      "w": 86,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -53
+    },
+    "fingers_carry": {
+      "w": 56,
+      "h": 168,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -26
+    },
+    "fingers_tired": {
+      "w": 54,
+      "h": 139,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -31
+    },
+    "max_point": {
+      "w": 106,
+      "h": 154,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -68
+    },
+    "max_form": {
+      "w": 70,
+      "h": 151,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -35
+    },
+    "duarte_book": {
+      "w": 55,
+      "h": 183,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -27
+    },
+    "duarte_refuse": {
+      "w": 54,
+      "h": 184,
+      "bodies": 2,
+      "breath": true,
+      "blink": false,
+      "tape": false,
+      "left": -18
+    },
+    "duarte_bow": {
+      "w": 88,
+      "h": 184,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -21
+    },
+    "graca_hush": {
+      "w": 55,
+      "h": 127,
+      "bodies": 1,
+      "breath": false,
+      "blink": false,
+      "tape": false,
+      "left": -30
+    },
+    "graca_point": {
+      "w": 93,
+      "h": 128,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -33
+    },
+    "graca_offer": {
+      "w": 61,
+      "h": 127,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -30
+    },
+    "fingers_plans": {
+      "w": 72,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -27
+    },
+    "fingers_scissors": {
+      "w": 80,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -46
+    },
+    "fingers_reading": {
+      "w": 80,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -48
+    },
+    "fingers_waiter": {
+      "w": 73,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -26
+    },
+    "fingers_folder": {
+      "w": 59,
+      "h": 171,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -34
+    },
+    "max_read": {
+      "w": 78,
+      "h": 154,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -37
+    },
+    "max_note": {
+      "w": 80,
+      "h": 154,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -40
+    },
+    "max_triumph": {
+      "w": 95,
+      "h": 162,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -50
+    },
+    "fingers_bell": {
+      "w": 70,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -29
+    },
+    "fingers_receipt": {
+      "w": 83,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -57
+    },
+    "duarte_bell": {
+      "w": 50,
+      "h": 184,
+      "bodies": 2,
+      "breath": true,
+      "blink": false,
+      "tape": false,
+      "left": -18
+    },
+    "duarte_receipt": {
+      "w": 61,
+      "h": 184,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -18
+    },
+    "fingers_flambe": {
+      "w": 102,
+      "h": 168,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -76
+    },
+    "penny_type": {
+      "w": 81,
+      "h": 127,
+      "bodies": 3,
+      "breath": false,
+      "blink": false,
+      "tape": true,
+      "left": -40
+    },
+    "penny_look": {
+      "w": 81,
+      "h": 128,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": true,
+      "left": -40
+    },
+    "penny_stamp": {
+      "w": 72,
+      "h": 138,
+      "bodies": 1,
+      "breath": false,
+      "blink": false,
+      "tape": true,
+      "left": -31
+    },
+    "fingers_pigeon": {
+      "w": 52,
+      "h": 191,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -26
+    },
+    "fingers_walk0": {
+      "w": 83,
+      "h": 172,
+      "bodies": 1,
+      "left": -34
+    },
+    "fingers_walk1": {
+      "w": 61,
+      "h": 172,
+      "bodies": 1,
+      "left": -28
+    },
+    "fingers_walk2": {
+      "w": 85,
+      "h": 172,
+      "bodies": 1,
+      "left": -36
+    },
+    "fingers_walk3": {
+      "w": 64,
+      "h": 172,
+      "bodies": 1,
+      "left": -29
+    }
+  },
+  "art": {
+    "kitchen": "content/videos/ai/ai-skills-caching/art/kitchen.png",
+    "street": "content/videos/ai/ai-first-tool-call/art/street.png",
+    "van": "content/videos/ai/ai-first-tool-call/art/van.png",
+    "fingers_folder": "content/videos/ai/art/fingers_folder.png",
+    "max_baffled": "content/videos/ai/art/max_baffled.png",
+    "max_read": "content/videos/ai/art/max_read.png",
+    "max_smooth": "content/videos/ai/art/max_smooth.png",
+    "penny_look": "content/videos/ai/art/penny_look.png",
+    "act/duarte_bell_b0": "content/videos/ai/art/act/duarte_bell_b0.png",
+    "act/duarte_bell_b1": "content/videos/ai/art/act/duarte_bell_b1.png",
+    "act/duarte_bell_m0e0": "content/videos/ai/art/act/duarte_bell_m0e0.png",
+    "act/duarte_bell_m1e0": "content/videos/ai/art/act/duarte_bell_m1e0.png",
+    "act/duarte_bell_m2e0": "content/videos/ai/art/act/duarte_bell_m2e0.png",
+    "act/duarte_book_b0": "content/videos/ai/art/act/duarte_book_b0.png",
+    "act/duarte_book_b1": "content/videos/ai/art/act/duarte_book_b1.png",
+    "act/duarte_book_m0e0": "content/videos/ai/art/act/duarte_book_m0e0.png",
+    "act/duarte_book_m0e1": "content/videos/ai/art/act/duarte_book_m0e1.png",
+    "act/duarte_book_m1e0": "content/videos/ai/art/act/duarte_book_m1e0.png",
+    "act/duarte_book_m1e1": "content/videos/ai/art/act/duarte_book_m1e1.png",
+    "act/duarte_book_m2e0": "content/videos/ai/art/act/duarte_book_m2e0.png",
+    "act/duarte_book_m2e1": "content/videos/ai/art/act/duarte_book_m2e1.png",
+    "act/duarte_bow_b0": "content/videos/ai/art/act/duarte_bow_b0.png",
+    "act/duarte_bow_b1": "content/videos/ai/art/act/duarte_bow_b1.png",
+    "act/duarte_bow_m0e0": "content/videos/ai/art/act/duarte_bow_m0e0.png",
+    "act/duarte_bow_m0e1": "content/videos/ai/art/act/duarte_bow_m0e1.png",
+    "act/duarte_bow_m1e0": "content/videos/ai/art/act/duarte_bow_m1e0.png",
+    "act/duarte_bow_m1e1": "content/videos/ai/art/act/duarte_bow_m1e1.png",
+    "act/duarte_bow_m2e0": "content/videos/ai/art/act/duarte_bow_m2e0.png",
+    "act/duarte_bow_m2e1": "content/videos/ai/art/act/duarte_bow_m2e1.png",
+    "act/duarte_receipt_b0": "content/videos/ai/art/act/duarte_receipt_b0.png",
+    "act/duarte_receipt_b1": "content/videos/ai/art/act/duarte_receipt_b1.png",
+    "act/duarte_receipt_m0e0": "content/videos/ai/art/act/duarte_receipt_m0e0.png",
+    "act/duarte_receipt_m0e1": "content/videos/ai/art/act/duarte_receipt_m0e1.png",
+    "act/duarte_receipt_m1e0": "content/videos/ai/art/act/duarte_receipt_m1e0.png",
+    "act/duarte_receipt_m1e1": "content/videos/ai/art/act/duarte_receipt_m1e1.png",
+    "act/duarte_receipt_m2e0": "content/videos/ai/art/act/duarte_receipt_m2e0.png",
+    "act/duarte_receipt_m2e1": "content/videos/ai/art/act/duarte_receipt_m2e1.png",
+    "act/duarte_refuse_b0": "content/videos/ai/art/act/duarte_refuse_b0.png",
+    "act/duarte_refuse_b1": "content/videos/ai/art/act/duarte_refuse_b1.png",
+    "act/duarte_refuse_m0e0": "content/videos/ai/art/act/duarte_refuse_m0e0.png",
+    "act/duarte_refuse_m1e0": "content/videos/ai/art/act/duarte_refuse_m1e0.png",
+    "act/duarte_refuse_m2e0": "content/videos/ai/art/act/duarte_refuse_m2e0.png",
+    "act/fingers_bell_b0": "content/videos/ai/art/act/fingers_bell_b0.png",
+    "act/fingers_bell_b1": "content/videos/ai/art/act/fingers_bell_b1.png",
+    "act/fingers_bell_m0e0": "content/videos/ai/art/act/fingers_bell_m0e0.png",
+    "act/fingers_bell_m0e1": "content/videos/ai/art/act/fingers_bell_m0e1.png",
+    "act/fingers_bell_m1e0": "content/videos/ai/art/act/fingers_bell_m1e0.png",
+    "act/fingers_bell_m1e1": "content/videos/ai/art/act/fingers_bell_m1e1.png",
+    "act/fingers_bell_m2e0": "content/videos/ai/art/act/fingers_bell_m2e0.png",
+    "act/fingers_bell_m2e1": "content/videos/ai/art/act/fingers_bell_m2e1.png",
+    "act/fingers_carry_b0": "content/videos/ai/art/act/fingers_carry_b0.png",
+    "act/fingers_carry_b1": "content/videos/ai/art/act/fingers_carry_b1.png",
+    "act/fingers_carry_m0e0": "content/videos/ai/art/act/fingers_carry_m0e0.png",
+    "act/fingers_carry_m0e1": "content/videos/ai/art/act/fingers_carry_m0e1.png",
+    "act/fingers_carry_m1e0": "content/videos/ai/art/act/fingers_carry_m1e0.png",
+    "act/fingers_carry_m1e1": "content/videos/ai/art/act/fingers_carry_m1e1.png",
+    "act/fingers_carry_m2e0": "content/videos/ai/art/act/fingers_carry_m2e0.png",
+    "act/fingers_carry_m2e1": "content/videos/ai/art/act/fingers_carry_m2e1.png",
+    "act/fingers_explain_b0": "content/videos/ai/art/act/fingers_explain_b0.png",
+    "act/fingers_explain_b1": "content/videos/ai/art/act/fingers_explain_b1.png",
+    "act/fingers_explain_m0e0": "content/videos/ai/art/act/fingers_explain_m0e0.png",
+    "act/fingers_explain_m0e1": "content/videos/ai/art/act/fingers_explain_m0e1.png",
+    "act/fingers_explain_m1e0": "content/videos/ai/art/act/fingers_explain_m1e0.png",
+    "act/fingers_explain_m1e1": "content/videos/ai/art/act/fingers_explain_m1e1.png",
+    "act/fingers_explain_m2e0": "content/videos/ai/art/act/fingers_explain_m2e0.png",
+    "act/fingers_explain_m2e1": "content/videos/ai/art/act/fingers_explain_m2e1.png",
+    "act/fingers_flambe_b0": "content/videos/ai/art/act/fingers_flambe_b0.png",
+    "act/fingers_flambe_b1": "content/videos/ai/art/act/fingers_flambe_b1.png",
+    "act/fingers_flambe_m0e0": "content/videos/ai/art/act/fingers_flambe_m0e0.png",
+    "act/fingers_flambe_m0e1": "content/videos/ai/art/act/fingers_flambe_m0e1.png",
+    "act/fingers_flambe_m1e0": "content/videos/ai/art/act/fingers_flambe_m1e0.png",
+    "act/fingers_flambe_m1e1": "content/videos/ai/art/act/fingers_flambe_m1e1.png",
+    "act/fingers_flambe_m2e0": "content/videos/ai/art/act/fingers_flambe_m2e0.png",
+    "act/fingers_flambe_m2e1": "content/videos/ai/art/act/fingers_flambe_m2e1.png",
+    "act/fingers_fold_b0": "content/videos/ai/art/act/fingers_fold_b0.png",
+    "act/fingers_fold_b1": "content/videos/ai/art/act/fingers_fold_b1.png",
+    "act/fingers_fold_m0e0": "content/videos/ai/art/act/fingers_fold_m0e0.png",
+    "act/fingers_fold_m0e1": "content/videos/ai/art/act/fingers_fold_m0e1.png",
+    "act/fingers_fold_m1e0": "content/videos/ai/art/act/fingers_fold_m1e0.png",
+    "act/fingers_fold_m1e1": "content/videos/ai/art/act/fingers_fold_m1e1.png",
+    "act/fingers_fold_m2e0": "content/videos/ai/art/act/fingers_fold_m2e0.png",
+    "act/fingers_fold_m2e1": "content/videos/ai/art/act/fingers_fold_m2e1.png",
+    "act/fingers_folder_b0": "content/videos/ai/art/act/fingers_folder_b0.png",
+    "act/fingers_folder_b1": "content/videos/ai/art/act/fingers_folder_b1.png",
+    "act/fingers_folder_m0e0": "content/videos/ai/art/act/fingers_folder_m0e0.png",
+    "act/fingers_folder_m0e1": "content/videos/ai/art/act/fingers_folder_m0e1.png",
+    "act/fingers_folder_m1e0": "content/videos/ai/art/act/fingers_folder_m1e0.png",
+    "act/fingers_folder_m1e1": "content/videos/ai/art/act/fingers_folder_m1e1.png",
+    "act/fingers_folder_m2e0": "content/videos/ai/art/act/fingers_folder_m2e0.png",
+    "act/fingers_folder_m2e1": "content/videos/ai/art/act/fingers_folder_m2e1.png",
+    "act/fingers_pigeon_b0": "content/videos/ai/art/act/fingers_pigeon_b0.png",
+    "act/fingers_pigeon_b1": "content/videos/ai/art/act/fingers_pigeon_b1.png",
+    "act/fingers_pigeon_m0e0": "content/videos/ai/art/act/fingers_pigeon_m0e0.png",
+    "act/fingers_pigeon_m0e1": "content/videos/ai/art/act/fingers_pigeon_m0e1.png",
+    "act/fingers_pigeon_m1e0": "content/videos/ai/art/act/fingers_pigeon_m1e0.png",
+    "act/fingers_pigeon_m1e1": "content/videos/ai/art/act/fingers_pigeon_m1e1.png",
+    "act/fingers_pigeon_m2e0": "content/videos/ai/art/act/fingers_pigeon_m2e0.png",
+    "act/fingers_pigeon_m2e1": "content/videos/ai/art/act/fingers_pigeon_m2e1.png",
+    "act/fingers_plans_b0": "content/videos/ai/art/act/fingers_plans_b0.png",
+    "act/fingers_plans_b1": "content/videos/ai/art/act/fingers_plans_b1.png",
+    "act/fingers_plans_m0e0": "content/videos/ai/art/act/fingers_plans_m0e0.png",
+    "act/fingers_plans_m0e1": "content/videos/ai/art/act/fingers_plans_m0e1.png",
+    "act/fingers_plans_m1e0": "content/videos/ai/art/act/fingers_plans_m1e0.png",
+    "act/fingers_plans_m1e1": "content/videos/ai/art/act/fingers_plans_m1e1.png",
+    "act/fingers_plans_m2e0": "content/videos/ai/art/act/fingers_plans_m2e0.png",
+    "act/fingers_plans_m2e1": "content/videos/ai/art/act/fingers_plans_m2e1.png",
+    "act/fingers_radio_b0": "content/videos/ai/art/act/fingers_radio_b0.png",
+    "act/fingers_radio_b1": "content/videos/ai/art/act/fingers_radio_b1.png",
+    "act/fingers_radio_m0e0": "content/videos/ai/art/act/fingers_radio_m0e0.png",
+    "act/fingers_radio_m0e1": "content/videos/ai/art/act/fingers_radio_m0e1.png",
+    "act/fingers_radio_m1e0": "content/videos/ai/art/act/fingers_radio_m1e0.png",
+    "act/fingers_radio_m1e1": "content/videos/ai/art/act/fingers_radio_m1e1.png",
+    "act/fingers_radio_m2e0": "content/videos/ai/art/act/fingers_radio_m2e0.png",
+    "act/fingers_radio_m2e1": "content/videos/ai/art/act/fingers_radio_m2e1.png",
+    "act/fingers_reading_b0": "content/videos/ai/art/act/fingers_reading_b0.png",
+    "act/fingers_reading_b1": "content/videos/ai/art/act/fingers_reading_b1.png",
+    "act/fingers_reading_m0e0": "content/videos/ai/art/act/fingers_reading_m0e0.png",
+    "act/fingers_reading_m0e1": "content/videos/ai/art/act/fingers_reading_m0e1.png",
+    "act/fingers_reading_m1e0": "content/videos/ai/art/act/fingers_reading_m1e0.png",
+    "act/fingers_reading_m1e1": "content/videos/ai/art/act/fingers_reading_m1e1.png",
+    "act/fingers_reading_m2e0": "content/videos/ai/art/act/fingers_reading_m2e0.png",
+    "act/fingers_reading_m2e1": "content/videos/ai/art/act/fingers_reading_m2e1.png",
+    "act/fingers_receipt_b0": "content/videos/ai/art/act/fingers_receipt_b0.png",
+    "act/fingers_receipt_b1": "content/videos/ai/art/act/fingers_receipt_b1.png",
+    "act/fingers_receipt_m0e0": "content/videos/ai/art/act/fingers_receipt_m0e0.png",
+    "act/fingers_receipt_m0e1": "content/videos/ai/art/act/fingers_receipt_m0e1.png",
+    "act/fingers_receipt_m1e0": "content/videos/ai/art/act/fingers_receipt_m1e0.png",
+    "act/fingers_receipt_m1e1": "content/videos/ai/art/act/fingers_receipt_m1e1.png",
+    "act/fingers_receipt_m2e0": "content/videos/ai/art/act/fingers_receipt_m2e0.png",
+    "act/fingers_receipt_m2e1": "content/videos/ai/art/act/fingers_receipt_m2e1.png",
+    "act/fingers_scissors_b0": "content/videos/ai/art/act/fingers_scissors_b0.png",
+    "act/fingers_scissors_b1": "content/videos/ai/art/act/fingers_scissors_b1.png",
+    "act/fingers_scissors_m0e0": "content/videos/ai/art/act/fingers_scissors_m0e0.png",
+    "act/fingers_scissors_m0e1": "content/videos/ai/art/act/fingers_scissors_m0e1.png",
+    "act/fingers_scissors_m1e0": "content/videos/ai/art/act/fingers_scissors_m1e0.png",
+    "act/fingers_scissors_m1e1": "content/videos/ai/art/act/fingers_scissors_m1e1.png",
+    "act/fingers_scissors_m2e0": "content/videos/ai/art/act/fingers_scissors_m2e0.png",
+    "act/fingers_scissors_m2e1": "content/videos/ai/art/act/fingers_scissors_m2e1.png",
+    "act/fingers_shrug_b0": "content/videos/ai/art/act/fingers_shrug_b0.png",
+    "act/fingers_shrug_b1": "content/videos/ai/art/act/fingers_shrug_b1.png",
+    "act/fingers_shrug_m0e0": "content/videos/ai/art/act/fingers_shrug_m0e0.png",
+    "act/fingers_shrug_m0e1": "content/videos/ai/art/act/fingers_shrug_m0e1.png",
+    "act/fingers_shrug_m1e0": "content/videos/ai/art/act/fingers_shrug_m1e0.png",
+    "act/fingers_shrug_m1e1": "content/videos/ai/art/act/fingers_shrug_m1e1.png",
+    "act/fingers_shrug_m2e0": "content/videos/ai/art/act/fingers_shrug_m2e0.png",
+    "act/fingers_shrug_m2e1": "content/videos/ai/art/act/fingers_shrug_m2e1.png",
+    "act/fingers_tired_b0": "content/videos/ai/art/act/fingers_tired_b0.png",
+    "act/fingers_tired_b1": "content/videos/ai/art/act/fingers_tired_b1.png",
+    "act/fingers_tired_m0e0": "content/videos/ai/art/act/fingers_tired_m0e0.png",
+    "act/fingers_tired_m0e1": "content/videos/ai/art/act/fingers_tired_m0e1.png",
+    "act/fingers_tired_m1e0": "content/videos/ai/art/act/fingers_tired_m1e0.png",
+    "act/fingers_tired_m1e1": "content/videos/ai/art/act/fingers_tired_m1e1.png",
+    "act/fingers_tired_m2e0": "content/videos/ai/art/act/fingers_tired_m2e0.png",
+    "act/fingers_tired_m2e1": "content/videos/ai/art/act/fingers_tired_m2e1.png",
+    "act/fingers_waiter_b0": "content/videos/ai/art/act/fingers_waiter_b0.png",
+    "act/fingers_waiter_b1": "content/videos/ai/art/act/fingers_waiter_b1.png",
+    "act/fingers_waiter_m0e0": "content/videos/ai/art/act/fingers_waiter_m0e0.png",
+    "act/fingers_waiter_m0e1": "content/videos/ai/art/act/fingers_waiter_m0e1.png",
+    "act/fingers_waiter_m1e0": "content/videos/ai/art/act/fingers_waiter_m1e0.png",
+    "act/fingers_waiter_m1e1": "content/videos/ai/art/act/fingers_waiter_m1e1.png",
+    "act/fingers_waiter_m2e0": "content/videos/ai/art/act/fingers_waiter_m2e0.png",
+    "act/fingers_waiter_m2e1": "content/videos/ai/art/act/fingers_waiter_m2e1.png",
+    "act/fingers_walk0_b0": "content/videos/ai/art/act/fingers_walk0_b0.png",
+    "act/fingers_walk1_b0": "content/videos/ai/art/act/fingers_walk1_b0.png",
+    "act/fingers_walk2_b0": "content/videos/ai/art/act/fingers_walk2_b0.png",
+    "act/fingers_walk3_b0": "content/videos/ai/art/act/fingers_walk3_b0.png",
+    "act/fingers_wave0_b0": "content/videos/ai/art/act/fingers_wave0_b0.png",
+    "act/fingers_wave0_m0e0": "content/videos/ai/art/act/fingers_wave0_m0e0.png",
+    "act/fingers_wave0_m0e1": "content/videos/ai/art/act/fingers_wave0_m0e1.png",
+    "act/fingers_wave0_m1e0": "content/videos/ai/art/act/fingers_wave0_m1e0.png",
+    "act/fingers_wave0_m1e1": "content/videos/ai/art/act/fingers_wave0_m1e1.png",
+    "act/fingers_wave0_m2e0": "content/videos/ai/art/act/fingers_wave0_m2e0.png",
+    "act/fingers_wave0_m2e1": "content/videos/ai/art/act/fingers_wave0_m2e1.png",
+    "act/fingers_wave1_b0": "content/videos/ai/art/act/fingers_wave1_b0.png",
+    "act/fingers_wave1_m0e0": "content/videos/ai/art/act/fingers_wave1_m0e0.png",
+    "act/fingers_wave1_m0e1": "content/videos/ai/art/act/fingers_wave1_m0e1.png",
+    "act/fingers_wave1_m1e0": "content/videos/ai/art/act/fingers_wave1_m1e0.png",
+    "act/fingers_wave1_m1e1": "content/videos/ai/art/act/fingers_wave1_m1e1.png",
+    "act/fingers_wave1_m2e0": "content/videos/ai/art/act/fingers_wave1_m2e0.png",
+    "act/fingers_wave1_m2e1": "content/videos/ai/art/act/fingers_wave1_m2e1.png",
+    "act/graca_hush_b0": "content/videos/ai/art/act/graca_hush_b0.png",
+    "act/graca_hush_m0e0": "content/videos/ai/art/act/graca_hush_m0e0.png",
+    "act/graca_hush_m1e0": "content/videos/ai/art/act/graca_hush_m1e0.png",
+    "act/graca_hush_m2e0": "content/videos/ai/art/act/graca_hush_m2e0.png",
+    "act/graca_offer_b0": "content/videos/ai/art/act/graca_offer_b0.png",
+    "act/graca_offer_m0e0": "content/videos/ai/art/act/graca_offer_m0e0.png",
+    "act/graca_offer_m0e1": "content/videos/ai/art/act/graca_offer_m0e1.png",
+    "act/graca_offer_m1e0": "content/videos/ai/art/act/graca_offer_m1e0.png",
+    "act/graca_offer_m1e1": "content/videos/ai/art/act/graca_offer_m1e1.png",
+    "act/graca_offer_m2e0": "content/videos/ai/art/act/graca_offer_m2e0.png",
+    "act/graca_offer_m2e1": "content/videos/ai/art/act/graca_offer_m2e1.png",
+    "act/graca_point_b0": "content/videos/ai/art/act/graca_point_b0.png",
+    "act/graca_point_m0e0": "content/videos/ai/art/act/graca_point_m0e0.png",
+    "act/graca_point_m0e1": "content/videos/ai/art/act/graca_point_m0e1.png",
+    "act/graca_point_m1e0": "content/videos/ai/art/act/graca_point_m1e0.png",
+    "act/graca_point_m1e1": "content/videos/ai/art/act/graca_point_m1e1.png",
+    "act/graca_point_m2e0": "content/videos/ai/art/act/graca_point_m2e0.png",
+    "act/graca_point_m2e1": "content/videos/ai/art/act/graca_point_m2e1.png",
+    "act/max_baffled_b0": "content/videos/ai/art/act/max_baffled_b0.png",
+    "act/max_baffled_m0e0": "content/videos/ai/art/act/max_baffled_m0e0.png",
+    "act/max_baffled_m0e1": "content/videos/ai/art/act/max_baffled_m0e1.png",
+    "act/max_baffled_m1e0": "content/videos/ai/art/act/max_baffled_m1e0.png",
+    "act/max_baffled_m1e1": "content/videos/ai/art/act/max_baffled_m1e1.png",
+    "act/max_baffled_m2e0": "content/videos/ai/art/act/max_baffled_m2e0.png",
+    "act/max_baffled_m2e1": "content/videos/ai/art/act/max_baffled_m2e1.png",
+    "act/max_explain_b0": "content/videos/ai/art/act/max_explain_b0.png",
+    "act/max_explain_b1": "content/videos/ai/art/act/max_explain_b1.png",
+    "act/max_explain_b2": "content/videos/ai/art/act/max_explain_b2.png",
+    "act/max_explain_m0e0": "content/videos/ai/art/act/max_explain_m0e0.png",
+    "act/max_explain_m0e1": "content/videos/ai/art/act/max_explain_m0e1.png",
+    "act/max_explain_m1e0": "content/videos/ai/art/act/max_explain_m1e0.png",
+    "act/max_explain_m1e1": "content/videos/ai/art/act/max_explain_m1e1.png",
+    "act/max_explain_m2e0": "content/videos/ai/art/act/max_explain_m2e0.png",
+    "act/max_explain_m2e1": "content/videos/ai/art/act/max_explain_m2e1.png",
+    "act/max_form_b0": "content/videos/ai/art/act/max_form_b0.png",
+    "act/max_form_m0e0": "content/videos/ai/art/act/max_form_m0e0.png",
+    "act/max_form_m0e1": "content/videos/ai/art/act/max_form_m0e1.png",
+    "act/max_form_m1e0": "content/videos/ai/art/act/max_form_m1e0.png",
+    "act/max_form_m1e1": "content/videos/ai/art/act/max_form_m1e1.png",
+    "act/max_form_m2e0": "content/videos/ai/art/act/max_form_m2e0.png",
+    "act/max_form_m2e1": "content/videos/ai/art/act/max_form_m2e1.png",
+    "act/max_note_b0": "content/videos/ai/art/act/max_note_b0.png",
+    "act/max_note_m0e0": "content/videos/ai/art/act/max_note_m0e0.png",
+    "act/max_note_m0e1": "content/videos/ai/art/act/max_note_m0e1.png",
+    "act/max_note_m1e0": "content/videos/ai/art/act/max_note_m1e0.png",
+    "act/max_note_m1e1": "content/videos/ai/art/act/max_note_m1e1.png",
+    "act/max_note_m2e0": "content/videos/ai/art/act/max_note_m2e0.png",
+    "act/max_note_m2e1": "content/videos/ai/art/act/max_note_m2e1.png",
+    "act/max_point_b0": "content/videos/ai/art/act/max_point_b0.png",
+    "act/max_point_m0e0": "content/videos/ai/art/act/max_point_m0e0.png",
+    "act/max_point_m0e1": "content/videos/ai/art/act/max_point_m0e1.png",
+    "act/max_point_m1e0": "content/videos/ai/art/act/max_point_m1e0.png",
+    "act/max_point_m1e1": "content/videos/ai/art/act/max_point_m1e1.png",
+    "act/max_point_m2e0": "content/videos/ai/art/act/max_point_m2e0.png",
+    "act/max_point_m2e1": "content/videos/ai/art/act/max_point_m2e1.png",
+    "act/max_read_b0": "content/videos/ai/art/act/max_read_b0.png",
+    "act/max_read_m0e0": "content/videos/ai/art/act/max_read_m0e0.png",
+    "act/max_read_m0e1": "content/videos/ai/art/act/max_read_m0e1.png",
+    "act/max_read_m1e0": "content/videos/ai/art/act/max_read_m1e0.png",
+    "act/max_read_m1e1": "content/videos/ai/art/act/max_read_m1e1.png",
+    "act/max_read_m2e0": "content/videos/ai/art/act/max_read_m2e0.png",
+    "act/max_read_m2e1": "content/videos/ai/art/act/max_read_m2e1.png",
+    "act/max_smooth_b0": "content/videos/ai/art/act/max_smooth_b0.png",
+    "act/max_smooth_m0e0": "content/videos/ai/art/act/max_smooth_m0e0.png",
+    "act/max_smooth_m0e1": "content/videos/ai/art/act/max_smooth_m0e1.png",
+    "act/max_smooth_m1e0": "content/videos/ai/art/act/max_smooth_m1e0.png",
+    "act/max_smooth_m1e1": "content/videos/ai/art/act/max_smooth_m1e1.png",
+    "act/max_smooth_m2e0": "content/videos/ai/art/act/max_smooth_m2e0.png",
+    "act/max_smooth_m2e1": "content/videos/ai/art/act/max_smooth_m2e1.png",
+    "act/max_triumph_b0": "content/videos/ai/art/act/max_triumph_b0.png",
+    "act/max_triumph_m0e0": "content/videos/ai/art/act/max_triumph_m0e0.png",
+    "act/max_triumph_m0e1": "content/videos/ai/art/act/max_triumph_m0e1.png",
+    "act/max_triumph_m1e0": "content/videos/ai/art/act/max_triumph_m1e0.png",
+    "act/max_triumph_m1e1": "content/videos/ai/art/act/max_triumph_m1e1.png",
+    "act/max_triumph_m2e0": "content/videos/ai/art/act/max_triumph_m2e0.png",
+    "act/max_triumph_m2e1": "content/videos/ai/art/act/max_triumph_m2e1.png",
+    "act/penny_look_b0": "content/videos/ai/art/act/penny_look_b0.png",
+    "act/penny_look_m0e0": "content/videos/ai/art/act/penny_look_m0e0.png",
+    "act/penny_look_m0e1": "content/videos/ai/art/act/penny_look_m0e1.png",
+    "act/penny_look_m1e0": "content/videos/ai/art/act/penny_look_m1e0.png",
+    "act/penny_look_m1e1": "content/videos/ai/art/act/penny_look_m1e1.png",
+    "act/penny_look_m2e0": "content/videos/ai/art/act/penny_look_m2e0.png",
+    "act/penny_look_m2e1": "content/videos/ai/art/act/penny_look_m2e1.png",
+    "act/penny_look_t0": "content/videos/ai/art/act/penny_look_t0.png",
+    "act/penny_look_t1": "content/videos/ai/art/act/penny_look_t1.png",
+    "act/penny_look_t2": "content/videos/ai/art/act/penny_look_t2.png",
+    "act/penny_stamp_b0": "content/videos/ai/art/act/penny_stamp_b0.png",
+    "act/penny_stamp_m0e0": "content/videos/ai/art/act/penny_stamp_m0e0.png",
+    "act/penny_stamp_m1e0": "content/videos/ai/art/act/penny_stamp_m1e0.png",
+    "act/penny_stamp_m2e0": "content/videos/ai/art/act/penny_stamp_m2e0.png",
+    "act/penny_stamp_t0": "content/videos/ai/art/act/penny_stamp_t0.png",
+    "act/penny_stamp_t1": "content/videos/ai/art/act/penny_stamp_t1.png",
+    "act/penny_stamp_t2": "content/videos/ai/art/act/penny_stamp_t2.png",
+    "act/penny_type_b0": "content/videos/ai/art/act/penny_type_b0.png",
+    "act/penny_type_b1": "content/videos/ai/art/act/penny_type_b1.png",
+    "act/penny_type_b2": "content/videos/ai/art/act/penny_type_b2.png",
+    "act/penny_type_m0e0": "content/videos/ai/art/act/penny_type_m0e0.png",
+    "act/penny_type_m1e0": "content/videos/ai/art/act/penny_type_m1e0.png",
+    "act/penny_type_m2e0": "content/videos/ai/art/act/penny_type_m2e0.png",
+    "act/penny_type_t0": "content/videos/ai/art/act/penny_type_t0.png",
+    "act/penny_type_t1": "content/videos/ai/art/act/penny_type_t1.png",
+    "act/penny_type_t2": "content/videos/ai/art/act/penny_type_t2.png"
+  },
+  "music": {
+    "file": "content/videos/ai/music_caper.ogg",
+    "gain_db": -9,
+    "duck": true
+  },
+  "sfxFiles": {
+    "sting": "content/videos/ai/sfx/sting.ogg",
+    "whoosh": "content/videos/ai/sfx/whoosh.ogg",
+    "tape": "content/videos/ai/sfx/tape.ogg",
+    "stamp": "content/videos/ai/sfx/stamp.ogg",
+    "radio": "content/videos/ai/sfx/radio.ogg",
+    "bell": "content/videos/ai/sfx/bell.ogg",
+    "cut": "content/videos/ai/sfx/cut.ogg",
+    "door": "content/videos/ai/sfx/door.ogg",
+    "coo": "content/videos/ai/sfx/coo.ogg",
+    "steps": "content/videos/ai/sfx/steps.ogg",
+    "rain": "content/videos/ai/sfx/rain.ogg",
+    "snip": "content/videos/ai/sfx/snip.ogg",
+    "flames": "content/videos/ai/sfx/flames.ogg"
+  },
+  "sfxGain": {
+    "sting": -11,
+    "whoosh": -17,
+    "tape": -9,
+    "stamp": -10,
+    "radio": -18,
+    "bell": -13,
+    "cut": -11,
+    "door": -17,
+    "coo": -13,
+    "steps": -20,
+    "rain": -18,
+    "snip": -12,
+    "flames": -14
+  },
+  "cast": {
+    "max": {
+      "name": "Max Tokens",
+      "voice": "ktrGUw7rURIQyMrQZqCu"
+    },
+    "fingers": {
+      "name": "Fingers",
+      "voice": "a1OczCXSqtrzJryFHE6V"
+    },
+    "penny": {
+      "name": "Penny Ledger",
+      "voice": "jVMsZEw3hfmEAe9OUUtS"
+    },
+    "duarte": {
+      "name": "Senhor Duarte",
+      "voice": "uKrIE6rRnTbWQegQc2T4"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "What an Agent Skill is"
+    },
+    {
+      "at": "0:39",
+      "title": "When a skill loads"
+    },
+    {
+      "at": "1:33",
+      "title": "Prompt caching"
+    },
+    {
+      "at": "2:22",
+      "title": "What breaks the cache"
+    }
+  ],
+  "youtube": {
+    "title": "Agent Skills and Prompt Caching Explained: SKILL.md, cache_control, Cheaper Calls",
+    "description": "Two ways to stop repeating yourself to an AI model: Agent Skills, folders of know-how it opens only when a job needs them, and prompt caching, which reuses the part of your prompt that never changes.\n\nToken's Eleven • AI engineering course, episode 4 of 5. A parody of Ocean's Eleven in which the mastermind is an AI model: Max forgets the whole job between calls, Fingers is your code and goes undercover as a waiter with only a folder to help, and Penny pays for every token. The snippets on screen come from our checked lesson cards; they follow the Claude Messages API. Not affiliated with or endorsed by the makers of Ocean's Eleven.\n\nChapters\n0:00 What an Agent Skill is\n0:39 When a skill loads\n1:33 Prompt caching\n2:22 What breaks the cache\n\nRead the lessons and take the quick checks for free at https://dunderquest.com/learn/ai/\n\nLike and subscribe for more Dunder Quest coding lessons! #AI #AgentSkills #LLM",
+    "tags": [
+      "agent skills",
+      "SKILL.md",
+      "claude skills",
+      "prompt caching",
+      "cache_control",
+      "llm cost",
+      "reduce llm cost",
+      "ai agents",
+      "context engineering",
+      "claude api",
+      "ai engineering",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "AI Engineering",
+      "Lessons"
+    ],
+    "video": ""
+  },
+  "snippets": {
+    "folder": {
+      "card": "skill-folder",
+      "lang": "Shell",
+      "title": "A skill is a folder",
+      "code": [
+        "$ tree pdf-processing",
+        "pdf-processing/",
+        "├── SKILL.md           # required: metadata + instructions",
+        "├── scripts/",
+        "│   └── extract.py     # code the agent can run",
+        "├── references/",
+        "│   └── FORMS.md       # read only when needed",
+        "└── assets/",
+        "    └── invoice-template.pdf"
+      ]
+    },
+    "skill": {
+      "card": "skill-md",
+      "lang": "Markdown",
+      "title": "SKILL.md",
+      "code": [
+        "---",
+        "name: pdf-processing",
+        "description: Extract text and tables from PDF files, fill PDF forms, and merge PDFs. Use when the user mentions PDFs, forms, or document extraction.",
+        "---",
+        "",
+        "# PDF processing",
+        "",
+        "1. To pull out text, run `scripts/extract.py <file.pdf>`.",
+        "2. Before filling a form, read [the forms guide](references/FORMS.md).",
+        "3. Never overwrite the user's file: save as `<name>-filled.pdf`."
+      ]
+    },
+    "names": {
+      "card": "skill-name-rules",
+      "lang": "TypeScript",
+      "title": "The name rules",
+      "code": [
+        "function validSkillName(name: string, folder: string): boolean {",
+        "  return (",
+        "    name.length >= 1 && name.length <= 64 &&",
+        "    /^[a-z0-9-]+$/.test(name) &&",
+        "    !name.startsWith(\"-\") && !name.endsWith(\"-\") &&",
+        "    !name.includes(\"--\") &&",
+        "    name === folder",
+        "  );",
+        "}",
+        "",
+        "validSkillName(\"pdf-processing\", \"pdf-processing\");  // true",
+        "validSkillName(\"PDF-Processing\", \"PDF-Processing\");  // false: uppercase",
+        "validSkillName(\"pdf--processing\", \"pdf--processing\"); // false: double hyphen"
+      ]
+    },
+    "cache": {
+      "card": "cache-control",
+      "lang": "JSON",
+      "title": "Mark where the stable part ends",
+      "code": [
+        "  \"system\": [",
+        "    {",
+        "      \"type\": \"text\",",
+        "      \"text\": \"You are the support agent for a bicycle shop. <long policies and product catalogue>\",",
+        "      \"cache_control\": { \"type\": \"ephemeral\" }",
+        "    }",
+        "  ],",
+        "  \"messages\": [",
+        "    { \"role\": \"user\", \"content\": \"Where is order 4471?\" }",
+        "  ]"
+      ]
+    },
+    "usage": {
+      "card": "cache-usage",
+      "lang": "JSON",
+      "title": "Did it work?",
+      "code": [
+        "{",
+        "  \"usage\": {",
+        "    \"input_tokens\": 52,",
+        "    \"cache_creation_input_tokens\": 0,",
+        "    \"cache_read_input_tokens\": 18240,",
+        "    \"output_tokens\": 311",
+        "  }",
+        "}"
+      ]
+    },
+    "break": {
+      "card": "silent-invalidators",
+      "lang": "TypeScript",
+      "title": "One changing byte",
+      "code": [
+        "// ✗ Misses the cache on every call: the prefix changes each time.",
+        "const system = `You are a support agent. The time is ${new Date().toISOString()}.`;",
+        "",
+        "// ✓ Keep the prefix frozen, and put changing facts after the breakpoint.",
+        "const stableSystem = \"You are a support agent.\";",
+        "const messages = [",
+        "  { role: \"user\", content: `The time is ${new Date().toISOString()}.\\n${question}` },",
+        "];"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "who": "penny",
+      "text": "Previously. The bell leaves by the kitchen door. So one of us must become a waiter.",
+      "chapter": "What an Agent Skill is",
+      "do": [
+        {
+          "at": 0,
+          "art": "street",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 190,
+              "cues": [
+                {
+                  "at": "kitchen",
+                  "x": 330
+                }
+              ]
+            }
+          ],
+          "heading": "Token's Eleven",
+          "detail": "Episode 4: The Playbook",
+          "sfx": "sting"
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "I nominate the one who can leave the van.",
+      "hold": 0.5,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130,
+              "cues": [
+                {
+                  "at": "leave",
+                  "pose": "fingers_shrug"
+                }
+              ]
+            },
+            {
+              "who": "max_smooth",
+              "x": 264,
+              "cues": [
+                {
+                  "at": "one",
+                  "pose": "max_point"
+                }
+              ]
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "sfx": "door"
+        }
+      ]
+    },
+    {
+      "who": "duarte",
+      "text": "So. The new waiter. Tonight you fold napkins, you pour wine, and you set fire to the pudding.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_waiter",
+              "x": 170
+            },
+            {
+              "who": "duarte_book",
+              "x": 330,
+              "cues": [
+                {
+                  "at": "fold",
+                  "pose": "duarte_refuse"
+                },
+                {
+                  "at": "pour",
+                  "pose": "duarte_book"
+                },
+                {
+                  "at": "fire",
+                  "pose": "duarte_bow"
+                }
+              ]
+            }
+          ],
+          "heading": "Undercover",
+          "detail": "First night on the job.",
+          "sfx": "whoosh",
+          "slam": 1.1
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Set fire to the what?",
+      "hold": 0.4,
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_waiter",
+              "x": 170
+            },
+            {
+              "who": "duarte_book",
+              "x": 330
+            }
+          ],
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "Do not panic, Fingers. I have a folder for that.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "max_smooth",
+              "x": 250,
+              "cues": [
+                {
+                  "at": "folder",
+                  "pose": "max_read"
+                }
+              ]
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "sfx": "radio",
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "That's an Agent Skill. It's know-how in a folder. Only one file is required: SKILL.md. The rest is optional. Scripts to run, references to read, templates to copy.",
+      "say": "That's an Agent Skill. It's know-how, in a folder. Only one file is required: skill dot M D. The rest is optional. Scripts to run, references to read, templates to copy.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "split",
+          "snippet": "folder",
+          "chars": [
+            {
+              "who": "fingers_folder"
+            }
+          ],
+          "heading": "Know-how in a folder",
+          "detail": "Instructions, and whatever they need.",
+          "focus": [
+            2
+          ],
+          "sfx": "whoosh"
+        },
+        {
+          "at": "@required",
+          "art": "kitchen",
+          "kind": "split",
+          "snippet": "folder",
+          "chars": [
+            {
+              "who": "fingers_folder"
+            }
+          ],
+          "heading": "Only one is required",
+          "detail": "SKILL.md holds the instructions.",
+          "focus": [
+            3
+          ]
+        },
+        {
+          "at": "@Scripts",
+          "art": "kitchen",
+          "kind": "split",
+          "snippet": "folder",
+          "chars": [
+            {
+              "who": "fingers_folder"
+            }
+          ],
+          "heading": "The rest is optional",
+          "detail": "Scripts, references, templates.",
+          "focus": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "I have folders for napkins, for wine, for puddings, and for looking mysterious near a curtain.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "max_read",
+              "x": 250,
+              "cues": [
+                {
+                  "at": "puddings",
+                  "pose": "max_explain"
+                },
+                {
+                  "at": "mysterious",
+                  "pose": "max_smooth"
+                }
+              ]
+            },
+            {
+              "who": "penny_type",
+              "x": 400
+            }
+          ],
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "Forty folders. I am not paying him to read forty folders.",
+      "chapter": "When a skill loads",
+      "hold": 0.2,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_read",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400,
+              "cues": [
+                {
+                  "at": "not",
+                  "pose": "penny_stamp"
+                },
+                {
+                  "at": "read",
+                  "pose": "penny_look"
+                }
+              ]
+            }
+          ],
+          "heading": "Forty folders",
+          "detail": "Who reads all this?",
+          "sfx": "tape",
+          "slam": 1.0
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "He doesn't read them. To start with, he sees only the labels. A name, and a description. When a job matches, he opens that one folder. And the extra files stay shut until a step needs them.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "split",
+          "snippet": "skill",
+          "chars": [
+            {
+              "who": "fingers_folder"
+            }
+          ],
+          "heading": "Labels first",
+          "detail": "About 100 tokens for each skill.",
+          "focus": [
+            2,
+            3
+          ],
+          "sfx": "whoosh"
+        },
+        {
+          "at": "@matches",
+          "art": "kitchen",
+          "kind": "split",
+          "snippet": "skill",
+          "chars": [
+            {
+              "who": "fingers_folder"
+            }
+          ],
+          "heading": "Then the instructions",
+          "detail": "Only when the job matches.",
+          "focus": [
+            6,
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "at": "@extra",
+          "art": "kitchen",
+          "kind": "split",
+          "snippet": "skill",
+          "chars": [
+            {
+              "who": "fingers_folder"
+            }
+          ],
+          "heading": "Then the extras",
+          "detail": "Only when a step needs them.",
+          "focus": [
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "who": "duarte",
+      "text": "Table four. The pudding. Now.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_waiter",
+              "x": 170
+            },
+            {
+              "who": "duarte_refuse",
+              "x": 330
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Max! It's on fire! Which folder?",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_flambe",
+              "x": 190
+            },
+            {
+              "who": "duarte_book",
+              "x": 350
+            }
+          ],
+          "sfx": "flames",
+          "shake": true
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "Let me see. There is one here labelled, stuff.",
+      "hold": 0.6,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "max_read",
+              "x": 250,
+              "cues": [
+                {
+                  "at": "stuff",
+                  "pose": "max_baffled"
+                }
+              ]
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "sfx": "radio",
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Stuff is not a description! Say what it does, and when to use it. In the words people really use. Like, help, my pudding is on fire.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_flambe",
+              "x": 190
+            },
+            {
+              "who": "duarte_book",
+              "x": 350
+            }
+          ],
+          "zoom": 0
+        },
+        {
+          "at": "@Say",
+          "art": "kitchen",
+          "kind": "split",
+          "snippet": "skill",
+          "chars": [
+            {
+              "who": "fingers_flambe"
+            }
+          ],
+          "heading": "A label that works",
+          "detail": "What it does, and when to use it.",
+          "focus": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "Ah! Here. Hold the pan away from your face. Now put the lid on.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "max_read",
+              "x": 250,
+              "cues": [
+                {
+                  "at": "face",
+                  "pose": "max_explain"
+                },
+                {
+                  "at": "lid",
+                  "pose": "max_read"
+                }
+              ]
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "duarte",
+      "text": "Magnificent. Now do table five.",
+      "hold": 0.4,
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_waiter",
+              "x": 170
+            },
+            {
+              "who": "duarte_bow",
+              "x": 330
+            }
+          ],
+          "sfx": "bell",
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "Even the names have rules. Lowercase letters, digits and single hyphens. And the name must match the folder. I enforce this.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "names",
+          "chars": [
+            {
+              "who": "penny_type",
+              "cues": [
+                {
+                  "at": "single",
+                  "pose": "penny_look"
+                }
+              ]
+            }
+          ],
+          "heading": "Names have rules",
+          "detail": "From the Agent Skills specification.",
+          "focus": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "sfx": "tape"
+        },
+        {
+          "at": "@match",
+          "art": "van",
+          "kind": "split",
+          "snippet": "names",
+          "chars": [
+            {
+              "who": "penny_look",
+              "cues": [
+                {
+                  "at": "I",
+                  "pose": "penny_stamp"
+                },
+                {
+                  "at": "this",
+                  "pose": "penny_type",
+                  "type": false
+                }
+              ]
+            }
+          ],
+          "heading": "Names have rules",
+          "detail": "The name must match its folder.",
+          "focus": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Max, table six wants the wine list.",
+      "chapter": "Prompt caching",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_waiter",
+              "x": 170
+            }
+          ],
+          "heading": "The same briefing",
+          "detail": "Again. And again.",
+          "sfx": "radio",
+          "slam": 1.0
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "Who is this? What is wine? Why am I holding a folder?",
+      "hold": 0.4,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "max_read",
+              "x": 250,
+              "cues": [
+                {
+                  "at": "What",
+                  "pose": "max_baffled"
+                }
+              ]
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "He forgets, so every single call starts with the whole briefing. Who he is, the tools, the plan, the labels. And then one new line at the end.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "panels",
+          "panels": [
+            {
+              "who": "max_smooth",
+              "name": "The briefing",
+              "note": "the same every call"
+            },
+            {
+              "who": "max_baffled",
+              "name": "The question",
+              "note": "one new line"
+            }
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "Eighteen thousand tokens. The same ones. Every call. I hear them in my sleep.",
+      "hold": 0.3,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "max_baffled",
+              "x": 264
+            },
+            {
+              "who": "penny_type",
+              "x": 400,
+              "cues": [
+                {
+                  "at": "hear",
+                  "pose": "penny_look"
+                }
+              ]
+            }
+          ],
+          "sfx": "tape",
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "So I put a marker where the part that never changes ends. The API saves everything up to there, and the next call picks up from it. It lasts five minutes, and every use starts the clock again.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "split",
+          "snippet": "cache",
+          "chars": [
+            {
+              "who": "fingers_folder"
+            }
+          ],
+          "heading": "Mark the stable part",
+          "detail": "Everything up to here is saved.",
+          "focus": [
+            5
+          ],
+          "sfx": "whoosh"
+        },
+        {
+          "at": "@lasts",
+          "art": "kitchen",
+          "kind": "split",
+          "snippet": "cache",
+          "chars": [
+            {
+              "who": "fingers_folder"
+            }
+          ],
+          "heading": "Mark the stable part",
+          "detail": "5 minutes by default, reset by each read.",
+          "focus": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "Eighteen thousand, two hundred and forty tokens, read from the cache. On most models, that's a tenth of the price. Saving them cost a little extra. Use them twice, and it's paid for.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "usage",
+          "chars": [
+            {
+              "who": "penny_type",
+              "cues": [
+                {
+                  "at": "tenth",
+                  "pose": "penny_look"
+                }
+              ]
+            }
+          ],
+          "heading": "Read from the cache",
+          "detail": "0.1× the input price on most models.",
+          "focus": [
+            5
+          ],
+          "sfx": "tape"
+        },
+        {
+          "at": "@Saving",
+          "art": "van",
+          "kind": "split",
+          "snippet": "usage",
+          "chars": [
+            {
+              "who": "penny_look",
+              "cues": [
+                {
+                  "at": "twice",
+                  "pose": "penny_type"
+                }
+              ]
+            }
+          ],
+          "heading": "Writing costs extra",
+          "detail": "1.25× once, for the 5-minute cache.",
+          "focus": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "I feel something. I think it is joy.",
+      "hold": 0.7,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_smooth",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "zoom": 2
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "Cache reads: zero. Who touched it?",
+      "chapter": "What breaks the cache",
+      "hold": 0.2,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_smooth",
+              "x": 264
+            },
+            {
+              "who": "penny_type",
+              "x": 400,
+              "cues": [
+                {
+                  "at": "zero",
+                  "pose": "penny_stamp"
+                },
+                {
+                  "at": "Who",
+                  "pose": "penny_look"
+                }
+              ]
+            }
+          ],
+          "heading": "Cache reads: 0",
+          "detail": "Somebody changed something.",
+          "sfx": "stamp",
+          "slam": 1.0
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "I put the time at the top of my briefing. A gentleman always knows the time.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_smooth",
+              "x": 264,
+              "cues": [
+                {
+                  "at": "top",
+                  "pose": "max_explain"
+                },
+                {
+                  "at": "gentleman",
+                  "pose": "max_smooth"
+                }
+              ]
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "The match has to be exact, starting from the first word. Change one thing at the top, and everything after it is new again. So keep the top frozen, and put whatever changes at the end.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "break",
+          "chars": [
+            {
+              "who": "fingers_folder"
+            }
+          ],
+          "heading": "It never matches",
+          "detail": "The time is different on every call.",
+          "focus": [
+            2
+          ],
+          "sfx": "whoosh"
+        },
+        {
+          "at": "@keep",
+          "art": "van",
+          "kind": "split",
+          "snippet": "break",
+          "chars": [
+            {
+              "who": "fingers_folder"
+            }
+          ],
+          "heading": "Freeze the top",
+          "detail": "Changing facts go after the marker.",
+          "focus": [
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Tools count too. They come first of all. Add one halfway through, or shuffle the list, and you're back to zero.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "diagram",
+          "heading": "The order matters",
+          "detail": "A change breaks everything after it.",
+          "columns": [
+            [
+              "first",
+              "Tools",
+              "keep the list fixed"
+            ],
+            [
+              "then",
+              "System",
+              "keep it frozen"
+            ],
+            [
+              "last",
+              "Messages",
+              "what changes goes here"
+            ]
+          ],
+          "sfx": "stamp"
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "And if I only change it a little?",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_smooth",
+              "x": 264,
+              "cues": [
+                {
+                  "at": "little",
+                  "pose": "max_explain"
+                }
+              ]
+            },
+            {
+              "who": "penny_type",
+              "x": 400,
+              "cues": [
+                {
+                  "at": "little",
+                  "pose": "penny_look"
+                }
+              ]
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "Declined.",
+      "hold": 0.4,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_baffled",
+              "x": 264
+            },
+            {
+              "who": "penny_stamp",
+              "x": 400,
+              "cues": [
+                {
+                  "at": 0.25,
+                  "pose": "penny_type",
+                  "type": false
+                },
+                {
+                  "at": 0.7,
+                  "pose": "penny_look"
+                }
+              ]
+            }
+          ],
+          "sfx": "stamp",
+          "zoom": 2,
+          "shake": true,
+          "sfxAt": 0.25
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "So. Put know-how in folders, with good labels. Keep the start of the prompt the same. And check the usage to see if it worked.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "panels",
+          "panels": [
+            {
+              "who": "fingers_folder",
+              "name": "Skills",
+              "note": "loaded when needed"
+            },
+            {
+              "who": "max_read",
+              "name": "Same start",
+              "note": "so it's cached",
+              "art": "van"
+            },
+            {
+              "who": "penny_look",
+              "name": "Check usage",
+              "note": "cache_read_input_tokens",
+              "art": "van"
+            }
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "duarte",
+      "text": "You have a gift. From today, you are head waiter.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_waiter",
+              "x": 170
+            },
+            {
+              "who": "duarte_bow",
+              "x": 330,
+              "cues": [
+                {
+                  "at": "head",
+                  "pose": "duarte_book"
+                }
+              ]
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Max, we need to do this soon. They've given me a pension.",
+      "hold": 0.5,
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_waiter",
+              "x": 170
+            },
+            {
+              "who": "duarte_bow",
+              "x": 330
+            }
+          ],
+          "sfx": "radio"
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Next time: the big night, a rehearsal, and a very suspicious note. The lessons are at dunderquest dot com slash learn slash A I.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "outro",
+          "chars": [
+            {
+              "who": "fingers_waiter",
+              "x": 88
+            },
+            {
+              "who": "max_smooth",
+              "x": 448
+            }
+          ],
+          "heading": "The Inside Note",
+          "detail": "Evals, prompt injection and approvals.",
+          "sfx": "sting"
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "Congratulations! You must be the new waiter."
+    }
+  ]
+}
