@@ -1,0 +1,307 @@
+{
+  "title": "Python all() and an empty list: does this AI's code work?",
+  "game": "dunder-quest",
+  "level": "intermediate",
+  "url": "dunderquest.com/daily",
+  "youtube": {
+    "title": "Does this AI's code work? Python all() on an empty list #python",
+    "description": "An AI wrote all(checks) to decide whether something is ready. Can you spot the example it gets wrong before the timer runs out? all() looks for an item that counts as false. An empty list has none, so all([]) is True, even though nothing was checked. Ask for at least one check as well.\n\nThe bug:\nreturn all(checks)\n\nThe fix:\nreturn bool(checks) and all(checks)\n\nThere's a new AI code review to solve every day, free with no sign-up: https://dunderquest.com/daily/\n\nLike and subscribe for more one-minute coding lessons.",
+    "tags": [
+      "python all()",
+      "python all empty list",
+      "all([]) is True",
+      "python any vs all",
+      "python empty list false",
+      "ai generated code bugs",
+      "code review",
+      "spot the bug",
+      "learn python",
+      "python tips",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Dunder Quest"
+    ],
+    "video": "",
+    "published": ""
+  },
+  "lesson": [
+    {
+      "label": "The bug: no checks counts as ready",
+      "code": [
+        "def ready(checks):",
+        "    return all(checks)",
+        "",
+        "ready([])  # True"
+      ]
+    },
+    {
+      "label": "The fix: at least one check, and all of them pass",
+      "code": [
+        "def ready(checks):",
+        "    return bool(checks) and all(checks)",
+        "",
+        "ready([])  # False"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.1,
+  "tagline": "A new AI code review\nto solve every day.",
+  "background": "games/dunder-quest/assets/backgrounds/gorge_far.png",
+  "midground": "games/dunder-quest/assets/backgrounds/gorge_mid.png",
+  "endBackground": "games/dunder-quest/assets/backgrounds/title_art.png",
+  "music": {
+    "file": "games/dunder-quest/assets/audio/music_gorge.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/dunder-quest/assets/audio",
+  "sfxFiles": {
+    "tick": "games/dunder-quest/assets/audio/bump.wav",
+    "right": "games/dunder-quest/assets/audio/pickup.wav",
+    "stamp": "games/dunder-quest/assets/audio/stomp.wav",
+    "buzz": "games/dunder-quest/assets/audio/break.wav",
+    "win": "games/dunder-quest/assets/audio/goal.wav",
+    "jump": "games/dunder-quest/assets/audio/jump.wav",
+    "sting": "games/dunder-quest/assets/audio/coconut.wav"
+  },
+  "sfxGain": {
+    "tick": -9,
+    "right": -12,
+    "stamp": -10,
+    "buzz": -9,
+    "jump": -12
+  },
+  "hook": {
+    "small": "DAILY CODE REVIEW",
+    "big": [
+      "DOES THIS",
+      "AI'S CODE WORK?"
+    ]
+  },
+  "review": "checks",
+  "task": "Ready means there's at least one check, and every check passed.",
+  "programs": {
+    "bug": [
+      "def ready(checks):",
+      "    return all(checks)"
+    ],
+    "fix": [
+      "def ready(checks):",
+      "    return bool(checks) and all(checks)"
+    ]
+  },
+  "examples": [
+    {
+      "call": "ready([])",
+      "want": "False",
+      "bug": "True",
+      "fix": "False"
+    },
+    {
+      "call": "ready([True])",
+      "want": "True",
+      "bug": "True",
+      "fix": "True"
+    },
+    {
+      "call": "ready([True, False])",
+      "want": "False",
+      "bug": "False",
+      "fix": "False"
+    }
+  ],
+  "endCard": {
+    "eyebrow": "FREE · NO SIGN-UP",
+    "name": [
+      "DUNDER",
+      "QUEST"
+    ],
+    "sub": "Three quick questions a day, plus games, quizzes and lessons"
+  },
+  "cast": {
+    "squire": {
+      "name": "The Squire",
+      "sprite": "games/dunder-quest/assets/sprites/squire.png",
+      "voice": "will"
+    },
+    "tom": {
+      "name": "Tom the Enchanter",
+      "sprite": "games/dunder-quest/assets/sprites/foe_3.png",
+      "voice": "callum"
+    }
+  },
+  "beats": [
+    {
+      "who": "squire",
+      "text": "An AI checks if the bridge is ready. Does its code work?",
+      "say": "An AI checks if the bridge is ready. [suspiciously] Does its code work?"
+    },
+    {
+      "who": "tom",
+      "text": "You need at least one check. And every check must pass!",
+      "say": "[grandly] You need at least one check. And EVERY check must pass!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "task"
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Which example does it get wrong? Or is it fine? Three seconds!",
+      "say": "[excited] Which example does it get wrong? Or is it fine? Three seconds!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "ask"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "count",
+          "n": 3,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+1.1",
+          "kind": "count",
+          "n": 2,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+2.1",
+          "kind": "count",
+          "n": 1,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+3.1",
+          "kind": "count",
+          "n": 0
+        }
+      ],
+      "hold": 3.2
+    },
+    {
+      "who": "squire",
+      "text": "It says ready. After you!",
+      "say": "[cheerfully] It says ready. After you!",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "result",
+          "row": 1,
+          "sfx": "right"
+        },
+        {
+          "at": 0.8,
+          "kind": "result",
+          "row": 2,
+          "sfx": "right"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "It's A! There were no checks, and it said true!",
+      "say": "[alarmed] It's A! There were NO checks, and it said true!",
+      "do": [
+        {
+          "at": 0.15,
+          "kind": "result",
+          "row": 0
+        },
+        {
+          "at": 0.2,
+          "stamp": "A IS WRONG",
+          "ok": true,
+          "check": "onlyAWrong",
+          "tone": "bad",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "tom",
+      "text": "Python's all() looks for a failure. An empty list has none, so it says true.",
+      "say": "Python's \"all\" looks for a failure. An empty list has none... so it says true.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "mark"
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "squire",
+      "text": "So the bridge is safe because nobody looked?",
+      "say": "[incredulous] So the bridge is safe... because nobody LOOKED?",
+      "do": [
+        {
+          "at": "end-0.6",
+          "kind": "jump",
+          "who": "squire",
+          "dur": 0.6,
+          "sfx": "jump"
+        }
+      ],
+      "hold": 0.35
+    },
+    {
+      "who": "tom",
+      "text": "Ask for a check first. bool() of an empty list is false.",
+      "say": "[wisely] Ask for a check first. \"Bool\" of an empty list is false.",
+      "do": [
+        {
+          "at": 0.4,
+          "kind": "fix",
+          "sfx": "tick"
+        },
+        {
+          "at": "end-0.5",
+          "kind": "result",
+          "row": 0,
+          "sfx": "right"
+        },
+        {
+          "at": "end-0.2",
+          "kind": "result",
+          "row": 1,
+          "sfx": "right"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "result",
+          "row": 2,
+          "sfx": "right"
+        },
+        {
+          "at": "end+0.35",
+          "stamp": "ALL THREE RIGHT",
+          "ok": true,
+          "check": "allRight",
+          "tone": "good",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.7
+    },
+    {
+      "who": "squire",
+      "text": "There's a new one every day at dunderquest.com/daily. Like and subscribe for more!",
+      "say": "[cheerfully] There's a new one every day at dunderquest dot com, slash daily. Like and subscribe for more!",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}
