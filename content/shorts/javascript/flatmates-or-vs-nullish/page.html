@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short: || vs ?? in JavaScript</title>
+<style>
+  @font-face { font-family: "Franklin"; src: url("../../../../games/curb/assets/fonts/LibreFranklin.ttf"); font-weight: 100 900; }
+  :root { --yellow: #ffd95e; --red: #e0453c; --green: #5ad469; --blue: #75a8fa; --paper: #f7f3e8;
+          --mono: "DejaVu Sans Mono", "Liberation Mono", monospace; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0c0c10; }
+  body { position: relative; font-family: "Franklin", sans-serif; color: var(--paper); }
+  .amb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #wash { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,8,14,.94) 0%, rgba(8,8,14,.9) 17%, rgba(10,10,18,.3) 26%, rgba(10,10,18,.3) 82%, rgba(6,6,10,.55) 100%); }
+
+  #hook { position: absolute; left: 0; right: 0; top: 0; text-align: center; font-weight: 900; }
+  #hook .small { position: absolute; left: 0; right: 0; top: 34px; font-size: 34px; letter-spacing: 6px; font-weight: 800; }
+  #hook .big { position: absolute; left: 0; right: 0; top: 88px; font-size: 112px; line-height: 112px; letter-spacing: -2px; color: var(--yellow); text-shadow: 0 6px 0 #000; }
+
+  #strip { position: absolute; left: 32px; top: 340px; width: 1016px; height: 540px; overflow: hidden; border: 4px solid #000; box-shadow: 0 12px 28px rgba(0,0,0,.65); }
+  #bg { position: absolute; left: -150px; top: -30px; height: 600px; image-rendering: pixelated; }
+  .actor { position: absolute; width: 192px; height: 288px; background-size: 1152px 288px; image-rendering: pixelated; }
+  #scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 190px; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.8) 50%, rgba(0,0,0,.94)); }
+  #subs { position: absolute; left: 20px; right: 110px; bottom: 14px; text-align: center; }
+  #who { display: inline-block; margin-bottom: 6px; padding: 2px 14px; font-weight: 900; font-size: 20px; letter-spacing: 2px; border-radius: 4px; border: 2px solid #000; color: #000; }
+  #words { font-weight: 900; font-size: 47px; line-height: 53px; -webkit-text-stroke: 8px #000; paint-order: stroke fill; }
+  #words .now { color: var(--yellow); } #words .later { visibility: hidden; }
+  #count { position: absolute; left: 50%; top: 22px; width: 220px; height: 220px; margin-left: -110px; border-radius: 50%; border: 12px solid var(--yellow); background: rgba(0,0,0,.85);
+           text-align: center; font-weight: 900; font-size: 150px; line-height: 190px; color: #fff; opacity: 0; }
+  #stamp { position: absolute; left: 508px; top: 64px; padding: 4px 28px 8px; font-weight: 900; font-size: 66px; white-space: nowrap; border: 8px solid #000; opacity: 0; }
+  #stamp.bad { background: var(--red); color: #fff; } #stamp.good { background: var(--green); color: #08240e; }
+
+  .panel { position: absolute; left: 32px; width: 908px; border: 4px solid #000; box-shadow: 0 12px 24px rgba(0,0,0,.6); background: #14161f; overflow: hidden; }
+  .head { height: 46px; line-height: 46px; padding: 0 20px; font-weight: 800; font-size: 25px; letter-spacing: 2px; background: #262b3d; color: var(--yellow); }
+  #task { top: 896px; height: 160px; } #task p { padding: 12px 20px; font-weight: 700; font-size: 35px; line-height: 43px; }
+  #task.lit { border-color: var(--yellow); }
+  #code { top: 1070px; height: 232px; }
+  .ln { height: 56px; padding-left: 24px; font: 700 44px/56px var(--mono); white-space: pre; }
+  #lines { padding-top: 4px; }
+  .kw { color: #ff9b7a; } .num { color: #ffd166; }
+  .op { border-radius: 8px; padding: 0 2px; margin: 0 -2px; }
+  .op.bad { background: var(--red); color: #fff; } .op.good { background: var(--green); color: #08240e; }
+  #ex { top: 1316px; height: 334px; }
+  .row { position: relative; height: 70px; line-height: 70px; border-top: 2px solid #2c3247; white-space: nowrap; }
+  .row b { position: absolute; left: 16px; top: 11px; width: 48px; height: 48px; line-height: 46px; border-radius: 9px; text-align: center; font-size: 30px; background: var(--yellow); color: #000; }
+  .row .call { position: absolute; left: 82px; font: 700 31px/70px var(--mono); }
+  .row .want { position: absolute; left: 456px; font-weight: 600; font-size: 29px; color: #c3cae0; }
+  .row .want i, .row .got i { font: 700 34px var(--mono); color: #fff; }
+  .row .got { position: absolute; left: 726px; font-weight: 800; font-size: 32px; }
+  .row.right { background: rgba(90,212,105,.2); } .row.right .got { color: var(--green); }
+  .row.wrong { background: rgba(224,69,60,.5); } .row.wrong .got { color: #fff; }
+
+  #foot { position: absolute; left: 32px; width: 908px; top: 1690px; text-align: center; font-weight: 900; font-size: 28px; letter-spacing: 4px; color: var(--yellow); opacity: .85; }
+
+  #end { position: absolute; inset: 0; text-align: center; opacity: 0; background: #08070a; }
+  #end .vig { position: absolute; inset: 0; background: rgba(6,6,12,.66); }
+  #end > div { position: absolute; left: 60px; right: 60px; }
+  #end .eyebrow { top: 230px; font-weight: 900; font-size: 32px; letter-spacing: 5px; color: var(--yellow); }
+  #end .name { top: 300px; font-weight: 900; font-size: 168px; line-height: 156px; letter-spacing: -2px; color: var(--yellow); text-shadow: 0 10px 0 #000; }
+  #end .tag { top: 660px; font-weight: 800; font-size: 60px; line-height: 72px; white-space: pre-line; }
+  #end .url { top: 860px; } #end .url span { display: inline-block; padding: 16px 38px 20px; border-radius: 10px; background: var(--yellow); color: #000; font-weight: 900; font-size: 68px; box-shadow: 0 10px 0 rgba(0,0,0,.6); }
+  #end .sub { top: 1024px; font-weight: 600; font-size: 33px; line-height: 44px; }
+  #end .cta { top: 1140px; display: flex; justify-content: center; gap: 28px; }
+  .btn { display: flex; align-items: center; gap: 14px; padding: 20px 36px; border: 4px solid #000; border-radius: 14px; font-weight: 900; font-size: 44px; box-shadow: 0 8px 0 rgba(0,0,0,.6); }
+  .btn svg { width: 44px; height: 44px; }
+  #end .actor { left: auto; right: auto; top: 1310px; }
+</style>
+</head>
+<body>
+  <img class="amb" src="art/amb_flat.jpg" alt=""><div id="wash"></div>
+  <div id="hook"><div class="small"></div><div class="big"></div></div>
+  <div id="strip">
+    <img id="bg" alt="">
+    <div id="clive" class="actor"></div><div id="jazz" class="actor"></div>
+    <div id="scrim"></div>
+    <div id="count"></div><div id="stamp"></div>
+    <div id="subs"><div id="who"></div><div id="words"></div></div>
+  </div>
+  <div id="task" class="panel"><div class="head">WHAT IT SHOULD DO</div><p></p></div>
+  <div id="code" class="panel"><div class="head"></div><div id="lines"></div></div>
+  <div id="ex" class="panel"><div class="head">WHICH EXAMPLE IS WRONG?</div><div id="rows"></div></div>
+  <div id="foot">DUNDERQUEST.COM/DAILY</div>
+  <div id="end">
+    <img class="amb" src="art/amb_door.jpg" alt=""><div class="vig" style="left:0;right:0"></div>
+    <div class="eyebrow"></div><div class="name"></div><div class="tag"></div>
+    <div class="url"><span></span></div><div class="sub"></div>
+    <div class="cta">
+      <span class="btn" style="background:#fff;color:#000"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h4V9H2v11zm20-10c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L13.17 1 7.59 6.59C7.22 6.95 7 7.45 7 8v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-1z"/></svg>LIKE</span>
+      <span class="btn" style="background:#e62117;color:#fff"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>SUBSCRIBE</span>
+    </div>
+    <div id="end-clive" class="actor"></div><div id="end-jazz" class="actor"></div>
+  </div>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LOOP = 0.4;
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const TINT = { clive: "#75a8fa", jazz: "#ff8278" };
+let TL, SHORT;
+
+function setup(tl) {
+  TL = tl; SHORT = tl.short;
+  const q = (sel, text) => { document.querySelector(sel).textContent = text; };
+  q("#hook .small", SHORT.hook.small);
+  document.querySelector("#hook .big").innerHTML = SHORT.hook.big.map(esc).join("<br>");
+  q("#task p", SHORT.task);
+  $("bg").src = tl.background;
+  for (const who of ["clive", "jazz"]) for (const el of [$(who), $("end-" + who)]) el.style.backgroundImage = `url("${tl.cast[who].sprite}")`;
+  q("#end .eyebrow", SHORT.endCard.eyebrow);
+  document.querySelector("#end .name").innerHTML = SHORT.endCard.name.map(esc).join("<br>");
+  q("#end .tag", tl.tagline); q("#end .url span", tl.url); q("#end .sub", SHORT.endCard.sub);
+  $("end-clive").style.left = "330px"; $("end-jazz").style.left = "560px";
+  $("end-jazz").style.transform = "scaleX(-1)";
+  return Promise.all([document.fonts.load('900 40px "Franklin"'), ...[...document.images].map((i) => i.decode())]);
+}
+
+const colour = (line, mark) => esc(line)
+  .replace(/\b(function|return)\b/g, "§k$1§").replace(/\b(\d+)\b/g, "§n$1§").replace(/(\|\||\?\?)/, "§o$1§")
+  .replace(/§k(.*?)§/g, '<span class="kw">$1</span>').replace(/§n(.*?)§/g, '<span class="num">$1</span>')
+  .replace(/§o(.*?)§/g, `<span class="op ${mark}">$1</span>`);
+
+/** What the code on screen really returns for each example, run by this browser. */
+function run(name) {
+  const f = new Function(`${SHORT.programs[name].join("\n")}\nreturn [${SHORT.examples.map((e) => e.call).join(", ")}];`);
+  return f();
+}
+
+function render(t) {
+  const looping = t > TL.T - LOOP;
+  const at = looping ? 0 : t;
+  let program = "bug", mark = "", count = null, stamp = null, task = null, asked = false;
+  let shown = {}, jump = null;
+  for (const a of TL.actions) {
+    if (a.t > at) break;
+    if (a.kind === "task") task = a.t;
+    if (a.kind === "ask") asked = true;
+    if (a.kind === "count") count = a;
+    if (a.kind === "result") shown[a.row] = a.t;
+    if (a.kind === "mark") mark = "bad";
+    if (a.kind === "fix") { program = "fix"; mark = "good"; shown = {}; }
+    if (a.kind === "jump" && at - a.t < a.dur) jump = a;
+    if (a.kind === "stamp" && at - a.t < 1.5) stamp = a;
+  }
+
+  // The panels.
+  document.querySelector("#code .head").textContent = program === "bug" ? "WHAT THE AI WROTE" : "THE FIX";
+  $("lines").innerHTML = SHORT.programs[program].map((l) => `<div class="ln">${colour(l, mark)}</div>`).join("");
+  $("task").classList.toggle("lit", task !== null && at - task < 3.4);
+  document.querySelector("#ex .head").textContent = program === "fix" ? "EVERY EXAMPLE, RUN AGAIN" : "WHICH EXAMPLE IS WRONG?";
+  const got = run(program);
+  $("rows").innerHTML = SHORT.examples.map((e, i) => {
+    const on = shown[i] !== undefined;
+    const right = got[i] === e.want;
+    return `<div class="row ${on ? (right ? "right" : "wrong") : ""}"><b>${"ABC"[i]}</b><span class="call">${esc(e.call)}</span>`
+      + `<span class="want">should return <i>${e.want}</i></span><span class="got">${on ? `got <i>${got[i]}</i> ${right ? "✓" : "✗"}` : ""}</span></div>`;
+  }).join("") + `<div class="row"><b>D</b><span class="want" style="left:82px;color:#fff">None. It gets all three right.</span></div>`;
+
+  // The flat.
+  let beat = TL.beats[0];
+  for (const b of TL.beats) if (b.start <= at) beat = b;
+  const talking = at >= beat.start && at < beat.end;
+  for (const [who, x] of [["clive", 200], ["jazz", 610]]) {
+    const el = $(who);
+    const mine = talking && beat.who === who;
+    const hop = jump && jump.who === who ? Math.sin(Math.PI * (at - jump.t) / jump.dur) * 60 : mine ? Math.abs(Math.sin(at * 11)) * 7 : 0;
+    const frame = hop > 20 ? 3 : mine && Math.floor(at * 2.5) % 2 ? 5 : 0;
+    el.style.left = x + "px"; el.style.top = 122 - hop + "px";
+    el.style.backgroundPosition = `${-frame * 192}px 0`;
+    el.style.transform = who === "jazz" ? "scaleX(-1)" : "";
+  }
+
+  const ticking = count && count.n > 0;
+  $("count").style.opacity = ticking ? 1 : 0;
+  if (ticking) {
+    $("count").textContent = count.n;
+    $("count").style.transform = `scale(${1.35 - 0.35 * ease((at - count.t) / 0.2)})`;
+  }
+  const st = $("stamp");
+  st.style.opacity = stamp ? 1 - clamp((at - stamp.t - 1.25) / 0.25) : 0;
+  if (stamp) {
+    st.textContent = stamp.text; st.className = stamp.tone;
+    st.style.transform = `translate(-50%, -50%) rotate(-2deg) scale(${1.8 - 0.8 * clamp((at - stamp.t) / 0.1)})`;
+  }
+
+  // The captions.
+  let sentence = beat.sentences[0];
+  for (const x of beat.sentences) if (x.start <= at) sentence = x;
+  const said = sentence.words.filter((w) => w.start <= at).length;
+  $("who").textContent = SHORT.cast[beat.who].name.toUpperCase();
+  $("who").style.background = TINT[beat.who];
+  $("words").innerHTML = sentence.words.map((w, i) =>
+    `<span class="${i >= said ? "later" : i === said - 1 && at < sentence.end ? "now" : ""}">${esc(w.text)}</span>`).join(" ");
+
+  // The end card, and the loop back to the first frame.
+  const end = TL.actions.find((a) => a.kind === "end");
+  let e = t >= end.t ? ease((t - end.t) / 0.3) : 0;
+  if (looping) e = 1 - clamp((t - (TL.T - LOOP)) / LOOP);
+  $("end").style.opacity = e;
+  const wave = Math.floor(t * 3) % 2 ? 5 : 0;
+  $("end-jazz").style.backgroundPosition = `${-wave * 192}px 0`;
+
+  // Nothing may leave its panel, or reach YouTube's buttons.
+  for (const row of document.querySelectorAll(".row")) {
+    const spans = [...row.querySelectorAll("span")].map((s) => s.getBoundingClientRect()).filter((r) => r.width);
+    spans.forEach((r, i) => {
+      if (r.right > 936) throw new Error(`a row runs out of its panel at ${t.toFixed(2)}: ${r.right}`);
+      if (i && r.left < spans[i - 1].right + 4) throw new Error(`a row's text overlaps at ${t.toFixed(2)}: ${row.textContent}`);
+    });
+  }
+  if ($("words").getBoundingClientRect().height > 112) throw new Error(`three lines of caption at ${t.toFixed(2)}: ${sentence.words.map((w) => w.text).join(" ")}`);
+
+  const all = SHORT.examples.every((_, i) => shown[i] !== undefined);
+  return {
+    program, got,
+    onlyBWrong: program === "bug" && all && SHORT.examples.every((x, i) => (got[i] === x.want) === (i !== 1)),
+    allRight: program === "fix" && all && SHORT.examples.every((x, i) => got[i] === x.want),
+  };
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+{
+  "title": "|| vs ?? in JavaScript: does this AI's code work?",
+  "game": "flatmates",
+  "level": "beginner",
+  "url": "dunderquest.com/daily",
+  "youtube": {
+    "title": "Does this AI's code work? || vs ?? in JavaScript #javascript",
+    "description": "An AI wrote config.limit || 3 to set a retry limit. Can you spot the example it gets wrong before the timer runs out? Zero counts as false in JavaScript, so || throws it away and uses 3. The ?? operator falls back only when the value is null or undefined, so 0 stays 0.\n\nThe bug:\nreturn config.limit || 3;\n\nThe fix:\nreturn config.limit ?? 3;\n\nThere's a new AI code review to solve every day, free with no sign-up: https://dunderquest.com/daily/\n\nLike and subscribe for more one-minute coding lessons.",
+    "tags": [
+      "nullish coalescing",
+      "javascript ?? operator",
+      "javascript || vs ??",
+      "javascript or operator default value",
+      "zero is falsy javascript",
+      "ai generated code bugs",
+      "code review",
+      "spot the bug",
+      "learn javascript",
+      "javascript tips",
+      "Flatmates.js",
+      "Dunder Quest"
+    ],
+    "playlists": ["Shorts", "Flatmates.js"],
+    "video": "qVaHIqWhT_k",
+    "published": ""
+  },
+  "lesson": [
+    { "label": "The bug: 0 becomes 3", "code": ["function retries(config) {", "  return config.limit || 3;", "}"] },
+    { "label": "The fix: only null or undefined becomes 3", "code": ["function retries(config) {", "  return config.limit ?? 3;", "}"] }
+  ],
+  "fps": 30,
+  "tempo": 1.1,
+  "tagline": "A new AI code review\nto solve every day.",
+  "background": "games/flatmates/assets/backgrounds/flat_far.png",
+  "endBackground": "games/flatmates/assets/backgrounds/title.png",
+  "music": { "file": "games/flatmates/assets/audio/music_flat.ogg", "gain_db": -21 },
+  "sfx": "games/flatmates/assets/audio",
+  "sfxFiles": {
+    "tick": "games/flatmates/assets/audio/bump.wav",
+    "right": "games/flatmates/assets/audio/pickup.wav",
+    "stamp": "games/flatmates/assets/audio/stomp.wav",
+    "buzz": "games/flatmates/assets/audio/break.wav",
+    "win": "games/flatmates/assets/audio/goal.wav",
+    "jump": "games/flatmates/assets/audio/jump.wav",
+    "sting": "games/flatmates/assets/audio/strum.wav"
+  },
+  "sfxGain": { "tick": -9, "right": -12, "stamp": -10, "buzz": -9, "jump": -12 },
+  "hook": { "small": "DAILY CODE REVIEW", "big": ["DOES THIS", "AI'S CODE WORK?"] },
+  "review": "retries",
+  "task": "Retry 3 times if no limit is set. A limit of 0 means never retry.",
+  "programs": {
+    "bug": ["function retries(config) {", "  return config.limit || 3;", "}"],
+    "fix": ["function retries(config) {", "  return config.limit ?? 3;", "}"]
+  },
+  "examples": [
+    { "call": "retries({})", "want": 3, "bug": 3, "fix": 3 },
+    { "call": "retries({limit: 0})", "want": 0, "bug": 3, "fix": 0 },
+    { "call": "retries({limit: 5})", "want": 5, "bug": 5, "fix": 5 }
+  ],
+  "endCard": { "eyebrow": "FREE · NO SIGN-UP", "name": ["DUNDER", "QUEST"], "sub": "Three quick questions a day, plus games, quizzes and lessons" },
+  "cast": {
+    "clive": { "name": "Clive", "sprite": "games/flatmates/assets/sprites/clive.png", "voice": "daniel" },
+    "jazz": { "name": "Jazz", "sprite": "games/flatmates/assets/sprites/jazz.png", "voice": "callum" }
+  },
+  "beats": [
+    {
+      "who": "clive",
+      "text": "An AI wrote this code. Does it work?",
+      "say": "An AI wrote this code. [suspiciously] Does it work?"
+    },
+    {
+      "who": "clive",
+      "text": "No limit? Try three times. Limit of zero? Never retry.",
+      "say": "No limit? Try three times. [firmly] Limit of zero? Never retry.",
+      "do": [{ "at": 0, "kind": "task" }]
+    },
+    {
+      "who": "jazz",
+      "text": "Which example does it get wrong? Or is it fine? Three seconds!",
+      "say": "[excited] Which example does it get wrong? Or is it fine? Three seconds!",
+      "do": [
+        { "at": 0, "kind": "ask" },
+        { "at": "end+0.1", "kind": "count", "n": 3, "sfx": "tick" },
+        { "at": "end+1.1", "kind": "count", "n": 2, "sfx": "tick" },
+        { "at": "end+2.1", "kind": "count", "n": 1, "sfx": "tick" },
+        { "at": "end+3.1", "kind": "count", "n": 0 }
+      ],
+      "hold": 3.2
+    },
+    {
+      "who": "jazz",
+      "text": "Looks fine to me. Ship it!",
+      "say": "[breezily] Looks fine to me. Ship it!",
+      "do": [
+        { "at": 0.3, "kind": "result", "row": 0, "sfx": "right" },
+        { "at": 0.9, "kind": "result", "row": 2, "sfx": "right" }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "It's B! We said zero, and got three.",
+      "say": "[exasperated] It's B! We said zero, and got THREE.",
+      "do": [
+        { "at": 0.15, "kind": "result", "row": 1 },
+        { "at": 0.2, "stamp": "B IS WRONG", "ok": true, "check": "onlyBWrong", "tone": "bad", "sfx": "buzz" }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "clive",
+      "text": "JavaScript treats zero as false. So \"or\" throws it away and takes the three.",
+      "say": "JavaScript treats zero as false. So \"or\" throws it away, and takes the three.",
+      "do": [{ "at": 0, "kind": "mark" }],
+      "hold": 0.3
+    },
+    {
+      "who": "jazz",
+      "text": "So I say never call, and it calls three times? That's my ex!",
+      "say": "[indignant] So I say never call, and it calls three times? [laughs] That's my ex!",
+      "do": [{ "at": "end-0.7", "kind": "jump", "who": "jazz", "dur": 0.6, "sfx": "jump" }],
+      "hold": 0.35
+    },
+    {
+      "who": "clive",
+      "text": "Use two question marks. They only step in for null or undefined.",
+      "say": "[sighs] Use two question marks. They only step in for null, or undefined.",
+      "do": [
+        { "at": 0.4, "kind": "fix", "sfx": "tick" },
+        { "at": "end-0.5", "kind": "result", "row": 0, "sfx": "right" },
+        { "at": "end-0.2", "kind": "result", "row": 1, "sfx": "right" },
+        { "at": "end+0.1", "kind": "result", "row": 2, "sfx": "right" },
+        { "at": "end+0.35", "stamp": "ALL THREE RIGHT", "ok": true, "check": "allRight", "tone": "good", "holds": true, "sfx": "win" }
+      ],
+      "hold": 1.7
+    },
+    {
+      "who": "jazz",
+      "text": "There's a new one every day at dunderquest.com/daily. Like and subscribe for more!",
+      "say": "[cheerfully] There's a new one every day at dunderquest dot com, slash daily. Like and subscribe for more!",
+      "do": [{ "at": 0, "end": true }],
+      "hold": 0.9
+    }
+  ]
+}
