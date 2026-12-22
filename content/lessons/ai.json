@@ -710,6 +710,11 @@
       "title": "Embeddings & similarity search",
       "summary": "Turn text into vectors, compare them with cosine similarity, and find the closest documents to a question.",
       "intro": "An embedding model turns a piece of text into a list of numbers (a vector) so that texts with similar meanings get vectors pointing in similar directions. Comparing vectors is plain arithmetic, and it's the search engine behind retrieval-augmented generation, recommendations and de-duplication.",
+      "video": {
+        "slug": "ai-embeddings-rag",
+        "start": "0:00",
+        "label": "Embeddings: meaning as numbers"
+      },
       "cards": [
         {
           "id": "cosine",
@@ -814,6 +819,11 @@
       "title": "Retrieval-augmented generation (RAG)",
       "summary": "Chunk documents, retrieve the relevant pieces for each question, and make the model answer from them with citations.",
       "intro": "A model only knows its training data and what's in the request. RAG fetches the passages relevant to a question from your own documents and puts them in the request, so the model answers from your sources (and can say where each answer came from).",
+      "video": {
+        "slug": "ai-embeddings-rag",
+        "start": "1:25",
+        "label": "Chunking documents"
+      },
       "cards": [
         {
           "id": "chunk",
@@ -933,6 +943,11 @@
       "title": "Agent Skills",
       "summary": "Package know-how as a folder with a SKILL.md, so an agent loads instructions, scripts and references only when a task needs them.",
       "intro": "Tools and MCP give an agent things it can do. Agent Skills give it know-how: how your team writes a release note, fills in a form, or uses an internal library. A skill is a folder, and agents load it in stages, so you can install many skills without filling the context window.",
+      "video": {
+        "slug": "ai-skills-caching",
+        "start": "0:00",
+        "label": "What an Agent Skill is"
+      },
       "cards": [
         {
           "id": "skill-folder",
@@ -1059,6 +1074,11 @@
       "title": "Prompt caching",
       "summary": "Reuse the stable start of your prompt across calls: where to put the breakpoint, what silently breaks it, and how to check it works.",
       "intro": "Agents and chat apps resend the same long prefix (system prompt, tool definitions, documents, history) on every call. Prompt caching lets the API reuse that prefix instead of processing it again, so later calls are cheaper and start answering sooner, but only if the prefix stays byte-for-byte the same.",
+      "video": {
+        "slug": "ai-skills-caching",
+        "start": "1:33",
+        "label": "Prompt caching"
+      },
       "cards": [
         {
           "id": "cache-control",
@@ -1167,6 +1187,11 @@
       "title": "Evals: measuring whether it works",
       "summary": "Build a test set, grade with code where you can and with a model where you must, and track the pass rate as you change prompts.",
       "intro": "Without an eval, every prompt change is a guess: it fixes the example in front of you and quietly breaks three others. An eval is a fixed set of inputs, a way to grade each output, and a score you can compare before and after a change.",
+      "video": {
+        "slug": "ai-evals-safety",
+        "start": "0:00",
+        "label": "Evals: test it first"
+      },
       "cards": [
         {
           "id": "eval-set",
@@ -1280,6 +1305,11 @@
       "title": "Safe agents: prompt injection & approvals",
       "summary": "Treat what tools return as data, gate risky actions behind a person, and give tools only the access they need.",
       "intro": "An agent reads text it didn't write (web pages, emails, files, tool results) and can act on what it reads. Prompt injection is text in that content written to make the model do something you didn't ask for. You can't rely on prompts alone to stop it, so the defences belong in your code: what the agent may touch, and what needs a person's yes.",
+      "video": {
+        "slug": "ai-evals-safety",
+        "start": "1:20",
+        "label": "Prompt injection"
+      },
       "cards": [
         {
           "id": "injection",
