@@ -10,10 +10,10 @@ const el = id => document.getElementById(id);
 const esc = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const S = 4, VIEW_W = 480, VIEW_H = 270, BG_W = 528, BG_H = 297;
 // Where feet touch the ground in each background, in art pixels.
-const FLOORS = {van: 242, street: 272, shop: 284, doors: 268};
+const FLOORS = {van: 242, street: 272, shop: 284, doors: 268, dining: 262, porto: 274};
 const floorOf = a => FLOORS[a] ?? 282;
 // How far down the camera sits on each background (0 to 27).
-const CAM_Y = {van: 6, street: 8, shop: 24, doors: 12};
+const CAM_Y = {van: 6, street: 8, shop: 24, doors: 12, dining: 14, porto: 12};
 const step = (t, fps = 12) => Math.floor(t * fps) / fps;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
@@ -99,6 +99,8 @@ function build(i) {
     html += `<div class="slam"><b>TOKEN'S ELEVEN &nbsp; / &nbsp; EPISODE ${video.episode}</b><h2>${esc(a.heading)}</h2>${a.detail ? `<p>${esc(a.detail)}</p>` : ''}</div>
       <div class="chip"><h3>${esc(a.heading)}</h3></div>`;
   }
+  // `turns`: a counter in the corner, [[seconds into the shot, turn], ...], over `cap`.
+  if (a.turns) html += `<div class="turns"><b>TURN</b><h3 id="turn"></h3></div>`;
   if (kind === 'confess') {
     html += `<div class="plate"><h2>${esc(a.heading)}</h2><p>${esc(a.detail ?? '')}</p></div>`;
   }
@@ -139,12 +141,12 @@ function build(i) {
 }
 
 // Put a character's layers in their slot. Only touches the page when something changed, so still frames stay identical.
-function place(slot, html, pose, x) {
+function place(slot, html, pose, x, flip = false) {
   const r = timeline?.video.rig[pose] ?? RIG[pose], scale = Number(slot.dataset.scale);
   if (slot.dataset.html !== html) { slot.innerHTML = html; slot.dataset.html = html; }
-  slot.style.left = `${(x + r.left * scale) * S}px`;
+  slot.style.left = `${(x + (flip ? -r.left : r.left) * scale) * S}px`;
   slot.style.top = `${(Number(slot.dataset.floor) - Math.round(r.h * scale)) * S}px`;
-  slot.style.transform = scale === 1 ? '' : `scale(${scale})`;
+  slot.style.transform = scale === 1 && !flip ? '' : `scale(${flip ? -scale : scale},${scale})`;
 }
 
 // The acting (Rob, 21 December 2026: the bouncing looked weird). Nobody's whole picture moves unless they walk.
@@ -153,7 +155,8 @@ function place(slot, html, pose, x) {
 // - Everyone blinks, each on their own clock. Fingers breathes. Penny types when she isn't looking up, and her
 //   paper tape feeds while she does.
 // - `cues` on a character change what they do mid-shot: {at, pose, x, wag, type}, `at` in seconds from the start of
-//   the shot. A new x is walked to, in real steps, at WALK art pixels a second.
+//   the shot. A new x is walked to, in real steps, facing the way they go, at WALK art pixels a second (`speed` times
+//   that, for someone in a hurry).
 const WALK = 74;
 const hash = s => [...s].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 997, 7);
 function act(t, i) {
@@ -162,19 +165,19 @@ function act(t, i) {
   const beatNo = beats.findLastIndex(b => t >= b.start && t <= b.end);
   const beat = beats[beatNo];
   document.querySelectorAll('.sprite').forEach(slot => {
-    let pose = slot.dataset.key, x = Number(slot.dataset.x), wag = false, type = null, walking = null;
+    let pose = slot.dataset.key, x = Number(slot.dataset.x), wag = false, type = null, walking = null, back = false;
     const who = pose.split('_')[0], seed = hash(who);
     for (const c of slot.dataset.cues ? JSON.parse(slot.dataset.cues) : []) {
       if (age < c.at) break;
       if (c.x !== undefined && c.x !== x) {
-        const need = Math.abs(c.x - x) / WALK, gone = Math.floor((age - c.at) * 12) / 12;
-        if (gone < need) { walking = Math.floor(gone * 8) % 4; x += Math.sign(c.x - x) * Math.round(gone * WALK); break; }
+        const need = Math.abs(c.x - x) / (WALK * (c.speed ?? 1)), gone = Math.floor((age - c.at) * 12) / 12;
+        if (gone < need) { walking = Math.floor(gone * 8 * (c.speed ? Math.min(1.5, c.speed) : 1)) % 4; back = c.x < x; x += Math.sign(c.x - x) * Math.round(gone * WALK * (c.speed ?? 1)); break; }
         x = c.x;
       }
       if (c.pose) pose = c.pose;
       wag = !!c.wag; type = c.type ?? null;
     }
-    if (walking !== null) { place(slot, layers(art, `fingers_walk${walking}`), `fingers_walk${walking}`, x); slot.style.filter = 'none'; return; }
+    if (walking !== null) { place(slot, layers(art, `fingers_walk${walking}`), `fingers_walk${walking}`, x, back); slot.style.filter = 'none'; return; }
     const r = video.rig[pose], frozen = a.freeze === who, talking = beat?.who === who && !frozen;
     // Mouth, blink, head.
     const mouth = frozen ? 2 : talking ? beat.mouth[Math.min(beat.mouth.length - 1, Math.floor((t - beat.start) * 12))] : 0;
@@ -222,8 +225,9 @@ window.render = t => {
       sx = Math.round(Math.sin(step(age, 30) * 90) * k); sy = Math.round(Math.cos(step(age, 30) * 70) * k);
     }
     world.style.transform = `translate(${(-pan + sx) * S}px,${(-(CAM_Y[a.art] ?? 14) + sy) * S}px)`;
-    if (a.zoom !== undefined) {
-      const c = (a.chars ?? [])[a.zoom];
+    if (a.zoom !== undefined || a.lookAt !== undefined) {
+      // `lookAt` zooms in on a spot in the background (an x) instead of on one of the cast.
+      const c = a.lookAt !== undefined ? {who: 'spot', x: a.lookAt} : (a.chars ?? [])[a.zoom];
       // Already zoomed in on them in the last shot? Stay there.
       const before = actions[i - 1], same = before && before.art === a.art && before.zoom !== undefined && before.chars?.[before.zoom]?.who.split('_')[0] === c?.who.split('_')[0];
       // 1.5 keeps every art pixel exactly 3 screen pixels (2 in a wide shot).
@@ -235,6 +239,14 @@ window.render = t => {
   }
 
   act(t, i);
+
+  if (a.turns) {
+    const now = a.turns.findLast(([at]) => age >= at) ?? a.turns[0], over = a.cap && now[1] >= a.cap;
+    el('turn').textContent = String(now[1]);
+    const box = document.querySelector('.turns'), pop = backOut((step(age, 30) - now[0]) / .2);
+    box.classList.toggle('over', !!over);
+    box.style.transform = `scale(${(now[1] === a.turns[0][1] && !now[0] ? 1 : 1.25 - .25 * pop).toFixed(3)})`;
+  }
 
   // Title slam: punches in, holds, then shrinks to a corner chip so the scene gets the screen back.
   const slam = document.querySelector('.slam:not(.outro)'), chip = document.querySelector('.chip');

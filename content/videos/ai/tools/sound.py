@@ -21,6 +21,9 @@ SFX = {
     "radio": ("Walkie-talkie radio click and short static squelch", 0.6),
     "bell": ("A single bright old brass bicycle bell, ring ring", 1.2),
     "cut": ("Tape machine abruptly stops, power-down cut, comedic", 0.8),
+    "coo": ("A single plump pigeon cooing close up, comedic, dry", 1.3),
+    "steps": ("Quick running footsteps in work boots on a wooden floor, passing by", 1.6),
+    "rain": ("Heavy rain on cobblestones, short burst, no thunder", 2.0),
     "door": ("Van sliding door opens with a clunk, then distant city night air", 1.2),
 }
 def post(path, body):

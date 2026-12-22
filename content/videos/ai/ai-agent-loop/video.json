@@ -1,0 +1,2671 @@
+{
+  "episode": 2,
+  "series": "Token's Eleven",
+  "title": "The AI Agent Loop Explained: Parallel Tools, Errors, Turn Limits, Structured Outputs",
+  "summary": "How an AI agent works: call the model, run the tools it asks for, send the results back, repeat. With parallel tool calls, failed tools, a turn limit, and structured outputs that always match your JSON Schema.",
+  "level": "intermediate",
+  "duration": "4 min",
+  "durationIso": "PT4M5S",
+  "thumbnail": "videos/ai-agent-loop.png",
+  "thumbnailAlt": "Pixel art: Max, a silver-haired mastermind in a velvet suit, points from his armchair in a van full of dials, while Fingers, in a tangerine jumpsuit, stands with her arms full of custard tarts, an umbrella and a candlestick.",
+  "thumb": [
+    "THE AGENT",
+    "LOOP",
+    "tools · errors · JSON output"
+  ],
+  "thumbArt": "van",
+  "thumbCast": [
+    [
+      "max_point",
+      396
+    ],
+    [
+      "fingers_carry",
+      470
+    ]
+  ],
+  "url": "dunderquest.com/learn/ai",
+  "fps": 30,
+  "tempo": 1.07,
+  "lipsync": true,
+  "rig": {
+    "max_explain": {
+      "w": 76,
+      "h": 153,
+      "bodies": 3,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -38
+    },
+    "max_smooth": {
+      "w": 75,
+      "h": 154,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -37
+    },
+    "max_baffled": {
+      "w": 93,
+      "h": 153,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -47
+    },
+    "fingers_fold": {
+      "w": 52,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -26
+    },
+    "fingers_radio": {
+      "w": 62,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -37
+    },
+    "fingers_explain": {
+      "w": 82,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -58
+    },
+    "fingers_wave0": {
+      "w": 89,
+      "h": 170,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -27
+    },
+    "fingers_wave1": {
+      "w": 89,
+      "h": 171,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -29
+    },
+    "fingers_shrug": {
+      "w": 86,
+      "h": 172,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -53
+    },
+    "fingers_carry": {
+      "w": 56,
+      "h": 168,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -26
+    },
+    "fingers_tired": {
+      "w": 54,
+      "h": 139,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -31
+    },
+    "max_point": {
+      "w": 106,
+      "h": 154,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -68
+    },
+    "max_form": {
+      "w": 70,
+      "h": 151,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": false,
+      "left": -35
+    },
+    "duarte_book": {
+      "w": 55,
+      "h": 183,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -27
+    },
+    "duarte_refuse": {
+      "w": 54,
+      "h": 184,
+      "bodies": 2,
+      "breath": true,
+      "blink": false,
+      "tape": false,
+      "left": -18
+    },
+    "duarte_bow": {
+      "w": 88,
+      "h": 184,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -21
+    },
+    "penny_type": {
+      "w": 81,
+      "h": 127,
+      "bodies": 3,
+      "breath": false,
+      "blink": false,
+      "tape": true,
+      "left": -40
+    },
+    "penny_look": {
+      "w": 81,
+      "h": 128,
+      "bodies": 1,
+      "breath": false,
+      "blink": true,
+      "tape": true,
+      "left": -40
+    },
+    "penny_stamp": {
+      "w": 72,
+      "h": 138,
+      "bodies": 1,
+      "breath": false,
+      "blink": false,
+      "tape": true,
+      "left": -31
+    },
+    "fingers_pigeon": {
+      "w": 52,
+      "h": 191,
+      "bodies": 2,
+      "breath": true,
+      "blink": true,
+      "tape": false,
+      "left": -26
+    },
+    "fingers_walk0": {
+      "w": 83,
+      "h": 172,
+      "bodies": 1,
+      "left": -34
+    },
+    "fingers_walk1": {
+      "w": 61,
+      "h": 172,
+      "bodies": 1,
+      "left": -28
+    },
+    "fingers_walk2": {
+      "w": 85,
+      "h": 172,
+      "bodies": 1,
+      "left": -36
+    },
+    "fingers_walk3": {
+      "w": 64,
+      "h": 172,
+      "bodies": 1,
+      "left": -29
+    }
+  },
+  "art": {
+    "street": "content/videos/ai/ai-first-tool-call/art/street.png",
+    "van": "content/videos/ai/ai-first-tool-call/art/van.png",
+    "dining": "content/videos/ai/ai-agent-loop/art/dining.png",
+    "porto": "content/videos/ai/ai-agent-loop/art/porto.png",
+    "max_smooth": "content/videos/ai/art/max_smooth.png",
+    "max_point": "content/videos/ai/art/max_point.png",
+    "max_form": "content/videos/ai/art/max_form.png",
+    "fingers_fold": "content/videos/ai/art/fingers_fold.png",
+    "fingers_radio": "content/videos/ai/art/fingers_radio.png",
+    "fingers_carry": "content/videos/ai/art/fingers_carry.png",
+    "act/duarte_book_b0": "content/videos/ai/art/act/duarte_book_b0.png",
+    "act/duarte_book_b1": "content/videos/ai/art/act/duarte_book_b1.png",
+    "act/duarte_book_m0e0": "content/videos/ai/art/act/duarte_book_m0e0.png",
+    "act/duarte_book_m0e1": "content/videos/ai/art/act/duarte_book_m0e1.png",
+    "act/duarte_book_m1e0": "content/videos/ai/art/act/duarte_book_m1e0.png",
+    "act/duarte_book_m1e1": "content/videos/ai/art/act/duarte_book_m1e1.png",
+    "act/duarte_book_m2e0": "content/videos/ai/art/act/duarte_book_m2e0.png",
+    "act/duarte_book_m2e1": "content/videos/ai/art/act/duarte_book_m2e1.png",
+    "act/duarte_bow_b0": "content/videos/ai/art/act/duarte_bow_b0.png",
+    "act/duarte_bow_b1": "content/videos/ai/art/act/duarte_bow_b1.png",
+    "act/duarte_bow_m0e0": "content/videos/ai/art/act/duarte_bow_m0e0.png",
+    "act/duarte_bow_m0e1": "content/videos/ai/art/act/duarte_bow_m0e1.png",
+    "act/duarte_bow_m1e0": "content/videos/ai/art/act/duarte_bow_m1e0.png",
+    "act/duarte_bow_m1e1": "content/videos/ai/art/act/duarte_bow_m1e1.png",
+    "act/duarte_bow_m2e0": "content/videos/ai/art/act/duarte_bow_m2e0.png",
+    "act/duarte_bow_m2e1": "content/videos/ai/art/act/duarte_bow_m2e1.png",
+    "act/duarte_refuse_b0": "content/videos/ai/art/act/duarte_refuse_b0.png",
+    "act/duarte_refuse_b1": "content/videos/ai/art/act/duarte_refuse_b1.png",
+    "act/duarte_refuse_m0e0": "content/videos/ai/art/act/duarte_refuse_m0e0.png",
+    "act/duarte_refuse_m1e0": "content/videos/ai/art/act/duarte_refuse_m1e0.png",
+    "act/duarte_refuse_m2e0": "content/videos/ai/art/act/duarte_refuse_m2e0.png",
+    "act/fingers_carry_b0": "content/videos/ai/art/act/fingers_carry_b0.png",
+    "act/fingers_carry_b1": "content/videos/ai/art/act/fingers_carry_b1.png",
+    "act/fingers_carry_m0e0": "content/videos/ai/art/act/fingers_carry_m0e0.png",
+    "act/fingers_carry_m0e1": "content/videos/ai/art/act/fingers_carry_m0e1.png",
+    "act/fingers_carry_m1e0": "content/videos/ai/art/act/fingers_carry_m1e0.png",
+    "act/fingers_carry_m1e1": "content/videos/ai/art/act/fingers_carry_m1e1.png",
+    "act/fingers_carry_m2e0": "content/videos/ai/art/act/fingers_carry_m2e0.png",
+    "act/fingers_carry_m2e1": "content/videos/ai/art/act/fingers_carry_m2e1.png",
+    "act/fingers_explain_b0": "content/videos/ai/art/act/fingers_explain_b0.png",
+    "act/fingers_explain_b1": "content/videos/ai/art/act/fingers_explain_b1.png",
+    "act/fingers_explain_m0e0": "content/videos/ai/art/act/fingers_explain_m0e0.png",
+    "act/fingers_explain_m0e1": "content/videos/ai/art/act/fingers_explain_m0e1.png",
+    "act/fingers_explain_m1e0": "content/videos/ai/art/act/fingers_explain_m1e0.png",
+    "act/fingers_explain_m1e1": "content/videos/ai/art/act/fingers_explain_m1e1.png",
+    "act/fingers_explain_m2e0": "content/videos/ai/art/act/fingers_explain_m2e0.png",
+    "act/fingers_explain_m2e1": "content/videos/ai/art/act/fingers_explain_m2e1.png",
+    "act/fingers_fold_b0": "content/videos/ai/art/act/fingers_fold_b0.png",
+    "act/fingers_fold_b1": "content/videos/ai/art/act/fingers_fold_b1.png",
+    "act/fingers_fold_m0e0": "content/videos/ai/art/act/fingers_fold_m0e0.png",
+    "act/fingers_fold_m0e1": "content/videos/ai/art/act/fingers_fold_m0e1.png",
+    "act/fingers_fold_m1e0": "content/videos/ai/art/act/fingers_fold_m1e0.png",
+    "act/fingers_fold_m1e1": "content/videos/ai/art/act/fingers_fold_m1e1.png",
+    "act/fingers_fold_m2e0": "content/videos/ai/art/act/fingers_fold_m2e0.png",
+    "act/fingers_fold_m2e1": "content/videos/ai/art/act/fingers_fold_m2e1.png",
+    "act/fingers_pigeon_b0": "content/videos/ai/art/act/fingers_pigeon_b0.png",
+    "act/fingers_pigeon_b1": "content/videos/ai/art/act/fingers_pigeon_b1.png",
+    "act/fingers_pigeon_m0e0": "content/videos/ai/art/act/fingers_pigeon_m0e0.png",
+    "act/fingers_pigeon_m0e1": "content/videos/ai/art/act/fingers_pigeon_m0e1.png",
+    "act/fingers_pigeon_m1e0": "content/videos/ai/art/act/fingers_pigeon_m1e0.png",
+    "act/fingers_pigeon_m1e1": "content/videos/ai/art/act/fingers_pigeon_m1e1.png",
+    "act/fingers_pigeon_m2e0": "content/videos/ai/art/act/fingers_pigeon_m2e0.png",
+    "act/fingers_pigeon_m2e1": "content/videos/ai/art/act/fingers_pigeon_m2e1.png",
+    "act/fingers_radio_b0": "content/videos/ai/art/act/fingers_radio_b0.png",
+    "act/fingers_radio_b1": "content/videos/ai/art/act/fingers_radio_b1.png",
+    "act/fingers_radio_m0e0": "content/videos/ai/art/act/fingers_radio_m0e0.png",
+    "act/fingers_radio_m0e1": "content/videos/ai/art/act/fingers_radio_m0e1.png",
+    "act/fingers_radio_m1e0": "content/videos/ai/art/act/fingers_radio_m1e0.png",
+    "act/fingers_radio_m1e1": "content/videos/ai/art/act/fingers_radio_m1e1.png",
+    "act/fingers_radio_m2e0": "content/videos/ai/art/act/fingers_radio_m2e0.png",
+    "act/fingers_radio_m2e1": "content/videos/ai/art/act/fingers_radio_m2e1.png",
+    "act/fingers_shrug_b0": "content/videos/ai/art/act/fingers_shrug_b0.png",
+    "act/fingers_shrug_b1": "content/videos/ai/art/act/fingers_shrug_b1.png",
+    "act/fingers_shrug_m0e0": "content/videos/ai/art/act/fingers_shrug_m0e0.png",
+    "act/fingers_shrug_m0e1": "content/videos/ai/art/act/fingers_shrug_m0e1.png",
+    "act/fingers_shrug_m1e0": "content/videos/ai/art/act/fingers_shrug_m1e0.png",
+    "act/fingers_shrug_m1e1": "content/videos/ai/art/act/fingers_shrug_m1e1.png",
+    "act/fingers_shrug_m2e0": "content/videos/ai/art/act/fingers_shrug_m2e0.png",
+    "act/fingers_shrug_m2e1": "content/videos/ai/art/act/fingers_shrug_m2e1.png",
+    "act/fingers_tired_b0": "content/videos/ai/art/act/fingers_tired_b0.png",
+    "act/fingers_tired_b1": "content/videos/ai/art/act/fingers_tired_b1.png",
+    "act/fingers_tired_m0e0": "content/videos/ai/art/act/fingers_tired_m0e0.png",
+    "act/fingers_tired_m0e1": "content/videos/ai/art/act/fingers_tired_m0e1.png",
+    "act/fingers_tired_m1e0": "content/videos/ai/art/act/fingers_tired_m1e0.png",
+    "act/fingers_tired_m1e1": "content/videos/ai/art/act/fingers_tired_m1e1.png",
+    "act/fingers_tired_m2e0": "content/videos/ai/art/act/fingers_tired_m2e0.png",
+    "act/fingers_tired_m2e1": "content/videos/ai/art/act/fingers_tired_m2e1.png",
+    "act/fingers_walk0_b0": "content/videos/ai/art/act/fingers_walk0_b0.png",
+    "act/fingers_walk1_b0": "content/videos/ai/art/act/fingers_walk1_b0.png",
+    "act/fingers_walk2_b0": "content/videos/ai/art/act/fingers_walk2_b0.png",
+    "act/fingers_walk3_b0": "content/videos/ai/art/act/fingers_walk3_b0.png",
+    "act/fingers_wave0_b0": "content/videos/ai/art/act/fingers_wave0_b0.png",
+    "act/fingers_wave0_m0e0": "content/videos/ai/art/act/fingers_wave0_m0e0.png",
+    "act/fingers_wave0_m0e1": "content/videos/ai/art/act/fingers_wave0_m0e1.png",
+    "act/fingers_wave0_m1e0": "content/videos/ai/art/act/fingers_wave0_m1e0.png",
+    "act/fingers_wave0_m1e1": "content/videos/ai/art/act/fingers_wave0_m1e1.png",
+    "act/fingers_wave0_m2e0": "content/videos/ai/art/act/fingers_wave0_m2e0.png",
+    "act/fingers_wave0_m2e1": "content/videos/ai/art/act/fingers_wave0_m2e1.png",
+    "act/fingers_wave1_b0": "content/videos/ai/art/act/fingers_wave1_b0.png",
+    "act/fingers_wave1_m0e0": "content/videos/ai/art/act/fingers_wave1_m0e0.png",
+    "act/fingers_wave1_m0e1": "content/videos/ai/art/act/fingers_wave1_m0e1.png",
+    "act/fingers_wave1_m1e0": "content/videos/ai/art/act/fingers_wave1_m1e0.png",
+    "act/fingers_wave1_m1e1": "content/videos/ai/art/act/fingers_wave1_m1e1.png",
+    "act/fingers_wave1_m2e0": "content/videos/ai/art/act/fingers_wave1_m2e0.png",
+    "act/fingers_wave1_m2e1": "content/videos/ai/art/act/fingers_wave1_m2e1.png",
+    "act/max_baffled_b0": "content/videos/ai/art/act/max_baffled_b0.png",
+    "act/max_baffled_m0e0": "content/videos/ai/art/act/max_baffled_m0e0.png",
+    "act/max_baffled_m0e1": "content/videos/ai/art/act/max_baffled_m0e1.png",
+    "act/max_baffled_m1e0": "content/videos/ai/art/act/max_baffled_m1e0.png",
+    "act/max_baffled_m1e1": "content/videos/ai/art/act/max_baffled_m1e1.png",
+    "act/max_baffled_m2e0": "content/videos/ai/art/act/max_baffled_m2e0.png",
+    "act/max_baffled_m2e1": "content/videos/ai/art/act/max_baffled_m2e1.png",
+    "act/max_explain_b0": "content/videos/ai/art/act/max_explain_b0.png",
+    "act/max_explain_b1": "content/videos/ai/art/act/max_explain_b1.png",
+    "act/max_explain_b2": "content/videos/ai/art/act/max_explain_b2.png",
+    "act/max_explain_m0e0": "content/videos/ai/art/act/max_explain_m0e0.png",
+    "act/max_explain_m0e1": "content/videos/ai/art/act/max_explain_m0e1.png",
+    "act/max_explain_m1e0": "content/videos/ai/art/act/max_explain_m1e0.png",
+    "act/max_explain_m1e1": "content/videos/ai/art/act/max_explain_m1e1.png",
+    "act/max_explain_m2e0": "content/videos/ai/art/act/max_explain_m2e0.png",
+    "act/max_explain_m2e1": "content/videos/ai/art/act/max_explain_m2e1.png",
+    "act/max_form_b0": "content/videos/ai/art/act/max_form_b0.png",
+    "act/max_form_m0e0": "content/videos/ai/art/act/max_form_m0e0.png",
+    "act/max_form_m0e1": "content/videos/ai/art/act/max_form_m0e1.png",
+    "act/max_form_m1e0": "content/videos/ai/art/act/max_form_m1e0.png",
+    "act/max_form_m1e1": "content/videos/ai/art/act/max_form_m1e1.png",
+    "act/max_form_m2e0": "content/videos/ai/art/act/max_form_m2e0.png",
+    "act/max_form_m2e1": "content/videos/ai/art/act/max_form_m2e1.png",
+    "act/max_point_b0": "content/videos/ai/art/act/max_point_b0.png",
+    "act/max_point_m0e0": "content/videos/ai/art/act/max_point_m0e0.png",
+    "act/max_point_m0e1": "content/videos/ai/art/act/max_point_m0e1.png",
+    "act/max_point_m1e0": "content/videos/ai/art/act/max_point_m1e0.png",
+    "act/max_point_m1e1": "content/videos/ai/art/act/max_point_m1e1.png",
+    "act/max_point_m2e0": "content/videos/ai/art/act/max_point_m2e0.png",
+    "act/max_point_m2e1": "content/videos/ai/art/act/max_point_m2e1.png",
+    "act/max_smooth_b0": "content/videos/ai/art/act/max_smooth_b0.png",
+    "act/max_smooth_m0e0": "content/videos/ai/art/act/max_smooth_m0e0.png",
+    "act/max_smooth_m0e1": "content/videos/ai/art/act/max_smooth_m0e1.png",
+    "act/max_smooth_m1e0": "content/videos/ai/art/act/max_smooth_m1e0.png",
+    "act/max_smooth_m1e1": "content/videos/ai/art/act/max_smooth_m1e1.png",
+    "act/max_smooth_m2e0": "content/videos/ai/art/act/max_smooth_m2e0.png",
+    "act/max_smooth_m2e1": "content/videos/ai/art/act/max_smooth_m2e1.png",
+    "act/penny_look_b0": "content/videos/ai/art/act/penny_look_b0.png",
+    "act/penny_look_m0e0": "content/videos/ai/art/act/penny_look_m0e0.png",
+    "act/penny_look_m0e1": "content/videos/ai/art/act/penny_look_m0e1.png",
+    "act/penny_look_m1e0": "content/videos/ai/art/act/penny_look_m1e0.png",
+    "act/penny_look_m1e1": "content/videos/ai/art/act/penny_look_m1e1.png",
+    "act/penny_look_m2e0": "content/videos/ai/art/act/penny_look_m2e0.png",
+    "act/penny_look_m2e1": "content/videos/ai/art/act/penny_look_m2e1.png",
+    "act/penny_look_t0": "content/videos/ai/art/act/penny_look_t0.png",
+    "act/penny_look_t1": "content/videos/ai/art/act/penny_look_t1.png",
+    "act/penny_look_t2": "content/videos/ai/art/act/penny_look_t2.png",
+    "act/penny_stamp_b0": "content/videos/ai/art/act/penny_stamp_b0.png",
+    "act/penny_stamp_m0e0": "content/videos/ai/art/act/penny_stamp_m0e0.png",
+    "act/penny_stamp_m1e0": "content/videos/ai/art/act/penny_stamp_m1e0.png",
+    "act/penny_stamp_m2e0": "content/videos/ai/art/act/penny_stamp_m2e0.png",
+    "act/penny_stamp_t0": "content/videos/ai/art/act/penny_stamp_t0.png",
+    "act/penny_stamp_t1": "content/videos/ai/art/act/penny_stamp_t1.png",
+    "act/penny_stamp_t2": "content/videos/ai/art/act/penny_stamp_t2.png",
+    "act/penny_type_b0": "content/videos/ai/art/act/penny_type_b0.png",
+    "act/penny_type_b1": "content/videos/ai/art/act/penny_type_b1.png",
+    "act/penny_type_b2": "content/videos/ai/art/act/penny_type_b2.png",
+    "act/penny_type_m0e0": "content/videos/ai/art/act/penny_type_m0e0.png",
+    "act/penny_type_m1e0": "content/videos/ai/art/act/penny_type_m1e0.png",
+    "act/penny_type_m2e0": "content/videos/ai/art/act/penny_type_m2e0.png",
+    "act/penny_type_t0": "content/videos/ai/art/act/penny_type_t0.png",
+    "act/penny_type_t1": "content/videos/ai/art/act/penny_type_t1.png",
+    "act/penny_type_t2": "content/videos/ai/art/act/penny_type_t2.png"
+  },
+  "music": {
+    "file": "content/videos/ai/music_caper.ogg",
+    "gain_db": -9,
+    "duck": true
+  },
+  "sfxFiles": {
+    "sting": "content/videos/ai/sfx/sting.ogg",
+    "whoosh": "content/videos/ai/sfx/whoosh.ogg",
+    "tape": "content/videos/ai/sfx/tape.ogg",
+    "stamp": "content/videos/ai/sfx/stamp.ogg",
+    "radio": "content/videos/ai/sfx/radio.ogg",
+    "bell": "content/videos/ai/sfx/bell.ogg",
+    "cut": "content/videos/ai/sfx/cut.ogg",
+    "door": "content/videos/ai/sfx/door.ogg",
+    "coo": "content/videos/ai/sfx/coo.ogg",
+    "steps": "content/videos/ai/sfx/steps.ogg",
+    "rain": "content/videos/ai/sfx/rain.ogg"
+  },
+  "sfxGain": {
+    "sting": -11,
+    "whoosh": -17,
+    "tape": -9,
+    "stamp": -10,
+    "radio": -18,
+    "bell": -13,
+    "cut": -11,
+    "door": -17,
+    "coo": -13,
+    "steps": -20,
+    "rain": -18
+  },
+  "cast": {
+    "max": {
+      "name": "Max Tokens",
+      "voice": "ktrGUw7rURIQyMrQZqCu"
+    },
+    "fingers": {
+      "name": "Fingers",
+      "voice": "a1OczCXSqtrzJryFHE6V"
+    },
+    "penny": {
+      "name": "Penny Ledger",
+      "voice": "jVMsZEw3hfmEAe9OUUtS"
+    },
+    "duarte": {
+      "name": "Senhor Duarte",
+      "voice": "uKrIE6rRnTbWQegQc2T4"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "The agent loop"
+    },
+    {
+      "at": "1:06",
+      "title": "Parallel calls and failed tools"
+    },
+    {
+      "at": "1:53",
+      "title": "Structured outputs"
+    },
+    {
+      "at": "2:41",
+      "title": "Strict tools, and what to check"
+    }
+  ],
+  "youtube": {
+    "title": "The AI Agent Loop Explained: Parallel Tools, Errors, Turn Limits, Structured Outputs",
+    "description": "How an AI agent works: call the model, run the tools it asks for, send the results back, repeat. With parallel tool calls, failed tools, a turn limit, and structured outputs that always match your JSON Schema.\n\nToken's Eleven • AI engineering course, episode 2 of 5. A parody of Ocean's Eleven in which the mastermind is an AI model: Max plans everything and can't leave the van, Fingers is your code and runs his errands, and Penny says when to stop. The snippets on screen come from our checked lesson cards; they follow the Claude Messages API. Not affiliated with or endorsed by the makers of Ocean's Eleven.\n\nChapters\n0:00 The agent loop\n1:06 Parallel calls and failed tools\n1:53 Structured outputs\n2:41 Strict tools, and what to check\n\nRead the lessons and take the quick checks for free at https://dunderquest.com/learn/ai/\n\nLike and subscribe for more Dunder Quest coding lessons! #AI #AIAgents #LLM",
+    "tags": [
+      "ai agent loop",
+      "how ai agents work",
+      "build an ai agent",
+      "parallel tool calls",
+      "tool calling",
+      "structured outputs",
+      "json schema",
+      "strict tool use",
+      "llm agents",
+      "claude api",
+      "ai engineering",
+      "agent tutorial",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "AI Engineering",
+      "Lessons"
+    ],
+    "video": ""
+  },
+  "snippets": {
+    "loop": {
+      "card": "loop",
+      "lang": "TypeScript",
+      "title": "The whole agent",
+      "code": [
+        "async function runAgent(messages: any[], maxTurns = 20) {",
+        "  for (let turn = 0; turn < maxTurns; turn++) {",
+        "    const response = await client.messages.create({",
+        "      model: \"claude-opus-5-5\",",
+        "      max_tokens: 16000,",
+        "      tools,",
+        "      messages,",
+        "    });",
+        "    messages.push({ role: \"assistant\", content: response.content });",
+        "    if (response.stop_reason !== \"tool_use\") return response;",
+        "",
+        "    const calls = response.content.filter((block: any) => block.type === \"tool_use\");",
+        "    const results = await Promise.all(calls.map(runTool));",
+        "    messages.push({ role: \"user\", content: results });",
+        "  }",
+        "  throw new Error(`Agent didn't finish in ${maxTurns} turns`);",
+        "}"
+      ]
+    },
+    "runtool": {
+      "card": "run-tool",
+      "lang": "TypeScript",
+      "title": "Turn failures into results",
+      "code": [
+        "async function runTool(call: { id: string; name: string; input: any }) {",
+        "  const handler = handlers[call.name];",
+        "  if (!handler) {",
+        "    return { type: \"tool_result\", tool_use_id: call.id, is_error: true, content: `Unknown tool: ${call.name}` };",
+        "  }",
+        "  try {",
+        "    return { type: \"tool_result\", tool_use_id: call.id, content: await handler(call.input) };",
+        "  } catch (err) {",
+        "    return { type: \"tool_result\", tool_use_id: call.id, is_error: true, content: String(err) };",
+        "  }",
+        "}"
+      ]
+    },
+    "parallel": {
+      "card": "parallel-results",
+      "lang": "JSON",
+      "title": "Two results, one message",
+      "code": [
+        "{",
+        "  \"role\": \"user\",",
+        "  \"content\": [",
+        "    { \"type\": \"tool_result\", \"tool_use_id\": \"toolu_01Lisbon\", \"content\": \"19°C, light wind\" },",
+        "    { \"type\": \"tool_result\", \"tool_use_id\": \"toolu_01Porto\", \"content\": \"16°C, showers\" }",
+        "  ]",
+        "}"
+      ]
+    },
+    "order": {
+      "card": "output-format",
+      "lang": "JSON",
+      "title": "An email to turn into data",
+      "code": [
+        "  \"messages\": [",
+        "    { \"role\": \"user\", \"content\": \"Extract the order: Ana (ana@example.com) wants two 60 mm tubeless valves.\" }",
+        "  ],"
+      ]
+    },
+    "format": {
+      "card": "output-format",
+      "lang": "JSON",
+      "title": "Constrain the whole reply",
+      "code": [
+        "  \"output_config\": {",
+        "    \"format\": {",
+        "      \"type\": \"json_schema\",",
+        "      \"schema\": {",
+        "        \"type\": \"object\",",
+        "        \"properties\": {",
+        "          \"name\": { \"type\": \"string\" },",
+        "          \"email\": { \"type\": \"string\", \"format\": \"email\" },",
+        "          \"product\": { \"type\": \"string\" },",
+        "          \"quantity\": { \"type\": \"integer\" }",
+        "        },",
+        "        \"required\": [\"name\", \"email\", \"product\", \"quantity\"],",
+        "        \"additionalProperties\": false",
+        "      }",
+        "    }",
+        "  }"
+      ]
+    },
+    "strict": {
+      "card": "strict-tool",
+      "lang": "JSON",
+      "title": "The booking form",
+      "code": [
+        "{",
+        "  \"name\": \"book_table\",",
+        "  \"description\": \"Book a restaurant table. Call this once the user has confirmed a date, time and party size.\",",
+        "  \"strict\": true,",
+        "  \"input_schema\": {",
+        "    \"type\": \"object\",",
+        "    \"properties\": {",
+        "      \"date\": { \"type\": \"string\", \"format\": \"date\" },",
+        "      \"time\": { \"type\": \"string\", \"enum\": [\"18:00\", \"19:30\", \"21:00\"] },",
+        "      \"party_size\": { \"type\": \"integer\" }",
+        "    },",
+        "    \"required\": [\"date\", \"time\", \"party_size\"],",
+        "    \"additionalProperties\": false",
+        "  }",
+        "}"
+      ]
+    },
+    "check": {
+      "card": "check-stop-reason",
+      "lang": "TypeScript",
+      "title": "Before you use the data",
+      "code": [
+        "if (response.stop_reason !== \"end_turn\") {",
+        "  throw new Error(`No complete JSON: stop_reason was ${response.stop_reason}`);",
+        "}",
+        "const text = response.content.find((block: any) => block.type === \"text\").text;",
+        "const order = JSON.parse(text);",
+        "if (order.quantity < 1) throw new Error(\"quantity must be at least 1\");"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "who": "penny",
+      "text": "Last time: four hours, one weather report. Tonight, we look inside the casino.",
+      "chapter": "The agent loop",
+      "do": [
+        {
+          "at": 0,
+          "art": "street",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 190,
+              "cues": [
+                {
+                  "at": 3.2,
+                  "x": 330
+                }
+              ]
+            }
+          ],
+          "heading": "Token's Eleven",
+          "detail": "Episode 2: The Walkthrough",
+          "sfx": "sting"
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "I found our bell. It's in the restaurant. They ring it for dessert.",
+      "hold": 0.4,
+      "do": [
+        {
+          "at": 0,
+          "art": "dining",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_radio",
+              "x": 170,
+              "cues": [
+                {
+                  "at": 0.9,
+                  "pose": "fingers_explain"
+                }
+              ]
+            }
+          ],
+          "sfx": "door"
+        },
+        {
+          "at": 1.9,
+          "art": "dining",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_explain",
+              "x": 170,
+              "cues": [
+                {
+                  "at": 0.8,
+                  "pose": "fingers_shrug"
+                }
+              ]
+            }
+          ],
+          "sfx": "bell",
+          "sfxAt": 0.9,
+          "lookAt": 264
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "Then we dine! Fingers, find out what time they open.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130,
+              "cues": [
+                {
+                  "at": 2.0,
+                  "x": -60,
+                  "speed": 1.7
+                }
+              ]
+            },
+            {
+              "who": "max_explain",
+              "x": 264,
+              "cues": [
+                {
+                  "at": 1.0,
+                  "pose": "max_point"
+                }
+              ]
+            },
+            {
+              "who": "penny_type",
+              "x": 400,
+              "cues": [
+                {
+                  "at": 0.3,
+                  "pose": "penny_look"
+                },
+                {
+                  "at": 1.2,
+                  "pose": "penny_type"
+                }
+              ]
+            }
+          ],
+          "sfx": "door",
+          "turns": [
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Six o'clock.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 20,
+              "cues": [
+                {
+                  "at": 0,
+                  "x": 130,
+                  "speed": 2.6
+                }
+              ]
+            },
+            {
+              "who": "max_smooth",
+              "x": 264
+            },
+            {
+              "who": "penny_type",
+              "x": 400
+            }
+          ],
+          "turns": [
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "Splendid. And which table is closest to the bell?",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130,
+              "cues": [
+                {
+                  "at": 1.9,
+                  "x": -60,
+                  "speed": 1.7
+                }
+              ]
+            },
+            {
+              "who": "max_smooth",
+              "x": 264,
+              "cues": [
+                {
+                  "at": 0.8,
+                  "pose": "max_point"
+                }
+              ]
+            },
+            {
+              "who": "penny_type",
+              "x": 400
+            }
+          ],
+          "sfx": "whoosh",
+          "turns": [
+            [
+              0,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Number nine.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 20,
+              "cues": [
+                {
+                  "at": 0,
+                  "x": 130,
+                  "speed": 2.6
+                }
+              ]
+            },
+            {
+              "who": "max_smooth",
+              "x": 264
+            },
+            {
+              "who": "penny_type",
+              "x": 400
+            }
+          ],
+          "turns": [
+            [
+              0,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "Perfect. Now, one custard tart.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_smooth",
+              "x": 264,
+              "cues": [
+                {
+                  "at": 1.1,
+                  "pose": "max_explain"
+                },
+                {
+                  "at": 2.0,
+                  "pose": "max_explain",
+                  "wag": true
+                }
+              ]
+            },
+            {
+              "who": "penny_type",
+              "x": 400
+            }
+          ],
+          "sfx": "whoosh",
+          "zoom": 1,
+          "turns": [
+            [
+              0,
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Is that part of the plan?",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130,
+              "cues": [
+                {
+                  "at": 0.3,
+                  "pose": "fingers_shrug"
+                }
+              ]
+            },
+            {
+              "who": "max_smooth",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "zoom": 0,
+          "turns": [
+            [
+              0,
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "It is now.",
+      "hold": 0.4,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_explain",
+              "x": 264,
+              "cues": [
+                {
+                  "at": 0.5,
+                  "pose": "max_smooth"
+                }
+              ]
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "zoom": 1,
+          "turns": [
+            [
+              0,
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "One errand, then the next, depending on what came back. That's an agent. And the whole thing is a loop.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "loop",
+          "chars": [
+            {
+              "who": "fingers_explain",
+              "cues": [
+                {
+                  "at": 1.5,
+                  "pose": "fingers_fold"
+                },
+                {
+                  "at": 3.9,
+                  "pose": "fingers_shrug"
+                },
+                {
+                  "at": 5.1,
+                  "pose": "fingers_explain"
+                }
+              ]
+            }
+          ],
+          "heading": "An agent is a loop",
+          "detail": "Ask, act, report back, repeat.",
+          "focus": [
+            2
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "I call Max, and keep his entire reply. If he didn't ask for a tool, he's finished, and we stop.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "loop",
+          "chars": [
+            {
+              "who": "fingers_explain",
+              "cues": [
+                {
+                  "at": 2.2,
+                  "pose": "fingers_shrug"
+                },
+                {
+                  "at": 4.0,
+                  "pose": "fingers_fold"
+                }
+              ]
+            }
+          ],
+          "heading": "Is he done?",
+          "detail": "Only tool_use keeps the loop going.",
+          "focus": [
+            3,
+            9,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "If he did, I run it, hand him the result, and go round again.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "loop",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "cues": [
+                {
+                  "at": 1.2,
+                  "pose": "fingers_explain"
+                },
+                {
+                  "at": 2.8,
+                  "pose": "fingers_fold"
+                }
+              ]
+            }
+          ],
+          "heading": "Go round again",
+          "detail": "Run the tools, send back the results.",
+          "focus": [
+            12,
+            13,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "A second tart! A candlestick! Count the chandeliers. Now count them again, with feeling!",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": -60,
+              "cues": [
+                {
+                  "at": 0,
+                  "x": -60,
+                  "speed": 99
+                },
+                {
+                  "at": 0.1,
+                  "x": 590,
+                  "speed": 6
+                },
+                {
+                  "at": 1.5,
+                  "x": 590,
+                  "speed": 99
+                },
+                {
+                  "at": 1.6,
+                  "x": -60,
+                  "speed": 6
+                },
+                {
+                  "at": 3.0,
+                  "x": -60,
+                  "speed": 99
+                },
+                {
+                  "at": 3.1,
+                  "x": 590,
+                  "speed": 6
+                },
+                {
+                  "at": 4.7,
+                  "x": 590,
+                  "speed": 99
+                },
+                {
+                  "at": 4.8,
+                  "x": -60,
+                  "speed": 6
+                }
+              ]
+            },
+            {
+              "who": "max_point",
+              "x": 264,
+              "cues": [
+                {
+                  "at": 2.2,
+                  "pose": "max_explain",
+                  "wag": true
+                },
+                {
+                  "at": 4.3,
+                  "pose": "max_point"
+                },
+                {
+                  "at": 5.8,
+                  "pose": "max_explain"
+                }
+              ]
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "sfx": "steps",
+          "turns": [
+            [
+              0,
+              11
+            ],
+            [
+              1.0,
+              12
+            ],
+            [
+              2.0,
+              13
+            ],
+            [
+              3.0,
+              14
+            ],
+            [
+              4.4,
+              15
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Does he ever stop?",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_carry",
+              "x": 130,
+              "cues": [
+                {
+                  "at": 0.9,
+                  "pose": "fingers_tired"
+                }
+              ]
+            },
+            {
+              "who": "max_smooth",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "zoom": 0,
+          "turns": [
+            [
+              0,
+              16
+            ],
+            [
+              0.7,
+              17
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "Eighteen. Nineteen. Twenty. Stop.",
+      "hold": 0.6,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_tired",
+              "x": 130
+            },
+            {
+              "who": "max_point",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400,
+              "cues": [
+                {
+                  "at": 2.1,
+                  "pose": "penny_stamp"
+                },
+                {
+                  "at": 2.85,
+                  "pose": "penny_type",
+                  "type": false
+                },
+                {
+                  "at": 3.4,
+                  "pose": "penny_look"
+                }
+              ]
+            }
+          ],
+          "sfx": "stamp",
+          "zoom": 2,
+          "turns": [
+            [
+              0,
+              18
+            ],
+            [
+              1.0,
+              19
+            ],
+            [
+              1.9,
+              20
+            ]
+          ],
+          "cap": 20,
+          "sfxAt": 2.85
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "Twenty turns, then it throws an error. Without a cap, he goes on forever. So does the bill.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "loop",
+          "chars": [
+            {
+              "who": "penny_type",
+              "cues": [
+                {
+                  "at": 2.4,
+                  "pose": "penny_look"
+                },
+                {
+                  "at": 4.7,
+                  "pose": "penny_type"
+                }
+              ]
+            }
+          ],
+          "heading": "Always cap the turns",
+          "detail": "Somebody has to say stop.",
+          "focus": [
+            1,
+            16
+          ],
+          "sfx": "tape"
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "I was one tart away from genius.",
+      "hold": 0.4,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_carry",
+              "x": 130
+            },
+            {
+              "who": "max_baffled",
+              "x": 264,
+              "cues": [
+                {
+                  "at": 0.9,
+                  "pose": "max_explain"
+                },
+                {
+                  "at": 2.3,
+                  "pose": "max_smooth"
+                }
+              ]
+            },
+            {
+              "who": "penny_type",
+              "x": 400
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "Two things at once! The weather in Lisbon, and the weather in Porto.",
+      "chapter": "Parallel calls and failed tools",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_explain",
+              "x": 264,
+              "cues": [
+                {
+                  "at": 2.4,
+                  "pose": "max_smooth"
+                },
+                {
+                  "at": 3.4,
+                  "pose": "max_explain"
+                }
+              ]
+            },
+            {
+              "who": "penny_type",
+              "x": 400,
+              "cues": [
+                {
+                  "at": 3.0,
+                  "pose": "penny_look"
+                }
+              ]
+            }
+          ],
+          "heading": "Two things at once",
+          "detail": "Parallel tool calls.",
+          "sfx": "whoosh",
+          "slam": 1.5
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Why Porto?",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130,
+              "cues": [
+                {
+                  "at": 0.35,
+                  "pose": "fingers_shrug"
+                }
+              ]
+            },
+            {
+              "who": "max_smooth",
+              "x": 264
+            },
+            {
+              "who": "penny_type",
+              "x": 400
+            }
+          ],
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "For the getaway. Obviously.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_explain",
+              "x": 264,
+              "cues": [
+                {
+                  "at": 1.35,
+                  "pose": "max_smooth"
+                }
+              ]
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Two requests in one reply. Neither needs the other, so I run them at the same time.",
+      "do": [
+        {
+          "at": 0,
+          "art": "street",
+          "kind": "panels",
+          "panels": [
+            {
+              "who": "fingers_radio",
+              "name": "Lisbon",
+              "note": "19°C, light wind",
+              "cues": [
+                {
+                  "at": 1.5,
+                  "pose": "fingers_explain"
+                },
+                {
+                  "at": 3.2,
+                  "pose": "fingers_radio"
+                }
+              ]
+            },
+            {
+              "who": "fingers_radio",
+              "name": "Porto",
+              "note": "16°C, showers",
+              "art": "porto",
+              "cues": [
+                {
+                  "at": 1.5,
+                  "pose": "fingers_shrug"
+                },
+                {
+                  "at": 3.2,
+                  "pose": "fingers_radio"
+                }
+              ]
+            }
+          ],
+          "sfx": "rain"
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Both results go back in one message, each with its own ID. Split them up, and he learns to stop asking for two at once.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "parallel",
+          "chars": [
+            {
+              "who": "fingers_explain",
+              "cues": [
+                {
+                  "at": 2.0,
+                  "pose": "fingers_fold"
+                },
+                {
+                  "at": 3.4,
+                  "pose": "fingers_shrug"
+                },
+                {
+                  "at": 5.3,
+                  "pose": "fingers_fold"
+                }
+              ]
+            }
+          ],
+          "heading": "One message back",
+          "detail": "Every request gets its own result.",
+          "focus": [
+            4,
+            5
+          ],
+          "sfx": "radio"
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "And now, release the pigeon!",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_smooth",
+              "x": 264,
+              "cues": [
+                {
+                  "at": 0.8,
+                  "pose": "max_point"
+                }
+              ]
+            },
+            {
+              "who": "penny_type",
+              "x": 400
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "We don't have a pigeon.",
+      "hold": 0.6,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130,
+              "cues": [
+                {
+                  "at": 0.45,
+                  "pose": "fingers_shrug"
+                },
+                {
+                  "at": 1.5,
+                  "pose": "fingers_fold"
+                }
+              ]
+            },
+            {
+              "who": "max_point",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "He asked for a tool that doesn't exist. I don't crash, and I don't ignore him. I send back a result marked as an error. Unknown tool: pigeon.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "runtool",
+          "chars": [
+            {
+              "who": "fingers_explain",
+              "cues": [
+                {
+                  "at": 1.2,
+                  "pose": "fingers_shrug"
+                },
+                {
+                  "at": 2.5,
+                  "pose": "fingers_fold"
+                },
+                {
+                  "at": 4.5,
+                  "pose": "fingers_radio"
+                },
+                {
+                  "at": 7.4,
+                  "pose": "fingers_shrug"
+                }
+              ]
+            }
+          ],
+          "heading": "No such tool",
+          "detail": "is_error: true, and say why.",
+          "focus": [
+            2,
+            3,
+            4
+          ],
+          "sfx": "stamp"
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Same if a tool breaks. Catch it, and tell him what went wrong. He can work with that.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "runtool",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "cues": [
+                {
+                  "at": 1.1,
+                  "pose": "fingers_radio"
+                },
+                {
+                  "at": 3.2,
+                  "pose": "fingers_explain"
+                }
+              ]
+            }
+          ],
+          "heading": "A tool that breaks",
+          "detail": "The model can only react to what it's told.",
+          "focus": [
+            6,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "No pigeon. Very well. We shall use the telephone.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_baffled",
+              "x": 264,
+              "cues": [
+                {
+                  "at": 0.8,
+                  "pose": "max_smooth"
+                },
+                {
+                  "at": 1.8,
+                  "pose": "max_explain"
+                }
+              ]
+            },
+            {
+              "who": "penny_type",
+              "x": 400
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "The error worked. He had a sensible idea.",
+      "hold": 0.4,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_smooth",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400,
+              "cues": [
+                {
+                  "at": 1.1,
+                  "pose": "penny_type"
+                },
+                {
+                  "at": 2.1,
+                  "pose": "penny_look"
+                }
+              ]
+            }
+          ],
+          "zoom": 2
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "Meanwhile, the shop has an order. Somebody has to pay for the tarts.",
+      "chapter": "Structured outputs",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_carry",
+              "x": 130
+            },
+            {
+              "who": "max_smooth",
+              "x": 264
+            },
+            {
+              "who": "penny_type",
+              "x": 400,
+              "cues": [
+                {
+                  "at": 1.9,
+                  "pose": "penny_look"
+                }
+              ]
+            }
+          ],
+          "heading": "Meanwhile, an order",
+          "detail": "Turn an email into data.",
+          "sfx": "tape",
+          "slam": 1.6
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Max, there's an email from Ana. I need her name, her email, the product, and how many.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "order",
+          "chars": [
+            {
+              "who": "fingers_radio",
+              "cues": [
+                {
+                  "at": 2.3,
+                  "pose": "fingers_explain"
+                },
+                {
+                  "at": 4.7,
+                  "pose": "fingers_fold"
+                }
+              ]
+            }
+          ],
+          "heading": "Just the data",
+          "detail": "Four fields, for the order book.",
+          "focus": [
+            2
+          ],
+          "sfx": "radio"
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "Ah, Ana. A woman of taste. She writes to us, at midnight, of valves. Two of them. Tubeless, like the stars.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_smooth",
+              "x": 264,
+              "cues": [
+                {
+                  "at": 2.7,
+                  "pose": "max_explain"
+                },
+                {
+                  "at": 5.6,
+                  "pose": "max_smooth"
+                },
+                {
+                  "at": 6.7,
+                  "pose": "max_explain"
+                },
+                {
+                  "at": 8.0,
+                  "pose": "max_smooth"
+                }
+              ]
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "Which column is midnight?",
+      "hold": 0.6,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_smooth",
+              "x": 264
+            },
+            {
+              "who": "penny_type",
+              "x": 400,
+              "cues": [
+                {
+                  "at": 0,
+                  "type": false
+                },
+                {
+                  "at": 0.35,
+                  "pose": "penny_look"
+                }
+              ]
+            }
+          ],
+          "zoom": 2
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Asking nicely for JSON works most of the time. So I stop asking. Output config, JSON Schema. Now he can't answer in any other shape.",
+      "say": "Asking nicely for Jason works most of the time. So I stop asking. Output config. Jason skeema. Now he can't answer in any other shape.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "format",
+          "chars": [
+            {
+              "who": "fingers_shrug",
+              "cues": [
+                {
+                  "at": 3.3,
+                  "pose": "fingers_fold"
+                },
+                {
+                  "at": 4.3,
+                  "pose": "fingers_explain"
+                }
+              ]
+            }
+          ],
+          "heading": "Hand him a form",
+          "detail": "output_config.format shapes the whole reply.",
+          "focus": [
+            1,
+            2,
+            3
+          ],
+          "sfx": "whoosh"
+        },
+        {
+          "at": 6.5,
+          "art": "van",
+          "kind": "split",
+          "snippet": "format",
+          "chars": [
+            {
+              "who": "fingers_explain",
+              "cues": [
+                {
+                  "at": 1.0,
+                  "pose": "fingers_fold"
+                }
+              ]
+            }
+          ],
+          "heading": "Hand him a form",
+          "detail": "Four required fields, and nothing extra.",
+          "focus": [
+            7,
+            8,
+            9,
+            10,
+            12,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "Name: Ana. Email: ana@example.com. Product: 60 mm tubeless valve. Quantity: 2.",
+      "say": "Name: Ana. Email: ana at example dot com. Product: sixty millimeter tubeless valve. Quantity: two.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_form",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "sfx": "cut",
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "Four fields. No midnight. Leave him like that.",
+      "hold": 0.3,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "diagram",
+          "heading": "The order",
+          "detail": "Every field, the right type, nothing extra.",
+          "columns": [
+            [
+              "name",
+              "Ana",
+              "string"
+            ],
+            [
+              "email",
+              "ana@",
+              "example.com"
+            ],
+            [
+              "product",
+              "Valve",
+              "60 mm tubeless"
+            ],
+            [
+              "quantity",
+              "2",
+              "integer"
+            ]
+          ],
+          "sfx": "stamp"
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "I feel so tidy.",
+      "hold": 0.5,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_form",
+              "x": 264,
+              "cues": [
+                {
+                  "at": 1.7,
+                  "pose": "max_baffled"
+                }
+              ]
+            },
+            {
+              "who": "penny_type",
+              "x": 400
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "duarte",
+      "text": "Casino Grande, the dining room. What day, what time, and how many?",
+      "chapter": "Strict tools, and what to check",
+      "do": [
+        {
+          "at": 0,
+          "art": "dining",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 170
+            },
+            {
+              "who": "duarte_book",
+              "x": 330,
+              "cues": [
+                {
+                  "at": 1.9,
+                  "pose": "duarte_bow"
+                },
+                {
+                  "at": 2.7,
+                  "pose": "duarte_book"
+                }
+              ]
+            }
+          ],
+          "heading": "Table for three",
+          "detail": "A tool with a very strict form.",
+          "sfx": "sting",
+          "slam": 1.7
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "Soonish. Nineish. A party of some intimacy.",
+      "do": [
+        {
+          "at": 0,
+          "art": "dining",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_radio",
+              "x": 170
+            },
+            {
+              "who": "duarte_book",
+              "x": 330
+            }
+          ],
+          "sfx": "radio"
+        }
+      ]
+    },
+    {
+      "who": "duarte",
+      "text": "Some intimacy is not a number.",
+      "hold": 0.5,
+      "do": [
+        {
+          "at": 0,
+          "art": "dining",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_radio",
+              "x": 170,
+              "cues": [
+                {
+                  "at": 0.9,
+                  "pose": "fingers_shrug"
+                }
+              ]
+            },
+            {
+              "who": "duarte_book",
+              "x": 330,
+              "cues": [
+                {
+                  "at": 0.35,
+                  "pose": "duarte_refuse"
+                }
+              ]
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "So tools get a form too. Strict: true. Now his input always fits: a date, one of three times, and a whole number of people.",
+      "do": [
+        {
+          "at": 0,
+          "art": "dining",
+          "kind": "split",
+          "snippet": "strict",
+          "chars": [
+            {
+              "who": "fingers_explain",
+              "cues": [
+                {
+                  "at": 1.5,
+                  "pose": "fingers_fold"
+                },
+                {
+                  "at": 2.9,
+                  "pose": "fingers_explain"
+                }
+              ]
+            }
+          ],
+          "heading": "strict: true",
+          "detail": "The tool's input always matches its schema.",
+          "focus": [
+            4
+          ],
+          "sfx": "whoosh"
+        },
+        {
+          "at": 4.7,
+          "art": "dining",
+          "kind": "split",
+          "snippet": "strict",
+          "chars": [
+            {
+              "who": "fingers_explain",
+              "cues": [
+                {
+                  "at": 2.6,
+                  "pose": "fingers_fold"
+                }
+              ]
+            }
+          ],
+          "heading": "strict: true",
+          "detail": "The tool's input always matches its schema.",
+          "focus": [
+            8,
+            9,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "Date: December twenty-first. Time: twenty-one hundred. Party size: three.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "max_form",
+              "x": 250
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "sfx": "cut",
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "duarte",
+      "text": "Table number nine is yours.",
+      "hold": 0.5,
+      "do": [
+        {
+          "at": 0,
+          "art": "dining",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_radio",
+              "x": 170,
+              "cues": [
+                {
+                  "at": 0.9,
+                  "pose": "fingers_fold"
+                }
+              ]
+            },
+            {
+              "who": "duarte_book",
+              "x": 330,
+              "cues": [
+                {
+                  "at": 0.6,
+                  "pose": "duarte_bow"
+                }
+              ]
+            }
+          ],
+          "sfx": "bell",
+          "sfxAt": 1.7
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "One warning. A form only counts if he finishes it.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_smooth",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400,
+              "cues": [
+                {
+                  "at": 0.8,
+                  "pose": "penny_type"
+                },
+                {
+                  "at": 2.4,
+                  "pose": "penny_look"
+                }
+              ]
+            }
+          ],
+          "zoom": 2
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "Name: Ana. Email: ana at",
+      "say": "Name: Ana. Email: ana at...",
+      "hold": 0.9,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_form",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "zoom": 1
+        },
+        {
+          "at": "end",
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_form",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "zoom": 1,
+          "freeze": "max",
+          "sfx": "cut"
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "Max tokens, again. Half a form. Do not file it.",
+      "hold": 0.3,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_form",
+              "x": 264
+            },
+            {
+              "who": "penny_type",
+              "x": 400,
+              "cues": [
+                {
+                  "at": 0,
+                  "type": false
+                },
+                {
+                  "at": 0.4,
+                  "pose": "penny_look"
+                },
+                {
+                  "at": 2.8,
+                  "pose": "penny_stamp"
+                },
+                {
+                  "at": 3.75,
+                  "pose": "penny_type",
+                  "type": false
+                },
+                {
+                  "at": 4.3,
+                  "pose": "penny_look"
+                }
+              ]
+            }
+          ],
+          "sfx": "stamp",
+          "zoom": 2,
+          "freeze": "max",
+          "sfxAt": 3.75
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "So check the stop reason before you parse. And check the numbers yourself. A whole number can still be minus two.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "split",
+          "snippet": "check",
+          "chars": [
+            {
+              "who": "fingers_explain",
+              "cues": [
+                {
+                  "at": 1.4,
+                  "pose": "fingers_fold"
+                }
+              ]
+            }
+          ],
+          "heading": "Finished? Then parse.",
+          "detail": "Only end_turn means complete JSON.",
+          "focus": [
+            1,
+            2
+          ],
+          "sfx": "whoosh"
+        },
+        {
+          "at": 2.5,
+          "art": "van",
+          "kind": "split",
+          "snippet": "check",
+          "chars": [
+            {
+              "who": "fingers_radio",
+              "cues": [
+                {
+                  "at": 0.6,
+                  "pose": "fingers_explain"
+                },
+                {
+                  "at": 3.4,
+                  "pose": "fingers_shrug"
+                }
+              ]
+            }
+          ],
+          "heading": "Then check the values",
+          "detail": "The schema won't enforce a minimum.",
+          "focus": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "who": "penny",
+      "text": "Then Ana would be sending valves to us.",
+      "hold": 0.4,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "fingers_fold",
+              "x": 130
+            },
+            {
+              "who": "max_smooth",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            }
+          ],
+          "zoom": 2
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "So. Loop until he's done, with a cap. Send back every result, even the bad ones. And when you need data, hand him a form.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "panels",
+          "panels": [
+            {
+              "who": "max_point",
+              "name": "Loop",
+              "note": "with a turn limit",
+              "cues": [
+                {
+                  "at": 1.5,
+                  "pose": "max_smooth"
+                }
+              ]
+            },
+            {
+              "who": "fingers_carry",
+              "name": "Report back",
+              "note": "errors too",
+              "art": "street",
+              "cues": [
+                {
+                  "at": 4.0,
+                  "pose": "fingers_shrug"
+                }
+              ]
+            },
+            {
+              "who": "max_form",
+              "name": "Fill the form",
+              "note": "then check it"
+            }
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "Everything is ready. If only we had a pigeon.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "max_explain",
+              "x": 264,
+              "cues": [
+                {
+                  "at": 1.4,
+                  "pose": "max_baffled"
+                }
+              ]
+            },
+            {
+              "who": "penny_type",
+              "x": 400
+            }
+          ],
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "I wrote a handler.",
+      "hold": 0.9,
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "max_baffled",
+              "x": 264
+            },
+            {
+              "who": "penny_look",
+              "x": 400
+            },
+            {
+              "who": "fingers_pigeon",
+              "x": 130
+            }
+          ],
+          "sfx": "coo",
+          "sfxAt": 1.2
+        }
+      ]
+    },
+    {
+      "who": "fingers",
+      "text": "Next time: ten thousand blueprints, and one very small van window. The lessons are at dunderquest dot com slash learn slash A I.",
+      "do": [
+        {
+          "at": 0,
+          "art": "van",
+          "kind": "outro",
+          "chars": [
+            {
+              "who": "fingers_pigeon",
+              "x": 88
+            },
+            {
+              "who": "max_smooth",
+              "x": 448,
+              "cues": [
+                {
+                  "at": 9.6,
+                  "pose": "max_explain"
+                },
+                {
+                  "at": 10.5,
+                  "pose": "max_smooth"
+                },
+                {
+                  "at": 11.3,
+                  "pose": "max_baffled"
+                }
+              ]
+            }
+          ],
+          "heading": "The Blueprint Room",
+          "detail": "Embeddings and RAG: finding the page that matters.",
+          "sfx": "sting"
+        }
+      ]
+    },
+    {
+      "who": "max",
+      "text": "A table for three! Marvellous. Who are the other two?"
+    }
+  ]
+}
