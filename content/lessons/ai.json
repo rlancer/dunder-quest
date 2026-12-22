@@ -471,6 +471,11 @@
       "title": "The agent loop",
       "summary": "Call the model, run the tools it asks for, send the results, repeat: with parallel calls, errors and a turn limit.",
       "intro": "An agent is tool use in a loop. The model decides which tools to call and when it's done; your code runs the calls and feeds the results back. The loop itself is a dozen lines, and most of the care goes into its edges: parallel calls, failing tools, and knowing when to stop.",
+      "video": {
+        "slug": "ai-agent-loop",
+        "start": "0:00",
+        "label": "The agent loop"
+      },
       "cards": [
         {
           "id": "loop",
@@ -581,6 +586,11 @@
       "title": "Structured outputs",
       "summary": "Get JSON that's guaranteed to match your schema with output_config.format, keep tool inputs valid with strict: true, and know the limits.",
       "intro": "Asking a model for 'JSON only' in the prompt works most of the time, and most of the time isn't good enough for code that parses the result. Structured outputs constrain the model while it generates, so the reply always matches your JSON Schema.",
+      "video": {
+        "slug": "ai-agent-loop",
+        "start": "1:53",
+        "label": "Structured outputs"
+      },
       "cards": [
         {
           "id": "output-format",

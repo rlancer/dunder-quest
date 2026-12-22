@@ -2,7 +2,7 @@
 
 The video course for [AI engineering](../../lessons/ai.json), five episodes. Rob picked it from three pitches on 21 December 2026 (the others were *Mementoken*, an amnesia thriller, and *I Dream of JSON*, a genie sitcom).
 
-**Status:** episode 1 is live on YouTube (`RDx-Nm3ra1A`, 21 December 2026) and cued on lessons 1 to 4. Its script and shots are in [tools/episode1.py](tools/episode1.py). Episode 2, `ai-agent-loop`, is made ([tools/episode2.py](tools/episode2.py)) but not uploaded: it waits for Rob to watch it, and once it's up it gets cued on lessons 5 and 6.
+**Status:** episode 1 is live on YouTube (`RDx-Nm3ra1A`, 21 December 2026) and cued on lessons 1 to 4. Its script and shots are in [tools/episode1.py](tools/episode1.py). Episode 2 is live too (`cMZcgByv2sA`, 22 December 2026) and cued on lessons 5 and 6; its script and shots are in [tools/episode2.py](tools/episode2.py).
 
 **The premise.** A slick casino heist, except the mastermind can't leave the van. Max is a model: he plans everything, touches nothing, and forgets the whole job between radio calls. The crew are the code around him. They want back the brass bell from their own bicycle shop, which the Casino Grande in Lisbon won't return. Nobody gets hurt, and nothing is taken that isn't theirs.
 
