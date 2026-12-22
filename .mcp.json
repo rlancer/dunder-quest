@@ -2,7 +2,7 @@
   "mcpServers": {
     "exuvia": {
       "type": "http",
-      "url": "https://exuvia.dunderquest.com/p/dunder-quest-ops/mcp",
+      "url": "https://exuvia.dunderquest.com/mcp",
       "headers": {
         "Authorization": "Bearer ${EXUVIA_API_TOKEN:-}"
       }
