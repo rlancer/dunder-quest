@@ -1,0 +1,318 @@
+{
+  "title": "Does this AI's code work? Python zip stops early",
+  "game": "dunder-quest",
+  "level": "intermediate",
+  "url": "dunderquest.com/daily",
+  "youtube": {
+    "title": "Does this AI's code work? Python zip stops early #python",
+    "description": "An AI used zip to check that two lists match. Can you spot the example it gets wrong before the timer runs out? zip stops at the end of the shorter list, so the extra item is never looked at. Python can compare lists directly: a == b checks the values, the order and the length.\n\nThe bug:\ndef match(a, b):\n    return all(x == y for x, y in zip(a, b))\n\nThe fix:\ndef match(a, b):\n    return a == b\n\nThere's a new AI code review to solve every day, free with no sign-up: https://dunderquest.com/daily/\n\nLike and subscribe for more one-minute coding lessons.",
+    "tags": [
+      "python zip",
+      "python zip different lengths",
+      "python compare two lists",
+      "python list equality",
+      "python zip stops at shortest",
+      "ai generated code bugs",
+      "code review",
+      "spot the bug",
+      "learn python",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Dunder Quest"
+    ],
+    "video": "MuMYYovZz7I",
+    "published": ""
+  },
+  "lesson": [
+    {
+      "label": "The bug",
+      "code": [
+        "def match(a, b):",
+        "    return all(x == y for x, y in zip(a, b))"
+      ]
+    },
+    {
+      "label": "The fix",
+      "code": [
+        "def match(a, b):",
+        "    return a == b"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.1,
+  "tagline": "A new AI code review\nto solve every day.",
+  "background": "games/dunder-quest/assets/backgrounds/gorge_far.png",
+  "endBackground": "games/dunder-quest/assets/backgrounds/title_art.png",
+  "stage": {
+    "ambient": "art/amb_scene.jpg",
+    "endAmbient": "art/amb_end.jpg",
+    "bg": "height: 600px; left: -200px; top: -60px;",
+    "mid": "games/dunder-quest/assets/backgrounds/gorge_mid.png",
+    "midStyle": "height: 600px; left: -200px; top: -130px;"
+  },
+  "music": {
+    "file": "games/dunder-quest/assets/audio/music_gorge.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/dunder-quest/assets/audio",
+  "sfxFiles": {
+    "tick": "games/dunder-quest/assets/audio/bump.wav",
+    "right": "games/dunder-quest/assets/audio/pickup.wav",
+    "stamp": "games/dunder-quest/assets/audio/stomp.wav",
+    "buzz": "games/dunder-quest/assets/audio/break.wav",
+    "win": "games/dunder-quest/assets/audio/goal.wav",
+    "jump": "games/dunder-quest/assets/audio/jump.wav",
+    "sting": "games/dunder-quest/assets/audio/coconut.wav"
+  },
+  "sfxGain": {
+    "tick": -9,
+    "right": -12,
+    "stamp": -10,
+    "buzz": -9,
+    "jump": -12
+  },
+  "hook": {
+    "small": "DAILY CODE REVIEW",
+    "big": [
+      "DOES THIS",
+      "AI'S CODE WORK?"
+    ]
+  },
+  "review": "mismatch",
+  "language": "python",
+  "task": "Two lists match only if they have the same values, in the same order, and the same length.",
+  "programs": {
+    "bug": [
+      "def match(a, b):",
+      "    return all(x == y for x, y in zip(a, b))"
+    ],
+    "fix": [
+      "def match(a, b):",
+      "    return a == b"
+    ]
+  },
+  "marks": {
+    "bug": "zip(a, b)",
+    "fix": "a == b"
+  },
+  "examples": [
+    {
+      "call": "match([1], [1, 2])",
+      "want": "False",
+      "bug": "True",
+      "fix": "False"
+    },
+    {
+      "call": "match([3], [4])",
+      "want": "False",
+      "bug": "False",
+      "fix": "False"
+    },
+    {
+      "call": "match([], [])",
+      "want": "True",
+      "bug": "True",
+      "fix": "True"
+    }
+  ],
+  "claims": [
+    [
+      "len(list(zip([1], [1, 2])))",
+      "1"
+    ]
+  ],
+  "endCard": {
+    "eyebrow": "FREE · NO SIGN-UP",
+    "name": [
+      "DUNDER",
+      "QUEST"
+    ],
+    "sub": "Three quick questions a day, plus games, quizzes and lessons"
+  },
+  "cast": {
+    "squire": {
+      "name": "The Squire",
+      "sprite": "games/dunder-quest/assets/sprites/squire.png",
+      "voice": "will"
+    },
+    "tom": {
+      "name": "Tom the Enchanter",
+      "sprite": "games/dunder-quest/assets/sprites/foe_3.png",
+      "voice": "callum"
+    }
+  },
+  "beats": [
+    {
+      "who": "squire",
+      "text": "An AI checks if two lists of knights match. Does its code work?",
+      "say": "An AI checks if two lists of knights match. [suspiciously] Does its code work?"
+    },
+    {
+      "who": "tom",
+      "text": "Same knights, same order, and none missing!",
+      "say": "[grandly] Same knights, same order, and NONE missing!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "task"
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Which example does it get wrong? Or is it fine? Three seconds!",
+      "say": "[excited] Which example does it get wrong? Or is it fine? Three seconds!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "ask"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "count",
+          "n": 3,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+1.1",
+          "kind": "count",
+          "n": 2,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+2.1",
+          "kind": "count",
+          "n": 1,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+3.1",
+          "kind": "count",
+          "n": 0
+        }
+      ],
+      "hold": 3.2
+    },
+    {
+      "who": "squire",
+      "text": "Three isn't four. Nobody matches nobody. Everyone's here!",
+      "say": "Three isn't four. Nobody matches nobody. [cheerfully] Everyone's here!",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "result",
+          "row": 1,
+          "sfx": "right"
+        },
+        {
+          "at": 0.9,
+          "kind": "result",
+          "row": 2,
+          "sfx": "right"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "It's A! One list has an extra knight, and it said they match!",
+      "say": "[alarmed] It's A! One list has an EXTRA knight, and it said they match!",
+      "do": [
+        {
+          "at": 0.15,
+          "kind": "result",
+          "row": 0
+        },
+        {
+          "at": 0.2,
+          "stamp": "A IS WRONG",
+          "ok": true,
+          "check": "foundIt",
+          "tone": "bad",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "tom",
+      "text": "Zip stops when the shorter list runs out. It never saw the last one.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "mark"
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "squire",
+      "text": "So nobody noticed Sir Kevin fell in the gorge?",
+      "say": "[horrified] So nobody noticed Sir Kevin fell in the gorge?",
+      "do": [
+        {
+          "at": "end-0.6",
+          "kind": "jump",
+          "who": "squire",
+          "dur": 0.6,
+          "sfx": "jump"
+        }
+      ],
+      "hold": 0.35
+    },
+    {
+      "who": "tom",
+      "text": "Just ask if a equals b. Python checks every item, and the length.",
+      "say": "[wisely] Just ask if A equals B. Python checks every item, AND the length.",
+      "do": [
+        {
+          "at": 0.4,
+          "kind": "fix",
+          "sfx": "tick"
+        },
+        {
+          "at": "end-0.5",
+          "kind": "result",
+          "row": 0,
+          "sfx": "right"
+        },
+        {
+          "at": "end-0.2",
+          "kind": "result",
+          "row": 1,
+          "sfx": "right"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "result",
+          "row": 2,
+          "sfx": "right"
+        },
+        {
+          "at": "end+0.35",
+          "stamp": "ALL THREE RIGHT",
+          "ok": true,
+          "check": "allRight",
+          "tone": "good",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.7
+    },
+    {
+      "who": "squire",
+      "text": "There's a new one every day at dunderquest.com/daily. Like and subscribe for more!",
+      "say": "[cheerfully] There's a new one every day at dunderquest dot com, slash daily. Like and subscribe for more!",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "title": "Does this AI's SQL work? COUNT(DISTINCT) and NULL",
+  "game": "lieutenant",
+  "level": "beginner",
+  "url": "dunderquest.com/daily",
+  "youtube": {
+    "title": "Does this AI's SQL work? COUNT(DISTINCT) and NULL #sql",
+    "description": "An AI wrote this query to count different buyers and leave out guests. Does it get one of the examples wrong, or is it fine? Have a go before the timer runs out. DISTINCT counts each buyer once, and COUNT of a column skips NULL. Zero is a real value, so buyer 0 still counts.\n\nThe code, which works:\nSELECT COUNT(DISTINCT buyer) FROM sales;\n\nThere's a new AI code review to solve every day, free with no sign-up: https://dunderquest.com/daily/\n\nLike and subscribe for more one-minute coding lessons.",
+    "tags": [
+      "sql count distinct",
+      "count distinct null",
+      "does count ignore null",
+      "sql null vs zero",
+      "sql count unique values",
+      "ai generated code bugs",
+      "code review",
+      "spot the bug",
+      "learn sql",
+      "Just One More JOIN",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Just One More JOIN"
+    ],
+    "video": "SzYb0oS8Ia0",
+    "published": ""
+  },
+  "lesson": [
+    {
+      "label": "This works",
+      "code": [
+        "SELECT COUNT(DISTINCT buyer) FROM sales;"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.1,
+  "tagline": "A new AI code review\nto solve every day.",
+  "background": "games/lieutenant/assets/backgrounds/hotel.png",
+  "endBackground": "games/lieutenant/assets/backgrounds/title.png",
+  "stage": {
+    "ambient": "art/amb_scene.jpg",
+    "endAmbient": "art/amb_end.jpg",
+    "bg": "height: 700px; left: -60px; top: -140px;"
+  },
+  "music": {
+    "file": "games/lieutenant/assets/audio/music_case.ogg",
+    "gain_db": -20
+  },
+  "sfx": "games/lieutenant/assets/audio",
+  "sfxFiles": {
+    "tick": "games/lieutenant/assets/audio/bump.wav",
+    "right": "games/lieutenant/assets/audio/page.wav",
+    "stamp": "games/lieutenant/assets/audio/bump.wav",
+    "buzz": "games/lieutenant/assets/audio/buzz.wav",
+    "win": "games/lieutenant/assets/audio/ding.wav",
+    "jump": "games/lieutenant/assets/audio/turn.wav",
+    "sting": "games/lieutenant/assets/audio/sting.wav"
+  },
+  "sfxGain": {
+    "tick": -9,
+    "right": -12,
+    "stamp": -10,
+    "buzz": -9,
+    "jump": -12
+  },
+  "hook": {
+    "small": "DAILY CODE REVIEW",
+    "big": [
+      "DOES THIS",
+      "AI'S SQL WORK?"
+    ]
+  },
+  "review": "buyers",
+  "language": "sql",
+  "table": "sales(buyer)",
+  "task": "Count the different buyers. A NULL buyer is a guest, so leave guests out.",
+  "programs": {
+    "bug": [
+      "SELECT COUNT(DISTINCT buyer) FROM sales;"
+    ]
+  },
+  "marks": {
+    "bug": "COUNT(DISTINCT buyer)"
+  },
+  "examples": [
+    {
+      "call": "(1), (1), (2)",
+      "want": "2",
+      "bug": "2"
+    },
+    {
+      "call": "(NULL), (NULL)",
+      "want": "0",
+      "bug": "0"
+    },
+    {
+      "call": "(0), (NULL), (0)",
+      "want": "1",
+      "bug": "1"
+    }
+  ],
+  "claims": [
+    [
+      "SELECT COUNT(x) FROM (SELECT 0 AS x UNION ALL SELECT NULL)",
+      "1"
+    ]
+  ],
+  "endCard": {
+    "eyebrow": "FREE · NO SIGN-UP",
+    "name": [
+      "DUNDER",
+      "QUEST"
+    ],
+    "sub": "Three quick questions a day, plus games, quizzes and lessons"
+  },
+  "cast": {
+    "lt": {
+      "name": "Lt. Colonna",
+      "sprite": "games/lieutenant/assets/sprites/lt.png",
+      "voice": "chris"
+    },
+    "sloane": {
+      "name": "Mrs. Sloane",
+      "sprite": "games/lieutenant/assets/sprites/sloane.png",
+      "voice": "matilda"
+    }
+  },
+  "beats": [
+    {
+      "who": "lt",
+      "text": "An AI wrote this query. Does it work?",
+      "say": "[thoughtfully] An AI wrote this query. Does it work?"
+    },
+    {
+      "who": "sloane",
+      "text": "Count each buyer once. And leave out the guests. They're null.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "task"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Which example does it get wrong? Or is it fine? Three seconds!",
+      "say": "[politely] Which example does it get wrong? Or is it fine? Three seconds.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "ask"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "count",
+          "n": 3,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+1.1",
+          "kind": "count",
+          "n": 2,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+2.1",
+          "kind": "count",
+          "n": 1,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+3.1",
+          "kind": "count",
+          "n": 0
+        }
+      ],
+      "hold": 3.2
+    },
+    {
+      "who": "sloane",
+      "text": "It's C. Nobody has the number zero. That's a mistake!",
+      "say": "[confidently] It's C. Nobody has the number zero. That's a mistake!"
+    },
+    {
+      "who": "lt",
+      "text": "It's D, ma'am. The code works. It gets all three right.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "result",
+          "row": 0,
+          "sfx": "right"
+        },
+        {
+          "at": 0.35,
+          "kind": "result",
+          "row": 1,
+          "sfx": "right"
+        },
+        {
+          "at": 0.6,
+          "kind": "result",
+          "row": 2,
+          "sfx": "right"
+        },
+        {
+          "at": 0.9,
+          "stamp": "D. IT WORKS",
+          "ok": true,
+          "check": "allRight",
+          "tone": "good",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "lt",
+      "text": "Distinct counts each buyer once. And count skips the nulls by itself.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "mark"
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "sloane",
+      "text": "And buyer number zero?",
+      "say": "[suspiciously] And buyer number zero?"
+    },
+    {
+      "who": "lt",
+      "text": "Zero is a real value. Null means there's no value at all.",
+      "hold": 0.3
+    },
+    {
+      "who": "sloane",
+      "text": "So the AI was right, and I was wrong? Strike that from the record!",
+      "say": "[appalled] So the AI was right, and I was WRONG? Strike that from the record!",
+      "do": [
+        {
+          "at": "end-0.6",
+          "kind": "jump",
+          "who": "sloane",
+          "dur": 0.6,
+          "sfx": "jump"
+        }
+      ],
+      "hold": 0.6
+    },
+    {
+      "who": "lt",
+      "text": "There's a new one every day at dunderquest.com/daily. Like and subscribe for more!",
+      "say": "[politely] There's a new one every day at dunderquest dot com, slash daily. Like and subscribe for more!",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

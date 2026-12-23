@@ -1,0 +1,272 @@
+{
+  "title": "Does this AI's SQL work? BETWEEN and range edges",
+  "game": "lieutenant",
+  "level": "beginner",
+  "url": "dunderquest.com/daily",
+  "youtube": {
+    "title": "Does this AI's SQL work? BETWEEN and range edges #sql",
+    "description": "An AI wrote this query to count events in a range. Does it get one of the examples wrong, or is it fine? Have a go before the timer runs out. It includes 10 and leaves out 20, which is just what was asked for. BETWEEN 10 AND 20 would count 20 as well, and the next worker would count it again.\n\nThe code, which works:\nSELECT COUNT(*) FROM events\nWHERE tick ≥ 10 AND tick ‹ 20;\n(YouTube doesn't allow angle brackets, so ≥ and ‹ stand in for the real code here.)\n\nThere's a new AI code review to solve every day, free with no sign-up: https://dunderquest.com/daily/\n\nLike and subscribe for more one-minute coding lessons.",
+    "tags": [
+      "sql between inclusive",
+      "sql between vs greater than",
+      "sql range query",
+      "sql where range",
+      "off by one error sql",
+      "ai generated code bugs",
+      "code review",
+      "spot the bug",
+      "learn sql",
+      "Just One More JOIN",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Just One More JOIN"
+    ],
+    "video": "X6abUgGz4ec",
+    "published": ""
+  },
+  "lesson": [
+    {
+      "label": "This works",
+      "code": [
+        "SELECT COUNT(*) FROM events",
+        "WHERE tick >= 10 AND tick < 20;"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.1,
+  "tagline": "A new AI code review\nto solve every day.",
+  "background": "games/lieutenant/assets/backgrounds/hotel.png",
+  "endBackground": "games/lieutenant/assets/backgrounds/title.png",
+  "stage": {
+    "ambient": "art/amb_scene.jpg",
+    "endAmbient": "art/amb_end.jpg",
+    "bg": "height: 700px; left: -60px; top: -140px;"
+  },
+  "music": {
+    "file": "games/lieutenant/assets/audio/music_case.ogg",
+    "gain_db": -20
+  },
+  "sfx": "games/lieutenant/assets/audio",
+  "sfxFiles": {
+    "tick": "games/lieutenant/assets/audio/bump.wav",
+    "right": "games/lieutenant/assets/audio/page.wav",
+    "stamp": "games/lieutenant/assets/audio/bump.wav",
+    "buzz": "games/lieutenant/assets/audio/buzz.wav",
+    "win": "games/lieutenant/assets/audio/ding.wav",
+    "jump": "games/lieutenant/assets/audio/turn.wav",
+    "sting": "games/lieutenant/assets/audio/sting.wav"
+  },
+  "sfxGain": {
+    "tick": -9,
+    "right": -12,
+    "stamp": -10,
+    "buzz": -9,
+    "jump": -12
+  },
+  "hook": {
+    "small": "DAILY CODE REVIEW",
+    "big": [
+      "DOES THIS",
+      "AI'S SQL WORK?"
+    ]
+  },
+  "review": "window",
+  "language": "sql",
+  "table": "events(tick)",
+  "task": "Count events from tick 10 up to 19. Tick 20 belongs to the next worker.",
+  "programs": {
+    "bug": [
+      "SELECT COUNT(*) FROM events",
+      "WHERE tick >= 10 AND tick < 20;"
+    ]
+  },
+  "marks": {
+    "bug": "tick < 20"
+  },
+  "examples": [
+    {
+      "call": "(10), (19), (20)",
+      "want": "2",
+      "bug": "2"
+    },
+    {
+      "call": "(20), (21)",
+      "want": "0",
+      "bug": "0"
+    },
+    {
+      "call": "(9), (10), (10)",
+      "want": "2",
+      "bug": "2"
+    }
+  ],
+  "claims": [
+    [
+      "SELECT 20 BETWEEN 10 AND 20",
+      "1"
+    ]
+  ],
+  "endCard": {
+    "eyebrow": "FREE · NO SIGN-UP",
+    "name": [
+      "DUNDER",
+      "QUEST"
+    ],
+    "sub": "Three quick questions a day, plus games, quizzes and lessons"
+  },
+  "cast": {
+    "lt": {
+      "name": "Lt. Colonna",
+      "sprite": "games/lieutenant/assets/sprites/lt.png",
+      "voice": "chris"
+    },
+    "sloane": {
+      "name": "Mrs. Sloane",
+      "sprite": "games/lieutenant/assets/sprites/sloane.png",
+      "voice": "matilda"
+    }
+  },
+  "beats": [
+    {
+      "who": "lt",
+      "text": "An AI counts the events on this shift. Does its query work?",
+      "say": "[thoughtfully] An AI counts the events on this shift. Does its query work?"
+    },
+    {
+      "who": "sloane",
+      "text": "Ten counts. Nineteen counts. Twenty is the next shift.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "task"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Which example does it get wrong? Or is it fine? Three seconds!",
+      "say": "[politely] Which example does it get wrong? Or is it fine? Three seconds.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "ask"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "count",
+          "n": 3,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+1.1",
+          "kind": "count",
+          "n": 2,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+2.1",
+          "kind": "count",
+          "n": 1,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+3.1",
+          "kind": "count",
+          "n": 0
+        }
+      ],
+      "hold": 3.2
+    },
+    {
+      "who": "sloane",
+      "text": "It's A. There are three events, and it will count them all.",
+      "say": "[confidently] It's A. There are three events, and it will count them all."
+    },
+    {
+      "who": "lt",
+      "text": "It's D, ma'am. The query works. It gets all three right.",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "result",
+          "row": 0,
+          "sfx": "right"
+        },
+        {
+          "at": 0.35,
+          "kind": "result",
+          "row": 1,
+          "sfx": "right"
+        },
+        {
+          "at": 0.6,
+          "kind": "result",
+          "row": 2,
+          "sfx": "right"
+        },
+        {
+          "at": 0.9,
+          "stamp": "D. IT WORKS",
+          "ok": true,
+          "check": "allRight",
+          "tone": "good",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "lt",
+      "text": "Ten or more, and less than twenty. So twenty stays out.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "mark"
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "sloane",
+      "text": "Why not just say between ten and twenty?",
+      "say": "[impatiently] Why not just say \"between ten and twenty\"?"
+    },
+    {
+      "who": "lt",
+      "text": "Between includes both ends. So twenty would get counted twice.",
+      "say": "\"Between\" includes both ends. So twenty would get counted twice.",
+      "hold": 0.3
+    },
+    {
+      "who": "sloane",
+      "text": "Twice? Then I'd have two alibis. How wasteful!",
+      "say": "Twice? Then I'd have TWO alibis. [dryly] How wasteful!",
+      "do": [
+        {
+          "at": "end-0.6",
+          "kind": "jump",
+          "who": "sloane",
+          "dur": 0.6,
+          "sfx": "jump"
+        }
+      ],
+      "hold": 0.6
+    },
+    {
+      "who": "lt",
+      "text": "There's a new one every day at dunderquest.com/daily. Like and subscribe for more!",
+      "say": "[politely] There's a new one every day at dunderquest dot com, slash daily. Like and subscribe for more!",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

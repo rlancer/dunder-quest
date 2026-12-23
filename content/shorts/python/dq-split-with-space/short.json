@@ -1,0 +1,322 @@
+{
+  "title": "Does this AI's code work? Python split() vs split(' ')",
+  "game": "dunder-quest",
+  "level": "intermediate",
+  "url": "dunderquest.com/daily",
+  "youtube": {
+    "title": "Does this AI's code work? Python split() vs split(' ') #python",
+    "description": "An AI used split() to read the last field on a line. Can you spot the example it gets wrong before the timer runs out? split() with nothing in the brackets treats any run of spaces as one gap, and ignores spaces at the end, so an empty last field vanishes. split(\" \") splits at every single space and keeps the empty ones.\n\nThe bug:\ndef last(line):\n    return line.split()[-1]\n\nThe fix:\ndef last(line):\n    return line.split(\" \")[-1]\n\nThere's a new AI code review to solve every day, free with no sign-up: https://dunderquest.com/daily/\n\nLike and subscribe for more one-minute coding lessons.",
+    "tags": [
+      "python split",
+      "python split empty string",
+      "python split whitespace",
+      "python split vs split space",
+      "python parse line",
+      "ai generated code bugs",
+      "code review",
+      "spot the bug",
+      "learn python",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Dunder Quest"
+    ],
+    "video": "RW-RVmlkWk4",
+    "published": ""
+  },
+  "lesson": [
+    {
+      "label": "The bug",
+      "code": [
+        "def last(line):",
+        "    return line.split()[-1]"
+      ]
+    },
+    {
+      "label": "The fix",
+      "code": [
+        "def last(line):",
+        "    return line.split(\" \")[-1]"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.1,
+  "tagline": "A new AI code review\nto solve every day.",
+  "background": "games/dunder-quest/assets/backgrounds/ministry_far.png",
+  "endBackground": "games/dunder-quest/assets/backgrounds/title_art.png",
+  "stage": {
+    "ambient": "art/amb_scene.jpg",
+    "endAmbient": "art/amb_end.jpg",
+    "bg": "height: 600px; left: -200px; top: -60px;",
+    "mid": "games/dunder-quest/assets/backgrounds/ministry_mid.png",
+    "midStyle": "height: 600px; left: -200px; top: -130px;"
+  },
+  "music": {
+    "file": "games/dunder-quest/assets/audio/music_ministry.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/dunder-quest/assets/audio",
+  "sfxFiles": {
+    "tick": "games/dunder-quest/assets/audio/bump.wav",
+    "right": "games/dunder-quest/assets/audio/pickup.wav",
+    "stamp": "games/dunder-quest/assets/audio/stomp.wav",
+    "buzz": "games/dunder-quest/assets/audio/break.wav",
+    "win": "games/dunder-quest/assets/audio/goal.wav",
+    "jump": "games/dunder-quest/assets/audio/jump.wav",
+    "sting": "games/dunder-quest/assets/audio/coconut.wav"
+  },
+  "sfxGain": {
+    "tick": -9,
+    "right": -12,
+    "stamp": -10,
+    "buzz": -9,
+    "jump": -12
+  },
+  "hook": {
+    "small": "DAILY CODE REVIEW",
+    "big": [
+      "DOES THIS",
+      "AI'S CODE WORK?"
+    ]
+  },
+  "review": "csv",
+  "language": "python",
+  "task": "Each space separates two fields. Return the last field, even if it's empty.",
+  "programs": {
+    "bug": [
+      "def last(line):",
+      "    return line.split()[-1]"
+    ],
+    "fix": [
+      "def last(line):",
+      "    return line.split(\" \")[-1]"
+    ]
+  },
+  "marks": {
+    "bug": "split()",
+    "fix": "split(\" \")"
+  },
+  "examples": [
+    {
+      "call": "last(\"a b\")",
+      "want": "\"b\"",
+      "bug": "\"b\"",
+      "fix": "\"b\""
+    },
+    {
+      "call": "last(\"a  c\")",
+      "want": "\"c\"",
+      "bug": "\"c\"",
+      "fix": "\"c\""
+    },
+    {
+      "call": "last(\"a \")",
+      "want": "\"\"",
+      "bug": "\"a\"",
+      "fix": "\"\""
+    }
+  ],
+  "claims": [
+    [
+      "\"a \".split()",
+      "[\"a\"]"
+    ],
+    [
+      "\"a \".split(\" \")",
+      "[\"a\", \"\"]"
+    ]
+  ],
+  "endCard": {
+    "eyebrow": "FREE · NO SIGN-UP",
+    "name": [
+      "DUNDER",
+      "QUEST"
+    ],
+    "sub": "Three quick questions a day, plus games, quizzes and lessons"
+  },
+  "cast": {
+    "squire": {
+      "name": "The Squire",
+      "sprite": "games/dunder-quest/assets/sprites/squire.png",
+      "voice": "will"
+    },
+    "tom": {
+      "name": "Tom the Enchanter",
+      "sprite": "games/dunder-quest/assets/sprites/foe_3.png",
+      "voice": "callum"
+    }
+  },
+  "beats": [
+    {
+      "who": "squire",
+      "text": "An AI reads the last box on each form. Does its code work?",
+      "say": "An AI reads the last box on each form. [suspiciously] Does its code work?"
+    },
+    {
+      "who": "tom",
+      "text": "If the last box is empty, say it's empty!",
+      "say": "[grandly] If the last box is empty, SAY it's empty!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "task"
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Which example does it get wrong? Or is it fine? Three seconds!",
+      "say": "[excited] Which example does it get wrong? Or is it fine? Three seconds!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "ask"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "count",
+          "n": 3,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+1.1",
+          "kind": "count",
+          "n": 2,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+2.1",
+          "kind": "count",
+          "n": 1,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+3.1",
+          "kind": "count",
+          "n": 0
+        }
+      ],
+      "hold": 3.2
+    },
+    {
+      "who": "squire",
+      "text": "B, correct. C, correct. Stamp it!",
+      "say": "B, correct. C, correct. [cheerfully] Stamp it!",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "result",
+          "row": 0,
+          "sfx": "right"
+        },
+        {
+          "at": 0.9,
+          "kind": "result",
+          "row": 1,
+          "sfx": "right"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "It's C! The last box is empty, and it said a!",
+      "say": "[alarmed] It's C! The last box is EMPTY, and it said A!",
+      "do": [
+        {
+          "at": 0.15,
+          "kind": "result",
+          "row": 2
+        },
+        {
+          "at": 0.2,
+          "stamp": "C IS WRONG",
+          "ok": true,
+          "check": "foundIt",
+          "tone": "bad",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "tom",
+      "text": "Split with nothing in the brackets ignores spaces at the end. So the empty box vanished.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "mark"
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "squire",
+      "text": "I left the box for dragons blank, and it wrote my name?",
+      "say": "[terrified] I left the box for DRAGONS blank, and it wrote MY name?",
+      "do": [
+        {
+          "at": "end-0.6",
+          "kind": "jump",
+          "who": "squire",
+          "dur": 0.6,
+          "sfx": "jump"
+        }
+      ],
+      "hold": 0.35
+    },
+    {
+      "who": "tom",
+      "text": "Tell it to split on one space. Then empty boxes count.",
+      "say": "[wisely] Tell it to split on ONE space. Then empty boxes count.",
+      "do": [
+        {
+          "at": 0.4,
+          "kind": "fix",
+          "sfx": "tick"
+        },
+        {
+          "at": "end-0.5",
+          "kind": "result",
+          "row": 0,
+          "sfx": "right"
+        },
+        {
+          "at": "end-0.2",
+          "kind": "result",
+          "row": 1,
+          "sfx": "right"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "result",
+          "row": 2,
+          "sfx": "right"
+        },
+        {
+          "at": "end+0.35",
+          "stamp": "ALL THREE RIGHT",
+          "ok": true,
+          "check": "allRight",
+          "tone": "good",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.7
+    },
+    {
+      "who": "squire",
+      "text": "There's a new one every day at dunderquest.com/daily. Like and subscribe for more!",
+      "say": "[cheerfully] There's a new one every day at dunderquest dot com, slash daily. Like and subscribe for more!",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

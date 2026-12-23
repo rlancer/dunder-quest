@@ -1,0 +1,328 @@
+{
+  "title": "Does this AI's code work? JavaScript emoji length",
+  "game": "flatmates",
+  "level": "intermediate",
+  "url": "dunderquest.com/daily",
+  "youtube": {
+    "title": "Does this AI's code work? JavaScript emoji length #javascript",
+    "description": "An AI used .length to count the characters in a name. Can you spot the example it gets wrong before the timer runs out? JavaScript's length counts 16-bit units, and a rocket emoji takes two of them. Spreading the string into an array counts code points instead. Some emoji, like flags and families, are made of several code points, so they still count as more than one.\n\nThe bug:\nfunction size(name) {\n  return name.length;\n}\n\nThe fix:\nfunction size(name) {\n  return [...name].length;\n}\n\nThere's a new AI code review to solve every day, free with no sign-up: https://dunderquest.com/daily/\n\nLike and subscribe for more one-minute coding lessons.",
+    "tags": [
+      "javascript string length emoji",
+      "javascript emoji length 2",
+      "unicode code points javascript",
+      "utf-16 surrogate pairs",
+      "javascript count characters",
+      "ai generated code bugs",
+      "code review",
+      "spot the bug",
+      "learn javascript",
+      "Flatmates.js",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Flatmates.js"
+    ],
+    "video": "Hyt1TwZF4sw",
+    "published": ""
+  },
+  "lesson": [
+    {
+      "label": "The bug",
+      "code": [
+        "function size(name) {",
+        "  return name.length;",
+        "}"
+      ]
+    },
+    {
+      "label": "The fix",
+      "code": [
+        "function size(name) {",
+        "  return [...name].length;",
+        "}"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.1,
+  "tagline": "A new AI code review\nto solve every day.",
+  "background": "games/flatmates/assets/backgrounds/station_far.png",
+  "endBackground": "games/flatmates/assets/backgrounds/title.png",
+  "stage": {
+    "ambient": "art/amb_scene.jpg",
+    "endAmbient": "art/amb_end.jpg",
+    "bg": "height: 600px; left: -150px; top: -30px;"
+  },
+  "music": {
+    "file": "games/flatmates/assets/audio/music_station.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/flatmates/assets/audio",
+  "sfxFiles": {
+    "tick": "games/flatmates/assets/audio/bump.wav",
+    "right": "games/flatmates/assets/audio/pickup.wav",
+    "stamp": "games/flatmates/assets/audio/stomp.wav",
+    "buzz": "games/flatmates/assets/audio/break.wav",
+    "win": "games/flatmates/assets/audio/goal.wav",
+    "jump": "games/flatmates/assets/audio/jump.wav",
+    "sting": "games/flatmates/assets/audio/strum.wav"
+  },
+  "sfxGain": {
+    "tick": -9,
+    "right": -12,
+    "stamp": -10,
+    "buzz": -9,
+    "jump": -12
+  },
+  "hook": {
+    "small": "DAILY CODE REVIEW",
+    "big": [
+      "DOES THIS",
+      "AI'S CODE WORK?"
+    ]
+  },
+  "review": "unicode",
+  "language": "javascript",
+  "task": "Count the characters in a name. Here that means Unicode code points.",
+  "programs": {
+    "bug": [
+      "function size(name) {",
+      "  return name.length;",
+      "}"
+    ],
+    "fix": [
+      "function size(name) {",
+      "  return [...name].length;",
+      "}"
+    ]
+  },
+  "marks": {
+    "bug": "name.length",
+    "fix": "[...name].length"
+  },
+  "examples": [
+    {
+      "call": "size(\"Zoë\")",
+      "want": "3",
+      "bug": "3",
+      "fix": "3"
+    },
+    {
+      "call": "size(\"A🚀\")",
+      "want": "2",
+      "bug": "3",
+      "fix": "2"
+    },
+    {
+      "call": "size(\"\")",
+      "want": "0",
+      "bug": "0",
+      "fix": "0"
+    }
+  ],
+  "claims": [
+    [
+      "\"🚀\".length",
+      "2"
+    ],
+    [
+      "[...\"🚀\"].length",
+      "1"
+    ],
+    [
+      "[...\"🇬🇧\"].length",
+      "2"
+    ]
+  ],
+  "endCard": {
+    "eyebrow": "FREE · NO SIGN-UP",
+    "name": [
+      "DUNDER",
+      "QUEST"
+    ],
+    "sub": "Three quick questions a day, plus games, quizzes and lessons"
+  },
+  "cast": {
+    "clive": {
+      "name": "Clive",
+      "sprite": "games/flatmates/assets/sprites/clive.png",
+      "voice": "daniel"
+    },
+    "jazz": {
+      "name": "Jazz",
+      "sprite": "games/flatmates/assets/sprites/jazz.png",
+      "voice": "callum"
+    }
+  },
+  "beats": [
+    {
+      "who": "clive",
+      "text": "An AI wrote this to check how long a name is. Does it work?",
+      "say": "An AI wrote this to check how long a name is. [suspiciously] Does it work?"
+    },
+    {
+      "who": "clive",
+      "text": "A letter counts as one. So does a rocket.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "task"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "Which example does it get wrong? Or is it fine? Three seconds!",
+      "say": "[excited] Which example does it get wrong? Or is it fine? Three seconds!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "ask"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "count",
+          "n": 3,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+1.1",
+          "kind": "count",
+          "n": 2,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+2.1",
+          "kind": "count",
+          "n": 1,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+3.1",
+          "kind": "count",
+          "n": 0
+        }
+      ],
+      "hold": 3.2
+    },
+    {
+      "who": "jazz",
+      "text": "Zoë's three. Nothing's nothing. It can count!",
+      "say": "Zoe's three. Nothing's nothing. [pleased] It can count!",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "result",
+          "row": 0,
+          "sfx": "right"
+        },
+        {
+          "at": 0.9,
+          "kind": "result",
+          "row": 2,
+          "sfx": "right"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "It's B! That's an A and a rocket. Two, and it said three!",
+      "say": "[exasperated] It's B! That's an A and a rocket. TWO, and it said THREE!",
+      "do": [
+        {
+          "at": 0.15,
+          "kind": "result",
+          "row": 1
+        },
+        {
+          "at": 0.2,
+          "stamp": "B IS WRONG",
+          "ok": true,
+          "check": "foundIt",
+          "tone": "bad",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "clive",
+      "text": "Length counts sixteen-bit units. And a rocket takes up two of them.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "mark"
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "jazz",
+      "text": "One rocket takes two spaces? Try parking one in Croydon!",
+      "say": "One rocket takes two spaces? [laughs] Try parking one in Croydon!",
+      "do": [
+        {
+          "at": "end-0.6",
+          "kind": "jump",
+          "who": "jazz",
+          "dur": 0.6,
+          "sfx": "jump"
+        }
+      ],
+      "hold": 0.35
+    },
+    {
+      "who": "clive",
+      "text": "Spread the string into an array first. Then a rocket counts as one.",
+      "say": "[sighs] Spread the string into an array first. Then a rocket counts as one.",
+      "do": [
+        {
+          "at": 0.4,
+          "kind": "fix",
+          "sfx": "tick"
+        },
+        {
+          "at": "end-0.5",
+          "kind": "result",
+          "row": 0,
+          "sfx": "right"
+        },
+        {
+          "at": "end-0.2",
+          "kind": "result",
+          "row": 1,
+          "sfx": "right"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "result",
+          "row": 2,
+          "sfx": "right"
+        },
+        {
+          "at": "end+0.35",
+          "stamp": "ALL THREE RIGHT",
+          "ok": true,
+          "check": "allRight",
+          "tone": "good",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.7
+    },
+    {
+      "who": "jazz",
+      "text": "There's a new one every day at dunderquest.com/daily. Like and subscribe for more!",
+      "say": "[cheerfully] There's a new one every day at dunderquest dot com, slash daily. Like and subscribe for more!",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

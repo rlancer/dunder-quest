@@ -1,0 +1,306 @@
+{
+  "title": "Does this AI's SQL work? SUM(DISTINCT) loses money",
+  "game": "lieutenant",
+  "level": "beginner",
+  "url": "dunderquest.com/daily",
+  "youtube": {
+    "title": "Does this AI's SQL work? SUM(DISTINCT) loses money #sql",
+    "description": "An AI wrote this query to add up refunds. Can you spot the example it gets wrong before the timer runs out? DISTINCT looks at the amount, not at who was paid. Two refunds of 40 cents look the same, so one of them vanishes. Leave DISTINCT out, and every refund counts.\n\nThe bug:\nSELECT SUM(DISTINCT cents) FROM refunds;\n\nThe fix:\nSELECT SUM(cents) FROM refunds;\n\nThere's a new AI code review to solve every day, free with no sign-up: https://dunderquest.com/daily/\n\nLike and subscribe for more one-minute coding lessons.",
+    "tags": [
+      "sql sum distinct",
+      "sql distinct",
+      "sql sum wrong total",
+      "sql sum duplicates",
+      "sql aggregate functions",
+      "ai generated code bugs",
+      "code review",
+      "spot the bug",
+      "learn sql",
+      "Just One More JOIN",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Just One More JOIN"
+    ],
+    "video": "IHowu07_RuY",
+    "published": ""
+  },
+  "lesson": [
+    {
+      "label": "The bug",
+      "code": [
+        "SELECT SUM(DISTINCT cents) FROM refunds;"
+      ]
+    },
+    {
+      "label": "The fix",
+      "code": [
+        "SELECT SUM(cents) FROM refunds;"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.1,
+  "tagline": "A new AI code review\nto solve every day.",
+  "background": "games/lieutenant/assets/backgrounds/gala.png",
+  "endBackground": "games/lieutenant/assets/backgrounds/title.png",
+  "stage": {
+    "ambient": "art/amb_scene.jpg",
+    "endAmbient": "art/amb_end.jpg",
+    "bg": "height: 700px; left: -60px; top: -140px;"
+  },
+  "music": {
+    "file": "games/lieutenant/assets/audio/music_case.ogg",
+    "gain_db": -20
+  },
+  "sfx": "games/lieutenant/assets/audio",
+  "sfxFiles": {
+    "tick": "games/lieutenant/assets/audio/bump.wav",
+    "right": "games/lieutenant/assets/audio/page.wav",
+    "stamp": "games/lieutenant/assets/audio/bump.wav",
+    "buzz": "games/lieutenant/assets/audio/buzz.wav",
+    "win": "games/lieutenant/assets/audio/ding.wav",
+    "jump": "games/lieutenant/assets/audio/turn.wav",
+    "sting": "games/lieutenant/assets/audio/sting.wav"
+  },
+  "sfxGain": {
+    "tick": -9,
+    "right": -12,
+    "stamp": -10,
+    "buzz": -9,
+    "jump": -12
+  },
+  "hook": {
+    "small": "DAILY CODE REVIEW",
+    "big": [
+      "DOES THIS",
+      "AI'S SQL WORK?"
+    ]
+  },
+  "review": "refunds",
+  "language": "sql",
+  "table": "refunds(cents)",
+  "task": "Add up every refund, in cents. Two refunds of the same amount both count.",
+  "programs": {
+    "bug": [
+      "SELECT SUM(DISTINCT cents) FROM refunds;"
+    ],
+    "fix": [
+      "SELECT SUM(cents) FROM refunds;"
+    ]
+  },
+  "marks": {
+    "bug": "DISTINCT ",
+    "fix": "SUM(cents)"
+  },
+  "examples": [
+    {
+      "call": "(40), (20)",
+      "want": "60",
+      "bug": "60",
+      "fix": "60"
+    },
+    {
+      "call": "(40), (40)",
+      "want": "80",
+      "bug": "40",
+      "fix": "80"
+    },
+    {
+      "call": "(0), (90)",
+      "want": "90",
+      "bug": "90",
+      "fix": "90"
+    }
+  ],
+  "claims": [],
+  "endCard": {
+    "eyebrow": "FREE · NO SIGN-UP",
+    "name": [
+      "DUNDER",
+      "QUEST"
+    ],
+    "sub": "Three quick questions a day, plus games, quizzes and lessons"
+  },
+  "cast": {
+    "lt": {
+      "name": "Lt. Colonna",
+      "sprite": "games/lieutenant/assets/sprites/lt.png",
+      "voice": "chris"
+    },
+    "sloane": {
+      "name": "Mrs. Sloane",
+      "sprite": "games/lieutenant/assets/sprites/sloane.png",
+      "voice": "matilda"
+    }
+  },
+  "beats": [
+    {
+      "who": "lt",
+      "text": "An AI added up the refunds. Does its query work?",
+      "say": "[thoughtfully] An AI added up the refunds. Does its query work?"
+    },
+    {
+      "who": "sloane",
+      "text": "Every refund counts. Even if two are for the same amount.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "task"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Which example does it get wrong? Or is it fine? Three seconds!",
+      "say": "[politely] Which example does it get wrong? Or is it fine? Three seconds.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "ask"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "count",
+          "n": 3,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+1.1",
+          "kind": "count",
+          "n": 2,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+2.1",
+          "kind": "count",
+          "n": 1,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+3.1",
+          "kind": "count",
+          "n": 0
+        }
+      ],
+      "hold": 3.2
+    },
+    {
+      "who": "sloane",
+      "text": "Forty and twenty is sixty. My books are perfect.",
+      "say": "[smugly] Forty and twenty is sixty. My books are perfect.",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "result",
+          "row": 0,
+          "sfx": "right"
+        },
+        {
+          "at": 0.9,
+          "kind": "result",
+          "row": 2,
+          "sfx": "right"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "It's B, ma'am. Two refunds of forty make eighty. It said forty.",
+      "do": [
+        {
+          "at": 0.15,
+          "kind": "result",
+          "row": 1
+        },
+        {
+          "at": 0.2,
+          "stamp": "B IS WRONG",
+          "ok": true,
+          "check": "foundIt",
+          "tone": "bad",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "lt",
+      "text": "Distinct throws away repeats. But that was a different customer.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "mark"
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "sloane",
+      "text": "So the money's gone? How dreadful. How very convenient.",
+      "say": "[feigning shock] So the money's gone? How dreadful. [aside] How very convenient.",
+      "do": [
+        {
+          "at": "end-0.6",
+          "kind": "jump",
+          "who": "sloane",
+          "dur": 0.6,
+          "sfx": "jump"
+        }
+      ],
+      "hold": 0.35
+    },
+    {
+      "who": "lt",
+      "text": "Take out distinct, and every refund gets counted.",
+      "do": [
+        {
+          "at": 0.4,
+          "kind": "fix",
+          "sfx": "tick"
+        },
+        {
+          "at": "end-0.5",
+          "kind": "result",
+          "row": 0,
+          "sfx": "right"
+        },
+        {
+          "at": "end-0.2",
+          "kind": "result",
+          "row": 1,
+          "sfx": "right"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "result",
+          "row": 2,
+          "sfx": "right"
+        },
+        {
+          "at": "end+0.35",
+          "stamp": "ALL THREE RIGHT",
+          "ok": true,
+          "check": "allRight",
+          "tone": "good",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.7
+    },
+    {
+      "who": "lt",
+      "text": "There's a new one every day at dunderquest.com/daily. Like and subscribe for more!",
+      "say": "[politely] There's a new one every day at dunderquest dot com, slash daily. Like and subscribe for more!",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

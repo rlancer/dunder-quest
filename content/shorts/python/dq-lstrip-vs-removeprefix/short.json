@@ -1,0 +1,314 @@
+{
+  "title": "Does this AI's code work? Python lstrip vs removeprefix",
+  "game": "dunder-quest",
+  "level": "intermediate",
+  "url": "dunderquest.com/daily",
+  "youtube": {
+    "title": "Does this AI's code work? Python lstrip vs removeprefix #python",
+    "description": "An AI used lstrip to remove tmp_ from the start of a name. Can you spot the example it gets wrong before the timer runs out? lstrip doesn't look for a word. It removes any of those letters, t, m, p and _, until it meets a different one. removeprefix removes the exact text, once.\n\nThe bug:\ndef clean(name):\n    return name.lstrip(\"tmp_\")\n\nThe fix:\ndef clean(name):\n    return name.removeprefix(\"tmp_\")\n\nThere's a new AI code review to solve every day, free with no sign-up: https://dunderquest.com/daily/\n\nLike and subscribe for more one-minute coding lessons.",
+    "tags": [
+      "python lstrip",
+      "python removeprefix",
+      "python remove prefix from string",
+      "python strip characters",
+      "python lstrip bug",
+      "ai generated code bugs",
+      "code review",
+      "spot the bug",
+      "learn python",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Dunder Quest"
+    ],
+    "video": "6CQ5YV5I6po",
+    "published": ""
+  },
+  "lesson": [
+    {
+      "label": "The bug",
+      "code": [
+        "def clean(name):",
+        "    return name.lstrip(\"tmp_\")"
+      ]
+    },
+    {
+      "label": "The fix",
+      "code": [
+        "def clean(name):",
+        "    return name.removeprefix(\"tmp_\")"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.1,
+  "tagline": "A new AI code review\nto solve every day.",
+  "background": "games/dunder-quest/assets/backgrounds/castle_far.png",
+  "endBackground": "games/dunder-quest/assets/backgrounds/title_art.png",
+  "stage": {
+    "ambient": "art/amb_scene.jpg",
+    "endAmbient": "art/amb_end.jpg",
+    "bg": "height: 600px; left: -200px; top: -60px;",
+    "mid": "games/dunder-quest/assets/backgrounds/castle_mid.png",
+    "midStyle": "height: 600px; left: -200px; top: -130px;"
+  },
+  "music": {
+    "file": "games/dunder-quest/assets/audio/music_march.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/dunder-quest/assets/audio",
+  "sfxFiles": {
+    "tick": "games/dunder-quest/assets/audio/bump.wav",
+    "right": "games/dunder-quest/assets/audio/pickup.wav",
+    "stamp": "games/dunder-quest/assets/audio/stomp.wav",
+    "buzz": "games/dunder-quest/assets/audio/break.wav",
+    "win": "games/dunder-quest/assets/audio/goal.wav",
+    "jump": "games/dunder-quest/assets/audio/jump.wav",
+    "sting": "games/dunder-quest/assets/audio/coconut.wav"
+  },
+  "sfxGain": {
+    "tick": -9,
+    "right": -12,
+    "stamp": -10,
+    "buzz": -9,
+    "jump": -12
+  },
+  "hook": {
+    "small": "DAILY CODE REVIEW",
+    "big": [
+      "DOES THIS",
+      "AI'S CODE WORK?"
+    ]
+  },
+  "review": "uploads",
+  "language": "python",
+  "task": "Remove tmp_ from the start of a file name. Leave the rest alone.",
+  "programs": {
+    "bug": [
+      "def clean(name):",
+      "    return name.lstrip(\"tmp_\")"
+    ],
+    "fix": [
+      "def clean(name):",
+      "    return name.removeprefix(\"tmp_\")"
+    ]
+  },
+  "marks": {
+    "bug": "lstrip",
+    "fix": "removeprefix"
+  },
+  "examples": [
+    {
+      "call": "clean(\"tmp_report\")",
+      "want": "\"report\"",
+      "bug": "\"report\"",
+      "fix": "\"report\""
+    },
+    {
+      "call": "clean(\"draft\")",
+      "want": "\"draft\"",
+      "bug": "\"draft\"",
+      "fix": "\"draft\""
+    },
+    {
+      "call": "clean(\"tmp_map\")",
+      "want": "\"map\"",
+      "bug": "\"ap\"",
+      "fix": "\"map\""
+    }
+  ],
+  "claims": [],
+  "endCard": {
+    "eyebrow": "FREE · NO SIGN-UP",
+    "name": [
+      "DUNDER",
+      "QUEST"
+    ],
+    "sub": "Three quick questions a day, plus games, quizzes and lessons"
+  },
+  "cast": {
+    "squire": {
+      "name": "The Squire",
+      "sprite": "games/dunder-quest/assets/sprites/squire.png",
+      "voice": "will"
+    },
+    "tom": {
+      "name": "Tom the Enchanter",
+      "sprite": "games/dunder-quest/assets/sprites/foe_3.png",
+      "voice": "callum"
+    }
+  },
+  "beats": [
+    {
+      "who": "squire",
+      "text": "An AI tidies up the names of our maps. Does its code work?",
+      "say": "An AI tidies up the names of our maps. [suspiciously] Does its code work?"
+    },
+    {
+      "who": "tom",
+      "text": "Take off the T-M-P at the front. Touch nothing else!",
+      "say": "[grandly] Take off the T M P at the front. Touch NOTHING else!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "task"
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Which example does it get wrong? Or is it fine? Three seconds!",
+      "say": "[excited] Which example does it get wrong? Or is it fine? Three seconds!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "ask"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "count",
+          "n": 3,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+1.1",
+          "kind": "count",
+          "n": 2,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+2.1",
+          "kind": "count",
+          "n": 1,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+3.1",
+          "kind": "count",
+          "n": 0
+        }
+      ],
+      "hold": 3.2
+    },
+    {
+      "who": "squire",
+      "text": "Report, good. Draft, good. A tidy kingdom!",
+      "say": "Report, good. Draft, good. [cheerfully] A tidy kingdom!",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "result",
+          "row": 0,
+          "sfx": "right"
+        },
+        {
+          "at": 0.9,
+          "kind": "result",
+          "row": 1,
+          "sfx": "right"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "It's C! It ate the M! The map is now an ap!",
+      "say": "[alarmed] It's C! It ate the M! The MAP is now an AP!",
+      "do": [
+        {
+          "at": 0.15,
+          "kind": "result",
+          "row": 2
+        },
+        {
+          "at": 0.2,
+          "stamp": "C IS WRONG",
+          "ok": true,
+          "check": "foundIt",
+          "tone": "bad",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "tom",
+      "text": "L-strip takes letters, not a word. It eats T, M and P until it meets another letter.",
+      "say": "L strip takes letters, not a word. It eats T, M and P, until it meets another letter.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "mark"
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "squire",
+      "text": "We've marched for a week, following an ap?",
+      "say": "[incredulous] We've marched for a WEEK, following an AP?",
+      "do": [
+        {
+          "at": "end-0.6",
+          "kind": "jump",
+          "who": "squire",
+          "dur": 0.6,
+          "sfx": "jump"
+        }
+      ],
+      "hold": 0.35
+    },
+    {
+      "who": "tom",
+      "text": "Use remove prefix. It takes off that exact text, once.",
+      "say": "[wisely] Use \"remove prefix\". It takes off that exact text, once.",
+      "do": [
+        {
+          "at": 0.4,
+          "kind": "fix",
+          "sfx": "tick"
+        },
+        {
+          "at": "end-0.5",
+          "kind": "result",
+          "row": 0,
+          "sfx": "right"
+        },
+        {
+          "at": "end-0.2",
+          "kind": "result",
+          "row": 1,
+          "sfx": "right"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "result",
+          "row": 2,
+          "sfx": "right"
+        },
+        {
+          "at": "end+0.35",
+          "stamp": "ALL THREE RIGHT",
+          "ok": true,
+          "check": "allRight",
+          "tone": "good",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.7
+    },
+    {
+      "who": "squire",
+      "text": "There's a new one every day at dunderquest.com/daily. Like and subscribe for more!",
+      "say": "[cheerfully] There's a new one every day at dunderquest dot com, slash daily. Like and subscribe for more!",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

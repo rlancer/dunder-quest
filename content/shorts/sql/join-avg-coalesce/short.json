@@ -1,0 +1,306 @@
+{
+  "title": "Does this AI's SQL work? AVG, COALESCE and NULL",
+  "game": "lieutenant",
+  "level": "intermediate",
+  "url": "dunderquest.com/daily",
+  "youtube": {
+    "title": "Does this AI's SQL work? AVG, COALESCE and NULL #sql",
+    "description": "An AI wrote this query to work out an average. Can you spot the example it gets wrong before the timer runs out? COALESCE turns each missing value into 0, and then AVG counts that 0 as a real reading. AVG already skips NULL by itself, so leave COALESCE out.\n\nThe bug:\nSELECT AVG(COALESCE(value, 0)) FROM samples;\n\nThe fix:\nSELECT AVG(value) FROM samples;\n\nThere's a new AI code review to solve every day, free with no sign-up: https://dunderquest.com/daily/\n\nLike and subscribe for more one-minute coding lessons.",
+    "tags": [
+      "sql avg null",
+      "sql coalesce",
+      "does avg ignore null",
+      "sql average wrong",
+      "sql null handling",
+      "ai generated code bugs",
+      "code review",
+      "spot the bug",
+      "learn sql",
+      "Just One More JOIN",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Just One More JOIN"
+    ],
+    "video": "STfD5_Z3ftU",
+    "published": ""
+  },
+  "lesson": [
+    {
+      "label": "The bug",
+      "code": [
+        "SELECT AVG(COALESCE(value, 0)) FROM samples;"
+      ]
+    },
+    {
+      "label": "The fix",
+      "code": [
+        "SELECT AVG(value) FROM samples;"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.1,
+  "tagline": "A new AI code review\nto solve every day.",
+  "background": "games/lieutenant/assets/backgrounds/desk.png",
+  "endBackground": "games/lieutenant/assets/backgrounds/title.png",
+  "stage": {
+    "ambient": "art/amb_scene.jpg",
+    "endAmbient": "art/amb_end.jpg",
+    "bg": "height: 700px; left: -60px; top: -140px;"
+  },
+  "music": {
+    "file": "games/lieutenant/assets/audio/music_case.ogg",
+    "gain_db": -20
+  },
+  "sfx": "games/lieutenant/assets/audio",
+  "sfxFiles": {
+    "tick": "games/lieutenant/assets/audio/bump.wav",
+    "right": "games/lieutenant/assets/audio/page.wav",
+    "stamp": "games/lieutenant/assets/audio/bump.wav",
+    "buzz": "games/lieutenant/assets/audio/buzz.wav",
+    "win": "games/lieutenant/assets/audio/ding.wav",
+    "jump": "games/lieutenant/assets/audio/turn.wav",
+    "sting": "games/lieutenant/assets/audio/sting.wav"
+  },
+  "sfxGain": {
+    "tick": -9,
+    "right": -12,
+    "stamp": -10,
+    "buzz": -9,
+    "jump": -12
+  },
+  "hook": {
+    "small": "DAILY CODE REVIEW",
+    "big": [
+      "DOES THIS",
+      "AI'S SQL WORK?"
+    ]
+  },
+  "review": "gaps",
+  "language": "sql",
+  "table": "samples(value)",
+  "task": "Return the average of the values we have. NULL means we have no value.",
+  "programs": {
+    "bug": [
+      "SELECT AVG(COALESCE(value, 0)) FROM samples;"
+    ],
+    "fix": [
+      "SELECT AVG(value) FROM samples;"
+    ]
+  },
+  "marks": {
+    "bug": "COALESCE(value, 0)",
+    "fix": "AVG(value)"
+  },
+  "examples": [
+    {
+      "call": "(0), (2)",
+      "want": "1",
+      "bug": "1",
+      "fix": "1"
+    },
+    {
+      "call": "(4), (4)",
+      "want": "4",
+      "bug": "4",
+      "fix": "4"
+    },
+    {
+      "call": "(8), (NULL)",
+      "want": "8",
+      "bug": "4",
+      "fix": "8"
+    }
+  ],
+  "claims": [],
+  "endCard": {
+    "eyebrow": "FREE · NO SIGN-UP",
+    "name": [
+      "DUNDER",
+      "QUEST"
+    ],
+    "sub": "Three quick questions a day, plus games, quizzes and lessons"
+  },
+  "cast": {
+    "lt": {
+      "name": "Lt. Colonna",
+      "sprite": "games/lieutenant/assets/sprites/lt.png",
+      "voice": "chris"
+    },
+    "sloane": {
+      "name": "Mrs. Sloane",
+      "sprite": "games/lieutenant/assets/sprites/sloane.png",
+      "voice": "matilda"
+    }
+  },
+  "beats": [
+    {
+      "who": "lt",
+      "text": "An AI worked out an average. Does its query work?",
+      "say": "[thoughtfully] An AI worked out an average. Does its query work?"
+    },
+    {
+      "who": "sloane",
+      "text": "Average the numbers we have. Null means we don't have one.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "task"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Which example does it get wrong? Or is it fine? Three seconds!",
+      "say": "[politely] Which example does it get wrong? Or is it fine? Three seconds.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "ask"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "count",
+          "n": 3,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+1.1",
+          "kind": "count",
+          "n": 2,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+2.1",
+          "kind": "count",
+          "n": 1,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+3.1",
+          "kind": "count",
+          "n": 0
+        }
+      ],
+      "hold": 3.2
+    },
+    {
+      "who": "sloane",
+      "text": "Zero and two make one. Four and four make four. Good day, Lieutenant.",
+      "say": "[coolly] Zero and two make one. Four and four make four. Good day, Lieutenant.",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "result",
+          "row": 0,
+          "sfx": "right"
+        },
+        {
+          "at": 0.9,
+          "kind": "result",
+          "row": 1,
+          "sfx": "right"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "It's C, ma'am. The only number is eight. And it said four.",
+      "do": [
+        {
+          "at": 0.15,
+          "kind": "result",
+          "row": 2
+        },
+        {
+          "at": 0.2,
+          "stamp": "C IS WRONG",
+          "ok": true,
+          "check": "foundIt",
+          "tone": "bad",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "lt",
+      "text": "It turned the missing number into a zero. Then it counted the zero.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "mark"
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "sloane",
+      "text": "Someone didn't answer, so you wrote down zero? That's falsifying evidence!",
+      "say": "[outraged] Someone didn't answer, so you wrote down ZERO? That's falsifying evidence!",
+      "do": [
+        {
+          "at": "end-0.6",
+          "kind": "jump",
+          "who": "sloane",
+          "dur": 0.6,
+          "sfx": "jump"
+        }
+      ],
+      "hold": 0.35
+    },
+    {
+      "who": "lt",
+      "text": "Average already skips the nulls. So just leave them alone.",
+      "do": [
+        {
+          "at": 0.4,
+          "kind": "fix",
+          "sfx": "tick"
+        },
+        {
+          "at": "end-0.5",
+          "kind": "result",
+          "row": 0,
+          "sfx": "right"
+        },
+        {
+          "at": "end-0.2",
+          "kind": "result",
+          "row": 1,
+          "sfx": "right"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "result",
+          "row": 2,
+          "sfx": "right"
+        },
+        {
+          "at": "end+0.35",
+          "stamp": "ALL THREE RIGHT",
+          "ok": true,
+          "check": "allRight",
+          "tone": "good",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.7
+    },
+    {
+      "who": "lt",
+      "text": "There's a new one every day at dunderquest.com/daily. Like and subscribe for more!",
+      "say": "[politely] There's a new one every day at dunderquest dot com, slash daily. Like and subscribe for more!",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

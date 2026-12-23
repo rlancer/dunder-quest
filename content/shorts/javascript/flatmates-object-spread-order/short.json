@@ -1,0 +1,315 @@
+{
+  "title": "Does this AI's code work? JavaScript object spread",
+  "game": "flatmates",
+  "level": "beginner",
+  "url": "dunderquest.com/daily",
+  "youtube": {
+    "title": "Does this AI's code work? JavaScript object spread #javascript",
+    "description": "An AI wrote this to give a page size a default of 20. Can you spot the example it gets wrong before the timer runs out? When the same key appears twice in an object, the later one wins. The default comes last here, so it replaces the workspace's own setting. Put the default first.\n\nThe bug:\nfunction size(workspace) {\n  return {...workspace, size: 20}.size;\n}\n\nThe fix:\nfunction size(workspace) {\n  return {size: 20, ...workspace}.size;\n}\n\nThere's a new AI code review to solve every day, free with no sign-up: https://dunderquest.com/daily/\n\nLike and subscribe for more one-minute coding lessons.",
+    "tags": [
+      "javascript object spread",
+      "javascript spread order",
+      "javascript default options",
+      "merge objects javascript",
+      "javascript override defaults",
+      "ai generated code bugs",
+      "code review",
+      "spot the bug",
+      "learn javascript",
+      "Flatmates.js",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Flatmates.js"
+    ],
+    "video": "gc0YGR-Vqzg",
+    "published": ""
+  },
+  "lesson": [
+    {
+      "label": "The bug",
+      "code": [
+        "function size(workspace) {",
+        "  return {...workspace, size: 20}.size;",
+        "}"
+      ]
+    },
+    {
+      "label": "The fix",
+      "code": [
+        "function size(workspace) {",
+        "  return {size: 20, ...workspace}.size;",
+        "}"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.1,
+  "tagline": "A new AI code review\nto solve every day.",
+  "background": "games/flatmates/assets/backgrounds/flat_far.png",
+  "endBackground": "games/flatmates/assets/backgrounds/title.png",
+  "stage": {
+    "ambient": "art/amb_scene.jpg",
+    "endAmbient": "art/amb_end.jpg",
+    "bg": "height: 600px; left: -150px; top: -30px;"
+  },
+  "music": {
+    "file": "games/flatmates/assets/audio/music_flat.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/flatmates/assets/audio",
+  "sfxFiles": {
+    "tick": "games/flatmates/assets/audio/bump.wav",
+    "right": "games/flatmates/assets/audio/pickup.wav",
+    "stamp": "games/flatmates/assets/audio/stomp.wav",
+    "buzz": "games/flatmates/assets/audio/break.wav",
+    "win": "games/flatmates/assets/audio/goal.wav",
+    "jump": "games/flatmates/assets/audio/jump.wav",
+    "sting": "games/flatmates/assets/audio/strum.wav"
+  },
+  "sfxGain": {
+    "tick": -9,
+    "right": -12,
+    "stamp": -10,
+    "buzz": -9,
+    "jump": -12
+  },
+  "hook": {
+    "small": "DAILY CODE REVIEW",
+    "big": [
+      "DOES THIS",
+      "AI'S CODE WORK?"
+    ]
+  },
+  "review": "merge",
+  "language": "javascript",
+  "task": "Show 20 items a page, unless the workspace sets its own size.",
+  "programs": {
+    "bug": [
+      "function size(workspace) {",
+      "  return {...workspace, size: 20}.size;",
+      "}"
+    ],
+    "fix": [
+      "function size(workspace) {",
+      "  return {size: 20, ...workspace}.size;",
+      "}"
+    ]
+  },
+  "marks": {
+    "bug": "size: 20",
+    "fix": "size: 20"
+  },
+  "examples": [
+    {
+      "call": "size({size: 50})",
+      "want": "50",
+      "bug": "20",
+      "fix": "50"
+    },
+    {
+      "call": "size({})",
+      "want": "20",
+      "bug": "20",
+      "fix": "20"
+    },
+    {
+      "call": "size({size: 20})",
+      "want": "20",
+      "bug": "20",
+      "fix": "20"
+    }
+  ],
+  "claims": [],
+  "endCard": {
+    "eyebrow": "FREE · NO SIGN-UP",
+    "name": [
+      "DUNDER",
+      "QUEST"
+    ],
+    "sub": "Three quick questions a day, plus games, quizzes and lessons"
+  },
+  "cast": {
+    "clive": {
+      "name": "Clive",
+      "sprite": "games/flatmates/assets/sprites/clive.png",
+      "voice": "daniel"
+    },
+    "jazz": {
+      "name": "Jazz",
+      "sprite": "games/flatmates/assets/sprites/jazz.png",
+      "voice": "callum"
+    }
+  },
+  "beats": [
+    {
+      "who": "clive",
+      "text": "An AI wrote our settings code. Does it work?",
+      "say": "An AI wrote our settings code. [suspiciously] Does it work?"
+    },
+    {
+      "who": "clive",
+      "text": "Twenty a page is the default. But your own setting should win.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "task"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "Which example does it get wrong? Or is it fine? Three seconds!",
+      "say": "[excited] Which example does it get wrong? Or is it fine? Three seconds!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "ask"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "count",
+          "n": 3,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+1.1",
+          "kind": "count",
+          "n": 2,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+2.1",
+          "kind": "count",
+          "n": 1,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+3.1",
+          "kind": "count",
+          "n": 0
+        }
+      ],
+      "hold": 3.2
+    },
+    {
+      "who": "jazz",
+      "text": "No setting? Twenty. Asked for twenty? Twenty. Sorted!",
+      "say": "No setting? Twenty. Asked for twenty? Twenty. [pleased] Sorted!",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "result",
+          "row": 1,
+          "sfx": "right"
+        },
+        {
+          "at": 0.9,
+          "kind": "result",
+          "row": 2,
+          "sfx": "right"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "It's A! You asked for fifty, and got twenty.",
+      "say": "[exasperated] It's A! You asked for FIFTY, and got twenty.",
+      "do": [
+        {
+          "at": 0.15,
+          "kind": "result",
+          "row": 0
+        },
+        {
+          "at": 0.2,
+          "stamp": "A IS WRONG",
+          "ok": true,
+          "check": "foundIt",
+          "tone": "bad",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "clive",
+      "text": "When a key appears twice, the last one wins. And the default came last.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "mark"
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "jazz",
+      "text": "So I say what I want, then you talk over me? Sounds like home!",
+      "say": "[indignant] So I say what I want, then you talk over me? [laughs] Sounds like home!",
+      "do": [
+        {
+          "at": "end-0.6",
+          "kind": "jump",
+          "who": "jazz",
+          "dur": 0.6,
+          "sfx": "jump"
+        }
+      ],
+      "hold": 0.35
+    },
+    {
+      "who": "clive",
+      "text": "Put the default first. Then your setting replaces it.",
+      "say": "[sighs] Put the default first. Then your setting replaces it.",
+      "do": [
+        {
+          "at": 0.4,
+          "kind": "fix",
+          "sfx": "tick"
+        },
+        {
+          "at": "end-0.5",
+          "kind": "result",
+          "row": 0,
+          "sfx": "right"
+        },
+        {
+          "at": "end-0.2",
+          "kind": "result",
+          "row": 1,
+          "sfx": "right"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "result",
+          "row": 2,
+          "sfx": "right"
+        },
+        {
+          "at": "end+0.35",
+          "stamp": "ALL THREE RIGHT",
+          "ok": true,
+          "check": "allRight",
+          "tone": "good",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.7
+    },
+    {
+      "who": "jazz",
+      "text": "There's a new one every day at dunderquest.com/daily. Like and subscribe for more!",
+      "say": "[cheerfully] There's a new one every day at dunderquest dot com, slash daily. Like and subscribe for more!",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}
