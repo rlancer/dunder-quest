@@ -1,0 +1,62 @@
+/* The look of every daily code review Short: see daily-review.js. */
+@font-face { font-family: "Franklin"; src: url("../../games/curb/assets/fonts/LibreFranklin.ttf"); font-weight: 100 900; }
+:root { --yellow: #ffd95e; --red: #e0453c; --green: #5ad469; --blue: #75a8fa; --paper: #f7f3e8;
+        --mono: "DejaVu Sans Mono", "Liberation Mono", monospace; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0c0c10; }
+body { position: relative; font-family: "Franklin", sans-serif; color: var(--paper); }
+.amb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#wash { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,8,14,.94) 0%, rgba(8,8,14,.9) 17%, rgba(10,10,18,.3) 26%, rgba(10,10,18,.3) 82%, rgba(6,6,10,.55) 100%); }
+
+#hook { position: absolute; left: 0; right: 0; top: 0; text-align: center; font-weight: 900; }
+#hook .small { position: absolute; left: 0; right: 0; top: 34px; font-size: 34px; letter-spacing: 6px; font-weight: 800; }
+#hook .big { position: absolute; left: 0; right: 0; top: 88px; font-size: 112px; line-height: 112px; letter-spacing: -2px; color: var(--yellow); text-shadow: 0 6px 0 #000; }
+
+#strip { position: absolute; left: 32px; top: 340px; width: 1016px; height: 540px; overflow: hidden; border: 4px solid #000; box-shadow: 0 12px 28px rgba(0,0,0,.65); }
+#bg, #mid { position: absolute; image-rendering: pixelated; }
+.actor { position: absolute; image-rendering: pixelated; }
+#scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 190px; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.8) 50%, rgba(0,0,0,.94)); }
+#subs { position: absolute; left: 20px; right: 110px; bottom: 14px; text-align: center; }
+#who { display: inline-block; margin-bottom: 6px; padding: 2px 14px; font-weight: 900; font-size: 20px; letter-spacing: 2px; border-radius: 4px; border: 2px solid #000; color: #000; }
+#words { text-wrap: balance; font-weight: 900; font-size: 47px; line-height: 53px; -webkit-text-stroke: 8px #000; paint-order: stroke fill; }
+#words .now { color: var(--yellow); } #words .later { visibility: hidden; }
+#count { position: absolute; left: 50%; top: 22px; width: 220px; height: 220px; margin-left: -110px; border-radius: 50%; border: 12px solid var(--yellow); background: rgba(0,0,0,.85);
+         text-align: center; font-weight: 900; font-size: 150px; line-height: 190px; color: #fff; opacity: 0; }
+#stamp { position: absolute; left: 508px; top: 64px; padding: 4px 28px 8px; font-weight: 900; font-size: 66px; white-space: nowrap; border: 8px solid #000; opacity: 0; }
+#stamp.bad { background: var(--red); color: #fff; } #stamp.good { background: var(--green); color: #08240e; }
+
+.panel { position: absolute; left: 32px; width: 908px; border: 4px solid #000; box-shadow: 0 12px 24px rgba(0,0,0,.6); background: #14161f; overflow: hidden; }
+.head { height: 46px; line-height: 46px; padding: 0 20px; font-weight: 800; font-size: 25px; letter-spacing: 2px; background: #262b3d; color: var(--yellow); }
+#task { top: 896px; height: 160px; } #task p { padding: 10px 20px 0; font-weight: 700; font-size: 35px; line-height: 43px; }
+#task.lit { border-color: var(--yellow); }
+#code { top: 1070px; }
+.ln { padding-left: 24px; font-family: var(--mono); font-weight: 700; white-space: pre; }
+#lines { padding: 6px 0; }
+.str { color: #9be894; }
+.kw { color: #ff9b7a; } .num { color: #ffd166; }
+.op { border-radius: 8px; padding: 0 2px .1em; margin: 0 -2px; }
+.op.bad { background: var(--red); color: #fff; } .op.good { background: var(--green); color: #08240e; }
+#ex .head { white-space: nowrap; }
+#ex table { width: 100%; height: calc(100% - 46px); border-collapse: collapse; }
+#ex tr { border-top: 2px solid #2c3247; }
+#ex td { white-space: pre; padding: 0 0 0 .5em; font-weight: 600; }
+#ex td:last-child { padding-right: .5em; }
+#ex td b { display: block; width: 48px; height: 48px; margin-left: -4px; line-height: 46px; border-radius: 9px; text-align: center; font-size: 30px; font-weight: 700; background: var(--yellow); color: #000; }
+#ex .call, #ex i { font-family: var(--mono); font-style: normal; font-weight: 700; color: #fff; }
+#ex .want { color: #c3cae0; } #ex .want small, #ex .got small { font-size: .82em; } #ex .got { font-weight: 800; }
+#ex .right { background: rgba(90,212,105,.2); } #ex .right .got { color: var(--green); }
+#ex .wrong { background: rgba(224,69,60,.5); } #ex .wrong .got { color: #fff; }
+
+#foot { position: absolute; left: 32px; width: 908px; top: 1690px; text-align: center; font-weight: 900; font-size: 28px; letter-spacing: 4px; color: var(--yellow); opacity: .85; }
+
+#end { position: absolute; inset: 0; text-align: center; opacity: 0; background: #08070a; }
+#end .vig { position: absolute; inset: 0; background: rgba(6,6,12,.66); }
+#end > div { position: absolute; left: 60px; right: 60px; }
+#end .eyebrow { top: 230px; font-weight: 900; font-size: 32px; letter-spacing: 5px; color: var(--yellow); }
+#end .name { top: 300px; font-weight: 900; font-size: 168px; line-height: 156px; letter-spacing: -2px; color: var(--yellow); text-shadow: 0 10px 0 #000; }
+#end .tag { top: 660px; font-weight: 800; font-size: 60px; line-height: 72px; white-space: pre-line; }
+#end .url { top: 860px; } #end .url span { display: inline-block; padding: 16px 38px 20px; border-radius: 10px; background: var(--yellow); color: #000; font-weight: 900; font-size: 68px; box-shadow: 0 10px 0 rgba(0,0,0,.6); }
+#end .sub { top: 1024px; font-weight: 600; font-size: 33px; line-height: 44px; }
+#end .cta { top: 1140px; display: flex; justify-content: center; gap: 28px; }
+.btn { display: flex; align-items: center; gap: 14px; padding: 20px 36px; border: 4px solid #000; border-radius: 14px; font-weight: 900; font-size: 44px; box-shadow: 0 8px 0 rgba(0,0,0,.6); }
+.btn svg { width: 44px; height: 44px; }

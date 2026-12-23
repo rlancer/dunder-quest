@@ -1,0 +1,313 @@
+{
+  "title": "Does this AI's SQL work? AND, OR and brackets",
+  "game": "lieutenant",
+  "level": "beginner",
+  "url": "dunderquest.com/daily",
+  "youtube": {
+    "title": "Does this AI's SQL work? AND, OR and brackets #sql",
+    "description": "An AI wrote this query to count one team's urgent or overdue tickets. Can you spot the example it gets wrong before the timer runs out? SQL does AND before OR, so this counts team 1's urgent tickets, plus anybody's overdue ones. Put brackets around the OR.\n\nThe bug:\nSELECT COUNT(*) FROM tickets\nWHERE team = 1 AND urgent = 1 OR overdue = 1;\n\nThe fix:\nSELECT COUNT(*) FROM tickets\nWHERE team = 1 AND (urgent = 1 OR overdue = 1);\n\nThere's a new AI code review to solve every day, free with no sign-up: https://dunderquest.com/daily/\n\nLike and subscribe for more one-minute coding lessons.",
+    "tags": [
+      "sql and or precedence",
+      "sql and or brackets",
+      "sql where multiple conditions",
+      "sql operator precedence",
+      "sql where or",
+      "ai generated code bugs",
+      "code review",
+      "spot the bug",
+      "learn sql",
+      "Just One More JOIN",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Just One More JOIN"
+    ],
+    "video": "",
+    "published": ""
+  },
+  "lesson": [
+    {
+      "label": "The bug",
+      "code": [
+        "SELECT COUNT(*) FROM tickets",
+        "WHERE team = 1 AND urgent = 1 OR overdue = 1;"
+      ]
+    },
+    {
+      "label": "The fix",
+      "code": [
+        "SELECT COUNT(*) FROM tickets",
+        "WHERE team = 1 AND (urgent = 1 OR overdue = 1);"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.1,
+  "tagline": "A new AI code review\nto solve every day.",
+  "background": "games/lieutenant/assets/backgrounds/club.png",
+  "endBackground": "games/lieutenant/assets/backgrounds/title.png",
+  "stage": {
+    "ambient": "art/amb_scene.jpg",
+    "endAmbient": "art/amb_end.jpg",
+    "bg": "height: 700px; left: -60px; top: -140px;"
+  },
+  "music": {
+    "file": "games/lieutenant/assets/audio/music_case.ogg",
+    "gain_db": -20
+  },
+  "sfx": "games/lieutenant/assets/audio",
+  "sfxFiles": {
+    "tick": "games/lieutenant/assets/audio/bump.wav",
+    "right": "games/lieutenant/assets/audio/page.wav",
+    "stamp": "games/lieutenant/assets/audio/bump.wav",
+    "buzz": "games/lieutenant/assets/audio/buzz.wav",
+    "win": "games/lieutenant/assets/audio/ding.wav",
+    "jump": "games/lieutenant/assets/audio/turn.wav",
+    "sting": "games/lieutenant/assets/audio/sting.wav"
+  },
+  "sfxGain": {
+    "tick": -9,
+    "right": -12,
+    "stamp": -10,
+    "buzz": -9,
+    "jump": -12
+  },
+  "hook": {
+    "small": "DAILY CODE REVIEW",
+    "big": [
+      "DOES THIS",
+      "AI'S SQL WORK?"
+    ]
+  },
+  "review": "priority",
+  "language": "sql",
+  "table": "tickets(team, urgent, overdue)",
+  "task": "Count team 1's tickets that are urgent or overdue. 1 means yes, 0 means no.",
+  "programs": {
+    "bug": [
+      "SELECT COUNT(*) FROM tickets",
+      "WHERE team = 1 AND urgent = 1 OR overdue = 1;"
+    ],
+    "fix": [
+      "SELECT COUNT(*) FROM tickets",
+      "WHERE team = 1 AND (urgent = 1 OR overdue = 1);"
+    ]
+  },
+  "marks": {
+    "bug": "OR overdue = 1",
+    "fix": "(urgent = 1 OR overdue = 1)"
+  },
+  "examples": [
+    {
+      "call": "(2, 0, 1)",
+      "want": "0",
+      "bug": "1",
+      "fix": "0"
+    },
+    {
+      "call": "(1, 1, 0)",
+      "want": "1",
+      "bug": "1",
+      "fix": "1"
+    },
+    {
+      "call": "(2, 1, 0), (1, 0, 1)",
+      "want": "1",
+      "bug": "1",
+      "fix": "1"
+    }
+  ],
+  "claims": [],
+  "endCard": {
+    "eyebrow": "FREE · NO SIGN-UP",
+    "name": [
+      "DUNDER",
+      "QUEST"
+    ],
+    "sub": "Three quick questions a day, plus games, quizzes and lessons"
+  },
+  "cast": {
+    "lt": {
+      "name": "Lt. Colonna",
+      "sprite": "games/lieutenant/assets/sprites/lt.png",
+      "voice": "chris"
+    },
+    "brandt": {
+      "name": "Mr. Brandt",
+      "sprite": "games/lieutenant/assets/sprites/brandt.png",
+      "voice": "callum"
+    }
+  },
+  "beats": [
+    {
+      "who": "lt",
+      "text": "An AI counts the tickets for team one. Does its query work?",
+      "say": "[thoughtfully] An AI counts the tickets for team one. Does its query work?"
+    },
+    {
+      "who": "brandt",
+      "text": "Only team one. And the ticket must be urgent or overdue.",
+      "say": "[serenely] Only team one. And the ticket must be urgent, or overdue.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "task"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Which example does it get wrong? Or is it fine? Three seconds!",
+      "say": "[politely] Which example does it get wrong? Or is it fine? Three seconds.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "ask"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "count",
+          "n": 3,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+1.1",
+          "kind": "count",
+          "n": 2,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+2.1",
+          "kind": "count",
+          "n": 1,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+3.1",
+          "kind": "count",
+          "n": 0
+        }
+      ],
+      "hold": 3.2
+    },
+    {
+      "who": "brandt",
+      "text": "Team one has a ticket, and it's counted. All is in balance.",
+      "say": "Team one has a ticket, and it's counted. [mystically] All is in balance.",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "result",
+          "row": 1,
+          "sfx": "right"
+        },
+        {
+          "at": 0.9,
+          "kind": "result",
+          "row": 2,
+          "sfx": "right"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "It's A, sir. That ticket belongs to team two. It counted it anyway.",
+      "do": [
+        {
+          "at": 0.15,
+          "kind": "result",
+          "row": 0
+        },
+        {
+          "at": 0.2,
+          "stamp": "A IS WRONG",
+          "ok": true,
+          "check": "foundIt",
+          "tone": "bad",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "lt",
+      "text": "SQL does AND before OR. So any overdue ticket gets in, from any team.",
+      "say": "S Q L does \"and\" before \"or\". So any overdue ticket gets in, from any team.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "mark"
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "brandt",
+      "text": "So anyone who's late gets in? That explains my dinner parties!",
+      "say": "So anyone who's late gets in? [weary] That explains my dinner parties!",
+      "do": [
+        {
+          "at": "end-0.6",
+          "kind": "jump",
+          "who": "brandt",
+          "dur": 0.6,
+          "sfx": "jump"
+        }
+      ],
+      "hold": 0.35
+    },
+    {
+      "who": "lt",
+      "text": "Put brackets around the OR. Now it has to be team one.",
+      "say": "Put brackets around the \"or\". Now it HAS to be team one.",
+      "do": [
+        {
+          "at": 0.4,
+          "kind": "fix",
+          "sfx": "tick"
+        },
+        {
+          "at": "end-0.5",
+          "kind": "result",
+          "row": 0,
+          "sfx": "right"
+        },
+        {
+          "at": "end-0.2",
+          "kind": "result",
+          "row": 1,
+          "sfx": "right"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "result",
+          "row": 2,
+          "sfx": "right"
+        },
+        {
+          "at": "end+0.35",
+          "stamp": "ALL THREE RIGHT",
+          "ok": true,
+          "check": "allRight",
+          "tone": "good",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.7
+    },
+    {
+      "who": "lt",
+      "text": "There's a new one every day at dunderquest.com/daily. Like and subscribe for more!",
+      "say": "[politely] There's a new one every day at dunderquest dot com, slash daily. Like and subscribe for more!",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "title": "Does this AI's SQL work? Self join counts pairs twice",
+  "game": "lieutenant",
+  "level": "intermediate",
+  "url": "dunderquest.com/daily",
+  "youtube": {
+    "title": "Does this AI's SQL work? Self join counts pairs twice #sql",
+    "description": "An AI wrote this query to count pairs of logs on the same host. Can you spot the example it gets wrong before the timer runs out? Joining a table to itself finds every pair both ways round: 1 with 2, and 2 with 1. Ask for the first id to be the smaller one, and each pair is counted once.\n\nThe bug:\nSELECT COUNT(*) FROM logs a JOIN logs b\nON a.host = b.host AND a.id ≠ b.id;\n\nThe fix:\nSELECT COUNT(*) FROM logs a JOIN logs b\nON a.host = b.host AND a.id ‹ b.id;\n(YouTube doesn't allow angle brackets, so ≠ and ‹ stand in for the real code here.)\n\nThere's a new AI code review to solve every day, free with no sign-up: https://dunderquest.com/daily/\n\nLike and subscribe for more one-minute coding lessons.",
+    "tags": [
+      "sql self join",
+      "sql count pairs",
+      "sql self join duplicates",
+      "sql join same table",
+      "sql find pairs",
+      "ai generated code bugs",
+      "code review",
+      "spot the bug",
+      "learn sql",
+      "Just One More JOIN",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Just One More JOIN"
+    ],
+    "video": "",
+    "published": ""
+  },
+  "lesson": [
+    {
+      "label": "The bug",
+      "code": [
+        "SELECT COUNT(*) FROM logs a JOIN logs b",
+        "ON a.host = b.host AND a.id <> b.id;"
+      ]
+    },
+    {
+      "label": "The fix",
+      "code": [
+        "SELECT COUNT(*) FROM logs a JOIN logs b",
+        "ON a.host = b.host AND a.id < b.id;"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.1,
+  "tagline": "A new AI code review\nto solve every day.",
+  "background": "games/lieutenant/assets/backgrounds/night.png",
+  "endBackground": "games/lieutenant/assets/backgrounds/title.png",
+  "stage": {
+    "ambient": "art/amb_scene.jpg",
+    "endAmbient": "art/amb_end.jpg",
+    "bg": "height: 700px; left: -60px; top: -140px;"
+  },
+  "music": {
+    "file": "games/lieutenant/assets/audio/music_case.ogg",
+    "gain_db": -20
+  },
+  "sfx": "games/lieutenant/assets/audio",
+  "sfxFiles": {
+    "tick": "games/lieutenant/assets/audio/bump.wav",
+    "right": "games/lieutenant/assets/audio/page.wav",
+    "stamp": "games/lieutenant/assets/audio/bump.wav",
+    "buzz": "games/lieutenant/assets/audio/buzz.wav",
+    "win": "games/lieutenant/assets/audio/ding.wav",
+    "jump": "games/lieutenant/assets/audio/turn.wav",
+    "sting": "games/lieutenant/assets/audio/sting.wav"
+  },
+  "sfxGain": {
+    "tick": -9,
+    "right": -12,
+    "stamp": -10,
+    "buzz": -9,
+    "jump": -12
+  },
+  "hook": {
+    "small": "DAILY CODE REVIEW",
+    "big": [
+      "DOES THIS",
+      "AI'S SQL WORK?"
+    ]
+  },
+  "review": "pairs",
+  "language": "sql",
+  "table": "logs(id, host)",
+  "task": "Count each pair of different logs that share a host. Count each pair once.",
+  "programs": {
+    "bug": [
+      "SELECT COUNT(*) FROM logs a JOIN logs b",
+      "ON a.host = b.host AND a.id <> b.id;"
+    ],
+    "fix": [
+      "SELECT COUNT(*) FROM logs a JOIN logs b",
+      "ON a.host = b.host AND a.id < b.id;"
+    ]
+  },
+  "marks": {
+    "bug": "a.id <> b.id",
+    "fix": "a.id < b.id"
+  },
+  "examples": [
+    {
+      "call": "(1, 'a'), (2, 'a')",
+      "want": "1",
+      "bug": "2",
+      "fix": "1"
+    },
+    {
+      "call": "(1, 'a')",
+      "want": "0",
+      "bug": "0",
+      "fix": "0"
+    },
+    {
+      "call": "(1, 'a'), (2, 'b')",
+      "want": "0",
+      "bug": "0",
+      "fix": "0"
+    }
+  ],
+  "claims": [],
+  "endCard": {
+    "eyebrow": "FREE · NO SIGN-UP",
+    "name": [
+      "DUNDER",
+      "QUEST"
+    ],
+    "sub": "Three quick questions a day, plus games, quizzes and lessons"
+  },
+  "cast": {
+    "lt": {
+      "name": "Lt. Colonna",
+      "sprite": "games/lieutenant/assets/sprites/lt.png",
+      "voice": "chris"
+    },
+    "brandt": {
+      "name": "Mr. Brandt",
+      "sprite": "games/lieutenant/assets/sprites/brandt.png",
+      "voice": "callum"
+    }
+  },
+  "beats": [
+    {
+      "who": "lt",
+      "text": "An AI counts the pairs in this case. Does its query work?",
+      "say": "[thoughtfully] An AI counts the pairs in this case. Does its query work?"
+    },
+    {
+      "who": "brandt",
+      "text": "Two logs on the same host make a pair. Count each pair once.",
+      "say": "[serenely] Two logs on the same host make a pair. Count each pair once.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "task"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "Which example does it get wrong? Or is it fine? Three seconds!",
+      "say": "[politely] Which example does it get wrong? Or is it fine? Three seconds.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "ask"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "count",
+          "n": 3,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+1.1",
+          "kind": "count",
+          "n": 2,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+2.1",
+          "kind": "count",
+          "n": 1,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+3.1",
+          "kind": "count",
+          "n": 0
+        }
+      ],
+      "hold": 3.2
+    },
+    {
+      "who": "brandt",
+      "text": "One log alone: no pair. Different hosts: no pair. I foresaw it.",
+      "say": "One log alone: no pair. Different hosts: no pair. [smugly] I foresaw it.",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "result",
+          "row": 1,
+          "sfx": "right"
+        },
+        {
+          "at": 0.9,
+          "kind": "result",
+          "row": 2,
+          "sfx": "right"
+        }
+      ]
+    },
+    {
+      "who": "lt",
+      "text": "It's A, sir. There's one pair, and it counted two.",
+      "do": [
+        {
+          "at": 0.15,
+          "kind": "result",
+          "row": 0
+        },
+        {
+          "at": 0.2,
+          "stamp": "A IS WRONG",
+          "ok": true,
+          "check": "foundIt",
+          "tone": "bad",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "lt",
+      "text": "It counted one with two. Then it counted two with one. Same pair.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "mark"
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "brandt",
+      "text": "So I met you, and you met me, and that's two meetings?",
+      "say": "[puzzled] So I met you, and you met me, and that's TWO meetings?",
+      "do": [
+        {
+          "at": "end-0.6",
+          "kind": "jump",
+          "who": "brandt",
+          "dur": 0.6,
+          "sfx": "jump"
+        }
+      ],
+      "hold": 0.35
+    },
+    {
+      "who": "lt",
+      "text": "Say the first id must be smaller. Then each pair only fits one way.",
+      "say": "Say the first I D must be smaller. Then each pair only fits one way.",
+      "do": [
+        {
+          "at": 0.4,
+          "kind": "fix",
+          "sfx": "tick"
+        },
+        {
+          "at": "end-0.5",
+          "kind": "result",
+          "row": 0,
+          "sfx": "right"
+        },
+        {
+          "at": "end-0.2",
+          "kind": "result",
+          "row": 1,
+          "sfx": "right"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "result",
+          "row": 2,
+          "sfx": "right"
+        },
+        {
+          "at": "end+0.35",
+          "stamp": "ALL THREE RIGHT",
+          "ok": true,
+          "check": "allRight",
+          "tone": "good",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.7
+    },
+    {
+      "who": "lt",
+      "text": "There's a new one every day at dunderquest.com/daily. Like and subscribe for more!",
+      "say": "[politely] There's a new one every day at dunderquest dot com, slash daily. Like and subscribe for more!",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

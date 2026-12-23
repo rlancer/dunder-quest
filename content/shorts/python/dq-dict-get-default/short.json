@@ -1,0 +1,273 @@
+{
+  "title": "Does this AI's code work? Python dict.get and zero",
+  "game": "dunder-quest",
+  "level": "beginner",
+  "url": "dunderquest.com/daily",
+  "youtube": {
+    "title": "Does this AI's code work? Python dict.get and zero #python",
+    "description": "An AI used dict.get with a default. Does it get one of the examples wrong, or is it fine? Have a go before the timer runs out. get only uses the default when the key is missing. A stored 0 is still a stored value, so you get 0 back.\n\nThe code, which works:\ndef route(routes, key):\n    return routes.get(key, -1)\n\nThere's a new AI code review to solve every day, free with no sign-up: https://dunderquest.com/daily/\n\nLike and subscribe for more one-minute coding lessons.",
+    "tags": [
+      "python dict get default",
+      "python dictionary get",
+      "python dict get zero",
+      "python missing key",
+      "python dict default value",
+      "ai generated code bugs",
+      "code review",
+      "spot the bug",
+      "learn python",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Dunder Quest"
+    ],
+    "video": "",
+    "published": ""
+  },
+  "lesson": [
+    {
+      "label": "This works",
+      "code": [
+        "def route(routes, key):",
+        "    return routes.get(key, -1)"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.1,
+  "tagline": "A new AI code review\nto solve every day.",
+  "background": "games/dunder-quest/assets/backgrounds/cave_far.png",
+  "endBackground": "games/dunder-quest/assets/backgrounds/title_art.png",
+  "stage": {
+    "ambient": "art/amb_scene.jpg",
+    "endAmbient": "art/amb_end.jpg",
+    "bg": "height: 600px; left: -200px; top: -60px;",
+    "mid": "games/dunder-quest/assets/backgrounds/cave_mid.png",
+    "midStyle": "height: 600px; left: -200px; top: -130px;"
+  },
+  "music": {
+    "file": "games/dunder-quest/assets/audio/music_cave.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/dunder-quest/assets/audio",
+  "sfxFiles": {
+    "tick": "games/dunder-quest/assets/audio/bump.wav",
+    "right": "games/dunder-quest/assets/audio/pickup.wav",
+    "stamp": "games/dunder-quest/assets/audio/stomp.wav",
+    "buzz": "games/dunder-quest/assets/audio/break.wav",
+    "win": "games/dunder-quest/assets/audio/goal.wav",
+    "jump": "games/dunder-quest/assets/audio/jump.wav",
+    "sting": "games/dunder-quest/assets/audio/coconut.wav"
+  },
+  "sfxGain": {
+    "tick": -9,
+    "right": -12,
+    "stamp": -10,
+    "buzz": -9,
+    "jump": -12
+  },
+  "hook": {
+    "small": "DAILY CODE REVIEW",
+    "big": [
+      "DOES THIS",
+      "AI'S CODE WORK?"
+    ]
+  },
+  "review": "routing",
+  "language": "python",
+  "task": "Return the number stored for a key, even if it's 0. If the key is missing, return -1.",
+  "programs": {
+    "bug": [
+      "def route(routes, key):",
+      "    return routes.get(key, -1)"
+    ]
+  },
+  "marks": {
+    "bug": ".get(key, -1)"
+  },
+  "examples": [
+    {
+      "call": "route({\"a\": 0}, \"a\")",
+      "want": "0",
+      "bug": "0"
+    },
+    {
+      "call": "route({}, \"b\")",
+      "want": "-1",
+      "bug": "-1"
+    },
+    {
+      "call": "route({\"x\": 2}, \"x\")",
+      "want": "2",
+      "bug": "2"
+    }
+  ],
+  "claims": [
+    [
+      "{\"a\": 0}.get(\"a\", -1)",
+      "0"
+    ]
+  ],
+  "endCard": {
+    "eyebrow": "FREE · NO SIGN-UP",
+    "name": [
+      "DUNDER",
+      "QUEST"
+    ],
+    "sub": "Three quick questions a day, plus games, quizzes and lessons"
+  },
+  "cast": {
+    "squire": {
+      "name": "The Squire",
+      "sprite": "games/dunder-quest/assets/sprites/squire.png",
+      "voice": "will"
+    },
+    "tom": {
+      "name": "Tom the Enchanter",
+      "sprite": "games/dunder-quest/assets/sprites/foe_3.png",
+      "voice": "callum"
+    }
+  },
+  "beats": [
+    {
+      "who": "squire",
+      "text": "An AI looks up which cave to take. Does its code work?",
+      "say": "An AI looks up which cave to take. [suspiciously] Does its code work?"
+    },
+    {
+      "who": "tom",
+      "text": "Return the number for the key. If there's no key, minus one!",
+      "say": "[grandly] Return the number for the key. If there's no key, MINUS ONE!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "task"
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Which example does it get wrong? Or is it fine? Three seconds!",
+      "say": "[excited] Which example does it get wrong? Or is it fine? Three seconds!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "ask"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "count",
+          "n": 3,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+1.1",
+          "kind": "count",
+          "n": 2,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+2.1",
+          "kind": "count",
+          "n": 1,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+3.1",
+          "kind": "count",
+          "n": 0
+        }
+      ],
+      "hold": 3.2
+    },
+    {
+      "who": "squire",
+      "text": "It's A! Zero means nothing, so it'll say minus one!",
+      "say": "[confidently] It's A! Zero means nothing, so it'll say minus one!"
+    },
+    {
+      "who": "tom",
+      "text": "It's D! The code works! All three are right!",
+      "say": "[grandly] It's D! The code WORKS! All three are right!",
+      "do": [
+        {
+          "at": 0.1,
+          "kind": "result",
+          "row": 0,
+          "sfx": "right"
+        },
+        {
+          "at": 0.35,
+          "kind": "result",
+          "row": 1,
+          "sfx": "right"
+        },
+        {
+          "at": 0.6,
+          "kind": "result",
+          "row": 2,
+          "sfx": "right"
+        },
+        {
+          "at": 0.9,
+          "stamp": "D. IT WORKS",
+          "ok": true,
+          "check": "allRight",
+          "tone": "good",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "tom",
+      "text": "Get only uses the spare answer when the key isn't there.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "mark"
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "squire",
+      "text": "But zero is nothing!",
+      "say": "[protesting] But zero is nothing!"
+    },
+    {
+      "who": "tom",
+      "text": "Zero is a number, and somebody wrote it down. So you get zero.",
+      "hold": 0.3
+    },
+    {
+      "who": "squire",
+      "text": "Cave zero it is. Is that a dragon?",
+      "say": "[bravely] Cave zero it is. [nervous] Is that a dragon?",
+      "do": [
+        {
+          "at": "end-0.6",
+          "kind": "jump",
+          "who": "squire",
+          "dur": 0.6,
+          "sfx": "jump"
+        }
+      ],
+      "hold": 0.6
+    },
+    {
+      "who": "squire",
+      "text": "There's a new one every day at dunderquest.com/daily. Like and subscribe for more!",
+      "say": "[cheerfully] There's a new one every day at dunderquest dot com, slash daily. Like and subscribe for more!",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

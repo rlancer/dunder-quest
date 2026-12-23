@@ -1,0 +1,322 @@
+{
+  "title": "Does this AI's code work? Python's last n items",
+  "game": "dunder-quest",
+  "level": "beginner",
+  "url": "dunderquest.com/daily",
+  "youtube": {
+    "title": "Does this AI's code work? Python's last n items #python",
+    "description": "An AI wrote this to return the last n items of a list. Can you spot the example it gets wrong before the timer runs out? ids[-n:] works until n is 0. Minus zero is just zero, so the slice starts at the beginning and returns the whole list. Check for zero first.\n\nThe bug:\ndef tail(ids, n):\n    return ids[-n:]\n\nThe fix:\ndef tail(ids, n):\n    return ids[-n:] if n else []\n\nThere's a new AI code review to solve every day, free with no sign-up: https://dunderquest.com/daily/\n\nLike and subscribe for more one-minute coding lessons.",
+    "tags": [
+      "python last n elements",
+      "python negative slice",
+      "python slice from end",
+      "python list slicing",
+      "python -0 slice",
+      "ai generated code bugs",
+      "code review",
+      "spot the bug",
+      "learn python",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Dunder Quest"
+    ],
+    "video": "",
+    "published": ""
+  },
+  "lesson": [
+    {
+      "label": "The bug",
+      "code": [
+        "def tail(ids, n):",
+        "    return ids[-n:]"
+      ]
+    },
+    {
+      "label": "The fix",
+      "code": [
+        "def tail(ids, n):",
+        "    return ids[-n:] if n else []"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.1,
+  "tagline": "A new AI code review\nto solve every day.",
+  "background": "games/dunder-quest/assets/backgrounds/ministry_far.png",
+  "endBackground": "games/dunder-quest/assets/backgrounds/title_art.png",
+  "stage": {
+    "ambient": "art/amb_scene.jpg",
+    "endAmbient": "art/amb_end.jpg",
+    "bg": "height: 600px; left: -200px; top: -60px;",
+    "mid": "games/dunder-quest/assets/backgrounds/ministry_mid.png",
+    "midStyle": "height: 600px; left: -200px; top: -130px;"
+  },
+  "music": {
+    "file": "games/dunder-quest/assets/audio/music_ministry.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/dunder-quest/assets/audio",
+  "sfxFiles": {
+    "tick": "games/dunder-quest/assets/audio/bump.wav",
+    "right": "games/dunder-quest/assets/audio/pickup.wav",
+    "stamp": "games/dunder-quest/assets/audio/stomp.wav",
+    "buzz": "games/dunder-quest/assets/audio/break.wav",
+    "win": "games/dunder-quest/assets/audio/goal.wav",
+    "jump": "games/dunder-quest/assets/audio/jump.wav",
+    "sting": "games/dunder-quest/assets/audio/coconut.wav"
+  },
+  "sfxGain": {
+    "tick": -9,
+    "right": -12,
+    "stamp": -10,
+    "buzz": -9,
+    "jump": -12
+  },
+  "hook": {
+    "small": "DAILY CODE REVIEW",
+    "big": [
+      "DOES THIS",
+      "AI'S CODE WORK?"
+    ]
+  },
+  "review": "tail",
+  "language": "python",
+  "task": "Return the last n items, in order. If n is 0, return an empty list.",
+  "programs": {
+    "bug": [
+      "def tail(ids, n):",
+      "    return ids[-n:]"
+    ],
+    "fix": [
+      "def tail(ids, n):",
+      "    return ids[-n:] if n else []"
+    ]
+  },
+  "marks": {
+    "bug": "-n:",
+    "fix": "if n else []"
+  },
+  "examples": [
+    {
+      "call": "tail([1, 2], 1)",
+      "want": "[2]",
+      "bug": "[2]",
+      "fix": "[2]"
+    },
+    {
+      "call": "tail([7], 3)",
+      "want": "[7]",
+      "bug": "[7]",
+      "fix": "[7]"
+    },
+    {
+      "call": "tail([5, 6], 0)",
+      "want": "[]",
+      "bug": "[5, 6]",
+      "fix": "[]"
+    }
+  ],
+  "claims": [
+    [
+      "[5, 6][0:]",
+      "[5, 6]"
+    ],
+    [
+      "-0",
+      "0"
+    ]
+  ],
+  "endCard": {
+    "eyebrow": "FREE · NO SIGN-UP",
+    "name": [
+      "DUNDER",
+      "QUEST"
+    ],
+    "sub": "Three quick questions a day, plus games, quizzes and lessons"
+  },
+  "cast": {
+    "squire": {
+      "name": "The Squire",
+      "sprite": "games/dunder-quest/assets/sprites/squire.png",
+      "voice": "will"
+    },
+    "tom": {
+      "name": "Tom the Enchanter",
+      "sprite": "games/dunder-quest/assets/sprites/foe_3.png",
+      "voice": "callum"
+    }
+  },
+  "beats": [
+    {
+      "who": "squire",
+      "text": "An AI fetches the last few scrolls. Does its code work?",
+      "say": "An AI fetches the last few scrolls. [suspiciously] Does its code work?"
+    },
+    {
+      "who": "tom",
+      "text": "Ask for n, and get the last n. Ask for zero, and get nothing!",
+      "say": "[grandly] Ask for n, and get the last n. Ask for zero, and get NOTHING!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "task"
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Which example does it get wrong? Or is it fine? Three seconds!",
+      "say": "[excited] Which example does it get wrong? Or is it fine? Three seconds!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "ask"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "count",
+          "n": 3,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+1.1",
+          "kind": "count",
+          "n": 2,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+2.1",
+          "kind": "count",
+          "n": 1,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+3.1",
+          "kind": "count",
+          "n": 0
+        }
+      ],
+      "hold": 3.2
+    },
+    {
+      "who": "squire",
+      "text": "Asked for one, got one. Asked for too many, got them all. Lovely!",
+      "say": "Asked for one, got one. Asked for too many, got them all. [pleased] Lovely!",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "result",
+          "row": 0,
+          "sfx": "right"
+        },
+        {
+          "at": 0.9,
+          "kind": "result",
+          "row": 1,
+          "sfx": "right"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "It's C! You asked for nothing, and it gave you everything!",
+      "say": "[alarmed] It's C! You asked for NOTHING, and it gave you EVERYTHING!",
+      "do": [
+        {
+          "at": 0.15,
+          "kind": "result",
+          "row": 2
+        },
+        {
+          "at": 0.2,
+          "stamp": "C IS WRONG",
+          "ok": true,
+          "check": "foundIt",
+          "tone": "bad",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "tom",
+      "text": "Minus zero is just zero. So it starts at the beginning, and takes the lot.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "mark"
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "squire",
+      "text": "I asked for no scrolls, and got the whole library?",
+      "say": "[incredulous] I asked for NO scrolls, and got the whole LIBRARY?",
+      "do": [
+        {
+          "at": "end-0.6",
+          "kind": "jump",
+          "who": "squire",
+          "dur": 0.6,
+          "sfx": "jump"
+        }
+      ],
+      "hold": 0.35
+    },
+    {
+      "who": "tom",
+      "text": "Check for zero first. If it's zero, return an empty list.",
+      "say": "[wisely] Check for zero first. If it's zero, return an empty list.",
+      "do": [
+        {
+          "at": 0.4,
+          "kind": "fix",
+          "sfx": "tick"
+        },
+        {
+          "at": "end-0.5",
+          "kind": "result",
+          "row": 0,
+          "sfx": "right"
+        },
+        {
+          "at": "end-0.2",
+          "kind": "result",
+          "row": 1,
+          "sfx": "right"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "result",
+          "row": 2,
+          "sfx": "right"
+        },
+        {
+          "at": "end+0.35",
+          "stamp": "ALL THREE RIGHT",
+          "ok": true,
+          "check": "allRight",
+          "tone": "good",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.7
+    },
+    {
+      "who": "squire",
+      "text": "There's a new one every day at dunderquest.com/daily. Like and subscribe for more!",
+      "say": "[cheerfully] There's a new one every day at dunderquest dot com, slash daily. Like and subscribe for more!",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "title": "Does this AI's code work? Python any() eats an iterator",
+  "game": "dunder-quest",
+  "level": "advanced",
+  "url": "dunderquest.com/daily",
+  "youtube": {
+    "title": "Does this AI's code work? Python any() eats an iterator #python",
+    "description": "An AI checks a stream with any() before adding it up. Can you spot the example it gets wrong before the timer runs out? You can only read an iterator once. any() takes the first number to look at it, and it doesn't put it back, so the sum misses it. sum() already gives 0 for an empty stream, so the check isn't needed.\n\nThe bug:\ndef total(events):\n    if any(events):\n        return sum(x for x in events if x › 0)\n    return 0\n\nThe fix:\ndef total(events):\n    return sum(x for x in events if x › 0)\n(YouTube doesn't allow angle brackets, so › stands in for the real code here.)\n\nThere's a new AI code review to solve every day, free with no sign-up: https://dunderquest.com/daily/\n\nLike and subscribe for more one-minute coding lessons.",
+    "tags": [
+      "python iterator exhausted",
+      "python any",
+      "python generator",
+      "python iter",
+      "python sum generator",
+      "ai generated code bugs",
+      "code review",
+      "spot the bug",
+      "learn python",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Dunder Quest"
+    ],
+    "video": "",
+    "published": ""
+  },
+  "lesson": [
+    {
+      "label": "The bug",
+      "code": [
+        "def total(events):",
+        "    if any(events):",
+        "        return sum(x for x in events if x > 0)",
+        "    return 0"
+      ]
+    },
+    {
+      "label": "The fix",
+      "code": [
+        "def total(events):",
+        "    return sum(x for x in events if x > 0)"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.1,
+  "tagline": "A new AI code review\nto solve every day.",
+  "background": "games/dunder-quest/assets/backgrounds/shoppe_far.png",
+  "endBackground": "games/dunder-quest/assets/backgrounds/title_art.png",
+  "stage": {
+    "ambient": "art/amb_scene.jpg",
+    "endAmbient": "art/amb_end.jpg",
+    "bg": "height: 600px; left: -200px; top: -60px;",
+    "mid": "games/dunder-quest/assets/backgrounds/shoppe_mid.png",
+    "midStyle": "height: 600px; left: -200px; top: -130px;"
+  },
+  "music": {
+    "file": "games/dunder-quest/assets/audio/music_shoppe.ogg",
+    "gain_db": -21
+  },
+  "sfx": "games/dunder-quest/assets/audio",
+  "sfxFiles": {
+    "tick": "games/dunder-quest/assets/audio/bump.wav",
+    "right": "games/dunder-quest/assets/audio/pickup.wav",
+    "stamp": "games/dunder-quest/assets/audio/stomp.wav",
+    "buzz": "games/dunder-quest/assets/audio/break.wav",
+    "win": "games/dunder-quest/assets/audio/goal.wav",
+    "jump": "games/dunder-quest/assets/audio/jump.wav",
+    "sting": "games/dunder-quest/assets/audio/coconut.wav"
+  },
+  "sfxGain": {
+    "tick": -9,
+    "right": -12,
+    "stamp": -10,
+    "buzz": -9,
+    "jump": -12
+  },
+  "hook": {
+    "small": "DAILY CODE REVIEW",
+    "big": [
+      "DOES THIS",
+      "AI'S CODE WORK?"
+    ]
+  },
+  "review": "iterator",
+  "language": "python",
+  "task": "Add up the numbers above 0 in a stream you can only read once. If there are none, return 0.",
+  "programs": {
+    "bug": [
+      "def total(events):",
+      "    if any(events):",
+      "        return sum(x for x in events if x > 0)",
+      "    return 0"
+    ],
+    "fix": [
+      "def total(events):",
+      "    return sum(x for x in events if x > 0)"
+    ]
+  },
+  "marks": {
+    "bug": "any(events)",
+    "fix": "sum(x for x in events if x > 0)"
+  },
+  "examples": [
+    {
+      "call": "total(iter([]))",
+      "want": "0",
+      "bug": "0",
+      "fix": "0"
+    },
+    {
+      "call": "total(iter([2, 3]))",
+      "want": "5",
+      "bug": "3",
+      "fix": "5"
+    },
+    {
+      "call": "total(iter([-5, 3]))",
+      "want": "3",
+      "bug": "3",
+      "fix": "3"
+    }
+  ],
+  "claims": [
+    [
+      "(lambda it: (any(it), list(it)))(iter([2, 3]))[1]",
+      "[3]"
+    ],
+    [
+      "sum([])",
+      "0"
+    ]
+  ],
+  "endCard": {
+    "eyebrow": "FREE · NO SIGN-UP",
+    "name": [
+      "DUNDER",
+      "QUEST"
+    ],
+    "sub": "Three quick questions a day, plus games, quizzes and lessons"
+  },
+  "cast": {
+    "squire": {
+      "name": "The Squire",
+      "sprite": "games/dunder-quest/assets/sprites/squire.png",
+      "voice": "will"
+    },
+    "tom": {
+      "name": "Tom the Enchanter",
+      "sprite": "games/dunder-quest/assets/sprites/foe_3.png",
+      "voice": "callum"
+    }
+  },
+  "beats": [
+    {
+      "who": "squire",
+      "text": "An AI counts the gold on a conveyor belt. Does its code work?",
+      "say": "An AI counts the gold on a conveyor belt. [suspiciously] Does its code work?"
+    },
+    {
+      "who": "tom",
+      "text": "Add up the good ones. But each one only goes past once!",
+      "say": "[grandly] Add up the good ones. But each one only goes past ONCE!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "task"
+        }
+      ]
+    },
+    {
+      "who": "squire",
+      "text": "Which example does it get wrong? Or is it fine? Three seconds!",
+      "say": "[excited] Which example does it get wrong? Or is it fine? Three seconds!",
+      "do": [
+        {
+          "at": 0,
+          "kind": "ask"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "count",
+          "n": 3,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+1.1",
+          "kind": "count",
+          "n": 2,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+2.1",
+          "kind": "count",
+          "n": 1,
+          "sfx": "tick"
+        },
+        {
+          "at": "end+3.1",
+          "kind": "count",
+          "n": 0
+        }
+      ],
+      "hold": 3.2
+    },
+    {
+      "who": "squire",
+      "text": "An empty belt is zero. And the last one's three. Rich!",
+      "say": "An empty belt is zero. And the last one's three. [gleefully] Rich!",
+      "do": [
+        {
+          "at": 0.3,
+          "kind": "result",
+          "row": 0,
+          "sfx": "right"
+        },
+        {
+          "at": 0.9,
+          "kind": "result",
+          "row": 2,
+          "sfx": "right"
+        }
+      ]
+    },
+    {
+      "who": "tom",
+      "text": "It's B! Two and three make five. It said three!",
+      "say": "[alarmed] It's B! Two and three make FIVE. It said THREE!",
+      "do": [
+        {
+          "at": 0.15,
+          "kind": "result",
+          "row": 1
+        },
+        {
+          "at": 0.2,
+          "stamp": "B IS WRONG",
+          "ok": true,
+          "check": "foundIt",
+          "tone": "bad",
+          "sfx": "buzz"
+        }
+      ],
+      "hold": 0.5
+    },
+    {
+      "who": "tom",
+      "text": "Any took the two off the belt to look at it. And it never put it back.",
+      "say": "\"Any\" took the two off the belt, to look at it. And it never put it back.",
+      "do": [
+        {
+          "at": 0,
+          "kind": "mark"
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "squire",
+      "text": "I only checked if there was cake. Now there's less cake!",
+      "say": "[guiltily] I only checked if there was cake. Now there's LESS cake!",
+      "do": [
+        {
+          "at": "end-0.6",
+          "kind": "jump",
+          "who": "squire",
+          "dur": 0.6,
+          "sfx": "jump"
+        }
+      ],
+      "hold": 0.35
+    },
+    {
+      "who": "tom",
+      "text": "Skip the check, and just add up. No numbers adds up to zero.",
+      "say": "[wisely] Skip the check, and just add up. No numbers adds up to zero.",
+      "do": [
+        {
+          "at": 0.4,
+          "kind": "fix",
+          "sfx": "tick"
+        },
+        {
+          "at": "end-0.5",
+          "kind": "result",
+          "row": 0,
+          "sfx": "right"
+        },
+        {
+          "at": "end-0.2",
+          "kind": "result",
+          "row": 1,
+          "sfx": "right"
+        },
+        {
+          "at": "end+0.1",
+          "kind": "result",
+          "row": 2,
+          "sfx": "right"
+        },
+        {
+          "at": "end+0.35",
+          "stamp": "ALL THREE RIGHT",
+          "ok": true,
+          "check": "allRight",
+          "tone": "good",
+          "holds": true,
+          "sfx": "win"
+        }
+      ],
+      "hold": 1.7
+    },
+    {
+      "who": "squire",
+      "text": "There's a new one every day at dunderquest.com/daily. Like and subscribe for more!",
+      "say": "[cheerfully] There's a new one every day at dunderquest dot com, slash daily. Like and subscribe for more!",
+      "do": [
+        {
+          "at": 0,
+          "end": true
+        }
+      ],
+      "hold": 0.9
+    }
+  ]
+}
