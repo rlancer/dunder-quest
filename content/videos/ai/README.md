@@ -26,6 +26,7 @@ Episode 6, **One More Job** (`ai-skills-mcp-plugins`, 25 December 2026; Rob aske
 
 - **The story:** a casino in Porto has Senhor Duarte's cousin's bell, and the crew there needs everything this one knows. The props are the lesson: a skill is the folder, MCP is the telephone, and a plugin is the suitcase both travel in. Duarte answers the phone as the server: "I look things up. I do not know your rules."
 - **What it's careful about:** they aren't rivals, so nobody wins. Plugins aren't only Claude Code's: Agent Plugins 1.0.0 (agent-plugins.org, August 2026) is an open format, and Claude Code documents its own manifest. That can change, so check it before reusing the line. `content/lessons/verify-plugins.ts` builds the lesson's plugin from its cards, installs it in Claude Code and checks it against the open format's schemas.
+- **"About fifty tokens"** is the skill's name and description counted by the Claude models (49, December 2026), not `claude plugin details`, whose estimate changes with the network (34 online, 54 offline).
 - **New poses:** `fingers_both`, `fingers_suitcase`, `fingers_open`, `duarte_phone`, `duarte_lookup`. A `thumb_cast` entry can take a scale as its third value.
 
 ## Limits

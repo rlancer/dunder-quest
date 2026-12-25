@@ -1503,17 +1503,16 @@
         {
           "id": "plugin-install",
           "kicker": "Install",
-          "title": "One install, and what it costs",
+          "title": "One install, and what's inside",
           "lang": "Shell",
           "code": [
             "$ claude plugin marketplace add ./our-plugins",
             "$ claude plugin install bike-shop@our-plugins",
             "$ claude plugin details bike-shop",
             "  Skills (1)  handle-return",
-            "  MCP servers (1)  orders  (tool schemas resolved at runtime; not counted)",
-            "  Always-on:   ~54 tok   added to every session"
+            "  MCP servers (1)  orders  (tool schemas resolved at runtime; not counted)"
           ],
-          "insight": "A marketplace is a folder or repository with a .claude-plugin/marketplace.json that lists plugins; here it's a folder called our-plugins with bike-shop inside. The last three lines are part of what the details command prints. Until the skill is used, all it adds is its name and description, an estimated 50 or so tokens."
+          "insight": "A marketplace is a folder or repository with a .claude-plugin/marketplace.json that lists plugins; here it's a folder called our-plugins with bike-shop inside. The last two lines are part of what the details command prints. It also estimates what the plugin costs, but only roughly: it said 34 tokens for this one online, and 54 offline. Until the skill is used, all it adds is its name and description, which current Claude models count as about 50 tokens."
         }
       ],
       "checks": [

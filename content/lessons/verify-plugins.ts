@@ -153,8 +153,10 @@ async function checkClaude(bin: string) {
       ok(r.status === 0, `\`${line.slice(2)}\` failed: ${r.all}`);
     } else ok(last.split("\n").includes(line), `plugin-install shows "${line}", but Claude Code ${CLAUDE_CODE} prints:\n${last}`);
   }
-  const each = Number(last.match(/handle-return\s+~(\d+)\s/)?.[1]);
-  ok(each >= 45 && each <= 55, `the lesson says the skill costs 50 or so tokens a session; details says ${each}`);
+  // Claude Code's estimate isn't a fixed number: the same version said 34 online and 54 offline (December 2026), and the
+  // models count the skill's name and description as 49. So hold it to the lesson's "roughly", not to a figure.
+  const cost = Number(last.match(/Always-on:\s+~(\d+) tok/)?.[1]);
+  ok(cost >= 25 && cost <= 75, `the lesson says about 50 tokens a session, estimated as 34 or 54; details says ${cost}`);
 
   // The same entry, with a real server at the other end.
   const server = ordersServer();
