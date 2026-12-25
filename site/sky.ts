@@ -1,14 +1,9 @@
-// The subtle Midnight Arcade ambient backdrop behind the site's pages:
-// original pixel art drawn here as grids of letters, turned into SVG by
-// site/build.ts (static/img/sky/), arranged into three parallax depth layers
-// (.sky-far, .sky-mid, .sky-near) that drift gently and respond to scroll
-// and mouse movement (static/arcade.ts). Everything is aria-hidden, never
-// takes the pointer, keeps the center reading column calm, and stands still
-// under prefers-reduced-motion.
+// The site's small pixel pictures: the coins, the pointer, and the clouds, stars
+// and weather its pages can use. Original pixel art, drawn here as grids of
+// letters and turned into SVG by site/build.ts (static/img/sky/).
 
 import { pixelSvg, sheet } from "./pages/shared/pixel.ts";
 
-// Midnight Arcade obsidian clouds: dark charcoal-slate with a whisper of warm ember underneath.
 const CLOUD = { h: "#31374a", b: "#212533", s: "#171a24", r: "#4d3336" };
 
 const CLOUD_BIG = [
@@ -144,25 +139,7 @@ export const SKY_ART: Record<string, string> = {
   "moon.svg": pixelSvg({ rows: moon(), colors: { m: "#f8f5ec", c: "#c2bbae" } }),
   "bolt.svg": pixelSvg({ rows: BOLT, colors: { w: "#fff6d6", y: "#ffc233" } }),
   "coin.svg": pixelSvg({ rows: COIN, colors: { o: "#9a5f12", h: "#ffe08a", g: "#ffc233", s: "#d98a1c" } }),
-  "cursor.svg": pixelSvg({ rows: ARROW, colors: { k: "#111216", w: "#f8f5ec" } }, 2),
-  "hand.svg": pixelSvg({ rows: HAND, colors: { k: "#111216", w: "#f8f5ec" } }, 2),
+  "cursor.svg": pixelSvg({ rows: ARROW, colors: { k: "#0a0f45", w: "#f8f5ec" } }, 2),
+  "hand.svg": pixelSvg({ rows: HAND, colors: { k: "#0a0f45", w: "#f8f5ec" } }, 2),
   "ground.svg": pixelSvg({ rows: GROUND, colors: { g: "#3f8a4e", G: "#2f6b3c", t: "#3de092", f: "#ff5636", y: "#ffc233", d: "#4a2e22", D: "#5e3b2b" } }),
 };
-
-/** Midnight Arcade ambient backdrop behind every non-game site page:
- *  - ambient cabinet glow blooms (.sky-bloom-a / .sky-bloom-b)
- *  - subtle architectural micro-dot grid + cursor-backlit accent dot layer
- *  - high-DPI parallax canvas (site/static/arcade.ts) drawing a perspective
- *    arcade horizon, 45-degree cartridge circuit traces with traveling data
- *    pulses, drifting vector arcade poly-tiles, and click shockwave ripples
- *  - subtle center reading-column vignette so cards and prose stay crisp */
-export function skyHtml(): string {
-  return `<div class="sky" aria-hidden="true">`
-    + `<div class="sky-bloom sky-bloom-a"></div>`
-    + `<div class="sky-bloom sky-bloom-b"></div>`
-    + `<div class="sky-dots"></div>`
-    + `<div class="sky-dots-lit"></div>`
-    + `<canvas class="sky-canvas"></canvas>`
-    + `<div class="sky-vignette"></div>`
-    + `</div>`;
-}

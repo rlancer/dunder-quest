@@ -5,7 +5,7 @@
  * module in site/pages/, and what they all share (the page frame, escaping,
  * the social layer's tags) is in site/lib.ts.
  *
- *   pages/home.ts            the site root: the club, the newest game, every game
+ *   pages/home.ts            the site root: the channel guide, every game
  *   pages/<game>/page.ts     each game's page at /<game>/, its play page's tags,
  *                            its trailer's facts and upload copy; beside it its
  *                            style.css (static/<game>.css) and its playthings,
@@ -25,7 +25,7 @@
  *     bun site/build.ts --<game> build/site/<game>/play/index.html
  */
 import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { extname, join, resolve } from "node:path";
 import { SKY_ART } from "./sky.ts";
 import { TOPICS, type TopicKey } from "../content/topics.ts";
 import { QUESTIONS } from "../content/quiz/quiz.ts";
@@ -33,6 +33,7 @@ import { GAMES, RELEASED, type GameKey } from "./static/social/games.ts";
 import { CURB, FLATMATES, GREEDY, GRID, LIEUTENANT, NOTHING, PRINCE, QUEST, QUEST_PAGE, ROOT, SHELL, SITE, SITE_URL, WHO, read, write } from "./lib.ts";
 import { FONTS, IMAGES, SHOTS, STAGES, buildGuide, buildHome, buildLesson, buildLessonsIndex, tagPlayPage } from "./pages/dunder-quest/page.ts";
 import { CAMEO_SCENES, CAMEO_SHEETS, buildSplash } from "./pages/home.ts";
+import { SCREENS } from "./pages/screens.ts";
 import { buildAbout } from "./pages/about.ts";
 import { buildSearch, buildSearchIndex } from "./pages/search.ts";
 import { buildTeachers } from "./pages/teachers.ts";
@@ -157,7 +158,9 @@ async function main(): Promise<void> {
   for (const name of CAMEO_SCENES) for (const layer of ["far", "mid", "near"]) {
     copyFileSync(join(QUEST, "assets", "backgrounds", `${name}_${layer}.png`), join(statics, "img", "cameo", `${name}_${layer}.png`));
   }
-  mkdirSync(join(statics, "img", "sky"), { recursive: true }); // the sky, the coins, the cursor and the ground (site/sky.ts)
+  mkdirSync(join(statics, "img", "screens"), { recursive: true }); // each topic's painting (site/pages/screens.ts)
+  for (const [key, src] of Object.entries(SCREENS)) copyFileSync(join(ROOT, src), join(statics, "img", "screens", `${key}${extname(src)}`));
+  mkdirSync(join(statics, "img", "sky"), { recursive: true }); // the coins, the cursor and the sky (site/sky.ts)
   for (const [name, svg] of Object.entries(SKY_ART)) write(join(statics, "img", "sky", name), svg);
   mkdirSync(join(statics, "img", "shots"), { recursive: true });
   for (const name of [...SHOTS, ...STAGES.map((s) => s.shot)]) {

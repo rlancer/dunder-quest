@@ -17,7 +17,15 @@ body.fm {
   --jazz: #fa6b61;
   --code-bg: #1a1c29;
   --shadow: #8a7a00;
+  /* The site is a blue channel guide (style.css); this page keeps its own night-time palette. */
+  --paper: var(--dusk); --paper-2: var(--dusk-2); --surface: #1d1c28; --surface-hover: #2a2937;
+  --ink: var(--parchment); --ink-2: #c3c2d3; --ink-3: var(--ash);
+  --rule: var(--line); --rule-soft: rgba(245, 235, 214, 0.14); --rule-strong: #575877;
+  --signal: var(--gold); --signal-hover: #fff07a; --signal-ink: #17161f; --signal-soft: rgba(247, 222, 31, 0.16);
+  --carbon: #0f0e15; --carbon-2: #1a1c29; --display: var(--body); --bar-bg: rgba(15, 14, 21, 0.96);
 }
+.fm :is(h1, h2) { font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; font-size-adjust: none; }
+html:has(body.fm) { background: #17161f; }
 
 .fm .btn { box-shadow: 0 4px 0 var(--shadow); }
 .fm .btn:hover { background: #fff07a; box-shadow: 0 5px 0 var(--shadow); }

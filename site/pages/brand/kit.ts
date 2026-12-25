@@ -7,18 +7,21 @@ import { STAGES } from "../dunder-quest/page.ts";
 
 // The brand kit: /brand/ and a page for each part (BRAND_PAGES). The
 // footer's `>>> help(dunder_quest)` is the only link to it.
-// games/dunder-quest/trailer/PLAN.md §4 has the palette; dusk, line, moss
-// and zap are the site's additions.
+// games/dunder-quest/trailer/PLAN.md §4 has the palette; the last three are
+// the site's own (site/static/style.css).
 export const PALETTE: [string, string, string][] = [
   ["GOLD", "#F2B544", "Headlines, the wordmark, strings in trailer code"],
   ["EMBER", "#FF8A3D", "Accents, the wordmark's underscores, keywords in trailer code"],
   ["PARCHMENT", "#F4E4C4", "Body text, numbers in trailer code"],
   ["ASH", "#B0A9D0", "Secondary text, comments in trailer code"],
   ["NIGHT", "#15122A", "Backgrounds, card fills, text shadows"],
-  ["DUSK", "#232849", "The site's background, the game's sky"],
+  ["DUSK", "#232849", "The game's sky"],
   ["LINE", "#4A4F86", "Panel borders"],
   ["MOSS", "#7BE08A", "A cleared stage, a right answer"],
   ["ZAP", "#FF7A7A", "A wrong answer, a hit"],
+  ["GUIDE", "#1A2396", "The site's background"],
+  ["CELL", "#2530AD", "The site's panels, a channel in the guide"],
+  ["SELECTED", "#FFDF3D", "On the site: what's selected, or what to press"],
 ];
 // Every line the game is pitched with, where it ships, and where to change it.
 export const COPY: [string, string, string][] = [
@@ -385,9 +388,10 @@ key = <i class="st">"spam"</i></code></pre></figure>
   <p class="kicker">dunder_quest.__fonts__</p>
   <h2 id="type-h">The type</h2>
   <ul class="specimens">
-    <li><p class="sp-pixel">Six stages to the Grail</p><b>Pixelify Sans</b> <span>Headlines and the wordmark · <a href="${prefix}static/fonts/PixelifySans.ttf">TTF</a></span></li>
+    <li><p class="sp-pixel">Six stages to the Grail</p><b>Pixelify Sans</b> <span>Headlines and the wordmark in the game and the trailer · <a href="${prefix}static/fonts/PixelifySans.ttf">TTF</a></span></li>
     <li><p class="sp-label">&gt;&gt;&gt; import adventure</p><b>VT323</b> <span>Code, prompts and labels · <a href="${prefix}static/fonts/VT323.ttf">TTF</a></span></li>
     <li><p class="sp-body">Guide a squire across six stages to the Grail.</p><b>Atkinson Hyperlegible</b> <span>Body text on this site</span></li>
+    <li><p style="font: 2rem/1 var(--display)">What do you want to learn?</p><b>Jersey 15</b> <span>Headings and the wordmark on this site, from Google Fonts</span></li>
   </ul>
   <p class="fine">All three are under the SIL Open Font License.</p>
 </section>`;
