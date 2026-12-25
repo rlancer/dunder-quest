@@ -2,6 +2,8 @@
 
 The video course for [Python](../../lessons/python.json), six chapters, drawn as a medieval manuscript whose pictures move. A remake (December 2026) of *The Copper Road*, whose still paintings and captions were dull; the ask was to be creative and be funny.
 
+**Status:** all six are live on YouTube (25 December 2026): `AQZOnV9GrJU`, `tAn2LDS6q9g`, `G7drDGwbQuw`, `UrQ3_WwK9tk`, `uDp7YDeKkaM`, `qr_sXRZQjdY`.
+
 **The premise.** The bravest knight in all the land sees a snail. It's carrying his gauntlet, so it must be a duel to the death, and it's coming for him at the speed of a snail. He learns Python to get away.
 
 **How it ends** (chapter 5): the snail only wanted to give the glove back. "You're very fast."
