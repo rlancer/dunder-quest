@@ -34,6 +34,7 @@ FACES = PIX + ("A sheet of three head-and-shoulders portraits on a fully transpa
                "empty gaps, no background, no frames, no labels. Mouth closed in every one. ")
 HANDS = PIX + ("First-person point-of-view hands on a fully transparent background, seen from the owner's own eyes looking down and "
                "ahead, both forearms coming up from the bottom edge of the picture, no face, no body, no background. ")
+SAME = (SHEET + "Exactly the character in the reference image (same face, hair, clothes, proportions, palette). ")
 CLIVE = ("Clive, an uptight office worker in his thirties, an original cartoon character: tall and very thin with a long neck, big "
          "sticking-out ears, a long pointed nose, neat ginger-brown hair in a severe side parting, thin worried eyebrows, a cobalt blue "
          "V-neck jumper over a white shirt collar and a tomato red tie, beige trousers with a sharp crease, brown sensible shoes")
@@ -78,6 +79,21 @@ PROMPTS = {"javascript-rent-book": {
                     "toward the viewer's own eyes, a red pen in one hand. The pages have only faint abstract ruled lines.", "3:2"),
     "hands_jazz": (HANDS + "Broad hands with tomato red hoodie cuffs, one holding a chipped mustard mug of tea and the other holding a "
                    "slice of toast with one bite out of it.", "3:2"),
+}, "javascript-fridge": {
+    "bg_pov_fridge": (PIX + "A wide 16:9 view from INSIDE a small, slightly grubby refrigerator, looking straight out through its open door into a "
+                      "grim little kitchen at night: cold blue-white light, wire shelves running along the very top and very bottom edges with a milk "
+                      "bottle, a jar, a wilted lettuce and a tub on them at the far left and far right, the white inner walls of the fridge at both sides, "
+                      "the dim beige kitchen beyond in the middle, kept plain so a face can be placed there. NO people.", "16:9"),
+    "sheet_clive_fridge": (SAME + "Pose 1: holding up a nearly empty clear packet with one single yellow slice of cheese in it, accusing. Pose 2: "
+                           "holding a small plastic tub at arm's length with his other hand pinching his nose, disgusted. Pose 3: sticking a small blank "
+                           "yellow label on a milk bottle he's holding, concentrating.", "3:2", "sheet_clive"),
+    "sheet_jazz_fridge": (SAME + "Pose 1: both arms full of food hugged to his chest: a lettuce, a jar, a baguette and a tub, delighted. Pose 2: "
+                          "cradling one small round plastic tub in both hands, protective and hurt. Pose 3: both hands raised, palms out, "
+                          "completely innocent, eyebrows up.", "3:2", "sheet_jazz"),
+    "hands_clive_cheese": (HANDS + "Thin pale hands with cobalt blue jumper cuffs and white shirt cuffs, holding open a clear plastic cheese packet "
+                           "with only one yellow slice left inside it.", "3:2"),
+    "hands_jazz_tub": (HANDS + "Broad hands with tomato red hoodie cuffs, one holding an open round plastic tub of beige hummus, the other "
+                       "dipping a carrot stick in it.", "3:2"),
 }}
 SPRITES = {"sheet_clive": ["clive_fold", "clive_book", "clive_hair"], "sheet_jazz": ["jazz_slouch", "jazz_shrug", "jazz_guitar"],
            "sheet_jazz_pov": ["jazz_smile", "jazz_vacant", "jazz_guilty"]}

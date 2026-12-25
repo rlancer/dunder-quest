@@ -14,7 +14,7 @@ const S = 4, VIEW_W = 480, VIEW_H = 270, BG_W = 528, BG_H = 297;
 const FLOORS = {flat: 268, kitchen: 268, landing: 270};
 const floorOf = a => FLOORS[a] ?? 288;
 // How far down the camera sits on each background (0 to 27).
-const CAM_Y = {flat: 14, kitchen: 14, landing: 14, pov_flat: 14, pov_kitchen: 14};
+const CAM_Y = {flat: 14, kitchen: 14, landing: 14, pov_flat: 14, pov_kitchen: 14, pov_fridge: 14};
 const step = (t, fps = 12) => Math.floor(t * fps) / fps;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
@@ -106,9 +106,9 @@ function build(i) {
   }
   if (kind === 'pov') {
     html += `<div id="cam"><div id="world"><img class="bg" src="${art[a.art]}" style="width:${BG_W*S}px">
-      ${chars.map(c => sprite(art, c.who, c.x ?? 264, 1, false, 0, '', 14 + VIEW_H + 4, c.cues)).join('')}</div></div>
+      ${chars.map(c => sprite(art, c.who, c.x ?? 264, 1, false, 0, '', 14 + VIEW_H + 4, c.cues)).join('')}${a.art === 'pov_fridge' ? `<img class="bg shelf" src="${art[a.art]}" style="width:${BG_W*S}px">` : ''}</div></div>
       ${a.hands ? `<img id="hands" src="${art[a.hands]}">` : ''}<div id="lens"></div><div class="lid" id="lid0"></div><div class="lid" id="lid1"></div>
-      ${a.head ? `<div class="inside ${a.head}"><span>Inside ${esc(timeline.cast[a.head].name)}’s head</span></div>` : ''}`;
+      ${a.head ? `<div class="inside ${a.head}"><span>Inside ${esc(timeline.cast[a.head].name)}’s head</span></div>` : a.label ? `<div class="inside"><span>${esc(a.label)}</span></div>` : ''}`;
   }
   if (kind === 'split') {
     const {code, lang, title} = video.snippets[a.snippet];

@@ -21,6 +21,9 @@ SHEETS = {"sheet_clive": (["clive_fold", "clive_book", "clive_hair"], 188),
           "sheet_clive_pov": (["clive_weary", "clive_suspect", "clive_horror"], 226),
           "sheet_jazz_pov": (["jazz_smile", "jazz_vacant", "jazz_guilty"], 214),
           "sheet_jazz_toast": (["jazz_toast", "jazz_offer", "jazz_crust"], 214),
+          "sheet_clive_fridge": (["clive_cheese", "clive_sniff", "clive_label"], 188),
+          "sheet_jazz_fridge": (["jazz_haul", "jazz_tub", "jazz_innocent"], 166),
+          "hands_clive_cheese": (["hands_clive_cheese"], 210), "hands_jazz_tub": (["hands_jazz_tub"], 205),
           "hands_clive": (["hands_clive"], 230), "hands_jazz": (["hands_jazz"], 190)}
 
 def quant(im, n): return im.quantize(colors=n, method=Image.Quantize.MEDIANCUT, kmeans=3, dither=Image.Dither.NONE).convert("RGB")

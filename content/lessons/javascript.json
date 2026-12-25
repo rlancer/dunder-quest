@@ -486,7 +486,12 @@
       "level": "intermediate",
       "title": "Objects, arrays and destructuring",
       "summary": "Keep related values together, pick them out, and reach safely for ones that may be missing.",
-      "intro": "A flatmate has a name, a job and a shelf in the fridge. An object keeps those together. A list of flatmates is an array.",
+      "intro": "Clive is putting the fridge on the computer. Everything in it has a name and an owner, and an object keeps those together. Everything on a shelf, in order, is an array.",
+      "video": {
+        "slug": "javascript-fridge",
+        "start": "0:00",
+        "label": "Objects, arrays and ?."
+      },
       "cards": [
         {
           "id": "object",
@@ -494,11 +499,11 @@
           "title": "Values with labels",
           "lang": "JavaScript",
           "code": [
-            "const jazz = { name: \"Jazz\", paid: 0 };",
+            "const cheese = { name: \"cheese\", owner: \"Clive\" };",
             "",
-            "jazz.job = \"musician\";",
-            "console.log(jazz.name, jazz[\"paid\"]); // Jazz 0",
-            "console.log(jazz.savings); // undefined"
+            "cheese.slices = 8;",
+            "console.log(cheese.owner, cheese[\"slices\"]); // Clive 8",
+            "console.log(cheese.note); // undefined"
           ],
           "insight": "Use a dot when you know the property's name, and square brackets when the name is in a variable or isn't a plain word. A property that isn't there gives undefined, not an error."
         },
@@ -508,11 +513,11 @@
           "title": "A list you can count",
           "lang": "JavaScript",
           "code": [
-            "const chores = [\"bins\", \"dishes\"];",
+            "const shelf = [\"milk\", \"cheese\"];",
             "",
-            "chores.push(\"hoover\");",
-            "console.log(chores[0], chores.at(-1)); // bins hoover",
-            "console.log(chores.length); // 3"
+            "shelf.push(\"hummus\");",
+            "console.log(shelf[0], shelf.at(-1)); // milk hummus",
+            "console.log(shelf.length); // 3"
           ],
           "insight": "Positions start at 0. at(-1) counts from the end, so it's the last one."
         },
@@ -522,11 +527,11 @@
           "title": "Take out what you need",
           "lang": "JavaScript",
           "code": [
-            "const { name, paid, job = \"none\" } = { name: \"Jazz\", paid: 0 };",
-            "const [first, ...rest] = [\"bins\", \"dishes\", \"hoover\"];",
+            "const { name, owner = \"nobody\" } = { name: \"hummus\" };",
+            "const [first, ...rest] = [\"milk\", \"cheese\", \"hummus\"];",
             "",
-            "console.log(name, paid, job); // Jazz 0 none",
-            "console.log(first, rest.length); // bins 2"
+            "console.log(name, owner); // hummus nobody",
+            "console.log(first, rest.length); // milk 2"
           ],
           "insight": "Curly brackets on the left pick properties by name. Square brackets pick by position, and ... gathers up what's left."
         },
@@ -536,13 +541,13 @@
           "title": "Reach for something that may not be there",
           "lang": "JavaScript",
           "code": [
-            "const jazz = { name: \"Jazz\" };",
+            "const hummus = { name: \"hummus\" };",
             "",
-            "console.log(jazz.landlord?.phone); // undefined",
-            "console.log(jazz.landlord?.phone ?? \"no number\"); // no number"
+            "console.log(hummus.receipt?.price); // undefined",
+            "console.log(hummus.receipt?.price ?? \"unknown\"); // unknown"
           ],
           "insight": "?. stops and gives undefined when what's before it is null or undefined.",
-          "warning": "Without the question mark, reading .phone from undefined throws a TypeError. Save ?. for things that really can be missing, or it hides spelling mistakes."
+          "warning": "Without the question mark, reading .price from undefined throws a TypeError. Save ?. for things that really can be missing, or it hides spelling mistakes."
         }
       ],
       "checks": [
@@ -602,6 +607,11 @@
       "title": "map, filter, find and sort",
       "summary": "Turn one list into another without writing the loop, and sort numbers as numbers.",
       "intro": "Most work on a list is one of a few jobs: change every item, keep some, find one, put them in order. Arrays have a method for each, and you hand it a small function.",
+      "video": {
+        "slug": "javascript-fridge",
+        "start": "1:30",
+        "label": "map, filter, find and sort"
+      },
       "cards": [
         {
           "id": "map",
@@ -609,13 +619,14 @@
           "title": "One in, one out",
           "lang": "JavaScript",
           "code": [
-            "const mates = [",
-            "  { name: \"Clive\", paid: 450 },",
-            "  { name: \"Jazz\", paid: 0 },",
+            "const fridge = [",
+            "  { name: \"milk\", owner: \"Clive\" },",
+            "  { name: \"cheese\", owner: \"Clive\" },",
+            "  { name: \"hummus\", owner: \"Jazz\" },",
             "];",
             "",
-            "const names = mates.map((mate) => mate.name);",
-            "console.log(names.join(\", \")); // Clive, Jazz"
+            "const names = fridge.map((item) => item.name);",
+            "console.log(names.join(\", \")); // milk, cheese, hummus"
           ],
           "insight": "map calls your function once for each item and collects what it returns in a new array. The original stays as it was."
         },
@@ -625,15 +636,17 @@
           "title": "Keep some, or find one",
           "lang": "JavaScript",
           "code": [
-            "const mates = [",
-            "  { name: \"Clive\", paid: 450 },",
-            "  { name: \"Jazz\", paid: 0 },",
+            "const fridge = [",
+            "  { name: \"milk\", owner: \"Clive\" },",
+            "  { name: \"cheese\", owner: \"Clive\" },",
+            "  { name: \"hummus\", owner: \"Jazz\" },",
             "];",
             "",
-            "const late = mates.filter((mate) => mate.paid < 450);",
-            "console.log(late.length); // 1",
-            "console.log(mates.find((mate) => mate.paid < 450).name); // Jazz",
-            "console.log(mates.find((mate) => mate.name === \"Tess\")); // undefined"
+            "const mine = fridge.filter((item) => item.owner === \"Clive\");",
+            "const his = fridge.find((item) => item.owner === \"Jazz\");",
+            "const hers = fridge.find((item) => item.owner === \"Tess\");",
+            "",
+            "console.log(mine.length, his.name, hers); // 2 hummus undefined"
           ],
           "insight": "filter always gives an array, even an empty one. find gives the first item that matches, or undefined."
         },
@@ -643,10 +656,12 @@
           "title": "Sort compares text",
           "lang": "JavaScript",
           "code": [
-            "const bills = [9, 100, 21];",
+            "const daysOld = [9, 100, 21];",
+            "const asText = daysOld.toSorted();",
+            "const asNumbers = daysOld.toSorted((a, b) => a - b);",
             "",
-            "console.log(bills.toSorted().join(\", \")); // 100, 21, 9",
-            "console.log(bills.toSorted((a, b) => a - b).join(\", \")); // 9, 21, 100"
+            "console.log(asText.join(\" \")); // 100 21 9",
+            "console.log(asNumbers.join(\" \")); // 9 21 100"
           ],
           "insight": "With no function, sorting turns every item into text first, and \"100\" comes before \"21\". Give it a function that returns a negative number when a goes first.",
           "warning": "toSorted() returns a new array. The older sort() rearranges the one you have."
@@ -657,10 +672,10 @@
           "title": "Many in, one out",
           "lang": "JavaScript",
           "code": [
-            "const bills = [9, 100, 21];",
-            "const total = bills.reduce((sum, bill) => sum + bill, 0);",
+            "const slices = [2, 1, 4]; // Monday, Tuesday, Wednesday",
+            "const eaten = slices.reduce((sum, n) => sum + n, 0);",
             "",
-            "console.log(total); // 130"
+            "console.log(eaten); // 7"
           ],
           "insight": "reduce carries a running result from item to item. The 0 at the end is what it starts from.",
           "warning": "Leave out the starting value and an empty array throws a TypeError."

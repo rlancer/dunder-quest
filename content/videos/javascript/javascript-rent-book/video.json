@@ -115,14 +115,6 @@
       "head": false,
       "pov": true
     },
-    "clive_horror": {
-      "w": 128,
-      "h": 226,
-      "left": -64,
-      "bodies": 1,
-      "head": false,
-      "pov": true
-    },
     "jazz_smile": {
       "w": 158,
       "h": 214,
@@ -135,14 +127,6 @@
       "w": 157,
       "h": 213,
       "left": -78,
-      "bodies": 1,
-      "head": false,
-      "pov": true
-    },
-    "jazz_guilty": {
-      "w": 159,
-      "h": 211,
-      "left": -80,
       "bodies": 1,
       "head": false,
       "pov": true
@@ -200,13 +184,6 @@
     "act/clive_hair_m1e1": "content/videos/javascript/art/act/clive_hair_m1e1.png",
     "act/clive_hair_m2e0": "content/videos/javascript/art/act/clive_hair_m2e0.png",
     "act/clive_hair_m2e1": "content/videos/javascript/art/act/clive_hair_m2e1.png",
-    "act/clive_horror_b0": "content/videos/javascript/art/act/clive_horror_b0.png",
-    "act/clive_horror_m0e0": "content/videos/javascript/art/act/clive_horror_m0e0.png",
-    "act/clive_horror_m0e1": "content/videos/javascript/art/act/clive_horror_m0e1.png",
-    "act/clive_horror_m1e0": "content/videos/javascript/art/act/clive_horror_m1e0.png",
-    "act/clive_horror_m1e1": "content/videos/javascript/art/act/clive_horror_m1e1.png",
-    "act/clive_horror_m2e0": "content/videos/javascript/art/act/clive_horror_m2e0.png",
-    "act/clive_horror_m2e1": "content/videos/javascript/art/act/clive_horror_m2e1.png",
     "act/clive_suspect_b0": "content/videos/javascript/art/act/clive_suspect_b0.png",
     "act/clive_suspect_m0e0": "content/videos/javascript/art/act/clive_suspect_m0e0.png",
     "act/clive_suspect_m0e1": "content/videos/javascript/art/act/clive_suspect_m0e1.png",
@@ -235,13 +212,6 @@
     "act/jazz_crust_m1e1": "content/videos/javascript/art/act/jazz_crust_m1e1.png",
     "act/jazz_crust_m2e0": "content/videos/javascript/art/act/jazz_crust_m2e0.png",
     "act/jazz_crust_m2e1": "content/videos/javascript/art/act/jazz_crust_m2e1.png",
-    "act/jazz_guilty_b0": "content/videos/javascript/art/act/jazz_guilty_b0.png",
-    "act/jazz_guilty_m0e0": "content/videos/javascript/art/act/jazz_guilty_m0e0.png",
-    "act/jazz_guilty_m0e1": "content/videos/javascript/art/act/jazz_guilty_m0e1.png",
-    "act/jazz_guilty_m1e0": "content/videos/javascript/art/act/jazz_guilty_m1e0.png",
-    "act/jazz_guilty_m1e1": "content/videos/javascript/art/act/jazz_guilty_m1e1.png",
-    "act/jazz_guilty_m2e0": "content/videos/javascript/art/act/jazz_guilty_m2e0.png",
-    "act/jazz_guilty_m2e1": "content/videos/javascript/art/act/jazz_guilty_m2e1.png",
     "act/jazz_guitar_b0": "content/videos/javascript/art/act/jazz_guitar_b0.png",
     "act/jazz_guitar_m0e0": "content/videos/javascript/art/act/jazz_guitar_m0e0.png",
     "act/jazz_guitar_m0e1": "content/videos/javascript/art/act/jazz_guitar_m0e1.png",
@@ -383,7 +353,8 @@
       "JavaScript",
       "Lessons"
     ],
-    "video": ""
+    "video": "boH6UXekkmg",
+    "published": "2026-12-25"
   },
   "snippets": {
     "let": {
