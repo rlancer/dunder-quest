@@ -36,7 +36,7 @@ Object.assign(VIZ, {
     return groups + PAPER(at(1250, 590, p('M-190 -160 L190 -166 L176 160 L-176 164 Z', '#a8703a', 7) + p('M-206 -182 L206 -188 L206 -146 L-206 -140 Z', BROWN, 6) + at(0, 10, c(0, 0, 104, CREAM, 6)))) + at(1250, 600, mono(0, 46, now, 140, { fill: '#6b3f7c' }), 0, 1.25 - .25 * pop) + PAPER(at(1250, 360, tag('total', PALEGOLD, 56)));
   },
   ranges({ on }) {
-    return Array.from({ length: 8 }, (_, i) => { const k = backOut((on('row') - i * .09) / .18), x = 330 + i * 180; return k <= 0 ? '' : PAPER(at(x, 660, PUPPETS.villager({ kind: [0, 1, 2, 4, 0, 1, 2, 3][i], la: [-10, -8], ra: i === 7 && on('last') >= 0 ? [150, 24] : [14, 14] }), 0, .8 * k)) + at(x, 730, PAPER(c(0, 0, 48, i === 0 ? RED : i === 7 && on('last') >= 0 ? GREEN : '#22439a', 6)) + mono(0, 20, i, 58, { fill: '#fffaf0' }), 0, k); }).join('');
+    return Array.from({ length: 8 }, (_, i) => { const k = backOut((on('row') - i * .09) / .18), x = 520 + i * 158; return k <= 0 ? '' : PAPER(at(x, 660, PUPPETS.villager({ kind: [0, 1, 2, 4, 0, 1, 2, 3][i], la: [-10, -8], ra: i === 7 && on('last') >= 0 ? [150, 24] : [14, 14] }), 0, .8 * k)) + at(x, 730, PAPER(c(0, 0, 48, i === 0 ? RED : i === 7 && on('last') >= 0 ? GREEN : '#22439a', 6)) + mono(0, 20, i, 58, { fill: '#fffaf0' }), 0, k); }).join('');
   },
   // A dictionary filling up, drawer by drawer.
   tally({ on }) {
