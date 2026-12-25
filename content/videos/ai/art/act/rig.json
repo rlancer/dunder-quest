@@ -287,6 +287,51 @@
   "tape": false,
   "left": -76
  },
+ "fingers_both": {
+  "w": 79,
+  "h": 172,
+  "bodies": 2,
+  "breath": true,
+  "blink": true,
+  "tape": false,
+  "left": -36
+ },
+ "fingers_suitcase": {
+  "w": 76,
+  "h": 172,
+  "bodies": 2,
+  "breath": true,
+  "blink": true,
+  "tape": false,
+  "left": -50
+ },
+ "fingers_open": {
+  "w": 73,
+  "h": 172,
+  "bodies": 2,
+  "breath": true,
+  "blink": true,
+  "tape": false,
+  "left": -33
+ },
+ "duarte_phone": {
+  "w": 56,
+  "h": 184,
+  "bodies": 2,
+  "breath": true,
+  "blink": true,
+  "tape": false,
+  "left": -23
+ },
+ "duarte_lookup": {
+  "w": 64,
+  "h": 184,
+  "bodies": 2,
+  "breath": true,
+  "blink": true,
+  "tape": false,
+  "left": -19
+ },
  "penny_type": {
   "w": 81,
   "h": 127,

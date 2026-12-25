@@ -1,7 +1,7 @@
 {
   "topic": "ai",
-  "intro": "Twelve step-by-step lessons on building with AI models: how a model API call works, tokens and cost, JSON Schema, tool use and the agent loop, structured outputs, embeddings and RAG, Agent Skills, prompt caching, evals, and keeping agents safe. The protocol that connects agents to tools and data has its own topic: Model Context Protocol.",
-  "specNote": "Wire examples follow the Claude Messages API (anthropic-version 2026-10-21) with claude-opus-5-5, and prices are as of December 2026; Agent Skills follow the agentskills.io specification. Other providers' APIs differ in field names, but the ideas carry over.",
+  "intro": "Thirteen step-by-step lessons on building with AI models: how a model API call works, tokens and cost, JSON Schema, tool use and the agent loop, structured outputs, embeddings and RAG, Agent Skills, prompt caching, evals, keeping agents safe, and choosing between a skill, an MCP server and a plugin. The protocol that connects agents to tools and data has its own topic: Model Context Protocol.",
+  "specNote": "Wire examples follow the Claude Messages API (anthropic-version 2026-10-21) with claude-opus-5-5, and prices are as of December 2026; Agent Skills follow the agentskills.io specification, and plugins follow Agent Plugins 1.0.0 and the Claude Code documentation, as of December 2026. Other providers' APIs differ in field names, but the ideas carry over.",
   "lessons": [
     {
       "slug": "how-model-apis-work",
@@ -1399,6 +1399,158 @@
           "answer": 1,
           "hint": "Every tool_use needs a matching tool_result.",
           "explanation": "Answering the call keeps the request valid and tells the model the action didn't happen, so it can choose another way."
+        }
+      ]
+    },
+    {
+      "slug": "skills-vs-mcp-vs-plugins",
+      "level": "advanced",
+      "title": "Skills vs MCP vs plugins",
+      "summary": "A skill is know-how, an MCP server is a connection, and a plugin is the package you ship them in. How to tell which one you need.",
+      "intro": "Three ways to extend an agent, and people often mix them up because they work together. A skill teaches the agent how you do something. An MCP server lets it reach a system it couldn't. A plugin adds nothing new of its own: it packs skills, MCP servers and more into one thing other people can install.",
+      "video": {
+        "slug": "ai-skills-mcp-plugins",
+        "start": "0:00",
+        "label": "Skills vs MCP vs plugins"
+      },
+      "cards": [
+        {
+          "id": "three-jobs",
+          "kicker": "Compare",
+          "title": "Three different jobs",
+          "lang": "Markdown",
+          "code": [
+            "| | Skill | MCP server | Plugin |",
+            "| --- | --- | --- | --- |",
+            "| What it is | a folder with a SKILL.md | a program the agent connects to | a package of skills, MCP servers and more |",
+            "| What it gives the agent | know-how | access | whatever is inside, in one install |",
+            "| Reach for it when | you keep explaining the same thing | it can't see or do something | someone else needs your setup |"
+          ],
+          "insight": "They aren't rivals, so \"which is better?\" has no answer. Start from what's going wrong: the agent doesn't know how, it can't reach something, or the setup works and you want it somewhere else."
+        },
+        {
+          "id": "skill-uses-mcp",
+          "kicker": "Skill",
+          "title": "The skill holds your rules",
+          "lang": "Markdown",
+          "code": [
+            "---",
+            "name: handle-return",
+            "description: Decide whether a bike shop order can be returned. Use when someone asks for a refund, a return or an exchange.",
+            "---",
+            "",
+            "# Handle a return",
+            "",
+            "1. Ask for the order number.",
+            "2. Look it up with the orders server's `find_order` tool.",
+            "3. Under 30 days, with a receipt? Accept it. If not, say why."
+          ],
+          "insight": "Step 2 is where the two meet. The skill says when to look an order up and what to do with the answer, and the MCP server does the looking up. Without the server the agent knows the steps but can't see an order. Without the skill it can see every order but doesn't know your 30-day rule. A skill can also carry scripts for the agent to run, but a server is the better home for a shared system with sign-in and live data."
+        },
+        {
+          "id": "plugin-mcp-json",
+          "kicker": "MCP",
+          "title": "The MCP server is the line to your system",
+          "lang": "JSON",
+          "code": [
+            "{",
+            "  \"$schema\": \"https://agent-plugins.org/schemas/1.0.0/mcp.schema.json\",",
+            "  \"mcpServers\": {",
+            "    \"orders\": {",
+            "      \"type\": \"streamable-http\",",
+            "      \"url\": \"https://mcp.bikeshop.example/mcp\"",
+            "    }",
+            "  }",
+            "}"
+          ],
+          "insight": "This is only the address. The server at the other end offers tools, such as find_order, and does the work when the agent calls one. Any app that speaks the Model Context Protocol can use the same server. In Claude Code, tool names load when a session starts and each tool's full definition loads when it's needed."
+        },
+        {
+          "id": "plugin-folder",
+          "kicker": "Plugin",
+          "title": "The plugin packs both",
+          "lang": "Shell",
+          "code": [
+            "$ tree -a bike-shop",
+            "bike-shop/",
+            "├── .claude-plugin/",
+            "│   └── plugin.json       # label: Claude Code",
+            "├── mcp.json              # the connection",
+            "├── plugin.json           # label: Agent Plugins",
+            "└── skills/",
+            "    └── handle-return/",
+            "        └── SKILL.md      # the know-how"
+          ],
+          "insight": "Agent Plugins is an open format for exactly this: a plugin.json at the top, skills in skills/ and servers in mcp.json. As of December 2026, Codex, Cursor and GitHub Copilot are among the apps that support it. Claude Code's documentation describes its own manifest instead, in .claude-plugin/. One folder can carry both labels, so you write the skill and the server entry once. Commands, hooks and subagents aren't in Agent Plugins 1.0.0: each app has its own way to add them.",
+          "warning": "A plugin can start programs on your computer, with your permissions. Look inside before you install one, and only install from people you trust."
+        },
+        {
+          "id": "plugin-manifest",
+          "kicker": "Manifest",
+          "title": "The label Claude Code reads",
+          "lang": "JSON",
+          "code": [
+            "{",
+            "  \"name\": \"bike-shop\",",
+            "  \"version\": \"1.0.0\",",
+            "  \"description\": \"Handles returns the way our shop does, with live orders.\",",
+            "  \"author\": { \"name\": \"The bike shop\" },",
+            "  \"mcpServers\": \"./mcp.json\"",
+            "}"
+          ],
+          "insight": "The name becomes a prefix, so you can run the skill as /bike-shop:handle-return and it can't clash with another plugin's. Claude Code looks for servers in a file called .mcp.json, so mcpServers points it at mcp.json instead. The other label, plugin.json at the top, needs only two fields: a $schema of https://agent-plugins.org/schemas/1.0.0/plugin.schema.json and the same name."
+        },
+        {
+          "id": "plugin-install",
+          "kicker": "Install",
+          "title": "One install, and what's inside",
+          "lang": "Shell",
+          "code": [
+            "$ claude plugin marketplace add ./our-plugins",
+            "$ claude plugin install bike-shop@our-plugins",
+            "$ claude plugin details bike-shop",
+            "  Skills (1)  handle-return",
+            "  MCP servers (1)  orders  (tool schemas resolved at runtime; not counted)"
+          ],
+          "insight": "A marketplace is a folder or repository with a .claude-plugin/marketplace.json that lists plugins; here it's a folder called our-plugins with bike-shop inside. The last two lines are part of what the details command prints. It also estimates what the plugin costs, but only roughly: it said 34 tokens for this one online, and 54 offline. Until the skill is used, all it adds is its name and description, which current Claude models count as about 50 tokens."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Your agent knows your refund rules word for word, but says it can't look up order 41. What does it need?",
+          "options": [
+            "A longer skill",
+            "An MCP server for the orders system",
+            "A plugin with the same skill in it",
+            "A bigger context window"
+          ],
+          "answer": 1,
+          "hint": "Is it missing know-how, or access?",
+          "explanation": "The know-how is already there. It has no way to reach the orders, and that's what an MCP server is for. Packing the same skill in a plugin wouldn't change what the agent can reach."
+        },
+        {
+          "prompt": "You have a skill and an MCP server that work well together in your project. Three other teams want the same setup. What do you make?",
+          "options": [
+            "A second MCP server",
+            "One very long SKILL.md",
+            "A plugin that contains both",
+            "A new system prompt"
+          ],
+          "answer": 2,
+          "hint": "Nothing is missing. It just has to travel.",
+          "explanation": "A plugin packs the skill and the server's settings into one thing to install, and to update later."
+        },
+        {
+          "prompt": "You put a working skill in a plugin and install it. What can the agent now do that it couldn't with the skill alone?",
+          "options": [
+            "Nothing new: a plugin is packaging",
+            "Call external systems",
+            "Load the skill without reading its description",
+            "Use the skill without spending any tokens"
+          ],
+          "answer": 0,
+          "hint": "What's inside the box?",
+          "explanation": "A plugin is only as capable as what's in it. It makes the skill easier to share, install and update, and prefixes its name. It would reach an external system only if you put an MCP server in it too."
         }
       ]
     }
