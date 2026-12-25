@@ -11,10 +11,10 @@ const el = id => document.getElementById(id);
 const esc = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const S = 4, VIEW_W = 480, VIEW_H = 270, BG_W = 528, BG_H = 297;
 // Where feet touch the ground in each background, in art pixels.
-const FLOORS = {flat: 268, kitchen: 268, landing: 270};
+const FLOORS = {flat: 268, kitchen: 268, landing: 270, hall: 270, bedroom: 270};
 const floorOf = a => FLOORS[a] ?? 288;
 // How far down the camera sits on each background (0 to 27).
-const CAM_Y = {flat: 14, kitchen: 14, landing: 14, pov_flat: 14, pov_kitchen: 14, pov_fridge: 14};
+const CAM_Y = {flat: 14, kitchen: 14, landing: 14, pov_flat: 14, pov_kitchen: 14, pov_fridge: 14, hall: 14, pov_hall: 14, bedroom: 14};
 const step = (t, fps = 12) => Math.floor(t * fps) / fps;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);

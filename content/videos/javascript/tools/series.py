@@ -38,7 +38,8 @@ def outro(art, chars, heading, detail): return act("outro", art, chars=chars, he
 # The voices they have in the Flatmates.js Shorts.
 CAST = {"clive": {"name": "Clive", "voice": "daniel"}, "jazz": {"name": "Jazz", "voice": "callum"}}
 SFX = {"sting": -12, "blink": -15, "slap": -11, "till": -13, "crunch": -14, "type": -19, "twang": -14, "whoosh": -18}
-BACKS = {k: "javascript-rent-book" for k in ("flat", "kitchen", "landing", "pov_flat", "pov_kitchen")} | {"pov_fridge": "javascript-fridge"}  # the episode each was drawn for
+BACKS = {k: "javascript-rent-book" for k in ("flat", "kitchen", "landing", "pov_flat", "pov_kitchen")} | {"pov_fridge": "javascript-fridge"} \
+    | {k: "javascript-spare-key" for k in ("hall", "pov_hall", "bedroom")}  # the episode each was drawn for
 
 def write(slug, episode, beats, snippets, title, summary, story, thumb, thumb_thought, thumb_cast, thumb_alt, tags, hashtags, level, thumb_art="pov_flat"):
     """Writes the episode's video.json, keeping its chapter times, length and YouTube ID: run render.ts --stills, then

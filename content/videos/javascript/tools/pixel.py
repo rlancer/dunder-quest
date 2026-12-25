@@ -94,6 +94,33 @@ PROMPTS = {"javascript-rent-book": {
                            "with only one yellow slice left inside it.", "3:2"),
     "hands_jazz_tub": (HANDS + "Broad hands with tomato red hoodie cuffs, one holding an open round plastic tub of beige hummus, the other "
                        "dipping a carrot stick in it.", "3:2"),
+}, "javascript-spare-key": {
+    "bg_hall": (BG + "The narrow hallway of a small rented Croydon flat, 2000s, seen side-on: beige textured wallpaper, a brown carpet. On the left a "
+                "perfectly clean white bedroom door with FOUR different locks and bolts on it; on the right another bedroom door covered in blank "
+                "band stickers, slightly ajar with clothes spilling out. Between them a coat rack, a small shelf with a key hook and a cork board "
+                "with one blank sheet of paper pinned to it. A dim lampshade.", "16:9"),
+    "bg_pov_hall": (POV + "Looking down the narrow hallway of a small rented flat: beige textured wallpaper, a clean white door with several locks "
+                    "at the left, a door covered in blank stickers at the right, a cork board, a dim lampshade, brown carpet.", "16:9"),
+    "bg_bedroom": (BG + "A painfully tidy small bedroom in a rented Croydon flat, 2000s: a single bed made with sharp corners and a plain blue "
+                   "cover, a wardrobe with its doors wide open showing a row of identical cobalt blue jumpers on hangers with one EMPTY hanger in the "
+                   "middle, an ironing board with an iron standing on it, a desk lamp, a neat row of plain books, a window with grey tower blocks.", "16:9"),
+    "sheet_clive_key": (SAME + "Pose 1: holding up one small brass door key between finger and thumb, very serious. Pose 2: holding out a large "
+                        "sheet of paper with abstract ruled lines and jabbing a finger at it, outraged. Pose 3: hugging a plain empty coat hanger to "
+                        "his chest, bereft.", "3:2", "sheet_clive"),
+    "sheet_jazz_key": (SAME + "Pose 1: holding a large sheet of paper with abstract ruled lines in one hand and a fat red marker pen in the "
+                       "other, pleased with himself. Pose 2: twirling one small brass key on his finger, casual. Pose 3: scratching the back of "
+                       "his head with one hand, shifty, looking up and away.", "3:2", "sheet_jazz"),
+    "sheet_jazz_dressed": (SAME.replace("clothes, ", "") + "But he is NOT wearing the hoodie: he is wearing a cobalt blue V-neck jumper over a white shirt collar and a "
+                           "tomato red tie, all clearly too small and stretched over his belly, sleeves too short, with his own baggy jeans, trainers "
+                           "and headband. Pose 1: arms held out, showing it off, proud. Pose 2: stroking the soft sleeve lovingly. Pose 3: a guilty "
+                           "shrug, palms up.", "3:2", "sheet_jazz"),
+    "sheet_jazz_borrowed": (FACES.replace("same clothes, ", "") + "But he is NOT wearing the hoodie: he wears a plain knitted cobalt blue V-neck jumper with a ribbed "
+                            "neckline over a white shirt collar and a tomato red tie, too tight for him, no lapels. Portrait 1: a big proud closed-mouth "
+                            "smile. Portrait 2: guilty, eyes sliding off to one side. Portrait 3: blissful, eyes half closed.", "3:2", "sheet_jazz_pov"),
+    "hands_jazz_rota": (HANDS + "Broad hands with tomato red hoodie cuffs, one holding up a sheet of paper with a blank ruled grid, the other holding "
+                        "a fat red marker pen with its cap off.", "3:2"),
+    "hands_clive_key": (HANDS + "Thin pale hands with cobalt blue jumper cuffs and white shirt cuffs, one holding out a single small brass door key "
+                        "on a plain blank tag, the other open beneath it.", "3:2"),
 }}
 SPRITES = {"sheet_clive": ["clive_fold", "clive_book", "clive_hair"], "sheet_jazz": ["jazz_slouch", "jazz_shrug", "jazz_guitar"],
            "sheet_jazz_pov": ["jazz_smile", "jazz_vacant", "jazz_guilty"]}

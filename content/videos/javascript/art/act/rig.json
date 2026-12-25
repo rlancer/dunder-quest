@@ -119,6 +119,102 @@
   "head": false,
   "pov": false
  },
+ "clive_key": {
+  "w": 56,
+  "h": 188,
+  "left": -34,
+  "bodies": 1,
+  "head": false,
+  "pov": false
+ },
+ "clive_rota": {
+  "w": 75,
+  "h": 186,
+  "left": -28,
+  "bodies": 1,
+  "head": false,
+  "pov": false
+ },
+ "clive_hanger": {
+  "w": 47,
+  "h": 185,
+  "left": -19,
+  "bodies": 1,
+  "head": false,
+  "pov": false
+ },
+ "jazz_rota": {
+  "w": 83,
+  "h": 166,
+  "left": -36,
+  "bodies": 1,
+  "head": false,
+  "pov": false
+ },
+ "jazz_key": {
+  "w": 86,
+  "h": 165,
+  "left": -34,
+  "bodies": 1,
+  "head": false,
+  "pov": false
+ },
+ "jazz_shifty": {
+  "w": 74,
+  "h": 165,
+  "left": -37,
+  "bodies": 1,
+  "head": false,
+  "pov": false
+ },
+ "jazz_dressed": {
+  "w": 102,
+  "h": 166,
+  "left": -52,
+  "bodies": 1,
+  "head": false,
+  "pov": false
+ },
+ "jazz_stroke": {
+  "w": 72,
+  "h": 165,
+  "left": -36,
+  "bodies": 1,
+  "head": false,
+  "pov": false
+ },
+ "jazz_caught": {
+  "w": 94,
+  "h": 163,
+  "left": -51,
+  "bodies": 1,
+  "head": false,
+  "pov": false
+ },
+ "jazz_proud": {
+  "w": 158,
+  "h": 214,
+  "left": -79,
+  "bodies": 1,
+  "head": false,
+  "pov": true
+ },
+ "jazz_sheepish": {
+  "w": 153,
+  "h": 214,
+  "left": -76,
+  "bodies": 1,
+  "head": false,
+  "pov": true
+ },
+ "jazz_bliss": {
+  "w": 154,
+  "h": 214,
+  "left": -77,
+  "bodies": 1,
+  "head": false,
+  "pov": true
+ },
  "clive_weary": {
   "w": 127,
   "h": 226,

@@ -31,6 +31,18 @@ RIG = {
     "jazz_haul": dict(mouth=(55, 61, 81, 71), eyes=[(44, 45, 62, 60), (66, 41, 80, 54)]),
     "jazz_tub": dict(mouth=(65, 71, 84, 81), eyes=[(53, 49, 71, 65), (74, 49, 89, 64)]),
     "jazz_innocent": dict(mouth=(73, 64, 100, 75), eyes=[(66, 44, 84, 64), (85, 41, 101, 56)]),
+    "clive_key": dict(mouth=(63, 63, 78, 71), eyes=[(58, 36, 72, 50), (76, 36, 86, 49)]),
+    "clive_rota": dict(mouth=(61, 66, 76, 74), eyes=[(60, 39, 75, 54), (78, 40, 88, 54)]),
+    "clive_hanger": dict(mouth=(40, 68, 56, 76), eyes=[(41, 41, 56, 56), (59, 42, 69, 57)]),
+    "jazz_rota": dict(mouth=(65, 66, 93, 75), eyes=[(59, 47, 77, 62), (81, 47, 95, 60)]),
+    "jazz_key": dict(mouth=(63, 66, 91, 76), eyes=[(53, 47, 72, 64), (74, 43, 91, 57)]),
+    "jazz_shifty": dict(mouth=(70, 59, 96, 68), eyes=[(60, 42, 78, 61), (79, 37, 95, 54)]),
+    "jazz_dressed": dict(mouth=(91, 64, 119, 73), eyes=[(83, 45, 104, 62), (107, 44, 122, 58)]),
+    "jazz_stroke": dict(mouth=(58, 63, 85, 73), eyes=[(46, 45, 65, 63), (66, 40, 84, 56)]),
+    "jazz_caught": dict(mouth=(87, 61, 114, 70), eyes=[(81, 43, 100, 58), (105, 42, 121, 56)]),
+    "jazz_proud": dict(mouth=(100, 202, 223, 234), eyes=[(96, 140, 151, 193), (171, 140, 225, 193)]),
+    "jazz_sheepish": dict(mouth=(129, 238, 174, 249), eyes=[(85, 156, 137, 200), (163, 150, 215, 198)]),
+    "jazz_bliss": dict(mouth=(110, 220, 214, 244), eyes=[(93, 157, 147, 198), (170, 156, 223, 198)]),
     "clive_weary": dict(mouth=(106, 254, 162, 270), eyes=[(82, 144, 124, 176), (150, 143, 192, 171)]),
     "clive_suspect": dict(mouth=(106, 254, 156, 268), eyes=[(82, 146, 124, 174), (146, 131, 184, 167)]),
     "clive_horror": dict(mouth=(110, 258, 158, 272), eyes=[(84, 122, 124, 178), (143, 122, 185, 178)]),
@@ -41,7 +53,8 @@ RIG = {
     "jazz_offer": dict(mouth=(103, 190, 208, 222), eyes=[(95, 133, 146, 183), (164, 133, 215, 183)]),
     "jazz_crust": dict(mouth=(136, 212, 176, 231), eyes=[(91, 137, 141, 183), (156, 128, 205, 180)]),
 }
-POV = {"clive_weary", "clive_suspect", "clive_horror", "jazz_smile", "jazz_vacant", "jazz_guilty", "jazz_toast", "jazz_offer", "jazz_crust"}
+POV = {"clive_weary", "clive_suspect", "clive_horror", "jazz_smile", "jazz_vacant", "jazz_guilty", "jazz_toast", "jazz_offer", "jazz_crust",
+       "jazz_proud", "jazz_sheepish", "jazz_bliss"}
 DARK, TEETH, TONGUE = (52, 16, 14), (246, 234, 210), (190, 66, 52)
 
 def skin_of(a, box):
