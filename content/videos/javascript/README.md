@@ -2,7 +2,7 @@
 
 The video course for [JavaScript](../../lessons/javascript.json), five episodes. Rob, 25 December 2026: JavaScript's theme is Flatmates.js, which is *Peep Show*, so the course is too; make many more references to the show, because people couldn't tell from looking; and give it a name that says so ("Peep Scope", he picked it: scope is a JavaScript idea as well).
 
-**Status:** episodes 1 (`boH6UXekkmg`) and 2 (`uNz1XNghYXo`) are live on YouTube, both since 25 December 2026, and cued on lessons 1 to 6. Episodes 3 to 5 are planned below. Jazz is JavaScript's portrait on the site.
+**Status:** the series is complete: all five episodes are live on YouTube since 25 December 2026 (`boH6UXekkmg`, `uNz1XNghYXo`, `_UCdQg_dJ0g`, `6PBVXlH4IzA`, `TLVwCILDnaQ`), and every lesson is cued to its chapter. Jazz is JavaScript's portrait on the site.
 
 **The premise.** Clive and Jazz share a very small flat in Croydon. Clive writes programs to run the household. JavaScript, like Jazz, is relaxed about it. We look out of their eyes and hear what they think, which is the point: what a value looks like and what it really is aren't the same either.
 

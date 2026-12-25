@@ -232,10 +232,10 @@ describe("JavaScript written lessons", () => {
       expect(html).toContain(`Lesson ${i + 1} of 12`);
       for (const card of lesson.cards) expect(html).toContain(`id="${card.id}"`);
     });
-    // What each lesson's cue points at is a chapter of an episode, whether or not it's public yet.
+    // What each lesson's cue points at is a chapter of an episode, and every lesson has one.
     const episodes = new Map(allTopicVideos().filter((v) => v.topic === "javascript").map((v) => [v.slug, v]));
     for (const { slug, video } of bank.lessons) {
-      if (video) expect(episodes.get(video.slug)?.chapters.map((c) => c.at), slug).toContain(video.start!);
+      expect(episodes.get(video!.slug)?.chapters.map((c) => c.at), slug).toContain(video!.start!);
     }
   });
 });
