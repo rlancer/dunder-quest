@@ -1,0 +1,1327 @@
+{
+  "episode": 2,
+  "series": "Peep Scope",
+  "title": "JavaScript Arrays & Objects Explained: map, filter, find, sort and reduce",
+  "summary": "Objects, arrays and the methods you'll use every day: destructuring, optional chaining, map, filter, find, why sort puts 100 before 21, and reduce.",
+  "level": "intermediate",
+  "duration": "3 min",
+  "durationIso": "PT3M26S",
+  "thumbnail": "videos/javascript-fridge.png",
+  "thumbnailAlt": "Pixel art seen from inside a fridge: Clive, a thin office worker in a blue jumper and red tie, stares in with wide, horrified eyes.",
+  "thumb": [
+    "WHY IS 100",
+    "BEFORE 21?",
+    "map · filter · sort · A parody of Peep Show"
+  ],
+  "thumbThought": "“I count the cheese.”",
+  "thumbArt": "pov_fridge",
+  "thumbFloor": 288,
+  "thumbCast": [
+    [
+      "clive_horror",
+      420
+    ]
+  ],
+  "url": "dunderquest.com/learn/javascript",
+  "fps": 30,
+  "tempo": 1.07,
+  "lipsync": true,
+  "rig": {
+    "clive_fold": {
+      "w": 42,
+      "h": 187,
+      "left": -19,
+      "bodies": 2,
+      "head": true,
+      "pov": false
+    },
+    "jazz_slouch": {
+      "w": 65,
+      "h": 166,
+      "left": -33,
+      "bodies": 2,
+      "head": true,
+      "pov": false
+    },
+    "jazz_shrug": {
+      "w": 99,
+      "h": 163,
+      "left": -49,
+      "bodies": 2,
+      "head": true,
+      "pov": false
+    },
+    "clive_cheese": {
+      "w": 76,
+      "h": 188,
+      "left": -20,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "clive_sniff": {
+      "w": 79,
+      "h": 187,
+      "left": -26,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "clive_label": {
+      "w": 64,
+      "h": 188,
+      "left": -22,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "jazz_haul": {
+      "w": 67,
+      "h": 166,
+      "left": -34,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "jazz_tub": {
+      "w": 65,
+      "h": 161,
+      "left": -32,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "jazz_innocent": {
+      "w": 80,
+      "h": 164,
+      "left": -41,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "clive_weary": {
+      "w": 127,
+      "h": 226,
+      "left": -64,
+      "bodies": 1,
+      "head": false,
+      "pov": true
+    },
+    "clive_suspect": {
+      "w": 128,
+      "h": 226,
+      "left": -64,
+      "bodies": 1,
+      "head": false,
+      "pov": true
+    },
+    "clive_horror": {
+      "w": 128,
+      "h": 226,
+      "left": -64,
+      "bodies": 1,
+      "head": false,
+      "pov": true
+    },
+    "jazz_smile": {
+      "w": 158,
+      "h": 214,
+      "left": -79,
+      "bodies": 1,
+      "head": false,
+      "pov": true
+    },
+    "jazz_vacant": {
+      "w": 157,
+      "h": 213,
+      "left": -78,
+      "bodies": 1,
+      "head": false,
+      "pov": true
+    },
+    "jazz_offer": {
+      "w": 149,
+      "h": 203,
+      "left": -74,
+      "bodies": 1,
+      "head": false,
+      "pov": true
+    }
+  },
+  "art": {
+    "kitchen": "content/videos/javascript/javascript-rent-book/art/kitchen.png",
+    "pov_fridge": "content/videos/javascript/javascript-fridge/art/pov_fridge.png",
+    "pov_kitchen": "content/videos/javascript/javascript-rent-book/art/pov_kitchen.png",
+    "hands_clive_cheese": "content/videos/javascript/art/hands_clive_cheese.png",
+    "hands_jazz_tub": "content/videos/javascript/art/hands_jazz_tub.png",
+    "act/clive_cheese_b0": "content/videos/javascript/art/act/clive_cheese_b0.png",
+    "act/clive_cheese_m0e0": "content/videos/javascript/art/act/clive_cheese_m0e0.png",
+    "act/clive_cheese_m0e1": "content/videos/javascript/art/act/clive_cheese_m0e1.png",
+    "act/clive_cheese_m1e0": "content/videos/javascript/art/act/clive_cheese_m1e0.png",
+    "act/clive_cheese_m1e1": "content/videos/javascript/art/act/clive_cheese_m1e1.png",
+    "act/clive_cheese_m2e0": "content/videos/javascript/art/act/clive_cheese_m2e0.png",
+    "act/clive_cheese_m2e1": "content/videos/javascript/art/act/clive_cheese_m2e1.png",
+    "act/clive_fold_b0": "content/videos/javascript/art/act/clive_fold_b0.png",
+    "act/clive_fold_b1": "content/videos/javascript/art/act/clive_fold_b1.png",
+    "act/clive_fold_m0e0": "content/videos/javascript/art/act/clive_fold_m0e0.png",
+    "act/clive_fold_m0e1": "content/videos/javascript/art/act/clive_fold_m0e1.png",
+    "act/clive_fold_m1e0": "content/videos/javascript/art/act/clive_fold_m1e0.png",
+    "act/clive_fold_m1e1": "content/videos/javascript/art/act/clive_fold_m1e1.png",
+    "act/clive_fold_m2e0": "content/videos/javascript/art/act/clive_fold_m2e0.png",
+    "act/clive_fold_m2e1": "content/videos/javascript/art/act/clive_fold_m2e1.png",
+    "act/clive_horror_b0": "content/videos/javascript/art/act/clive_horror_b0.png",
+    "act/clive_horror_m0e0": "content/videos/javascript/art/act/clive_horror_m0e0.png",
+    "act/clive_horror_m0e1": "content/videos/javascript/art/act/clive_horror_m0e1.png",
+    "act/clive_horror_m1e0": "content/videos/javascript/art/act/clive_horror_m1e0.png",
+    "act/clive_horror_m1e1": "content/videos/javascript/art/act/clive_horror_m1e1.png",
+    "act/clive_horror_m2e0": "content/videos/javascript/art/act/clive_horror_m2e0.png",
+    "act/clive_horror_m2e1": "content/videos/javascript/art/act/clive_horror_m2e1.png",
+    "act/clive_label_b0": "content/videos/javascript/art/act/clive_label_b0.png",
+    "act/clive_label_m0e0": "content/videos/javascript/art/act/clive_label_m0e0.png",
+    "act/clive_label_m0e1": "content/videos/javascript/art/act/clive_label_m0e1.png",
+    "act/clive_label_m1e0": "content/videos/javascript/art/act/clive_label_m1e0.png",
+    "act/clive_label_m1e1": "content/videos/javascript/art/act/clive_label_m1e1.png",
+    "act/clive_label_m2e0": "content/videos/javascript/art/act/clive_label_m2e0.png",
+    "act/clive_label_m2e1": "content/videos/javascript/art/act/clive_label_m2e1.png",
+    "act/clive_sniff_b0": "content/videos/javascript/art/act/clive_sniff_b0.png",
+    "act/clive_sniff_m0e0": "content/videos/javascript/art/act/clive_sniff_m0e0.png",
+    "act/clive_sniff_m0e1": "content/videos/javascript/art/act/clive_sniff_m0e1.png",
+    "act/clive_sniff_m1e0": "content/videos/javascript/art/act/clive_sniff_m1e0.png",
+    "act/clive_sniff_m1e1": "content/videos/javascript/art/act/clive_sniff_m1e1.png",
+    "act/clive_sniff_m2e0": "content/videos/javascript/art/act/clive_sniff_m2e0.png",
+    "act/clive_sniff_m2e1": "content/videos/javascript/art/act/clive_sniff_m2e1.png",
+    "act/clive_suspect_b0": "content/videos/javascript/art/act/clive_suspect_b0.png",
+    "act/clive_suspect_m0e0": "content/videos/javascript/art/act/clive_suspect_m0e0.png",
+    "act/clive_suspect_m0e1": "content/videos/javascript/art/act/clive_suspect_m0e1.png",
+    "act/clive_suspect_m1e0": "content/videos/javascript/art/act/clive_suspect_m1e0.png",
+    "act/clive_suspect_m1e1": "content/videos/javascript/art/act/clive_suspect_m1e1.png",
+    "act/clive_suspect_m2e0": "content/videos/javascript/art/act/clive_suspect_m2e0.png",
+    "act/clive_suspect_m2e1": "content/videos/javascript/art/act/clive_suspect_m2e1.png",
+    "act/clive_weary_b0": "content/videos/javascript/art/act/clive_weary_b0.png",
+    "act/clive_weary_m0e0": "content/videos/javascript/art/act/clive_weary_m0e0.png",
+    "act/clive_weary_m0e1": "content/videos/javascript/art/act/clive_weary_m0e1.png",
+    "act/clive_weary_m1e0": "content/videos/javascript/art/act/clive_weary_m1e0.png",
+    "act/clive_weary_m1e1": "content/videos/javascript/art/act/clive_weary_m1e1.png",
+    "act/clive_weary_m2e0": "content/videos/javascript/art/act/clive_weary_m2e0.png",
+    "act/clive_weary_m2e1": "content/videos/javascript/art/act/clive_weary_m2e1.png",
+    "act/jazz_haul_b0": "content/videos/javascript/art/act/jazz_haul_b0.png",
+    "act/jazz_haul_m0e0": "content/videos/javascript/art/act/jazz_haul_m0e0.png",
+    "act/jazz_haul_m0e1": "content/videos/javascript/art/act/jazz_haul_m0e1.png",
+    "act/jazz_haul_m1e0": "content/videos/javascript/art/act/jazz_haul_m1e0.png",
+    "act/jazz_haul_m1e1": "content/videos/javascript/art/act/jazz_haul_m1e1.png",
+    "act/jazz_haul_m2e0": "content/videos/javascript/art/act/jazz_haul_m2e0.png",
+    "act/jazz_haul_m2e1": "content/videos/javascript/art/act/jazz_haul_m2e1.png",
+    "act/jazz_innocent_b0": "content/videos/javascript/art/act/jazz_innocent_b0.png",
+    "act/jazz_innocent_m0e0": "content/videos/javascript/art/act/jazz_innocent_m0e0.png",
+    "act/jazz_innocent_m0e1": "content/videos/javascript/art/act/jazz_innocent_m0e1.png",
+    "act/jazz_innocent_m1e0": "content/videos/javascript/art/act/jazz_innocent_m1e0.png",
+    "act/jazz_innocent_m1e1": "content/videos/javascript/art/act/jazz_innocent_m1e1.png",
+    "act/jazz_innocent_m2e0": "content/videos/javascript/art/act/jazz_innocent_m2e0.png",
+    "act/jazz_innocent_m2e1": "content/videos/javascript/art/act/jazz_innocent_m2e1.png",
+    "act/jazz_offer_b0": "content/videos/javascript/art/act/jazz_offer_b0.png",
+    "act/jazz_offer_m0e0": "content/videos/javascript/art/act/jazz_offer_m0e0.png",
+    "act/jazz_offer_m0e1": "content/videos/javascript/art/act/jazz_offer_m0e1.png",
+    "act/jazz_offer_m1e0": "content/videos/javascript/art/act/jazz_offer_m1e0.png",
+    "act/jazz_offer_m1e1": "content/videos/javascript/art/act/jazz_offer_m1e1.png",
+    "act/jazz_offer_m2e0": "content/videos/javascript/art/act/jazz_offer_m2e0.png",
+    "act/jazz_offer_m2e1": "content/videos/javascript/art/act/jazz_offer_m2e1.png",
+    "act/jazz_shrug_b0": "content/videos/javascript/art/act/jazz_shrug_b0.png",
+    "act/jazz_shrug_b1": "content/videos/javascript/art/act/jazz_shrug_b1.png",
+    "act/jazz_shrug_m0e0": "content/videos/javascript/art/act/jazz_shrug_m0e0.png",
+    "act/jazz_shrug_m0e1": "content/videos/javascript/art/act/jazz_shrug_m0e1.png",
+    "act/jazz_shrug_m1e0": "content/videos/javascript/art/act/jazz_shrug_m1e0.png",
+    "act/jazz_shrug_m1e1": "content/videos/javascript/art/act/jazz_shrug_m1e1.png",
+    "act/jazz_shrug_m2e0": "content/videos/javascript/art/act/jazz_shrug_m2e0.png",
+    "act/jazz_shrug_m2e1": "content/videos/javascript/art/act/jazz_shrug_m2e1.png",
+    "act/jazz_slouch_b0": "content/videos/javascript/art/act/jazz_slouch_b0.png",
+    "act/jazz_slouch_b1": "content/videos/javascript/art/act/jazz_slouch_b1.png",
+    "act/jazz_slouch_m0e0": "content/videos/javascript/art/act/jazz_slouch_m0e0.png",
+    "act/jazz_slouch_m0e1": "content/videos/javascript/art/act/jazz_slouch_m0e1.png",
+    "act/jazz_slouch_m1e0": "content/videos/javascript/art/act/jazz_slouch_m1e0.png",
+    "act/jazz_slouch_m1e1": "content/videos/javascript/art/act/jazz_slouch_m1e1.png",
+    "act/jazz_slouch_m2e0": "content/videos/javascript/art/act/jazz_slouch_m2e0.png",
+    "act/jazz_slouch_m2e1": "content/videos/javascript/art/act/jazz_slouch_m2e1.png",
+    "act/jazz_smile_b0": "content/videos/javascript/art/act/jazz_smile_b0.png",
+    "act/jazz_smile_m0e0": "content/videos/javascript/art/act/jazz_smile_m0e0.png",
+    "act/jazz_smile_m0e1": "content/videos/javascript/art/act/jazz_smile_m0e1.png",
+    "act/jazz_smile_m1e0": "content/videos/javascript/art/act/jazz_smile_m1e0.png",
+    "act/jazz_smile_m1e1": "content/videos/javascript/art/act/jazz_smile_m1e1.png",
+    "act/jazz_smile_m2e0": "content/videos/javascript/art/act/jazz_smile_m2e0.png",
+    "act/jazz_smile_m2e1": "content/videos/javascript/art/act/jazz_smile_m2e1.png",
+    "act/jazz_tub_b0": "content/videos/javascript/art/act/jazz_tub_b0.png",
+    "act/jazz_tub_m0e0": "content/videos/javascript/art/act/jazz_tub_m0e0.png",
+    "act/jazz_tub_m0e1": "content/videos/javascript/art/act/jazz_tub_m0e1.png",
+    "act/jazz_tub_m1e0": "content/videos/javascript/art/act/jazz_tub_m1e0.png",
+    "act/jazz_tub_m1e1": "content/videos/javascript/art/act/jazz_tub_m1e1.png",
+    "act/jazz_tub_m2e0": "content/videos/javascript/art/act/jazz_tub_m2e0.png",
+    "act/jazz_tub_m2e1": "content/videos/javascript/art/act/jazz_tub_m2e1.png",
+    "act/jazz_vacant_b0": "content/videos/javascript/art/act/jazz_vacant_b0.png",
+    "act/jazz_vacant_m0e0": "content/videos/javascript/art/act/jazz_vacant_m0e0.png",
+    "act/jazz_vacant_m0e1": "content/videos/javascript/art/act/jazz_vacant_m0e1.png",
+    "act/jazz_vacant_m1e0": "content/videos/javascript/art/act/jazz_vacant_m1e0.png",
+    "act/jazz_vacant_m1e1": "content/videos/javascript/art/act/jazz_vacant_m1e1.png",
+    "act/jazz_vacant_m2e0": "content/videos/javascript/art/act/jazz_vacant_m2e0.png",
+    "act/jazz_vacant_m2e1": "content/videos/javascript/art/act/jazz_vacant_m2e1.png"
+  },
+  "music": {
+    "file": "content/videos/javascript/music_flat.ogg",
+    "gain_db": -10,
+    "duck": true
+  },
+  "sfxFiles": {
+    "sting": "content/videos/javascript/sfx/sting.ogg",
+    "blink": "content/videos/javascript/sfx/blink.ogg",
+    "slap": "content/videos/javascript/sfx/slap.ogg",
+    "till": "content/videos/javascript/sfx/till.ogg",
+    "crunch": "content/videos/javascript/sfx/crunch.ogg",
+    "type": "content/videos/javascript/sfx/type.ogg",
+    "twang": "content/videos/javascript/sfx/twang.ogg",
+    "whoosh": "content/videos/javascript/sfx/whoosh.ogg"
+  },
+  "sfxGain": {
+    "sting": -12,
+    "blink": -15,
+    "slap": -11,
+    "till": -13,
+    "crunch": -14,
+    "type": -19,
+    "twang": -14,
+    "whoosh": -18
+  },
+  "cast": {
+    "clive": {
+      "name": "Clive",
+      "voice": "daniel"
+    },
+    "jazz": {
+      "name": "Jazz",
+      "voice": "callum"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "Objects and properties"
+    },
+    {
+      "at": "0:43",
+      "title": "Arrays, destructuring and ?."
+    },
+    {
+      "at": "1:30",
+      "title": "map, filter and find"
+    },
+    {
+      "at": "2:06",
+      "title": "Sorting numbers, and reduce"
+    }
+  ],
+  "youtube": {
+    "title": "JavaScript Arrays & Objects Explained: map, filter, find, sort and reduce",
+    "description": "Objects, arrays and the methods you'll use every day: destructuring, optional chaining, map, filter, find, why sort puts 100 before 21, and reduce.\n\nPeep Scope • JavaScript course, episode 2 of 5. A parody of Peep Show, in which two flatmates in a small Croydon flat learn JavaScript and you hear everything they think. Eight slices of cheese went into the fridge and one is left, so Clive puts the fridge on the computer to find out who did it. Every snippet on screen comes from our lessons, and its output is checked in Node.js and Chrome. Not affiliated with or endorsed by the makers of Peep Show.\n\nChapters\n0:00 Objects and properties\n0:43 Arrays, destructuring and ?.\n1:30 map, filter and find\n2:06 Sorting numbers, and reduce\n\nRead the lessons, run the code and take the quick checks for free at https://dunderquest.com/learn/javascript/\n\nLike and subscribe for more Dunder Quest coding lessons! #JavaScript #LearnToCode #WebDevelopment",
+    "tags": [
+      "javascript arrays",
+      "javascript objects",
+      "javascript map filter reduce",
+      "javascript sort numbers",
+      "array methods",
+      "javascript destructuring",
+      "optional chaining",
+      "javascript find",
+      "javascript reduce",
+      "javascript for beginners",
+      "learn javascript",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "JavaScript",
+      "Lessons"
+    ],
+    "video": "uNz1XNghYXo",
+    "published": "2026-12-25"
+  },
+  "snippets": {
+    "object": {
+      "card": "object",
+      "lang": "JavaScript",
+      "title": "Values with labels",
+      "code": [
+        "const cheese = { name: \"cheese\", owner: \"Clive\" };",
+        "",
+        "cheese.slices = 8;",
+        "console.log(cheese.owner, cheese[\"slices\"]); // Clive 8",
+        "console.log(cheese.note); // undefined"
+      ]
+    },
+    "array": {
+      "card": "array",
+      "lang": "JavaScript",
+      "title": "A list you can count",
+      "code": [
+        "const shelf = [\"milk\", \"cheese\"];",
+        "",
+        "shelf.push(\"hummus\");",
+        "console.log(shelf[0], shelf.at(-1)); // milk hummus",
+        "console.log(shelf.length); // 3"
+      ]
+    },
+    "take": {
+      "card": "destructuring",
+      "lang": "JavaScript",
+      "title": "Take out what you need",
+      "code": [
+        "const { name, owner = \"nobody\" } = { name: \"hummus\" };",
+        "const [first, ...rest] = [\"milk\", \"cheese\", \"hummus\"];",
+        "",
+        "console.log(name, owner); // hummus nobody",
+        "console.log(first, rest.length); // milk 2"
+      ]
+    },
+    "maybe": {
+      "card": "optional-chaining",
+      "lang": "JavaScript",
+      "title": "Something that may not be there",
+      "code": [
+        "const hummus = { name: \"hummus\" };",
+        "",
+        "console.log(hummus.receipt?.price); // undefined",
+        "console.log(hummus.receipt?.price ?? \"unknown\"); // unknown"
+      ]
+    },
+    "map": {
+      "card": "map",
+      "lang": "JavaScript",
+      "title": "One in, one out",
+      "code": [
+        "const fridge = [",
+        "  { name: \"milk\", owner: \"Clive\" },",
+        "  { name: \"cheese\", owner: \"Clive\" },",
+        "  { name: \"hummus\", owner: \"Jazz\" },",
+        "];",
+        "",
+        "const names = fridge.map((item) => item.name);",
+        "console.log(names.join(\", \")); // milk, cheese, hummus"
+      ]
+    },
+    "filter": {
+      "card": "filter-and-find",
+      "lang": "JavaScript",
+      "title": "Keep some, or find one",
+      "code": [
+        "const fridge = [",
+        "  { name: \"milk\", owner: \"Clive\" },",
+        "  { name: \"cheese\", owner: \"Clive\" },",
+        "  { name: \"hummus\", owner: \"Jazz\" },",
+        "];",
+        "",
+        "const mine = fridge.filter((item) => item.owner === \"Clive\");",
+        "const his = fridge.find((item) => item.owner === \"Jazz\");",
+        "const hers = fridge.find((item) => item.owner === \"Tess\");",
+        "",
+        "console.log(mine.length, his.name, hers); // 2 hummus undefined"
+      ]
+    },
+    "sort": {
+      "card": "sort-numbers",
+      "lang": "JavaScript",
+      "title": "Sorting numbers",
+      "code": [
+        "const daysOld = [9, 100, 21];",
+        "const asText = daysOld.toSorted();",
+        "const asNumbers = daysOld.toSorted((a, b) => a - b);",
+        "",
+        "console.log(asText.join(\" \")); // 100 21 9",
+        "console.log(asNumbers.join(\" \")); // 9 21 100"
+      ]
+    },
+    "reduce": {
+      "card": "reduce",
+      "lang": "JavaScript",
+      "title": "Who ate the cheese?",
+      "code": [
+        "const slices = [2, 1, 4]; // Monday, Tuesday, Wednesday",
+        "const eaten = slices.reduce((sum, n) => sum + n, 0);",
+        "",
+        "console.log(eaten); // 7"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "who": "clive",
+      "text": "One slice. There were eight. I know there were eight, because I count the cheese.",
+      "say": "[hushed, horrified] One slice. There were EIGHT. I know there were eight, because I count the cheese.",
+      "chapter": "Objects and properties",
+      "hold": 0.4,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_fridge",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "clive_horror"
+            }
+          ],
+          "sfx": "blink",
+          "label": "Inside the fridge"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "He's counting the cheese. Nobody wants to be the guy who gets caught by the guy who counts the cheese.",
+      "say": "[nervously] He's counting the cheese. Nobody wants to be the guy who gets caught by the guy who counts the cheese.",
+      "hold": 0.35,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_kitchen",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "clive_suspect"
+            }
+          ],
+          "head": "jazz",
+          "hands": "hands_jazz_tub",
+          "sfx": "blink",
+          "show": 0.55
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Jazz. Kitchen. I'm putting the fridge on the computer.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_cheese",
+              "x": 92
+            },
+            {
+              "who": "jazz_tub",
+              "x": 412,
+              "flip": true
+            }
+          ],
+          "heading": "Peep Scope",
+          "detail": "Episode 2: The Fridge",
+          "sfx": "slap",
+          "parody": "A parody of Peep Show",
+          "slam": 2.6
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "Is that because the rent book went so well?",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_cheese",
+              "x": 92
+            },
+            {
+              "who": "jazz_tub",
+              "x": 412,
+              "flip": true,
+              "cues": [
+                {
+                  "at": "well",
+                  "pose": "jazz_innocent"
+                }
+              ]
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "The cheese is an object. Curly brackets, and every value inside has a label. Its name. Its owner.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "split",
+          "snippet": "object",
+          "chars": [
+            {
+              "who": "clive_label"
+            }
+          ],
+          "heading": "An object",
+          "detail": "Values with labels: name, owner.",
+          "focus": [
+            1
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Use a dot to get at one label, to read it or to add one. Cheese dot slices is eight. It was eight.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "split",
+          "snippet": "object",
+          "chars": [
+            {
+              "who": "clive_label",
+              "cues": [
+                {
+                  "at": "was",
+                  "pose": "clive_cheese"
+                }
+              ]
+            }
+          ],
+          "heading": "A dot reaches a property",
+          "detail": "Read it, change it, or add it.",
+          "focus": [
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "And if you ask for a label that isn't there?",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_fold",
+              "x": 182
+            },
+            {
+              "who": "jazz_shrug",
+              "x": 350,
+              "flip": true
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "You get undefined. No error, no warning. It just shrugs at you.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "split",
+          "snippet": "object",
+          "chars": [
+            {
+              "who": "clive_fold"
+            }
+          ],
+          "heading": "A missing label",
+          "detail": "undefined, and not a word about it.",
+          "focus": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "I live with one of those.",
+      "hold": 0.45,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_kitchen",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "jazz_vacant"
+            }
+          ],
+          "head": "clive",
+          "sfx": "blink"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "A shelf is an array. A list, in order, in square brackets. Push puts something on the end.",
+      "chapter": "Arrays, destructuring and ?.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "split",
+          "snippet": "array",
+          "chars": [
+            {
+              "who": "clive_label"
+            }
+          ],
+          "heading": "An array is a list",
+          "detail": "Square brackets, in order.",
+          "focus": [
+            1,
+            3
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "So the milk's number one.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_label",
+              "x": 182
+            },
+            {
+              "who": "jazz_haul",
+              "x": 350,
+              "flip": true
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Number zero. Arrays start at zero. And at, minus one, is the last thing on the shelf, however long the shelf gets.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "split",
+          "snippet": "array",
+          "chars": [
+            {
+              "who": "clive_fold"
+            }
+          ],
+          "heading": "Counting starts at 0",
+          "detail": "at(-1) counts from the end.",
+          "focus": [
+            4
+          ],
+          "sfx": "slap"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Curly brackets on the left take out labels by name. Nobody's written an owner on the hummus. So it gets the default. Nobody.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "split",
+          "snippet": "take",
+          "chars": [
+            {
+              "who": "clive_label"
+            }
+          ],
+          "heading": "Destructuring",
+          "detail": "Pick by name, with a default.",
+          "focus": [
+            1,
+            4
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "Nobody? I'm right here, holding it.",
+      "say": "[wounded] Nobody? I'm right HERE. I'm HOLDING it.",
+      "hold": 0.35,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_kitchen",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "clive_weary"
+            }
+          ],
+          "head": "jazz",
+          "hands": "hands_jazz_tub",
+          "sfx": "blink",
+          "show": 0.72
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Right, the hummus. Where's its receipt? There isn't one. And if you ask undefined for a price, JavaScript throws an error.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_sniff",
+              "x": 172
+            },
+            {
+              "who": "jazz_tub",
+              "x": 350,
+              "flip": true
+            }
+          ],
+          "heading": "No receipt",
+          "detail": "What happens if you ask for its price?",
+          "sfx": "whoosh",
+          "slam": 2
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "So, question mark, dot. If there's nothing there, stop, and give me undefined.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "split",
+          "snippet": "maybe",
+          "chars": [
+            {
+              "who": "clive_fold"
+            }
+          ],
+          "heading": "?. stops safely",
+          "detail": "No receipt, no error.",
+          "focus": [
+            3,
+            4
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "No receipt. No crime.",
+      "hold": 0.4,
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_fold",
+              "x": 182
+            },
+            {
+              "who": "jazz_innocent",
+              "x": 350,
+              "flip": true
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Now the whole fridge. An array of objects. Map runs a little function on every item, and collects what comes back. Here, just the names.",
+      "chapter": "map, filter and find",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "split",
+          "snippet": "map",
+          "chars": [
+            {
+              "who": "clive_label"
+            }
+          ],
+          "heading": "map: change every item",
+          "detail": "Three in, three out.",
+          "focus": [
+            2,
+            3,
+            4,
+            7
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Filter keeps the ones that pass. Owner, Clive. Two things in this fridge are mine.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "split",
+          "snippet": "filter",
+          "chars": [
+            {
+              "who": "clive_label"
+            }
+          ],
+          "heading": "filter: keep some",
+          "detail": "You always get an array back.",
+          "focus": [
+            7,
+            11
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "What have I got?",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_label",
+              "x": 182
+            },
+            {
+              "who": "jazz_haul",
+              "x": 350,
+              "flip": true
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Find gives you the first one that matches. Owner, Jazz. One tub of hummus.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "split",
+          "snippet": "filter",
+          "chars": [
+            {
+              "who": "clive_label"
+            }
+          ],
+          "heading": "find: get one",
+          "detail": "The first match.",
+          "focus": [
+            8,
+            11
+          ],
+          "sfx": "slap"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "Look up Tess from Accounts.",
+      "hold": 0.25,
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_fold",
+              "x": 182
+            },
+            {
+              "who": "jazz_slouch",
+              "x": 350,
+              "flip": true
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Undefined. Find didn't find anything. Tess has never had anything in our fridge.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "split",
+          "snippet": "filter",
+          "chars": [
+            {
+              "who": "clive_fold"
+            }
+          ],
+          "heading": "No match? undefined",
+          "detail": "Check before you use it.",
+          "focus": [
+            9,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "She said maybe. In March. That's not undefined. That's pending.",
+      "say": "[wistfully] She said maybe. In March. That's not undefined. That's... pending.",
+      "hold": 0.5,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_kitchen",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "jazz_smile"
+            }
+          ],
+          "head": "clive",
+          "sfx": "blink"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "Something in here stinks. Sort it by age.",
+      "chapter": "Sorting numbers, and reduce",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_fold",
+              "x": 182
+            },
+            {
+              "who": "jazz_haul",
+              "x": 350,
+              "flip": true
+            }
+          ],
+          "heading": "Sort by age",
+          "detail": "Youngest first.",
+          "sfx": "whoosh",
+          "slam": 1.7
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Nine days old, a hundred days, and twenty-one. Sorted. And the freshest thing in the fridge is... a hundred days old.",
+      "hold": 1.6,
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "split",
+          "snippet": "sort",
+          "chars": [
+            {
+              "who": "clive_label",
+              "cues": [
+                {
+                  "at": "freshest",
+                  "pose": "clive_sniff"
+                }
+              ]
+            }
+          ],
+          "heading": "100, 21, 9?",
+          "detail": "What's gone wrong? Take a guess.",
+          "focus": [
+            1,
+            2,
+            5
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Sort turned them into text. One comes before two, and two comes before nine, like words in a dictionary.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "split",
+          "snippet": "sort",
+          "chars": [
+            {
+              "who": "clive_fold"
+            }
+          ],
+          "heading": "It sorted them as words",
+          "detail": "\"100\" comes before \"21\".",
+          "focus": [
+            2,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "So hand it a function. A minus B. Now it compares them as numbers. Nine, twenty-one, a hundred.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "split",
+          "snippet": "sort",
+          "chars": [
+            {
+              "who": "clive_label"
+            }
+          ],
+          "heading": "(a, b) => a - b",
+          "detail": "Now it sorts numbers.",
+          "focus": [
+            3,
+            6
+          ],
+          "sfx": "slap"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "A hundred days. That's not hummus anymore. That's a flatmate.",
+      "say": "[awestruck] A hundred days. That's not hummus anymore. That's a flatmate.",
+      "hold": 0.45,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_kitchen",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "clive_weary"
+            }
+          ],
+          "head": "jazz",
+          "hands": "hands_jazz_tub",
+          "sfx": "blink",
+          "show": 0.8
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Which leaves the cheese. Two slices went on Monday, one on Tuesday, four on Wednesday.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "split",
+          "snippet": "reduce",
+          "chars": [
+            {
+              "who": "clive_cheese"
+            }
+          ],
+          "heading": "The evidence",
+          "detail": "Monday, Tuesday, Wednesday.",
+          "focus": [
+            1
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Reduce goes down the list with a running total. Start from zero, add each one, and you get one answer. Seven.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "split",
+          "snippet": "reduce",
+          "chars": [
+            {
+              "who": "clive_label"
+            }
+          ],
+          "heading": "reduce: many in, one out",
+          "detail": "The 0 is where the total starts.",
+          "focus": [
+            2,
+            4
+          ],
+          "sfx": "till"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Seven slices, Jazz. Explain Wednesday.",
+      "say": "[triumphant] Seven slices, Jazz. Explain WEDNESDAY.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_cheese",
+              "x": 172
+            },
+            {
+              "who": "jazz_innocent",
+              "x": 385,
+              "flip": true
+            }
+          ],
+          "zoom": 0,
+          "sfx": "slap"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "I was at my mum's on Wednesday.",
+      "hold": 0.7,
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_cheese",
+              "x": 172
+            },
+            {
+              "who": "jazz_innocent",
+              "x": 385,
+              "flip": true
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Wednesday. Four in the morning. Standing up. In the dark.",
+      "say": "[slowly, realising with dread] Wednesday. Four in the morning. Standing up. In the dark.",
+      "hold": 0.6,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_fridge",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "clive_horror"
+            }
+          ],
+          "sfx": "blink",
+          "label": "Inside the fridge",
+          "lean": 0.2
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "Cheese on toast?",
+      "hold": 0.6,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_kitchen",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "jazz_offer"
+            }
+          ],
+          "head": "clive",
+          "hands": "hands_clive_cheese",
+          "sfx": "crunch",
+          "show": 0.3,
+          "lean": 0.14
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Next time: I give Jazz a copy of the rota. It turns out it isn't a copy. The lessons are at dunderquest dot com, slash learn, slash javascript.",
+      "say": "Next time: I give Jazz a copy of the rota. It turns out it isn't a copy. The lessons are at dunder quest dot com, slash learn, slash javascript.",
+      "do": [
+        {
+          "at": 0,
+          "art": "kitchen",
+          "kind": "outro",
+          "chars": [
+            {
+              "who": "clive_fold",
+              "x": 88
+            },
+            {
+              "who": "jazz_haul",
+              "x": 440,
+              "flip": true
+            }
+          ],
+          "heading": "The Spare Key",
+          "detail": "Copies, closures and this.",
+          "sfx": "sting"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "Four slices. In the dark. Respect.",
+      "think": true
+    }
+  ]
+}

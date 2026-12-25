@@ -4,7 +4,8 @@
 // and a paper bag for auth, who would rather not say. A topic with a course gets
 // somebody from that course, never from another topic's: hosting is the Meter
 // (Hosting Nightmares), mcp is ORBIT-9 (The Switchboard), ai is Max Tokens
-// (Token's Eleven), databases is Null, the Lieutenant's dog (Just One More JOIN). Every joke is true of the
+// (Token's Eleven), databases is Null, the Lieutenant's dog (Just One More JOIN), javascript is
+// Jazz (Peep Scope). Every joke is true of the
 // real thing (docs/decisions/site-design.md), so check a new one before adding it.
 // A new topic without a profile fails the build.
 

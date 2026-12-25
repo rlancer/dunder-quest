@@ -70,11 +70,13 @@ function clipOf(beat: any): string {
   return path;
 }
 
-function tighten(clip: string) {
-  const dest = join(OUT, "tight", basename(clip).replace(/\.ogg$/, ".wav"));
+// "think": true on a beat makes it an inner voice: close, a little muffled, with the short echo of a small room.
+const THINK = "highpass=f=110,lowpass=f=6200,aecho=0.9:0.75:38|61:0.22|0.12,volume=1.5dB";
+function tighten(clip: string, think = false) {
+  const dest = join(OUT, "tight", basename(clip).replace(/\.ogg$/, think ? "_think.wav" : ".wav"));
   run("ffmpeg", [
     "-y", "-loglevel", "error", "-i", clip, "-af",
-    `silenceremove=stop_periods=-1:stop_duration=${PAUSE}:stop_threshold=-40dB:stop_silence=${PAUSE},atempo=${TEMPO}`,
+    `silenceremove=stop_periods=-1:stop_duration=${PAUSE}:stop_threshold=-40dB:stop_silence=${PAUSE},atempo=${TEMPO}${think ? `,${THINK}` : ""}`,
     "-ar", "48000", "-ac", "1", dest,
   ]);
   const d = duration(dest);
@@ -164,7 +166,7 @@ const sfx: { name: string; at: number }[] = [];
 const chapterTimes: { at: string; seconds: number; title: string }[] = [];
 
 for (const beat of video.beats) {
-  const clip = tighten(clipOf(beat));
+  const clip = tighten(clipOf(beat), beat.think);
   const start = t;
   const end = start + clip.d;
   if (beat.chapter) {

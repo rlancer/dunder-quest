@@ -1,0 +1,1711 @@
+{
+  "episode": 1,
+  "series": "Peep Scope",
+  "title": "JavaScript for Beginners: Variables, ===, Truthy & Falsy, and Functions",
+  "summary": "Learn JavaScript's basics by fixing one broken rent book: const and let, types, why \"20\" + 5 is 205, == and ===, falsy values, || and ??, and functions that return.",
+  "level": "beginner",
+  "duration": "4 min",
+  "durationIso": "PT4M20S",
+  "thumbnail": "videos/javascript-rent-book.png",
+  "thumbnailAlt": "Pixel art seen through Clive's eyes: Jazz, a shaggy blond would-be rock star in a red hoodie, eats a slice of toast and stares straight into the lens in a drab Croydon flat.",
+  "thumb": [
+    "0 IS",
+    "FALSE?",
+    "Learn JavaScript · A parody of Peep Show"
+  ],
+  "thumbThought": "“He’s paid nothing. It says he’s paid.”",
+  "thumbArt": "pov_flat",
+  "thumbFloor": 288,
+  "thumbCast": [
+    [
+      "jazz_toast",
+      400
+    ]
+  ],
+  "url": "dunderquest.com/learn/javascript",
+  "fps": 30,
+  "tempo": 1.07,
+  "lipsync": true,
+  "rig": {
+    "clive_fold": {
+      "w": 42,
+      "h": 187,
+      "left": -19,
+      "bodies": 2,
+      "head": true,
+      "pov": false
+    },
+    "clive_book": {
+      "w": 68,
+      "h": 187,
+      "left": -28,
+      "bodies": 2,
+      "head": true,
+      "pov": false
+    },
+    "clive_hair": {
+      "w": 72,
+      "h": 188,
+      "left": -35,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "jazz_slouch": {
+      "w": 65,
+      "h": 166,
+      "left": -33,
+      "bodies": 2,
+      "head": true,
+      "pov": false
+    },
+    "jazz_shrug": {
+      "w": 99,
+      "h": 163,
+      "left": -49,
+      "bodies": 2,
+      "head": true,
+      "pov": false
+    },
+    "jazz_guitar": {
+      "w": 108,
+      "h": 166,
+      "left": -50,
+      "bodies": 1,
+      "head": true,
+      "pov": false
+    },
+    "jazz_bag": {
+      "w": 100,
+      "h": 124,
+      "left": -59,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "jazz_mug": {
+      "w": 97,
+      "h": 125,
+      "left": -58,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "jazz_joy": {
+      "w": 97,
+      "h": 134,
+      "left": -52,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "clive_weary": {
+      "w": 127,
+      "h": 226,
+      "left": -64,
+      "bodies": 1,
+      "head": false,
+      "pov": true
+    },
+    "clive_suspect": {
+      "w": 128,
+      "h": 226,
+      "left": -64,
+      "bodies": 1,
+      "head": false,
+      "pov": true
+    },
+    "jazz_smile": {
+      "w": 158,
+      "h": 214,
+      "left": -79,
+      "bodies": 1,
+      "head": false,
+      "pov": true
+    },
+    "jazz_vacant": {
+      "w": 157,
+      "h": 213,
+      "left": -78,
+      "bodies": 1,
+      "head": false,
+      "pov": true
+    },
+    "jazz_toast": {
+      "w": 143,
+      "h": 202,
+      "left": -72,
+      "bodies": 1,
+      "head": false,
+      "pov": true
+    },
+    "jazz_offer": {
+      "w": 149,
+      "h": 203,
+      "left": -74,
+      "bodies": 1,
+      "head": false,
+      "pov": true
+    },
+    "jazz_crust": {
+      "w": 144,
+      "h": 202,
+      "left": -72,
+      "bodies": 1,
+      "head": false,
+      "pov": true
+    }
+  },
+  "art": {
+    "flat": "content/videos/javascript/javascript-rent-book/art/flat.png",
+    "pov_flat": "content/videos/javascript/javascript-rent-book/art/pov_flat.png",
+    "hands_clive": "content/videos/javascript/art/hands_clive.png",
+    "hands_jazz": "content/videos/javascript/art/hands_jazz.png",
+    "act/clive_book_b0": "content/videos/javascript/art/act/clive_book_b0.png",
+    "act/clive_book_b1": "content/videos/javascript/art/act/clive_book_b1.png",
+    "act/clive_book_m0e0": "content/videos/javascript/art/act/clive_book_m0e0.png",
+    "act/clive_book_m0e1": "content/videos/javascript/art/act/clive_book_m0e1.png",
+    "act/clive_book_m1e0": "content/videos/javascript/art/act/clive_book_m1e0.png",
+    "act/clive_book_m1e1": "content/videos/javascript/art/act/clive_book_m1e1.png",
+    "act/clive_book_m2e0": "content/videos/javascript/art/act/clive_book_m2e0.png",
+    "act/clive_book_m2e1": "content/videos/javascript/art/act/clive_book_m2e1.png",
+    "act/clive_fold_b0": "content/videos/javascript/art/act/clive_fold_b0.png",
+    "act/clive_fold_b1": "content/videos/javascript/art/act/clive_fold_b1.png",
+    "act/clive_fold_m0e0": "content/videos/javascript/art/act/clive_fold_m0e0.png",
+    "act/clive_fold_m0e1": "content/videos/javascript/art/act/clive_fold_m0e1.png",
+    "act/clive_fold_m1e0": "content/videos/javascript/art/act/clive_fold_m1e0.png",
+    "act/clive_fold_m1e1": "content/videos/javascript/art/act/clive_fold_m1e1.png",
+    "act/clive_fold_m2e0": "content/videos/javascript/art/act/clive_fold_m2e0.png",
+    "act/clive_fold_m2e1": "content/videos/javascript/art/act/clive_fold_m2e1.png",
+    "act/clive_hair_b0": "content/videos/javascript/art/act/clive_hair_b0.png",
+    "act/clive_hair_m0e0": "content/videos/javascript/art/act/clive_hair_m0e0.png",
+    "act/clive_hair_m0e1": "content/videos/javascript/art/act/clive_hair_m0e1.png",
+    "act/clive_hair_m1e0": "content/videos/javascript/art/act/clive_hair_m1e0.png",
+    "act/clive_hair_m1e1": "content/videos/javascript/art/act/clive_hair_m1e1.png",
+    "act/clive_hair_m2e0": "content/videos/javascript/art/act/clive_hair_m2e0.png",
+    "act/clive_hair_m2e1": "content/videos/javascript/art/act/clive_hair_m2e1.png",
+    "act/clive_suspect_b0": "content/videos/javascript/art/act/clive_suspect_b0.png",
+    "act/clive_suspect_m0e0": "content/videos/javascript/art/act/clive_suspect_m0e0.png",
+    "act/clive_suspect_m0e1": "content/videos/javascript/art/act/clive_suspect_m0e1.png",
+    "act/clive_suspect_m1e0": "content/videos/javascript/art/act/clive_suspect_m1e0.png",
+    "act/clive_suspect_m1e1": "content/videos/javascript/art/act/clive_suspect_m1e1.png",
+    "act/clive_suspect_m2e0": "content/videos/javascript/art/act/clive_suspect_m2e0.png",
+    "act/clive_suspect_m2e1": "content/videos/javascript/art/act/clive_suspect_m2e1.png",
+    "act/clive_weary_b0": "content/videos/javascript/art/act/clive_weary_b0.png",
+    "act/clive_weary_m0e0": "content/videos/javascript/art/act/clive_weary_m0e0.png",
+    "act/clive_weary_m0e1": "content/videos/javascript/art/act/clive_weary_m0e1.png",
+    "act/clive_weary_m1e0": "content/videos/javascript/art/act/clive_weary_m1e0.png",
+    "act/clive_weary_m1e1": "content/videos/javascript/art/act/clive_weary_m1e1.png",
+    "act/clive_weary_m2e0": "content/videos/javascript/art/act/clive_weary_m2e0.png",
+    "act/clive_weary_m2e1": "content/videos/javascript/art/act/clive_weary_m2e1.png",
+    "act/jazz_bag_b0": "content/videos/javascript/art/act/jazz_bag_b0.png",
+    "act/jazz_bag_m0e0": "content/videos/javascript/art/act/jazz_bag_m0e0.png",
+    "act/jazz_bag_m0e1": "content/videos/javascript/art/act/jazz_bag_m0e1.png",
+    "act/jazz_bag_m1e0": "content/videos/javascript/art/act/jazz_bag_m1e0.png",
+    "act/jazz_bag_m1e1": "content/videos/javascript/art/act/jazz_bag_m1e1.png",
+    "act/jazz_bag_m2e0": "content/videos/javascript/art/act/jazz_bag_m2e0.png",
+    "act/jazz_bag_m2e1": "content/videos/javascript/art/act/jazz_bag_m2e1.png",
+    "act/jazz_crust_b0": "content/videos/javascript/art/act/jazz_crust_b0.png",
+    "act/jazz_crust_m0e0": "content/videos/javascript/art/act/jazz_crust_m0e0.png",
+    "act/jazz_crust_m0e1": "content/videos/javascript/art/act/jazz_crust_m0e1.png",
+    "act/jazz_crust_m1e0": "content/videos/javascript/art/act/jazz_crust_m1e0.png",
+    "act/jazz_crust_m1e1": "content/videos/javascript/art/act/jazz_crust_m1e1.png",
+    "act/jazz_crust_m2e0": "content/videos/javascript/art/act/jazz_crust_m2e0.png",
+    "act/jazz_crust_m2e1": "content/videos/javascript/art/act/jazz_crust_m2e1.png",
+    "act/jazz_guitar_b0": "content/videos/javascript/art/act/jazz_guitar_b0.png",
+    "act/jazz_guitar_m0e0": "content/videos/javascript/art/act/jazz_guitar_m0e0.png",
+    "act/jazz_guitar_m0e1": "content/videos/javascript/art/act/jazz_guitar_m0e1.png",
+    "act/jazz_guitar_m1e0": "content/videos/javascript/art/act/jazz_guitar_m1e0.png",
+    "act/jazz_guitar_m1e1": "content/videos/javascript/art/act/jazz_guitar_m1e1.png",
+    "act/jazz_guitar_m2e0": "content/videos/javascript/art/act/jazz_guitar_m2e0.png",
+    "act/jazz_guitar_m2e1": "content/videos/javascript/art/act/jazz_guitar_m2e1.png",
+    "act/jazz_joy_b0": "content/videos/javascript/art/act/jazz_joy_b0.png",
+    "act/jazz_joy_m0e0": "content/videos/javascript/art/act/jazz_joy_m0e0.png",
+    "act/jazz_joy_m0e1": "content/videos/javascript/art/act/jazz_joy_m0e1.png",
+    "act/jazz_joy_m1e0": "content/videos/javascript/art/act/jazz_joy_m1e0.png",
+    "act/jazz_joy_m1e1": "content/videos/javascript/art/act/jazz_joy_m1e1.png",
+    "act/jazz_joy_m2e0": "content/videos/javascript/art/act/jazz_joy_m2e0.png",
+    "act/jazz_joy_m2e1": "content/videos/javascript/art/act/jazz_joy_m2e1.png",
+    "act/jazz_mug_b0": "content/videos/javascript/art/act/jazz_mug_b0.png",
+    "act/jazz_mug_m0e0": "content/videos/javascript/art/act/jazz_mug_m0e0.png",
+    "act/jazz_mug_m0e1": "content/videos/javascript/art/act/jazz_mug_m0e1.png",
+    "act/jazz_mug_m1e0": "content/videos/javascript/art/act/jazz_mug_m1e0.png",
+    "act/jazz_mug_m1e1": "content/videos/javascript/art/act/jazz_mug_m1e1.png",
+    "act/jazz_mug_m2e0": "content/videos/javascript/art/act/jazz_mug_m2e0.png",
+    "act/jazz_mug_m2e1": "content/videos/javascript/art/act/jazz_mug_m2e1.png",
+    "act/jazz_offer_b0": "content/videos/javascript/art/act/jazz_offer_b0.png",
+    "act/jazz_offer_m0e0": "content/videos/javascript/art/act/jazz_offer_m0e0.png",
+    "act/jazz_offer_m0e1": "content/videos/javascript/art/act/jazz_offer_m0e1.png",
+    "act/jazz_offer_m1e0": "content/videos/javascript/art/act/jazz_offer_m1e0.png",
+    "act/jazz_offer_m1e1": "content/videos/javascript/art/act/jazz_offer_m1e1.png",
+    "act/jazz_offer_m2e0": "content/videos/javascript/art/act/jazz_offer_m2e0.png",
+    "act/jazz_offer_m2e1": "content/videos/javascript/art/act/jazz_offer_m2e1.png",
+    "act/jazz_shrug_b0": "content/videos/javascript/art/act/jazz_shrug_b0.png",
+    "act/jazz_shrug_b1": "content/videos/javascript/art/act/jazz_shrug_b1.png",
+    "act/jazz_shrug_m0e0": "content/videos/javascript/art/act/jazz_shrug_m0e0.png",
+    "act/jazz_shrug_m0e1": "content/videos/javascript/art/act/jazz_shrug_m0e1.png",
+    "act/jazz_shrug_m1e0": "content/videos/javascript/art/act/jazz_shrug_m1e0.png",
+    "act/jazz_shrug_m1e1": "content/videos/javascript/art/act/jazz_shrug_m1e1.png",
+    "act/jazz_shrug_m2e0": "content/videos/javascript/art/act/jazz_shrug_m2e0.png",
+    "act/jazz_shrug_m2e1": "content/videos/javascript/art/act/jazz_shrug_m2e1.png",
+    "act/jazz_slouch_b0": "content/videos/javascript/art/act/jazz_slouch_b0.png",
+    "act/jazz_slouch_b1": "content/videos/javascript/art/act/jazz_slouch_b1.png",
+    "act/jazz_slouch_m0e0": "content/videos/javascript/art/act/jazz_slouch_m0e0.png",
+    "act/jazz_slouch_m0e1": "content/videos/javascript/art/act/jazz_slouch_m0e1.png",
+    "act/jazz_slouch_m1e0": "content/videos/javascript/art/act/jazz_slouch_m1e0.png",
+    "act/jazz_slouch_m1e1": "content/videos/javascript/art/act/jazz_slouch_m1e1.png",
+    "act/jazz_slouch_m2e0": "content/videos/javascript/art/act/jazz_slouch_m2e0.png",
+    "act/jazz_slouch_m2e1": "content/videos/javascript/art/act/jazz_slouch_m2e1.png",
+    "act/jazz_smile_b0": "content/videos/javascript/art/act/jazz_smile_b0.png",
+    "act/jazz_smile_m0e0": "content/videos/javascript/art/act/jazz_smile_m0e0.png",
+    "act/jazz_smile_m0e1": "content/videos/javascript/art/act/jazz_smile_m0e1.png",
+    "act/jazz_smile_m1e0": "content/videos/javascript/art/act/jazz_smile_m1e0.png",
+    "act/jazz_smile_m1e1": "content/videos/javascript/art/act/jazz_smile_m1e1.png",
+    "act/jazz_smile_m2e0": "content/videos/javascript/art/act/jazz_smile_m2e0.png",
+    "act/jazz_smile_m2e1": "content/videos/javascript/art/act/jazz_smile_m2e1.png",
+    "act/jazz_toast_b0": "content/videos/javascript/art/act/jazz_toast_b0.png",
+    "act/jazz_toast_m0e0": "content/videos/javascript/art/act/jazz_toast_m0e0.png",
+    "act/jazz_toast_m0e1": "content/videos/javascript/art/act/jazz_toast_m0e1.png",
+    "act/jazz_toast_m1e0": "content/videos/javascript/art/act/jazz_toast_m1e0.png",
+    "act/jazz_toast_m1e1": "content/videos/javascript/art/act/jazz_toast_m1e1.png",
+    "act/jazz_toast_m2e0": "content/videos/javascript/art/act/jazz_toast_m2e0.png",
+    "act/jazz_toast_m2e1": "content/videos/javascript/art/act/jazz_toast_m2e1.png",
+    "act/jazz_vacant_b0": "content/videos/javascript/art/act/jazz_vacant_b0.png",
+    "act/jazz_vacant_m0e0": "content/videos/javascript/art/act/jazz_vacant_m0e0.png",
+    "act/jazz_vacant_m0e1": "content/videos/javascript/art/act/jazz_vacant_m0e1.png",
+    "act/jazz_vacant_m1e0": "content/videos/javascript/art/act/jazz_vacant_m1e0.png",
+    "act/jazz_vacant_m1e1": "content/videos/javascript/art/act/jazz_vacant_m1e1.png",
+    "act/jazz_vacant_m2e0": "content/videos/javascript/art/act/jazz_vacant_m2e0.png",
+    "act/jazz_vacant_m2e1": "content/videos/javascript/art/act/jazz_vacant_m2e1.png"
+  },
+  "music": {
+    "file": "content/videos/javascript/music_flat.ogg",
+    "gain_db": -10,
+    "duck": true
+  },
+  "sfxFiles": {
+    "sting": "content/videos/javascript/sfx/sting.ogg",
+    "blink": "content/videos/javascript/sfx/blink.ogg",
+    "slap": "content/videos/javascript/sfx/slap.ogg",
+    "till": "content/videos/javascript/sfx/till.ogg",
+    "crunch": "content/videos/javascript/sfx/crunch.ogg",
+    "type": "content/videos/javascript/sfx/type.ogg",
+    "twang": "content/videos/javascript/sfx/twang.ogg",
+    "whoosh": "content/videos/javascript/sfx/whoosh.ogg"
+  },
+  "sfxGain": {
+    "sting": -12,
+    "blink": -15,
+    "slap": -11,
+    "till": -13,
+    "crunch": -14,
+    "type": -19,
+    "twang": -14,
+    "whoosh": -18
+  },
+  "cast": {
+    "clive": {
+      "name": "Clive",
+      "voice": "daniel"
+    },
+    "jazz": {
+      "name": "Jazz",
+      "voice": "callum"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "Variables: const, let and types"
+    },
+    {
+      "at": "1:05",
+      "title": "=== and type conversion"
+    },
+    {
+      "at": "2:15",
+      "title": "Truthy, falsy and ??"
+    },
+    {
+      "at": "3:20",
+      "title": "Functions and return"
+    }
+  ],
+  "youtube": {
+    "title": "JavaScript for Beginners: Variables, ===, Truthy & Falsy, and Functions",
+    "description": "Learn JavaScript's basics by fixing one broken rent book: const and let, types, why \"20\" + 5 is 205, == and ===, falsy values, || and ??, and functions that return.\n\nPeep Scope • JavaScript course, episode 1 of 5. A parody of Peep Show, in which two flatmates in a small Croydon flat learn JavaScript and you hear everything they think. Jazz has paid nothing, and Clive's new rent book says he's paid in full. Every snippet on screen comes from our lessons, and its output is checked in Node.js and Chrome. Not affiliated with or endorsed by the makers of Peep Show.\n\nChapters\n0:00 Variables: const, let and types\n1:05 === and type conversion\n2:15 Truthy, falsy and ??\n3:20 Functions and return\n\nRead the lessons, run the code and take the quick checks for free at https://dunderquest.com/learn/javascript/\n\nLike and subscribe for more Dunder Quest coding lessons! #JavaScript #LearnToCode #WebDevelopment",
+    "tags": [
+      "javascript for beginners",
+      "learn javascript",
+      "javascript variables",
+      "let vs const",
+      "javascript equality",
+      "== vs ===",
+      "truthy and falsy",
+      "nullish coalescing",
+      "javascript functions",
+      "arrow functions",
+      "NaN",
+      "javascript tutorial",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "JavaScript",
+      "Lessons"
+    ],
+    "video": "boH6UXekkmg",
+    "published": "2026-12-25"
+  },
+  "snippets": {
+    "let": {
+      "card": "const-and-let",
+      "lang": "JavaScript",
+      "title": "Two ways to name a value",
+      "code": [
+        "const name = \"Jazz\";",
+        "let paid = 0;",
+        "",
+        "paid = 20;",
+        "console.log(name, paid); // Jazz 20"
+      ]
+    },
+    "const": {
+      "card": "const-reassign",
+      "lang": "JavaScript",
+      "title": "A const can't be given a new value",
+      "code": [
+        "const rent = 450;",
+        "",
+        "try {",
+        "  rent = 0;",
+        "} catch (error) {",
+        "  console.log(error.name); // TypeError",
+        "}",
+        "console.log(rent); // 450"
+      ]
+    },
+    "typeof": {
+      "card": "typeof",
+      "lang": "JavaScript",
+      "title": "Ask a value what it is",
+      "code": [
+        "console.log(typeof \"20\"); // string",
+        "console.log(typeof 20); // number",
+        "console.log(typeof false); // boolean",
+        "console.log(typeof undefined); // undefined"
+      ]
+    },
+    "plus": {
+      "card": "plus-joins",
+      "lang": "JavaScript",
+      "title": "A plus sign joins text",
+      "code": [
+        "const paid = \"20\"; // text, from a form",
+        "",
+        "console.log(paid + 5); // 205",
+        "console.log(Number(paid) + 5); // 25"
+      ]
+    },
+    "equals": {
+      "card": "strict-equality",
+      "lang": "JavaScript",
+      "title": "Compare with ===",
+      "code": [
+        "console.log(\"0\" == 0); // true",
+        "console.log(\"\" == 0); // true",
+        "console.log(\"0\" === 0); // false",
+        "console.log(450 === 450); // true"
+      ]
+    },
+    "nan": {
+      "card": "not-a-number",
+      "lang": "JavaScript",
+      "title": "When it can't be converted",
+      "code": [
+        "const paid = Number(\"some of it\");",
+        "",
+        "console.log(paid); // NaN",
+        "console.log(typeof paid); // number",
+        "console.log(paid === paid); // false",
+        "console.log(Number.isNaN(paid)); // true"
+      ]
+    },
+    "zero": {
+      "card": "zero-is-falsy",
+      "lang": "JavaScript",
+      "title": "Is there an amount?",
+      "code": [
+        "const jazz = { name: \"Jazz\", paid: 0 };",
+        "",
+        "if (jazz.paid) {",
+        "  console.log(\"In the book\");",
+        "} else {",
+        "  console.log(\"No record of him\");",
+        "}",
+        "// prints No record of him"
+      ]
+    },
+    "falsy": {
+      "card": "falsy-values",
+      "lang": "JavaScript",
+      "title": "The falsy ones",
+      "code": [
+        "const falsy = [false, 0, \"\", null, undefined, NaN];",
+        "",
+        "console.log(falsy.some(Boolean)); // false",
+        "console.log(Boolean(\"0\")); // true",
+        "console.log(Boolean([])); // true"
+      ]
+    },
+    "nullish": {
+      "card": "nullish",
+      "lang": "JavaScript",
+      "title": "A default for what's missing",
+      "code": [
+        "const jazz = { name: \"Jazz\", paid: 0 };",
+        "",
+        "console.log(jazz.paid || 450); // 450",
+        "console.log(jazz.paid ?? 450); // 0"
+      ]
+    },
+    "or": {
+      "card": "nullish",
+      "lang": "JavaScript",
+      "title": "The rent book",
+      "code": [
+        "const jazz = { name: \"Jazz\", paid: 0 };",
+        "",
+        "console.log(jazz.paid || 450); // 450"
+      ]
+    },
+    "declare": {
+      "card": "declare",
+      "lang": "JavaScript",
+      "title": "Name a rule",
+      "code": [
+        "function owes(paid, rent) {",
+        "  return rent - paid;",
+        "}",
+        "",
+        "console.log(owes(0, 450)); // 450",
+        "console.log(owes(450, 450)); // 0"
+      ]
+    },
+    "arrow": {
+      "card": "arrow",
+      "lang": "JavaScript",
+      "title": "Arrow functions",
+      "code": [
+        "const owes = (mate) => 450 - (mate.paid ?? 0);",
+        "",
+        "console.log(owes({ name: \"Jazz\", paid: 0 })); // 450"
+      ]
+    },
+    "missing": {
+      "card": "missing-return",
+      "lang": "JavaScript",
+      "title": "Where did the answer go?",
+      "code": [
+        "const owes = (paid) => {",
+        "  450 - paid;",
+        "};",
+        "",
+        "console.log(owes(20)); // undefined"
+      ]
+    },
+    "ask": {
+      "card": "ask-the-question",
+      "lang": "JavaScript",
+      "title": "Ask what you mean",
+      "code": [
+        "const jazz = { name: \"Jazz\", paid: 0 };",
+        "const clive = { name: \"Clive\" };",
+        "",
+        "console.log(jazz.paid !== undefined); // true",
+        "console.log(clive.paid !== undefined); // false"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "who": "clive",
+      "text": "He's eating my toast. He's eating my toast, and he's looking me in the eye.",
+      "say": "[tense, hushed] He's eating my toast. He's eating MY toast... and he's looking me in the eye.",
+      "chapter": "Variables: const, let and types",
+      "hold": 0.35,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_flat",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "jazz_toast"
+            }
+          ],
+          "head": "clive",
+          "sfx": "crunch"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "Don't look at the toast. Keep eye contact. Innocent people love eye contact.",
+      "say": "[nervously, hushed] Don't look at the toast. Keep eye contact. Innocent people LOVE eye contact.",
+      "hold": 0.35,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_flat",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "clive_weary"
+            }
+          ],
+          "head": "jazz",
+          "hands": "hands_jazz",
+          "sfx": "blink",
+          "show": 0.72,
+          "blinks": [
+            3.1
+          ]
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Jazz. It's the first of the month. I've put the rent book on the computer.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_book",
+              "x": 82
+            },
+            {
+              "who": "jazz_bag",
+              "x": 412,
+              "flip": true
+            }
+          ],
+          "heading": "Peep Scope",
+          "detail": "Episode 1: The Rent Book",
+          "sfx": "slap",
+          "parody": "A parody of Peep Show",
+          "slam": 2.4
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "Mate. I'm touched. Am I in it?",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_book",
+              "x": 82
+            },
+            {
+              "who": "jazz_bag",
+              "x": 412,
+              "flip": true,
+              "cues": [
+                {
+                  "at": "touched",
+                  "pose": "jazz_mug"
+                }
+              ]
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Every line is a name and a value. Const, if it never changes. That's your name. Let, if it might. That's what you've paid.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "let",
+          "chars": [
+            {
+              "who": "clive_book",
+              "cues": [
+                {
+                  "at": "let",
+                  "pose": "clive_fold"
+                }
+              ]
+            }
+          ],
+          "heading": "Name a value",
+          "detail": "const stays put. let can change.",
+          "focus": [
+            1,
+            2
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "So I'm a constant.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_fold",
+              "x": 165
+            },
+            {
+              "who": "jazz_mug",
+              "x": 372,
+              "flip": true
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "It isn't a compliment. It's a keyword.",
+      "hold": 0.3,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_flat",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "jazz_smile"
+            }
+          ],
+          "head": "clive",
+          "sfx": "blink"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Then you hand me a twenty, and paid gets a new value. You only write let once. After that, it has a name.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "let",
+          "chars": [
+            {
+              "who": "clive_book"
+            }
+          ],
+          "heading": "Change a let",
+          "detail": "Just =, with no let.",
+          "focus": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "And if I hand the rent a new value? Like nothing?",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_fold",
+              "x": 165
+            },
+            {
+              "who": "jazz_bag",
+              "x": 372,
+              "flip": true,
+              "cues": [
+                {
+                  "at": "nothing",
+                  "pose": "jazz_joy"
+                }
+              ]
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "The rent's a const. Try it, and JavaScript throws a type error. The rent is still four hundred and fifty pounds.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "const",
+          "chars": [
+            {
+              "who": "clive_fold",
+              "cues": [
+                {
+                  "at": "type",
+                  "pose": "clive_book"
+                }
+              ]
+            }
+          ],
+          "heading": "You can't change a const",
+          "detail": "TypeError, and rent stays 450.",
+          "focus": [
+            4,
+            6,
+            8
+          ],
+          "sfx": "slap"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "And every value has a type. Twenty in quotes is a string. That's text. Twenty without quotes is a number. They look the same. They aren't.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "typeof",
+          "chars": [
+            {
+              "who": "clive_book",
+              "cues": [
+                {
+                  "at": "look",
+                  "pose": "clive_fold"
+                }
+              ]
+            }
+          ],
+          "heading": "Every value has a type",
+          "detail": "Quotes make it text.",
+          "focus": [
+            1,
+            2
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Like us. On paper, two tenants.",
+      "hold": 0.45,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_flat",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "jazz_vacant"
+            }
+          ],
+          "head": "clive",
+          "sfx": "blink"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "I'll do my own line. I've typed in twenty, and I've found another fiver down the sofa.",
+      "chapter": "=== and type conversion",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_fold",
+              "x": 165
+            },
+            {
+              "who": "jazz_guitar",
+              "x": 365,
+              "flip": true
+            }
+          ],
+          "heading": "Plus one fiver",
+          "detail": "What does JavaScript make of it?",
+          "sfx": "twang",
+          "slam": 1.6
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "Two hundred and five pounds! I'm rich!",
+      "say": "[delighted] Two hundred and five pounds! I'm rich!",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "plus",
+          "chars": [
+            {
+              "who": "jazz_shrug"
+            }
+          ],
+          "heading": "20 and 5 is… 205?",
+          "detail": "Something has gone very right.",
+          "focus": [
+            3
+          ],
+          "sfx": "till"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "You typed it into a form, so it's text. Plus saw a string, and joined them together. Two, nought, five.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "plus",
+          "chars": [
+            {
+              "who": "clive_book",
+              "cues": [
+                {
+                  "at": "joined",
+                  "pose": "clive_fold"
+                }
+              ]
+            }
+          ],
+          "heading": "+ joins text",
+          "detail": "Forms always give you strings.",
+          "focus": [
+            1,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Turn it into a number first. Now it adds up. Twenty-five.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "plus",
+          "chars": [
+            {
+              "who": "clive_book"
+            }
+          ],
+          "heading": "Number() first",
+          "detail": "Then + does arithmetic.",
+          "focus": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "I was rich. For nine seconds I was rich, and I was a really nice guy about it.",
+      "hold": 0.3,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_flat",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "clive_suspect"
+            }
+          ],
+          "head": "jazz",
+          "hands": "hands_jazz",
+          "sfx": "blink",
+          "show": 0.6
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "Fine. But an empty box equals zero, so technically I've filled it in. I asked JavaScript.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "equals",
+          "chars": [
+            {
+              "who": "jazz_slouch",
+              "cues": [
+                {
+                  "at": "asked",
+                  "pose": "jazz_shrug"
+                }
+              ]
+            }
+          ],
+          "heading": "== says yes",
+          "detail": "An empty string equals 0?",
+          "focus": [
+            1,
+            2
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "You asked with two equals signs. That one converts both sides until they agree. It's a people pleaser.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "equals",
+          "chars": [
+            {
+              "who": "clive_fold"
+            }
+          ],
+          "heading": "== converts first",
+          "detail": "It wants everybody to get along.",
+          "focus": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "At last. Somebody in this flat who's on my side.",
+      "hold": 0.3,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_flat",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "clive_weary"
+            }
+          ],
+          "head": "jazz",
+          "sfx": "blink"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Three equals signs. No converting. Text is never equal to a number. Always use three.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "equals",
+          "chars": [
+            {
+              "who": "clive_book"
+            }
+          ],
+          "heading": "=== doesn't convert",
+          "detail": "Different type? Not equal.",
+          "focus": [
+            3,
+            4
+          ],
+          "sfx": "slap"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "What if I type, some of it?",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_fold",
+              "x": 165
+            },
+            {
+              "who": "jazz_shrug",
+              "x": 360,
+              "flip": true
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Then you get NaN. Not a number. Whose type, I'm sorry to say, is number. And it isn't even equal to itself.",
+      "say": "Then you get nan. Not a number. Whose type, I'm sorry to say, is number. And it isn't even equal to itself.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "nan",
+          "chars": [
+            {
+              "who": "clive_book",
+              "cues": [
+                {
+                  "at": "sorry",
+                  "pose": "clive_fold"
+                }
+              ]
+            }
+          ],
+          "heading": "NaN: Not a Number",
+          "detail": "It isn't equal to anything. Even NaN.",
+          "focus": [
+            3,
+            4,
+            5
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "Not equal to itself. That's an album. That's my album.",
+      "say": "[awestruck] Not equal to itself. That's an album. That's MY album.",
+      "hold": 0.45,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_flat",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "clive_weary"
+            }
+          ],
+          "head": "jazz",
+          "sfx": "blink",
+          "lean": 0.1
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Right. The total. He's paid nothing. I typed the zero in myself. I enjoyed it.",
+      "chapter": "Truthy, falsy and ??",
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_flat",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "jazz_crust"
+            }
+          ],
+          "head": "clive",
+          "hands": "hands_clive",
+          "sfx": "blink",
+          "show": 0.32
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "According to the book, Jazz, you've paid... four hundred and fifty pounds.",
+      "say": "According to the book, Jazz, you've paid... [baffled] four hundred and fifty pounds?",
+      "hold": 0.6,
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "or",
+          "chars": [
+            {
+              "who": "clive_book",
+              "cues": [
+                {
+                  "at": "hundred",
+                  "pose": "clive_hair"
+                }
+              ]
+            }
+          ],
+          "heading": "Paid in full?",
+          "detail": "He typed in 0. It says 450.",
+          "focus": [
+            3
+          ],
+          "sfx": "till"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "Get in!",
+      "say": "[ecstatic] Get IN!",
+      "hold": 0.2,
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_hair",
+              "x": 165
+            },
+            {
+              "who": "jazz_joy",
+              "x": 372,
+              "flip": true
+            }
+          ],
+          "zoom": 1,
+          "shake": true,
+          "sfx": "twang"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "It's on his side. I built it, on a Sunday, and it's on his side.",
+      "say": "[quietly horrified] It's on his side. I built it, on a SUNDAY, and it's on his side.",
+      "hold": 0.3,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_flat",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "jazz_smile"
+            }
+          ],
+          "head": "clive",
+          "hands": "hands_clive",
+          "sfx": "blink",
+          "show": 0.4
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Zero. It's the zero. An if doesn't ask, is there an amount? It asks, does this count as true? And zero doesn't.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "zero",
+          "chars": [
+            {
+              "who": "clive_book",
+              "cues": [
+                {
+                  "at": "true",
+                  "pose": "clive_fold"
+                }
+              ]
+            }
+          ],
+          "heading": "0 counts as false",
+          "detail": "The if takes the wrong turn.",
+          "focus": [
+            3,
+            6
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "False, zero, empty text, null, undefined and NaN. They all count as false. We call them falsy.",
+      "say": "False, zero, empty text, null, undefined, and nan. They all count as false. We call them falsy.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "falsy",
+          "chars": [
+            {
+              "who": "clive_book"
+            }
+          ],
+          "heading": "The falsy six",
+          "detail": "Nearly everything else is truthy.",
+          "focus": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "What about zero in quotes? True or false?",
+      "hold": 2.4,
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_fold",
+              "x": 165
+            },
+            {
+              "who": "jazz_shrug",
+              "x": 360,
+              "flip": true
+            }
+          ],
+          "heading": "\"0\"",
+          "detail": "True or false? Take a guess.",
+          "sfx": "whoosh",
+          "slam": 4.6
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "True. It's text, and it isn't empty. So it's truthy.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "falsy",
+          "chars": [
+            {
+              "who": "clive_fold"
+            }
+          ],
+          "heading": "\"0\" is truthy",
+          "detail": "So is an empty array.",
+          "focus": [
+            4,
+            5
+          ],
+          "sfx": "slap"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "And here's what did it: the two bars. They mean or. If the left side's falsy, it takes the right. So your zero became the whole rent.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "nullish",
+          "chars": [
+            {
+              "who": "clive_book",
+              "cues": [
+                {
+                  "at": "whole",
+                  "pose": "clive_hair"
+                }
+              ]
+            }
+          ],
+          "heading": "|| swaps out anything falsy",
+          "detail": "Even a real 0.",
+          "focus": [
+            3
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Two question marks only step in for null or undefined. Zero stays zero.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "nullish",
+          "chars": [
+            {
+              "who": "clive_book"
+            }
+          ],
+          "heading": "?? keeps the zero",
+          "detail": "Only null and undefined are replaced.",
+          "focus": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "I preferred the bars.",
+      "hold": 0.35,
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_fold",
+              "x": 165
+            },
+            {
+              "who": "jazz_slouch",
+              "x": 360,
+              "flip": true
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "One rule, in one place, so I only fix it once. A function. It's given what you've paid and the rent, and it returns what you owe.",
+      "chapter": "Functions and return",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "declare",
+          "chars": [
+            {
+              "who": "clive_book",
+              "cues": [
+                {
+                  "at": "returns",
+                  "pose": "clive_fold"
+                }
+              ]
+            }
+          ],
+          "heading": "A function names a rule",
+          "detail": "Values in, answer out.",
+          "focus": [
+            1,
+            2,
+            5
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Or shorter, as an arrow. No curly brackets, and it returns the answer by itself.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "arrow",
+          "chars": [
+            {
+              "who": "clive_book"
+            }
+          ],
+          "heading": "An arrow function",
+          "detail": "One expression, returned for you.",
+          "focus": [
+            1
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "I wrote one. I put curly brackets on, for safety. It says I owe undefined.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "missing",
+          "chars": [
+            {
+              "who": "jazz_guitar",
+              "cues": [
+                {
+                  "at": "undefined",
+                  "pose": "jazz_shrug"
+                }
+              ]
+            }
+          ],
+          "heading": "Jazz owes undefined",
+          "detail": "He'd like to pay in full.",
+          "focus": [
+            1,
+            3,
+            5
+          ],
+          "sfx": "twang"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "It did the sum, and it never returned it.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "missing",
+          "chars": [
+            {
+              "who": "clive_fold"
+            }
+          ],
+          "heading": "The return is missing",
+          "detail": "Curly brackets need the word return.",
+          "focus": [
+            2
+          ],
+          "sfx": "slap"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "Never returned it. He knows about the drill.",
+      "say": "[panicked whisper] Never returned it. He knows about the drill.",
+      "hold": 0.5,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_flat",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "clive_suspect"
+            }
+          ],
+          "head": "jazz",
+          "sfx": "blink",
+          "lean": 0.12
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "So. Zero paid. Jazz owes four hundred and fifty pounds.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "arrow",
+          "chars": [
+            {
+              "who": "clive_book"
+            }
+          ],
+          "heading": "The right answer",
+          "detail": "At last.",
+          "focus": [
+            3
+          ],
+          "sfx": "till"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "And you?",
+      "hold": 0.3,
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_book",
+              "x": 165
+            },
+            {
+              "who": "jazz_slouch",
+              "x": 360,
+              "flip": true
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Me? I'm right here. Is there an amount for Clive? It says... false.",
+      "say": "Me? I'm right here. Is there an amount for Clive? It says... [deflated] false.",
+      "hold": 0.5,
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "ask",
+          "chars": [
+            {
+              "who": "clive_book",
+              "cues": [
+                {
+                  "at": "false",
+                  "pose": "clive_hair"
+                }
+              ]
+            }
+          ],
+          "heading": "Is there an amount?",
+          "detail": "0 is an amount. Nothing at all isn't.",
+          "focus": [
+            4,
+            5
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "I built the book. I checked the book. I never put myself in the book.",
+      "say": "[bleakly] I built the book. I checked the book. I never put MYSELF in the book.",
+      "hold": 0.4,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_flat",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "jazz_vacant",
+              "cues": [
+                {
+                  "at": "never",
+                  "pose": "jazz_smile"
+                }
+              ]
+            }
+          ],
+          "head": "clive",
+          "hands": "hands_clive",
+          "sfx": "blink",
+          "show": 0.45
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "Toast?",
+      "hold": 0.7,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_flat",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "jazz_offer"
+            }
+          ],
+          "head": "clive",
+          "sfx": "crunch",
+          "lean": 0.16
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Next time: one fridge, two shelves, and a list of everything on them. The lessons are at dunderquest dot com, slash learn, slash javascript.",
+      "say": "Next time: one fridge, two shelves, and a list of everything on them. The lessons are at dunder quest dot com, slash learn, slash javascript.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "outro",
+          "chars": [
+            {
+              "who": "clive_fold",
+              "x": 88
+            },
+            {
+              "who": "jazz_bag",
+              "x": 440,
+              "flip": true
+            }
+          ],
+          "heading": "The Fridge",
+          "detail": "Objects, arrays, map and filter.",
+          "sfx": "sting"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "He's still thinking about the toast.",
+      "think": true
+    }
+  ]
+}

@@ -167,6 +167,9 @@ export function check(): string[] {
         for (const [who, info] of Object.entries<any>(json.cast ?? {})) {
           if (typeof info?.voice === "string" && info.voice) {
             const voice = info.voice.toLowerCase();
+            if (topic === "javascript" && json.game === "flatmates") {
+              returningCast.set(`Peep Scope:${who}`, `${info.name}:${voice}`);
+            }
             if (topic === "rust" && name === "curb-rewrite-python-index" && json.game === "curb") {
               returningCast.set(`Curb Your Oxidation:${who}`, `${info.name}:${voice}`);
             }
@@ -195,11 +198,14 @@ export function check(): string[] {
           say(video.slug, `cast.${who} (${info.name}) reuses voice "${info.voice}" already used by ${existingOther}`);
         }
         const existingVideo = videoVoices.get(voice);
-        // Bannister predates the courses and shares a stock voice with Sharon.
-        // Only the original characters can return.
-        const pair = [existingVideo, charKey].sort().join("|");
+        // These casts shared stock voices in the games and Shorts before the
+        // rule, and only the original characters can return.
+        const grandfathered = [
+          ["Just One More JOIN:brandt", "Peep Scope:jazz"],
+          ["Curb Your Oxidation:sharon", "Just One More JOIN:bannister"],
+        ];
         const returningPair = returning && existingVideo && returningCast.has(existingVideo)
-          && pair === "Curb Your Oxidation:sharon|Just One More JOIN:bannister";
+          && grandfathered.some((g) => g.includes(existingVideo) && g.includes(charKey));
         if (existingVideo && existingVideo !== charKey && !returningPair) {
           say(video.slug, `cast.${who} (${info.name}) reuses voice "${info.voice}" already used by ${existingVideo}`);
         }

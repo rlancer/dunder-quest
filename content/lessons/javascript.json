@@ -1,0 +1,1434 @@
+{
+  "topic": "javascript",
+  "intro": "Two flatmates, one rent book and a very relaxed programming language. Start with names and numbers, find out what JavaScript is really thinking when it compares them, then work up to promises, fetch and a form of your own. Try each example in the playground and guess the answer before you run it.",
+  "specNote": "Examples target ECMAScript 2025 as run by Node.js 22 and current Chrome. Every output shown is checked by running the code in both, or in Chrome alone where it needs a web page.",
+  "lessons": [
+    {
+      "slug": "names-and-values",
+      "level": "beginner",
+      "title": "Variables, values and types",
+      "summary": "Name values with const and let, find out what type they are, and print them in a sentence.",
+      "intro": "Clive keeps a rent book. Every line in it is a name and a value: who, and how much. That's what a variable is too. Try each example in the playground on the JavaScript page.",
+      "video": {
+        "slug": "javascript-rent-book",
+        "start": "0:00",
+        "label": "Variables and types"
+      },
+      "cards": [
+        {
+          "id": "const-and-let",
+          "kicker": "Start here",
+          "title": "Two ways to name a value",
+          "lang": "JavaScript",
+          "code": [
+            "const name = \"Jazz\";",
+            "let paid = 0;",
+            "",
+            "paid = 20;",
+            "console.log(name, paid); // Jazz 20"
+          ],
+          "insight": "const and let both give a value a name. A let can be given a new value later with =. A const can't, so start with const and change it to let when you find you need to.",
+          "warning": "You'll see var in older code. It has looser rules about where a name can be used, so new code uses const and let."
+        },
+        {
+          "id": "const-reassign",
+          "kicker": "Gotcha",
+          "title": "A const can't be given a new value",
+          "lang": "JavaScript",
+          "code": [
+            "const rent = 450;",
+            "",
+            "try {",
+            "  rent = 0;",
+            "} catch (error) {",
+            "  console.log(error.name); // TypeError",
+            "}",
+            "console.log(rent); // 450"
+          ],
+          "insight": "JavaScript stops at the line that tries it. try and catch let this example carry on and show you the error's name."
+        },
+        {
+          "id": "typeof",
+          "kicker": "Look inside",
+          "title": "Ask a value what it is",
+          "lang": "JavaScript",
+          "code": [
+            "console.log(typeof \"20\"); // string",
+            "console.log(typeof 20); // number",
+            "console.log(typeof false); // boolean",
+            "console.log(typeof undefined); // undefined"
+          ],
+          "insight": "Quotes make a string, which is text. \"20\" and 20 look alike on the page and behave differently in a sum. undefined is what you get where nobody has given a value.",
+          "warning": "typeof null is \"object\". It's a mistake from the first version of JavaScript, kept because fixing it would break old pages."
+        },
+        {
+          "id": "template-literal",
+          "kicker": "Pattern",
+          "title": "Put values in a sentence",
+          "lang": "JavaScript",
+          "code": [
+            "const name = \"Jazz\";",
+            "const paid = 0;",
+            "",
+            "console.log(`${name} has paid £${paid}`); // Jazz has paid £0"
+          ],
+          "insight": "Backticks make a template literal. Anything inside ${ } is worked out and dropped into the text. The first £ here is only a pound sign."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "What does this print?",
+          "code": [
+            "let paid = 20;",
+            "const before = paid;",
+            "paid = 450;",
+            "console.log(before);"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "20",
+            "450",
+            "undefined"
+          ],
+          "answer": 0,
+          "hint": "What was paid when before got its value?",
+          "explanation": "before was given the number 20. Giving paid a new value later doesn't reach back and change it."
+        },
+        {
+          "prompt": "What does this print?",
+          "code": [
+            "let excuse;",
+            "console.log(excuse);"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "null",
+            "undefined",
+            "ReferenceError"
+          ],
+          "answer": 1,
+          "hint": "The name exists. Has it been given anything?",
+          "explanation": "A let without a value holds undefined. A name that was never declared at all would be a ReferenceError."
+        },
+        {
+          "prompt": "Look closely at the quotes. What does this print?",
+          "code": [
+            "const paid = 20;",
+            "console.log('Paid: ${paid}');"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "Paid: 20",
+            "Paid: undefined",
+            "Paid: ${paid}"
+          ],
+          "answer": 2,
+          "hint": "Which quote marks make a template literal?",
+          "explanation": "Only backticks fill in ${ }. In ordinary quotes it's just text."
+        }
+      ]
+    },
+    {
+      "slug": "equality-and-conversion",
+      "level": "beginner",
+      "title": "=== and how JavaScript converts",
+      "summary": "See why \"20\" + 5 is 205, convert text to numbers on purpose, and compare with ===.",
+      "intro": "JavaScript would rather give you a strange answer than an error. Hand it a word and a number and it finds a way to make them fit. This lesson is about doing the converting yourself.",
+      "video": {
+        "slug": "javascript-rent-book",
+        "start": "1:05",
+        "label": "=== and conversion"
+      },
+      "cards": [
+        {
+          "id": "plus-joins",
+          "kicker": "Gotcha",
+          "title": "A plus sign joins text",
+          "lang": "JavaScript",
+          "code": [
+            "const paid = \"20\"; // text, from a form",
+            "",
+            "console.log(paid + 5); // 205",
+            "console.log(Number(paid) + 5); // 25"
+          ],
+          "insight": "If either side of + is a string, the other side is turned into a string and the two are joined. Number() turns the text into a number first, so + adds.",
+          "warning": "Everything typed into a form arrives as text, even in a number box. Convert it before you do sums with it."
+        },
+        {
+          "id": "strict-equality",
+          "kicker": "Rule",
+          "title": "Compare with ===",
+          "lang": "JavaScript",
+          "code": [
+            "console.log(\"0\" == 0); // true",
+            "console.log(\"\" == 0); // true",
+            "console.log(\"0\" === 0); // false",
+            "console.log(450 === 450); // true"
+          ],
+          "insight": "== converts the two sides before it compares them, so an empty box equals zero. === never converts: a different type is simply not equal.",
+          "warning": "Use === and !== by default. The one shortcut people keep is value == null, which is true for null and undefined and nothing else."
+        },
+        {
+          "id": "not-a-number",
+          "kicker": "Look inside",
+          "title": "When it can't be converted",
+          "lang": "JavaScript",
+          "code": [
+            "const paid = Number(\"some of it\");",
+            "",
+            "console.log(paid); // NaN",
+            "console.log(typeof paid); // number",
+            "console.log(paid === paid); // false",
+            "console.log(Number.isNaN(paid)); // true"
+          ],
+          "insight": "NaN means Not a Number, and its type is number. It's what a failed sum gives you, and it isn't equal to anything, itself included. Number.isNaN() is how you ask.",
+          "warning": "NaN spreads: any arithmetic with it gives NaN again, so check for it where the text comes in."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "What does this print?",
+          "code": [
+            "console.log(\"6\" * \"3\");"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "63",
+            "18",
+            "NaN"
+          ],
+          "answer": 1,
+          "hint": "Only one of the arithmetic signs also joins text.",
+          "explanation": "* only does arithmetic, so both strings are converted to numbers. + is the one that joins."
+        },
+        {
+          "prompt": "What does this print?",
+          "code": [
+            "console.log(\"20\" - 5 + \"1\");"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "16",
+            "NaN",
+            "151"
+          ],
+          "answer": 2,
+          "hint": "Go left to right, one sign at a time.",
+          "explanation": "\"20\" - 5 is the number 15. Then 15 + \"1\" has a string in it, so it joins them: 151."
+        },
+        {
+          "prompt": "Jazz leaves the amount box empty. What does Number() make of it?",
+          "code": [
+            "console.log(Number(\"\"));"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "0",
+            "NaN",
+            "undefined"
+          ],
+          "answer": 0,
+          "hint": "It's one of the surprising ones.",
+          "explanation": "An empty string converts to 0, so a blank box can pass for a payment of nothing. Check for \"\" before you convert."
+        }
+      ]
+    },
+    {
+      "slug": "truthy-and-falsy",
+      "level": "beginner",
+      "title": "Truthy, falsy and ??",
+      "summary": "Learn which values count as false, and why ?? is safer than || for a default.",
+      "intro": "An if doesn't need true or false. It takes any value and decides for itself. Most count as true. A few don't, and one of them is a perfectly good number: 0.",
+      "video": {
+        "slug": "javascript-rent-book",
+        "start": "2:15",
+        "label": "Truthy, falsy and ??"
+      },
+      "cards": [
+        {
+          "id": "zero-is-falsy",
+          "kicker": "The bug",
+          "title": "Zero counts as false",
+          "lang": "JavaScript",
+          "code": [
+            "const jazz = { name: \"Jazz\", paid: 0 };",
+            "",
+            "if (jazz.paid) {",
+            "  console.log(\"In the book\");",
+            "} else {",
+            "  console.log(\"No record of him\");",
+            "}",
+            "// prints No record of him"
+          ],
+          "insight": "The if was meant to ask \"is there an amount?\". It really asked \"does this amount count as true?\", and 0 doesn't."
+        },
+        {
+          "id": "falsy-values",
+          "kicker": "Remember",
+          "title": "The falsy ones",
+          "lang": "JavaScript",
+          "code": [
+            "const falsy = [false, 0, \"\", null, undefined, NaN];",
+            "",
+            "console.log(falsy.some(Boolean)); // false",
+            "console.log(Boolean(\"0\")); // true",
+            "console.log(Boolean([])); // true"
+          ],
+          "insight": "Boolean() says how a value counts. These six are falsy, along with -0 and the BigInt 0n. Everything else you'll meet is truthy, including the text \"0\" and an empty array."
+        },
+        {
+          "id": "nullish",
+          "kicker": "The fix",
+          "title": "A default that respects zero",
+          "lang": "JavaScript",
+          "code": [
+            "const jazz = { name: \"Jazz\", paid: 0 };",
+            "",
+            "console.log(jazz.paid || 450); // 450",
+            "console.log(jazz.paid ?? 450); // 0"
+          ],
+          "insight": "|| moves on to the right-hand side for anything falsy, so Jazz's 0 becomes 450. ?? moves on only for null and undefined, so his 0 stays 0.",
+          "warning": "JavaScript won't let you mix ?? with || or && without brackets. Write (a || b) ?? c."
+        },
+        {
+          "id": "ask-the-question",
+          "kicker": "Pattern",
+          "title": "Ask what you mean",
+          "lang": "JavaScript",
+          "code": [
+            "const jazz = { name: \"Jazz\", paid: 0 };",
+            "const clive = { name: \"Clive\" };",
+            "",
+            "console.log(jazz.paid !== undefined); // true",
+            "console.log(clive.paid !== undefined); // false",
+            "console.log(jazz.paid >= 450); // false"
+          ],
+          "insight": "\"Is there an amount?\" and \"has he paid enough?\" are different questions. Spell out the one you're asking and zero stops being special."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "What does this print?",
+          "code": [
+            "const discount = 0;",
+            "console.log(discount || 10);"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "0",
+            "false",
+            "10"
+          ],
+          "answer": 2,
+          "hint": "Is 0 truthy?",
+          "explanation": "0 is falsy, so || hands back the 10. With ?? the discount would stay 0."
+        },
+        {
+          "prompt": "What does this print?",
+          "code": [
+            "const answer = \"false\";",
+            "console.log(answer ? \"yes\" : \"no\");"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "no",
+            "yes",
+            "false"
+          ],
+          "answer": 1,
+          "hint": "What type is it?",
+          "explanation": "It's a string with letters in it, and any string that isn't empty is truthy. The word inside makes no difference."
+        },
+        {
+          "prompt": "What does this print?",
+          "code": [
+            "const nickname = null;",
+            "console.log(nickname ?? \"Jazz\");"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "null",
+            "undefined",
+            "Jazz"
+          ],
+          "answer": 2,
+          "hint": "?? replaces two values. Is this one of them?",
+          "explanation": "?? uses the right-hand side for null and undefined."
+        }
+      ]
+    },
+    {
+      "slug": "functions",
+      "level": "beginner",
+      "title": "Functions and arrow functions",
+      "summary": "Put a rule in one place, give it defaults, and remember to return the answer.",
+      "intro": "Once you've fixed a rule, you don't want to fix it in six other places. A function gives the rule a name, so there's only one of it.",
+      "video": {
+        "slug": "javascript-rent-book",
+        "start": "3:20",
+        "label": "Functions"
+      },
+      "cards": [
+        {
+          "id": "declare",
+          "kicker": "Start here",
+          "title": "Name a rule",
+          "lang": "JavaScript",
+          "code": [
+            "function owes(paid, rent) {",
+            "  return rent - paid;",
+            "}",
+            "",
+            "console.log(owes(0, 450)); // 450",
+            "console.log(owes(450, 450)); // 0"
+          ],
+          "insight": "paid and rent are parameters: names for whatever the caller hands over. return sends the answer back to where the function was called."
+        },
+        {
+          "id": "default-parameter",
+          "kicker": "Pattern",
+          "title": "A default for what's missing",
+          "lang": "JavaScript",
+          "code": [
+            "function owes(paid = 0, rent = 450) {",
+            "  return rent - paid;",
+            "}",
+            "",
+            "console.log(owes()); // 450",
+            "console.log(owes(20)); // 430"
+          ],
+          "insight": "A default fills in when an argument is missing or undefined.",
+          "warning": "null isn't missing. owes(null) keeps the null, and the subtraction then treats it as 0."
+        },
+        {
+          "id": "arrow",
+          "kicker": "Shorter",
+          "title": "Arrow functions",
+          "lang": "JavaScript",
+          "code": [
+            "const owes = (mate) => 450 - (mate.paid ?? 0);",
+            "",
+            "console.log(owes({ name: \"Jazz\", paid: 0 })); // 450",
+            "console.log(owes({ name: \"Clive\", paid: 450 })); // 0"
+          ],
+          "insight": "An arrow function with no curly brackets returns its one expression by itself. You'll see them wherever a small function is handed to another one."
+        },
+        {
+          "id": "missing-return",
+          "kicker": "Gotcha",
+          "title": "Curly brackets need a return",
+          "lang": "JavaScript",
+          "code": [
+            "const owes = (paid) => {",
+            "  450 - paid;",
+            "};",
+            "",
+            "console.log(owes(20)); // undefined"
+          ],
+          "insight": "The sum is done and then thrown away. A function that reaches its end without a return gives back undefined."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "What does this print?",
+          "code": [
+            "const double = (n) => { n * 2; };",
+            "console.log(double(4));"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "8",
+            "undefined",
+            "4"
+          ],
+          "answer": 1,
+          "hint": "Look for the word that sends the answer back.",
+          "explanation": "The curly brackets turn it into a body of statements, so it needs return n * 2. Without the brackets it would return 8."
+        },
+        {
+          "prompt": "What does this print?",
+          "code": [
+            "function owes(paid, rent = 450) {",
+            "  return rent - paid;",
+            "}",
+            "console.log(owes(50, 500));"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "450",
+            "400",
+            "undefined"
+          ],
+          "answer": 0,
+          "hint": "Does a default matter when you pass a value?",
+          "explanation": "The caller passed 500, so the default isn't used. 500 - 50 is 450."
+        },
+        {
+          "prompt": "There are no brackets after the name. What does this print?",
+          "code": [
+            "const rent = () => 450;",
+            "console.log(typeof rent);"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "number",
+            "undefined",
+            "function"
+          ],
+          "answer": 2,
+          "hint": "Was the function called?",
+          "explanation": "rent is the function itself. rent() calls it and gives you the number."
+        }
+      ]
+    },
+    {
+      "slug": "objects-and-arrays",
+      "level": "intermediate",
+      "title": "Objects, arrays and destructuring",
+      "summary": "Keep related values together, pick them out, and reach safely for ones that may be missing.",
+      "intro": "Clive is putting the fridge on the computer. Everything in it has a name and an owner, and an object keeps those together. Everything on a shelf, in order, is an array.",
+      "video": {
+        "slug": "javascript-fridge",
+        "start": "0:00",
+        "label": "Objects, arrays and ?."
+      },
+      "cards": [
+        {
+          "id": "object",
+          "kicker": "Start here",
+          "title": "Values with labels",
+          "lang": "JavaScript",
+          "code": [
+            "const cheese = { name: \"cheese\", owner: \"Clive\" };",
+            "",
+            "cheese.slices = 8;",
+            "console.log(cheese.owner, cheese[\"slices\"]); // Clive 8",
+            "console.log(cheese.note); // undefined"
+          ],
+          "insight": "Use a dot when you know the property's name, and square brackets when the name is in a variable or isn't a plain word. A property that isn't there gives undefined, not an error."
+        },
+        {
+          "id": "array",
+          "kicker": "In order",
+          "title": "A list you can count",
+          "lang": "JavaScript",
+          "code": [
+            "const shelf = [\"milk\", \"cheese\"];",
+            "",
+            "shelf.push(\"hummus\");",
+            "console.log(shelf[0], shelf.at(-1)); // milk hummus",
+            "console.log(shelf.length); // 3"
+          ],
+          "insight": "Positions start at 0. at(-1) counts from the end, so it's the last one."
+        },
+        {
+          "id": "destructuring",
+          "kicker": "Shorter",
+          "title": "Take out what you need",
+          "lang": "JavaScript",
+          "code": [
+            "const { name, owner = \"nobody\" } = { name: \"hummus\" };",
+            "const [first, ...rest] = [\"milk\", \"cheese\", \"hummus\"];",
+            "",
+            "console.log(name, owner); // hummus nobody",
+            "console.log(first, rest.length); // milk 2"
+          ],
+          "insight": "Curly brackets on the left pick properties by name. Square brackets pick by position, and ... gathers up what's left."
+        },
+        {
+          "id": "optional-chaining",
+          "kicker": "Safety",
+          "title": "Reach for something that may not be there",
+          "lang": "JavaScript",
+          "code": [
+            "const hummus = { name: \"hummus\" };",
+            "",
+            "console.log(hummus.receipt?.price); // undefined",
+            "console.log(hummus.receipt?.price ?? \"unknown\"); // unknown"
+          ],
+          "insight": "?. stops and gives undefined when what's before it is null or undefined.",
+          "warning": "Without the question mark, reading .price from undefined throws a TypeError. Save ?. for things that really can be missing, or it hides spelling mistakes."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "What does this print?",
+          "code": [
+            "const chores = [\"bins\", \"dishes\"];",
+            "console.log(chores[2]);"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "dishes",
+            "undefined",
+            "RangeError"
+          ],
+          "answer": 1,
+          "hint": "Count from 0.",
+          "explanation": "There are two chores, at 0 and 1. Reading past the end gives undefined."
+        },
+        {
+          "prompt": "What does this print?",
+          "code": [
+            "const jazz = {};",
+            "console.log(jazz.band.name);"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "TypeError",
+            "undefined",
+            "null"
+          ],
+          "answer": 0,
+          "hint": "What is jazz.band, and what happens next?",
+          "explanation": "jazz.band is undefined, and you can't read .name from undefined. jazz.band?.name would give undefined instead."
+        },
+        {
+          "prompt": "What does this print?",
+          "code": [
+            "const { job = \"none\" } = { job: null };",
+            "console.log(job);"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "none",
+            "undefined",
+            "null"
+          ],
+          "answer": 2,
+          "hint": "A default is for what's missing.",
+          "explanation": "Destructuring defaults, like parameter defaults, step in only for undefined."
+        }
+      ]
+    },
+    {
+      "slug": "array-methods",
+      "level": "intermediate",
+      "title": "map, filter, find and sort",
+      "summary": "Turn one list into another without writing the loop, and sort numbers as numbers.",
+      "intro": "Most work on a list is one of a few jobs: change every item, keep some, find one, put them in order. Arrays have a method for each, and you hand it a small function.",
+      "video": {
+        "slug": "javascript-fridge",
+        "start": "1:30",
+        "label": "map, filter, find and sort"
+      },
+      "cards": [
+        {
+          "id": "map",
+          "kicker": "Change each",
+          "title": "One in, one out",
+          "lang": "JavaScript",
+          "code": [
+            "const fridge = [",
+            "  { name: \"milk\", owner: \"Clive\" },",
+            "  { name: \"cheese\", owner: \"Clive\" },",
+            "  { name: \"hummus\", owner: \"Jazz\" },",
+            "];",
+            "",
+            "const names = fridge.map((item) => item.name);",
+            "console.log(names.join(\", \")); // milk, cheese, hummus"
+          ],
+          "insight": "map calls your function once for each item and collects what it returns in a new array. The original stays as it was."
+        },
+        {
+          "id": "filter-and-find",
+          "kicker": "Pick",
+          "title": "Keep some, or find one",
+          "lang": "JavaScript",
+          "code": [
+            "const fridge = [",
+            "  { name: \"milk\", owner: \"Clive\" },",
+            "  { name: \"cheese\", owner: \"Clive\" },",
+            "  { name: \"hummus\", owner: \"Jazz\" },",
+            "];",
+            "",
+            "const mine = fridge.filter((item) => item.owner === \"Clive\");",
+            "const his = fridge.find((item) => item.owner === \"Jazz\");",
+            "const hers = fridge.find((item) => item.owner === \"Tess\");",
+            "",
+            "console.log(mine.length, his.name, hers); // 2 hummus undefined"
+          ],
+          "insight": "filter always gives an array, even an empty one. find gives the first item that matches, or undefined."
+        },
+        {
+          "id": "sort-numbers",
+          "kicker": "Gotcha",
+          "title": "Sort compares text",
+          "lang": "JavaScript",
+          "code": [
+            "const daysOld = [9, 100, 21];",
+            "const asText = daysOld.toSorted();",
+            "const asNumbers = daysOld.toSorted((a, b) => a - b);",
+            "",
+            "console.log(asText.join(\" \")); // 100 21 9",
+            "console.log(asNumbers.join(\" \")); // 9 21 100"
+          ],
+          "insight": "With no function, sorting turns every item into text first, and \"100\" comes before \"21\". Give it a function that returns a negative number when a goes first.",
+          "warning": "toSorted() returns a new array. The older sort() rearranges the one you have."
+        },
+        {
+          "id": "reduce",
+          "kicker": "Add up",
+          "title": "Many in, one out",
+          "lang": "JavaScript",
+          "code": [
+            "const slices = [2, 1, 4]; // Monday, Tuesday, Wednesday",
+            "const eaten = slices.reduce((sum, n) => sum + n, 0);",
+            "",
+            "console.log(eaten); // 7"
+          ],
+          "insight": "reduce carries a running result from item to item. The 0 at the end is what it starts from.",
+          "warning": "Leave out the starting value and an empty array throws a TypeError."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "What does this print?",
+          "code": [
+            "const nums = [1, 2, 3].map((n) => n > 1);",
+            "console.log(nums.length);"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "2",
+            "1",
+            "3"
+          ],
+          "answer": 2,
+          "hint": "Does map ever drop an item?",
+          "explanation": "map gives one result per item: false, true, true. filter is the one that drops items."
+        },
+        {
+          "prompt": "What does this print?",
+          "code": [
+            "console.log([10, 9, 1].toSorted().join(\" \"));"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "1 10 9",
+            "1 9 10",
+            "10 9 1"
+          ],
+          "answer": 0,
+          "hint": "Think of them as words in a dictionary.",
+          "explanation": "As text, \"10\" comes before \"9\" because 1 comes before 9. Pass (a, b) => a - b to sort numbers."
+        },
+        {
+          "prompt": "What does this print?",
+          "code": [
+            "const none = [].filter((n) => n > 1);",
+            "console.log(none ? \"some\" : \"none\");"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "none",
+            "some",
+            "undefined"
+          ],
+          "answer": 1,
+          "hint": "Is an empty array falsy?",
+          "explanation": "An empty array is truthy. Check none.length to see whether there's anything in it."
+        }
+      ]
+    },
+    {
+      "slug": "copies-and-references",
+      "level": "intermediate",
+      "title": "Copies, spread and shared objects",
+      "summary": "Tell a second name from a second object, and copy one without sharing its insides.",
+      "intro": "Clive gives Jazz a copy of the rent book. Is it a copy, or is it the same book with two people holding it? For objects and arrays, = gives you the same book.",
+      "cards": [
+        {
+          "id": "same-object",
+          "kicker": "Look inside",
+          "title": "Two names, one object",
+          "lang": "JavaScript",
+          "code": [
+            "const book = { jazz: 0 };",
+            "const jazzCopy = book;",
+            "",
+            "jazzCopy.jazz = 450;",
+            "console.log(book.jazz); // 450",
+            "console.log(book === jazzCopy); // true"
+          ],
+          "insight": "= doesn't copy an object. Both names now lead to the same one, so a change through either shows up through both."
+        },
+        {
+          "id": "const-object",
+          "kicker": "Gotcha",
+          "title": "const locks the name",
+          "lang": "JavaScript",
+          "code": [
+            "const book = { jazz: 0 };",
+            "",
+            "book.jazz = 20;",
+            "console.log(book.jazz); // 20"
+          ],
+          "insight": "const stops book from being pointed at a different object. The object itself can still change.",
+          "warning": "Object.freeze(book) stops changes to its own properties, though not to objects inside it."
+        },
+        {
+          "id": "spread",
+          "kicker": "Pattern",
+          "title": "Copy with a change",
+          "lang": "JavaScript",
+          "code": [
+            "const book = { jazz: 0, clive: 450 };",
+            "const updated = { ...book, jazz: 20 };",
+            "",
+            "console.log(book.jazz, updated.jazz); // 0 20"
+          ],
+          "insight": "{ ...book } makes a new object with the same properties. Later ones win, so put your changes after the spread."
+        },
+        {
+          "id": "shallow-copy",
+          "kicker": "Gotcha",
+          "title": "Spread copies one layer",
+          "lang": "JavaScript",
+          "code": [
+            "const flat = { rent: 450, mates: [\"Clive\"] };",
+            "const shallow = { ...flat };",
+            "const deep = structuredClone(flat);",
+            "",
+            "flat.mates.push(\"Jazz\");",
+            "console.log(shallow.mates.length); // 2",
+            "console.log(deep.mates.length); // 1"
+          ],
+          "insight": "The spread copy has its own rent, but shares the mates array. structuredClone() copies all the way down.",
+          "warning": "structuredClone() can't copy functions: it throws a DataCloneError."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "What does this print?",
+          "code": [
+            "console.log({ rent: 450 } === { rent: 450 });"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "true",
+            "TypeError",
+            "false"
+          ],
+          "answer": 2,
+          "hint": "How many objects are there?",
+          "explanation": "=== asks if they're the same object. These are two objects that happen to match."
+        },
+        {
+          "prompt": "What does this print?",
+          "code": [
+            "const a = { ...{ paid: 20 }, paid: 0 };",
+            "console.log(a.paid);"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "0",
+            "20",
+            "undefined"
+          ],
+          "answer": 0,
+          "hint": "Which paid comes later?",
+          "explanation": "Properties are set left to right, so the later 0 replaces the 20."
+        },
+        {
+          "prompt": "What does this print?",
+          "code": [
+            "const list = [\"bins\"];",
+            "const add = (items) => { items.push(\"dishes\"); };",
+            "add(list);",
+            "console.log(list.length);"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "1",
+            "2",
+            "undefined"
+          ],
+          "answer": 1,
+          "hint": "Does the function get its own array?",
+          "explanation": "The function is given the same array, so its push changes list."
+        }
+      ]
+    },
+    {
+      "slug": "scope-and-closures",
+      "level": "intermediate",
+      "title": "Scope, closures and this",
+      "summary": "Know where a name can be seen, what a function remembers, and what this points to.",
+      "intro": "Every pair of curly brackets is a room. Names declared inside stay inside. A function made in a room can still see it after everybody else has left.",
+      "cards": [
+        {
+          "id": "block-scope",
+          "kicker": "Start here",
+          "title": "Names stay in their block",
+          "lang": "JavaScript",
+          "code": [
+            "const mood = \"fine\";",
+            "",
+            "{",
+            "  const mood = \"furious\";",
+            "  console.log(mood); // furious",
+            "}",
+            "console.log(mood); // fine"
+          ],
+          "insight": "let and const belong to the nearest curly brackets. The inner mood is a different variable that hides the outer one."
+        },
+        {
+          "id": "closure",
+          "kicker": "Look inside",
+          "title": "A function remembers",
+          "lang": "JavaScript",
+          "code": [
+            "function makeTab() {",
+            "  let total = 0;",
+            "  return (price) => (total += price);",
+            "}",
+            "",
+            "const jazz = makeTab();",
+            "const clive = makeTab();",
+            "jazz(3);",
+            "console.log(jazz(4)); // 7",
+            "console.log(clive(2)); // 2"
+          ],
+          "insight": "The function that makeTab returns keeps hold of total. That's a closure. Each call to makeTab makes a new total, so the tabs don't mix."
+        },
+        {
+          "id": "loop-variable",
+          "kicker": "Gotcha",
+          "title": "var shares, let doesn't",
+          "lang": "JavaScript",
+          "code": [
+            "const withVar = [];",
+            "const withLet = [];",
+            "for (var i = 0; i < 3; i++) withVar.push(() => i);",
+            "for (let n = 0; n < 3; n++) withLet.push(() => n);",
+            "",
+            "console.log(withVar.map((f) => f()).join(\" \")); // 3 3 3",
+            "console.log(withLet.map((f) => f()).join(\" \")); // 0 1 2"
+          ],
+          "insight": "var makes one i for the whole loop, and by the time the functions run it's 3. let makes a new n for every lap."
+        },
+        {
+          "id": "this",
+          "kicker": "Gotcha",
+          "title": "this comes from the call",
+          "lang": "JavaScript",
+          "code": [
+            "\"use strict\";",
+            "const jazz = {",
+            "  name: \"Jazz\",",
+            "  shout() {",
+            "    return this?.name ?? \"who?\";",
+            "  },",
+            "};",
+            "const shout = jazz.shout;",
+            "",
+            "console.log(jazz.shout()); // Jazz",
+            "console.log(shout()); // who?"
+          ],
+          "insight": "this is whatever is before the dot when the function is called. Take the method off its object and there's nothing before the dot.",
+          "warning": "Pass () => jazz.shout() instead of jazz.shout. In modules and classes, which are always strict, a lost this is undefined. In an old-style script it's the global object."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "What does this print?",
+          "code": [
+            "let paid = 0;",
+            "if (true) {",
+            "  let paid = 450;",
+            "}",
+            "console.log(paid);"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "450",
+            "0",
+            "ReferenceError"
+          ],
+          "answer": 1,
+          "hint": "How many variables are called paid?",
+          "explanation": "The inner let makes a separate variable that ends with its block."
+        },
+        {
+          "prompt": "What does this print?",
+          "code": [
+            "const counter = () => { let n = 0; return () => ++n; };",
+            "const a = counter();",
+            "const b = counter();",
+            "a();",
+            "a();",
+            "console.log(b());"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "1",
+            "3",
+            "2"
+          ],
+          "answer": 0,
+          "hint": "Does b share a's n?",
+          "explanation": "Each call to counter makes its own n. b has been called once."
+        },
+        {
+          "prompt": "Which one keeps the right this when a timer calls it later?",
+          "options": [
+            "setTimeout(jazz.shout, 100)",
+            "setTimeout(jazz.shout(), 100)",
+            "setTimeout(() => jazz.shout(), 100)"
+          ],
+          "answer": 2,
+          "hint": "Which version still has jazz before the dot when the timer goes off?",
+          "explanation": "The arrow function calls jazz.shout() when the timer runs. The first hands over the bare function, and the second calls it straight away."
+        }
+      ]
+    },
+    {
+      "slug": "event-loop",
+      "level": "advanced",
+      "title": "Timers and the event loop",
+      "summary": "See why setTimeout(…, 0) waits, and why a long loop freezes the page.",
+      "intro": "JavaScript does one thing at a time. Anything for later goes in a queue, and the queue only moves when the code that's running has finished. That's the event loop.",
+      "cards": [
+        {
+          "id": "later",
+          "kicker": "Start here",
+          "title": "Later means after this",
+          "lang": "JavaScript",
+          "code": [
+            "console.log(\"Clive asks\");",
+            "setTimeout(() => console.log(\"Jazz gets up\"), 0);",
+            "console.log(\"Clive waits\");",
+            "// prints Clive asks",
+            "// prints Clive waits",
+            "// prints Jazz gets up"
+          ],
+          "insight": "setTimeout hands over a function to be run later and moves straight on. Even with 0, it can't run until the code that's running now has finished."
+        },
+        {
+          "id": "blocking",
+          "kicker": "Gotcha",
+          "title": "A busy loop holds everybody up",
+          "lang": "JavaScript",
+          "code": [
+            "const start = Date.now();",
+            "",
+            "setTimeout(() => {",
+            "  console.log(Date.now() - start >= 200); // true",
+            "}, 10);",
+            "",
+            "while (Date.now() - start < 200) {} // hogging the bathroom"
+          ],
+          "insight": "The timer was due after 10 milliseconds. It had to wait for the loop to finish. In a page, clicks and typing wait in the same way.",
+          "warning": "The delay you give setTimeout is the soonest it can run, never a promise of when."
+        },
+        {
+          "id": "microtasks",
+          "kicker": "Look inside",
+          "title": "Promises go first",
+          "lang": "JavaScript",
+          "code": [
+            "setTimeout(() => console.log(\"timer\"), 0);",
+            "Promise.resolve().then(() => console.log(\"promise\"));",
+            "console.log(\"now\");",
+            "// prints now",
+            "// prints promise",
+            "// prints timer"
+          ],
+          "insight": "A promise's callbacks go in a separate queue, the microtasks, which is emptied before the next timer gets a turn."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "In what order do these print?",
+          "code": [
+            "setTimeout(() => console.log(\"A\"), 0);",
+            "console.log(\"B\");"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "A, B",
+            "B, A",
+            "B"
+          ],
+          "answer": 1,
+          "hint": "Can the timer interrupt?",
+          "explanation": "B is part of the code that's running now. The timer's function has to wait for that to finish."
+        },
+        {
+          "prompt": "In what order do these print?",
+          "code": [
+            "console.log(\"A\");",
+            "Promise.resolve().then(() => console.log(\"B\"));",
+            "setTimeout(() => console.log(\"C\"), 0);",
+            "console.log(\"D\");"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "A, B, C, D",
+            "A, D, C, B",
+            "A, D, B, C"
+          ],
+          "answer": 2,
+          "hint": "First the code running now, then two queues.",
+          "explanation": "A and D run straight away. Microtasks like B come next, then the timer."
+        },
+        {
+          "prompt": "A page freezes while it works through a huge list. Why don't clicks work?",
+          "options": [
+            "The clicks are waiting for the loop to finish",
+            "The browser throws clicks away during a loop",
+            "Click handlers only run once per second"
+          ],
+          "answer": 0,
+          "hint": "How many things can JavaScript do at once?",
+          "explanation": "Clicks go in the queue. Nothing in the queue runs until the loop ends, so split the work up or move it to a Web Worker."
+        }
+      ]
+    },
+    {
+      "slug": "promises-and-await",
+      "level": "advanced",
+      "title": "Promises, async and await",
+      "summary": "Wait for something that isn't ready, handle it going wrong, and wait for several at once.",
+      "intro": "\"I'll do it in a minute.\" That's a promise: not the thing, but something that will become the thing, or an excuse. await is how you hold somebody to it.",
+      "cards": [
+        {
+          "id": "async-await",
+          "kicker": "Start here",
+          "title": "Wait for the answer",
+          "lang": "JavaScript",
+          "code": [
+            "const wait = (ms) => new Promise((done) => setTimeout(done, ms));",
+            "",
+            "async function washUp() {",
+            "  await wait(20);",
+            "  return \"done\";",
+            "}",
+            "",
+            "console.log(washUp() instanceof Promise); // true",
+            "console.log(await washUp()); // done"
+          ],
+          "insight": "An async function always gives back a promise straight away. await pauses until the promise settles, then hands you the value. Other code can run in the meantime.",
+          "warning": "You can use await inside an async function or at the top level of a module. Anywhere else it's a syntax error."
+        },
+        {
+          "id": "rejected",
+          "kicker": "When it fails",
+          "title": "A broken promise",
+          "lang": "JavaScript",
+          "code": [
+            "async function payRent() {",
+            "  throw new Error(\"Bit short this month\");",
+            "}",
+            "",
+            "try {",
+            "  await payRent();",
+            "} catch (error) {",
+            "  console.log(error.message); // Bit short this month",
+            "}"
+          ],
+          "insight": "An error inside an async function rejects its promise. When you await it, the error is thrown again where you are, so try and catch work as usual.",
+          "warning": "Leave out the await and this catch never sees the error."
+        },
+        {
+          "id": "promise-all",
+          "kicker": "Together",
+          "title": "Start them all, then wait",
+          "lang": "JavaScript",
+          "code": [
+            "const wait = (ms) => new Promise((done) => setTimeout(done, ms));",
+            "const start = Date.now();",
+            "",
+            "await Promise.all([wait(200), wait(200), wait(200)]);",
+            "console.log(Date.now() - start < 500); // true"
+          ],
+          "insight": "The three waits run at the same time, so the lot takes about as long as the slowest. Three awaits in a row would take 600 milliseconds.",
+          "warning": "If one of them rejects, Promise.all rejects straight away."
+        },
+        {
+          "id": "all-settled",
+          "kicker": "Pattern",
+          "title": "Hear from everybody",
+          "lang": "JavaScript",
+          "code": [
+            "const chores = [",
+            "  Promise.resolve(\"bins out\"),",
+            "  Promise.reject(new Error(\"fell asleep\")),",
+            "];",
+            "",
+            "const results = await Promise.allSettled(chores);",
+            "console.log(results.map((r) => r.status).join(\", \")); // fulfilled, rejected"
+          ],
+          "insight": "allSettled waits for all of them, however they turn out. Each result has a status, and then a value or a reason."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "What does this print?",
+          "code": [
+            "const rent = async () => 450;",
+            "console.log(typeof rent());"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "number",
+            "object",
+            "undefined"
+          ],
+          "answer": 1,
+          "hint": "There's no await. What does an async function give back?",
+          "explanation": "It gives back a promise, which is an object. await rent() would be the number."
+        },
+        {
+          "prompt": "In what order do these print?",
+          "code": [
+            "const later = async (word) => { await null; console.log(word); };",
+            "[\"bins\", \"dishes\"].forEach(async (word) => { await later(word); });",
+            "console.log(\"all done\");"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "all done, bins, dishes",
+            "bins, dishes, all done",
+            "bins, all done, dishes"
+          ],
+          "answer": 0,
+          "hint": "Does forEach wait for the promises it's given back?",
+          "explanation": "forEach ignores what your function returns, promises included. Use for...of with await, or Promise.all with map."
+        },
+        {
+          "prompt": "Three requests don't depend on each other. What's the quickest way to get all three answers?",
+          "options": [
+            "await each one in turn",
+            "Leave out await",
+            "Promise.all with all three"
+          ],
+          "answer": 2,
+          "hint": "Which one starts them together and still waits?",
+          "explanation": "Promise.all waits for requests that are already running. One at a time adds the waits together, and with no await you only have promises."
+        }
+      ]
+    },
+    {
+      "slug": "fetch-and-errors",
+      "level": "advanced",
+      "title": "fetch and HTTP errors",
+      "summary": "Get data from a server, check it worked, send some back, and give up in good time.",
+      "intro": "Asking a server for something can go wrong in two ways. You may get no answer, or you may get an answer that says no. fetch treats those very differently.",
+      "cards": [
+        {
+          "id": "get-json",
+          "kicker": "Start here",
+          "title": "Ask, then read",
+          "lang": "JavaScript",
+          "code": [
+            "const response = await fetch(\"/api/mates/jazz\");",
+            "const jazz = await response.json();",
+            "",
+            "console.log(jazz.name, jazz.paid); // Jazz 0"
+          ],
+          "insight": "There are two waits. The first is for the answer to start arriving, the second for the whole body to come in and be read as JSON."
+        },
+        {
+          "id": "check-ok",
+          "kicker": "Gotcha",
+          "title": "A 404 isn't an error to fetch",
+          "lang": "JavaScript",
+          "code": [
+            "async function getMate(id) {",
+            "  const response = await fetch(`/api/mates/${encodeURIComponent(id)}`);",
+            "  if (!response.ok) throw new Error(`HTTP ${response.status}`);",
+            "  return response.json();",
+            "}",
+            "",
+            "try {",
+            "  await getMate(\"tess\");",
+            "} catch (error) {",
+            "  console.log(error.message); // HTTP 404",
+            "}"
+          ],
+          "insight": "The server answered, so as far as fetch is concerned it worked. response.ok is true for statuses from 200 to 299. Check it yourself.",
+          "warning": "fetch does reject when there's no usable answer at all: no connection, or a reply the browser won't let your page read (CORS)."
+        },
+        {
+          "id": "post-json",
+          "kicker": "Send",
+          "title": "Send some JSON",
+          "lang": "JavaScript",
+          "code": [
+            "const response = await fetch(\"/api/payments\", {",
+            "  method: \"POST\",",
+            "  headers: { \"Content-Type\": \"application/json\" },",
+            "  body: JSON.stringify({ name: \"Jazz\", paid: 20 }),",
+            "});",
+            "",
+            "console.log(response.status); // 201"
+          ],
+          "insight": "The body has to be text, so JSON.stringify turns the object into some. The header tells the server how to read it."
+        },
+        {
+          "id": "timeout",
+          "kicker": "Safety",
+          "title": "Don't wait for ever",
+          "lang": "JavaScript",
+          "code": [
+            "try {",
+            "  await fetch(\"/api/slow\", { signal: AbortSignal.timeout(50) });",
+            "} catch (error) {",
+            "  console.log(error.name); // TimeoutError",
+            "}"
+          ],
+          "insight": "fetch has no time limit you can count on. AbortSignal.timeout() gives up after the milliseconds you say and rejects with a TimeoutError."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "The server replies 500. What does await fetch(…) do?",
+          "options": [
+            "Throws an error",
+            "Gives you a response with ok set to false",
+            "Gives you undefined"
+          ],
+          "answer": 1,
+          "hint": "Was there an answer?",
+          "explanation": "Any HTTP status is an answer, so the promise is fulfilled. Check response.ok."
+        },
+        {
+          "prompt": "response.json() is missing its await. What is data in const data = response.json()?",
+          "options": [
+            "The parsed object",
+            "A string of JSON",
+            "A promise"
+          ],
+          "answer": 2,
+          "hint": "What do both steps of a fetch give you?",
+          "explanation": "json() has to wait for the body, so it gives you a promise. await it."
+        },
+        {
+          "prompt": "What does JSON.stringify give you?",
+          "code": [
+            "console.log(typeof JSON.stringify({ paid: 20 }));"
+          ],
+          "lang": "JavaScript",
+          "options": [
+            "string",
+            "object",
+            "number"
+          ],
+          "answer": 0,
+          "hint": "What can travel over the network?",
+          "explanation": "It's text, ready to send. JSON.parse, or response.json(), turns it back into an object."
+        }
+      ]
+    },
+    {
+      "slug": "form-in-the-page",
+      "level": "advanced",
+      "title": "Build a rent form in the page",
+      "summary": "Find elements, handle a submit, and show what people typed without letting it run.",
+      "intro": "Everything so far has printed to the console. This lesson puts it on a page: a form, a sum, and an answer the reader can see.",
+      "cards": [
+        {
+          "id": "form-html",
+          "kicker": "The page",
+          "title": "A form and somewhere to answer",
+          "lang": "HTML",
+          "code": [
+            "<form id=\"rent\">",
+            "  <label>Name <input name=\"mate\" required></label>",
+            "  <label>Paid £<input name=\"paid\" type=\"number\" min=\"0\" required></label>",
+            "  <button>Save</button>",
+            "</form>",
+            "<p id=\"status\" role=\"status\"></p>",
+            "<script type=\"module\" src=\"rent.js\"></script>"
+          ],
+          "insight": "Each input has a name, which is how the script will ask for it. A module script waits until the page has been read, so the form is there when it runs. role=\"status\" has screen readers read out the answer."
+        },
+        {
+          "id": "select",
+          "kicker": "Find it",
+          "title": "Find an element and write in it",
+          "lang": "JavaScript",
+          "code": [
+            "const message = document.querySelector(\"#status\");",
+            "",
+            "message.textContent = \"Rent is due\";",
+            "console.log(message.textContent); // Rent is due"
+          ],
+          "insight": "querySelector takes a CSS selector and gives you the first match, or null if there isn't one."
+        },
+        {
+          "id": "submit",
+          "kicker": "The rule",
+          "title": "Answer the form yourself",
+          "lang": "JavaScript",
+          "code": [
+            "const form = document.querySelector(\"#rent\");",
+            "const message = document.querySelector(\"#status\");",
+            "",
+            "form.addEventListener(\"submit\", (event) => {",
+            "  event.preventDefault();",
+            "  const data = new FormData(form);",
+            "  const paid = Number(data.get(\"paid\"));",
+            "  message.textContent = `${data.get(\"mate\")} owes £${450 - paid}`;",
+            "});"
+          ],
+          "insight": "Without preventDefault() the browser would send the form and load a new page. FormData reads the boxes by name, and Number() is there because what comes out is text.",
+          "warning": "Listen for submit on the form, not click on the button, so pressing Enter works too."
+        },
+        {
+          "id": "text-not-html",
+          "kicker": "Security",
+          "title": "Show text as text",
+          "lang": "JavaScript",
+          "code": [
+            "const message = document.querySelector(\"#status\");",
+            "",
+            "message.textContent = \"<b>Jazz</b>\";",
+            "console.log(message.children.length); // 0",
+            "message.innerHTML = \"<b>Jazz</b>\";",
+            "console.log(message.children.length); // 1"
+          ],
+          "insight": "textContent shows exactly what was typed. innerHTML reads it as HTML and builds the elements.",
+          "warning": "Never put what somebody typed into innerHTML. They can type HTML that runs their own script in your page. That's cross-site scripting (XSS)."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "The page reloads and the message vanishes when you press Save. What's missing?",
+          "options": [
+            "event.preventDefault()",
+            "A return statement",
+            "await before querySelector"
+          ],
+          "answer": 0,
+          "hint": "What does a browser normally do with a form?",
+          "explanation": "A submitted form loads a new page unless you stop it."
+        },
+        {
+          "prompt": "A name box should show whatever was typed, safely. Which do you use?",
+          "options": [
+            "message.innerHTML = name",
+            "document.write(name)",
+            "message.textContent = name"
+          ],
+          "answer": 2,
+          "hint": "Which one never builds elements?",
+          "explanation": "textContent treats it all as text, so nothing typed can become part of the page."
+        },
+        {
+          "prompt": "What does data.get(\"paid\") give you when the number box says 20?",
+          "options": [
+            "The number 20",
+            "The string \"20\"",
+            "undefined"
+          ],
+          "answer": 1,
+          "hint": "Think back to what forms give you.",
+          "explanation": "Form values arrive as text, even from a number box. Number() converts it."
+        }
+      ]
+    }
+  ]
+}

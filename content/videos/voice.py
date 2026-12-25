@@ -161,7 +161,14 @@ def main() -> None:
         try:
             raw = out / f"{name}.mp3"
             voice = video["cast"][beat["who"]]["voice"]
-            raw.write_bytes(speak(provider, url, key, voice_map, spoken(beat), voice))
+            for wait in (2, 4, 8, 16, 0):
+                try:
+                    raw.write_bytes(speak(provider, url, key, voice_map, spoken(beat), voice))
+                    break
+                except RuntimeError as exc:  # the plan allows 3 requests at once, whoever is making them
+                    if "HTTP 429" not in str(exc) or not wait:
+                        raise
+                    time.sleep(wait)
             to_ogg(raw, out / f"{name}.ogg")
             raw.unlink()
             print(f"SPOKE {name} ({voice}): {spoken(beat)[:90]}", flush=True)
