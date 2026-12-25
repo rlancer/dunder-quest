@@ -1,16 +1,14 @@
-// What's on each channel of the site's guide (site/pages/home.ts, learn.ts):
-// the painting its screen shows, and what its programme is a parody of. The
+// Each topic's painting, and what its game is a parody of (home.ts, learn.ts). The
 // paintings are the games' and the video courses' own backgrounds, copied to
 // static/img/screens/ by site/build.ts (auth's and MCP's are there already, at a
 // size for the web: the originals are theirs in content/videos/). A new
-// topic without a screen, or a game without its capture and parody, fails the build.
+// topic without a painting, or a game without its capture and parody, fails the build.
 
 import { existsSync } from "node:fs";
 import { extname, join } from "node:path";
 import { TOPICS, type TopicKey } from "../../content/topics.ts";
 import { GAMES, RELEASED, type GameKey } from "../static/social/games.ts";
 import { topicVideos } from "../../content/videos/videos.ts";
-import { orderedTopics } from "../static/social/bar.ts";
 import { ROOT } from "../lib.ts";
 
 /** Each topic's painting, from the repo's root: a background with no text or menu in it, 16:9. */
@@ -61,7 +59,7 @@ export const IN_PLAY = {
 } satisfies Record<GameKey, string>;
 
 for (const key of Object.keys(TOPICS) as TopicKey[]) {
-  if (!SCREENS[key] || !existsSync(join(ROOT, SCREENS[key]))) throw new Error(`site/pages/screens.ts: no screen for "${key}"`);
+  if (!SCREENS[key] || !existsSync(join(ROOT, SCREENS[key]))) throw new Error(`site/pages/screens.ts: no painting for "${key}"`);
 }
 for (const game of RELEASED) {
   if (!IN_PLAY[game] || !PARODY_OF[game]) throw new Error(`site/pages/screens.ts: "${game}" needs its IN_PLAY and PARODY_OF`);
@@ -70,20 +68,17 @@ for (const game of RELEASED) {
 /** Where a topic's painting is served, under the site root at `prefix`. */
 export const screenUrl = (key: TopicKey, prefix: string): string => `${prefix}static/img/screens/${key}${extname(SCREENS[key])}`;
 
-/** A topic's channel number: its place in the guide, so a new game's topic takes the next one. */
-export const channel = (key: TopicKey): number => orderedTopics().indexOf(key) + 1;
-
 /** The game that teaches a topic, if there is one yet. */
 export const topicGame = (key: TopicKey): GameKey | undefined => RELEASED.find((game) => GAMES[game].topic === key);
 
-/** What's showing on a topic's channel: its game, or its video course. */
+/** What a topic has made: its game, or its video course. */
 export const programme = (key: TopicKey): string => {
   const game = topicGame(key);
   return game ? GAMES[game].name : topicVideos(key)[0]?.series ?? "Coming soon";
 };
 
-/** What a topic's channel has besides its programme, as the guide lists it: "Game, 6 stages", "13 lessons". */
-export function onChannel(key: TopicKey, has: { videos: number; lessons: number; play: boolean; quiz: boolean; shorts: number }): string[] {
+/** Everything a topic has, for its card: "Game, 6 stages", "13 lessons". */
+export function whatsOn(key: TopicKey, has: { videos: number; lessons: number; play: boolean; quiz: boolean; shorts: number }): string[] {
   const game = topicGame(key);
   const n = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
   return [

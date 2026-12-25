@@ -1,7 +1,8 @@
-// The site root, /: "What do you want to learn?" over a channel guide, a
-// channel per topic with its painting on the screen beside the list. Below it:
-// something to do for however long you've got, every game in play, what the
-// site is checked against, the Dunder Club, and the castle and gorge cameos.
+// The site root, /: "What do you want to learn?", as a speed-dating night. Every
+// topic has a profile card (dates.ts); turn it down, or match and get its game or
+// its course. Below that: the lonely hearts column, which is every topic with a
+// link to its page; something to do for however long you've got; every game in
+// play; what the site is checked against; the Dunder Club; and the cameos.
 
 import { gameIcon, gamePage } from "../static/social/bar.ts";
 import { clubJoinHtml } from "../static/social/club_button.ts";
@@ -9,9 +10,11 @@ import { GAMES, RELEASED, type GameKey, isNew } from "../static/social/games.ts"
 import { allTopicLessons } from "../../content/lessons/lessons.ts";
 import { playground } from "../../content/try/try.ts";
 import { allTopicVideos } from "../../content/videos/videos.ts";
+import { TOPICS } from "../../content/topics.ts";
 import { type Post } from "../../deploy/src/post.ts";
 import { CURB, FLATMATES, LIEUTENANT, PRINCE, QUEST, QUEST_PAGE, SITE_PAGE, SITE_URL, esc, page, resumePanel, topic } from "../lib.ts";
-import { guidePanelsHtml, guideRowsHtml, learnTopics } from "./learn.ts";
+import { dateCardsHtml, heartsHtml, learnTopics } from "./learn.ts";
+import { FIRST_DATE } from "./dates.ts";
 import { allQuizzes } from "./quiz.ts";
 import { IN_PLAY, PARODY_OF } from "./screens.ts";
 import { allShorts } from "./shorts.ts";
@@ -80,6 +83,10 @@ export function homeGames(): Record<GameKey, HomeGame> {
   })) as Record<GameKey, HomeGame>;
 }
 
+const WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty"];
+/** A count to open a sentence with: "Fifteen", or the figure past twenty. */
+const words = (n: number): string => WORDS[n] ?? String(n);
+
 /** The site root. */
 export function buildSplash(_posts: Post[], prefix = ""): string {
   const home = homeGames();
@@ -121,38 +128,50 @@ export function buildSplash(_posts: Post[], prefix = ""): string {
   }).replace(/</g, "\\u003c")}</script>`;
 
   const body = `
-<section class="guide" id="games" aria-labelledby="home-h" data-guide>
-  <div class="guide-head">
+<div class="band band-pink">
+<section class="date" id="games" aria-labelledby="home-h" data-dates>
+  <div class="date-copy">
     <h1 id="home-h">What do you want to learn?</h1>
-    <p>Pick a channel. Every one is free, runs in your browser and needs no sign&#8209;up. New to coding? Start with <a href="${prefix}learn/python/">Python</a>. Building for the web? Try <a href="${prefix}learn/javascript/">JavaScript</a> or <a href="${prefix}learn/css/">CSS</a>.</p>
-    <form class="home-search" action="${prefix}search/" method="get" role="search">
-      <label class="sr" for="home-q">Search a programming concept</label>
-      <input id="home-q" type="search" name="q" placeholder="LEFT JOIN, git revert…">
-      <button class="btn" type="submit">Search</button>
-    </form>
+    <p class="date-intro">${words(topics.length)} technologies are single and in your area. You have three minutes with each. Try not to mention the ex you learned at school.</p>
+    <p class="date-says" role="status" data-date-says>First up is ${esc(TOPICS[FIRST_DATE].word)}. Be nice. They’ve had their hair done.</p>
+    ${resumePanel("any", "btn btn-small")}
   </div>
-  ${resumePanel("any", "btn btn-small")}
-  <div class="guide-set">
-    <ol class="guide-list">${guideRowsHtml(prefix)}
-    </ol>
-    <div class="guide-screen">${guidePanelsHtml(prefix)}
-    </div>
+  <div class="date-table">${dateCardsHtml(prefix)}
   </div>
 </section>
+</div>
 
-<section class="section" aria-labelledby="slots-h">
-  <h2 id="slots-h">How long have you got?</h2>
-  <ul class="slots">
-    <li><a href="${prefix}shorts/"><span>One minute</span><b>Watch a Short</b><p>${shorts.length} of them. Each shows one trap, then the fix.</p></a></li>
-    <li><a href="${prefix}quiz/"><span>Three minutes</span><b>Take a quiz</b><p>Ten questions on any of ${quizzes.length} topics, with the reason for every answer.</p></a></li>
-    <li><a href="${prefix}daily/"><span>A few minutes a day</span><b>Review some AI code</b><p>Three questions on whether today’s AI code really works. Keep a streak going.</p></a></li>
-    <li><a href="${prefix}learn/"><span>As long as you like</span><b>Take a course</b><p>${writtenLessons} written lessons and ${publishedVideos} video episodes, and an editor to try the code in for ${playgrounds.length} topics.</p></a></li>
+<section class="section" aria-labelledby="hearts-h">
+  <div class="hearts-head">
+    <div>
+      <h2 id="hearts-h">The lonely hearts column</h2>
+      <p class="lede">For people who already know what they like. If this is your first time, ask for <a href="${prefix}learn/python/">Python</a>. Everybody’s mum likes Python.</p>
+    </div>
+    <form class="home-search" action="${prefix}search/" method="get" role="search">
+      <label for="home-q">Looking for somebody in particular?</label>
+      <span><input id="home-q" type="search" name="q" placeholder="LEFT JOIN, git revert…">
+      <button class="btn" type="submit">Search</button></span>
+    </form>
+  </div>
+  <ul class="hearts">${heartsHtml(prefix)}
   </ul>
 </section>
 
+<div class="band band-yellow">
+<section class="section" aria-labelledby="slots-h">
+  <h2 id="slots-h">Not ready to commit?</h2>
+  <ul class="slots">
+    <li><h3><a href="${prefix}shorts/">Just a coffee</a></h3><p>Watch a Short. It’s a minute or so, and there are ${shorts.length} of them. You can fake a phone call if it goes badly.</p></li>
+    <li><h3><a href="${prefix}quiz/">An awkward first date</a></h3><p>Take a quiz. It asks you ten questions about itself, then explains why you’re wrong. ${words(quizzes.length)} topics do this.</p></li>
+    <li><h3><a href="${prefix}daily/">Seeing each other every day</a></h3><p>Review some AI code. Three questions on whether it really works. It says it does. It always says it does.</p></li>
+    <li><h3><a href="${prefix}learn/">Moving in together</a></h3><p>Take a course. ${writtenLessons} written lessons, ${publishedVideos} video episodes, and an editor to try the code in for ${playgrounds.length} topics. You’ll need a bigger shelf.</p></li>
+  </ul>
+</section>
+</div>
+
 <section class="section" aria-labelledby="wall-h">
-  <h2 id="wall-h">${RELEASED.length} games where the code is the controls</h2>
-  <p class="lede">Each one is a parody of something you may have watched or played, and you get through it by writing real code. Finish one and there’s a certificate with your name on it.</p>
+  <h2 id="wall-h">${words(RELEASED.length)} of them have planned the whole evening</h2>
+  <p class="lede">Each one is a free game in your browser where the code is the controls, and a parody of something you may have watched or played. Finish it and there’s a certificate with your name on it, which is more than you get from most dates.</p>
   <ul class="wall-games">${wall}
   </ul>
   <p class="fine">Parodies, made with affection. None of them is affiliated with or endorsed by the makers of what it sends up.</p>
@@ -160,20 +179,23 @@ export function buildSplash(_posts: Post[], prefix = ""): string {
 
 ${cast.top ? `<div class="stage">${cast.top}</div>` : ""}
 
+<div class="band band-cherry">
 <section class="section checked" aria-labelledby="checked-h">
-  <h2 id="checked-h">Every answer has been run for real</h2>
+  <h2 id="checked-h">We’ve checked everyone’s story</h2>
   <p class="lede">The code we teach is run before you see it: Python in CPython, Rust in rustc, SQL in SQLite, and the rest in Node, git, bash, Docker and Chrome. If a lesson says a line prints 4, it printed 4. <a href="${prefix}about/">How we check it</a></p>
 </section>
+</div>
 
-<section class="section" aria-labelledby="club-end-h">
-  <div class="club-end">
-    <div>
-      <h2 id="club-end-h">Hear when there’s a new game</h2>
-      <p class="lede">The Dunder Club is an occasional email, sent when something new is ready to play. It’s the same news as <a href="${prefix}blog/">the blog</a>, and one click to leave.</p>
-    </div>
-    <div class="club-end-join">${clubJoinHtml(`${prefix}club/`, "home-end")}</div>
+<div class="band band-pink">
+<section class="section club-number" aria-labelledby="club-end-h">
+  <div>
+    <h2 id="club-end-h">Give us your number</h2>
+    <p class="lede">Your email, really. The Dunder Club writes when there’s something new to play, with the same news as <a href="${prefix}blog/">the blog</a>. One click to leave, and we promise not to text at 2 a.m.</p>
+    <p class="fine">Not an actual dating site. Please don’t bring flowers.</p>
   </div>
+  <div class="club-end-join">${clubJoinHtml(`${prefix}club/`, "home-end")}</div>
 </section>
+</div>
 ${cast.parade ? `<div class="stage stage-foot">${cast.parade}</div>` : ""}
 `;
   // Links to the old home's sections (in trailer descriptions, for one) now
@@ -183,6 +205,6 @@ ${cast.parade ? `<div class="stage stage-foot">${cast.parade}</div>` : ""}
     description: `What do you want to learn? Free pixel-art games, live playgrounds, quizzes and one-minute lessons teaching ${topicsInGames(RELEASED)}.`,
     path: "", ...SITE_PAGE, fullTitle: "Dunder Quest · Learn Python, JavaScript, SQL, Git, Rust, CSS & more",
     head: ld,
-    scripts: `${old}\n<script src="${prefix}static/guide.js" defer></script>\n<script src="${prefix}static/cameo.js" defer></script>\n<script src="${prefix}static/lesson-check.js" defer></script>`, social: true,
+    scripts: `${old}\n<script src="${prefix}static/dates.js" defer></script>\n<script src="${prefix}static/cameo.js" defer></script>\n<script src="${prefix}static/lesson-check.js" defer></script>`, social: true,
   });
 }

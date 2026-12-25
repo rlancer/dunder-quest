@@ -18,7 +18,8 @@ import { courseData, topicLessonUrl, topicLessonsListHtml } from "./lessons.ts";
 import { type TopicVideo, topicVideos } from "../../content/videos/videos.ts";
 import { playground } from "../../content/try/try.ts";
 import { playgroundSection } from "./try.ts";
-import { PARODY_OF, channel, onChannel, programme, screenUrl, topicGame } from "./screens.ts";
+import { DATES, FIRST_DATE, type Profile, portraitUrl } from "./dates.ts";
+import { PARODY_OF, programme, screenUrl, topicGame, whatsOn } from "./screens.ts";
 
 const joinTopicNames = (keys: TopicKey[]) => {
   const names = keys.map((key) => TOPICS[key].name);
@@ -54,7 +55,7 @@ function gather(key: TopicKey, posts: Post[]) {
 
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
-/** Broad track group for the zero-JS filter bar on `/` and `/learn/`. */
+/** Broad track group for the zero-JS filter bar on `/learn/`. */
 const TOPIC_GROUP: Partial<Record<TopicKey, "web" | "data" | "systems" | "ai">> = {
   javascript: "web",
   css: "web",
@@ -91,9 +92,9 @@ export function topicFilterHtml(name: string): string {
   return `<form class="topic-filter" aria-label="Filter topics">${labels}</form>`;
 }
 
-/** What a topic has on its channel, for the guide's lists. */
+/** What a topic has, for its card. */
 export function topicHas(key: TopicKey): string[] {
-  return onChannel(key, {
+  return whatsOn(key, {
     videos: topicVideos(key).length,
     lessons: topicLessons(key)?.lessons.length ?? 0,
     play: Boolean(playground(key)),
@@ -116,47 +117,50 @@ const progressBadge = (key: TopicKey): string => {
   return game ? `<span class="dq-card-prog" data-dq-card="${game}" hidden></span>` : "";
 };
 
-/** The home page's channel list: a row per topic, with its number, its logo and what's showing. */
-export function guideRowsHtml(prefix: string): string {
-  return learnTopics().map((key, i) => `
-    <li class="topic-card guide-row${i ? "" : " is-on"}" data-topic="${key}" data-channel="${key}">
-      <a class="topic-hub" href="${prefix}learn/${key}/">
-        <img class="guide-thumb" src="${screenUrl(key, prefix)}" alt="" width="480" height="270" loading="lazy">
-        <span class="guide-num" aria-hidden="true">${channel(key)}</span>
-        <img class="guide-logo" src="${topicIcon(key, prefix)}" alt="" width="24" height="24">
-        <b>${esc(TOPICS[key].word)}</b>
-        <span class="guide-show">${esc(programme(key))}</span>
-        ${progressBadge(key)}
-      </a>${resumeLink(key)}
-    </li>`).join("");
-}
-
-/** The screen beside the list: a panel per topic, one showing at a time (static/guide.ts). */
-export function guidePanelsHtml(prefix: string): string {
-  return learnTopics().map((key, i) => {
+/** The home page's speed dating: a profile card per topic, one showing at a time
+ * (static/dates.ts). Without a script the first one shows, and its button plays the game. */
+export function dateCardsHtml(prefix: string): string {
+  const topics = learnTopics();
+  return [FIRST_DATE, ...topics.filter((key) => key !== FIRST_DATE)].map((key, i) => {
+    const { wall, glow, bio, likes, flag, hello, tall }: Profile = DATES[key];
     const game = topicGame(key);
     const word = esc(TOPICS[key].word);
     const hub = `${prefix}learn/${key}/`;
-    const video = topicVideos(key)[0];
-    const main = game
-      ? `<a class="btn" href="${prefix}${GAMES[game].play.slice(1)}">Play ${esc(GAMES[game].name)}</a>`
-      : video ? `<a class="btn" href="${hub}#learn-video">Watch the course</a>` : "";
-    const blurb = game ? GAMES[game].home.hook : video ? esc(video.summary) : esc(TOPICS[key].tagline);
+    const video = topicVideos(key).length > 0;
+    const go = game ? `${prefix}${GAMES[game].play.slice(1)}` : video ? `${hub}#learn-video` : hub;
     return `
-    <div class="guide-panel" data-panel="${key}" data-topic="${key}"${i ? " hidden" : ""}>
-      <div class="guide-picture">
-        <img src="${screenUrl(key, prefix)}" alt="" width="960" height="540"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>
-        <span class="guide-osd" aria-hidden="true">${channel(key)} ${word}</span>
+    <article class="date-card" data-date="${key}" data-word="${word}" data-hello="${esc(hello)}" aria-labelledby="date-${key}"${i ? " hidden" : ""}>
+      <div class="date-photo" style="--wall:${wall};--glow:${glow}">
+        <img src="${portraitUrl(key, prefix)}" alt="" height="300"${tall ? ` style="height:${tall}px"` : ""}${i ? ' loading="lazy"' : ""}>
+        <span class="date-match" aria-hidden="true">It’s a match!</span>
       </div>
-      <div class="guide-info">
-        <h2>${esc(programme(key))}</h2>
-        <p class="guide-parody">Teaches ${esc(TOPICS[key].name)}${game ? `. A parody of ${esc(PARODY_OF[game])}` : ""}.</p>
-        <p>${blurb}</p>
-        <div class="guide-act">${main}<a class="btn btn-ghost" href="${hub}">Everything on ${word}</a></div>
-        <p class="guide-has">${topicHas(key).join(" · ")}</p>
+      <div class="date-bio">
+        <h2 id="date-${key}">${word}</h2>
+        <div class="date-before">
+          <p class="date-line">${bio}</p>
+          <dl><dt>Likes</dt><dd>${likes}</dd><dt>Red flag</dt><dd>${flag}</dd></dl>
+          <div class="date-act"><button class="btn btn-ghost" type="button" data-date-no hidden>Not my type</button><a class="btn" href="${go}" data-date-yes>Go on, then</a></div>
+        </div>
+        <div class="date-after" hidden>
+          <p class="date-line">${game ? `${esc(GAMES[game].name)}: a free game, by way of ${esc(PARODY_OF[game])}.` : video ? `${esc(programme(key))}: a free video course.` : `${esc(TOPICS[key].tagline)}.`}</p>
+          <p>${topicHas(key).join(" · ")}</p>
+          <a class="btn btn-dark" href="${go}" data-date-go>${game ? `Play ${esc(GAMES[game].name)}` : video ? "Watch the course" : `Learn ${word}`}</a>
+          <p class="date-out"><a href="${hub}">Everything about ${word}</a><button type="button" data-date-no>Sorry, I’ve seen someone else</button></p>
+        </div>
       </div>
-    </div>`;
+    </article>`;
   }).join("");
+}
+
+/** The lonely hearts column: every topic's advert, and the way to its page. */
+export function heartsHtml(prefix: string): string {
+  return learnTopics().map((key) => `
+    <li class="topic-card heart" data-topic="${key}">
+      <a class="topic-hub" href="${prefix}learn/${key}/">
+        <img class="topic-logo" src="${topicIcon(key, prefix)}" alt="" width="30" height="30">
+        <span><b>${esc(TOPICS[key].word)}</b> ${esc(DATES[key].ad)} ${progressBadge(key)}</span>
+      </a>${resumeLink(key)}
+    </li>`).join("");
 }
 
 /** /learn/'s cards: every topic with its picture. */
@@ -168,9 +172,8 @@ export function topicGridHtml(prefix: string): string {
       <a class="topic-hub" href="${prefix}learn/${key}/">
         <span class="topic-art">
           <img src="${screenUrl(key, prefix)}" alt="" width="480" height="270" loading="lazy">
-          <span class="guide-osd" aria-hidden="true">${channel(key)}</span>
         </span>
-        <span class="topic-name"><img src="${topicIcon(key, prefix)}" alt="" width="24" height="24"><b>${esc(TOPICS[key].word)}</b>${progressBadge(key)}</span>
+        <span class="topic-name"><img class="topic-logo" src="${topicIcon(key, prefix)}" alt="" width="24" height="24"><b>${esc(TOPICS[key].word)}</b>${progressBadge(key)}</span>
         <span class="topic-tag">${esc(TOPICS[key].tagline)}</span>
         <span class="topic-meta">${has.length ? has.join(" · ") : "Coming soon"}</span>
       </a>${resumeLink(key)}
@@ -191,7 +194,7 @@ export function buildLearnIndex(_posts: Post[], prefix: string): string {
   const body = `
 <section class="section page-head">
   <h1>What do you want to learn?</h1>
-  <p class="lede">Pick a subject to start with a free pixel-art game, step-by-step written lessons, a 3-minute quiz, and one-minute lessons. ${playCount} topics also have a live code editor, right in your browser.</p>
+  <p class="lede">They’re all here, and they’ve all scrubbed up. Pick a subject to start with a free pixel-art game, step-by-step written lessons, a 3-minute quiz, and one-minute lessons. ${playCount} topics also have a live code editor, right in your browser.</p>
   <div class="topic-filter-wrap">
     ${topicFilterHtml("learn-topic-filter")}
     <ul class="topic-grid">${topicGridHtml(prefix)}
@@ -225,8 +228,8 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
   const word = TOPICS[key].word;
 
   const leadVideo = all.videos[0] ?? null;
-  // The first way in gets the channel's screen; the rest are listed beside it.
-  const picture = `<span class="learn-picture"><img src="${screenUrl(key, prefix)}" alt="" width="960" height="540" fetchpriority="high"><span class="guide-osd" aria-hidden="true">${channel(key)} ${esc(word)}</span></span>`;
+  // The first way in gets the topic's painting; the rest are listed beside it.
+  const picture = `<span class="learn-picture"><img src="${screenUrl(key, prefix)}" alt="" width="960" height="540" fetchpriority="high"></span>`;
   const pathItems = [
     lead ? `<li class="learn-path learn-path-main">
       <span class="learn-path-kick">Start from scratch</span>
@@ -401,8 +404,16 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
   const body = `
 <section class="section page-head learn" data-topic="${key}" style="--accent:${accent}">
   <p class="learn-back"><a href="${prefix}learn/">All topics</a>${key === "sql" ? ` / <a href="${prefix}learn/databases/">Databases</a>` : ""}</p>
-  <h1 class="learn-head"><img src="${topicIcon(key, prefix)}" alt="" width="48" height="48">Learn ${esc(TOPICS[key].name)}</h1>
-  <p class="lede">${esc(TOPICS[key].tagline)}. Free in your browser, no sign-up.</p>
+  <div class="learn-top">
+    <div>
+      <h1 class="learn-head"><img class="topic-logo" src="${topicIcon(key, prefix)}" alt="" width="48" height="48">Learn ${esc(TOPICS[key].name)}</h1>
+      <p class="lede">${esc(TOPICS[key].tagline)}. Free in your browser, no sign-up.</p>
+    </div>
+    <div class="learn-hello">
+      <p>${DATES[key].hello}</p>
+      <span style="--wall:${DATES[key].wall};--glow:${DATES[key].glow}"><img src="${portraitUrl(key, prefix)}" alt="" height="96"></span>
+    </div>
+  </div>
   <ul class="learn-paths" style="--rows:${Math.max(1, pathItems.length - 1)}">${paths}</ul>
   ${jumpNav}
 </section>

@@ -19,9 +19,10 @@ export const PALETTE: [string, string, string][] = [
   ["LINE", "#4A4F86", "Panel borders"],
   ["MOSS", "#7BE08A", "A cleared stage, a right answer"],
   ["ZAP", "#FF7A7A", "A wrong answer, a hit"],
-  ["GUIDE", "#1A2396", "The site's background"],
-  ["CELL", "#2530AD", "The site's panels, a channel in the guide"],
-  ["SELECTED", "#FFDF3D", "On the site: what's selected, or what to press"],
+  ["PINK", "#FF8FC0", "The site's bar and its opening"],
+  ["CHERRY", "#B8002F", "The site's headings, links and footer"],
+  ["YELLOW", "#FFE14D", "On the site: what to press"],
+  ["WINE", "#4A0618", "The site's text, and the edge of its buttons"],
 ];
 // Every line the game is pitched with, where it ships, and where to change it.
 export const COPY: [string, string, string][] = [
@@ -377,8 +378,8 @@ key = <i class="st">"spam"</i></code></pre></figure>
   <ul class="specimens">
     <li><p class="sp-pixel">Six stages to the Grail</p><b>Pixelify Sans</b> <span>Headlines and the wordmark in the game and the trailer · <a href="${prefix}static/fonts/PixelifySans.ttf">TTF</a></span></li>
     <li><p class="sp-label">&gt;&gt;&gt; import adventure</p><b>VT323</b> <span>Code, prompts and labels · <a href="${prefix}static/fonts/VT323.ttf">TTF</a></span></li>
-    <li><p class="sp-body">Guide a squire across six stages to the Grail.</p><b>Atkinson Hyperlegible</b> <span>Body text on this site</span></li>
-    <li><p style="font: 2rem/1 var(--display)">What do you want to learn?</p><b>Jersey 15</b> <span>Headings and the wordmark on this site, from Google Fonts</span></li>
+    <li><p class="sp-body">Guide a squire across six stages to the Grail.</p><b>Atkinson Hyperlegible Next</b> <span>The wordmark and body text on this site</span></li>
+    <li><p style="font: 2rem/1 var(--display)">What do you want to learn?</p><b>Shrikhand</b> <span>Headings on this site, from Google Fonts</span></li>
   </ul>
   <p class="fine">All three are under the SIL Open Font License.</p>
 </section>`;
