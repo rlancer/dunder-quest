@@ -1,468 +1,1978 @@
 {
-  "episode": 4,
-  "series": "The Copper Road",
-  "title": "Python List Copies and Mutable Defaults — Why Your Bag Changed",
-  "summary": "Follow two names to one list, inspect a shallow copy and fix a function that remembers the last traveler’s gear.",
-  "level": "intermediate",
-  "thumbnail": "videos/python-shared-lists.png",
-  "thumbnailAlt": "Two packs glow with a magical connection as the Squire and Tom investigate.",
-  "thumb": [
-    "SHARED",
-    "LISTS",
-    "The copy trap"
+ "episode": 4,
+ "series": "Sir Render and the Holy Snail",
+ "title": "Python's Haunted List: Copies, Shallow Copies and Mutable Default Arguments",
+ "summary": "Why changing one list changes another, what is really asks, shallow and deep copies, and the famous bug where a default list remembers the last person who called your function.",
+ "level": "advanced",
+ "duration": "3 min 7 sec",
+ "durationIso": "PT3M7S",
+ "thumbnail": "videos/python-shared-lists.png",
+ "thumbnailAlt": "A medieval manuscript painting at night: a terrified knight with a ginger moustache recoils from a sack with a map and a cheese in it.",
+ "thumb": {
+  "back": "night",
+  "lines": [
+   [
+    "WHOSE MAP",
+    70,
+    350,
+    212,
+    "#f4d675"
+   ],
+   [
+    "IS THIS?",
+    70,
+    560,
+    212,
+    "#f4d675"
+   ],
+   [
+    "def pack(bag=[])",
+    78,
+    720,
+    108
+   ]
   ],
-  "url": "dunderquest.com/learn/python",
-  "fps": 30,
-  "tempo": 1.07,
-  "art": {
-    "start": "content/videos/python/python-shared-lists/art/start.jpg",
-    "middle": "content/videos/python/python-shared-lists/art/middle.jpg",
-    "finish": "content/videos/python/python-shared-lists/art/finish.jpg"
-  },
-  "music": {
-    "file": "games/dunder-quest/assets/audio/music_gorge.ogg",
-    "gain_db": -25
-  },
-  "sfxFiles": {
-    "coin": "games/dunder-quest/assets/audio/jump.wav",
-    "card": "games/who/assets/audio/card.wav",
-    "goal": "games/dunder-quest/assets/audio/goal.wav"
-  },
-  "sfxGain": {
-    "coin": -18,
-    "card": -19,
-    "goal": -17
-  },
-  "cast": {
-    "squire": {
-      "name": "The Squire",
-      "voice": "will"
-    },
-    "tom": {
-      "name": "Tom the Enchanter",
-      "voice": "callum"
-    }
-  },
-  "chapters": [
-    {
-      "at": "0:00",
-      "title": "Assignment and shared lists"
-    },
-    {
-      "at": "0:49",
-      "title": "Shallow copies and nested lists"
-    },
-    {
-      "at": "1:30",
-      "title": "Mutable default arguments"
-    },
-    {
-      "at": "1:53",
-      "title": "A fresh bag per call"
-    }
+  "chars": [
+   {
+    "who": "render",
+    "x": 1130,
+    "pose": "fear",
+    "flip": false,
+    "s": 1.04,
+    "y": 860
+   }
   ],
-  "youtube": {
-    "title": "Python List Copies and Mutable Defaults — Why Your Bag Changed",
-    "description": "Follow two names to one list, inspect a shallow copy and fix a function that remembers the last traveler’s gear.\n\nThe Copper Road • Python course, episode 4 of 5. Follow the Squire and Tom the Enchanter from the market to the castle. Every example runs in Python 3.14.\n\nChapters\n0:00 Assignment and shared lists\n0:49 Shallow copies and nested lists\n1:30 Mutable default arguments\n1:53 A fresh bag per call\n\nTry the code and take all 24 quick checks for free at https://dunderquest.com/learn/python/\n\nLike and subscribe for more Dunder Quest coding lessons! #Python #LearnPython",
-    "tags": [
-      "python",
-      "learn python",
-      "python tutorial",
-      "Dunder Quest",
-      "python list copy",
-      "shallow copy",
-      "mutable default arguments",
-      "python is",
-      "python None"
+  "props": [
+   {
+    "p": "sack",
+    "x": 1580,
+    "y": 850,
+    "args": [
+     [
+      "map",
+      "cheese"
+     ],
+     1.15
     ],
-    "playlists": [
-      "Dunder Quest",
-      "Lessons"
-    ],
-    "video": "F-DdwNeZNMg",
-    "published": "2026-12-13"
+    "front": true
+   }
+  ]
+ },
+ "url": "dunderquest.com/learn/python",
+ "fps": 24,
+ "tempo": 1.05,
+ "lipsync": true,
+ "deepTimes": true,
+ "art": {
+  "hall": "content/videos/python/art/hall.jpg",
+  "night": "content/videos/python/art/night.jpg",
+  "page": "content/videos/python/art/page.jpg",
+  "road": "content/videos/python/art/road.jpg"
+ },
+ "music": {
+  "file": "games/dunder-quest/assets/audio/music_cave.ogg",
+  "gain_db": -13,
+  "duck": true
+ },
+ "sfxFiles": {
+  "choir": "content/videos/python/sfx/choir.ogg",
+  "pop": "content/videos/python/sfx/pop.ogg",
+  "quill": "content/videos/python/sfx/quill.ogg",
+  "scroll": "content/videos/python/sfx/scroll.ogg",
+  "thud": "content/videos/python/sfx/thud.ogg",
+  "thunder": "content/videos/python/sfx/thunder.ogg",
+  "whoosh": "content/videos/python/sfx/whoosh.ogg"
+ },
+ "sfxGain": {
+  "choir": -9,
+  "pop": -14,
+  "quill": -20,
+  "scroll": -14,
+  "thud": -9,
+  "thunder": -9,
+  "whoosh": -15
+ },
+ "cast": {
+  "render": {
+   "name": "Sir Render",
+   "voice": "jcm0A25XPeyOWvAQUhFK"
   },
-  "snippets": {
-    "step1": {
-      "code": [
-        "kit = ['map']",
-        "spare = kit",
-        "spare.append('torch')",
-        "print(kit)",
-        "print(spare is kit)"
-      ],
-      "out": "['map', 'torch']\nTrue"
-    },
-    "step3": {
-      "code": [
-        "bags = [['map']]",
-        "spare = bags.copy()",
-        "print(spare is bags)",
-        "print(spare[0] is bags[0])"
-      ],
-      "out": "False\nTrue"
-    },
-    "step4": {
-      "code": [
-        "bags = [['map'], ['rope']]",
-        "spare = [bag.copy() for bag in bags]",
-        "spare[0].append('key')",
-        "print(bags[0])",
-        "print(spare[0])"
-      ],
-      "out": "['map']\n['map', 'key']"
-    },
-    "step5": {
-      "code": [
-        "def pack(item, bag=[]):",
-        "    bag.append(item)",
-        "    return bag",
-        "",
-        "pack('map')",
-        "print(pack('key'))"
-      ],
-      "out": "['map', 'key']"
-    },
-    "step6": {
-      "code": [
-        "def pack(item, bag=None):",
-        "    if bag is None:",
-        "        bag = []",
-        "    bag.append(item)",
-        "    return bag",
-        "",
-        "pack('map')",
-        "print(pack('key'))"
-      ],
-      "out": "['key']"
-    }
+  "tom": {
+   "name": "Tom the Enchanter",
+   "voice": "b1A9OAVD1Yu0SjoFdv4A"
   },
-  "beats": [
-    {
-      "who": "squire",
-      "text": "I packed a torch in my spare bag. It turned up in my main bag too. Either I've invented free torches or Python owes me an explanation.",
-      "chapter": "Assignment and shared lists",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "hero",
-          "heading": "The haunted backpack",
-          "detail": "Two travelers. One mysterious torch.",
-          "sfx": "coin"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Count the bags before you count the torches. How many lists did you actually make?",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "hero",
-          "heading": "The haunted backpack",
-          "detail": "Two travelers. One mysterious torch."
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "I made a list called kit. Then I wrote spare equals kit. Surely that makes a spare?",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Ask about identity",
-          "detail": "The is operator tests for the same object.",
-          "snippet": "step1",
-          "focus": 1,
-          "sfx": "card"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "That second line creates a new name for the very same list. Append changes the object itself. Look through either name and you'll see a map and a torch.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Ask about identity",
-          "detail": "The is operator tests for the same object.",
-          "snippet": "step1",
-          "focus": 2
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "The identity test says True. Two luggage tags tied to one handle.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Ask about identity",
-          "detail": "The is operator tests for the same object.",
-          "snippet": "step1",
-          "focus": 4
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Exactly. Try assigning a brand new empty list to spare. Now only that tag moves. The original bag keeps everything it had.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "diagram",
-          "heading": "Change the name or the bag?",
-          "detail": "Rebinding leaves the old list alone.",
-          "columns": [
-            [
-              "append",
-              "Same bag",
-              "Change its contents"
-            ],
-            [
-              "spare = []",
-              "New bag",
-              "Move one tag"
-            ]
-          ],
-          "sfx": "card"
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "So when the courier adds something, I need to know whether we shared the object he changed.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "diagram",
-          "heading": "Change the name or the bag?",
-          "detail": "Rebinding leaves the old list alone.",
-          "columns": [
-            [
-              "append",
-              "Same bag",
-              "Change its contents"
-            ],
-            [
-              "spare = []",
-              "New bag",
-              "Move one tag"
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "I fixed it with dot copy. Now I've got a big bag with a little pouch inside. Is the pouch mine too?",
-      "chapter": "Shallow copies and nested lists",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "split",
-          "heading": "Copy the outside",
-          "detail": "The outer lists are different.",
-          "snippet": "step3",
-          "focus": 1,
-          "sfx": "coin"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Test it twice. Compare the outer lists with is. False, as expected. Now compare the items at position zero. True. A shallow copy keeps references to the same inner objects.",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "split",
-          "heading": "Copy the outside",
-          "detail": "The outer lists are different.",
-          "snippet": "step3",
-          "focus": 3
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "So if I put a key inside that shared pouch, it shows up in both inventories again.",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "split",
-          "heading": "Copy the pouches too",
-          "detail": "Choose the depth you need.",
-          "snippet": "step4",
-          "focus": 1,
-          "sfx": "card"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Right. For this shape of data, make a new outer list and copy each inner list in a comprehension. Now adding a key changes just the spare pouch.",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "split",
-          "heading": "Copy the pouches too",
-          "detail": "Choose the depth you need.",
-          "snippet": "step4",
-          "focus": 2
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "A map in one, a map and key in the other. And if there were another bag inside the pouch, I'd need to think about that level too.",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "split",
-          "heading": "Copy the pouches too",
-          "detail": "Choose the depth you need.",
-          "snippet": "step4",
-          "focus": 4
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "I've opened a packing service. The first customer asks for a map. The second asks for a key and gets both. Where's the shared name this time?",
-      "chapter": "Mutable default arguments",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "The returning map",
-          "detail": "Python evaluates the default when def runs.",
-          "snippet": "step5",
-          "focus": 1,
-          "sfx": "coin"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Look at the empty brackets in the function definition. Python creates that list when the definition runs. Every call that leaves out the bag uses that same list.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "The returning map",
-          "detail": "Python evaluates the default when def runs.",
-          "snippet": "step5",
-          "focus": 3
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "Even though I ignored the first result, the list itself still remembers the map.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "The returning map",
-          "detail": "Python evaluates the default when def runs.",
-          "snippet": "step5",
-          "focus": 5
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Use None as a marker and create a new list inside the function when you see it. This time the second customer gets just the key.",
-      "chapter": "A fresh bag per call",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "Create the list inside",
-          "detail": "An empty list is a valid bag.",
-          "snippet": "step6",
-          "focus": 1,
-          "sfx": "coin"
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "Could I shorten that condition to if not bag?",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "Create the list inside",
-          "detail": "An empty list is a valid bag.",
-          "snippet": "step6",
-          "focus": 3
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "An empty list also counts as false. A customer might bring an empty bag and expect you to fill it. Testing specifically for None respects that choice.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "Create the list inside",
-          "detail": "An empty list is a valid bag.",
-          "snippet": "step6",
-          "focus": 6
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "My test is to bring an empty bag, call pack, then look inside my own bag. One key means it worked.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "outro",
-          "heading": "Test the empty bag",
-          "detail": "Identity • Copies • Defaults",
-          "sfx": "goal"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Try it at Dunder Quest. Like and subscribe for our final stop, the castle ledger.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "outro",
-          "heading": "Test the empty bag",
-          "detail": "Identity • Copies • Defaults"
-        }
-      ]
-    }
+  "colin": {
+   "name": "Colin the Python",
+   "voice": "WAixHs5LYSwPVDJxQgN7"
+  },
+  "errol": {
+   "name": "Brother Errol",
+   "voice": "cwo4ramDmreHdb4b1Jxz"
+  }
+ },
+ "chapters": [
+  {
+   "at": "0:00",
+   "title": "Two names, one list"
+  },
+  {
+   "at": "0:46",
+   "title": "Copies, and what's inside them"
+  },
+  {
+   "at": "1:23",
+   "title": "The haunted bag: default arguments"
+  },
+  {
+   "at": "2:06",
+   "title": "A new bag every time"
+  }
+ ],
+ "youtube": {
+  "title": "Python's Haunted List: Copies, Shallow Copies and Mutable Default Arguments",
+  "description": "Why changing one list changes another, what is really asks, shallow and deep copies, and the famous bug where a default list remembers the last person who called your function.\n\nSir Render and the Holy Snail • Python course, chapter 4 of 6. A parody of Monty Python and the Holy Grail, drawn as a medieval manuscript: Sir Render packs a bag to flee from the snail, and finds somebody else's things in it. Every example really runs, in Python 3.14. Not affiliated with or endorsed by the makers of Monty Python.\n\nChapters\n0:00 Two names, one list\n0:46 Copies, and what's inside them\n1:23 The haunted bag: default arguments\n2:06 A new bag every time\n\nTry the code, read all the lessons and take the quick checks for free at https://dunderquest.com/learn/python/\n\nLike and subscribe for more Dunder Quest coding lessons! #Python #LearnPython #Coding",
+  "tags": [
+   "python mutable default argument",
+   "python copy list",
+   "python shallow copy vs deep copy",
+   "python list changes when copied",
+   "python is vs ==",
+   "python None",
+   "python gotchas",
+   "python tutorial",
+   "advanced python",
+   "coding comedy",
+   "Dunder Quest"
   ],
-  "duration": "2 min 30 sec",
-  "durationIso": "PT2M30S"
+  "playlists": [
+   "Dunder Quest",
+   "Lessons"
+  ],
+  "video": "UrQ3_WwK9tk",
+  "published": "2026-12-25"
+ },
+ "snippets": {
+  "alias": {
+   "code": [
+    "bag = ['map']",
+    "spare = bag",
+    "spare.append('torch')",
+    "print(bag)"
+   ],
+   "out": "['map', 'torch']",
+   "doodle": "none"
+  },
+  "same": {
+   "code": [
+    "bag = ['map']",
+    "spare = bag",
+    "print(spare is bag)"
+   ],
+   "out": "True",
+   "doodle": "sack"
+  },
+  "copy": {
+   "code": [
+    "bag = ['map']",
+    "spare = bag.copy()",
+    "spare.append('torch')",
+    "print(bag)"
+   ],
+   "out": "['map']",
+   "doodle": "sack"
+  },
+  "shallow": {
+   "code": [
+    "trunk = [['map'], ['rope']]",
+    "spare = trunk.copy()",
+    "spare[0].append('cheese')",
+    "print(trunk[0])"
+   ],
+   "out": "['map', 'cheese']",
+   "doodle": "none"
+  },
+  "deep": {
+   "code": [
+    "trunk = [['map'], ['rope']]",
+    "spare = [pouch.copy() for pouch in trunk]",
+    "spare[0].append('cheese')",
+    "print(trunk[0])"
+   ],
+   "out": "['map']",
+   "doodle": "snail"
+  },
+  "haunted": {
+   "code": [
+    "def pack(item, bag=[]):",
+    "    bag.append(item)",
+    "    return bag",
+    "",
+    "print(pack('map'))",
+    "print(pack('cheese'))"
+   ],
+   "out": "['map']\n['map', 'cheese']"
+  },
+  "fresh": {
+   "code": [
+    "def pack(item, bag=None):",
+    "    if bag is None:",
+    "        bag = []",
+    "    bag.append(item)",
+    "    return bag",
+    "",
+    "print(pack('map'))",
+    "print(pack('cheese'))"
+   ],
+   "out": "['map']\n['cheese']"
+  }
+ },
+ "beats": [
+  {
+   "who": "errol",
+   "text": "Chapter the fourth. Sir Render ran for his life.",
+   "chapter": "Two names, one list",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "road",
+     "chars": [
+      {
+       "who": "render",
+       "x": -300,
+       "cues": [
+        {
+         "at": 0,
+         "pose": "trip",
+         "x": 2100,
+         "speed": 1.25
+        }
+       ]
+      }
+     ],
+     "slam": {
+      "at": 1.9,
+      "title": "The Haunted Bag",
+      "sub": "in which something is already in it",
+      "dur": 2.7,
+      "size": 138
+     },
+     "sounds": [
+      [
+       1.9,
+       "thunder"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "I am NOT running! I'm travelling. Briskly. With a bag, and a spare bag, in case the snail gets the first.",
+   "say": "[indignant] I am NOT running! I'm travelling. Briskly. With a bag, and a spare bag, in case the snail gets the first.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "road",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "angry",
+       "cues": [
+        {
+         "at": "travelling",
+         "pose": "hips"
+        },
+        {
+         "at": "spare",
+         "pose": "declare"
+        },
+        {
+         "at": "snail",
+         "pose": "gasp"
+        }
+       ]
+      },
+      {
+       "who": "tom",
+       "x": 1200,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "sack",
+       "x": 880,
+       "y": 806,
+       "args": [
+        [
+         "map"
+        ],
+        0.8
+       ],
+       "front": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 880,
+       "y": 440,
+       "z": 1.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Bag equals a list, with a map in. Spare equals bag. There! Two bags!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "road",
+     "snippet": "alias",
+     "heading": "Packing",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": 0,
+       "n": 1
+      },
+      {
+       "at": "Spare",
+       "n": 2
+      }
+     ],
+     "focus": [
+      {
+       "at": "Spare",
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "quill"
+      ],
+      [
+       "Spare",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "That's one bag.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "road",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "hips"
+      },
+      {
+       "who": "colin",
+       "x": 1240,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "sack",
+       "x": 880,
+       "y": 806,
+       "args": [
+        [
+         "map"
+        ],
+        0.8
+       ],
+       "front": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 880,
+       "y": 440,
+       "z": 1.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "But it's got two names!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "road",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "both"
+      },
+      {
+       "who": "colin",
+       "x": 1240,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "sack",
+       "x": 880,
+       "y": 806,
+       "args": [
+        [
+         "map"
+        ],
+        0.8
+       ],
+       "front": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 880,
+       "y": 440,
+       "z": 1.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "So have I. My mum calls me Precious. There's still only one of me.",
+   "say": "[deadpan] So have I. My mum calls me Precious. There's still only one of me.",
+   "hold": 0.7,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "road",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "think"
+      },
+      {
+       "who": "colin",
+       "x": 1240,
+       "pose": "idle",
+       "flip": true,
+       "cues": [
+        {
+         "at": "Precious",
+         "pose": "sly"
+        },
+        {
+         "at": "still",
+         "pose": "stern"
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "sack",
+       "x": 880,
+       "y": 806,
+       "args": [
+        [
+         "map"
+        ],
+        0.8
+       ],
+       "front": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "colin",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Equals never copies anything. It just ties another label on. Put a torch in spare...",
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "alias",
+     "heading": "spare = bag",
+     "marks": {
+      "spare": "ties",
+      "torch": "torch"
+     },
+     "sounds": [
+      [
+       "ties",
+       "whoosh"
+      ],
+      [
+       "torch",
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Map. Torch.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "road",
+     "snippet": "alias",
+     "heading": "Packing",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "gasp"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 4
+      }
+     ],
+     "out": 0,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 4
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "The torch is in BOTH of them!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "road",
+     "snippet": "alias",
+     "heading": "Packing",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "fear"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": -9
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "It's in the one of them.",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "road",
+     "snippet": "alias",
+     "heading": "Packing",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "think"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": -9,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "If you're not sure, ask him with is. Is this the very same bag?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "road",
+     "snippet": "same",
+     "heading": "The very same?",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 2
+      },
+      {
+       "at": "ask",
+       "n": 3
+      }
+     ],
+     "focus": [
+      {
+       "at": "very",
+       "lines": 3
+      }
+     ],
+     "sounds": [
+      [
+       "ask",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "True. It's him.",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "road",
+     "snippet": "same",
+     "heading": "The very same?",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "sad"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": 0,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 3
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "If you want a second bag, say so. Dot copy.",
+   "chapter": "Copies, and what's inside them",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "road",
+     "snippet": "copy",
+     "heading": "A real copy",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "think"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 1
+      },
+      {
+       "at": "Dot",
+       "n": 4
+      }
+     ],
+     "focus": [
+      {
+       "at": "Dot",
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       "Dot",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "At LAST! And I shall pack like a professional! A trunk, with little pouches inside, and a copy of the trunk, and a cheese!",
+   "say": "[delighted] At LAST! And I shall pack like a professional! A trunk, with little pouches inside, and a copy of the trunk, and a cheese!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "road",
+     "snippet": "shallow",
+     "heading": "Pouches in a trunk",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": "trunk",
+       "n": 1
+      },
+      {
+       "at": "copy",
+       "n": 2
+      },
+      {
+       "at": "cheese",
+       "n": 3
+      }
+     ],
+     "focus": [
+      {
+       "at": "cheese",
+       "lines": 3
+      }
+     ],
+     "sounds": [
+      [
+       "trunk",
+       "quill"
+      ],
+      [
+       "cheese",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "There's cheese in the first one.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "road",
+     "snippet": "shallow",
+     "heading": "Pouches in a trunk",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "gasp"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 4
+      }
+     ],
+     "out": 0.1,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 4
+      }
+     ],
+     "sounds": [
+      [
+       0.1,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "HOW is there cheese in the first one?",
+   "say": "[bewildered, shouting] HOW is there CHEESE in the first one?!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "road",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "angry"
+      },
+      {
+       "who": "tom",
+       "x": 1180,
+       "pose": "whisper",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.55
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Copy gives you a new trunk. But it doesn't make new pouches. Both trunks are holding the same ones.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "shallow",
+     "heading": "a shallow copy",
+     "marks": {
+      "copy": "new",
+      "same": "Both",
+      "cheese": "same"
+     },
+     "sounds": [
+      [
+       "new",
+       "whoosh"
+      ],
+      [
+       "same",
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "So copy every pouch as well. And if there are pouches in the pouches, import copy, and use deepcopy. It goes all the way down.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "road",
+     "snippet": "deep",
+     "heading": "Copy the pouches, too",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 1
+      },
+      {
+       "at": 0.2,
+       "n": 4
+      }
+     ],
+     "focus": [
+      {
+       "at": "every",
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       0.2,
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "How deep does the cheese go, Tom?",
+   "say": "[whispering, haunted] How deep does the cheese go, Tom?",
+   "hold": 0.6,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "road",
+     "chars": [
+      {
+       "who": "render",
+       "x": 640,
+       "pose": "think"
+      },
+      {
+       "who": "tom",
+       "x": 1180,
+       "pose": "slump",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "That night, they reached an inn, where a stranger would pack your bag for you.",
+   "say": "[spooky, hushed] That night, they reached an inn, where a stranger would pack your bag for you.",
+   "chapter": "The haunted bag: default arguments",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "night",
+     "chars": [
+      {
+       "who": "render",
+       "x": 420,
+       "from": "left",
+       "speed": 0.8
+      },
+      {
+       "who": "tom",
+       "x": 180,
+       "pose": "idle"
+      }
+     ],
+     "props": [
+      {
+       "p": "machine",
+       "x": 1240,
+       "y": 800,
+       "args": [
+        "pack"
+       ],
+       "s": 1.05
+      }
+     ],
+     "roundel": "right",
+     "dim": 0.28,
+     "sounds": [
+      [
+       0,
+       "thunder"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "You give it a thing to pack. If you don't bring a bag, it starts you off with an empty one.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "night",
+     "snippet": "haunted",
+     "heading": "pack(item, bag=[])",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": 0,
+       "n": 3
+      }
+     ],
+     "focus": [
+      {
+       "at": "bring",
+       "lines": 1
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "I'll go first. One map, please. Lovely. And now, a cheese.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "night",
+     "snippet": "haunted",
+     "heading": "pack(item, bag=[])",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 3
+      },
+      {
+       "at": "map",
+       "n": 5
+      },
+      {
+       "at": "cheese",
+       "n": 6
+      }
+     ],
+     "focus": [
+      {
+       "at": "map",
+       "lines": 5
+      },
+      {
+       "at": "cheese",
+       "lines": 6
+      }
+     ],
+     "sounds": [
+      [
+       "map",
+       "quill"
+      ],
+      [
+       "cheese",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Map. Then: map, cheese.",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "night",
+     "snippet": "haunted",
+     "heading": "pack(item, bag=[])",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "gasp"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": 0,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 5
+      },
+      {
+       "at": "Then",
+       "lines": 6
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "That's a new bag. I didn't put a map in it. WHOSE MAP IS THIS?",
+   "say": "[trembling] That's a new bag. I didn't put a map in it. [terrified, shouting] WHOSE MAP IS THIS?",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "night",
+     "chars": [
+      {
+       "who": "render",
+       "x": 700,
+       "pose": "gasp",
+       "cues": [
+        {
+         "at": "WHOSE",
+         "pose": "fear"
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "sack",
+       "x": 1010,
+       "y": 806,
+       "args": [
+        [
+         "map"
+        ],
+        0.8
+       ],
+       "front": true
+      }
+     ],
+     "dim": 0.28,
+     "cams": [
+      {
+       "at": 0,
+       "x": 850,
+       "y": 480,
+       "z": 1.4
+      },
+      {
+       "at": "WHOSE",
+       "on": "render",
+       "z": 2
+      }
+     ],
+     "shakes": [
+      {
+       "at": "WHOSE"
+      }
+     ],
+     "sounds": [
+      [
+       "WHOSE",
+       "thunder"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "It had belonged to the last man who stood in that very spot.",
+   "say": "[ominous, hushed] It had belonged to the last man... who stood in that very spot.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "night",
+     "chars": [
+      {
+       "who": "render",
+       "x": 700,
+       "pose": "fear"
+      }
+     ],
+     "props": [
+      {
+       "p": "sack",
+       "x": 1010,
+       "y": 806,
+       "args": [
+        [
+         "map"
+        ],
+        0.8
+       ],
+       "front": true
+      }
+     ],
+     "dim": 0.4,
+     "cams": [
+      {
+       "at": 0,
+       "x": 860,
+       "y": 460,
+       "z": 1.2
+      },
+      {
+       "at": 0.3,
+       "x": 900,
+       "y": 500,
+       "z": 1.5,
+       "slow": 3
+      }
+     ],
+     "roundel": "right"
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "That was you.",
+   "say": "[flatly] That was you.",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "night",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "fear"
+      },
+      {
+       "who": "colin",
+       "x": 1240,
+       "pose": "bored",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "sack",
+       "x": 880,
+       "y": 806,
+       "args": [
+        [
+         "map"
+        ],
+        0.8
+       ],
+       "front": true
+      }
+     ],
+     "dim": 0.28,
+     "cams": [
+      {
+       "at": 0,
+       "on": "colin",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "This bag is HAUNTED!",
+   "say": "[shrieking] This bag is HAUNTED!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "night",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "trip"
+      },
+      {
+       "who": "tom",
+       "x": 1180,
+       "pose": "angry",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "sack",
+       "x": 880,
+       "y": 806,
+       "args": [
+        [
+         "map"
+        ],
+        0.8
+       ],
+       "front": true
+      }
+     ],
+     "dim": 0.28,
+     "cams": [
+      {
+       "at": 0,
+       "x": 870,
+       "y": 440,
+       "z": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "It is NOT haunted! Those empty brackets are made ONCE, when Python first reads the def. Everyone who doesn't bring a bag is handed that same one.",
+   "say": "[exasperated] It is NOT haunted! Those empty brackets are made ONCE, when Python first reads the def. Everyone who doesn't bring a bag is handed that same one.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "haunted",
+     "heading": "made once, and shared by everyone",
+     "marks": {
+      "once": "ONCE",
+      "a": "Everyone",
+      "b": "bring",
+      "c": "same"
+     },
+     "sounds": [
+      [
+       "ONCE",
+       "thud"
+      ],
+      [
+       "Everyone",
+       "pop"
+      ],
+      [
+       "bring",
+       "pop"
+      ],
+      [
+       "same",
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "So say none instead. None means: no bag. Then make a new one inside the function. That line runs every time.",
+   "chapter": "A new bag every time",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "night",
+     "snippet": "fresh",
+     "heading": "bag=None",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": "say",
+       "n": 1
+      },
+      {
+       "at": "Then",
+       "n": 5
+      }
+     ],
+     "focus": [
+      {
+       "at": "None#2",
+       "lines": 1
+      },
+      {
+       "at": "inside",
+       "lines": [
+        2,
+        3
+       ]
+      }
+     ],
+     "sounds": [
+      [
+       "say",
+       "quill"
+      ],
+      [
+       "Then",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Map. And: cheese.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "night",
+     "snippet": "fresh",
+     "heading": "bag=None",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "gasp"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 8
+      }
+     ],
+     "out": 0,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 7
+      },
+      {
+       "at": "cheese",
+       "lines": 8
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Only cheese. The spirits are at rest.",
+   "say": "[relieved, solemn] Only cheese. The spirits are at rest.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "night",
+     "chars": [
+      {
+       "who": "render",
+       "x": 700,
+       "pose": "sad",
+       "face": {
+        "eye": "shut"
+       }
+      }
+     ],
+     "props": [
+      {
+       "p": "item",
+       "x": 960,
+       "y": 640,
+       "args": [
+        "cheese",
+        1.6
+       ],
+       "front": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 850,
+       "y": 480,
+       "z": 1.5
+      }
+     ],
+     "sounds": [
+      [
+       0.3,
+       "choir"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Couldn't I write, if not bag?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "night",
+     "snippet": "fresh",
+     "heading": "bag=None",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "think"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 8
+      }
+     ],
+     "focus": [
+      {
+       "at": 0,
+       "lines": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "An empty bag counts as false too. Bring your own empty bag, and he'd ignore it, and pack a different one. So ask exactly: is it none?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "night",
+     "snippet": "fresh",
+     "heading": "bag=None",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "hips"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 8
+      }
+     ],
+     "focus": [
+      {
+       "at": "exactly",
+       "lines": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "So Sir Render ran...",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "road",
+     "chars": [
+      {
+       "who": "render",
+       "x": -300,
+       "cues": [
+        {
+         "at": 0,
+         "pose": "trip",
+         "x": 1200,
+         "speed": 1.6
+        }
+       ]
+      }
+     ],
+     "props": []
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "TRAVELLED!",
+   "say": "[indignant, shouting] TRAVELLED!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "road",
+     "chars": [
+      {
+       "who": "render",
+       "x": 800,
+       "pose": "angry"
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "Travelled, for a day and a night, until he was quite sure he was alone.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hall",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "sad",
+       "face": {
+        "eye": "half"
+       }
+      }
+     ],
+     "props": [
+      {
+       "p": "sack",
+       "x": 960,
+       "y": 806,
+       "args": [
+        [
+         "map"
+        ],
+        0.8
+       ],
+       "front": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 860,
+       "y": 460,
+       "z": 1.2
+      }
+     ],
+     "roundel": "right"
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Safe at last. Now, let's have that cheese...",
+   "say": "[sighing happily] Safe at last. Now... let's have that cheese...",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hall",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "hips",
+       "cues": [
+        {
+         "at": "Now",
+         "pose": "read"
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "sack",
+       "x": 960,
+       "y": 806,
+       "args": [
+        [
+         "map"
+        ],
+        0.8
+       ],
+       "front": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 820,
+       "y": 480,
+       "z": 1.35
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "WHOSE SNAIL IS THIS?",
+   "say": "[screaming in terror] WHOSE SNAIL IS THIS?!",
+   "hold": 1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hall",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "fear"
+      },
+      {
+       "who": "snail",
+       "x": 1010,
+       "y": 660,
+       "s": 0.8,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "sack",
+       "x": 1010,
+       "y": 806,
+       "args": [
+        [],
+        0.95
+       ],
+       "front": true,
+       "pop": false
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 850,
+       "y": 440,
+       "z": 1.2
+      },
+      {
+       "at": "SNAIL",
+       "x": 840,
+       "y": 470,
+       "z": 1.4
+      }
+     ],
+     "shakes": [
+      {
+       "at": "SNAIL"
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "choir"
+      ],
+      [
+       "SNAIL",
+       "thunder"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Unpack it all, for free, at dunderquest dot com slash learn slash python.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "outro",
+     "back": "hall",
+     "chars": [
+      {
+       "who": "tom",
+       "x": 240,
+       "pose": "explain"
+      },
+      {
+       "who": "snail",
+       "x": 1440,
+       "flip": true,
+       "s": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "Next time: the duel.",
+   "say": "[gravely] Next time... the duel.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "outro",
+     "back": "hall",
+     "chars": [
+      {
+       "who": "tom",
+       "x": 240,
+       "pose": "idle"
+      },
+      {
+       "who": "snail",
+       "x": 1440,
+       "flip": true,
+       "s": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Like and subscribe. It's one list. Everybody's on it.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "outro",
+     "back": "hall",
+     "chars": [
+      {
+       "who": "tom",
+       "x": 240,
+       "pose": "idle"
+      },
+      {
+       "who": "colin",
+       "x": 1500,
+       "flip": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

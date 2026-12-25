@@ -1,0 +1,1193 @@
+{
+  "episode": 4,
+  "series": "Peep Scope",
+  "title": "JavaScript Async Explained: Event Loop, Promises, async/await & Promise.all",
+  "summary": "Why setTimeout with 0 still waits, what freezes a page, why promises run before timers, and how to use async and await, catch a rejection, and wait for several things at once.",
+  "level": "advanced",
+  "duration": "3 min",
+  "durationIso": "PT2M36S",
+  "thumbnail": "videos/javascript-in-a-minute.png",
+  "thumbnailAlt": "Pixel art seen through Clive's eyes: Jazz, a shaggy blond would-be rock star, proudly holds up a stack of paper plates between two towering heaps of dirty dishes.",
+  "thumb": [
+    "0 MS IS",
+    "NOT NOW",
+    "async · await · A parody of Peep Show"
+  ],
+  "thumbThought": "“He said, in a minute. That was Tuesday.”",
+  "thumbArt": "pov_sink",
+  "thumbFloor": 288,
+  "thumbCast": [
+    [
+      "jazz_plates",
+      405
+    ]
+  ],
+  "url": "dunderquest.com/learn/javascript",
+  "fps": 30,
+  "tempo": 1.07,
+  "lipsync": true,
+  "rig": {
+    "clive_fold": {
+      "w": 42,
+      "h": 187,
+      "left": -19,
+      "bodies": 2,
+      "head": true,
+      "pov": false
+    },
+    "jazz_slouch": {
+      "w": 65,
+      "h": 166,
+      "left": -33,
+      "bodies": 2,
+      "head": true,
+      "pov": false
+    },
+    "jazz_shrug": {
+      "w": 99,
+      "h": 163,
+      "left": -49,
+      "bodies": 2,
+      "head": true,
+      "pov": false
+    },
+    "jazz_shifty": {
+      "w": 74,
+      "h": 165,
+      "left": -37,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "clive_wait": {
+      "w": 63,
+      "h": 159,
+      "left": -33,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "clive_queue": {
+      "w": 66,
+      "h": 188,
+      "left": -32,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "clive_apron": {
+      "w": 68,
+      "h": 188,
+      "left": -23,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "clive_moved": {
+      "w": 41,
+      "h": 188,
+      "left": -18,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "jazz_dryer": {
+      "w": 88,
+      "h": 166,
+      "left": -50,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "jazz_gloves": {
+      "w": 84,
+      "h": 166,
+      "left": -44,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "jazz_paper": {
+      "w": 85,
+      "h": 165,
+      "left": -37,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "jazz_plates": {
+      "w": 159,
+      "h": 212,
+      "left": -80,
+      "bodies": 1,
+      "head": false,
+      "pov": true
+    },
+    "jazz_promise": {
+      "w": 157,
+      "h": 214,
+      "left": -78,
+      "bodies": 1,
+      "head": false,
+      "pov": true
+    },
+    "jazz_asleep": {
+      "w": 160,
+      "h": 189,
+      "left": -80,
+      "bodies": 1,
+      "head": false,
+      "pov": true
+    },
+    "clive_weary": {
+      "w": 127,
+      "h": 226,
+      "left": -64,
+      "bodies": 1,
+      "head": false,
+      "pov": true
+    },
+    "clive_suspect": {
+      "w": 128,
+      "h": 226,
+      "left": -64,
+      "bodies": 1,
+      "head": false,
+      "pov": true
+    },
+    "jazz_vacant": {
+      "w": 157,
+      "h": 213,
+      "left": -78,
+      "bodies": 1,
+      "head": false,
+      "pov": true
+    }
+  },
+  "art": {
+    "bathroom": "content/videos/javascript/javascript-in-a-minute/art/bathroom.png",
+    "hall": "content/videos/javascript/javascript-spare-key/art/hall.png",
+    "pov_sink": "content/videos/javascript/javascript-in-a-minute/art/pov_sink.png",
+    "sink": "content/videos/javascript/javascript-in-a-minute/art/sink.png",
+    "hands_clive_phone": "content/videos/javascript/art/hands_clive_phone.png",
+    "act/clive_apron_b0": "content/videos/javascript/art/act/clive_apron_b0.png",
+    "act/clive_apron_m0e0": "content/videos/javascript/art/act/clive_apron_m0e0.png",
+    "act/clive_apron_m0e1": "content/videos/javascript/art/act/clive_apron_m0e1.png",
+    "act/clive_apron_m1e0": "content/videos/javascript/art/act/clive_apron_m1e0.png",
+    "act/clive_apron_m1e1": "content/videos/javascript/art/act/clive_apron_m1e1.png",
+    "act/clive_apron_m2e0": "content/videos/javascript/art/act/clive_apron_m2e0.png",
+    "act/clive_apron_m2e1": "content/videos/javascript/art/act/clive_apron_m2e1.png",
+    "act/clive_fold_b0": "content/videos/javascript/art/act/clive_fold_b0.png",
+    "act/clive_fold_b1": "content/videos/javascript/art/act/clive_fold_b1.png",
+    "act/clive_fold_m0e0": "content/videos/javascript/art/act/clive_fold_m0e0.png",
+    "act/clive_fold_m0e1": "content/videos/javascript/art/act/clive_fold_m0e1.png",
+    "act/clive_fold_m1e0": "content/videos/javascript/art/act/clive_fold_m1e0.png",
+    "act/clive_fold_m1e1": "content/videos/javascript/art/act/clive_fold_m1e1.png",
+    "act/clive_fold_m2e0": "content/videos/javascript/art/act/clive_fold_m2e0.png",
+    "act/clive_fold_m2e1": "content/videos/javascript/art/act/clive_fold_m2e1.png",
+    "act/clive_moved_b0": "content/videos/javascript/art/act/clive_moved_b0.png",
+    "act/clive_moved_m0e0": "content/videos/javascript/art/act/clive_moved_m0e0.png",
+    "act/clive_moved_m0e1": "content/videos/javascript/art/act/clive_moved_m0e1.png",
+    "act/clive_moved_m1e0": "content/videos/javascript/art/act/clive_moved_m1e0.png",
+    "act/clive_moved_m1e1": "content/videos/javascript/art/act/clive_moved_m1e1.png",
+    "act/clive_moved_m2e0": "content/videos/javascript/art/act/clive_moved_m2e0.png",
+    "act/clive_moved_m2e1": "content/videos/javascript/art/act/clive_moved_m2e1.png",
+    "act/clive_queue_b0": "content/videos/javascript/art/act/clive_queue_b0.png",
+    "act/clive_queue_m0e0": "content/videos/javascript/art/act/clive_queue_m0e0.png",
+    "act/clive_queue_m0e1": "content/videos/javascript/art/act/clive_queue_m0e1.png",
+    "act/clive_queue_m1e0": "content/videos/javascript/art/act/clive_queue_m1e0.png",
+    "act/clive_queue_m1e1": "content/videos/javascript/art/act/clive_queue_m1e1.png",
+    "act/clive_queue_m2e0": "content/videos/javascript/art/act/clive_queue_m2e0.png",
+    "act/clive_queue_m2e1": "content/videos/javascript/art/act/clive_queue_m2e1.png",
+    "act/clive_suspect_b0": "content/videos/javascript/art/act/clive_suspect_b0.png",
+    "act/clive_suspect_m0e0": "content/videos/javascript/art/act/clive_suspect_m0e0.png",
+    "act/clive_suspect_m0e1": "content/videos/javascript/art/act/clive_suspect_m0e1.png",
+    "act/clive_suspect_m1e0": "content/videos/javascript/art/act/clive_suspect_m1e0.png",
+    "act/clive_suspect_m1e1": "content/videos/javascript/art/act/clive_suspect_m1e1.png",
+    "act/clive_suspect_m2e0": "content/videos/javascript/art/act/clive_suspect_m2e0.png",
+    "act/clive_suspect_m2e1": "content/videos/javascript/art/act/clive_suspect_m2e1.png",
+    "act/clive_wait_b0": "content/videos/javascript/art/act/clive_wait_b0.png",
+    "act/clive_wait_m0e0": "content/videos/javascript/art/act/clive_wait_m0e0.png",
+    "act/clive_wait_m0e1": "content/videos/javascript/art/act/clive_wait_m0e1.png",
+    "act/clive_wait_m1e0": "content/videos/javascript/art/act/clive_wait_m1e0.png",
+    "act/clive_wait_m1e1": "content/videos/javascript/art/act/clive_wait_m1e1.png",
+    "act/clive_wait_m2e0": "content/videos/javascript/art/act/clive_wait_m2e0.png",
+    "act/clive_wait_m2e1": "content/videos/javascript/art/act/clive_wait_m2e1.png",
+    "act/clive_weary_b0": "content/videos/javascript/art/act/clive_weary_b0.png",
+    "act/clive_weary_m0e0": "content/videos/javascript/art/act/clive_weary_m0e0.png",
+    "act/clive_weary_m0e1": "content/videos/javascript/art/act/clive_weary_m0e1.png",
+    "act/clive_weary_m1e0": "content/videos/javascript/art/act/clive_weary_m1e0.png",
+    "act/clive_weary_m1e1": "content/videos/javascript/art/act/clive_weary_m1e1.png",
+    "act/clive_weary_m2e0": "content/videos/javascript/art/act/clive_weary_m2e0.png",
+    "act/clive_weary_m2e1": "content/videos/javascript/art/act/clive_weary_m2e1.png",
+    "act/jazz_asleep_b0": "content/videos/javascript/art/act/jazz_asleep_b0.png",
+    "act/jazz_asleep_m0e0": "content/videos/javascript/art/act/jazz_asleep_m0e0.png",
+    "act/jazz_asleep_m0e1": "content/videos/javascript/art/act/jazz_asleep_m0e1.png",
+    "act/jazz_asleep_m1e0": "content/videos/javascript/art/act/jazz_asleep_m1e0.png",
+    "act/jazz_asleep_m1e1": "content/videos/javascript/art/act/jazz_asleep_m1e1.png",
+    "act/jazz_asleep_m2e0": "content/videos/javascript/art/act/jazz_asleep_m2e0.png",
+    "act/jazz_asleep_m2e1": "content/videos/javascript/art/act/jazz_asleep_m2e1.png",
+    "act/jazz_dryer_b0": "content/videos/javascript/art/act/jazz_dryer_b0.png",
+    "act/jazz_dryer_m0e0": "content/videos/javascript/art/act/jazz_dryer_m0e0.png",
+    "act/jazz_dryer_m0e1": "content/videos/javascript/art/act/jazz_dryer_m0e1.png",
+    "act/jazz_dryer_m1e0": "content/videos/javascript/art/act/jazz_dryer_m1e0.png",
+    "act/jazz_dryer_m1e1": "content/videos/javascript/art/act/jazz_dryer_m1e1.png",
+    "act/jazz_dryer_m2e0": "content/videos/javascript/art/act/jazz_dryer_m2e0.png",
+    "act/jazz_dryer_m2e1": "content/videos/javascript/art/act/jazz_dryer_m2e1.png",
+    "act/jazz_gloves_b0": "content/videos/javascript/art/act/jazz_gloves_b0.png",
+    "act/jazz_gloves_m0e0": "content/videos/javascript/art/act/jazz_gloves_m0e0.png",
+    "act/jazz_gloves_m0e1": "content/videos/javascript/art/act/jazz_gloves_m0e1.png",
+    "act/jazz_gloves_m1e0": "content/videos/javascript/art/act/jazz_gloves_m1e0.png",
+    "act/jazz_gloves_m1e1": "content/videos/javascript/art/act/jazz_gloves_m1e1.png",
+    "act/jazz_gloves_m2e0": "content/videos/javascript/art/act/jazz_gloves_m2e0.png",
+    "act/jazz_gloves_m2e1": "content/videos/javascript/art/act/jazz_gloves_m2e1.png",
+    "act/jazz_paper_b0": "content/videos/javascript/art/act/jazz_paper_b0.png",
+    "act/jazz_paper_m0e0": "content/videos/javascript/art/act/jazz_paper_m0e0.png",
+    "act/jazz_paper_m0e1": "content/videos/javascript/art/act/jazz_paper_m0e1.png",
+    "act/jazz_paper_m1e0": "content/videos/javascript/art/act/jazz_paper_m1e0.png",
+    "act/jazz_paper_m1e1": "content/videos/javascript/art/act/jazz_paper_m1e1.png",
+    "act/jazz_paper_m2e0": "content/videos/javascript/art/act/jazz_paper_m2e0.png",
+    "act/jazz_paper_m2e1": "content/videos/javascript/art/act/jazz_paper_m2e1.png",
+    "act/jazz_plates_b0": "content/videos/javascript/art/act/jazz_plates_b0.png",
+    "act/jazz_plates_m0e0": "content/videos/javascript/art/act/jazz_plates_m0e0.png",
+    "act/jazz_plates_m0e1": "content/videos/javascript/art/act/jazz_plates_m0e1.png",
+    "act/jazz_plates_m1e0": "content/videos/javascript/art/act/jazz_plates_m1e0.png",
+    "act/jazz_plates_m1e1": "content/videos/javascript/art/act/jazz_plates_m1e1.png",
+    "act/jazz_plates_m2e0": "content/videos/javascript/art/act/jazz_plates_m2e0.png",
+    "act/jazz_plates_m2e1": "content/videos/javascript/art/act/jazz_plates_m2e1.png",
+    "act/jazz_promise_b0": "content/videos/javascript/art/act/jazz_promise_b0.png",
+    "act/jazz_promise_m0e0": "content/videos/javascript/art/act/jazz_promise_m0e0.png",
+    "act/jazz_promise_m0e1": "content/videos/javascript/art/act/jazz_promise_m0e1.png",
+    "act/jazz_promise_m1e0": "content/videos/javascript/art/act/jazz_promise_m1e0.png",
+    "act/jazz_promise_m1e1": "content/videos/javascript/art/act/jazz_promise_m1e1.png",
+    "act/jazz_promise_m2e0": "content/videos/javascript/art/act/jazz_promise_m2e0.png",
+    "act/jazz_promise_m2e1": "content/videos/javascript/art/act/jazz_promise_m2e1.png",
+    "act/jazz_shifty_b0": "content/videos/javascript/art/act/jazz_shifty_b0.png",
+    "act/jazz_shifty_m0e0": "content/videos/javascript/art/act/jazz_shifty_m0e0.png",
+    "act/jazz_shifty_m0e1": "content/videos/javascript/art/act/jazz_shifty_m0e1.png",
+    "act/jazz_shifty_m1e0": "content/videos/javascript/art/act/jazz_shifty_m1e0.png",
+    "act/jazz_shifty_m1e1": "content/videos/javascript/art/act/jazz_shifty_m1e1.png",
+    "act/jazz_shifty_m2e0": "content/videos/javascript/art/act/jazz_shifty_m2e0.png",
+    "act/jazz_shifty_m2e1": "content/videos/javascript/art/act/jazz_shifty_m2e1.png",
+    "act/jazz_shrug_b0": "content/videos/javascript/art/act/jazz_shrug_b0.png",
+    "act/jazz_shrug_b1": "content/videos/javascript/art/act/jazz_shrug_b1.png",
+    "act/jazz_shrug_m0e0": "content/videos/javascript/art/act/jazz_shrug_m0e0.png",
+    "act/jazz_shrug_m0e1": "content/videos/javascript/art/act/jazz_shrug_m0e1.png",
+    "act/jazz_shrug_m1e0": "content/videos/javascript/art/act/jazz_shrug_m1e0.png",
+    "act/jazz_shrug_m1e1": "content/videos/javascript/art/act/jazz_shrug_m1e1.png",
+    "act/jazz_shrug_m2e0": "content/videos/javascript/art/act/jazz_shrug_m2e0.png",
+    "act/jazz_shrug_m2e1": "content/videos/javascript/art/act/jazz_shrug_m2e1.png",
+    "act/jazz_slouch_b0": "content/videos/javascript/art/act/jazz_slouch_b0.png",
+    "act/jazz_slouch_b1": "content/videos/javascript/art/act/jazz_slouch_b1.png",
+    "act/jazz_slouch_m0e0": "content/videos/javascript/art/act/jazz_slouch_m0e0.png",
+    "act/jazz_slouch_m0e1": "content/videos/javascript/art/act/jazz_slouch_m0e1.png",
+    "act/jazz_slouch_m1e0": "content/videos/javascript/art/act/jazz_slouch_m1e0.png",
+    "act/jazz_slouch_m1e1": "content/videos/javascript/art/act/jazz_slouch_m1e1.png",
+    "act/jazz_slouch_m2e0": "content/videos/javascript/art/act/jazz_slouch_m2e0.png",
+    "act/jazz_slouch_m2e1": "content/videos/javascript/art/act/jazz_slouch_m2e1.png",
+    "act/jazz_vacant_b0": "content/videos/javascript/art/act/jazz_vacant_b0.png",
+    "act/jazz_vacant_m0e0": "content/videos/javascript/art/act/jazz_vacant_m0e0.png",
+    "act/jazz_vacant_m0e1": "content/videos/javascript/art/act/jazz_vacant_m0e1.png",
+    "act/jazz_vacant_m1e0": "content/videos/javascript/art/act/jazz_vacant_m1e0.png",
+    "act/jazz_vacant_m1e1": "content/videos/javascript/art/act/jazz_vacant_m1e1.png",
+    "act/jazz_vacant_m2e0": "content/videos/javascript/art/act/jazz_vacant_m2e0.png",
+    "act/jazz_vacant_m2e1": "content/videos/javascript/art/act/jazz_vacant_m2e1.png"
+  },
+  "music": {
+    "file": "content/videos/javascript/music_flat.ogg",
+    "gain_db": -10,
+    "duck": true
+  },
+  "sfxFiles": {
+    "sting": "content/videos/javascript/sfx/sting.ogg",
+    "blink": "content/videos/javascript/sfx/blink.ogg",
+    "slap": "content/videos/javascript/sfx/slap.ogg",
+    "till": "content/videos/javascript/sfx/till.ogg",
+    "crunch": "content/videos/javascript/sfx/crunch.ogg",
+    "type": "content/videos/javascript/sfx/type.ogg",
+    "twang": "content/videos/javascript/sfx/twang.ogg",
+    "whoosh": "content/videos/javascript/sfx/whoosh.ogg"
+  },
+  "sfxGain": {
+    "sting": -12,
+    "blink": -15,
+    "slap": -11,
+    "till": -13,
+    "crunch": -14,
+    "type": -19,
+    "twang": -14,
+    "whoosh": -18
+  },
+  "cast": {
+    "clive": {
+      "name": "Clive",
+      "voice": "daniel"
+    },
+    "jazz": {
+      "name": "Jazz",
+      "voice": "callum"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "setTimeout and the event loop"
+    },
+    {
+      "at": "0:34",
+      "title": "Blocking, and what runs first"
+    },
+    {
+      "at": "1:06",
+      "title": "Promises, async and await"
+    },
+    {
+      "at": "1:39",
+      "title": "Promise.all and allSettled"
+    }
+  ],
+  "youtube": {
+    "title": "JavaScript Async Explained: Event Loop, Promises, async/await & Promise.all",
+    "description": "Why setTimeout with 0 still waits, what freezes a page, why promises run before timers, and how to use async and await, catch a rejection, and wait for several things at once.\n\nPeep Scope • JavaScript course, episode 4 of 5. A parody of Peep Show, in which two flatmates in a small Croydon flat learn JavaScript and you hear everything they think. Jazz promises to do the washing-up in a minute, and Clive awaits. Every snippet on screen comes from our lessons, and its output is checked in Node.js and Chrome. Not affiliated with or endorsed by the makers of Peep Show.\n\nChapters\n0:00 setTimeout and the event loop\n0:34 Blocking, and what runs first\n1:06 Promises, async and await\n1:39 Promise.all and allSettled\n\nRead the lessons, run the code and take the quick checks for free at https://dunderquest.com/learn/javascript/\n\nLike and subscribe for more Dunder Quest coding lessons! #JavaScript #AsyncAwait #WebDevelopment",
+    "tags": [
+      "javascript async await",
+      "javascript promises",
+      "javascript event loop",
+      "settimeout 0",
+      "promise.all",
+      "promise.allsettled",
+      "microtasks",
+      "async javascript tutorial",
+      "javascript try catch",
+      "javascript tutorial",
+      "learn javascript",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "JavaScript",
+      "Lessons"
+    ],
+    "video": "6PBVXlH4IzA",
+    "published": "2026-12-25"
+  },
+  "snippets": {
+    "later": {
+      "card": "later",
+      "lang": "JavaScript",
+      "title": "Later means after this",
+      "code": [
+        "console.log(\"Clive asks\");",
+        "setTimeout(() => console.log(\"Jazz gets up\"), 0);",
+        "console.log(\"Clive waits\");",
+        "// prints Clive asks",
+        "// prints Clive waits",
+        "// prints Jazz gets up"
+      ]
+    },
+    "block": {
+      "card": "blocking",
+      "lang": "JavaScript",
+      "title": "A busy loop holds everybody up",
+      "code": [
+        "const start = Date.now();",
+        "",
+        "setTimeout(() => {",
+        "  console.log(Date.now() - start >= 200); // true",
+        "}, 10);",
+        "",
+        "while (Date.now() - start < 200) {} // hogging the bathroom"
+      ]
+    },
+    "micro": {
+      "card": "microtasks",
+      "lang": "JavaScript",
+      "title": "Promises go before timers",
+      "code": [
+        "setTimeout(() => console.log(\"timer\"), 0);",
+        "Promise.resolve().then(() => console.log(\"promise\"));",
+        "console.log(\"now\");",
+        "// prints now",
+        "// prints promise",
+        "// prints timer"
+      ]
+    },
+    "async": {
+      "card": "async-await",
+      "lang": "JavaScript",
+      "title": "Wait for the answer",
+      "code": [
+        "const wait = (ms) => new Promise((done) => setTimeout(done, ms));",
+        "",
+        "async function washUp() {",
+        "  await wait(20);",
+        "  return \"done\";",
+        "}",
+        "",
+        "console.log(washUp() instanceof Promise); // true",
+        "console.log(await washUp()); // done"
+      ]
+    },
+    "reject": {
+      "card": "rejected",
+      "lang": "JavaScript",
+      "title": "A broken promise",
+      "code": [
+        "async function washUp() {",
+        "  throw new Error(\"No sponge\");",
+        "}",
+        "",
+        "try {",
+        "  await washUp();",
+        "} catch (error) {",
+        "  console.log(error.message); // No sponge",
+        "}"
+      ]
+    },
+    "all": {
+      "card": "promise-all",
+      "lang": "JavaScript",
+      "title": "Start them all, then wait",
+      "code": [
+        "const wait = (ms) => new Promise((done) => setTimeout(done, ms));",
+        "const start = Date.now();",
+        "",
+        "await Promise.all([wait(200), wait(200), wait(200)]);",
+        "console.log(Date.now() - start < 500); // true"
+      ]
+    },
+    "settled": {
+      "card": "all-settled",
+      "lang": "JavaScript",
+      "title": "Hear from everybody",
+      "code": [
+        "const chores = [",
+        "  Promise.resolve(\"bins out\"),",
+        "  Promise.reject(new Error(\"fell asleep\")),",
+        "];",
+        "",
+        "const results = await Promise.allSettled(chores);",
+        "const statuses = results.map((result) => result.status);",
+        "console.log(statuses.join(\", \")); // fulfilled, rejected"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "who": "clive",
+      "text": "I asked him to do the washing-up. He said, in a minute. That was Tuesday.",
+      "say": "[weary] I asked him to do the washing-up. He said, in a minute. That was TUESDAY.",
+      "chapter": "setTimeout and the event loop",
+      "hold": 0.35,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_sink",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "jazz_vacant"
+            }
+          ],
+          "head": "clive",
+          "sfx": "blink"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "In a minute isn't a time. It's more of a feeling.",
+      "hold": 0.35,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_sink",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "clive_weary"
+            }
+          ],
+          "head": "jazz",
+          "sfx": "blink"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Jazz. The washing-up.",
+      "hold": 0.7,
+      "do": [
+        {
+          "at": 0,
+          "art": "sink",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_apron",
+              "x": 92
+            },
+            {
+              "who": "jazz_slouch",
+              "x": 412,
+              "flip": true
+            }
+          ],
+          "heading": "Peep Scope",
+          "detail": "Episode 4: In a Minute",
+          "sfx": "slap",
+          "parody": "A parody of Peep Show",
+          "slam": 2.2
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "I'm literally just about to.",
+      "do": [
+        {
+          "at": 0,
+          "art": "sink",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_apron",
+              "x": 175
+            },
+            {
+              "who": "jazz_shrug",
+              "x": 352,
+              "flip": true
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "This is you in JavaScript. setTimeout means, do this later. And look how much later. Zero milliseconds.",
+      "say": "This is you in JavaScript. Set timeout means, do this later. And look how much later. Zero milliseconds.",
+      "do": [
+        {
+          "at": 0,
+          "art": "sink",
+          "kind": "split",
+          "snippet": "later",
+          "chars": [
+            {
+              "who": "clive_apron"
+            }
+          ],
+          "heading": "Do this later",
+          "detail": "After 0 milliseconds.",
+          "focus": [
+            2
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "But zero still means, once everything that's running now has finished. So I ask, I wait, and only then does Jazz get up.",
+      "do": [
+        {
+          "at": 0,
+          "art": "sink",
+          "kind": "split",
+          "snippet": "later",
+          "chars": [
+            {
+              "who": "clive_fold"
+            }
+          ],
+          "heading": "Later means after this",
+          "detail": "The timer goes in a queue.",
+          "focus": [
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "But I do get up.",
+      "hold": 0.3,
+      "do": [
+        {
+          "at": 0,
+          "art": "sink",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_fold",
+              "x": 175
+            },
+            {
+              "who": "jazz_gloves",
+              "x": 352,
+              "flip": true
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Because JavaScript does one thing at a time. It's a flat with one bathroom.",
+      "chapter": "Blocking, and what runs first",
+      "do": [
+        {
+          "at": 0,
+          "art": "hall",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_queue",
+              "x": 205
+            }
+          ],
+          "heading": "One bathroom",
+          "detail": "JavaScript does one thing at a time.",
+          "sfx": "whoosh",
+          "slam": 2
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "He's been out there forty minutes. But you can't rush volume.",
+      "say": "[blissful] He's been out there forty minutes. But you can't RUSH volume.",
+      "hold": 0.35,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "bathroom",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "jazz_dryer",
+              "x": 290
+            }
+          ],
+          "head": "jazz",
+          "zoom": 0,
+          "sfx": "blink"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "My timer was due in ten milliseconds. But this loop hogs the bathroom for two hundred. So the timer has to wait.",
+      "do": [
+        {
+          "at": 0,
+          "art": "hall",
+          "kind": "split",
+          "snippet": "block",
+          "chars": [
+            {
+              "who": "clive_queue"
+            }
+          ],
+          "heading": "A loop blocks everything",
+          "detail": "The timer can't interrupt it.",
+          "focus": [
+            3,
+            5,
+            7
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "On a web page, clicks and typing wait too. That's what a frozen page is.",
+      "do": [
+        {
+          "at": 0,
+          "art": "hall",
+          "kind": "split",
+          "snippet": "block",
+          "chars": [
+            {
+              "who": "clive_queue"
+            }
+          ],
+          "heading": "That's a frozen page",
+          "detail": "Clicks wait in the same queue.",
+          "focus": [
+            7
+          ],
+          "sfx": "slap"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "So who gets the bathroom next?",
+      "do": [
+        {
+          "at": 0,
+          "art": "hall",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_queue",
+              "x": 175
+            },
+            {
+              "who": "jazz_shrug",
+              "x": 352,
+              "flip": true
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Promises get to push in. First the code that's running. Then promises. Then timers.",
+      "do": [
+        {
+          "at": 0,
+          "art": "hall",
+          "kind": "split",
+          "snippet": "micro",
+          "chars": [
+            {
+              "who": "clive_fold"
+            }
+          ],
+          "heading": "Promises jump the queue",
+          "detail": "now, promise, timer.",
+          "focus": [
+            4,
+            5,
+            6
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "All right. I promise I'll do it tonight.",
+      "say": "[solemnly] All right. I PROMISE I'll do it tonight.",
+      "chapter": "Promises, async and await",
+      "hold": 0.3,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_sink",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "jazz_promise"
+            }
+          ],
+          "head": "clive",
+          "sfx": "blink"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "An async function gives you a promise straight away. That isn't clean plates. It's a promise of clean plates.",
+      "do": [
+        {
+          "at": 0,
+          "art": "sink",
+          "kind": "split",
+          "snippet": "async",
+          "chars": [
+            {
+              "who": "clive_apron"
+            }
+          ],
+          "heading": "You get a promise first",
+          "detail": "Not the value. Not yet.",
+          "focus": [
+            3,
+            8
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "So it's the thought that counts.",
+      "hold": 0.25,
+      "do": [
+        {
+          "at": 0,
+          "art": "sink",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_apron",
+              "x": 175
+            },
+            {
+              "who": "jazz_slouch",
+              "x": 352,
+              "flip": true
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "No. Await waits for it to settle, and then hands you the value. While you're waiting, other code can get on with things.",
+      "do": [
+        {
+          "at": 0,
+          "art": "sink",
+          "kind": "split",
+          "snippet": "async",
+          "chars": [
+            {
+              "who": "clive_fold"
+            }
+          ],
+          "heading": "await gets the value",
+          "detail": "Inside async, or at a module's top level.",
+          "focus": [
+            4,
+            5,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "So I'm awaiting. I've brought a chair.",
+      "say": "[very still] So I'm awaiting. I've brought a chair.",
+      "hold": 0.6,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "sink",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_wait",
+              "x": 250
+            }
+          ],
+          "heading": "Four hours later",
+          "detail": "Status: pending.",
+          "sfx": "whoosh",
+          "zoom": 0,
+          "slam": 1.6,
+          "head": "clive"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "Bad news. There's no sponge.",
+      "hold": 0.3,
+      "do": [
+        {
+          "at": 0,
+          "art": "sink",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_wait",
+              "x": 175
+            },
+            {
+              "who": "jazz_gloves",
+              "x": 352,
+              "flip": true
+            }
+          ],
+          "zoom": 1,
+          "sfx": "blink"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "And that's a rejected promise. Await throws the error right where you're waiting, so you can catch it.",
+      "do": [
+        {
+          "at": 0,
+          "art": "sink",
+          "kind": "split",
+          "snippet": "reject",
+          "chars": [
+            {
+              "who": "clive_wait"
+            }
+          ],
+          "heading": "A broken promise",
+          "detail": "try and catch work as usual.",
+          "focus": [
+            2,
+            6,
+            8
+          ],
+          "sfx": "slap"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "There are three jobs. Await them one by one, and the times add up. Start them all, await Promise dot all, and it's only as long as the slowest.",
+      "chapter": "Promise.all and allSettled",
+      "do": [
+        {
+          "at": 0,
+          "art": "sink",
+          "kind": "split",
+          "snippet": "all",
+          "chars": [
+            {
+              "who": "clive_apron"
+            }
+          ],
+          "heading": "Start them together",
+          "detail": "Three waits of 200 ms, in about 200 ms.",
+          "focus": [
+            4,
+            5
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "What if one of them goes wrong?",
+      "do": [
+        {
+          "at": 0,
+          "art": "sink",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_apron",
+              "x": 175
+            },
+            {
+              "who": "jazz_shifty",
+              "x": 352,
+              "flip": true
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Then Promise dot all rejects. If you want to hear how every one of them went, use allSettled.",
+      "say": "Then Promise dot all rejects. If you want to hear how every one of them went, use all settled.",
+      "do": [
+        {
+          "at": 0,
+          "art": "sink",
+          "kind": "split",
+          "snippet": "settled",
+          "chars": [
+            {
+              "who": "clive_fold"
+            }
+          ],
+          "heading": "allSettled reports on all",
+          "detail": "Each one has a status.",
+          "focus": [
+            6,
+            7
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Bins, fulfilled. Dishes, rejected. Reason: fell asleep.",
+      "do": [
+        {
+          "at": 0,
+          "art": "sink",
+          "kind": "split",
+          "snippet": "settled",
+          "chars": [
+            {
+              "who": "clive_apron"
+            }
+          ],
+          "heading": "Fulfilled, or rejected",
+          "detail": "With a value, or a reason.",
+          "focus": [
+            2,
+            3,
+            8
+          ],
+          "sfx": "slap"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "I wasn't asleep. I was pending.",
+      "hold": 0.4,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_sink",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "clive_suspect"
+            }
+          ],
+          "head": "jazz",
+          "sfx": "blink"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "It's Tess. She said maybe, in March. And now it's settled. Rejected. But she did give a reason.",
+      "say": "[softly] It's Tess. She said maybe, in March. And now... it's settled. [bleakly] Rejected. But she did give a reason.",
+      "hold": 0.6,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_sink",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "jazz_asleep"
+            }
+          ],
+          "head": "clive",
+          "hands": "hands_clive_phone",
+          "sfx": "blink",
+          "show": 0.62
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "Cheer up. The washing-up's done.",
+      "hold": 0.2,
+      "do": [
+        {
+          "at": 0,
+          "art": "sink",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_moved",
+              "x": 175
+            },
+            {
+              "who": "jazz_gloves",
+              "x": 352,
+              "flip": true
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Done? Really done?",
+      "say": "[hopeful, disbelieving] Done? REALLY done?",
+      "hold": 0.25,
+      "do": [
+        {
+          "at": 0,
+          "art": "sink",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_moved",
+              "x": 175
+            },
+            {
+              "who": "jazz_gloves",
+              "x": 352,
+              "flip": true
+            }
+          ],
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "Paper plates.",
+      "say": "[proudly] Paper plates.",
+      "hold": 0.7,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_sink",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "jazz_plates"
+            }
+          ],
+          "head": "clive",
+          "sfx": "till",
+          "lean": 0.14
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Next time: the landlady's coming, and she wants everything on a website. The lessons are at dunderquest dot com, slash learn, slash javascript.",
+      "say": "Next time: the landlady's coming, and she wants everything on a website. The lessons are at dunder quest dot com, slash learn, slash javascript.",
+      "do": [
+        {
+          "at": 0,
+          "art": "sink",
+          "kind": "outro",
+          "chars": [
+            {
+              "who": "clive_apron",
+              "x": 88
+            },
+            {
+              "who": "jazz_paper",
+              "x": 440,
+              "flip": true
+            }
+          ],
+          "heading": "The Inspection",
+          "detail": "fetch, errors, and a form of your own.",
+          "sfx": "sting"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "There's a fork in that sink from before I moved in.",
+      "think": true
+    }
+  ]
+}

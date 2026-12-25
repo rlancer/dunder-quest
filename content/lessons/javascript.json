@@ -486,7 +486,12 @@
       "level": "intermediate",
       "title": "Objects, arrays and destructuring",
       "summary": "Keep related values together, pick them out, and reach safely for ones that may be missing.",
-      "intro": "A flatmate has a name, a job and a shelf in the fridge. An object keeps those together. A list of flatmates is an array.",
+      "intro": "Clive is putting the fridge on the computer. Everything in it has a name and an owner, and an object keeps those together. Everything on a shelf, in order, is an array.",
+      "video": {
+        "slug": "javascript-fridge",
+        "start": "0:00",
+        "label": "Objects, arrays and ?."
+      },
       "cards": [
         {
           "id": "object",
@@ -494,11 +499,11 @@
           "title": "Values with labels",
           "lang": "JavaScript",
           "code": [
-            "const jazz = { name: \"Jazz\", paid: 0 };",
+            "const cheese = { name: \"cheese\", owner: \"Clive\" };",
             "",
-            "jazz.job = \"musician\";",
-            "console.log(jazz.name, jazz[\"paid\"]); // Jazz 0",
-            "console.log(jazz.savings); // undefined"
+            "cheese.slices = 8;",
+            "console.log(cheese.owner, cheese[\"slices\"]); // Clive 8",
+            "console.log(cheese.note); // undefined"
           ],
           "insight": "Use a dot when you know the property's name, and square brackets when the name is in a variable or isn't a plain word. A property that isn't there gives undefined, not an error."
         },
@@ -508,11 +513,11 @@
           "title": "A list you can count",
           "lang": "JavaScript",
           "code": [
-            "const chores = [\"bins\", \"dishes\"];",
+            "const shelf = [\"milk\", \"cheese\"];",
             "",
-            "chores.push(\"hoover\");",
-            "console.log(chores[0], chores.at(-1)); // bins hoover",
-            "console.log(chores.length); // 3"
+            "shelf.push(\"hummus\");",
+            "console.log(shelf[0], shelf.at(-1)); // milk hummus",
+            "console.log(shelf.length); // 3"
           ],
           "insight": "Positions start at 0. at(-1) counts from the end, so it's the last one."
         },
@@ -522,11 +527,11 @@
           "title": "Take out what you need",
           "lang": "JavaScript",
           "code": [
-            "const { name, paid, job = \"none\" } = { name: \"Jazz\", paid: 0 };",
-            "const [first, ...rest] = [\"bins\", \"dishes\", \"hoover\"];",
+            "const { name, owner = \"nobody\" } = { name: \"hummus\" };",
+            "const [first, ...rest] = [\"milk\", \"cheese\", \"hummus\"];",
             "",
-            "console.log(name, paid, job); // Jazz 0 none",
-            "console.log(first, rest.length); // bins 2"
+            "console.log(name, owner); // hummus nobody",
+            "console.log(first, rest.length); // milk 2"
           ],
           "insight": "Curly brackets on the left pick properties by name. Square brackets pick by position, and ... gathers up what's left."
         },
@@ -536,13 +541,13 @@
           "title": "Reach for something that may not be there",
           "lang": "JavaScript",
           "code": [
-            "const jazz = { name: \"Jazz\" };",
+            "const hummus = { name: \"hummus\" };",
             "",
-            "console.log(jazz.landlord?.phone); // undefined",
-            "console.log(jazz.landlord?.phone ?? \"no number\"); // no number"
+            "console.log(hummus.receipt?.price); // undefined",
+            "console.log(hummus.receipt?.price ?? \"unknown\"); // unknown"
           ],
           "insight": "?. stops and gives undefined when what's before it is null or undefined.",
-          "warning": "Without the question mark, reading .phone from undefined throws a TypeError. Save ?. for things that really can be missing, or it hides spelling mistakes."
+          "warning": "Without the question mark, reading .price from undefined throws a TypeError. Save ?. for things that really can be missing, or it hides spelling mistakes."
         }
       ],
       "checks": [
@@ -602,6 +607,11 @@
       "title": "map, filter, find and sort",
       "summary": "Turn one list into another without writing the loop, and sort numbers as numbers.",
       "intro": "Most work on a list is one of a few jobs: change every item, keep some, find one, put them in order. Arrays have a method for each, and you hand it a small function.",
+      "video": {
+        "slug": "javascript-fridge",
+        "start": "1:30",
+        "label": "map, filter, find and sort"
+      },
       "cards": [
         {
           "id": "map",
@@ -609,13 +619,14 @@
           "title": "One in, one out",
           "lang": "JavaScript",
           "code": [
-            "const mates = [",
-            "  { name: \"Clive\", paid: 450 },",
-            "  { name: \"Jazz\", paid: 0 },",
+            "const fridge = [",
+            "  { name: \"milk\", owner: \"Clive\" },",
+            "  { name: \"cheese\", owner: \"Clive\" },",
+            "  { name: \"hummus\", owner: \"Jazz\" },",
             "];",
             "",
-            "const names = mates.map((mate) => mate.name);",
-            "console.log(names.join(\", \")); // Clive, Jazz"
+            "const names = fridge.map((item) => item.name);",
+            "console.log(names.join(\", \")); // milk, cheese, hummus"
           ],
           "insight": "map calls your function once for each item and collects what it returns in a new array. The original stays as it was."
         },
@@ -625,15 +636,17 @@
           "title": "Keep some, or find one",
           "lang": "JavaScript",
           "code": [
-            "const mates = [",
-            "  { name: \"Clive\", paid: 450 },",
-            "  { name: \"Jazz\", paid: 0 },",
+            "const fridge = [",
+            "  { name: \"milk\", owner: \"Clive\" },",
+            "  { name: \"cheese\", owner: \"Clive\" },",
+            "  { name: \"hummus\", owner: \"Jazz\" },",
             "];",
             "",
-            "const late = mates.filter((mate) => mate.paid < 450);",
-            "console.log(late.length); // 1",
-            "console.log(mates.find((mate) => mate.paid < 450).name); // Jazz",
-            "console.log(mates.find((mate) => mate.name === \"Tess\")); // undefined"
+            "const mine = fridge.filter((item) => item.owner === \"Clive\");",
+            "const his = fridge.find((item) => item.owner === \"Jazz\");",
+            "const hers = fridge.find((item) => item.owner === \"Tess\");",
+            "",
+            "console.log(mine.length, his.name, hers); // 2 hummus undefined"
           ],
           "insight": "filter always gives an array, even an empty one. find gives the first item that matches, or undefined."
         },
@@ -643,10 +656,12 @@
           "title": "Sort compares text",
           "lang": "JavaScript",
           "code": [
-            "const bills = [9, 100, 21];",
+            "const daysOld = [9, 100, 21];",
+            "const asText = daysOld.toSorted();",
+            "const asNumbers = daysOld.toSorted((a, b) => a - b);",
             "",
-            "console.log(bills.toSorted().join(\", \")); // 100, 21, 9",
-            "console.log(bills.toSorted((a, b) => a - b).join(\", \")); // 9, 21, 100"
+            "console.log(asText.join(\" \")); // 100 21 9",
+            "console.log(asNumbers.join(\" \")); // 9 21 100"
           ],
           "insight": "With no function, sorting turns every item into text first, and \"100\" comes before \"21\". Give it a function that returns a negative number when a goes first.",
           "warning": "toSorted() returns a new array. The older sort() rearranges the one you have."
@@ -657,10 +672,10 @@
           "title": "Many in, one out",
           "lang": "JavaScript",
           "code": [
-            "const bills = [9, 100, 21];",
-            "const total = bills.reduce((sum, bill) => sum + bill, 0);",
+            "const slices = [2, 1, 4]; // Monday, Tuesday, Wednesday",
+            "const eaten = slices.reduce((sum, n) => sum + n, 0);",
             "",
-            "console.log(total); // 130"
+            "console.log(eaten); // 7"
           ],
           "insight": "reduce carries a running result from item to item. The 0 at the end is what it starts from.",
           "warning": "Leave out the starting value and an empty array throws a TypeError."
@@ -721,7 +736,12 @@
       "level": "intermediate",
       "title": "Copies, spread and shared objects",
       "summary": "Tell a second name from a second object, and copy one without sharing its insides.",
-      "intro": "Clive gives Jazz a copy of the rent book. Is it a copy, or is it the same book with two people holding it? For objects and arrays, = gives you the same book.",
+      "intro": "Clive gives Jazz a copy of the chores rota. Is it a copy, or is it the same rota with two people holding it? For objects and arrays, = gives you the same rota.",
+      "video": {
+        "slug": "javascript-spare-key",
+        "start": "0:00",
+        "label": "Copies, spread and structuredClone"
+      },
       "cards": [
         {
           "id": "same-object",
@@ -729,12 +749,12 @@
           "title": "Two names, one object",
           "lang": "JavaScript",
           "code": [
-            "const book = { jazz: 0 };",
-            "const jazzCopy = book;",
+            "const rota = { bins: \"Jazz\", dishes: \"Jazz\" };",
+            "const copy = rota;",
             "",
-            "jazzCopy.jazz = 450;",
-            "console.log(book.jazz); // 450",
-            "console.log(book === jazzCopy); // true"
+            "copy.bins = \"Clive\";",
+            "console.log(rota.bins); // Clive",
+            "console.log(rota === copy); // true"
           ],
           "insight": "= doesn't copy an object. Both names now lead to the same one, so a change through either shows up through both."
         },
@@ -744,13 +764,13 @@
           "title": "const locks the name",
           "lang": "JavaScript",
           "code": [
-            "const book = { jazz: 0 };",
+            "const rota = { bins: \"Jazz\" };",
             "",
-            "book.jazz = 20;",
-            "console.log(book.jazz); // 20"
+            "rota.bins = \"Clive\";",
+            "console.log(rota.bins); // Clive"
           ],
-          "insight": "const stops book from being pointed at a different object. The object itself can still change.",
-          "warning": "Object.freeze(book) stops changes to its own properties, though not to objects inside it."
+          "insight": "const stops rota from being pointed at a different object. The object itself can still change.",
+          "warning": "Object.freeze(rota) stops changes to its own properties, though not to objects inside it."
         },
         {
           "id": "spread",
@@ -758,12 +778,12 @@
           "title": "Copy with a change",
           "lang": "JavaScript",
           "code": [
-            "const book = { jazz: 0, clive: 450 };",
-            "const updated = { ...book, jazz: 20 };",
+            "const rota = { bins: \"Jazz\", dishes: \"Jazz\" };",
+            "const copy = { ...rota, bins: \"Clive\" };",
             "",
-            "console.log(book.jazz, updated.jazz); // 0 20"
+            "console.log(rota.bins, copy.bins); // Jazz Clive"
           ],
-          "insight": "{ ...book } makes a new object with the same properties. Later ones win, so put your changes after the spread."
+          "insight": "{ ...rota } makes a new object with the same properties. Later ones win, so put your changes after the spread."
         },
         {
           "id": "shallow-copy",
@@ -771,15 +791,15 @@
           "title": "Spread copies one layer",
           "lang": "JavaScript",
           "code": [
-            "const flat = { rent: 450, mates: [\"Clive\"] };",
-            "const shallow = { ...flat };",
-            "const deep = structuredClone(flat);",
+            "const rota = { week: 1, jazz: [\"bins\", \"dishes\"] };",
+            "const shallow = { ...rota };",
+            "const deep = structuredClone(rota);",
             "",
-            "flat.mates.push(\"Jazz\");",
-            "console.log(shallow.mates.length); // 2",
-            "console.log(deep.mates.length); // 1"
+            "rota.jazz.pop(); // takes the last one off",
+            "console.log(shallow.jazz.length); // 1",
+            "console.log(deep.jazz.length); // 2"
           ],
-          "insight": "The spread copy has its own rent, but shares the mates array. structuredClone() copies all the way down.",
+          "insight": "The spread copy has its own week, but shares the jazz array. structuredClone() copies all the way down.",
           "warning": "structuredClone() can't copy functions: it throws a DataCloneError."
         }
       ],
@@ -841,6 +861,11 @@
       "title": "Scope, closures and this",
       "summary": "Know where a name can be seen, what a function remembers, and what this points to.",
       "intro": "Every pair of curly brackets is a room. Names declared inside stay inside. A function made in a room can still see it after everybody else has left.",
+      "video": {
+        "slug": "javascript-spare-key",
+        "start": "1:25",
+        "label": "Scope, closures and this"
+      },
       "cards": [
         {
           "id": "block-scope",
@@ -864,18 +889,19 @@
           "title": "A function remembers",
           "lang": "JavaScript",
           "code": [
-            "function makeTab() {",
-            "  let total = 0;",
-            "  return (price) => (total += price);",
+            "function makeKey() {",
+            "  let uses = 0;",
+            "  return () => ++uses;",
             "}",
             "",
-            "const jazz = makeTab();",
-            "const clive = makeTab();",
-            "jazz(3);",
-            "console.log(jazz(4)); // 7",
-            "console.log(clive(2)); // 2"
+            "const clives = makeKey();",
+            "const jazzs = makeKey();",
+            "jazzs();",
+            "jazzs();",
+            "console.log(jazzs()); // 3",
+            "console.log(clives()); // 1"
           ],
-          "insight": "The function that makeTab returns keeps hold of total. That's a closure. Each call to makeTab makes a new total, so the tabs don't mix."
+          "insight": "The function that makeKey returns keeps hold of uses, and ++ adds one to it each time the key is turned. That's a closure. Each call to makeKey makes a new uses, so the two keys count separately."
         },
         {
           "id": "loop-variable",
@@ -974,6 +1000,11 @@
       "title": "Timers and the event loop",
       "summary": "See why setTimeout(…, 0) waits, and why a long loop freezes the page.",
       "intro": "JavaScript does one thing at a time. Anything for later goes in a queue, and the queue only moves when the code that's running has finished. That's the event loop.",
+      "video": {
+        "slug": "javascript-in-a-minute",
+        "start": "0:00",
+        "label": "Timers and the event loop"
+      },
       "cards": [
         {
           "id": "later",
@@ -1077,6 +1108,11 @@
       "title": "Promises, async and await",
       "summary": "Wait for something that isn't ready, handle it going wrong, and wait for several at once.",
       "intro": "\"I'll do it in a minute.\" That's a promise: not the thing, but something that will become the thing, or an excuse. await is how you hold somebody to it.",
+      "video": {
+        "slug": "javascript-in-a-minute",
+        "start": "1:06",
+        "label": "Promises, async and await"
+      },
       "cards": [
         {
           "id": "async-await",
@@ -1103,14 +1139,14 @@
           "title": "A broken promise",
           "lang": "JavaScript",
           "code": [
-            "async function payRent() {",
-            "  throw new Error(\"Bit short this month\");",
+            "async function washUp() {",
+            "  throw new Error(\"No sponge\");",
             "}",
             "",
             "try {",
-            "  await payRent();",
+            "  await washUp();",
             "} catch (error) {",
-            "  console.log(error.message); // Bit short this month",
+            "  console.log(error.message); // No sponge",
             "}"
           ],
           "insight": "An error inside an async function rejects its promise. When you await it, the error is thrown again where you are, so try and catch work as usual.",
@@ -1143,7 +1179,8 @@
             "];",
             "",
             "const results = await Promise.allSettled(chores);",
-            "console.log(results.map((r) => r.status).join(\", \")); // fulfilled, rejected"
+            "const statuses = results.map((result) => result.status);",
+            "console.log(statuses.join(\", \")); // fulfilled, rejected"
           ],
           "insight": "allSettled waits for all of them, however they turn out. Each result has a status, and then a value or a reason."
         }
@@ -1201,6 +1238,11 @@
       "title": "fetch and HTTP errors",
       "summary": "Get data from a server, check it worked, send some back, and give up in good time.",
       "intro": "Asking a server for something can go wrong in two ways. You may get no answer, or you may get an answer that says no. fetch treats those very differently.",
+      "video": {
+        "slug": "javascript-inspection",
+        "start": "0:00",
+        "label": "fetch, HTTP errors and timeouts"
+      },
       "cards": [
         {
           "id": "get-json",
@@ -1313,6 +1355,11 @@
       "title": "Build a rent form in the page",
       "summary": "Find elements, handle a submit, and show what people typed without letting it run.",
       "intro": "Everything so far has printed to the console. This lesson puts it on a page: a form, a sum, and an answer the reader can see.",
+      "video": {
+        "slug": "javascript-inspection",
+        "start": "1:15",
+        "label": "A form in the page"
+      },
       "cards": [
         {
           "id": "form-html",

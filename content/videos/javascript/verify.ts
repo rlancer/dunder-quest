@@ -16,7 +16,7 @@ import { checkTopicVideo } from "../videos.ts";
 /** The voices Clive and Jazz have in the Flatmates.js Shorts. */
 export const VOICES: Record<string, string> = { clive: "daniel", jazz: "callum" };
 /** The show may be named as what this spoofs (docs/decisions/parodies.md). Its characters, actors and catchphrases aren't used. */
-const BANNED = /\b(corrigan|jez|jeremy|super ?hans|usborne|sophie|dobby|big suze|johnson|jlb|mitchell|webb|colman|el dude|apollo house)\b|four naan|\bmark\b/i;
+const BANNED = /\b(corrigan|jez|jeremy|super ?hans|usborne|sophie|dobby|big suze|johnson|jlb|mitchell|webb|colman|el dude|apollo house)\b|four naan|(?<!question )\bmark\b/i;
 
 const root = join(import.meta.dir, "../../..");
 
@@ -39,9 +39,9 @@ export async function verify(dir: string) {
       assert(v.art[action.art], `art ${action.art}`);
       for (const c of action.chars ?? [])
         for (const pose of [c.who, ...(c.cues ?? []).map((q: any) => q.pose)]) assert(v.rig[pose] && v.art[`act/${pose}_b0`], `sprite ${pose}`);
-      if (action.kind === "pov") assert(v.cast[action.head] && !action.chars[0].who.startsWith(action.head), "nobody looks at himself in a point-of-view shot");
+      if (action.kind === "pov") assert(action.label || v.cast[action.head] && !action.chars[0]?.who.startsWith(action.head), "nobody looks at himself in a point-of-view shot");
       if (action.hands) assert(v.art[action.hands], `hands ${action.hands}`);
-      seen.push(action.heading ?? "", action.detail ?? "");
+      seen.push(action.heading ?? "", action.detail ?? "", action.label ?? "");
       if (action.kind === "split") {
         const code = v.snippets[action.snippet]?.code;
         assert(code, `snippet ${action.snippet}`);

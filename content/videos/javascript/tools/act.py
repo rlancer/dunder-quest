@@ -25,6 +25,42 @@ RIG = {
     "jazz_bag": dict(mouth=(81, 53, 104, 61), eyes=[(73, 41, 88, 52), (96, 38, 104, 47)]),
     "jazz_mug": dict(mouth=(79, 56, 104, 65), eyes=[(65, 43, 79, 55), (83, 37, 96, 48)]),
     "jazz_joy": dict(mouth=(86, 55, 114, 65), eyes=[(87, 41, 100, 55), (105, 36, 119, 50)]),
+    "clive_cheese": dict(mouth=(38, 62, 50, 70), eyes=[(33, 36, 47, 50), (51, 35, 59, 49)]),
+    "clive_sniff": dict(mouth=(36, 64, 47, 72), eyes=[(34, 37, 49, 52), (52, 37, 62, 51)]),
+    "clive_label": dict(mouth=(39, 67, 52, 75), eyes=[(41, 39, 55, 54), (58, 41, 66, 55)]),
+    "jazz_haul": dict(mouth=(55, 61, 81, 71), eyes=[(44, 45, 62, 60), (66, 41, 80, 54)]),
+    "jazz_tub": dict(mouth=(65, 71, 84, 81), eyes=[(53, 49, 71, 65), (74, 49, 89, 64)]),
+    "jazz_innocent": dict(mouth=(73, 64, 100, 75), eyes=[(66, 44, 84, 64), (85, 41, 101, 56)]),
+    "clive_key": dict(mouth=(63, 63, 78, 71), eyes=[(58, 36, 72, 50), (76, 36, 86, 49)]),
+    "clive_rota": dict(mouth=(61, 66, 76, 74), eyes=[(60, 39, 75, 54), (78, 40, 88, 54)]),
+    "clive_hanger": dict(mouth=(40, 68, 56, 76), eyes=[(41, 41, 56, 56), (59, 42, 69, 57)]),
+    "jazz_rota": dict(mouth=(65, 66, 93, 75), eyes=[(59, 47, 77, 62), (81, 47, 95, 60)]),
+    "jazz_key": dict(mouth=(63, 66, 91, 76), eyes=[(53, 47, 72, 64), (74, 43, 91, 57)]),
+    "jazz_shifty": dict(mouth=(70, 59, 96, 68), eyes=[(60, 42, 78, 61), (79, 37, 95, 54)]),
+    "jazz_dressed": dict(mouth=(91, 64, 119, 73), eyes=[(83, 45, 104, 62), (107, 44, 122, 58)]),
+    "jazz_stroke": dict(mouth=(58, 63, 85, 73), eyes=[(46, 45, 65, 63), (66, 40, 84, 56)]),
+    "jazz_caught": dict(mouth=(87, 61, 114, 70), eyes=[(81, 43, 100, 58), (105, 42, 121, 56)]),
+    "jazz_proud": dict(mouth=(100, 202, 223, 234), eyes=[(96, 140, 151, 193), (171, 140, 225, 193)]),
+    "jazz_sheepish": dict(mouth=(129, 238, 174, 249), eyes=[(85, 156, 137, 200), (163, 150, 215, 198)]),
+    "jazz_bliss": dict(mouth=(110, 220, 214, 244), eyes=[(93, 157, 147, 198), (170, 156, 223, 198)]),
+    "clive_wait": dict(mouth=(60, 64, 75, 72), eyes=[(56, 37, 70, 52), (74, 37, 83, 51)]),
+    "clive_queue": dict(mouth=(65, 66, 80, 74), eyes=[(63, 38, 78, 53), (82, 39, 91, 52)]),
+    "clive_apron": dict(mouth=(53, 66, 67, 74), eyes=[(52, 37, 67, 53), (70, 37, 80, 52)]),
+    "clive_laptop": dict(mouth=(53, 62, 67, 70), eyes=[(52, 35, 67, 51), (71, 36, 80, 50)]),
+    "clive_hide": dict(mouth=(74, 65, 89, 74), eyes=[(69, 33, 84, 56), (86, 32, 95, 53)]),
+    "clive_moved": dict(mouth=(39, 62, 53, 71), eyes=[(31, 34, 45, 52), (48, 32, 58, 49)]),
+    "jazz_dryer": dict(mouth=(79, 62, 102, 72), eyes=[(78, 43, 92, 56), (95, 47, 111, 61)]),
+    "jazz_gloves": dict(mouth=(79, 61, 106, 72), eyes=[(68, 46, 85, 61), (88, 42, 104, 56)]),
+    "jazz_paper": dict(mouth=(55, 58, 83, 67), eyes=[(47, 44, 64, 59), (70, 40, 83, 53)]),
+    "jazz_laptop": dict(mouth=(61, 64, 88, 83), eyes=[(53, 47, 71, 63), (75, 43, 90, 60)]),
+    "jazz_cushion": dict(mouth=None, eyes=[(61, 47, 80, 66), (83, 44, 100, 60)]),
+    "jazz_money": dict(mouth=(60, 63, 87, 73), eyes=[(49, 47, 66, 63), (72, 43, 84, 57)]),
+    "jazz_plates": dict(mouth=(106, 200, 226, 227), eyes=[(103, 137, 156, 189), (175, 137, 228, 189)]),
+    "jazz_promise": dict(mouth=(131, 229, 175, 242), eyes=[(91, 140, 143, 193), (164, 140, 216, 193)]),
+    "jazz_asleep": dict(mouth=(141, 198, 206, 228), eyes=[]),
+    "jazz_cash": dict(mouth=(105, 208, 229, 236), eyes=[(103, 145, 156, 198), (177, 145, 230, 198)]),
+    "jazz_cagey": dict(mouth=(131, 233, 175, 245), eyes=[(90, 159, 141, 199), (164, 146, 217, 199)]),
+    "jazz_hush": dict(mouth=None, eyes=[(94, 146, 147, 201), (167, 146, 218, 201)]),
     "clive_weary": dict(mouth=(106, 254, 162, 270), eyes=[(82, 144, 124, 176), (150, 143, 192, 171)]),
     "clive_suspect": dict(mouth=(106, 254, 156, 268), eyes=[(82, 146, 124, 174), (146, 131, 184, 167)]),
     "clive_horror": dict(mouth=(110, 258, 158, 272), eyes=[(84, 122, 124, 178), (143, 122, 185, 178)]),
@@ -35,7 +71,8 @@ RIG = {
     "jazz_offer": dict(mouth=(103, 190, 208, 222), eyes=[(95, 133, 146, 183), (164, 133, 215, 183)]),
     "jazz_crust": dict(mouth=(136, 212, 176, 231), eyes=[(91, 137, 141, 183), (156, 128, 205, 180)]),
 }
-POV = {"clive_weary", "clive_suspect", "clive_horror", "jazz_smile", "jazz_vacant", "jazz_guilty", "jazz_toast", "jazz_offer", "jazz_crust"}
+POV = {"clive_weary", "clive_suspect", "clive_horror", "jazz_smile", "jazz_vacant", "jazz_guilty", "jazz_toast", "jazz_offer", "jazz_crust",
+       "jazz_proud", "jazz_sheepish", "jazz_bliss", "jazz_plates", "jazz_promise", "jazz_asleep", "jazz_cash", "jazz_cagey", "jazz_hush"}
 DARK, TEETH, TONGUE = (52, 16, 14), (246, 234, 210), (190, 66, 52)
 
 def skin_of(a, box):
@@ -47,7 +84,7 @@ def skin_of(a, box):
     return vals[n.argmax()]
 
 def mouth(a, box, much):
-    if not much: return a
+    if not much or box is None: return a
     a, skin, s = a.copy(), skin_of(a, box), 2 if box[3] > 200 else 1
     x0, y0, x1, y1 = box
     face = a[y0:y1, x0:x1]; face[face[:, :, 3] > 0, :3] = skin
@@ -95,7 +132,8 @@ if __name__ == "__main__":
         else:
             # Nothing to tell the head from here (or a close-up, where the whole shot moves): only the face changes.
             body = a.copy()
-            face = [min(b[i] for b in (r["mouth"], *r["eyes"])) - 6 for i in (0, 1)] + [max(b[i] for b in (r["mouth"], *r["eyes"])) + 14 for i in (2, 3)]
+            parts = [b for b in (r["mouth"], *r["eyes"]) if b]  # no mouth: it's hidden; no eyes: they're shut already
+            face = [min(b[i] for b in parts) - 6 for i in (0, 1)] + [max(b[i] for b in parts) + 14 for i in (2, 3)]
             mask[:] = False; mask[max(0, face[1]):face[3], max(0, face[0]):face[2]] = True
         bodies = [body]
         if r.get("belt"):

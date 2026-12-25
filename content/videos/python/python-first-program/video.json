@@ -1,708 +1,3197 @@
 {
-  "episode": 1,
-  "series": "The Copper Road",
-  "title": "Python for Beginners — Build Your First Program with Lists and If Statements",
-  "summary": "Spend seven coins wisely. Use variables, f-strings, list slices and a Boolean test to decide whether a courier can cross the bridge.",
-  "level": "beginner",
-  "thumbnail": "videos/python-first-program.png",
-  "thumbnailAlt": "The Squire counts coins beside Tom’s glowing map at the morning market.",
-  "thumb": [
-    "LEARN",
-    "PYTHON",
-    "Your first program"
+ "episode": 1,
+ "series": "Sir Render and the Holy Snail",
+ "title": "Learn Python Before the Snail Arrives (Beginner Tutorial: Variables, Lists, If)",
+ "summary": "Your first Python program, against the clock: variables, print, f-strings, lists that start at zero, slices, and if and else, written by a cowardly knight with four minutes to get across a bridge.",
+ "level": "beginner",
+ "duration": "4 min 14 sec",
+ "durationIso": "PT4M14S",
+ "thumbnail": "videos/python-first-program.png",
+ "thumbnailAlt": "A medieval manuscript painting: a knight with a big ginger moustache throws up his hands in terror at an enormous snail with a halo.",
+ "thumb": {
+  "back": "hills",
+  "lines": [
+   [
+    "LEARN PYTHON",
+    70,
+    400,
+    218,
+    "#f4d675"
+   ],
+   [
+    "before the",
+    78,
+    560,
+    150
+   ],
+   [
+    "snail arrives",
+    78,
+    700,
+    150
+   ]
   ],
-  "url": "dunderquest.com/learn/python",
-  "fps": 30,
-  "tempo": 1.07,
-  "art": {
-    "start": "content/videos/python/python-first-program/art/start.jpg",
-    "middle": "content/videos/python/python-first-program/art/middle.jpg",
-    "finish": "content/videos/python/python-first-program/art/finish.jpg"
+  "chars": [
+   {
+    "who": "render",
+    "x": 1090,
+    "pose": "fear",
+    "flip": false,
+    "s": 1.02,
+    "y": 850
+   },
+   {
+    "who": "snail",
+    "x": 1590,
+    "flip": true,
+    "s": 1.7,
+    "y": 850
+   }
+  ]
+ },
+ "url": "dunderquest.com/learn/python",
+ "fps": 24,
+ "tempo": 1.05,
+ "lipsync": true,
+ "deepTimes": true,
+ "art": {
+  "bridge": "content/videos/python/art/bridge.jpg",
+  "hills": "content/videos/python/art/hills.jpg",
+  "page": "content/videos/python/art/page.jpg",
+  "road": "content/videos/python/art/road.jpg"
+ },
+ "music": {
+  "file": "games/dunder-quest/assets/audio/music_march.ogg",
+  "gain_db": -13,
+  "duck": true
+ },
+ "sfxFiles": {
+  "boom": "content/videos/python/sfx/boom.ogg",
+  "choir": "content/videos/python/sfx/choir.ogg",
+  "chop": "content/videos/python/sfx/chop.ogg",
+  "coins": "content/videos/python/sfx/coins.ogg",
+  "ding": "content/videos/python/sfx/ding.ogg",
+  "fanfare": "content/videos/python/sfx/fanfare.ogg",
+  "pop": "content/videos/python/sfx/pop.ogg",
+  "quill": "content/videos/python/sfx/quill.ogg",
+  "sad": "content/videos/python/sfx/sad.ogg",
+  "scroll": "content/videos/python/sfx/scroll.ogg",
+  "squelch": "content/videos/python/sfx/squelch.ogg",
+  "thunder": "content/videos/python/sfx/thunder.ogg",
+  "whoosh": "content/videos/python/sfx/whoosh.ogg"
+ },
+ "sfxGain": {
+  "boom": -8,
+  "choir": -9,
+  "chop": -9,
+  "coins": -13,
+  "ding": -13,
+  "fanfare": -10,
+  "pop": -14,
+  "quill": -20,
+  "sad": -9,
+  "scroll": -14,
+  "squelch": -10,
+  "thunder": -9,
+  "whoosh": -15
+ },
+ "cast": {
+  "render": {
+   "name": "Sir Render",
+   "voice": "jcm0A25XPeyOWvAQUhFK"
   },
-  "music": {
-    "file": "games/dunder-quest/assets/audio/music_march.ogg",
-    "gain_db": -25
+  "tom": {
+   "name": "Tom the Enchanter",
+   "voice": "b1A9OAVD1Yu0SjoFdv4A"
   },
-  "sfxFiles": {
-    "coin": "games/dunder-quest/assets/audio/jump.wav",
-    "card": "games/who/assets/audio/card.wav",
-    "goal": "games/dunder-quest/assets/audio/goal.wav"
+  "colin": {
+   "name": "Colin the Python",
+   "voice": "WAixHs5LYSwPVDJxQgN7"
   },
-  "sfxGain": {
-    "coin": -18,
-    "card": -19,
-    "goal": -17
+  "errol": {
+   "name": "Brother Errol",
+   "voice": "cwo4ramDmreHdb4b1Jxz"
+  }
+ },
+ "chapters": [
+  {
+   "at": "0:00",
+   "title": "A snail approaches"
   },
-  "cast": {
-    "squire": {
-      "name": "The Squire",
-      "voice": "will"
-    },
-    "tom": {
-      "name": "Tom the Enchanter",
-      "voice": "callum"
-    }
+  {
+   "at": "0:55",
+   "title": "Variables: a name for a value"
   },
-  "chapters": [
-    {
-      "at": "0:00",
-      "title": "Variables and assignment"
-    },
-    {
-      "at": "1:14",
-      "title": "Text and f-strings"
-    },
-    {
-      "at": "1:41",
-      "title": "Lists and indexes"
-    },
-    {
-      "at": "2:09",
-      "title": "Slicing the route"
-    },
-    {
-      "at": "2:49",
-      "title": "Conditions and the bridge toll"
-    },
-    {
-      "at": "3:20",
-      "title": "Build and test the whole trip"
-    }
+  {
+   "at": "1:42",
+   "title": "Text and f-strings"
+  },
+  {
+   "at": "2:13",
+   "title": "Lists start at zero"
+  },
+  {
+   "at": "2:50",
+   "title": "Slices"
+  },
+  {
+   "at": "3:11",
+   "title": "If, else, and a bridge"
+  }
+ ],
+ "youtube": {
+  "title": "Learn Python Before the Snail Arrives (Beginner Tutorial: Variables, Lists, If)",
+  "description": "Your first Python program, against the clock: variables, print, f-strings, lists that start at zero, slices, and if and else, written by a cowardly knight with four minutes to get across a bridge.\n\nSir Render and the Holy Snail • Python course, chapter 1 of 6. A parody of Monty Python and the Holy Grail, drawn as a medieval manuscript: Sir Render has been challenged to a duel by a snail, and it's getting closer. Every example really runs, in Python 3.14. Not affiliated with or endorsed by the makers of Monty Python.\n\nChapters\n0:00 A snail approaches\n0:55 Variables: a name for a value\n1:42 Text and f-strings\n2:13 Lists start at zero\n2:50 Slices\n3:11 If, else, and a bridge\n\nTry the code, read all the lessons and take the quick checks for free at https://dunderquest.com/learn/python/\n\nLike and subscribe for more Dunder Quest coding lessons! #Python #LearnPython #Coding",
+  "tags": [
+   "learn python",
+   "python tutorial",
+   "python for beginners",
+   "python variables",
+   "python f strings",
+   "python lists",
+   "python slicing",
+   "python if else",
+   "why does python start at 0",
+   "coding comedy",
+   "Dunder Quest"
   ],
-  "youtube": {
-    "title": "Python for Beginners — Build Your First Program with Lists and If Statements",
-    "description": "Spend seven coins wisely. Use variables, f-strings, list slices and a Boolean test to decide whether a courier can cross the bridge.\n\nThe Copper Road • Python course, episode 1 of 5. Follow the Squire and Tom the Enchanter from the market to the castle. Every example runs in Python 3.14.\n\nChapters\n0:00 Variables and assignment\n1:14 Text and f-strings\n1:41 Lists and indexes\n2:09 Slicing the route\n2:49 Conditions and the bridge toll\n3:20 Build and test the whole trip\n\nTry the code and take all 24 quick checks for free at https://dunderquest.com/learn/python/\n\nLike and subscribe for more Dunder Quest coding lessons! #Python #LearnPython",
-    "tags": [
-      "python",
-      "learn python",
-      "python tutorial",
-      "Dunder Quest",
-      "python for beginners",
-      "python variables",
-      "python lists",
-      "python if else",
-      "f strings"
-    ],
-    "playlists": [
-      "Dunder Quest",
-      "Lessons"
-    ],
-    "video": "c-_KevMUhwU",
-    "published": "2026-12-13"
-  },
-  "snippets": {
-    "step1": {
-      "code": [
-        "coins = 7",
-        "print(coins)"
-      ],
-      "out": "7"
-    },
-    "step2": {
-      "code": [
-        "coins = 7",
-        "price = 2",
-        "coins = coins - price",
-        "print(coins)"
-      ],
-      "out": "5"
-    },
-    "step3": {
-      "code": [
-        "coins = 7 - 2",
-        "print('coins')",
-        "print(f'Coins left: {coins}')"
-      ],
-      "out": "coins\nCoins left: 5"
-    },
-    "step4": {
-      "code": [
-        "route = ['mill', 'wood', 'keep']",
-        "print(route[0])",
-        "print(route[-1])"
-      ],
-      "out": "mill\nkeep"
-    },
-    "step5": {
-      "code": [
-        "route = ['mill', 'wood', 'keep']",
-        "print(route[1:3])"
-      ],
-      "out": "['wood', 'keep']"
-    },
-    "step7": {
-      "code": [
-        "coins = 5",
-        "toll = 5",
-        "open_now = True",
-        "print(coins >= toll and open_now)"
-      ],
-      "out": "True"
-    },
-    "step8": {
-      "code": [
-        "coins = 7",
-        "coins = coins - 2",
-        "route = ['mill', 'wood', 'keep']",
-        "open_now = True",
-        "if coins >= 5 and open_now:",
-        "    print(f'On to the {route[-1]}!')",
-        "else:",
-        "    print('Wait here')"
-      ],
-      "out": "On to the keep!"
-    }
-  },
-  "beats": [
-    {
-      "who": "squire",
-      "text": "Seven coins, one map, and a bridge that closes at sunset. Tom, can Python tell me if I can afford to get home?",
-      "chapter": "Variables and assignment",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "hero",
-          "heading": "Can we get home?",
-          "detail": "7 coins   /   1 map   /   1 bridge",
-          "sfx": "coin"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Yes, provided you stop buying souvenir spoons. We're going to write a complete little travel planner. It'll remember your money, pick a destination, and decide if you can cross.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "hero",
-          "heading": "Can we get home?",
-          "detail": "7 coins   /   1 map   /   1 bridge"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Start with a blank file. Type coins, one equals sign, and the number seven. Run that line alone and the screen stays quiet. That's normal. You've given a value a name.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Give the purse a name",
-          "detail": "Read the right side first.",
-          "snippet": "step1",
-          "focus": 1,
-          "sfx": "card"
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "I feel considerably wealthier when I can actually see the money.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Give the purse a name",
-          "detail": "Read the right side first.",
-          "snippet": "step1",
-          "focus": 1
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Put the name inside the parentheses of print. Now Python looks up the value and shows seven. Each time you run this whole program, you start with a fresh purse.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Give the purse a name",
-          "detail": "Read the right side first.",
-          "snippet": "step1",
-          "focus": 2
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "The map costs two. Hang on. Coins equals coins minus price? That equation would get me thrown out of arithmetic.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Buy the map",
-          "detail": "7 − 2 leaves 5 coins.",
-          "snippet": "step2",
-          "focus": 1,
-          "sfx": "card"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "It's an instruction. Start on the right. Look up seven, subtract two, then give the name on the left to the result.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Buy the map",
-          "detail": "7 − 2 leaves 5 coins.",
-          "snippet": "step2",
-          "focus": 2
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "Five coins. So if I change the price to three and run the whole file again, I should see four.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Buy the map",
-          "detail": "7 − 2 leaves 5 coins.",
-          "snippet": "step2",
-          "focus": 3
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Exactly. Keeping the price in one place makes that experiment cheap. Put it back to two for the journey.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Buy the map",
-          "detail": "7 − 2 leaves 5 coins.",
-          "snippet": "step2",
-          "focus": 4
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "I put quotes around coins. The receipt actually says coins. I can't pay the ferryman with a noun.",
-      "chapter": "Text and f-strings",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Print a receipt",
-          "detail": "Quotes mark the edges of text.",
-          "snippet": "step3",
-          "focus": 1,
-          "sfx": "coin"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Quotes create a string. That's Python's word for text. If you want words and a changing number together, put a little f before the opening quote.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Print a receipt",
-          "detail": "Quotes mark the edges of text.",
-          "snippet": "step3",
-          "focus": 2
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Inside that string, put the name between curly braces. Python evaluates what's inside and fills in five. Remove the f and the braces themselves turn up on your receipt.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Print a receipt",
-          "detail": "Quotes mark the edges of text.",
-          "snippet": "step3",
-          "focus": 3
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "The map says mill, wood, keep. I could make three different names. But what if the road gets longer?",
-      "chapter": "Lists and indexes",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "split",
-          "heading": "Find the last stop",
-          "detail": "Index 0 is the first stop.",
-          "snippet": "step4",
-          "focus": 1,
-          "sfx": "coin"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Use a list. Put the names in quotes, separate them with commas, and wrap the whole thing in square brackets. That keeps the order.",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "split",
-          "heading": "Find the last stop",
-          "detail": "Index 0 is the first stop.",
-          "snippet": "step4",
-          "focus": 1
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "I asked for stop one and got the wood. Did I sleep through the mill?",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "split",
-          "heading": "Find the last stop",
-          "detail": "Index 0 is the first stop.",
-          "snippet": "step4",
-          "focus": 2
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "The first index is zero. You can think of it as how many steps you take from the start. From the other end, minus one always gets the last stop.",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "split",
-          "heading": "Find the last stop",
-          "detail": "Index 0 is the first stop.",
-          "snippet": "step4",
-          "focus": 3
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "We've passed the mill. Can I hand the guard just the rest of the route?",
-      "chapter": "Slicing the route",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "split",
-          "heading": "Take part of a list",
-          "detail": "The stop index stays outside.",
-          "snippet": "step5",
-          "focus": 1,
-          "sfx": "coin"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Use a slice. One colon three means start at position one and stop before position three. Look at the result. It's another list, even when the slice only has one item.",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "split",
-          "heading": "Take part of a list",
-          "detail": "The stop index stays outside.",
-          "snippet": "step5",
-          "focus": 1
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "So changing three to two leaves just the wood, still wearing its little square brackets.",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "split",
-          "heading": "Take part of a list",
-          "detail": "The stop index stays outside.",
-          "snippet": "step5",
-          "focus": 2
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Try zero colon two. Count the stops you keep. The mill, the wood, then you're done. If you ask directly for index three, you'll get an index error.",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "diagram",
-          "heading": "Where does the slice stop?",
-          "detail": "Predict route[0:2]",
-          "columns": [
-            [
-              "0",
-              "mill",
-              "Included"
-            ],
-            [
-              "1",
-              "wood",
-              "Included"
-            ],
-            [
-              "2",
-              "keep",
-              "Stop here"
-            ]
-          ],
-          "sfx": "card"
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "But the slice was perfectly happy to stop at three.",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "diagram",
-          "heading": "Where does the slice stop?",
-          "detail": "Predict route[0:2]",
-          "columns": [
-            [
-              "0",
-              "mill",
-              "Included"
-            ],
-            [
-              "1",
-              "wood",
-              "Included"
-            ],
-            [
-              "2",
-              "keep",
-              "Stop here"
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "A slice can go right up to the edge. A single index has to land on an item.",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "diagram",
-          "heading": "Where does the slice stop?",
-          "detail": "Predict route[0:2]",
-          "columns": [
-            [
-              "0",
-              "mill",
-              "Included"
-            ],
-            [
-              "1",
-              "wood",
-              "Included"
-            ],
-            [
-              "2",
-              "keep",
-              "Stop here"
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "The toll is five. I've got five. My first attempt used greater than and now I'm spending the night outdoors.",
-      "chapter": "Conditions and the bridge toll",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "Test the exact price",
-          "detail": "A comparison gives True or False.",
-          "snippet": "step7",
-          "focus": 1,
-          "sfx": "coin"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Include equality. Greater than or equal gives True here. That's a Boolean, one of two possible truth values. The other is False.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "Test the exact price",
-          "detail": "A comparison gives True or False.",
-          "snippet": "step7",
-          "focus": 2
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "The bridge also closes at sunset. I can't argue with a raised drawbridge.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "Test the exact price",
-          "detail": "A comparison gives True or False.",
-          "snippet": "step7",
-          "focus": 3
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Join the comparison to the opening flag with and. With these two Boolean tests, both must pass. Try changing the flag to False.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "Test the exact price",
-          "detail": "A comparison gives True or False.",
-          "snippet": "step7",
-          "focus": 4
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "Here goes. Buy the map, pick the route, check the gate. What do those spaces before print do?",
-      "chapter": "Build and test the whole trip",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "Make the decision",
-          "detail": "The indentation groups each branch.",
-          "snippet": "step8",
-          "focus": 1,
-          "sfx": "coin"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "The colon ends the condition. Indent the work that belongs to it by four spaces. Line else up with if and indent its message too.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "Make the decision",
-          "detail": "The indentation groups each branch.",
-          "snippet": "step8",
-          "focus": 2
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "The test passes, so only the first message runs. On to the keep! I was expecting it to print both.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "Make the decision",
-          "detail": "The indentation groups each branch.",
-          "snippet": "step8",
-          "focus": 4
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Now test the planner like a programmer. Start with six coins. You'll have four after the map, so you should see the waiting message.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "Make the decision",
-          "detail": "The indentation groups each branch.",
-          "snippet": "step8",
-          "focus": 5
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "And I can test closing time separately by putting the money back and changing just the flag. Two ways to miss supper.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "Make the decision",
-          "detail": "The indentation groups each branch.",
-          "snippet": "step8",
-          "focus": 7
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Try those changes in the Python playground at Dunder Quest. The first three lessons have quick checks for each step.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "outro",
-          "heading": "Take the next crossing",
-          "detail": "Names • Lists • Conditions",
-          "sfx": "goal"
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "Next up, the ferryman's accounts. Like and subscribe before he hands me a pencil.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "outro",
-          "heading": "Take the next crossing",
-          "detail": "Names • Lists • Conditions"
-        }
-      ]
-    }
+  "playlists": [
+   "Dunder Quest",
+   "Lessons"
   ],
-  "duration": "4 min 12 sec",
-  "durationIso": "PT4M12S"
+  "video": "AQZOnV9GrJU",
+  "published": "2026-12-25"
+ },
+ "snippets": {
+  "value": {
+   "code": [
+    "coins = 7",
+    "print(coins)"
+   ],
+   "out": "7",
+   "doodle": "coins"
+  },
+  "spend": {
+   "code": [
+    "coins = 7",
+    "coins = coins - 2",
+    "print(coins)"
+   ],
+   "out": "5",
+   "doodle": "five"
+  },
+  "quoted": {
+   "code": [
+    "coins = 5",
+    "print('coins')"
+   ],
+   "out": "coins"
+  },
+  "fstring": {
+   "code": [
+    "coins = 5",
+    "print(f'Coins left: {coins}')"
+   ],
+   "out": "Coins left: 5"
+  },
+  "first": {
+   "code": [
+    "route = ['mill', 'wood', 'keep']",
+    "print(route[1])"
+   ],
+   "out": "wood"
+  },
+  "last": {
+   "code": [
+    "route = ['mill', 'wood', 'keep']",
+    "print(route[0])",
+    "print(route[-1])"
+   ],
+   "out": "mill\nkeep"
+  },
+  "slice": {
+   "code": [
+    "route = ['mill', 'wood', 'keep']",
+    "print(route[1:3])"
+   ],
+   "out": "['wood', 'keep']"
+  },
+  "more": {
+   "code": [
+    "coins = 5",
+    "print(coins > 5)"
+   ],
+   "out": "False"
+  },
+  "atleast": {
+   "code": [
+    "coins = 5",
+    "print(coins >= 5)"
+   ],
+   "out": "True"
+  },
+  "bridge": {
+   "code": [
+    "coins = 5",
+    "bridge_open = True",
+    "",
+    "if coins >= 5 and bridge_open:",
+    "    print('Cross')",
+    "else:",
+    "    print('Face the snail')"
+   ],
+   "out": "Cross"
+  }
+ },
+ "beats": [
+  {
+   "who": "errol",
+   "text": "Here begins the tale of the bravest knight in all the land.",
+   "chapter": "A snail approaches",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "from": "left",
+       "cues": [
+        {
+         "at": 2.4,
+         "pose": "hero"
+        }
+       ]
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "fanfare"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "I fear nothing! No man! No beast! No... What is THAT?",
+   "say": "[grandly] I fear NOTHING! No man! No beast! No... [horrified] What is THAT?",
+   "hold": 0.35,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "cues": [
+        {
+         "at": 0,
+         "pose": "hero"
+        },
+        {
+         "at": "man",
+         "pose": "declare"
+        },
+        {
+         "at": "What",
+         "pose": "fear"
+        }
+       ]
+      },
+      {
+       "who": "snail",
+       "x": 1560,
+       "flip": true,
+       "s": 0.42
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.5
+      },
+      {
+       "at": "What",
+       "x": 900,
+       "y": 430,
+       "z": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "It was a snail.",
+   "hold": 1.1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "snail",
+       "x": 900,
+       "flip": true,
+       "s": 1.5
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 500,
+       "z": 1
+      },
+      {
+       "at": 0.3,
+       "x": 900,
+       "y": 560,
+       "z": 1.25,
+       "slow": 3
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "choir"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "It has my gauntlet! That's a challenge! A duel to the DEATH! How long have I got?",
+   "say": "[panicking] It has my GAUNTLET! That's a challenge! A duel to the DEATH! How long have I got?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "fear",
+       "cues": [
+        {
+         "at": "challenge",
+         "pose": "gasp"
+        },
+        {
+         "at": "DEATH",
+         "pose": "trip"
+        },
+        {
+         "at": "How",
+         "pose": "gasp"
+        }
+       ]
+      },
+      {
+       "who": "snail",
+       "x": 1540,
+       "flip": true,
+       "s": 0.5
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "snail",
+       "z": 2.2,
+       "dy": -20
+      },
+      {
+       "at": "challenge",
+       "on": "render",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "At its present speed? About four minutes.",
+   "say": "[drily] At its present speed? About four minutes.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "fear"
+      },
+      {
+       "who": "snail",
+       "x": 1540,
+       "flip": true,
+       "s": 0.5
+      }
+     ],
+     "props": [
+      {
+       "p": "manicule",
+       "x": 260,
+       "y": 770,
+       "args": [],
+       "rot": 62,
+       "s": 2.4,
+       "at": "four",
+       "front": true
+      }
+     ],
+     "sounds": [
+      [
+       "four",
+       "squelch"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Then I must cross the bridge, and hide. Summon the wizard!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "cues": [
+        {
+         "at": 0,
+         "pose": "point"
+        },
+        {
+         "at": "hide",
+         "pose": "gasp"
+        },
+        {
+         "at": "Summon",
+         "pose": "hero"
+        }
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "BEHOLD! I am Tom! The Enchanter! Master of FIRE! Lord of the...",
+   "say": "[booming, theatrical] BEHOLD! I am Tom! The Enchanter! Master of FIRE! Lord of the...",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "fear",
+       "cues": [
+        {
+         "at": 1.6,
+         "pose": "hips"
+        }
+       ]
+      },
+      {
+       "who": "tom",
+       "x": 1130,
+       "flip": true,
+       "y": 2400,
+       "cues": [
+        {
+         "at": 0.12,
+         "y": 806,
+         "dur": 0.01
+        },
+        {
+         "at": 0.1,
+         "pose": "behold"
+        },
+        {
+         "at": "Enchanter",
+         "pose": "point"
+        },
+        {
+         "at": "FIRE",
+         "pose": "behold",
+         "fire": true
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "boom",
+       "x": 1130,
+       "y": 520,
+       "args": [],
+       "at": 0,
+       "s": 1.5,
+       "front": true
+      },
+      {
+       "p": "boom",
+       "x": 1130,
+       "y": 260,
+       "args": [],
+       "at": "FIRE",
+       "s": 0.8,
+       "front": true
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0
+      },
+      {
+       "at": "FIRE"
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "boom"
+      ],
+      [
+       "FIRE",
+       "boom"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Can I afford the toll?",
+   "hold": 0.35,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 610,
+       "pose": "think",
+       "cues": []
+      },
+      {
+       "who": "tom",
+       "x": 1130,
+       "pose": "behold",
+       "cues": [
+        {
+         "at": 0,
+         "fire": true
+        }
+       ],
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "What? I... yes. Fine. We write it down, and the python works it out.",
+   "say": "[deflated] What? I... yes. Fine. [sighs] We write it down, and the python works it out.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 610,
+       "pose": "hips"
+      },
+      {
+       "who": "tom",
+       "x": 1130,
+       "pose": "behold",
+       "flip": true,
+       "cues": [
+        {
+         "at": 0.35,
+         "pose": "slump",
+         "smoke": true
+        },
+        {
+         "at": "We",
+         "pose": "explain",
+         "smoke": true
+        }
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "tom",
+       "z": 1.45,
+       "dy": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Afternoon. I'm Colin. I do exactly what you write. Not what you meant. People find that upsetting.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 380,
+       "pose": "think"
+      },
+      {
+       "who": "tom",
+       "x": 800,
+       "pose": "idle",
+       "cues": [
+        {
+         "at": 0,
+         "smoke": true
+        }
+       ]
+      },
+      {
+       "who": "colin",
+       "x": 1340,
+       "flip": true,
+       "y": 1500,
+       "cues": [
+        {
+         "at": 0,
+         "y": 806,
+         "dur": 0.4
+        },
+        {
+         "at": "exactly",
+         "pose": "stern"
+        },
+        {
+         "at": "meant",
+         "pose": "bored"
+        },
+        {
+         "at": "upsetting",
+         "pose": "sly"
+        }
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 430,
+       "z": 1
+      },
+      {
+       "at": "exactly",
+       "on": "colin",
+       "z": 1.7
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Why has he got ears?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 380,
+       "pose": "think"
+      },
+      {
+       "who": "tom",
+       "x": 800,
+       "pose": "idle"
+      },
+      {
+       "who": "colin",
+       "x": 1340,
+       "pose": "wide",
+       "flip": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "I have never actually seen a snake.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 380,
+       "pose": "think"
+      },
+      {
+       "who": "tom",
+       "x": 800,
+       "pose": "idle"
+      },
+      {
+       "who": "colin",
+       "x": 1340,
+       "pose": "bored",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "colin",
+       "z": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "Chapter the first. Variables.",
+   "chapter": "Variables: a name for a value",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 380,
+       "pose": "idle"
+      },
+      {
+       "who": "tom",
+       "x": 800,
+       "pose": "idle"
+      },
+      {
+       "who": "colin",
+       "x": 1340,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "slam": {
+      "title": "The Snail",
+      "sub": "in which a knight learns to count",
+      "dur": 2.7
+     },
+     "sounds": [
+      [
+       0,
+       "fanfare"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "How much money have you got?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 610,
+       "pose": "think",
+       "cues": []
+      },
+      {
+       "who": "tom",
+       "x": 1130,
+       "pose": "explain",
+       "cues": [],
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 870,
+       "y": 430,
+       "z": 1.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Seven coins.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 610,
+       "pose": "declare",
+       "cues": []
+      },
+      {
+       "who": "tom",
+       "x": 1130,
+       "pose": "idle",
+       "cues": [],
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "coins",
+       "x": 850,
+       "y": 806,
+       "args": [
+        7
+       ],
+       "at": 0.25,
+       "s": 0.7
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 870,
+       "y": 430,
+       "z": 1.15
+      }
+     ],
+     "sounds": [
+      [
+       0.25,
+       "coins"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Then write: coins, equals, seven. That's a variable. A name, tied to a value.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "value",
+     "heading": "A name for a value",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": "write",
+       "n": 1
+      }
+     ],
+     "focus": [
+      {
+       "at": "variable",
+       "lines": 1
+      }
+     ],
+     "sounds": [
+      [
+       "write",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Nothing happened.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "value",
+     "heading": "A name for a value",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "shrug"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 1
+      }
+     ],
+     "focus": [
+      {
+       "at": 0,
+       "lines": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "You said coins is seven. So it's seven. Did you want a parade?",
+   "say": "[deadpan] You said coins is seven. So it's seven. Did you want a parade?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "value",
+     "heading": "A name for a value",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "hips"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 1
+      }
+     ],
+     "focus": [
+      {
+       "at": 0,
+       "lines": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "To see it, print it.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "value",
+     "heading": "A name for a value",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": "print",
+       "n": 2
+      }
+     ],
+     "focus": [
+      {
+       "at": "print",
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       "print",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Seven.",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "value",
+     "heading": "A name for a value",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "gasp"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 2
+      }
+     ],
+     "focus": [
+      {
+       "at": 0,
+       "lines": 2
+      }
+     ],
+     "out": 0,
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "SORCERY!",
+   "say": "[awestruck, shouting] SORCERY!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 610,
+       "pose": "fear",
+       "cues": []
+      },
+      {
+       "who": "tom",
+       "x": 1130,
+       "pose": "idle",
+       "cues": [],
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.7
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "I arrived on FIRE!",
+   "say": "[outraged] I arrived on FIRE!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 610,
+       "pose": "gasp",
+       "cues": []
+      },
+      {
+       "who": "tom",
+       "x": 1130,
+       "pose": "angry",
+       "cues": [],
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "tom",
+       "z": 1.5,
+       "dy": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "He knew the NUMBER, Tom.",
+   "say": "[whispering, in awe] He knew the NUMBER, Tom.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 610,
+       "pose": "gasp",
+       "cues": []
+      },
+      {
+       "who": "tom",
+       "x": 1130,
+       "pose": "slump",
+       "cues": [],
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 870,
+       "y": 430,
+       "z": 1.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Now, a map costs two. Coins equals coins minus two? That is a LIE! Nothing equals itself minus two!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "spend",
+     "heading": "Spending it",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read",
+       "cues": [
+        {
+         "at": "LIE",
+         "pose": "angry"
+        },
+        {
+         "at": "itself",
+         "pose": "declare"
+        }
+       ]
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 1
+      },
+      {
+       "at": "Coins",
+       "n": 2
+      }
+     ],
+     "focus": [
+      {
+       "at": "LIE",
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       "Coins",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "It isn't a claim. It's an order. Do the right side first. Seven, take away two. Then tie the name to the answer.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "rename",
+     "heading": "coins = coins - 2",
+     "marks": {
+      "minus": "Seven",
+      "move": "tie"
+     },
+     "sounds": [
+      [
+       "Seven",
+       "coins"
+      ],
+      [
+       "tie",
+       "whoosh"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Five.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "spend",
+     "heading": "Spending it",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "gasp"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 3
+      }
+     ],
+     "focus": [
+      {
+       "at": 0,
+       "lines": 3
+      }
+     ],
+     "out": 0,
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "I shall announce my fortune! Print, quote, coins!",
+   "chapter": "Text and f-strings",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "quoted",
+     "heading": "Saying it out loud",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "slump"
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 1
+      },
+      {
+       "at": "Print",
+       "n": 2
+      }
+     ],
+     "focus": [
+      {
+       "at": "Print",
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       "Print",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Coins.",
+   "say": "[flatly] Coins.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "quoted",
+     "heading": "Saying it out loud",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "hero"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "slump"
+      }
+     ],
+     "out": 0,
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Yes, but how many?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "quoted",
+     "heading": "Saying it out loud",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "shrug"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "slump"
+      }
+     ],
+     "out": -9
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Coins.",
+   "say": "[flatly] Coins.",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "quoted",
+     "heading": "Saying it out loud",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "think"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "slump"
+      }
+     ],
+     "out": 0,
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "How MANY coins?",
+   "say": "[losing his temper] How MANY coins?!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "quoted",
+     "heading": "Saying it out loud",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "angry"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "slump"
+      }
+     ],
+     "out": -9,
+     "shakes": [
+      {
+       "at": "MANY"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "You put it in quotes. Quotes means text. So I read out the text.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "quoted",
+     "heading": "Saying it out loud",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "hips"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": -9,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Put an f before the quote, and the name in curly braces. Now he swaps in the value.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "fstring",
+     "heading": "An f-string",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 1
+      },
+      {
+       "at": 0.2,
+       "n": 2
+      }
+     ],
+     "focus": [
+      {
+       "at": "braces",
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       0.2,
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Coins left, five.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "fstring",
+     "heading": "An f-string",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "hero"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": 0,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "And does the f stand for fire?",
+   "say": "[hopeful] And does the f stand for... fire?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "tom",
+       "x": 620,
+       "pose": "whisper"
+      },
+      {
+       "who": "colin",
+       "x": 1240,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 470,
+       "z": 1.25
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Formatted.",
+   "hold": 0.15,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "tom",
+       "x": 620,
+       "pose": "slump"
+      },
+      {
+       "who": "colin",
+       "x": 1240,
+       "pose": "bored",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "colin",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Oh.",
+   "say": "[crushed] Oh.",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "tom",
+       "x": 620,
+       "pose": "slump"
+      },
+      {
+       "who": "colin",
+       "x": 1240,
+       "pose": "bored",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "tom",
+       "z": 1.7,
+       "dy": 50
+      }
+     ],
+     "sounds": [
+      [
+       0.2,
+       "sad"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "Meanwhile, the snail.",
+   "chapter": "Lists start at zero",
+   "hold": 1.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "road",
+     "chars": [
+      {
+       "who": "snail",
+       "x": 820,
+       "flip": true,
+       "s": 1.2,
+       "cues": [
+        {
+         "at": 0,
+         "x": 790,
+         "speed": 0.02
+        }
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 860,
+       "y": 560,
+       "z": 1.15
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "choir"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "My map! The mill, the wood, the keep.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "road",
+     "snippet": "first",
+     "heading": "A list",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": 0.2,
+       "n": 1
+      }
+     ],
+     "sounds": [
+      [
+       0.2,
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Things in order. That's a list. Square brackets, commas between.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "road",
+     "snippet": "first",
+     "heading": "A list",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 1
+      }
+     ],
+     "focus": [
+      {
+       "at": "list",
+       "lines": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Then take me to the first stop! Stop number ONE!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "road",
+     "snippet": "first",
+     "heading": "A list",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "cues": [
+        {
+         "at": 0,
+         "pose": "point"
+        },
+        {
+         "at": "ONE",
+         "pose": "hero"
+        }
+       ]
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 1
+      },
+      {
+       "at": "Stop",
+       "n": 2
+      }
+     ],
+     "focus": [
+      {
+       "at": "ONE",
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       "Stop",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Wood.",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "road",
+     "snippet": "first",
+     "heading": "A list",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "hero"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": 0,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "The first stop is the MILL!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "road",
+     "snippet": "first",
+     "heading": "A list",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "angry"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": -9
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Mill's number zero.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "route",
+     "heading": "Counting from zero",
+     "marks": {
+      "zero": "zero"
+     },
+     "sounds": [
+      [
+       "zero",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Who starts counting at ZERO?",
+   "say": "[incredulous] Who starts counting at ZERO?!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "road",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "angry"
+      },
+      {
+       "who": "colin",
+       "x": 1200,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "I've got no fingers, mate. Where would you start?",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "road",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "think"
+      },
+      {
+       "who": "colin",
+       "x": 1200,
+       "pose": "stern",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "colin",
+       "z": 1.6
+      },
+      {
+       "at": "Where",
+       "x": 900,
+       "y": 450,
+       "z": 1.05
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "The number is how many steps you take from the start. No steps, and you're at the mill. And minus one is always the last.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "route",
+     "heading": "Steps from the start",
+     "marks": {
+      "zero": -9,
+      "last": "minus"
+     },
+     "sounds": [
+      [
+       "minus",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Mill. And keep.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "road",
+     "snippet": "last",
+     "heading": "First and last",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "gasp"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 3
+      }
+     ],
+     "focus": [
+      {
+       "at": 0,
+       "lines": 2
+      },
+      {
+       "at": "keep",
+       "lines": 3
+      }
+     ],
+     "out": 0,
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "I've passed the mill. I only need the rest.",
+   "chapter": "Slices",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "road",
+     "chars": [
+      {
+       "who": "render",
+       "x": 700,
+       "pose": "point"
+      },
+      {
+       "who": "tom",
+       "x": 1180,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 940,
+       "y": 440,
+       "z": 1.12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Then we cut a slice.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "road",
+     "chars": [
+      {
+       "who": "render",
+       "x": 700,
+       "pose": "idle"
+      },
+      {
+       "who": "tom",
+       "x": 1180,
+       "pose": "whisper",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "tom",
+       "z": 1.4,
+       "dy": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "A SWORD! At LAST!",
+   "say": "[overjoyed, shouting] A SWORD! At LAST!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "road",
+     "chars": [
+      {
+       "who": "render",
+       "x": 700,
+       "pose": "hero"
+      },
+      {
+       "who": "tom",
+       "x": 1180,
+       "pose": "shrug",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.35,
+       "dy": 30
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "fanfare"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Start at one. Stop before three.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "slice",
+     "heading": "route[1:3]",
+     "marks": {
+      "one": "one",
+      "three": "three"
+     },
+     "sounds": [
+      [
+       "one",
+       "chop"
+      ],
+      [
+       "three",
+       "chop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Wood. Keep.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "road",
+     "snippet": "slice",
+     "heading": "A slice",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "sword"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 2
+      }
+     ],
+     "out": 0,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Why BEFORE three?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "road",
+     "snippet": "slice",
+     "heading": "A slice",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "think"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": -9,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "The numbers are the gaps, where the blade comes down. Cut at one, cut at three, keep what's in between.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "slice",
+     "heading": "The numbers are the cuts",
+     "marks": {
+      "one": "one",
+      "three": "three"
+     },
+     "sounds": [
+      [
+       "one",
+       "chop"
+      ],
+      [
+       "three",
+       "chop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "The bridge! The toll is five. I have five. Is five more than five?",
+   "chapter": "If, else, and a bridge",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "bridge",
+     "chars": [
+      {
+       "who": "render",
+       "x": 720,
+       "from": "left"
+      },
+      {
+       "who": "tom",
+       "x": 1240,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "sign",
+       "x": 330,
+       "y": 800,
+       "args": [
+        [
+         "TOLL",
+         "5 coins"
+        ]
+       ],
+       "s": 1.05
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 430,
+       "z": 1
+      },
+      {
+       "at": "have",
+       "on": "render",
+       "z": 1.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "False.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "bridge",
+     "snippet": "more",
+     "heading": "Is it more?",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "gasp"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 2
+      }
+     ],
+     "out": 0,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "DOOMED!",
+   "say": "[wailing] DOOMED!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "bridge",
+     "chars": [
+      {
+       "who": "render",
+       "x": 720,
+       "pose": "fear"
+      },
+      {
+       "who": "tom",
+       "x": 1240,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "sign",
+       "x": 330,
+       "y": 800,
+       "args": [
+        [
+         "TOLL",
+         "5 coins"
+        ]
+       ],
+       "s": 1.05
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.6
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "thunder"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Greater than, or EQUAL to.",
+   "say": "[patiently] Greater than, or EQUAL to.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "bridge",
+     "snippet": "atleast",
+     "heading": "Or exactly that?",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "sad"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "point"
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 1
+      },
+      {
+       "at": 0,
+       "n": 2
+      }
+     ],
+     "focus": [
+      {
+       "at": "EQUAL",
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "True.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "bridge",
+     "snippet": "atleast",
+     "heading": "Or exactly that?",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "gasp"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": 0,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "SAVED! What a day I'm having.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "bridge",
+     "chars": [
+      {
+       "who": "render",
+       "x": 720,
+       "pose": "hero"
+      },
+      {
+       "who": "tom",
+       "x": 1240,
+       "pose": "slump",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "sign",
+       "x": 330,
+       "y": 800,
+       "args": [
+        [
+         "TOLL",
+         "5 coins"
+        ]
+       ],
+       "s": 1.05
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "The bridge has to be open, too. So join them with and. Both must be true.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "bridge",
+     "snippet": "bridge",
+     "heading": "The decision",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 1
+      },
+      {
+       "at": 0.2,
+       "n": 2
+      },
+      {
+       "at": "join",
+       "n": 4
+      }
+     ],
+     "focus": [
+      {
+       "at": "Both",
+       "lines": 4
+      }
+     ],
+     "sounds": [
+      [
+       0.2,
+       "quill"
+      ],
+      [
+       "join",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "If the answer's true, he runs the lines under it, four spaces in. Else is for when it isn't.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "bridge",
+     "snippet": "bridge",
+     "heading": "The decision",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 4
+      },
+      {
+       "at": "lines",
+       "n": 5
+      },
+      {
+       "at": "Else",
+       "n": 7
+      }
+     ],
+     "focus": [
+      {
+       "at": "four",
+       "lines": 5
+      },
+      {
+       "at": "Else",
+       "lines": [
+        6,
+        7
+       ]
+      }
+     ],
+     "sounds": [
+      [
+       "lines",
+       "quill"
+      ],
+      [
+       "Else",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "The spaces aren't decoration. They're how I know.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "bridge",
+     "snippet": "bridge",
+     "heading": "The decision",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "think"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "focus": [
+      {
+       "at": 0,
+       "lines": [
+        5,
+        7
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "The snail was upon them.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "bridge",
+     "chars": [
+      {
+       "who": "render",
+       "x": 1050,
+       "pose": "fear"
+      },
+      {
+       "who": "snail",
+       "x": 330,
+       "s": 1.05,
+       "cues": [
+        {
+         "at": 0,
+         "x": 380,
+         "speed": 0.04
+        }
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 620,
+       "y": 520,
+       "z": 1.25
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "choir"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "RUN it, Colin!",
+   "say": "[screaming] RUN it, Colin!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "bridge",
+     "chars": [
+      {
+       "who": "render",
+       "x": 1050,
+       "pose": "trip"
+      },
+      {
+       "who": "snail",
+       "x": 380,
+       "s": 1.05
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Cross.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "bridge",
+     "snippet": "bridge",
+     "heading": "The decision",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "fear"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": 0,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 5
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "HA! Farewell, foul beast! You have no COINS!",
+   "say": "[gleeful, triumphant] HA! Farewell, foul beast! You have no COINS!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "bridge",
+     "chars": [
+      {
+       "who": "render",
+       "x": 760,
+       "pose": "hero",
+       "cues": [
+        {
+         "at": 0.1,
+         "x": 1330,
+         "speed": 1.7
+        },
+        {
+         "at": "Farewell",
+         "pose": "point",
+         "flip": true
+        },
+        {
+         "at": "COINS",
+         "pose": "hero",
+         "flip": true
+        }
+       ]
+      },
+      {
+       "who": "snail",
+       "x": 300,
+       "s": 1.05
+      }
+     ],
+     "props": [
+      {
+       "p": "sign",
+       "x": 330,
+       "y": 800,
+       "args": [
+        [
+         "TOLL",
+         "5 coins"
+        ]
+       ],
+       "s": 1.05
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "Snails cross free.",
+   "say": "[drily] Snails... cross free.",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "bridge",
+     "chars": [
+      {
+       "who": "render",
+       "x": 1330,
+       "pose": "fear",
+       "flip": true,
+       "cues": [
+        {
+         "at": 0,
+         "pose": "hips"
+        },
+        {
+         "at": "free",
+         "pose": "trip"
+        }
+       ]
+      },
+      {
+       "who": "snail",
+       "x": 300,
+       "s": 1.05,
+       "cues": [
+        {
+         "at": 0,
+         "x": 420,
+         "speed": 0.06
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "sign",
+       "x": 330,
+       "y": 800,
+       "args": [
+        [
+         "TOLL",
+         "5 coins"
+        ]
+       ],
+       "s": 1.05,
+       "until": "Snails"
+      },
+      {
+       "p": "sign",
+       "x": 330,
+       "y": 800,
+       "args": [
+        [
+         "SNAILS",
+         "FREE"
+        ]
+       ],
+       "s": 1.05,
+       "at": "Snails",
+       "pop": false
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 420,
+       "y": 560,
+       "z": 1.6
+      },
+      {
+       "at": "free",
+       "x": 900,
+       "y": 430,
+       "z": 1
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "choir"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Change coins to four, and run it again. It's all free to try, at dunderquest dot com slash learn slash python.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "outro",
+     "back": "bridge",
+     "chars": [
+      {
+       "who": "render",
+       "x": 1500,
+       "pose": "trip",
+       "flip": true,
+       "cues": [
+        {
+         "at": 0.4,
+         "x": 2100,
+         "speed": 1.6
+        }
+       ]
+      },
+      {
+       "who": "snail",
+       "x": 560,
+       "s": 0.9
+      },
+      {
+       "who": "tom",
+       "x": 240,
+       "pose": "explain"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "Next time, Sir Render raises an army. It goes badly.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "outro",
+     "back": "bridge",
+     "chars": [
+      {
+       "who": "snail",
+       "x": 620,
+       "s": 0.9
+      },
+      {
+       "who": "tom",
+       "x": 240,
+       "pose": "idle"
+      },
+      {
+       "who": "colin",
+       "x": 1500,
+       "pose": "idle",
+       "flip": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Like and subscribe. Exactly as written.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "outro",
+     "back": "bridge",
+     "chars": [
+      {
+       "who": "snail",
+       "x": 640,
+       "s": 0.9
+      },
+      {
+       "who": "tom",
+       "x": 240,
+       "pose": "idle"
+      },
+      {
+       "who": "colin",
+       "x": 1500,
+       "flip": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }
