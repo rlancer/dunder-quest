@@ -26,21 +26,24 @@ def scene(art, chars, heading=None, detail=None, **k): return act("scene", art, 
 def pov(pose, head=None, hands=False, art="pov_flat", cues=None, sfx="blink", **k):
     """Looking at `pose` out of `head`'s eyes; `hands` holds up what they're carrying (True for the usual,
     or the name of a picture). With no head, `label` says where we're looking from."""
-    return act("pov", art, chars=[{"who": pose, **({"cues": cues} if cues else {})}], head=head, hands=f"hands_{head}" if hands is True else hands or None, sfx=sfx, **k)
+    return act("pov", art, chars=[{"who": pose, **({"cues": cues} if cues else {})}] if pose else [], head=head, hands=f"hands_{head}" if hands is True else hands or None, sfx=sfx, **k)
 def split(snippet, who, heading, detail, focus, sfx=None, art="flat", cues=None):
     return act("split", art, snippet=snippet, chars=[{"who": who, **({"cues": cues} if cues else {})}], heading=heading, detail=detail, focus=focus, sfx=sfx)
 def beat(who, text, do=None, say=None, chapter=None, hold=None, think=None):
     return {"who": who, "text": text, **{k: v for k, v in dict(say=say, chapter=chapter, hold=hold, think=think, do=do).items() if v}}
 def think(who, text, do, **k): return beat(who, text, do, think=True, **k)
 def then(at, shot): return [{**shot[0], "at": f"@{at}" if isinstance(at, str) else at}]
-def outro(art, chars, heading, detail): return act("outro", art, chars=chars, heading=heading, detail=detail, sfx="sting")
+def outro(art, chars, heading, detail, kicker=None): return act("outro", art, chars=chars, heading=heading, detail=detail, kicker=kicker, sfx="sting")
 
 # The voices they have in the Flatmates.js Shorts.
 CAST = {"clive": {"name": "Clive", "voice": "daniel"}, "jazz": {"name": "Jazz", "voice": "callum"}}
 SFX = {"sting": -12, "blink": -15, "slap": -11, "till": -13, "crunch": -14, "type": -19, "twang": -14, "whoosh": -18}
-BACKS = {k: "javascript-rent-book" for k in ("flat", "kitchen", "landing", "pov_flat", "pov_kitchen")} | {"pov_fridge": "javascript-fridge"}  # the episode each was drawn for
+BACKS = {k: "javascript-rent-book" for k in ("flat", "kitchen", "landing", "pov_flat", "pov_kitchen")} | {"pov_fridge": "javascript-fridge"} \
+    | {k: "javascript-spare-key" for k in ("hall", "pov_hall", "bedroom")} \
+    | {k: "javascript-in-a-minute" for k in ("sink", "pov_sink", "bathroom")} \
+    | {k: "javascript-inspection" for k in ("peephole", "empty", "pov_landing")}  # the episode each was drawn for
 
-def write(slug, episode, beats, snippets, title, summary, story, thumb, thumb_thought, thumb_cast, thumb_alt, tags, hashtags, level, thumb_art="pov_flat"):
+def write(slug, episode, beats, snippets, title, summary, story, thumb, thumb_thought, thumb_cast, thumb_alt, tags, hashtags, level, thumb_art="pov_flat", thumb_pan=0):
     """Writes the episode's video.json, keeping its chapter times, length and YouTube ID: run render.ts --stills, then
     times.py, then this again."""
     out = HOME / slug / "video.json"
@@ -49,13 +52,13 @@ def write(slug, episode, beats, snippets, title, summary, story, thumb, thumb_th
     for c, o in zip(chapters, old.get("chapters", [])): c["at"] = o["at"]
     shots = [a for b in beats for a in b.get("do", [])]
     # Only the poses this episode uses, so drawing one for the next leaves this file alone.
-    poses = {thumb_cast[0][0], *(p for a in shots for c in a.get("chars", []) for p in [c["who"], *(q["pose"] for q in c.get("cues", []))])}
+    poses = {*(p for p, _ in thumb_cast), *(p for a in shots for c in a.get("chars", []) for p in [c["who"], *(q["pose"] for q in c.get("cues", []))])}
     times = "\n".join(f"{c['at']} {c['title']}" for c in chapters)
     video = {
         "episode": episode, "series": "Peep Scope", "title": title, "summary": summary, "level": level,
         "duration": old.get("duration", "4 min"), "durationIso": old.get("durationIso", "PT4M0S"),
         "thumbnail": f"videos/{slug}.png", "thumbnailAlt": thumb_alt, "thumb": thumb, "thumbThought": thumb_thought,
-        "thumbArt": thumb_art, "thumbFloor": 288, "thumbCast": thumb_cast,
+        "thumbArt": thumb_art, "thumbFloor": 288, "thumbCast": thumb_cast, **({"thumbPan": thumb_pan} if thumb_pan else {}),
         "url": "dunderquest.com/learn/javascript", "fps": 30, "tempo": 1.07, "lipsync": True, "rig": {k: v for k, v in RIG.items() if k in poses},
         "art": {**{k: f"content/videos/javascript/{BACKS[k]}/art/{k}.png" for k in sorted({thumb_art, *(a["art"] for a in shots)})},
                 **{k: f"content/videos/javascript/art/{k}.png" for k in sorted({a["hands"] for a in shots if a.get("hands")})},

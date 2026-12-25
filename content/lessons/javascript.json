@@ -736,7 +736,12 @@
       "level": "intermediate",
       "title": "Copies, spread and shared objects",
       "summary": "Tell a second name from a second object, and copy one without sharing its insides.",
-      "intro": "Clive gives Jazz a copy of the rent book. Is it a copy, or is it the same book with two people holding it? For objects and arrays, = gives you the same book.",
+      "intro": "Clive gives Jazz a copy of the chores rota. Is it a copy, or is it the same rota with two people holding it? For objects and arrays, = gives you the same rota.",
+      "video": {
+        "slug": "javascript-spare-key",
+        "start": "0:00",
+        "label": "Copies, spread and structuredClone"
+      },
       "cards": [
         {
           "id": "same-object",
@@ -744,12 +749,12 @@
           "title": "Two names, one object",
           "lang": "JavaScript",
           "code": [
-            "const book = { jazz: 0 };",
-            "const jazzCopy = book;",
+            "const rota = { bins: \"Jazz\", dishes: \"Jazz\" };",
+            "const copy = rota;",
             "",
-            "jazzCopy.jazz = 450;",
-            "console.log(book.jazz); // 450",
-            "console.log(book === jazzCopy); // true"
+            "copy.bins = \"Clive\";",
+            "console.log(rota.bins); // Clive",
+            "console.log(rota === copy); // true"
           ],
           "insight": "= doesn't copy an object. Both names now lead to the same one, so a change through either shows up through both."
         },
@@ -759,13 +764,13 @@
           "title": "const locks the name",
           "lang": "JavaScript",
           "code": [
-            "const book = { jazz: 0 };",
+            "const rota = { bins: \"Jazz\" };",
             "",
-            "book.jazz = 20;",
-            "console.log(book.jazz); // 20"
+            "rota.bins = \"Clive\";",
+            "console.log(rota.bins); // Clive"
           ],
-          "insight": "const stops book from being pointed at a different object. The object itself can still change.",
-          "warning": "Object.freeze(book) stops changes to its own properties, though not to objects inside it."
+          "insight": "const stops rota from being pointed at a different object. The object itself can still change.",
+          "warning": "Object.freeze(rota) stops changes to its own properties, though not to objects inside it."
         },
         {
           "id": "spread",
@@ -773,12 +778,12 @@
           "title": "Copy with a change",
           "lang": "JavaScript",
           "code": [
-            "const book = { jazz: 0, clive: 450 };",
-            "const updated = { ...book, jazz: 20 };",
+            "const rota = { bins: \"Jazz\", dishes: \"Jazz\" };",
+            "const copy = { ...rota, bins: \"Clive\" };",
             "",
-            "console.log(book.jazz, updated.jazz); // 0 20"
+            "console.log(rota.bins, copy.bins); // Jazz Clive"
           ],
-          "insight": "{ ...book } makes a new object with the same properties. Later ones win, so put your changes after the spread."
+          "insight": "{ ...rota } makes a new object with the same properties. Later ones win, so put your changes after the spread."
         },
         {
           "id": "shallow-copy",
@@ -786,15 +791,15 @@
           "title": "Spread copies one layer",
           "lang": "JavaScript",
           "code": [
-            "const flat = { rent: 450, mates: [\"Clive\"] };",
-            "const shallow = { ...flat };",
-            "const deep = structuredClone(flat);",
+            "const rota = { week: 1, jazz: [\"bins\", \"dishes\"] };",
+            "const shallow = { ...rota };",
+            "const deep = structuredClone(rota);",
             "",
-            "flat.mates.push(\"Jazz\");",
-            "console.log(shallow.mates.length); // 2",
-            "console.log(deep.mates.length); // 1"
+            "rota.jazz.pop(); // takes the last one off",
+            "console.log(shallow.jazz.length); // 1",
+            "console.log(deep.jazz.length); // 2"
           ],
-          "insight": "The spread copy has its own rent, but shares the mates array. structuredClone() copies all the way down.",
+          "insight": "The spread copy has its own week, but shares the jazz array. structuredClone() copies all the way down.",
           "warning": "structuredClone() can't copy functions: it throws a DataCloneError."
         }
       ],
@@ -856,6 +861,11 @@
       "title": "Scope, closures and this",
       "summary": "Know where a name can be seen, what a function remembers, and what this points to.",
       "intro": "Every pair of curly brackets is a room. Names declared inside stay inside. A function made in a room can still see it after everybody else has left.",
+      "video": {
+        "slug": "javascript-spare-key",
+        "start": "1:25",
+        "label": "Scope, closures and this"
+      },
       "cards": [
         {
           "id": "block-scope",
@@ -879,18 +889,19 @@
           "title": "A function remembers",
           "lang": "JavaScript",
           "code": [
-            "function makeTab() {",
-            "  let total = 0;",
-            "  return (price) => (total += price);",
+            "function makeKey() {",
+            "  let uses = 0;",
+            "  return () => ++uses;",
             "}",
             "",
-            "const jazz = makeTab();",
-            "const clive = makeTab();",
-            "jazz(3);",
-            "console.log(jazz(4)); // 7",
-            "console.log(clive(2)); // 2"
+            "const clives = makeKey();",
+            "const jazzs = makeKey();",
+            "jazzs();",
+            "jazzs();",
+            "console.log(jazzs()); // 3",
+            "console.log(clives()); // 1"
           ],
-          "insight": "The function that makeTab returns keeps hold of total. That's a closure. Each call to makeTab makes a new total, so the tabs don't mix."
+          "insight": "The function that makeKey returns keeps hold of uses, and ++ adds one to it each time the key is turned. That's a closure. Each call to makeKey makes a new uses, so the two keys count separately."
         },
         {
           "id": "loop-variable",
@@ -989,6 +1000,11 @@
       "title": "Timers and the event loop",
       "summary": "See why setTimeout(…, 0) waits, and why a long loop freezes the page.",
       "intro": "JavaScript does one thing at a time. Anything for later goes in a queue, and the queue only moves when the code that's running has finished. That's the event loop.",
+      "video": {
+        "slug": "javascript-in-a-minute",
+        "start": "0:00",
+        "label": "Timers and the event loop"
+      },
       "cards": [
         {
           "id": "later",
@@ -1092,6 +1108,11 @@
       "title": "Promises, async and await",
       "summary": "Wait for something that isn't ready, handle it going wrong, and wait for several at once.",
       "intro": "\"I'll do it in a minute.\" That's a promise: not the thing, but something that will become the thing, or an excuse. await is how you hold somebody to it.",
+      "video": {
+        "slug": "javascript-in-a-minute",
+        "start": "1:06",
+        "label": "Promises, async and await"
+      },
       "cards": [
         {
           "id": "async-await",
@@ -1118,14 +1139,14 @@
           "title": "A broken promise",
           "lang": "JavaScript",
           "code": [
-            "async function payRent() {",
-            "  throw new Error(\"Bit short this month\");",
+            "async function washUp() {",
+            "  throw new Error(\"No sponge\");",
             "}",
             "",
             "try {",
-            "  await payRent();",
+            "  await washUp();",
             "} catch (error) {",
-            "  console.log(error.message); // Bit short this month",
+            "  console.log(error.message); // No sponge",
             "}"
           ],
           "insight": "An error inside an async function rejects its promise. When you await it, the error is thrown again where you are, so try and catch work as usual.",
@@ -1158,7 +1179,8 @@
             "];",
             "",
             "const results = await Promise.allSettled(chores);",
-            "console.log(results.map((r) => r.status).join(\", \")); // fulfilled, rejected"
+            "const statuses = results.map((result) => result.status);",
+            "console.log(statuses.join(\", \")); // fulfilled, rejected"
           ],
           "insight": "allSettled waits for all of them, however they turn out. Each result has a status, and then a value or a reason."
         }
@@ -1216,6 +1238,11 @@
       "title": "fetch and HTTP errors",
       "summary": "Get data from a server, check it worked, send some back, and give up in good time.",
       "intro": "Asking a server for something can go wrong in two ways. You may get no answer, or you may get an answer that says no. fetch treats those very differently.",
+      "video": {
+        "slug": "javascript-inspection",
+        "start": "0:00",
+        "label": "fetch, HTTP errors and timeouts"
+      },
       "cards": [
         {
           "id": "get-json",
@@ -1328,6 +1355,11 @@
       "title": "Build a rent form in the page",
       "summary": "Find elements, handle a submit, and show what people typed without letting it run.",
       "intro": "Everything so far has printed to the console. This lesson puts it on a page: a form, a sum, and an answer the reader can see.",
+      "video": {
+        "slug": "javascript-inspection",
+        "start": "1:15",
+        "label": "A form in the page"
+      },
       "cards": [
         {
           "id": "form-html",

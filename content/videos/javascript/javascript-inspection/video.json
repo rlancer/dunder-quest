@@ -1,0 +1,1157 @@
+{
+  "episode": 5,
+  "series": "Peep Scope",
+  "title": "JavaScript fetch, HTTP Errors & Forms: Build a Working Page, Safely",
+  "summary": "Get JSON with fetch, handle a 404 that fetch thinks went fine, send a POST, give up on a slow server, and build a form in the page without letting strangers run code in it.",
+  "level": "advanced",
+  "duration": "3 min",
+  "durationIso": "PT2M41S",
+  "thumbnail": "videos/javascript-inspection.png",
+  "thumbnailAlt": "Pixel art through a front door's peephole: a stern landlady with a grey perm, a plum raincoat and a clipboard glares into the lens on a wet Croydon walkway.",
+  "thumb": [
+    "404 ISN'T",
+    "AN ERROR?",
+    "fetch · forms · A parody of Peep Show"
+  ],
+  "thumbThought": "“She’s brought a clipboard.”",
+  "thumbArt": "peephole",
+  "thumbFloor": 288,
+  "thumbCast": [],
+  "thumbPan": 112,
+  "url": "dunderquest.com/learn/javascript",
+  "fps": 30,
+  "tempo": 1.07,
+  "lipsync": true,
+  "rig": {
+    "clive_fold": {
+      "w": 42,
+      "h": 187,
+      "left": -19,
+      "bodies": 2,
+      "head": true,
+      "pov": false
+    },
+    "jazz_slouch": {
+      "w": 65,
+      "h": 166,
+      "left": -33,
+      "bodies": 2,
+      "head": true,
+      "pov": false
+    },
+    "jazz_shrug": {
+      "w": 99,
+      "h": 163,
+      "left": -49,
+      "bodies": 2,
+      "head": true,
+      "pov": false
+    },
+    "jazz_bag": {
+      "w": 100,
+      "h": 124,
+      "left": -59,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "clive_hanger": {
+      "w": 47,
+      "h": 185,
+      "left": -19,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "jazz_shifty": {
+      "w": 74,
+      "h": 165,
+      "left": -37,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "clive_laptop": {
+      "w": 73,
+      "h": 188,
+      "left": -24,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "clive_hide": {
+      "w": 80,
+      "h": 185,
+      "left": -42,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "clive_moved": {
+      "w": 41,
+      "h": 188,
+      "left": -18,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "jazz_laptop": {
+      "w": 82,
+      "h": 164,
+      "left": -33,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "jazz_cushion": {
+      "w": 83,
+      "h": 117,
+      "left": -40,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "jazz_money": {
+      "w": 70,
+      "h": 166,
+      "left": -39,
+      "bodies": 1,
+      "head": false,
+      "pov": false
+    },
+    "jazz_cash": {
+      "w": 158,
+      "h": 214,
+      "left": -79,
+      "bodies": 1,
+      "head": false,
+      "pov": true
+    },
+    "jazz_cagey": {
+      "w": 152,
+      "h": 214,
+      "left": -76,
+      "bodies": 1,
+      "head": false,
+      "pov": true
+    },
+    "clive_suspect": {
+      "w": 128,
+      "h": 226,
+      "left": -64,
+      "bodies": 1,
+      "head": false,
+      "pov": true
+    },
+    "clive_horror": {
+      "w": 128,
+      "h": 226,
+      "left": -64,
+      "bodies": 1,
+      "head": false,
+      "pov": true
+    },
+    "jazz_guilty": {
+      "w": 159,
+      "h": 211,
+      "left": -80,
+      "bodies": 1,
+      "head": false,
+      "pov": true
+    }
+  },
+  "art": {
+    "empty": "content/videos/javascript/javascript-inspection/art/empty.png",
+    "flat": "content/videos/javascript/javascript-rent-book/art/flat.png",
+    "landing": "content/videos/javascript/javascript-rent-book/art/landing.png",
+    "peephole": "content/videos/javascript/javascript-inspection/art/peephole.png",
+    "pov_flat": "content/videos/javascript/javascript-rent-book/art/pov_flat.png",
+    "hands_clive_laptop": "content/videos/javascript/art/hands_clive_laptop.png",
+    "act/clive_fold_b0": "content/videos/javascript/art/act/clive_fold_b0.png",
+    "act/clive_fold_b1": "content/videos/javascript/art/act/clive_fold_b1.png",
+    "act/clive_fold_m0e0": "content/videos/javascript/art/act/clive_fold_m0e0.png",
+    "act/clive_fold_m0e1": "content/videos/javascript/art/act/clive_fold_m0e1.png",
+    "act/clive_fold_m1e0": "content/videos/javascript/art/act/clive_fold_m1e0.png",
+    "act/clive_fold_m1e1": "content/videos/javascript/art/act/clive_fold_m1e1.png",
+    "act/clive_fold_m2e0": "content/videos/javascript/art/act/clive_fold_m2e0.png",
+    "act/clive_fold_m2e1": "content/videos/javascript/art/act/clive_fold_m2e1.png",
+    "act/clive_hanger_b0": "content/videos/javascript/art/act/clive_hanger_b0.png",
+    "act/clive_hanger_m0e0": "content/videos/javascript/art/act/clive_hanger_m0e0.png",
+    "act/clive_hanger_m0e1": "content/videos/javascript/art/act/clive_hanger_m0e1.png",
+    "act/clive_hanger_m1e0": "content/videos/javascript/art/act/clive_hanger_m1e0.png",
+    "act/clive_hanger_m1e1": "content/videos/javascript/art/act/clive_hanger_m1e1.png",
+    "act/clive_hanger_m2e0": "content/videos/javascript/art/act/clive_hanger_m2e0.png",
+    "act/clive_hanger_m2e1": "content/videos/javascript/art/act/clive_hanger_m2e1.png",
+    "act/clive_hide_b0": "content/videos/javascript/art/act/clive_hide_b0.png",
+    "act/clive_hide_m0e0": "content/videos/javascript/art/act/clive_hide_m0e0.png",
+    "act/clive_hide_m0e1": "content/videos/javascript/art/act/clive_hide_m0e1.png",
+    "act/clive_hide_m1e0": "content/videos/javascript/art/act/clive_hide_m1e0.png",
+    "act/clive_hide_m1e1": "content/videos/javascript/art/act/clive_hide_m1e1.png",
+    "act/clive_hide_m2e0": "content/videos/javascript/art/act/clive_hide_m2e0.png",
+    "act/clive_hide_m2e1": "content/videos/javascript/art/act/clive_hide_m2e1.png",
+    "act/clive_horror_b0": "content/videos/javascript/art/act/clive_horror_b0.png",
+    "act/clive_horror_m0e0": "content/videos/javascript/art/act/clive_horror_m0e0.png",
+    "act/clive_horror_m0e1": "content/videos/javascript/art/act/clive_horror_m0e1.png",
+    "act/clive_horror_m1e0": "content/videos/javascript/art/act/clive_horror_m1e0.png",
+    "act/clive_horror_m1e1": "content/videos/javascript/art/act/clive_horror_m1e1.png",
+    "act/clive_horror_m2e0": "content/videos/javascript/art/act/clive_horror_m2e0.png",
+    "act/clive_horror_m2e1": "content/videos/javascript/art/act/clive_horror_m2e1.png",
+    "act/clive_laptop_b0": "content/videos/javascript/art/act/clive_laptop_b0.png",
+    "act/clive_laptop_m0e0": "content/videos/javascript/art/act/clive_laptop_m0e0.png",
+    "act/clive_laptop_m0e1": "content/videos/javascript/art/act/clive_laptop_m0e1.png",
+    "act/clive_laptop_m1e0": "content/videos/javascript/art/act/clive_laptop_m1e0.png",
+    "act/clive_laptop_m1e1": "content/videos/javascript/art/act/clive_laptop_m1e1.png",
+    "act/clive_laptop_m2e0": "content/videos/javascript/art/act/clive_laptop_m2e0.png",
+    "act/clive_laptop_m2e1": "content/videos/javascript/art/act/clive_laptop_m2e1.png",
+    "act/clive_moved_b0": "content/videos/javascript/art/act/clive_moved_b0.png",
+    "act/clive_moved_m0e0": "content/videos/javascript/art/act/clive_moved_m0e0.png",
+    "act/clive_moved_m0e1": "content/videos/javascript/art/act/clive_moved_m0e1.png",
+    "act/clive_moved_m1e0": "content/videos/javascript/art/act/clive_moved_m1e0.png",
+    "act/clive_moved_m1e1": "content/videos/javascript/art/act/clive_moved_m1e1.png",
+    "act/clive_moved_m2e0": "content/videos/javascript/art/act/clive_moved_m2e0.png",
+    "act/clive_moved_m2e1": "content/videos/javascript/art/act/clive_moved_m2e1.png",
+    "act/clive_suspect_b0": "content/videos/javascript/art/act/clive_suspect_b0.png",
+    "act/clive_suspect_m0e0": "content/videos/javascript/art/act/clive_suspect_m0e0.png",
+    "act/clive_suspect_m0e1": "content/videos/javascript/art/act/clive_suspect_m0e1.png",
+    "act/clive_suspect_m1e0": "content/videos/javascript/art/act/clive_suspect_m1e0.png",
+    "act/clive_suspect_m1e1": "content/videos/javascript/art/act/clive_suspect_m1e1.png",
+    "act/clive_suspect_m2e0": "content/videos/javascript/art/act/clive_suspect_m2e0.png",
+    "act/clive_suspect_m2e1": "content/videos/javascript/art/act/clive_suspect_m2e1.png",
+    "act/jazz_bag_b0": "content/videos/javascript/art/act/jazz_bag_b0.png",
+    "act/jazz_bag_m0e0": "content/videos/javascript/art/act/jazz_bag_m0e0.png",
+    "act/jazz_bag_m0e1": "content/videos/javascript/art/act/jazz_bag_m0e1.png",
+    "act/jazz_bag_m1e0": "content/videos/javascript/art/act/jazz_bag_m1e0.png",
+    "act/jazz_bag_m1e1": "content/videos/javascript/art/act/jazz_bag_m1e1.png",
+    "act/jazz_bag_m2e0": "content/videos/javascript/art/act/jazz_bag_m2e0.png",
+    "act/jazz_bag_m2e1": "content/videos/javascript/art/act/jazz_bag_m2e1.png",
+    "act/jazz_cagey_b0": "content/videos/javascript/art/act/jazz_cagey_b0.png",
+    "act/jazz_cagey_m0e0": "content/videos/javascript/art/act/jazz_cagey_m0e0.png",
+    "act/jazz_cagey_m0e1": "content/videos/javascript/art/act/jazz_cagey_m0e1.png",
+    "act/jazz_cagey_m1e0": "content/videos/javascript/art/act/jazz_cagey_m1e0.png",
+    "act/jazz_cagey_m1e1": "content/videos/javascript/art/act/jazz_cagey_m1e1.png",
+    "act/jazz_cagey_m2e0": "content/videos/javascript/art/act/jazz_cagey_m2e0.png",
+    "act/jazz_cagey_m2e1": "content/videos/javascript/art/act/jazz_cagey_m2e1.png",
+    "act/jazz_cash_b0": "content/videos/javascript/art/act/jazz_cash_b0.png",
+    "act/jazz_cash_m0e0": "content/videos/javascript/art/act/jazz_cash_m0e0.png",
+    "act/jazz_cash_m0e1": "content/videos/javascript/art/act/jazz_cash_m0e1.png",
+    "act/jazz_cash_m1e0": "content/videos/javascript/art/act/jazz_cash_m1e0.png",
+    "act/jazz_cash_m1e1": "content/videos/javascript/art/act/jazz_cash_m1e1.png",
+    "act/jazz_cash_m2e0": "content/videos/javascript/art/act/jazz_cash_m2e0.png",
+    "act/jazz_cash_m2e1": "content/videos/javascript/art/act/jazz_cash_m2e1.png",
+    "act/jazz_cushion_b0": "content/videos/javascript/art/act/jazz_cushion_b0.png",
+    "act/jazz_cushion_m0e0": "content/videos/javascript/art/act/jazz_cushion_m0e0.png",
+    "act/jazz_cushion_m0e1": "content/videos/javascript/art/act/jazz_cushion_m0e1.png",
+    "act/jazz_cushion_m1e0": "content/videos/javascript/art/act/jazz_cushion_m1e0.png",
+    "act/jazz_cushion_m1e1": "content/videos/javascript/art/act/jazz_cushion_m1e1.png",
+    "act/jazz_cushion_m2e0": "content/videos/javascript/art/act/jazz_cushion_m2e0.png",
+    "act/jazz_cushion_m2e1": "content/videos/javascript/art/act/jazz_cushion_m2e1.png",
+    "act/jazz_guilty_b0": "content/videos/javascript/art/act/jazz_guilty_b0.png",
+    "act/jazz_guilty_m0e0": "content/videos/javascript/art/act/jazz_guilty_m0e0.png",
+    "act/jazz_guilty_m0e1": "content/videos/javascript/art/act/jazz_guilty_m0e1.png",
+    "act/jazz_guilty_m1e0": "content/videos/javascript/art/act/jazz_guilty_m1e0.png",
+    "act/jazz_guilty_m1e1": "content/videos/javascript/art/act/jazz_guilty_m1e1.png",
+    "act/jazz_guilty_m2e0": "content/videos/javascript/art/act/jazz_guilty_m2e0.png",
+    "act/jazz_guilty_m2e1": "content/videos/javascript/art/act/jazz_guilty_m2e1.png",
+    "act/jazz_laptop_b0": "content/videos/javascript/art/act/jazz_laptop_b0.png",
+    "act/jazz_laptop_m0e0": "content/videos/javascript/art/act/jazz_laptop_m0e0.png",
+    "act/jazz_laptop_m0e1": "content/videos/javascript/art/act/jazz_laptop_m0e1.png",
+    "act/jazz_laptop_m1e0": "content/videos/javascript/art/act/jazz_laptop_m1e0.png",
+    "act/jazz_laptop_m1e1": "content/videos/javascript/art/act/jazz_laptop_m1e1.png",
+    "act/jazz_laptop_m2e0": "content/videos/javascript/art/act/jazz_laptop_m2e0.png",
+    "act/jazz_laptop_m2e1": "content/videos/javascript/art/act/jazz_laptop_m2e1.png",
+    "act/jazz_money_b0": "content/videos/javascript/art/act/jazz_money_b0.png",
+    "act/jazz_money_m0e0": "content/videos/javascript/art/act/jazz_money_m0e0.png",
+    "act/jazz_money_m0e1": "content/videos/javascript/art/act/jazz_money_m0e1.png",
+    "act/jazz_money_m1e0": "content/videos/javascript/art/act/jazz_money_m1e0.png",
+    "act/jazz_money_m1e1": "content/videos/javascript/art/act/jazz_money_m1e1.png",
+    "act/jazz_money_m2e0": "content/videos/javascript/art/act/jazz_money_m2e0.png",
+    "act/jazz_money_m2e1": "content/videos/javascript/art/act/jazz_money_m2e1.png",
+    "act/jazz_shifty_b0": "content/videos/javascript/art/act/jazz_shifty_b0.png",
+    "act/jazz_shifty_m0e0": "content/videos/javascript/art/act/jazz_shifty_m0e0.png",
+    "act/jazz_shifty_m0e1": "content/videos/javascript/art/act/jazz_shifty_m0e1.png",
+    "act/jazz_shifty_m1e0": "content/videos/javascript/art/act/jazz_shifty_m1e0.png",
+    "act/jazz_shifty_m1e1": "content/videos/javascript/art/act/jazz_shifty_m1e1.png",
+    "act/jazz_shifty_m2e0": "content/videos/javascript/art/act/jazz_shifty_m2e0.png",
+    "act/jazz_shifty_m2e1": "content/videos/javascript/art/act/jazz_shifty_m2e1.png",
+    "act/jazz_shrug_b0": "content/videos/javascript/art/act/jazz_shrug_b0.png",
+    "act/jazz_shrug_b1": "content/videos/javascript/art/act/jazz_shrug_b1.png",
+    "act/jazz_shrug_m0e0": "content/videos/javascript/art/act/jazz_shrug_m0e0.png",
+    "act/jazz_shrug_m0e1": "content/videos/javascript/art/act/jazz_shrug_m0e1.png",
+    "act/jazz_shrug_m1e0": "content/videos/javascript/art/act/jazz_shrug_m1e0.png",
+    "act/jazz_shrug_m1e1": "content/videos/javascript/art/act/jazz_shrug_m1e1.png",
+    "act/jazz_shrug_m2e0": "content/videos/javascript/art/act/jazz_shrug_m2e0.png",
+    "act/jazz_shrug_m2e1": "content/videos/javascript/art/act/jazz_shrug_m2e1.png",
+    "act/jazz_slouch_b0": "content/videos/javascript/art/act/jazz_slouch_b0.png",
+    "act/jazz_slouch_b1": "content/videos/javascript/art/act/jazz_slouch_b1.png",
+    "act/jazz_slouch_m0e0": "content/videos/javascript/art/act/jazz_slouch_m0e0.png",
+    "act/jazz_slouch_m0e1": "content/videos/javascript/art/act/jazz_slouch_m0e1.png",
+    "act/jazz_slouch_m1e0": "content/videos/javascript/art/act/jazz_slouch_m1e0.png",
+    "act/jazz_slouch_m1e1": "content/videos/javascript/art/act/jazz_slouch_m1e1.png",
+    "act/jazz_slouch_m2e0": "content/videos/javascript/art/act/jazz_slouch_m2e0.png",
+    "act/jazz_slouch_m2e1": "content/videos/javascript/art/act/jazz_slouch_m2e1.png"
+  },
+  "music": {
+    "file": "content/videos/javascript/music_flat.ogg",
+    "gain_db": -10,
+    "duck": true
+  },
+  "sfxFiles": {
+    "sting": "content/videos/javascript/sfx/sting.ogg",
+    "blink": "content/videos/javascript/sfx/blink.ogg",
+    "slap": "content/videos/javascript/sfx/slap.ogg",
+    "till": "content/videos/javascript/sfx/till.ogg",
+    "crunch": "content/videos/javascript/sfx/crunch.ogg",
+    "type": "content/videos/javascript/sfx/type.ogg",
+    "twang": "content/videos/javascript/sfx/twang.ogg",
+    "whoosh": "content/videos/javascript/sfx/whoosh.ogg"
+  },
+  "sfxGain": {
+    "sting": -12,
+    "blink": -15,
+    "slap": -11,
+    "till": -13,
+    "crunch": -14,
+    "type": -19,
+    "twang": -14,
+    "whoosh": -18
+  },
+  "cast": {
+    "clive": {
+      "name": "Clive",
+      "voice": "daniel"
+    },
+    "jazz": {
+      "name": "Jazz",
+      "voice": "callum"
+    }
+  },
+  "chapters": [
+    {
+      "at": "0:00",
+      "title": "fetch and JSON"
+    },
+    {
+      "at": "0:33",
+      "title": "404s, POST and timeouts"
+    },
+    {
+      "at": "1:15",
+      "title": "A form in the page"
+    },
+    {
+      "at": "1:44",
+      "title": "textContent, not innerHTML"
+    }
+  ],
+  "youtube": {
+    "title": "JavaScript fetch, HTTP Errors & Forms: Build a Working Page, Safely",
+    "description": "Get JSON with fetch, handle a 404 that fetch thinks went fine, send a POST, give up on a slow server, and build a form in the page without letting strangers run code in it.\n\nPeep Scope • JavaScript course, episode 5 of 5. A parody of Peep Show, in which two flatmates in a small Croydon flat learn JavaScript and you hear everything they think. In the finale, the landlady arrives a day early and wants the rent on a website, and the book from episode 1 has one more surprise in it. Every snippet on screen comes from our lessons, and its output is checked in Node.js and Chrome. Not affiliated with or endorsed by the makers of Peep Show.\n\nChapters\n0:00 fetch and JSON\n0:33 404s, POST and timeouts\n1:15 A form in the page\n1:44 textContent, not innerHTML\n\nRead the lessons, run the code and take the quick checks for free at https://dunderquest.com/learn/javascript/\n\nLike and subscribe for more Dunder Quest coding lessons! #JavaScript #WebDevelopment #LearnToCode",
+    "tags": [
+      "javascript fetch",
+      "fetch api tutorial",
+      "javascript 404 error",
+      "response.ok",
+      "javascript post request",
+      "javascript form submit",
+      "preventDefault",
+      "innerHTML vs textContent",
+      "xss javascript",
+      "abortsignal timeout",
+      "learn javascript",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "JavaScript",
+      "Lessons"
+    ],
+    "video": "TLVwCILDnaQ",
+    "published": "2026-12-25"
+  },
+  "snippets": {
+    "get": {
+      "card": "get-json",
+      "lang": "JavaScript",
+      "title": "Ask, then read",
+      "code": [
+        "const response = await fetch(\"/api/mates/jazz\");",
+        "const jazz = await response.json();",
+        "",
+        "console.log(jazz.name, jazz.paid); // Jazz 0"
+      ]
+    },
+    "ok": {
+      "card": "check-ok",
+      "lang": "JavaScript",
+      "title": "Check response.ok",
+      "code": [
+        "async function getMate(id) {",
+        "  const response = await fetch(`/api/mates/${encodeURIComponent(id)}`);",
+        "  if (!response.ok) throw new Error(`HTTP ${response.status}`);",
+        "  return response.json();",
+        "}",
+        "",
+        "try {",
+        "  await getMate(\"tess\");",
+        "} catch (error) {",
+        "  console.log(error.message); // HTTP 404",
+        "}"
+      ]
+    },
+    "post": {
+      "card": "post-json",
+      "lang": "JavaScript",
+      "title": "Send some JSON",
+      "code": [
+        "const response = await fetch(\"/api/payments\", {",
+        "  method: \"POST\",",
+        "  headers: { \"Content-Type\": \"application/json\" },",
+        "  body: JSON.stringify({ name: \"Jazz\", paid: 20 }),",
+        "});",
+        "",
+        "console.log(response.status); // 201"
+      ]
+    },
+    "time": {
+      "card": "timeout",
+      "lang": "JavaScript",
+      "title": "Don't wait for ever",
+      "code": [
+        "try {",
+        "  await fetch(\"/api/slow\", { signal: AbortSignal.timeout(50) });",
+        "} catch (error) {",
+        "  console.log(error.name); // TimeoutError",
+        "}"
+      ]
+    },
+    "html": {
+      "card": "form-html",
+      "lang": "HTML",
+      "title": "The page",
+      "code": [
+        "<form id=\"rent\">",
+        "  <label>Name <input name=\"mate\" required></label>",
+        "  <label>Paid £<input name=\"paid\" type=\"number\" min=\"0\" required></label>",
+        "  <button>Save</button>",
+        "</form>",
+        "<p id=\"status\" role=\"status\"></p>",
+        "<script type=\"module\" src=\"rent.js\"></script>"
+      ]
+    },
+    "submit": {
+      "card": "submit",
+      "lang": "JavaScript",
+      "title": "Answer the form yourself",
+      "code": [
+        "const form = document.querySelector(\"#rent\");",
+        "const message = document.querySelector(\"#status\");",
+        "",
+        "form.addEventListener(\"submit\", (event) => {",
+        "  event.preventDefault();",
+        "  const data = new FormData(form);",
+        "  const paid = Number(data.get(\"paid\"));",
+        "  message.textContent = `${data.get(\"mate\")} owes £${450 - paid}`;",
+        "});"
+      ]
+    },
+    "text": {
+      "card": "text-not-html",
+      "lang": "JavaScript",
+      "title": "Show text as text",
+      "code": [
+        "const message = document.querySelector(\"#status\");",
+        "",
+        "message.textContent = \"<b>Jazz</b>\";",
+        "console.log(message.children.length); // 0",
+        "message.innerHTML = \"<b>Jazz</b>\";",
+        "console.log(message.children.length); // 1"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "who": "clive",
+      "text": "It's the landlady. She's a day early, and she's brought a clipboard. Nobody ever brought a clipboard to say well done.",
+      "say": "[terrified whisper] It's the landlady. She's a day early, and she's brought a CLIPBOARD. Nobody ever brought a clipboard to say well done.",
+      "chapter": "fetch and JSON",
+      "hold": 0.35,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "peephole",
+          "kind": "pov",
+          "chars": [],
+          "head": "clive",
+          "sfx": "blink",
+          "lean": 0.1
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "If we stay completely still, legally, we're not in.",
+      "say": "[whispering] If we stay completely still... legally, we're not in.",
+      "hold": 0.35,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_flat",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "clive_horror"
+            }
+          ],
+          "head": "jazz",
+          "sfx": "blink"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Jazz. She wants the rent records on a website. Now.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_hide",
+              "x": 92
+            },
+            {
+              "who": "jazz_cushion",
+              "x": 412,
+              "flip": true
+            }
+          ],
+          "heading": "Peep Scope",
+          "detail": "Episode 5: The Inspection",
+          "sfx": "slap",
+          "parody": "A parody of Peep Show",
+          "slam": 2.6
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "So, fetch. It asks a server for something. The first await is for the answer to start arriving. The second is for all of it, read as JSON.",
+      "say": "So, fetch. It asks a server for something. The first await is for the answer to start arriving. The second is for all of it, read as Jason.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "get",
+          "chars": [
+            {
+              "who": "clive_laptop"
+            }
+          ],
+          "heading": "fetch asks a server",
+          "detail": "Two waits: the answer, then its body.",
+          "focus": [
+            1,
+            2
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Name, Jazz. Paid, zero.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "get",
+          "chars": [
+            {
+              "who": "clive_laptop"
+            }
+          ],
+          "heading": "One flatmate, as an object",
+          "detail": "Jazz 0.",
+          "focus": [
+            4
+          ],
+          "sfx": "slap"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "It's weird hearing it from a server.",
+      "hold": 0.3,
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_laptop",
+              "x": 172
+            },
+            {
+              "who": "jazz_slouch",
+              "x": 352,
+              "flip": true
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "Look up Tess, then.",
+      "chapter": "404s, POST and timeouts",
+      "hold": 0.2,
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_laptop",
+              "x": 172
+            },
+            {
+              "who": "jazz_bag",
+              "x": 372,
+              "flip": true
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Four oh four. Not found. And fetch thinks that went well. It asked, and it got an answer. The answer was no.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "ok",
+          "chars": [
+            {
+              "who": "clive_laptop"
+            }
+          ],
+          "heading": "404: Not Found",
+          "detail": "fetch doesn't call that an error.",
+          "focus": [
+            8,
+            10
+          ],
+          "sfx": "slap"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "So check response dot okay yourself, and throw if it isn't.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "ok",
+          "chars": [
+            {
+              "who": "clive_laptop"
+            }
+          ],
+          "heading": "Check response.ok",
+          "detail": "True for 200 to 299.",
+          "focus": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "She's not undefined. She's not pending. She's not found.",
+      "say": "[bleakly] She's not undefined. She's not pending. She's... not found.",
+      "hold": 0.5,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_flat",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "jazz_guilty"
+            }
+          ],
+          "head": "clive",
+          "hands": "hands_clive_laptop",
+          "sfx": "blink",
+          "show": 0.55
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "Put me down for twenty. I've got twenty.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_laptop",
+              "x": 172
+            },
+            {
+              "who": "jazz_laptop",
+              "x": 352,
+              "flip": true
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "That's a POST. Say that it's JSON, and turn the object into text with JSON dot stringify. Two oh one. Created.",
+      "say": "That's a post. Say that it's Jason, and turn the object into text with Jason dot stringify. Two oh one. Created.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "post",
+          "chars": [
+            {
+              "who": "clive_laptop"
+            }
+          ],
+          "heading": "POST sends something",
+          "detail": "201 means it was created.",
+          "focus": [
+            2,
+            3,
+            4,
+            7
+          ],
+          "sfx": "till"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "While she's here, did we ever hear back about the boiler?",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_moved",
+              "x": 172
+            },
+            {
+              "who": "jazz_shrug",
+              "x": 352,
+              "flip": true
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Not since 2019. Fetch will wait a very long time as well, unless you give it a limit. AbortSignal dot timeout.",
+      "say": "Not since twenty nineteen. Fetch will wait a very long time as well, unless you give it a limit. Abort signal dot timeout.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "time",
+          "chars": [
+            {
+              "who": "clive_laptop"
+            }
+          ],
+          "heading": "Give up in good time",
+          "detail": "Here, after 50 milliseconds.",
+          "focus": [
+            2,
+            4
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Now her form. Every box gets a name. A button. And an empty line, for the answer.",
+      "chapter": "A form in the page",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "html",
+          "chars": [
+            {
+              "who": "clive_laptop"
+            }
+          ],
+          "heading": "The page",
+          "detail": "Names are how the script finds each box.",
+          "focus": [
+            2,
+            3,
+            4,
+            6
+          ],
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Listen for submit, on the form. And preventDefault first, or the browser loads a new page and your answer's gone.",
+      "say": "Listen for submit, on the form. And prevent default first, or the browser loads a new page and your answer's gone.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "submit",
+          "chars": [
+            {
+              "who": "clive_laptop"
+            }
+          ],
+          "heading": "Handle submit yourself",
+          "detail": "Pressing Enter works too.",
+          "focus": [
+            4,
+            5
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Read the boxes by name. They're always text, so, Number. Then write the answer on the page. Jazz owes four hundred and thirty pounds.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "submit",
+          "chars": [
+            {
+              "who": "clive_laptop"
+            }
+          ],
+          "heading": "Read it, work it out, show it",
+          "detail": "Text in, a sum, text out.",
+          "focus": [
+            6,
+            7,
+            8
+          ],
+          "sfx": "slap"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "I've watched him make a whole website, and all it does is know what I did.",
+      "hold": 0.45,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_flat",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "clive_suspect"
+            }
+          ],
+          "head": "jazz",
+          "sfx": "blink"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "I've typed my name in bold. With the pointy brackets.",
+      "chapter": "textContent, not innerHTML",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_laptop",
+              "x": 172
+            },
+            {
+              "who": "jazz_laptop",
+              "x": 352,
+              "flip": true
+            }
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "textContent shows exactly what he typed. Pointy brackets and all.",
+      "say": "Text content shows exactly what he typed. Pointy brackets and all.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "text",
+          "chars": [
+            {
+              "who": "clive_laptop"
+            }
+          ],
+          "heading": "textContent is safe",
+          "detail": "It's only ever text.",
+          "focus": [
+            3,
+            4
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "innerHTML would build it. And if a stranger types HTML, it could run their code in your page. So never use it for what people type.",
+      "say": "Inner H T M L would build it. And if a stranger types H T M L, it could run their code in your page. So never use it for what people type.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "split",
+          "snippet": "text",
+          "chars": [
+            {
+              "who": "clive_hide"
+            }
+          ],
+          "heading": "innerHTML builds what it's given",
+          "detail": "That's cross-site scripting: XSS.",
+          "focus": [
+            5,
+            6
+          ],
+          "sfx": "slap"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Right. She's got the page. And it says that somebody hasn't paid at all.",
+      "hold": 0.3,
+      "do": [
+        {
+          "at": 0,
+          "art": "landing",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_laptop",
+              "x": 250
+            }
+          ],
+          "heading": "The inspection",
+          "detail": "The rent, for everybody.",
+          "zoom": 0,
+          "sfx": "whoosh",
+          "slam": 1.7
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "It's me. It's undefined. I never did put myself in the book.",
+      "say": "[horrified] It's me. It's UNDEFINED. I never did put myself in the book.",
+      "hold": 0.5,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "peephole",
+          "kind": "pov",
+          "chars": [],
+          "head": "clive",
+          "sfx": "blink",
+          "lean": 0.2
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "It's all right. I paid it. Yours and mine.",
+      "say": "[gently] It's all right. I paid it. Yours and mine.",
+      "hold": 0.4,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_flat",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "jazz_cash"
+            }
+          ],
+          "head": "clive",
+          "sfx": "blink"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Jazz. That's nine hundred pounds.",
+      "say": "[moved] Jazz. That's nine hundred POUNDS.",
+      "hold": 0.3,
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_moved",
+              "x": 172
+            },
+            {
+              "who": "jazz_money",
+              "x": 352,
+              "flip": true
+            }
+          ],
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Don't ask where he got it. Let it be a nice thing. Don't ask.",
+      "say": "[to himself, urgently] Don't ask where he got it. Let it be a nice thing. Don't ask.",
+      "hold": 0.35,
+      "think": true,
+      "do": [
+        {
+          "at": 0,
+          "art": "pov_flat",
+          "kind": "pov",
+          "chars": [
+            {
+              "who": "jazz_cagey"
+            }
+          ],
+          "head": "clive",
+          "sfx": "blink"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "Where did you get it?",
+      "hold": 0.4,
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_fold",
+              "x": 172
+            },
+            {
+              "who": "jazz_shifty",
+              "x": 352,
+              "flip": true
+            }
+          ],
+          "zoom": 0
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "I sold some jumpers.",
+      "hold": 1.1,
+      "do": [
+        {
+          "at": 0,
+          "art": "empty",
+          "kind": "scene",
+          "chars": [
+            {
+              "who": "clive_hanger",
+              "x": 372
+            }
+          ],
+          "lookAt": 450,
+          "sfx": "twang"
+        }
+      ]
+    },
+    {
+      "who": "clive",
+      "text": "That's the course. Twelve lessons, one form, and no jumpers. It's all at dunderquest dot com, slash learn, slash javascript.",
+      "say": "That's the course. Twelve lessons, one form, and no jumpers. It's all at dunder quest dot com, slash learn, slash javascript.",
+      "do": [
+        {
+          "at": 0,
+          "art": "flat",
+          "kind": "outro",
+          "chars": [
+            {
+              "who": "clive_hanger",
+              "x": 88
+            },
+            {
+              "who": "jazz_bag",
+              "x": 440,
+              "flip": true
+            }
+          ],
+          "heading": "Now build something",
+          "detail": "Twelve free lessons, a quiz and a playground.",
+          "kicker": "THAT'S THE SERIES",
+          "sfx": "sting"
+        }
+      ]
+    },
+    {
+      "who": "jazz",
+      "text": "He hasn't noticed the iron.",
+      "think": true
+    }
+  ]
+}
