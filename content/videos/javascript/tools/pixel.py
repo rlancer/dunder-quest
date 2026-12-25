@@ -121,6 +121,45 @@ PROMPTS = {"javascript-rent-book": {
                         "a fat red marker pen with its cap off.", "3:2"),
     "hands_clive_key": (HANDS + "Thin pale hands with cobalt blue jumper cuffs and white shirt cuffs, one holding out a single small brass door key "
                         "on a plain blank tag, the other open beneath it.", "3:2"),
+}, "javascript-in-a-minute": {
+    "bg_sink": (BG + "The same tiny grim kitchen of a rented Croydon flat late at night: beige units with one door hanging off, a fridge covered in "
+                "blank coloured notes on the right, one bare strip light, a dark window with lit tower blocks. An ABSURD towering mountain of unwashed plates, "
+                "pans and mugs fills the sink and worktop and leans up to the ceiling. Worn lino floor, clear in front.", "16:9", "bg_kitchen"),
+    "bg_pov_sink": (POV + "Standing in a tiny grim kitchen late at night, looking at an ABSURD mountain of unwashed plates, pans and mugs piled up at "
+                    "both the left and right sides nearly to the ceiling, a dark window with lit tower blocks high in the middle.", "16:9"),
+    "bg_bathroom": (BG + "The only bathroom of a small rented Croydon flat, 2000s: avocado green basin, a steamed-up mirror cabinet, a bath with a "
+                    "mouldy blank shower curtain, dozens of hair product bottles with blank labels, a hairdryer, damp beige tiles, wisps of steam, a "
+                    "closed door on the left.", "16:9"),
+    "sheet_clive_wait": (SAME + "Pose 1: sitting bolt upright on a plain wooden kitchen chair, hands on knees, waiting, tiny cobwebs hanging off his ears and "
+                         "elbow (the chair is part of the sprite). Pose 2: standing with a folded towel over his arm and a toothbrush in his hand, looking "
+                         "at his watch. Pose 3: standing in yellow rubber gloves and a blank striped apron, holding one dirty plate, defeated.", "3:2", "sheet_clive"),
+    "sheet_jazz_late": (SAME + "Pose 1: blow-drying his enormous hair with a hairdryer, blissful. Pose 2: standing in yellow rubber gloves, hands on his "
+                        "hips, heroic. Pose 3: proudly presenting a tall stack of plain white paper plates on both hands.", "3:2", "sheet_jazz"),
+    "sheet_jazz_plates": (FACES + "His hands are visible in portraits 1 and 2. Portrait 1: holding a stack of plain white paper plates under his chin, a big proud "
+                          "smile. Portrait 2: one hand on his heart, solemnly promising, eyes wide and sincere. Portrait 3: fast asleep, eyes shut, "
+                          "cheek squashed, serene.", "3:2", "sheet_jazz_pov"),
+    "hands_clive_phone": (HANDS + "Thin pale hands with cobalt blue jumper cuffs and white shirt cuffs, holding an old chunky mobile phone whose small "
+                          "glowing screen shows only a blank speech bubble.", "3:2"),
+}, "javascript-inspection": {
+    "bg_peephole": (PIX + "The view through a front door PEEPHOLE: a circular fisheye picture in the exact centre with everything outside the circle pure "
+                    "black. Inside the circle, warped by the lens: the concrete outdoor walkway of a Croydon tower block in drizzle, and standing far too close "
+                    "to the door a stern, broad landlady in her sixties, an original cartoon character with a grey perm, a plum raincoat and a clipboard, "
+                    "frowning straight into the lens.", "16:9"),
+    "bg_empty": (BG + "Exactly the same tidy bedroom as in the reference picture, same furniture, same layout, but the wardrobe standing open is now "
+                 "COMPLETELY EMPTY of clothes: only a row of bare wooden hangers. The ironing board is there but the iron is gone.", "16:9", "bg_bedroom"),
+    "bg_pov_landing": (POV + "Standing in an open front door looking out at the concrete walkway of a Croydon tower block on a drizzly evening: a low concrete "
+                       "wall, tower blocks, tram lines and orange street lights beyond, a buzzing wall lamp at the left.", "16:9"),
+    "sheet_clive_laptop": (SAME + "Pose 1: standing holding an open laptop on one forearm and typing with the other hand, tense. Pose 2: flattened in "
+                           "terror, both hands spread out at his sides, eyes wide, as if hiding against a wall. Pose 3: both hands clasped in front of his "
+                           "chest, moved, almost tearful, hopeful.", "3:2", "sheet_clive"),
+    "sheet_jazz_laptop": (SAME + "Pose 1: holding an open laptop on one forearm and jabbing one key with a finger, tongue out. Pose 2: crouching and peeking over "
+                          "a brown cushion he's hiding behind. Pose 3: holding out a thick fan of plain banknotes with no markings, offering them, modest.",
+                          "3:2", "sheet_jazz"),
+    "sheet_jazz_cash": (FACES + "His hand is visible in portraits 1 and 2. Portrait 1: holding up a fan of plain unmarked banknotes beside his chin, a "
+                        "warm kind smile. Portrait 2: holding the banknotes, eyes sliding off guiltily to one side. Portrait 3: one finger to his closed lips, "
+                        "hushing, eyes wide.", "3:2", "sheet_jazz_pov"),
+    "hands_clive_laptop": (HANDS + "Thin pale hands with cobalt blue jumper cuffs and white shirt cuffs, typing on an open chunky laptop seen from the "
+                           "user's own eyes, its screen glowing with only blank boxes.", "3:2"),
 }}
 SPRITES = {"sheet_clive": ["clive_fold", "clive_book", "clive_hair"], "sheet_jazz": ["jazz_slouch", "jazz_shrug", "jazz_guitar"],
            "sheet_jazz_pov": ["jazz_smile", "jazz_vacant", "jazz_guilty"]}

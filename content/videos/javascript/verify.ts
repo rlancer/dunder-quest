@@ -39,7 +39,7 @@ export async function verify(dir: string) {
       assert(v.art[action.art], `art ${action.art}`);
       for (const c of action.chars ?? [])
         for (const pose of [c.who, ...(c.cues ?? []).map((q: any) => q.pose)]) assert(v.rig[pose] && v.art[`act/${pose}_b0`], `sprite ${pose}`);
-      if (action.kind === "pov") assert(action.label || v.cast[action.head] && !action.chars[0].who.startsWith(action.head), "nobody looks at himself in a point-of-view shot");
+      if (action.kind === "pov") assert(action.label || v.cast[action.head] && !action.chars[0]?.who.startsWith(action.head), "nobody looks at himself in a point-of-view shot");
       if (action.hands) assert(v.art[action.hands], `hands ${action.hands}`);
       seen.push(action.heading ?? "", action.detail ?? "", action.label ?? "");
       if (action.kind === "split") {

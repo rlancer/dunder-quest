@@ -1000,6 +1000,11 @@
       "title": "Timers and the event loop",
       "summary": "See why setTimeout(…, 0) waits, and why a long loop freezes the page.",
       "intro": "JavaScript does one thing at a time. Anything for later goes in a queue, and the queue only moves when the code that's running has finished. That's the event loop.",
+      "video": {
+        "slug": "javascript-in-a-minute",
+        "start": "0:00",
+        "label": "Timers and the event loop"
+      },
       "cards": [
         {
           "id": "later",
@@ -1103,6 +1108,11 @@
       "title": "Promises, async and await",
       "summary": "Wait for something that isn't ready, handle it going wrong, and wait for several at once.",
       "intro": "\"I'll do it in a minute.\" That's a promise: not the thing, but something that will become the thing, or an excuse. await is how you hold somebody to it.",
+      "video": {
+        "slug": "javascript-in-a-minute",
+        "start": "1:06",
+        "label": "Promises, async and await"
+      },
       "cards": [
         {
           "id": "async-await",
@@ -1129,14 +1139,14 @@
           "title": "A broken promise",
           "lang": "JavaScript",
           "code": [
-            "async function payRent() {",
-            "  throw new Error(\"Bit short this month\");",
+            "async function washUp() {",
+            "  throw new Error(\"No sponge\");",
             "}",
             "",
             "try {",
-            "  await payRent();",
+            "  await washUp();",
             "} catch (error) {",
-            "  console.log(error.message); // Bit short this month",
+            "  console.log(error.message); // No sponge",
             "}"
           ],
           "insight": "An error inside an async function rejects its promise. When you await it, the error is thrown again where you are, so try and catch work as usual.",
@@ -1169,7 +1179,8 @@
             "];",
             "",
             "const results = await Promise.allSettled(chores);",
-            "console.log(results.map((r) => r.status).join(\", \")); // fulfilled, rejected"
+            "const statuses = results.map((result) => result.status);",
+            "console.log(statuses.join(\", \")); // fulfilled, rejected"
           ],
           "insight": "allSettled waits for all of them, however they turn out. Each result has a status, and then a value or a reason."
         }
@@ -1227,6 +1238,11 @@
       "title": "fetch and HTTP errors",
       "summary": "Get data from a server, check it worked, send some back, and give up in good time.",
       "intro": "Asking a server for something can go wrong in two ways. You may get no answer, or you may get an answer that says no. fetch treats those very differently.",
+      "video": {
+        "slug": "javascript-inspection",
+        "start": "0:00",
+        "label": "fetch, HTTP errors and timeouts"
+      },
       "cards": [
         {
           "id": "get-json",
@@ -1339,6 +1355,11 @@
       "title": "Build a rent form in the page",
       "summary": "Find elements, handle a submit, and show what people typed without letting it run.",
       "intro": "Everything so far has printed to the console. This lesson puts it on a page: a form, a sum, and an answer the reader can see.",
+      "video": {
+        "slug": "javascript-inspection",
+        "start": "1:15",
+        "label": "A form in the page"
+      },
       "cards": [
         {
           "id": "form-html",
