@@ -10,7 +10,7 @@ A Game About Nothing went out on 26 November and was partly rewritten the next d
 
 ## Go one: the wrong subject
 
-Rob asked for a parody of a 1990s New York sitcom. The first draft taught the JavaScript event loop. He turned it down and asked for HTTP and REST instead, under the title A Game About Nothing.
+The idea was a parody of a 1990s New York sitcom. The first draft taught the JavaScript event loop. That was turned down for HTTP and REST instead, under the title A Game About Nothing.
 
 The game that shipped makes every counter in the city a little REST API. Lenny wants the menu, so you make a request slip from cards, a method and a path, and send it:
 
@@ -26,7 +26,7 @@ The diner's music cue came out as smooth jazz. Its brief, like the restaurant's 
 
 The new diner brief asks for "upbeat, cheeky breakfast-rush music for a busy corner diner, 116 BPM", and ends: "Not smooth jazz, not lounge, not relaxed: it should make you want to order fast."
 
-Rob's response was that we don't want to put players to sleep with soothing music, and it became a rule for every game, written into the project's notes: game music keeps players awake. A brief asks for energy and attitude: a clear groove, a melody or riff with some bite, about 100 BPM or more, and the genre's comic hits and stops. The words relaxed, easygoing, mellow, calm, gentle, smooth and lounge stay out of briefs, and where the instruments lean that way (electric piano, vibraphone, soft sax) the brief says "not smooth jazz, not lounge, not ambient". Music under narration can sit lower to leave room for the voice, but it still moves.
+The response was that we don't want to put players to sleep with soothing music, and it became a rule for every game, written into the project's notes: game music keeps players awake. A brief asks for energy and attitude: a clear groove, a melody or riff with some bite, about 100 BPM or more, and the genre's comic hits and stops. The words relaxed, easygoing, mellow, calm, gentle, smooth and lounge stay out of briefs, and where the instruments lean that way (electric piano, vibraphone, soft sax) the brief says "not smooth jazz, not lounge, not ambient". Music under narration can sit lower to leave room for the voice, but it still moves.
 
 On the 27th the music was made again from new briefs, and the stings between scenes became short licks of solo slapped bass, a different one each time.
 

@@ -58,8 +58,6 @@ export const CHANNEL_DESCRIPTION = `Free pixel-art coding games, live browser pl
 
 Claude built the games, site, Shorts and trailers from code with no video editor; image, music and voice models made the art, soundtracks and dialogue. I prompt and playtest.
 
-Why learning games? I'm dyslexic, and I failed spelling tests until my dad wrote me a spelling game in BASIC. After that I got 100 on every one. My kids are 5 and 2. Maybe some day these games are theirs.
-
 Play free, no signup: ${SITE_URL}`;
 export const CHANNEL_KEYWORDS = '"learn python" "learn javascript" "learn rust" "learn git" "learn sql" "learn regex" '
   + '"learn bash" "learn http" "learn docker" "learn css" flexbox "css grid" "coding game" "pixel art" godot '
@@ -133,8 +131,6 @@ export const LAUNCH: Launch[] = [
     + "gameplay capture with no video editor. I wrote the prompts and playtested.\n\n"
     + "Where it struggled: duels were hard to read until it added a camera that eases in, and some jumps still need a human playtest. "
     + "The list it kept is in GAME_IMPROVEMENTS.md.\n\n"
-    + "Why a learning game: I'm dyslexic, and I was failing my spelling tests until my dad wrote me a spelling game in BASIC. "
-    + "After that I got 100 on every one. My kids are 5 and 2, too young for Python, but maybe some day this is theirs.\n\n"
     + `Source: ${REPO}`],
   ], "Link the game itself, not the home page. Stay in the thread for the first three hours and answer everything, the skeptics first. Never ask anyone for upvotes: HN spots vote rings and buries the post. If it sinks, email hn@ycombinator.com and ask about the second-chance pool."],
   ["X", "8:45 AM", "", [
@@ -143,8 +139,6 @@ export const LAUNCH: Launch[] = [
     + `Free in your browser 👇\n${SITE_URL}`,
     "Opus wrote every line of Godot code, painted the tiles pixel by pixel in Python, and prompted image and music models for the rest.\n\n"
     + "It even cut the trailer from code. No video editor anywhere.",
-    "Why a learning game? I'm dyslexic. I failed spelling tests until my dad wrote me a spelling game in BASIC. Then I got 100 on every one.\n\n"
-    + "My kids are 5 and 2. Too young for Python, but maybe some day.",
     "My part: prompts and playtesting.\n\n"
     + `Everything it made is on GitHub, commit by commit:\n${REPO}`,
   ], "Upload the 1080p trailer to the first post as a video, not a YouTube link: native video autoplays in the feed. Tag @AnthropicAI and @claudeai on the last post. Pin the thread."],
@@ -152,10 +146,7 @@ export const LAUNCH: Launch[] = [
     "I let Opus 5.5 build a whole game in four days: Dunder Quest, a pixel platformer where Python is the magic. "
     + "Opus wrote the code, painted the tiles in Python and cut the trailer with no video editor.\n\n"
     + `Free in your browser: ${SITE_URL}`,
-    "Why a learning game: I'm dyslexic, and I failed spelling tests until my dad wrote me a spelling game in BASIC. "
-    + "Then I got 100 on every one.\n\n"
-    + "My kids are 5 and 2, too young for Python. Maybe some day.",
-  ], "Attach the trailer as a video to the first post and reply to it with the second. Bluesky caps posts at 300 characters. Add the GitHub link as a third reply."],
+  ], "Attach the trailer as a video to the post. Bluesky caps posts at 300 characters. Add the GitHub link as a reply."],
   ["r/godot", "10:00 AM", "Opus 5.5 built this Python-teaching platformer in Godot 4 in four days, trailer included", [
     "Dunder Quest is a pixel platformer where every stage teaches a piece of Python: slices, hashing, loops, conditions. "
     + "A Monty Python guardian at the end of each stage asks a question and you answer by jumping into a block.\n\n"
@@ -178,17 +169,13 @@ export const LAUNCH: Launch[] = [
     + `Play: ${SITE_URL}\nSource: ${REPO}`,
   ], "r/Python only allows project posts as Showcase posts in exactly these three sections. Post it as a text post with the link inside."],
   ["LinkedIn", "12:00 PM", "", [
-    "I'm dyslexic, and as a kid I failed my spelling tests. Then my dad wrote me a spelling game in BASIC. "
-    + "After that I got 100 on every test.\n\n"
-    + "This week I gave Opus 5.5 a blank repo and four days to make a learning game of its own. It came back with a finished one.\n\n"
+    "This week I gave Opus 5.5 a blank repo and four days to make a learning game. It came back with a finished one.\n\n"
     + "Dunder Quest is a pixel platformer that teaches Python: six stages, each built around one idea, and a Monty Python guardian at the end of each "
     + "who checks you understood it.\n\n"
     + "Opus wrote all of the code, painted the art in Python, directed image and music models for the rest, built the website, "
     + "and cut the trailer from code. My job was prompting and playtesting.\n\n"
     + "What struck me most was the judgment, not the speed. It kept its own list of what wasn't working, "
     + "like duels that were hard to read on a phone, and fixed them.\n\n"
-    + "My kids are 5 and 2, too young for Python. But my dad's game is why I can spell, "
-    + "and maybe some day this one is theirs.\n\n"
     + `Play it free in your browser: ${SITE_URL}`,
   ], "Native video gets far more reach than a link card, so upload the trailer. Put the link in the post, not the first comment."],
   ["r/WebGames", "1:00 PM", "Dunder Quest – a Monty Python quest that teaches Python [free, no signup]", [
@@ -196,7 +183,7 @@ export const LAUNCH: Launch[] = [
   ], "A link post straight to the game. Check it loads on a phone first: most players will tap it there."],
 ];
 // Curb Your Oxidation's own launch, in the same shape as LAUNCH. These are
-// Rob's own posts, the one place that names the show, as "inspired by".
+// posts from a personal account, the one place that names the show, as "inspired by".
 export const CURB_LAUNCH: Launch[] = [
   ["LinkedIn", "", "", [
     "I wanted a fun way to learn Rust, so I had Claude make me a game inspired by Curb Your Enthusiasm. "
@@ -206,12 +193,12 @@ export const CURB_LAUNCH: Launch[] = [
     + "Everyone's vibe coding now. This one makes you understand the rules.\n\n"
     + `Learn Rust. Mind your manners. 👇\n${SITE_URL}curb/\n\n`
     + "#rustlang #learntocode #gamedev",
-  ], "Upload the Curb trailer as a native video rather than leaning on the link card. Post it from your own account: it names the show, which only Rob's own posts may do. Keep it \"inspired by\", with nothing that suggests the network is involved."],
+  ], "Upload the Curb trailer as a native video rather than leaning on the link card. Post it from your own account: it names the show, which only posts from a personal account may do. Keep it \"inspired by\", with nothing that suggests the network is involved."],
 ];
 // Prince of Versions' launch, in the same shape. The hook is undo: everyone
 // learning to code, and everyone building with AI, eventually needs Git to
 // take back a mistake. Unlike Curb's posts these never name the original
-// game, even on Rob's own accounts: it's "a certain palace platformer".
+// game, even on a personal account: it's "a certain palace platformer".
 export const PRINCE_LAUNCH: Launch[] = [
   ["LinkedIn", "", "", [
     "Everyone building with AI hits the same moment: the assistant made a change, it broke everything, and you want yesterday back. "
@@ -475,14 +462,14 @@ export function buildBrandLaunch(prefix: string): string {
 <section class="section kit" aria-labelledby="launch-curb-h">
   <p class="kicker">curb.__launch__</p>
   <h2 id="launch-curb-h">Curb Your Oxidation</h2>
-  <p class="lede">The Rust game's posts. The hook: a fun way to learn Rust, in a world where everyone's vibe coding. They're for Rob's own accounts, so unlike the rest of Curb's copy they name the show, as "inspired by".</p>
+  <p class="lede">The Rust game's posts. The hook: a fun way to learn Rust, in a world where everyone's vibe coding. They're for a personal account, so unlike the rest of Curb's copy they name the show, as "inspired by".</p>
   <ol class="launch">${curb}</ol>
 </section>
 
 <section class="section kit" aria-labelledby="launch-prince-h">
   <p class="kicker">prince.__launch__</p>
   <h2 id="launch-prince-h">Prince of Versions</h2>
-  <p class="lede">The Git game's posts. The hook: Git is what every learner, and everyone building with AI, eventually needs to undo a mistake, and here undo is a dagger that turns back time. Unlike Curb's, these never name the game it spoofs, not even on Rob's own accounts.</p>
+  <p class="lede">The Git game's posts. The hook: Git is what every learner, and everyone building with AI, eventually needs to undo a mistake, and here undo is a dagger that turns back time. Unlike Curb's, these never name the game it spoofs, not even on a personal account.</p>
   <ol class="launch">${prince}</ol>
 </section>
 

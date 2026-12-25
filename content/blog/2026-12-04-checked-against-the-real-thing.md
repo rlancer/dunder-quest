@@ -35,6 +35,6 @@ Docker Who has three, the first being that a program that never ends must be run
 
 ## The text stays in its box
 
-One more check isn't about the subject at all. Rob asked for text never to break out of its container, so the newer games draw every piece of text through one helper, and a layout test puts up every screen they have and fails if any text reaches past its panel, runs over other text, or doesn't fit. In Just One More JOIN, where it started, that was 2,026 states of its screens, and it found a query cut off with two dots, a hint running off the foot of the page, and a CLOSED stamp sitting on a case's title.
+One more check isn't about the subject at all. Text should never break out of its container, so the newer games draw every piece of text through one helper, and a layout test puts up every screen they have and fails if any text reaches past its panel, runs over other text, or doesn't fit. In Just One More JOIN, where it started, that was 2,026 states of its screens, and it found a query cut off with two dots, a hint running off the foot of the page, and a CLOSED stamp sitting on a case's title.
 
 [See every game](/#games)

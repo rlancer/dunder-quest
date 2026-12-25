@@ -1,6 +1,6 @@
 // /about/: the story behind Dunder Quest, the promise of teaching only real
-// code, and how the site fits together. Facts about Rob stay strictly to what
-// AGENTS.md records.
+// code, and how the site fits together. Nothing about the person who makes it
+// (AGENTS.md).
 
 import { clubJoinHtml } from "../static/social/club_button.ts";
 import { GAMES, RELEASED } from "../static/social/games.ts";
@@ -31,7 +31,7 @@ export function buildAbout(prefix: string): string {
   </div>
 
   <h2>How it started</h2>
-  <p>Rob, who makes Dunder Quest, is dyslexic and used to fail his spelling tests until his dad wrote him a spelling game in BASIC. After that, he got 100 on every one. Dunder Quest is built on that same belief: when an idea is wrapped in a game you actually want to play, it sticks.</p>
+  <p>Dunder Quest is built on one belief: when an idea is wrapped in a game you actually want to play, it sticks.</p>
   <p>It began with one Python platformer, <a href="${prefix}dunder-quest/">Dunder Quest</a> (named after Python's <code>__dunder__</code> double-underscore methods), and grew into ${RELEASED.length} free browser games teaching ${esc(topicList())}, each with a cast, a world and a play style of its own — plus <a href="${prefix}learn/">topic hubs</a> with live playgrounds, <a href="${prefix}quiz/">ten-question quizzes</a> and <a href="${prefix}shorts/">one-minute video lessons</a>.</p>
 
   <h2>Never teach anything that isn't real</h2>

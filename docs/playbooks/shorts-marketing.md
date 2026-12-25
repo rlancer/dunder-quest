@@ -200,7 +200,7 @@ Play Yes, Shell! free in your browser (checked against real bash in CI): https:/
 
 ## 5. Ready-to-review launch & outreach copy
 
-All copy below obeys `AGENTS.md`: the spoofed show, film or game may be named, its characters and actors not, exact Rob facts only (dyslexic, dad's BASIC spelling game, 100 on every test, kids 5 and 2), and exact repo counts (10 browser games, 57 levels, 6 live playgrounds, 10 quizzes, 80 one-minute Shorts). **Review with Rob before submitting or posting anywhere.**
+All copy below obeys `AGENTS.md`: the spoofed show, film or game may be named, its characters and actors not, nothing personal about whoever makes the games, and exact repo counts (10 browser games, 57 levels, 6 live playgrounds, 10 quizzes, 80 one-minute Shorts). **Review with Rob before submitting or posting anywhere.**
 
 ### Updated Show HN post (the full 10-game + 6-playground + 80-lesson platform)
 
@@ -222,8 +222,6 @@ The core rule is "never teach anything that isn't real":
 - The games, site and code-driven trailers/Shorts were built with Claude (plus image, music and voice models for art, soundtracks and dialogue); I prompt, direct and playtest.
 
 What surprised me most building it: keeping everything honest caught plenty of our own assumptions — for example, Playwright launches Chromium with --hide-scrollbars by default (hiding the exact 100vw scrollbar bug a CSS Short was trying to show), and Git prints stdout and stderr in a different order through a pipe than in a terminal.
-
-Why a learning game at all: I'm dyslexic, and I used to fail spelling tests until my dad wrote me a spelling game in BASIC — after that I got 100 on every one. My kids are 5 and 2, too young for Python, but maybe some day these are theirs.
 
 Source (MIT-licensed code): https://github.com/rlancer/dunder-quest
 ```

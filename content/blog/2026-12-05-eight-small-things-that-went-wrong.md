@@ -37,6 +37,6 @@ November. A second image model was tried for the art tools. Its backdrops came o
 
 ### Too many cameras
 
-November. Several copies of a game recording themselves at 1920 by 1080 at once brought Rob's machine down. Captures are now made one at a time, and The Good, the Bad and the Greedy's script records its six in turn.
+November. Several copies of a game recording themselves at 1920 by 1080 at once brought the machine down. Captures are now made one at a time, and The Good, the Bad and the Greedy's script records its six in turn.
 
 [The trailers are on YouTube](https://www.youtube.com/@dunderquest)
