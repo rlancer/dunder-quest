@@ -1408,6 +1408,11 @@
       "title": "Skills vs MCP vs plugins",
       "summary": "A skill is know-how, an MCP server is a connection, and a plugin is the package you ship them in. How to tell which one you need.",
       "intro": "Three ways to extend an agent, and people often mix them up because they work together. A skill teaches the agent how you do something. An MCP server lets it reach a system it couldn't. A plugin adds nothing new of its own: it packs skills, MCP servers and more into one thing other people can install.",
+      "video": {
+        "slug": "ai-skills-mcp-plugins",
+        "start": "0:00",
+        "label": "Skills vs MCP vs plugins"
+      },
       "cards": [
         {
           "id": "three-jobs",

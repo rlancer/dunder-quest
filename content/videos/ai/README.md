@@ -22,7 +22,7 @@ The video course for [AI engineering](../../lessons/ai.json), five episodes and 
 
 ## The bonus episode
 
-Episode 6, **One More Job** (`ai-skills-mcp-plugins`, 25 December 2026; Rob asked for a skills vs MCP vs plugins video), goes with lesson 13. It isn't on YouTube yet, so the lesson has no video cue. Once it's uploaded, add this to the lesson in `ai.json`, or `learn.test.ts` fails: `"video": { "slug": "ai-skills-mcp-plugins", "start": "0:00", "label": "Skills vs MCP vs plugins" }`.
+Episode 6, **One More Job** (`ai-skills-mcp-plugins`, 25 December 2026; Rob asked for a skills vs MCP vs plugins video), goes with lesson 13. It went live on YouTube the same day (`mQAXA_F-C8E`) and is cued on that lesson.
 
 - **The story:** a casino in Porto has Senhor Duarte's cousin's bell, and the crew there needs everything this one knows. The props are the lesson: a skill is the folder, MCP is the telephone, and a plugin is the suitcase both travel in. Duarte answers the phone as the server: "I look things up. I do not know your rules."
 - **What it's careful about:** they aren't rivals, so nobody wins. Plugins aren't only Claude Code's: Agent Plugins 1.0.0 (agent-plugins.org, August 2026) is an open format, and Claude Code documents its own manifest. That can change, so check it before reusing the line. `content/lessons/verify-plugins.ts` builds the lesson's plugin from its cards, installs it in Claude Code and checks it against the open format's schemas.
