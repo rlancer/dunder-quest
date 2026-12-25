@@ -2,7 +2,7 @@
 title: Is it fun enough
 date: 2026-12-03
 kind: tried
-summary: Grid Designs' first draft told you how close you were and gave you four chips to try. Rob asked if it was fun enough. It wasn't, and this is what changed.
+summary: Grid Designs' first draft told you how close you were and gave you four chips to try. Was it fun enough? It wasn't, and this is what changed.
 game: grid
 ---
 
@@ -14,7 +14,7 @@ The first draft worked. It also played itself.
 
 Two things, working together. A live counter said how many pieces were in place: "n of 4 in place". And the rooms were one guess from four chips. Put a chip on, watch the counter, take it off if the number went down. A room could be brute-forced without thinking about the CSS at all.
 
-Rob asked one question: is it fun enough. A puzzle you can solve by watching a number isn't, so the draft changed before it shipped.
+There was one question to ask: is it fun enough? A puzzle you can solve by watching a number isn't, so the draft changed before it shipped.
 
 ## What changed
 

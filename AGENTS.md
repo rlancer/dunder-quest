@@ -75,6 +75,6 @@ Each file is a list of decisions made with Rob, with when and why. Read the one 
 - [Making a Short](content/shorts/README.md).
 - [Marketing and distributing Shorts](docs/playbooks/shorts-marketing.md): live analytics, Step 10 funnel fixes, cross-posting and launch pitches.
 
-## Why it's a learning game
+## Nothing personal about Rob
 
-Rob is dyslexic and was failing his spelling tests until his dad wrote him a spelling game in BASIC; after that he got 100 on every one. His kids are 5 and 2 (as of October 2026), too young for Python, "but maybe some day". He offered this for launch copy. Use only these facts and don't embellish them (no made-up computer, age or names).
+(25 December 2026, Rob's rule.) Nothing about him goes on the site, in a game, a video, a mockup or launch copy: not his name, and nothing about his life or family. A link to the project's GitHub is fine. The site speaks as "we", or just says what it does. Don't write personal details in this repo's notes either: it's public. The story and the facts that used to be here were taken out for this, so don't bring them back from the history.

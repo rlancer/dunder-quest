@@ -1,7 +1,7 @@
 // The feedback form: on every play page (the speech bubble in the toolbar,
 // as a dialog, so the game stays where it was) and on /feedback/ (in the
 // page). It posts to /api/feedback, which needs no player: a guest can send
-// it too. Only Rob reads it, on the admin area's Feedback page; players never
+// it too. Only the admin reads it, on the admin area's Feedback page; players never
 // see each other's.
 //
 // Spam defence: a hidden box bots fill in (`website`), the Worker's per-IP
@@ -235,8 +235,8 @@ export function feedbackForm(
         h("span.dq-fb-tick", { html: TICK, "aria-hidden": "true" }),
         h("h3", {}, "Thank you!")),
       h("p", {}, withEmail
-        ? "Rob reads every one of these. You left an email, so if it needs an answer, you'll get one there."
-        : "Rob reads every one of these. It's anonymous, so we can't write back unless you left an email."),
+        ? "Every one of these gets read. You left an email, so if it needs an answer, you'll get one there."
+        : "Every one of these gets read. It's anonymous, so we can't write back unless you left an email."),
       h("div.dq-actions", {},
         onDone ? h("button.dq-btn.dq-primary", { type: "button", onclick: onDone }, "Back to the game") : null,
         h("button.dq-btn", {

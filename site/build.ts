@@ -277,7 +277,9 @@ async function main(): Promise<void> {
   write(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="utf-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPaths.map((p) => `  <url><loc>${xmlEsc(`${SITE_URL}${p}`)}</loc></url>`).join("\n")}\n</urlset>\n`);
   write(join(out, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /club/confirm/\nDisallow: /club/leave/\nDisallow: /brand/\n\nSitemap: ${SITE_URL}sitemap.xml\n`);
   write(join(out, "_redirects"), Object.entries(OLD_SLUGS).map(([old, slug]) =>
-    `/lessons/${old}/ /lessons/${slug}/ 301\n/lessons/${old} /lessons/${slug}/ 301\n`).join(""));
+    `/lessons/${old}/ /lessons/${slug}/ 301\n/lessons/${old} /lessons/${slug}/ 301\n`).join("")
+    // A post that was taken down: its address was in the feed.
+    + "/blog/why-a-learning-game/ /blog/ 301\n/blog/why-a-learning-game /blog/ 301\n");
   console.log(`site built into ${out}`);
 }
 

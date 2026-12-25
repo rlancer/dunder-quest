@@ -47,8 +47,8 @@ export function buildFeedback(prefix: string): string {
     <aside class="dq-fb-aside">
       <div class="dq-fb-note">
         <h2>What happens next</h2>
-        <p>Rob, who makes these games, reads every message. Bugs get fixed, and good ideas end up in the next update.</p>
-        <p>Leave an email and he can write back. Leave it out and it's anonymous.</p>
+        <p>Every message gets read. Bugs get fixed, and good ideas end up in the next update.</p>
+        <p>Leave an email and we can write back. Leave it out and it's anonymous.</p>
       </div>
       <div class="dq-fb-note">
         <h2>In a game?</h2>
