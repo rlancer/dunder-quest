@@ -1,433 +1,2333 @@
 {
-  "episode": 3,
-  "series": "The Copper Road",
-  "title": "Python Functions, Comprehensions and Exceptions — Run a Market Stall",
-  "summary": "Turn a fare into a reusable function, make half-price labels and recover from unreadable orders with try and except.",
-  "level": "intermediate",
-  "thumbnail": "videos/python-functions-comprehensions.png",
-  "thumbnailAlt": "Tom conjures ferry tickets from his spellbook as the Squire watches.",
-  "thumb": [
-    "WRITE",
-    "LESS CODE",
-    "Functions & lists"
+ "episode": 3,
+ "series": "Sir Render and the Holy Snail",
+ "title": "Python Functions, print vs return, Comprehensions and try/except (with Hats)",
+ "summary": "Why your function returns None, what return really does, list and dictionary comprehensions, and catching a ValueError with try and except, while a knight buys far too many hats.",
+ "level": "intermediate",
+ "duration": "2 min 57 sec",
+ "durationIso": "PT2M57S",
+ "thumbnail": "videos/python-functions-comprehensions.png",
+ "thumbnailAlt": "A medieval manuscript painting: a baffled knight with a ginger moustache wears three purple hats on top of his helmet.",
+ "thumb": {
+  "back": "market",
+  "lines": [
+   [
+    "WHY IS IT",
+    70,
+    330,
+    190,
+    "#fffaf0"
+   ],
+   [
+    "NONE?",
+    66,
+    620,
+    330,
+    "#f4d675"
+   ],
+   [
+    "print is not return",
+    78,
+    760,
+    110
+   ]
   ],
-  "url": "dunderquest.com/learn/python",
-  "fps": 30,
-  "tempo": 1.07,
-  "art": {
-    "start": "content/videos/python/python-functions-comprehensions/art/start.jpg",
-    "middle": "content/videos/python/python-functions-comprehensions/art/middle.jpg",
-    "finish": "content/videos/python/python-functions-comprehensions/art/finish.jpg"
-  },
-  "music": {
-    "file": "games/dunder-quest/assets/audio/music_ministry.ogg",
-    "gain_db": -25
-  },
-  "sfxFiles": {
-    "coin": "games/dunder-quest/assets/audio/jump.wav",
-    "card": "games/who/assets/audio/card.wav",
-    "goal": "games/dunder-quest/assets/audio/goal.wav"
-  },
-  "sfxGain": {
-    "coin": -18,
-    "card": -19,
-    "goal": -17
-  },
-  "cast": {
-    "squire": {
-      "name": "The Squire",
-      "voice": "will"
-    },
-    "tom": {
-      "name": "Tom the Enchanter",
-      "voice": "callum"
-    }
-  },
-  "chapters": [
-    {
-      "at": "0:00",
-      "title": "Functions and return values"
-    },
-    {
-      "at": "0:55",
-      "title": "List and dictionary comprehensions"
-    },
-    {
-      "at": "1:36",
-      "title": "Exceptions and damaged slips"
-    }
+  "chars": [
+   {
+    "who": "render",
+    "x": 1290,
+    "pose": "gasp",
+    "s": 1.02,
+    "y": 860
+   }
   ],
-  "youtube": {
-    "title": "Python Functions, Comprehensions and Exceptions — Run a Market Stall",
-    "description": "Turn a fare into a reusable function, make half-price labels and recover from unreadable orders with try and except.\n\nThe Copper Road • Python course, episode 3 of 5. Follow the Squire and Tom the Enchanter from the market to the castle. Every example runs in Python 3.14.\n\nChapters\n0:00 Functions and return values\n0:55 List and dictionary comprehensions\n1:36 Exceptions and damaged slips\n\nTry the code and take all 24 quick checks for free at https://dunderquest.com/learn/python/\n\nLike and subscribe for more Dunder Quest coding lessons! #Python #LearnPython",
-    "tags": [
-      "python",
-      "learn python",
-      "python tutorial",
-      "Dunder Quest",
-      "python functions",
-      "python return",
-      "python list comprehension",
-      "try except python",
-      "python ValueError"
+  "props": [
+   {
+    "p": "item",
+    "x": 1289,
+    "y": 262,
+    "args": [
+     "hat",
+     1.35
     ],
-    "playlists": [
-      "Dunder Quest",
-      "Lessons"
+    "front": true,
+    "rot": -5
+   },
+   {
+    "p": "item",
+    "x": 1303,
+    "y": 218,
+    "args": [
+     "hat",
+     1.35
     ],
-    "video": "_uZMvuihZqc",
-    "published": "2026-12-13"
+    "front": true,
+    "rot": 5
+   },
+   {
+    "p": "item",
+    "x": 1289,
+    "y": 174,
+    "args": [
+     "hat",
+     1.35
+    ],
+    "front": true,
+    "rot": -5
+   }
+  ]
+ },
+ "url": "dunderquest.com/learn/python",
+ "fps": 24,
+ "tempo": 1.05,
+ "lipsync": true,
+ "deepTimes": true,
+ "art": {
+  "hills": "content/videos/python/art/hills.jpg",
+  "market": "content/videos/python/art/market.jpg",
+  "page": "content/videos/python/art/page.jpg"
+ },
+ "music": {
+  "file": "games/dunder-quest/assets/audio/music_ministry.ogg",
+  "gain_db": -13,
+  "duck": true
+ },
+ "sfxFiles": {
+  "choir": "content/videos/python/sfx/choir.ogg",
+  "chop": "content/videos/python/sfx/chop.ogg",
+  "coins": "content/videos/python/sfx/coins.ogg",
+  "ding": "content/videos/python/sfx/ding.ogg",
+  "fanfare": "content/videos/python/sfx/fanfare.ogg",
+  "pop": "content/videos/python/sfx/pop.ogg",
+  "quill": "content/videos/python/sfx/quill.ogg",
+  "sad": "content/videos/python/sfx/sad.ogg",
+  "scroll": "content/videos/python/sfx/scroll.ogg",
+  "slide": "content/videos/python/sfx/slide.ogg",
+  "thud": "content/videos/python/sfx/thud.ogg"
+ },
+ "sfxGain": {
+  "choir": -9,
+  "chop": -9,
+  "coins": -13,
+  "ding": -13,
+  "fanfare": -10,
+  "pop": -14,
+  "quill": -20,
+  "sad": -9,
+  "scroll": -14,
+  "slide": -10,
+  "thud": -9
+ },
+ "cast": {
+  "render": {
+   "name": "Sir Render",
+   "voice": "jcm0A25XPeyOWvAQUhFK"
   },
-  "snippets": {
-    "step1": {
-      "code": [
-        "def fare(riders):",
-        "    print(riders * 2)",
-        "",
-        "cost = fare(3)",
-        "print(cost)"
-      ],
-      "out": "6\nNone"
-    },
-    "step2": {
-      "code": [
-        "def fare(riders, rate=2):",
-        "    return riders * rate",
-        "",
-        "print(fare(3) + fare(1, 4))"
-      ],
-      "out": "10"
-    },
-    "step3": {
-      "code": [
-        "prices = [4, 8, 10]",
-        "sale = [p // 2 for p in prices if p >= 8]",
-        "print(sale)"
-      ],
-      "out": "[4, 5]"
-    },
-    "step4": {
-      "code": [
-        "tags = {'cap': 4, 'hat': 8}",
-        "sale = {k: p // 2 for k, p in tags.items()}",
-        "print(sale)"
-      ],
-      "out": "{'cap': 2, 'hat': 4}"
-    },
-    "step5": {
-      "code": [
-        "try:",
-        "    count = int('two')",
-        "except ValueError:",
-        "    count = 'Review'",
-        "print(count)"
-      ],
-      "out": "Review"
-    },
-    "step6": {
-      "code": [
-        "total = 0",
-        "for slip in ['2', '?', '5']:",
-        "    try:",
-        "        n = int(slip)",
-        "    except ValueError:",
-        "        continue",
-        "    total += n",
-        "print(total)"
-      ],
-      "out": "7"
-    }
+  "tom": {
+   "name": "Tom the Enchanter",
+   "voice": "b1A9OAVD1Yu0SjoFdv4A"
   },
-  "beats": [
-    {
-      "who": "squire",
-      "text": "Tom, the ticket booth says six coins. The ledger says None. I know exactly which one I'd prefer.",
-      "chapter": "Functions and return values",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "hero",
-          "heading": "The disappearing fare",
-          "detail": "A number on screen. Nothing in the till.",
-          "sfx": "coin"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Let's separate two jobs. Showing a fare to a passenger and giving that number back to the rest of your program.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "hero",
-          "heading": "The disappearing fare",
-          "detail": "A number on screen. Nothing in the till."
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "I used def to define a function called fare. Three riders go in. I multiply by two, print six, and keep the result in cost.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Where did six go?",
-          "detail": "A function can print and still return None.",
-          "snippet": "step1",
-          "focus": 1,
-          "sfx": "card"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Follow the call. Inside the function, riders gets three. The print line shows six. Then the function reaches the end without a return statement.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Where did six go?",
-          "detail": "A function can print and still return None.",
-          "snippet": "step1",
-          "focus": 2
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "So the value I actually assigned to cost was None. That's a spectacularly unhelpful currency.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Where did six go?",
-          "detail": "A function can print and still return None.",
-          "snippet": "step1",
-          "focus": 4
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Replace print with return. While we're here, give rate a default value of two. Now you can call the same rule for both boats.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Send the number back",
-          "detail": "Each call supplies a value.",
-          "snippet": "step2",
-          "focus": 1,
-          "sfx": "card"
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "Three riders at the usual rate make six. The night boat has one rider paying four. Add the two results and I get ten.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Send the number back",
-          "detail": "Each call supplies a value.",
-          "snippet": "step2",
-          "focus": 3
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "The hat seller wants half-price labels, but only for hats that cost at least eight. Can we do that without changing the originals?",
-      "chapter": "List and dictionary comprehensions",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "split",
-          "heading": "The half-price rack",
-          "detail": "Read the loop before the expression.",
-          "snippet": "step3",
-          "focus": 1,
-          "sfx": "coin"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Build a new list with a comprehension. Start reading in the middle. For each price in prices, check the condition on the right. Only eight and ten qualify.",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "split",
-          "heading": "The half-price rack",
-          "detail": "Read the loop before the expression.",
-          "snippet": "step3",
-          "focus": 2
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "Then the left side divides each by two. The double slash rounds down, so a nine coin hat would sell for four.",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "split",
-          "heading": "The half-price rack",
-          "detail": "Read the loop before the expression.",
-          "snippet": "step3",
-          "focus": 3
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "For a sale on everything, use a dictionary comprehension. Items gives us a name and a price together. Keep the name on the left of the colon and calculate its new price on the right.",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "split",
-          "heading": "Keep the label attached",
-          "detail": "The colon pairs each name with a price.",
-          "snippet": "step4",
-          "focus": 1,
-          "sfx": "card"
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "Two for a cap and four for a hat. Now nobody has to guess which is which.",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "split",
-          "heading": "Keep the label attached",
-          "detail": "The colon pairs each name with a price.",
-          "snippet": "step4",
-          "focus": 2
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "Somebody ordered two hats. Unfortunately they wrote the word two. My integer conversion stopped the entire stall.",
-      "chapter": "Exceptions and damaged slips",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "A muddy order slip",
-          "detail": "Handle the conversion that can fail.",
-          "snippet": "step5",
-          "focus": 1,
-          "sfx": "coin"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Put just that conversion inside try. If the text can't be read as an integer, Python raises a value error. The matching except block gives that slip a review label.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "A muddy order slip",
-          "detail": "Handle the conversion that can fail.",
-          "snippet": "step5",
-          "focus": 3
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "Now I want the number we can ship immediately. What if the middle order is just a question mark?",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "Keep the good orders",
-          "detail": "continue moves to the next slip.",
-          "snippet": "step6",
-          "focus": 1,
-          "sfx": "card"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Use continue in the handler. It jumps straight to the next slip. That skips the addition, so you don't accidentally add the previous quantity twice.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "Keep the good orders",
-          "detail": "continue moves to the next slip.",
-          "snippet": "step6",
-          "focus": 3
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "Two plus five gives seven. If I used break instead, I'd stop at that question mark and lose the five.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "Keep the good orders",
-          "detail": "continue moves to the next slip.",
-          "snippet": "step6",
-          "focus": 6
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Try the last example with a negative quantity. Does it need a separate rule? Find the quick checks at Dunder Quest.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "outro",
-          "heading": "Change one slip",
-          "detail": "Return • Transform • Recover",
-          "sfx": "goal"
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "Like and subscribe. Next time, the curious case of two bags and one torch.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "outro",
-          "heading": "Change one slip",
-          "detail": "Return • Transform • Recover"
-        }
-      ]
-    }
+  "colin": {
+   "name": "Colin the Python",
+   "voice": "WAixHs5LYSwPVDJxQgN7"
+  },
+  "errol": {
+   "name": "Brother Errol",
+   "voice": "cwo4ramDmreHdb4b1Jxz"
+  }
+ },
+ "chapters": [
+  {
+   "at": "0:00",
+   "title": "Functions: print is not return"
+  },
+  {
+   "at": "0:55",
+   "title": "Comprehensions"
+  },
+  {
+   "at": "1:40",
+   "title": "Exceptions: try and except"
+  }
+ ],
+ "youtube": {
+  "title": "Python Functions, print vs return, Comprehensions and try/except (with Hats)",
+  "description": "Why your function returns None, what return really does, list and dictionary comprehensions, and catching a ValueError with try and except, while a knight buys far too many hats.\n\nSir Render and the Holy Snail • Python course, chapter 3 of 6. A parody of Monty Python and the Holy Grail, drawn as a medieval manuscript: Sir Render buys armour for his duel with the snail. It's mostly hats. Every example really runs, in Python 3.14. Not affiliated with or endorsed by the makers of Monty Python.\n\nChapters\n0:00 Functions: print is not return\n0:55 Comprehensions\n1:40 Exceptions: try and except\n\nTry the code, read all the lessons and take the quick checks for free at https://dunderquest.com/learn/python/\n\nLike and subscribe for more Dunder Quest coding lessons! #Python #LearnPython #Coding",
+  "tags": [
+   "python functions",
+   "python return vs print",
+   "why does my function return None",
+   "python list comprehension",
+   "python dictionary comprehension",
+   "python try except",
+   "python ValueError",
+   "python tutorial",
+   "learn python",
+   "coding comedy",
+   "Dunder Quest"
   ],
-  "duration": "2 min 32 sec",
-  "durationIso": "PT2M32S"
+  "playlists": [
+   "Dunder Quest",
+   "Lessons"
+  ],
+  "video": ""
+ },
+ "snippets": {
+  "shout": {
+   "code": [
+    "def price(hats):",
+    "    print(hats * 2)",
+    "",
+    "bill = price(3)",
+    "print(bill)"
+   ],
+   "out": "6\nNone"
+  },
+  "ret": {
+   "code": [
+    "def price(hats):",
+    "    return hats * 2",
+    "",
+    "bill = price(3)",
+    "print(bill)"
+   ],
+   "out": "6"
+  },
+  "reuse": {
+   "code": [
+    "def price(hats):",
+    "    return hats * 2",
+    "",
+    "print(price(3) + price(1))"
+   ],
+   "out": "8"
+  },
+  "half": {
+   "code": [
+    "prices = [4, 8, 10]",
+    "sale = [p // 2 for p in prices]",
+    "print(sale)"
+   ],
+   "out": "[2, 4, 5]",
+   "doodle": "sack"
+  },
+  "picky": {
+   "code": [
+    "prices = [4, 8, 10]",
+    "sale = [p // 2 for p in prices if p >= 8]",
+    "print(sale)"
+   ],
+   "out": "[4, 5]",
+   "doodle": "sack"
+  },
+  "names": {
+   "code": [
+    "prices = {'hat': 4, 'cloak': 8}",
+    "sale = {k: p // 2 for k, p in prices.items()}",
+    "print(sale)"
+   ],
+   "out": "{'hat': 2, 'cloak': 4}",
+   "doodle": "gerald"
+  },
+  "crash": {
+   "code": [
+    "order = 'two'",
+    "print(int(order))"
+   ],
+   "err": "ValueError: invalid literal\nfor int() with base 10: 'two'",
+   "doodle": "none"
+  },
+  "caught": {
+   "code": [
+    "total = 0",
+    "for order in ['2', 'two', '5']:",
+    "    try:",
+    "        count = int(order)",
+    "    except ValueError:",
+    "        continue",
+    "    total += count",
+    "print(total)"
+   ],
+   "out": "7"
+  }
+ },
+ "beats": [
+  {
+   "who": "errol",
+   "text": "Chapter the third. With no army left, Sir Render went shopping.",
+   "chapter": "Functions: print is not return",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "render",
+       "x": 520,
+       "from": "left"
+      },
+      {
+       "who": "villagerk",
+       "kind": 1,
+       "x": 1180,
+       "pose": "wave",
+       "s": 0.95,
+       "y": 740
+      }
+     ],
+     "props": [
+      {
+       "p": "stall",
+       "x": 1180,
+       "y": 800,
+       "args": [
+        "#c23a22"
+       ],
+       "s": 1.35
+      },
+      {
+       "p": "item",
+       "x": 1040,
+       "y": 610,
+       "args": [
+        "hat",
+        0.95
+       ]
+      },
+      {
+       "p": "item",
+       "x": 1180,
+       "y": 610,
+       "args": [
+        "cloak",
+        0.95
+       ]
+      },
+      {
+       "p": "item",
+       "x": 1320,
+       "y": 610,
+       "args": [
+        "hat",
+        0.95
+       ]
+      }
+     ],
+     "slam": {
+      "at": 1.4,
+      "title": "The Hats",
+      "sub": "in which a snake falls over",
+      "dur": 2.6
+     },
+     "sounds": [
+      [
+       1.4,
+       "fanfare"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Good sir! I fight a dreadful beast at dawn. I require... hats.",
+   "say": "[grandly] Good sir! I fight a dreadful beast at dawn. I require... hats.",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "render",
+       "x": 520,
+       "pose": "declare",
+       "cues": [
+        {
+         "at": "require",
+         "pose": "think"
+        },
+        {
+         "at": "hats",
+         "pose": "hero"
+        }
+       ]
+      },
+      {
+       "who": "villagerk",
+       "kind": 1,
+       "x": 1180,
+       "pose": "idle",
+       "s": 0.95,
+       "y": 740
+      }
+     ],
+     "props": [
+      {
+       "p": "stall",
+       "x": 1180,
+       "y": 800,
+       "args": [
+        "#c23a22"
+       ],
+       "s": 1.35
+      },
+      {
+       "p": "item",
+       "x": 1040,
+       "y": 610,
+       "args": [
+        "hat",
+        0.95
+       ]
+      },
+      {
+       "p": "item",
+       "x": 1180,
+       "y": 610,
+       "args": [
+        "cloak",
+        0.95
+       ]
+      },
+      {
+       "p": "item",
+       "x": 1320,
+       "y": 610,
+       "args": [
+        "hat",
+        0.95
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.3
+      },
+      {
+       "at": "hats",
+       "x": 860,
+       "y": 430,
+       "z": 1.02
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "You'll be asking the price a lot. So make a function. Def, a name, and what goes in.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "market",
+     "snippet": "shout",
+     "heading": "A function",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "think"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": "Def",
+       "n": 2
+      }
+     ],
+     "focus": [
+      {
+       "at": "Def",
+       "lines": 1
+      }
+     ],
+     "sounds": [
+      [
+       "Def",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Three hats! What's my bill?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "market",
+     "snippet": "shout",
+     "heading": "A function",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "point"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 2
+      },
+      {
+       "at": 0,
+       "n": 5
+      }
+     ],
+     "focus": [
+      {
+       "at": "bill",
+       "lines": 4
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Six! None.",
+   "say": "[shouting] Six! [quietly] None.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "market",
+     "snippet": "shout",
+     "heading": "A function",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "gasp"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": 0,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 2
+      },
+      {
+       "at": "None",
+       "lines": 5
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Well, which? Six, or none?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "render",
+       "x": 520,
+       "pose": "shrug"
+      },
+      {
+       "who": "colin",
+       "x": 1250,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 880,
+       "y": 440,
+       "z": 1.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "You told me to shout six. So I shouted six. You never told me to hand it over. So your bill is none.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "shout",
+     "heading": "print shouts it, and keeps nothing",
+     "marks": {
+      "go": "shout",
+      "yell": "shouted",
+      "none": "none"
+     },
+     "sounds": [
+      [
+       "shouted",
+       "pop"
+      ],
+      [
+       "none",
+       "sad"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "My bill is NONE! They're FREE!",
+   "say": "[ecstatic] My bill is NONE! They're FREE!",
+   "hold": 0.35,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "render",
+       "x": 520,
+       "pose": "hero",
+       "cues": [
+        {
+         "at": "FREE",
+         "pose": "both"
+        },
+        {
+         "at": "FREE",
+         "x": -500,
+         "speed": 1.5
+        }
+       ]
+      },
+      {
+       "who": "villagerk",
+       "kind": 1,
+       "x": 1180,
+       "pose": "look",
+       "s": 0.95,
+       "y": 740
+      }
+     ],
+     "props": [
+      {
+       "p": "stall",
+       "x": 1180,
+       "y": 800,
+       "args": [
+        "#c23a22"
+       ],
+       "s": 1.35
+      },
+      {
+       "p": "item",
+       "x": 1040,
+       "y": 610,
+       "args": [
+        "hat",
+        0.95
+       ]
+      },
+      {
+       "p": "item",
+       "x": 1180,
+       "y": 610,
+       "args": [
+        "cloak",
+        0.95
+       ]
+      },
+      {
+       "p": "item",
+       "x": 1320,
+       "y": 610,
+       "args": [
+        "hat",
+        0.95
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 860,
+       "y": 430,
+       "z": 1.02
+      }
+     ],
+     "sounds": [
+      [
+       "FREE",
+       "fanfare"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "They are NOT free! Print only shouts the answer. Return hands it back to you. You want return!",
+   "say": "[outraged] They are NOT free! Print only shouts the answer. Return hands it BACK to you. You want return!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "market",
+     "snippet": "ret",
+     "heading": "Return hands it back",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "sad"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "angry"
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 1
+      },
+      {
+       "at": "Return",
+       "n": 5
+      }
+     ],
+     "focus": [
+      {
+       "at": "Return",
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       "Return",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Six.",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "market",
+     "snippet": "ret",
+     "heading": "Return hands it back",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "sad"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": 0,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 5
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "I preferred it before.",
+   "say": "[sulking] I preferred it before.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "render",
+       "x": 520,
+       "pose": "sad"
+      },
+      {
+       "who": "villagerk",
+       "kind": 1,
+       "x": 1180,
+       "pose": "fold",
+       "s": 0.95,
+       "y": 740
+      }
+     ],
+     "props": [
+      {
+       "p": "stall",
+       "x": 1180,
+       "y": 800,
+       "args": [
+        "#c23a22"
+       ],
+       "s": 1.35
+      },
+      {
+       "p": "item",
+       "x": 1040,
+       "y": 610,
+       "args": [
+        "hat",
+        0.95
+       ]
+      },
+      {
+       "p": "item",
+       "x": 1180,
+       "y": 610,
+       "args": [
+        "cloak",
+        0.95
+       ]
+      },
+      {
+       "p": "item",
+       "x": 1320,
+       "y": 610,
+       "args": [
+        "hat",
+        0.95
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "But now you can use the answer. Three hats for you, and one for Gerald.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "market",
+     "snippet": "reuse",
+     "heading": "Write it once, use it twice",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "angry"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 3
+      },
+      {
+       "at": "Three",
+       "n": 4
+      }
+     ],
+     "focus": [
+      {
+       "at": "Three",
+       "lines": 4
+      }
+     ],
+     "sounds": [
+      [
+       "Three",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Eight.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "market",
+     "snippet": "reuse",
+     "heading": "Write it once, use it twice",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "angry"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": 0,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 4
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Gerald gets NOTHING.",
+   "say": "[bitterly] Gerald gets NOTHING.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "render",
+       "x": 480,
+       "pose": "angry"
+      },
+      {
+       "who": "villagerg",
+       "kind": 3,
+       "x": 1100,
+       "pose": "wave",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 800,
+       "y": 440,
+       "z": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "And lo, there was a sale.",
+   "chapter": "Comprehensions",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "villagerk",
+       "kind": 1,
+       "x": 1180,
+       "pose": "cheer",
+       "s": 0.95,
+       "y": 740
+      }
+     ],
+     "props": [
+      {
+       "p": "stall",
+       "x": 1180,
+       "y": 800,
+       "args": [
+        "#c23a22"
+       ],
+       "s": 1.35
+      },
+      {
+       "p": "item",
+       "x": 1040,
+       "y": 610,
+       "args": [
+        "hat",
+        0.95
+       ]
+      },
+      {
+       "p": "item",
+       "x": 1180,
+       "y": 610,
+       "args": [
+        "cloak",
+        0.95
+       ]
+      },
+      {
+       "p": "item",
+       "x": 1320,
+       "y": 610,
+       "args": [
+        "hat",
+        0.95
+       ]
+      },
+      {
+       "p": "ribbon",
+       "x": 1180,
+       "y": 180,
+       "args": [
+        "HALF PRICE",
+        110
+       ],
+       "at": 0.2,
+       "front": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1100,
+       "y": 440,
+       "z": 1.2
+      }
+     ],
+     "roundel": "left",
+     "sounds": [
+      [
+       0,
+       "choir"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Half price? On EVERYTHING? Quickly, a new list! Before it ends!",
+   "say": "[breathless] Half price? On EVERYTHING? Quickly, a new list! Before it ends!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "fear",
+       "cues": [
+        {
+         "at": "Quickly",
+         "pose": "both"
+        }
+       ]
+      },
+      {
+       "who": "tom",
+       "x": 1060,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.45
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "A comprehension. It's a loop, folded up small. Start in the middle: for each p in prices. Then the left: halve it, and keep that.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "market",
+     "snippet": "half",
+     "heading": "A list comprehension",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": 0,
+       "n": 2
+      }
+     ],
+     "focus": [
+      {
+       "at": "middle",
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Two. Four. Five.",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "half",
+     "heading": "[p // 2 for p in prices]",
+     "marks": {
+      "a": "Two",
+      "b": "Four",
+      "c": "Five"
+     },
+     "sounds": [
+      [
+       "Two",
+       "chop"
+      ],
+      [
+       "Four",
+       "chop"
+      ],
+      [
+       "Five",
+       "chop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Two slashes mean divide, and round down. Now add an if at the end, to be picky. Only things that cost eight or more.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "market",
+     "snippet": "picky",
+     "heading": "And only the good ones",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "think"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 1
+      },
+      {
+       "at": "add",
+       "n": 3
+      }
+     ],
+     "focus": [
+      {
+       "at": "add",
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       "add",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Four. Five.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "market",
+     "snippet": "picky",
+     "heading": "And only the good ones",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "hero"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": 0,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 3
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "But which one's the HAT?",
+   "say": "[anxiously] But which one's the HAT?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "market",
+     "snippet": "picky",
+     "heading": "And only the good ones",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "shrug"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": -9
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Then keep the names. Curly braces, and a colon, and you've built a dictionary instead.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "market",
+     "snippet": "names",
+     "heading": "A dictionary comprehension",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 1
+      },
+      {
+       "at": 0.2,
+       "n": 3
+      }
+     ],
+     "focus": [
+      {
+       "at": "colon",
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       0.2,
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Hat, two. Cloak, four.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "market",
+     "snippet": "names",
+     "heading": "A dictionary comprehension",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "gasp"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": 0,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 3
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "I'll take NINE.",
+   "say": "[blissful] I'll take NINE.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "render",
+       "x": 700,
+       "pose": "hero"
+      }
+     ],
+     "props": [
+      {
+       "p": "item",
+       "x": 699,
+       "y": 214,
+       "args": [
+        "hat",
+        1.1
+       ],
+       "front": true,
+       "rot": -5
+      },
+      {
+       "p": "item",
+       "x": 713,
+       "y": 184,
+       "args": [
+        "hat",
+        1.1
+       ],
+       "front": true,
+       "rot": 5
+      },
+      {
+       "p": "item",
+       "x": 699,
+       "y": 154,
+       "args": [
+        "hat",
+        1.1
+       ],
+       "front": true,
+       "rot": -5
+      },
+      {
+       "p": "item",
+       "x": 713,
+       "y": 124,
+       "args": [
+        "hat",
+        1.1
+       ],
+       "front": true,
+       "rot": 5
+      },
+      {
+       "p": "item",
+       "x": 699,
+       "y": 94,
+       "args": [
+        "hat",
+        1.1
+       ],
+       "front": true,
+       "rot": -5
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.15
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "coins"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "And to avoid confusion, I have written my order down. Two! T, W, O!",
+   "chapter": "Exceptions: try and except",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "declare"
+      },
+      {
+       "who": "colin",
+       "x": 1220,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "item",
+       "x": 559,
+       "y": 214,
+       "args": [
+        "hat",
+        1.1
+       ],
+       "front": true,
+       "rot": -5
+      },
+      {
+       "p": "item",
+       "x": 573,
+       "y": 184,
+       "args": [
+        "hat",
+        1.1
+       ],
+       "front": true,
+       "rot": 5
+      },
+      {
+       "p": "item",
+       "x": 559,
+       "y": 154,
+       "args": [
+        "hat",
+        1.1
+       ],
+       "front": true,
+       "rot": -5
+      },
+      {
+       "p": "item",
+       "x": 573,
+       "y": 124,
+       "args": [
+        "hat",
+        1.1
+       ],
+       "front": true,
+       "rot": 5
+      },
+      {
+       "p": "item",
+       "x": 559,
+       "y": 94,
+       "args": [
+        "hat",
+        1.1
+       ],
+       "front": true,
+       "rot": -5
+      },
+      {
+       "p": "item",
+       "x": 900,
+       "y": 420,
+       "args": [
+        "slip",
+        2.2
+       ],
+       "at": "Two",
+       "front": true
+      },
+      {
+       "p": "words",
+       "x": 900,
+       "y": 446,
+       "args": [
+        "two",
+        92
+       ],
+       "at": "Two",
+       "front": true,
+       "plain": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 880,
+       "y": 440,
+       "z": 1.05
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Int turns text into a number...",
+   "say": "[nervously] Int turns text into a number...",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "market",
+     "snippet": "crash",
+     "heading": "Text into numbers",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "hips"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "whisper"
+      }
+     ],
+     "type": [
+      {
+       "at": 0,
+       "n": 2
+      }
+     ],
+     "focus": [
+      {
+       "at": "Int",
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Value error!",
+   "say": "[alarmed] Value error! Aaargh!",
+   "hold": 0.7,
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "market",
+     "snippet": "crash",
+     "heading": "Text into numbers",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "fear"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "shrug"
+      }
+     ],
+     "out": 0.1,
+     "faint": 0.45,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ],
+      [
+       0.45,
+       "thud"
+      ]
+     ],
+     "shakes": [
+      {
+       "at": 0.45
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Speak to me, Colin!",
+   "say": "[tragically] SPEAK to me, Colin!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "render",
+       "x": 640,
+       "pose": "kneel"
+      },
+      {
+       "who": "colin",
+       "x": 1180,
+       "y": 806,
+       "s": 0.98,
+       "flip": true,
+       "pose": "shut",
+       "tip": 0,
+       "face": {
+        "head": 38
+       }
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 470,
+       "z": 1.25
+      }
+     ],
+     "props": []
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "I can read the digit two. I can't read the word two. So I stop. And everything after me stops.",
+   "say": "[matter-of-fact] I can read the digit two. I can't read the word two. So I stop. And everything after me stops.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "render",
+       "x": 640,
+       "pose": "think"
+      },
+      {
+       "who": "colin",
+       "x": 1180,
+       "pose": "stern",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "colin",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "So catch him. Put the risky line inside try. If he falls, except catches him, and life goes on.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "market",
+     "snippet": "caught",
+     "heading": "Catch him",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 2
+      },
+      {
+       "at": "Put",
+       "n": 4
+      },
+      {
+       "at": "except",
+       "n": 6
+      }
+     ],
+     "focus": [
+      {
+       "at": "risky",
+       "lines": [
+        3,
+        4
+       ]
+      },
+      {
+       "at": "except",
+       "lines": 5
+      }
+     ],
+     "sounds": [
+      [
+       "Put",
+       "quill"
+      ],
+      [
+       "except",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Continue means: skip this one, on to the next.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "market",
+     "snippet": "caught",
+     "heading": "Catch him",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 6
+      },
+      {
+       "at": 0.3,
+       "n": 8
+      }
+     ],
+     "focus": [
+      {
+       "at": 0,
+       "lines": 6
+      }
+     ],
+     "sounds": [
+      [
+       0.3,
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Two. Value err... oh. Ta. Five.",
+   "say": "Two. [alarmed] Value err... [pleasantly surprised] oh. Ta. [flatly] Five.",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "net",
+     "heading": "try, and somebody to catch you",
+     "marks": {
+      "a": "Two",
+      "fall": "Value",
+      "ok": "oh",
+      "b": "Five"
+     },
+     "sounds": [
+      [
+       "Two",
+       "ding"
+      ],
+      [
+       "Value",
+       "slide"
+      ],
+      [
+       "Five",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Seven.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "market",
+     "snippet": "caught",
+     "heading": "Catch him",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "hero"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 8
+      }
+     ],
+     "out": 0,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 8
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Why not simply catch EVERYTHING?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "both"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 870,
+       "y": 440,
+       "z": 1.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Because then you'd catch your own mistakes as well, and never hear about them. Say which error you expect.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "market",
+     "snippet": "caught",
+     "heading": "Name what you catch",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "think"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 8
+      }
+     ],
+     "focus": [
+      {
+       "at": "Say",
+       "lines": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "And so, at dawn, he faced the snail. In armour.",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 520,
+       "pose": "hero"
+      },
+      {
+       "who": "snail",
+       "x": 1400,
+       "flip": true,
+       "s": 1.1
+      }
+     ],
+     "props": [
+      {
+       "p": "item",
+       "x": 519,
+       "y": 214,
+       "args": [
+        "hat",
+        1.1
+       ],
+       "front": true,
+       "rot": -5
+      },
+      {
+       "p": "item",
+       "x": 533,
+       "y": 184,
+       "args": [
+        "hat",
+        1.1
+       ],
+       "front": true,
+       "rot": 5
+      },
+      {
+       "p": "item",
+       "x": 519,
+       "y": 154,
+       "args": [
+        "hat",
+        1.1
+       ],
+       "front": true,
+       "rot": -5
+      },
+      {
+       "p": "item",
+       "x": 533,
+       "y": 124,
+       "args": [
+        "hat",
+        1.1
+       ],
+       "front": true,
+       "rot": 5
+      }
+     ],
+     "sounds": [
+      [
+       "armour",
+       "fanfare"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Behold my ARMOUR!",
+   "say": "[triumphant] Behold my ARMOUR!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 520,
+       "pose": "hero"
+      },
+      {
+       "who": "snail",
+       "x": 1400,
+       "flip": true,
+       "s": 1.1
+      }
+     ],
+     "props": [
+      {
+       "p": "item",
+       "x": 519,
+       "y": 214,
+       "args": [
+        "hat",
+        1.1
+       ],
+       "front": true,
+       "rot": -5
+      },
+      {
+       "p": "item",
+       "x": 533,
+       "y": 184,
+       "args": [
+        "hat",
+        1.1
+       ],
+       "front": true,
+       "rot": 5
+      },
+      {
+       "p": "item",
+       "x": 519,
+       "y": 154,
+       "args": [
+        "hat",
+        1.1
+       ],
+       "front": true,
+       "rot": -5
+      },
+      {
+       "p": "item",
+       "x": 533,
+       "y": 124,
+       "args": [
+        "hat",
+        1.1
+       ],
+       "front": true,
+       "rot": 5
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "It was mostly hats. The snail had bought one, too.",
+   "say": "[drily] It was mostly hats. The snail... had bought one, too.",
+   "hold": 1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 520,
+       "pose": "gasp"
+      },
+      {
+       "who": "snail",
+       "x": 1400,
+       "flip": true,
+       "s": 1.1,
+       "props": {
+        "halo": false
+       }
+      }
+     ],
+     "props": [
+      {
+       "p": "item",
+       "x": 519,
+       "y": 214,
+       "args": [
+        "hat",
+        1.1
+       ],
+       "front": true,
+       "rot": -5
+      },
+      {
+       "p": "item",
+       "x": 533,
+       "y": 184,
+       "args": [
+        "hat",
+        1.1
+       ],
+       "front": true,
+       "rot": 5
+      },
+      {
+       "p": "item",
+       "x": 519,
+       "y": 154,
+       "args": [
+        "hat",
+        1.1
+       ],
+       "front": true,
+       "rot": -5
+      },
+      {
+       "p": "item",
+       "x": 533,
+       "y": 124,
+       "args": [
+        "hat",
+        1.1
+       ],
+       "front": true,
+       "rot": 5
+      },
+      {
+       "p": "item",
+       "x": 1262,
+       "y": 506,
+       "args": [
+        "hat",
+        1.1
+       ],
+       "front": true,
+       "rot": 6
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 700,
+       "y": 430,
+       "z": 1.05
+      },
+      {
+       "at": "snail",
+       "x": 1330,
+       "y": 560,
+       "z": 1.8
+      }
+     ],
+     "roundel": "right",
+     "sounds": [
+      [
+       "snail",
+       "choir"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Try it, and catch something, for free, at dunderquest dot com slash learn slash python.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "outro",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "tom",
+       "x": 240,
+       "pose": "explain"
+      },
+      {
+       "who": "snail",
+       "x": 1440,
+       "flip": true,
+       "s": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "Next time, Sir Render packs a bag. Something is already in it.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "outro",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "tom",
+       "x": 240,
+       "pose": "idle"
+      },
+      {
+       "who": "snail",
+       "x": 1440,
+       "flip": true,
+       "s": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Like and subscribe. Or I'll raise something.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "outro",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "tom",
+       "x": 240,
+       "pose": "idle"
+      },
+      {
+       "who": "colin",
+       "x": 1500,
+       "flip": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

@@ -20,6 +20,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -107,8 +108,15 @@ def speak(provider: str, url: str, key: str, voice_map: dict[str, str], text: st
             headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
         )
     try:
-        with urllib.request.urlopen(request, timeout=180) as response:
-            audio = response.read()
+        for attempt in range(7):
+            try:
+                with urllib.request.urlopen(request, timeout=180) as response:
+                    audio = response.read()
+                break
+            except urllib.error.HTTPError as exc:
+                if exc.code != 429 or attempt == 6:  # 429: too many at once for this plan, so wait for a slot
+                    raise
+                time.sleep(2 + 2 * attempt)
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", "replace").replace(key, "[REDACTED]")
         raise RuntimeError(f"HTTP {exc.code}: {detail[:400]}") from None

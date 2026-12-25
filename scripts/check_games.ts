@@ -167,9 +167,6 @@ export function check(): string[] {
         for (const [who, info] of Object.entries<any>(json.cast ?? {})) {
           if (typeof info?.voice === "string" && info.voice) {
             const voice = info.voice.toLowerCase();
-            if (topic === "python" && name === "dq-list-copy" && json.game === "dunder-quest") {
-              returningCast.set(`The Copper Road:${who}`, `${info.name}:${voice}`);
-            }
             if (topic === "rust" && name === "curb-rewrite-python-index" && json.game === "curb") {
               returningCast.set(`Curb Your Oxidation:${who}`, `${info.name}:${voice}`);
             }
@@ -198,12 +195,11 @@ export function check(): string[] {
           say(video.slug, `cast.${who} (${info.name}) reuses voice "${info.voice}" already used by ${existingOther}`);
         }
         const existingVideo = videoVoices.get(voice);
-        // Brandt and Bannister predate the courses and share stock voices
-        // with Tom and Sharon. Only the original characters can return.
+        // Bannister predates the courses and shares a stock voice with Sharon.
+        // Only the original characters can return.
         const pair = [existingVideo, charKey].sort().join("|");
         const returningPair = returning && existingVideo && returningCast.has(existingVideo)
-          && (pair === "Just One More JOIN:brandt|The Copper Road:tom"
-            || pair === "Curb Your Oxidation:sharon|Just One More JOIN:bannister");
+          && pair === "Curb Your Oxidation:sharon|Just One More JOIN:bannister";
         if (existingVideo && existingVideo !== charKey && !returningPair) {
           say(video.slug, `cast.${who} (${info.name}) reuses voice "${info.voice}" already used by ${existingVideo}`);
         }

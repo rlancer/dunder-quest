@@ -1,507 +1,2308 @@
 {
-  "episode": 5,
-  "series": "The Copper Road",
-  "title": "Python Generators and Yield — Build a Streaming Order Ledger",
-  "summary": "Process one order at a time with yield, skip damaged slips and handle returns without storing every order in a list.",
-  "level": "advanced",
-  "thumbnail": "videos/python-generators-ledger.png",
-  "thumbnailAlt": "The Squire and Tom capture a stream of flying receipts in a glowing ledger.",
-  "thumb": [
-    "PYTHON",
+ "episode": 5,
+ "series": "Sir Render and the Holy Snail",
+ "title": "Python yield Explained by a Knight Who Refuses to Yield (Generators, next)",
+ "summary": "What yield really does, why calling a generator runs nothing, next and StopIteration, and a real generator that reads messy text one line at a time, skips the bad ones and feeds a dictionary of totals.",
+ "level": "advanced",
+ "duration": "3 min 30 sec",
+ "durationIso": "PT3M30S",
+ "thumbnail": "videos/python-generators-ledger.png",
+ "thumbnailAlt": "A medieval manuscript painting: a knight with a ginger moustache points his sword at a calm, haloed snail that's holding a gauntlet.",
+ "thumb": {
+  "back": "hills",
+  "lines": [
+   [
+    "I NEVER",
+    70,
+    350,
+    230,
+    "#fffaf0"
+   ],
+   [
     "YIELD",
-    "One order at a time"
+    66,
+    620,
+    310,
+    "#f4d675"
+   ],
+   [
+    "yield 'It is here'",
+    78,
+    770,
+    100
+   ]
   ],
-  "url": "dunderquest.com/learn/python",
-  "fps": 30,
-  "tempo": 1.07,
-  "art": {
-    "start": "content/videos/python/python-generators-ledger/art/start.jpg",
-    "middle": "content/videos/python/python-generators-ledger/art/middle.jpg",
-    "finish": "content/videos/python/python-generators-ledger/art/finish.jpg"
+  "chars": [
+   {
+    "who": "render",
+    "x": 940,
+    "pose": "sword",
+    "flip": false,
+    "s": 1,
+    "y": 860
+   },
+   {
+    "who": "snail",
+    "x": 1580,
+    "flip": true,
+    "s": 1.15,
+    "y": 860
+   }
+  ]
+ },
+ "url": "dunderquest.com/learn/python",
+ "fps": 24,
+ "tempo": 1.05,
+ "lipsync": true,
+ "deepTimes": true,
+ "art": {
+  "hills": "content/videos/python/art/hills.jpg",
+  "page": "content/videos/python/art/page.jpg"
+ },
+ "music": {
+  "file": "games/dunder-quest/assets/audio/music_gorge.ogg",
+  "gain_db": -13,
+  "duck": true
+ },
+ "sfxFiles": {
+  "choir": "content/videos/python/sfx/choir.ogg",
+  "ding": "content/videos/python/sfx/ding.ogg",
+  "fanfare": "content/videos/python/sfx/fanfare.ogg",
+  "quill": "content/videos/python/sfx/quill.ogg",
+  "sad": "content/videos/python/sfx/sad.ogg",
+  "scroll": "content/videos/python/sfx/scroll.ogg",
+  "thud": "content/videos/python/sfx/thud.ogg",
+  "thunder": "content/videos/python/sfx/thunder.ogg",
+  "whoosh": "content/videos/python/sfx/whoosh.ogg"
+ },
+ "sfxGain": {
+  "choir": -9,
+  "ding": -13,
+  "fanfare": -10,
+  "quill": -20,
+  "sad": -9,
+  "scroll": -14,
+  "thud": -9,
+  "thunder": -9,
+  "whoosh": -15
+ },
+ "cast": {
+  "render": {
+   "name": "Sir Render",
+   "voice": "jcm0A25XPeyOWvAQUhFK"
   },
-  "music": {
-    "file": "games/dunder-quest/assets/audio/music_castle.ogg",
-    "gain_db": -25
+  "tom": {
+   "name": "Tom the Enchanter",
+   "voice": "b1A9OAVD1Yu0SjoFdv4A"
   },
-  "sfxFiles": {
-    "coin": "games/dunder-quest/assets/audio/jump.wav",
-    "card": "games/who/assets/audio/card.wav",
-    "goal": "games/dunder-quest/assets/audio/goal.wav"
+  "colin": {
+   "name": "Colin the Python",
+   "voice": "WAixHs5LYSwPVDJxQgN7"
   },
-  "sfxGain": {
-    "coin": -18,
-    "card": -19,
-    "goal": -17
+  "errol": {
+   "name": "Brother Errol",
+   "voice": "cwo4ramDmreHdb4b1Jxz"
   },
-  "cast": {
-    "squire": {
-      "name": "The Squire",
-      "voice": "will"
-    },
-    "tom": {
-      "name": "Tom the Enchanter",
-      "voice": "callum"
-    }
+  "snail": {
+   "name": "The Holy Snail",
+   "voice": "UmQN7jS1Ee8B1czsUtQh"
+  }
+ },
+ "chapters": [
+  {
+   "at": "0:00",
+   "title": "What yield does"
   },
-  "chapters": [
-    {
-      "at": "0:00",
-      "title": "What yield does"
-    },
-    {
-      "at": "0:36",
-      "title": "Exhaustion and next"
-    },
-    {
-      "at": "0:58",
-      "title": "Parse and validate a slip"
-    },
-    {
-      "at": "1:33",
-      "title": "Build the order generator"
-    },
-    {
-      "at": "2:00",
-      "title": "Stream into the ledger"
-    }
+  {
+   "at": "0:47",
+   "title": "next, and running out"
+  },
+  {
+   "at": "1:20",
+   "title": "Reading one slip"
+  },
+  {
+   "at": "2:10",
+   "title": "A generator that skips the bad ones"
+  },
+  {
+   "at": "2:27",
+   "title": "Counting the votes"
+  }
+ ],
+ "youtube": {
+  "title": "Python yield Explained by a Knight Who Refuses to Yield (Generators, next)",
+  "description": "What yield really does, why calling a generator runs nothing, next and StopIteration, and a real generator that reads messy text one line at a time, skips the bad ones and feeds a dictionary of totals.\n\nSir Render and the Holy Snail • Python course, chapter 5 of 6. A parody of Monty Python and the Holy Grail, drawn as a medieval manuscript: Sir Render finally duels the snail, and it goes to a vote. Every example really runs, in Python 3.14. Not affiliated with or endorsed by the makers of Monty Python.\n\nChapters\n0:00 What yield does\n0:47 next, and running out\n1:20 Reading one slip\n2:10 A generator that skips the bad ones\n2:27 Counting the votes\n\nTry the code, read all the lessons and take the quick checks for free at https://dunderquest.com/learn/python/\n\nLike and subscribe for more Dunder Quest coding lessons! #Python #LearnPython #Coding",
+  "tags": [
+   "python yield",
+   "python generators",
+   "python yield vs return",
+   "python next",
+   "python StopIteration",
+   "python generator function",
+   "python parse text",
+   "advanced python",
+   "python tutorial",
+   "coding comedy",
+   "Dunder Quest"
   ],
-  "youtube": {
-    "title": "Python Generators and Yield — Build a Streaming Order Ledger",
-    "description": "Process one order at a time with yield, skip damaged slips and handle returns without storing every order in a list.\n\nThe Copper Road • Python course, episode 5 of 5. Follow the Squire and Tom the Enchanter from the market to the castle. Every example runs in Python 3.14.\n\nChapters\n0:00 What yield does\n0:36 Exhaustion and next\n0:58 Parse and validate a slip\n1:33 Build the order generator\n2:00 Stream into the ledger\n\nTry the code and take all 24 quick checks for free at https://dunderquest.com/learn/python/\n\nLike and subscribe for more Dunder Quest coding lessons! #Python #LearnPython",
-    "tags": [
-      "python",
-      "learn python",
-      "python tutorial",
-      "Dunder Quest",
-      "python generators",
-      "python yield",
-      "python next",
-      "python iterator",
-      "stream processing"
-    ],
-    "playlists": [
-      "Dunder Quest",
-      "Lessons"
-    ],
-    "video": "WSE54klrWzQ",
-    "published": "2026-12-13"
-  },
-  "snippets": {
-    "step1": {
-      "code": [
-        "def orders():",
-        "    yield 'map,2'",
-        "    yield 'hat,1'",
-        "",
-        "slips = orders()",
-        "print(next(slips))"
-      ],
-      "out": "map,2"
-    },
-    "step2": {
-      "code": [
-        "slips = (n for n in [2, 1])",
-        "print(next(slips))",
-        "print(list(slips))",
-        "print(next(slips, 'Done'))"
-      ],
-      "out": "2\n[1]\nDone"
-    },
-    "step3": {
-      "code": [
-        "item, text = 'map,2'.split(',')",
-        "count = int(text)",
-        "print(item, count)"
-      ],
-      "out": "map 2"
-    },
-    "step5": {
-      "code": [
-        "def orders(lines):",
-        "    for line in lines:",
-        "        try:",
-        "            item, text = line.split(',')",
-        "            count = int(text)",
-        "        except ValueError:",
-        "            continue",
-        "        yield item, count",
-        "",
-        "print(list(orders(['?', 'map,-1'])))"
-      ],
-      "out": "[('map', -1)]"
-    },
-    "step6": {
-      "code": [
-        "def orders(lines):",
-        "    for line in lines:",
-        "        try:",
-        "            item, text = line.split(',')",
-        "            count = int(text)",
-        "        except ValueError:",
-        "            continue",
-        "        yield item, count",
-        "",
-        "lines = ['map,3', '?', 'hat,1', 'map,-1']",
-        "totals = {}",
-        "for item, n in orders(lines):",
-        "    totals[item] = totals.get(item, 0) + n",
-        "print(totals)"
-      ],
-      "out": "{'map': 2, 'hat': 1}"
-    }
-  },
-  "beats": [
-    {
-      "who": "squire",
-      "text": "The castle wants a total for every item sold this year. A million order slips. I can either store them all here or keep my bed.",
-      "chapter": "What yield does",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "hero",
-          "heading": "A million orders",
-          "detail": "How many slips must we keep?",
-          "sfx": "coin"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Keep the bed. We'll ask for one order at a time, update a dictionary and let that slip go. Let's start with just two.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "hero",
-          "heading": "A million orders",
-          "detail": "How many slips must we keep?"
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "I expected the function to run as soon as I called it. But nothing came flying out of the slot.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Pause at yield",
-          "detail": "Calling orders creates a generator.",
-          "snippet": "step1",
-          "focus": 1,
-          "sfx": "card"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "A function containing yield works differently. Calling it gives you a generator. Ask for the next value and the body starts running.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Pause at yield",
-          "detail": "Calling orders creates a generator.",
-          "snippet": "step1",
-          "focus": 3
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "It reaches the first yield, hands me the map order and waits. If that were a return, the call would be over.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Pause at yield",
-          "detail": "Calling orders creates a generator.",
-          "snippet": "step1",
-          "focus": 5
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Here's the same idea with a generator expression. The first next takes two. Now predict what list will collect.",
-      "chapter": "Exhaustion and next",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "split",
-          "heading": "Resume where you stopped",
-          "detail": "A single iterator moves forward.",
-          "snippet": "step2",
-          "focus": 1,
-          "sfx": "coin"
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "Just the one that's left. So the first number doesn't come back. What if I ask again?",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "split",
-          "heading": "Resume where you stopped",
-          "detail": "A single iterator moves forward.",
-          "snippet": "step2",
-          "focus": 2
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "With a fallback, you get Done. Without it, next raises StopIteration. A for loop handles that signal for you and finishes normally.",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "split",
-          "heading": "Resume where you stopped",
-          "detail": "A single iterator moves forward.",
-          "snippet": "step2",
-          "focus": 3
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "Our slips have an item, a comma and a quantity. I'll split on the comma and unpack the two pieces. The quantity is still text.",
-      "chapter": "Parse and validate a slip",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "split",
-          "heading": "Split once, check twice",
-          "detail": "Each slip needs two fields and an integer.",
-          "snippet": "step3",
-          "focus": 1,
-          "sfx": "coin"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Convert it to an integer. Now consider two ways this can fail. Too many or too few pieces will break that unpacking step. A smudge where the digits belong will break the conversion.",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "split",
-          "heading": "Split once, check twice",
-          "detail": "Each slip needs two fields and an integer.",
-          "snippet": "step3",
-          "focus": 2
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "Both failures raise a value error. I can catch that and move to the next line. Our shop doesn't use commas in item names.",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "diagram",
-          "heading": "Which slips survive?",
-          "detail": "Only readable pairs reach the ledger.",
-          "columns": [
-            [
-              "map,2",
-              "Keep",
-              "Two maps"
-            ],
-            [
-              "torn",
-              "Skip",
-              "Missing field"
-            ],
-            [
-              "hat,x",
-              "Skip",
-              "Invalid count"
-            ]
-          ],
-          "sfx": "card"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Good to spell that out. A real file with quoted commas needs a proper CSV reader. This parser is for our simple slips.",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "diagram",
-          "heading": "Which slips survive?",
-          "detail": "Only readable pairs reach the ledger.",
-          "columns": [
-            [
-              "map,2",
-              "Keep",
-              "Two maps"
-            ],
-            [
-              "torn",
-              "Skip",
-              "Missing field"
-            ],
-            [
-              "hat,x",
-              "Skip",
-              "Invalid count"
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "Here's the parser. Each pass tries to unpack and convert a line. If either step fails, continue skips the yield. Otherwise, yield hands back the item and count together.",
-      "chapter": "Build the order generator",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "Yield a pair",
-          "detail": "A return can have a negative quantity.",
-          "snippet": "step5",
-          "focus": 1,
-          "sfx": "coin"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "That pair is a tuple. Test with a damaged slip and a return. The minus sign is valid, so the return comes through as negative one.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "Yield a pair",
-          "detail": "A return can have a negative quantity.",
-          "snippet": "step5",
-          "focus": 4
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "I used list to inspect this tiny test. Doing that on a million slips would rather defeat the point.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "Yield a pair",
-          "detail": "A return can have a negative quantity.",
-          "snippet": "step5",
-          "focus": 7
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Pass the generator straight to a loop. Each time it yields, unpack the pair. Look up the old total with a default of zero, add the quantity and store it back.",
-      "chapter": "Stream into the ledger",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "Keep only the totals",
-          "detail": "Pair the parser with a running tally.",
-          "snippet": "step6",
-          "focus": 1,
-          "sfx": "coin"
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "Three maps. Skip the tear. One hat. Then a map comes back. Final count, two maps and one hat.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "Keep only the totals",
-          "detail": "Pair the parser with a running tally.",
-          "snippet": "step6",
-          "focus": 4
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "For a large delivery, pass an open text file in place of that sample list. The loop reads as it goes. The dictionary still needs room for each distinct item.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "Keep only the totals",
-          "detail": "Pair the parser with a running tally.",
-          "snippet": "step6",
-          "focus": 8
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "So a million orders for two products need only two running totals. A million different products would be another story.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "Keep only the totals",
-          "detail": "Pair the parser with a running tally.",
-          "snippet": "step6",
-          "focus": 11
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "One last challenge. Count the rejected slips too. Where would you add one to that count?",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "outro",
-          "heading": "Close the ledger",
-          "detail": "12 lessons • 24 quick checks",
-          "sfx": "goal"
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "Find all twelve Python lessons at Dunder Quest. Like and subscribe, and please collect your hat.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "outro",
-          "heading": "Close the ledger",
-          "detail": "12 lessons • 24 quick checks"
-        }
-      ]
-    }
+  "playlists": [
+   "Dunder Quest",
+   "Lessons"
   ],
-  "duration": "2 min 50 sec",
-  "durationIso": "PT2M50S"
+  "video": ""
+ },
+ "snippets": {
+  "ready": {
+   "code": [
+    "def scout():",
+    "    yield 'It is far'",
+    "    yield 'It is near'",
+    "    yield 'It is here'",
+    "",
+    "gerald = scout()",
+    "print(next(gerald))"
+   ],
+   "out": "It is far"
+  },
+  "over": {
+   "code": [
+    "reports = scout()",
+    "for report in reports:",
+    "    print(report)",
+    "",
+    "print(next(reports))"
+   ],
+   "uses": "ready",
+   "out": "It is far\nIt is near\nIt is here",
+   "err": "StopIteration"
+  },
+  "polite": {
+   "code": [
+    "reports = scout()",
+    "print(len(list(reports)))",
+    "print(next(reports, 'Gone home'))"
+   ],
+   "uses": "ready",
+   "out": "3\nGone home",
+   "doodle": "none"
+  },
+  "slip": {
+   "code": [
+    "name, cows = 'snail,3'.split(',')",
+    "cows = int(cows)",
+    "print(name, cows)"
+   ],
+   "out": "snail 3",
+   "doodle": "snail"
+  },
+  "moo": {
+   "code": [
+    "name, cows = 'moo'.split(',')"
+   ],
+   "err": "ValueError: not enough values to\nunpack (expected 2, got 1)",
+   "doodle": "none"
+  },
+  "votes": {
+   "code": [
+    "def votes(slips):",
+    "    for slip in slips:",
+    "        try:",
+    "            name, cows = slip.split(',')",
+    "            cows = int(cows)",
+    "        except ValueError:",
+    "            continue",
+    "        yield name, cows"
+   ],
+   "out": ""
+  },
+  "count": {
+   "code": [
+    "slips = ['snail,3', 'moo', 'knight,1', 'snail,2']",
+    "totals = {}",
+    "for name, cows in votes(slips):",
+    "    totals[name] = totals.get(name, 0) + cows",
+    "print(totals)"
+   ],
+   "uses": "votes",
+   "out": "{'snail': 5, 'knight': 1}"
+  }
+ },
+ "beats": [
+  {
+   "who": "errol",
+   "text": "Chapter the fifth. Dawn. The duel.",
+   "say": "[gravely] Chapter the fifth. Dawn. The duel.",
+   "chapter": "What yield does",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 420,
+       "pose": "fear"
+      },
+      {
+       "who": "snail",
+       "x": 1440,
+       "flip": true,
+       "s": 1.1
+      }
+     ],
+     "slam": {
+      "at": 0.2,
+      "title": "The Duel",
+      "sub": "in which a knight yields",
+      "dur": 2.8
+     },
+     "sounds": [
+      [
+       0.2,
+       "fanfare"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "How far off is it? I can't look.",
+   "say": "[whimpering] How far off is it? I can't look.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "think",
+       "face": {
+        "eye": "shut"
+       }
+      },
+      {
+       "who": "tom",
+       "x": 1180,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 890,
+       "y": 440,
+       "z": 1.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "I've sent Gerald up the tower. He's a generator.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "think"
+      },
+      {
+       "who": "tom",
+       "x": 1180,
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 890,
+       "y": 440,
+       "z": 1.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "He's a Gerald.",
+   "say": "[confused] He's a Gerald.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "hips"
+      },
+      {
+       "who": "villager3g",
+       "kind": 3,
+       "x": 900,
+       "pose": "wave"
+      },
+      {
+       "who": "tom",
+       "x": 1240,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 890,
+       "y": 440,
+       "z": 1.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "It looks like a function. But where you'd write return, he says yield.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "ready",
+     "heading": "A generator",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": 0.1,
+       "n": 4
+      }
+     ],
+     "focus": [
+      {
+       "at": "yield",
+       "lines": [
+        2,
+        3,
+        4
+       ]
+      }
+     ],
+     "sounds": [
+      [
+       0.1,
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "NEVER! A knight never yields!",
+   "say": "[heroic, shouting] NEVER! A knight NEVER yields!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "hero"
+      },
+      {
+       "who": "tom",
+       "x": 1180,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.35,
+       "dy": 30
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "fanfare"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "That's surrendering.",
+   "say": "[wearily] That's surrendering.",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "hero"
+      },
+      {
+       "who": "tom",
+       "x": 1180,
+       "pose": "slump",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "tom",
+       "z": 1.45,
+       "dy": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Return means you're finished. You go home. Yield means you stop, you hand something over, and then you get up again, and carry on from where you stopped.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "think",
+       "cues": [
+        {
+         "at": "Yield",
+         "pose": "sad"
+        },
+        {
+         "at": "get",
+         "pose": "gasp"
+        }
+       ]
+      },
+      {
+       "who": "colin",
+       "x": 1240,
+       "flip": true,
+       "cues": [
+        {
+         "at": "Yield",
+         "pose": "sly"
+        },
+        {
+         "at": "carry",
+         "pose": "idle"
+        }
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 440,
+       "z": 1.1
+      },
+      {
+       "at": "Yield",
+       "on": "colin",
+       "z": 1.6,
+       "slow": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "That's the most beautiful thing I've ever heard.",
+   "say": "[tearfully, moved] That's... the most beautiful thing I've ever heard.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "sad"
+      },
+      {
+       "who": "colin",
+       "x": 1240,
+       "pose": "bored",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.7
+      }
+     ],
+     "sounds": [
+      [
+       0.2,
+       "choir"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Now call him.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "ready",
+     "heading": "A generator",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "idle"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "point"
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 4
+      },
+      {
+       "at": 0,
+       "n": 6
+      }
+     ],
+     "focus": [
+      {
+       "at": 0.2,
+       "lines": 6
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "GERALD! ...Nothing's happened.",
+   "say": "[shouting] GERALD! [pause] ...Nothing's happened.",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "scout",
+     "heading": "gerald = scout()",
+     "marks": {}
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Calling him only gets him ready. He won't take a step until you ask for the next one.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "scout",
+     "heading": "asleep, until you ask",
+     "marks": {}
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Next!",
+   "chapter": "next, and running out",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "ready",
+     "heading": "Ask for the next one",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "point"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 6
+      },
+      {
+       "at": 0,
+       "n": 7
+      }
+     ],
+     "focus": [
+      {
+       "at": 0,
+       "lines": 7
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "It is far.",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "scout",
+     "heading": "next(gerald)",
+     "marks": {
+      "a": 0
+     },
+     "sounds": [
+      [
+       0.3,
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Ha! Plenty of time! Next!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "scout",
+     "heading": "next(gerald)",
+     "marks": {
+      "a": -9
+     }
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "It is near.",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "scout",
+     "heading": "next(gerald)",
+     "marks": {
+      "a": -9,
+      "b": 0
+     },
+     "sounds": [
+      [
+       0.3,
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Next?",
+   "say": "[nervously] ...Next?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "scout",
+     "heading": "next(gerald)",
+     "marks": {
+      "a": -9,
+      "b": -9
+     }
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "It is here.",
+   "say": "[ominous, flat] It is here.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "scout",
+     "heading": "next(gerald)",
+     "marks": {
+      "a": -9,
+      "b": -9,
+      "c": 0
+     },
+     "sounds": [
+      [
+       0.3,
+       "thunder"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "He carries on from where he stopped. And a for loop will ask for you, until there isn't a next.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "over",
+     "heading": "A for loop asks for you",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "fear"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 1
+      },
+      {
+       "at": "for",
+       "n": 3
+      }
+     ],
+     "focus": [
+      {
+       "at": "loop",
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       "for",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "And if I ask anyway? NEXT!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "over",
+     "heading": "A for loop asks for you",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "angry"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 3
+      },
+      {
+       "at": "NEXT",
+       "n": 5
+      }
+     ],
+     "focus": [
+      {
+       "at": "NEXT",
+       "lines": 5
+      }
+     ],
+     "sounds": [
+      [
+       "NEXT",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Stop iteration.",
+   "say": "[flatly] Stop iteration.",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "over",
+     "heading": "A for loop asks for you",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "gasp"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": 0,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 5
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "He's run out. He's gone home for his dinner. You only get to go through him once.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "scout",
+     "heading": "nobody up there",
+     "marks": {
+      "a": -9,
+      "b": -9,
+      "c": -9,
+      "gone": "home"
+     }
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "So give next something to say instead.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "polite",
+     "heading": "Once, and once only",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "think"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 1
+      },
+      {
+       "at": 0,
+       "n": 3
+      }
+     ],
+     "focus": [
+      {
+       "at": "say",
+       "lines": 3
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Three reports. Gone home.",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "polite",
+     "heading": "Once, and once only",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "sad"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": 0,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 2
+      },
+      {
+       "at": "Gone",
+       "lines": 3
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "And so they faced each other, upon the hill.",
+   "chapter": "Reading one slip",
+   "hold": 1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 420,
+       "pose": "sword"
+      },
+      {
+       "who": "snail",
+       "x": 1400,
+       "flip": true,
+       "s": 1.15
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 430,
+       "z": 1
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "choir"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Any last words, beast?",
+   "say": "[trembling, trying to sound brave] Any last words, beast?",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 420,
+       "pose": "sword"
+      },
+      {
+       "who": "snail",
+       "x": 1400,
+       "flip": true,
+       "s": 1.15
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "It had not, as yet, had any first ones.",
+   "say": "[drily] It had not, as yet, had any first ones.",
+   "hold": 0.7,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "snail",
+       "x": 1000,
+       "flip": true,
+       "s": 1.4
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 980,
+       "y": 560,
+       "z": 1.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "STOP! There'll be no fighting. The village has had a vote.",
+   "say": "[shouting, out of breath] STOP! There'll be no fighting! The village has had a vote.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 420,
+       "pose": "gasp"
+      },
+      {
+       "who": "tom",
+       "x": 900,
+       "pose": "angry",
+       "from": "left",
+       "speed": 2.2
+      },
+      {
+       "who": "snail",
+       "x": 1480,
+       "flip": true,
+       "s": 1.1
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 430,
+       "z": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Me, or a SNAIL? Ha! Read them out!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "both",
+       "cues": [
+        {
+         "at": "Ha",
+         "pose": "hero"
+        }
+       ]
+      },
+      {
+       "who": "tom",
+       "x": 1160,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.45,
+       "dy": 20
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Each slip's a name, a comma, and how many cows they've got. A vote for every cow.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "slip",
+     "heading": "One slip",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": 0.2,
+       "n": 1
+      }
+     ],
+     "focus": [
+      {
+       "at": "comma",
+       "lines": 1
+      }
+     ],
+     "sounds": [
+      [
+       0.2,
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Split it at the comma, and you've two bits of text. Int turns the cows into a number.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "slip",
+     "heading": "One slip",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 1
+      },
+      {
+       "at": "Int",
+       "n": 3
+      }
+     ],
+     "focus": [
+      {
+       "at": 0,
+       "lines": 1
+      },
+      {
+       "at": "Int",
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       "Int",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Snail. Three.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "slip",
+     "heading": "One slip",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "gasp"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": 0,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 3
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "One rogue. One rogue, with cows. Next! This one says... moo.",
+   "say": "[dismissive] One rogue. One rogue, with cows. Next! This one says... [baffled] moo.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "declare",
+       "cues": [
+        {
+         "at": "Next",
+         "pose": "read"
+        },
+        {
+         "at": "moo",
+         "pose": "think"
+        }
+       ]
+      },
+      {
+       "who": "tom",
+       "x": 1160,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "item",
+       "x": 860,
+       "y": 400,
+       "args": [
+        "slip",
+        2.6
+       ],
+       "at": "This",
+       "front": true
+      },
+      {
+       "p": "words",
+       "x": 860,
+       "y": 430,
+       "args": [
+        "moo",
+        110
+       ],
+       "at": "This",
+       "front": true,
+       "plain": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 850,
+       "y": 430,
+       "z": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Value error. I wanted two things. I got moo.",
+   "say": "[deadpan] Value error. I wanted two things. I got moo.",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "moo",
+     "heading": "moo",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "shrug"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 1
+      }
+     ],
+     "out": 0,
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "I said a vote for every cow. Some of the cows misunderstood.",
+   "say": "[embarrassed] I said, a vote FOR every cow. Some of the cows... misunderstood.",
+   "hold": 0.7,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "hips"
+      },
+      {
+       "who": "tom",
+       "x": 1160,
+       "pose": "shrug",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "tom",
+       "z": 1.45,
+       "dy": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "So put it all in one generator. Try to read the slip. If it's a moo, continue. If it's good, yield it.",
+   "chapter": "A generator that skips the bad ones",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "votes",
+     "heading": "Skip the moos",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": 0,
+       "n": 2
+      },
+      {
+       "at": "Try",
+       "n": 5
+      },
+      {
+       "at": "moo",
+       "n": 7
+      },
+      {
+       "at": "good",
+       "n": 8
+      }
+     ],
+     "focus": [
+      {
+       "at": "Try",
+       "lines": [
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "at": "moo",
+       "lines": [
+        6,
+        7
+       ]
+      },
+      {
+       "at": "good",
+       "lines": 8
+      }
+     ],
+     "sounds": [
+      [
+       "Try",
+       "quill"
+      ],
+      [
+       "moo",
+       "quill"
+      ],
+      [
+       "good",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "One at a time? There could be MILLIONS!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "both"
+      },
+      {
+       "who": "colin",
+       "x": 1240,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "That's why. I only ever hold one. I haven't got hands.",
+   "say": "[matter-of-fact] That's why. I only ever hold one. [pause] I haven't got hands.",
+   "hold": 1.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "stream",
+     "heading": "one at a time, however many there are",
+     "marks": {
+      "go": 0.1
+     },
+     "sounds": [
+      [
+       0.1,
+       "whoosh"
+      ],
+      [
+       1.2,
+       "whoosh"
+      ],
+      [
+       2.3,
+       "whoosh"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "And now, the count. For every vote, get the total so far, or zero, and add the cows.",
+   "chapter": "Counting the votes",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "count",
+     "heading": "The count",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "think"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": 0,
+       "n": 2
+      },
+      {
+       "at": "every",
+       "n": 5
+      }
+     ],
+     "focus": [
+      {
+       "at": "every",
+       "lines": 3
+      },
+      {
+       "at": "get",
+       "lines": 4
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "quill"
+      ],
+      [
+       "every",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Snail, five. Knight, one.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hills",
+     "snippet": "count",
+     "heading": "The count",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "gasp"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": 0,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 5
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ],
+      [
+       "Knight",
+       "sad"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "ONE? Who voted for me?",
+   "say": "[wounded] ONE? [small voice] Who voted for me?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "gasp"
+      },
+      {
+       "who": "tom",
+       "x": 1160,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "It's a secret ballot.",
+   "say": "[solemnly] It's a secret ballot.",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "sad"
+      },
+      {
+       "who": "tom",
+       "x": 1160,
+       "pose": "cross",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "tom",
+       "z": 1.45,
+       "dy": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "It was Gerald.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 420,
+       "pose": "gasp"
+      },
+      {
+       "who": "villager3g",
+       "kind": 3,
+       "x": 860,
+       "pose": "wave"
+      },
+      {
+       "who": "colin",
+       "x": 1300,
+       "pose": "bored",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 880,
+       "y": 440,
+       "z": 1.12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "It was his only cow.",
+   "say": "[softly, touched] It was his only cow.",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 480,
+       "pose": "sad"
+      },
+      {
+       "who": "villager3g",
+       "kind": 3,
+       "x": 900,
+       "pose": "wave"
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 800,
+       "y": 470,
+       "z": 1.25
+      },
+      {
+       "at": 0.1,
+       "on": "villager3g",
+       "z": 1.7,
+       "slow": 2.4
+      }
+     ],
+     "roundel": "right"
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "So Sir Render did what no knight had ever done.",
+   "say": "[hushed] So Sir Render did what no knight had ever done.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 520,
+       "pose": "sad",
+       "cues": [
+        {
+         "at": "did",
+         "x": 720,
+         "speed": 0.4
+        }
+       ]
+      },
+      {
+       "who": "snail",
+       "x": 1300,
+       "flip": true,
+       "s": 1.2
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 940,
+       "y": 450,
+       "z": 1.12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "I yield.",
+   "say": "[quietly, voice breaking] I... I yield.",
+   "hold": 1.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 720,
+       "pose": "kneel",
+       "cues": [
+        {
+         "at": 0.1,
+         "y": 930,
+         "dur": 0.35
+        }
+       ]
+      },
+      {
+       "who": "snail",
+       "x": 1300,
+       "flip": true,
+       "s": 1.2
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 940,
+       "y": 470,
+       "z": 1.12
+      }
+     ],
+     "sounds": [
+      [
+       0.35,
+       "thud"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "snail",
+   "text": "Excuse me. You dropped this.",
+   "say": "[gently, politely] Excuse me. [pause] You dropped this.",
+   "hold": 1.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 720,
+       "pose": "kneel",
+       "y": 930,
+       "cues": [
+        {
+         "at": 0.4,
+         "pose": "gasp"
+        }
+       ]
+      },
+      {
+       "who": "snail",
+       "x": 1240,
+       "flip": true,
+       "s": 1.2
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1010,
+       "y": 540,
+       "z": 1.45
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "choir"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "What?",
+   "say": "[stunned] What?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 720,
+       "pose": "gasp",
+       "y": 930
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 740,
+       "y": 560,
+       "z": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "snail",
+   "text": "Your glove. I've been trying to give it back. You're very fast.",
+   "say": "[kindly] Your glove. I've been trying to give it back. [admiringly] You're very fast.",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 720,
+       "pose": "gasp",
+       "y": 930,
+       "cues": [
+        {
+         "at": "fast",
+         "pose": "sad"
+        }
+       ]
+      },
+      {
+       "who": "snail",
+       "x": 1240,
+       "flip": true,
+       "s": 1.2
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1180,
+       "y": 600,
+       "z": 1.7
+      },
+      {
+       "at": "fast",
+       "x": 1000,
+       "y": 520,
+       "z": 1.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Nobody has EVER said that to me.",
+   "say": "[sobbing with joy] Nobody has EVER said that to me!",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 720,
+       "pose": "sad",
+       "y": 930,
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "snail",
+       "x": 1240,
+       "flip": true,
+       "s": 1.2,
+       "props": {
+        "glove": false
+       }
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 840,
+       "y": 560,
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "And Sir Render, having yielded, got up again, and carried on, from where he had stopped.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 720,
+       "pose": "sad",
+       "y": 930,
+       "props": {
+        "gloved": true
+       },
+       "cues": [
+        {
+         "at": "got",
+         "y": 806,
+         "dur": 0.5,
+         "pose": "idle"
+        },
+        {
+         "at": "carried",
+         "pose": "hips",
+         "x": 1500,
+         "speed": 0.5
+        }
+       ]
+      },
+      {
+       "who": "snail",
+       "x": 1240,
+       "flip": true,
+       "s": 1.2,
+       "props": {
+        "glove": false
+       }
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 440,
+       "z": 1.05
+      }
+     ],
+     "sounds": [
+      [
+       "got",
+       "fanfare"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "See? Generator.",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "colin",
+       "x": 900,
+       "pose": "sly"
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "colin",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Run Gerald yourself, for free, at dunderquest dot com slash learn slash python.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "outro",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "tom",
+       "x": 240,
+       "pose": "explain"
+      },
+      {
+       "who": "snail",
+       "x": 1440,
+       "flip": true,
+       "s": 0.9,
+       "props": {
+        "glove": false
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "Next time, a man in the market has opinions about Rust.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "outro",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "tom",
+       "x": 240,
+       "pose": "idle"
+      },
+      {
+       "who": "snail",
+       "x": 1440,
+       "flip": true,
+       "s": 0.9,
+       "props": {
+        "glove": false
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Like and subscribe. Next.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "outro",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "tom",
+       "x": 240,
+       "pose": "idle"
+      },
+      {
+       "who": "colin",
+       "x": 1500,
+       "flip": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

@@ -1,654 +1,2322 @@
 {
-  "episode": 6,
-  "series": "The Copper Road",
-  "title": "Before You Ask AI to Rewrite Python in Rust, Try This",
-  "summary": "One million orders. Four ways to count rejects. A Python built-in beat our loop by 52×. Can Rust beat it, and would anyone notice?",
-  "level": "advanced",
-  "thumbnail": "videos/python-before-rust.png",
-  "thumbnailAlt": "The Squire and Tom race to tally receipts. Python, 52× faster in this test.",
-  "thumb": [
-    "PYTHON",
-    "52× FASTER",
-    "One built-in. One benchmark."
+ "episode": 6,
+ "series": "Sir Render and the Holy Snail",
+ "title": "Don't Rewrite Your Python in Rust Until You've Seen This Snail",
+ "summary": "A million turnips, four ways to count the rotten ones. One line of Python beats the loop by 52×, Rust loses by twenty times and then wins, and none of it was why the page was slow.",
+ "level": "advanced",
+ "duration": "3 min 33 sec",
+ "durationIso": "PT3M33S",
+ "thumbnail": "videos/python-before-rust.png",
+ "thumbnailAlt": "A medieval manuscript painting at night: a knight with a ginger moustache shrugs beside a giant stone head with glowing eyes.",
+ "thumb": {
+  "back": "night",
+  "lines": [
+   [
+    "REWRITE IT",
+    70,
+    340,
+    200,
+    "#fffaf0"
+   ],
+   [
+    "IN RUST?",
+    66,
+    580,
+    260,
+    "#f4d675"
+   ],
+   [
+    "52× faster without it",
+    78,
+    740,
+    100
+   ]
   ],
-  "url": "dunderquest.com/learn/python",
-  "fps": 30,
-  "tempo": 1.07,
-  "art": {
-    "start": "content/videos/python/python-generators-ledger/art/start.jpg",
-    "middle": "content/videos/python/python-generators-ledger/art/middle.jpg",
-    "finish": "content/videos/python/python-generators-ledger/art/finish.jpg"
-  },
-  "music": {
-    "file": "games/dunder-quest/assets/audio/music_castle.ogg",
-    "gain_db": -25
-  },
-  "sfxFiles": {
-    "coin": "games/dunder-quest/assets/audio/jump.wav",
-    "card": "games/who/assets/audio/card.wav",
-    "goal": "games/dunder-quest/assets/audio/goal.wav"
-  },
-  "sfxGain": {
-    "coin": -18,
-    "card": -19,
-    "goal": -17
-  },
-  "cast": {
-    "squire": {
-      "name": "The Squire",
-      "voice": "will"
-    },
-    "tom": {
-      "name": "Tom the Enchanter",
-      "voice": "callum"
+  "chars": [
+   {
+    "who": "render",
+    "x": 1060,
+    "pose": "both",
+    "flip": false,
+    "s": 0.98,
+    "y": 860,
+    "props": {
+     "gloved": true
     }
-  },
-  "chapters": [
-    {
-      "at": "0:00",
-      "title": "The slow Rust call"
-    },
-    {
-      "at": "0:25",
-      "title": "Measure the right thing"
-    },
-    {
-      "at": "1:00",
-      "title": "One pass or one built-in?"
-    },
-    {
-      "at": "1:28",
-      "title": "Stream and share buffers"
-    },
-    {
-      "at": "2:00",
-      "title": "Python calls Rust with ctypes"
-    },
-    {
-      "at": "2:36",
-      "title": "The prompt to give your agent"
-    }
+   }
   ],
-  "youtube": {
-    "title": "Before You Ask AI to Rewrite Python in Rust, Try This",
-    "description": "One million orders. Four ways to count rejects. A Python built-in beat our loop by 52×. Can Rust beat it, and would anyone notice?\n\nTry the examples and test yourself: https://dunderquest.com/learn/python/before-you-rewrite-in-rust/\n\nRun the benchmark (Python + Rust, no third-party packages):\nhttps://github.com/rlancer/dunder-quest/tree/main/content/videos/python/python-before-rust\n\nOur timings are medians of 11 runs on one Windows machine with CPython 3.12.12 and optimized Rust 1.99.1. The input was already in memory. The 500 ms dashboard is an illustrative budget. Your workload will differ.\n\n0:00 The slow Rust call\n0:25 Measure the right thing\n1:00 One pass or one built-in?\n1:28 Stream and share buffers\n2:00 Python calls Rust with ctypes\n2:36 The prompt to give your agent\n\nCopy this prompt into your coding agent:\nReproduce my slow request with representative data. Write a correctness test. Profile the whole request, including database and network waits. Compare the smallest fix with a batched native call, including packing and copies. Report end-to-end timings and deployment costs. Stop when you meet my target of ___ ms.\n\nWhich bottleneck should we test next? Leave a comment and subscribe for more experiments.\n\nFree Python lessons: https://dunderquest.com/learn/python/\n#Python #Rust #Performance",
-    "tags": [
-      "Python performance",
-      "Rust vs Python",
-      "Python optimization",
-      "ctypes",
-      "native libraries",
-      "profiling Python",
-      "AI coding agents",
-      "Dunder Quest"
+  "props": [
+   {
+    "p": "oracle",
+    "x": 1490,
+    "y": 850,
+    "args": [
+     ""
     ],
-    "playlists": [
-      "Dunder Quest",
-      "Lessons"
-    ],
-    "video": "JA3rH0_pZ3w",
-    "published": "2026-12-13"
+    "s": 0.92
+   }
+  ]
+ },
+ "url": "dunderquest.com/learn/python",
+ "fps": 24,
+ "tempo": 1.05,
+ "lipsync": true,
+ "deepTimes": true,
+ "art": {
+  "hills": "content/videos/python/art/hills.jpg",
+  "market": "content/videos/python/art/market.jpg",
+  "night": "content/videos/python/art/night.jpg",
+  "page": "content/videos/python/art/page.jpg",
+  "road": "content/videos/python/art/road.jpg",
+  "scriptorium": "content/videos/python/art/scriptorium.jpg"
+ },
+ "music": {
+  "file": "games/dunder-quest/assets/audio/music_castle.ogg",
+  "gain_db": -13,
+  "duck": true
+ },
+ "sfxFiles": {
+  "choir": "content/videos/python/sfx/choir.ogg",
+  "chop": "content/videos/python/sfx/chop.ogg",
+  "ding": "content/videos/python/sfx/ding.ogg",
+  "fanfare": "content/videos/python/sfx/fanfare.ogg",
+  "pop": "content/videos/python/sfx/pop.ogg",
+  "quill": "content/videos/python/sfx/quill.ogg",
+  "sad": "content/videos/python/sfx/sad.ogg",
+  "scroll": "content/videos/python/sfx/scroll.ogg",
+  "slide": "content/videos/python/sfx/slide.ogg",
+  "squeak": "content/videos/python/sfx/squeak.ogg",
+  "whoosh": "content/videos/python/sfx/whoosh.ogg"
+ },
+ "sfxGain": {
+  "choir": -9,
+  "chop": -9,
+  "ding": -13,
+  "fanfare": -10,
+  "pop": -14,
+  "quill": -20,
+  "sad": -9,
+  "scroll": -14,
+  "slide": -10,
+  "squeak": -9,
+  "whoosh": -15
+ },
+ "cast": {
+  "render": {
+   "name": "Sir Render",
+   "voice": "jcm0A25XPeyOWvAQUhFK"
   },
-  "snippets": {
-    "loop": {
-      "code": [
-        "def rejected(data):",
-        "    total = 0",
-        "    for status in data:",
-        "        if status == 0:",
-        "            total += 1",
-        "    return total",
-        "",
-        "print(rejected(bytes([1, 0, 0, 2])))"
-      ],
-      "out": "2"
-    },
-    "sql": {
-      "code": [
-        "import sqlite3",
-        "",
-        "db = sqlite3.connect(':memory:')",
-        "db.execute('CREATE TABLE orders(status INT)')",
-        "db.execute('INSERT INTO orders VALUES (1), (0), (0), (2)')",
-        "query = 'SELECT COUNT(*) FROM orders WHERE status = 0'",
-        "print(db.execute(query).fetchone()[0])"
-      ],
-      "out": "2"
-    },
-    "hist": {
-      "code": [
-        "from collections import Counter",
-        "",
-        "data = bytes([1, 0, 0, 2])",
-        "totals = Counter(data)",
-        "print(totals[0], totals[1], totals[2])"
-      ],
-      "out": "2 1 1"
-    },
-    "builtin": {
-      "code": [
-        "data = bytes([1, 0, 0, 2])",
-        "print(data.count(0))"
-      ],
-      "out": "2"
-    },
-    "chunks": {
-      "code": [
-        "from io import BytesIO",
-        "",
-        "stream = BytesIO(bytes([1, 0, 0, 2]))",
-        "total = 0",
-        "while block := stream.read(2):",
-        "    total += block.count(0)",
-        "print(total)"
-      ],
-      "out": "2"
-    },
-    "view": {
-      "code": [
-        "data = bytearray([1, 0, 0, 2])",
-        "copy = data[1:3]",
-        "view = memoryview(data)[1:3]",
-        "data[1] = 7",
-        "print(list(copy), list(view))"
-      ],
-      "out": "[0, 0] [7, 0]"
-    }
+  "tom": {
+   "name": "Tom the Enchanter",
+   "voice": "b1A9OAVD1Yu0SjoFdv4A"
   },
-  "beats": [
-    {
-      "who": "squire",
-      "text": "I asked for faster Python. I got Rust. And now my loop takes twenty times longer.",
-      "do": [
-        {
-          "at": 0,
-          "kind": "hero",
-          "heading": "Rust made it slower?",
-          "detail": "One million orders • Four implementations",
-          "art": "start",
-          "sfx": "card"
-        }
-      ],
-      "chapter": "The slow Rust call"
-    },
-    {
-      "who": "tom",
-      "text": "I can make that same Rust function win. But first, bet on a winner. The loop, a Python built-in, or Rust?",
-      "do": [
-        {
-          "at": 0,
-          "kind": "diagram",
-          "heading": "Pick a winner",
-          "detail": "Count the rejected orders. Each status occupies one byte.",
-          "art": "middle",
-          "columns": [
-            [
-              "A",
-              "Python",
-              "A loop and a counter"
-            ],
-            [
-              "B",
-              "Built-in",
-              "One line of Python"
-            ],
-            [
-              "C",
-              "Rust",
-              "A native library"
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Zero means rejected. Two zeroes next to each other count twice. Save examples like this before your agent touches the code. A faster wrong answer is a very expensive zero.",
-      "do": [
-        {
-          "at": 0,
-          "kind": "split",
-          "heading": "1. Lock the answer",
-          "detail": "Also test empty input and a final zero.",
-          "art": "middle",
-          "snippet": "loop",
-          "focus": 4
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "We fed each version the same million random bytes already in memory. Eleven timed runs each. Median time for the Python loop? Forty-six milliseconds.",
-      "do": [
-        {
-          "at": 0,
-          "kind": "diagram",
-          "heading": "2. Time the same job",
-          "detail": "Windows • CPython 3.12.12 • Rust 1.99.1 optimized • One machine",
-          "art": "middle",
-          "columns": [
-            [
-              "INPUT",
-              "1,000,000",
-              "Seeded status bytes"
-            ],
-            [
-              "ANSWER",
-              "3,874",
-              "Rejected orders"
-            ],
-            [
-              "LOOP",
-              "46.1 ms",
-              "Median of 11 runs"
-            ]
-          ],
-          "sfx": "card"
-        }
-      ],
-      "chapter": "Measure the right thing"
-    },
-    {
-      "who": "squire",
-      "text": "Hang on. My dashboard takes half a second. Even if that loop ran instantly, I would still be waiting almost half a second.",
-      "do": [
-        {
-          "at": 0,
-          "kind": "diagram",
-          "heading": "3. Profile the request",
-          "detail": "Example budget • Sequential work • 500 ms total",
-          "art": "middle",
-          "columns": [
-            [
-              "FETCH",
-              "420 ms",
-              "Waiting for the data"
-            ],
-            [
-              "COUNT",
-              "46 ms",
-              "Our measured loop"
-            ],
-            [
-              "RENDER",
-              "34 ms",
-              "Build the response"
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Exactly. Trace the database calls. If you see one query per order, fetch a batch. If the page only needs a count, why ship a million rows to Python?",
-      "do": [
-        {
-          "at": 0,
-          "kind": "diagram",
-          "heading": "4. Move less data",
-          "detail": "For orders stored in a database, compare query plans and total latency.",
-          "art": "middle",
-          "columns": [
-            [
-              "BEFORE",
-              "N queries",
-              "One per order"
-            ],
-            [
-              "BETTER",
-              "One query",
-              "Fetch a batch"
-            ],
-            [
-              "COUNT ONLY",
-              "One result",
-              "Aggregate in SQL"
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Here the database does the counting. Check the query plan. You can return just one number and still scan the whole table.",
-      "do": [
-        {
-          "at": 0,
-          "kind": "split",
-          "heading": "Count at the source",
-          "detail": "Check the rows scanned as well as the bytes sent.",
-          "art": "middle",
-          "snippet": "sql",
-          "focus": 6
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "But my statuses arrive in a file. And the boss wants a separate total for every status. Do I scan the file two hundred and fifty-six times?",
-      "do": [
-        {
-          "at": 0,
-          "kind": "split",
-          "heading": "5. Count once",
-          "detail": "A single pass builds all the totals.",
-          "art": "middle",
-          "snippet": "hist",
-          "focus": 4,
-          "sfx": "card"
-        }
-      ],
-      "chapter": "One pass or one built-in?"
-    },
-    {
-      "who": "tom",
-      "text": "Use a histogram for all the totals. For just zero, watch this. Bytes dot count runs the scan in native code inside the Python runtime.",
-      "do": [
-        {
-          "at": 0,
-          "kind": "split",
-          "heading": "6. Try a built-in",
-          "detail": "One status to count • No extra package",
-          "art": "middle",
-          "snippet": "builtin",
-          "focus": 2
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "Less than a millisecond. Fifty-two times faster on this input. I was about to give my agent the entire repository. It needed one line.",
-      "do": [
-        {
-          "at": 0,
-          "kind": "diagram",
-          "heading": "One line wins round one",
-          "detail": "Same 3,874 rejects • In-memory scan only",
-          "art": "middle",
-          "columns": [
-            [
-              "LOOP",
-              "46.105 ms",
-              "Python iteration"
-            ],
-            [
-              "BYTES.COUNT",
-              "0.882 ms",
-              "One native scan"
-            ],
-            [
-              "RATIO",
-              "52×",
-              "On this machine"
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "If the file is huge, read blocks and add their counts. This works because a status fits in one byte. A multi-byte record could straddle two blocks.",
-      "do": [
-        {
-          "at": 0,
-          "kind": "split",
-          "heading": "7. Bound memory",
-          "detail": "Small demo blocks • Try larger reads on a real file.",
-          "art": "middle",
-          "snippet": "chunks",
-          "focus": 6,
-          "sfx": "card"
-        }
-      ],
-      "chapter": "Stream and share buffers"
-    },
-    {
-      "who": "tom",
-      "text": "And when another library needs a window into the data, slice a memory view. Here the original buffer changes and the view sees it too. A copy would still show zero.",
-      "do": [
-        {
-          "at": 0,
-          "kind": "split",
-          "heading": "8. Skip a copy",
-          "detail": "The view shares storage. Keep the owner alive.",
-          "art": "middle",
-          "snippet": "view",
-          "focus": 3
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "For numeric work, NumPy can also view that buffer. Match the data type to the bytes. Time the conversions too. Turning a Python list into an array can cost more than the math.",
-      "do": [
-        {
-          "at": 0,
-          "kind": "diagram",
-          "heading": "What does the library receive?",
-          "detail": "NumPy • One unsigned byte per status",
-          "art": "middle",
-          "columns": [
-            [
-              "FROM A LIST",
-              "np.array",
-              "Convert Python objects"
-            ],
-            [
-              "FROM BYTES",
-              "np.frombuffer",
-              "Use dtype=np.uint8"
-            ],
-            [
-              "MEASURE",
-              "End to end",
-              "Include any copies"
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "So what did I do to Rust? I packed each status into its own tiny buffer, then called the library a million times.",
-      "do": [
-        {
-          "at": 0,
-          "kind": "diagram",
-          "heading": "9. Batch native calls",
-          "detail": "Python → ctypes → optimized Rust • All packing included",
-          "art": "middle",
-          "columns": [
-            [
-              "ONE BYTE",
-              "Pack",
-              "Create a bytes object"
-            ],
-            [
-              "CROSS OVER",
-              "Call",
-              "Pass pointer and size"
-            ],
-            [
-              "BACK AGAIN",
-              "Sum",
-              "Add the result in Python"
-            ]
-          ],
-          "sfx": "card"
-        }
-      ],
-      "chapter": "Python calls Rust with ctypes"
-    },
-    {
-      "who": "tom",
-      "text": "That took almost a second. You paid for packing, conversion and a round trip for every byte. That timing includes all three.",
-      "do": [
-        {
-          "at": 0,
-          "kind": "diagram",
-          "heading": "A million tiny calls",
-          "detail": "Same Rust function in both tests",
-          "art": "middle",
-          "columns": [
-            [
-              "PYTHON LOOP",
-              "46.1 ms",
-              "No foreign calls"
-            ],
-            [
-              "RUST PER BYTE",
-              "989 ms",
-              "Packing and calls"
-            ],
-            [
-              "RUST BATCH",
-              "?",
-              "Place your bet"
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "With C types, declare the argument and return types to match the library. Pass the whole bytes object and its length. Zero is data here, so a string terminator would give the wrong answer.",
-      "do": [
-        {
-          "at": 0,
-          "kind": "diagram",
-          "heading": "One buffer in, one count out",
-          "detail": "import ctypes as ct   •   data is bytes   •   out / name points to the library",
-          "art": "middle",
-          "columns": [
-            [
-              "POINTER",
-              "c_char_p",
-              "Start of the bytes"
-            ],
-            [
-              "LENGTH",
-              "c_size_t",
-              "Include embedded zeros"
-            ],
-            [
-              "RETURN",
-              "c_size_t",
-              "Number rejected"
-            ]
-          ],
-          "example": [
-            "rejected = ct.CDLL(str(out / name)).rejected",
-            "rejected.argtypes = [ct.c_char_p, ct.c_size_t]",
-            "rejected.restype = ct.c_size_t",
-            "rejected(data, len(data))"
-          ]
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "Half a millisecond! Rust wins. But compared with the built-in, I only bought back about four tenths of a millisecond.",
-      "do": [
-        {
-          "at": 0,
-          "kind": "diagram",
-          "heading": "Rust takes the lead",
-          "detail": "Medians • One million statuses • Same result",
-          "art": "middle",
-          "columns": [
-            [
-              "PYTHON LOOP",
-              "46.105 ms",
-              "Baseline"
-            ],
-            [
-              "BYTES.COUNT",
-              "0.882 ms",
-              "Already installed"
-            ],
-            [
-              "RUST BATCH",
-              "0.514 ms",
-              "One call via ctypes"
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Would you ship a native library on every platform for that saving? Maybe, if you run this a billion times. For our dashboard, I would investigate the database.",
-      "do": [
-        {
-          "at": 0,
-          "kind": "diagram",
-          "heading": "10. Price the last gain",
-          "detail": "Compare the gain with your actual latency or compute budget.",
-          "art": "middle",
-          "columns": [
-            [
-              "SAVED PER SCAN",
-              "0.368 ms",
-              "Built-in to batch"
-            ],
-            [
-              "AT 1 BILLION",
-              "~102 hours",
-              "If the gap holds"
-            ],
-            [
-              "ONE PAGE",
-              "< 1 ms",
-              "Check the fetch first"
-            ]
-          ],
-          "sfx": "card"
-        }
-      ],
-      "chapter": "The prompt to give your agent"
-    },
-    {
-      "who": "squire",
-      "text": "Here is what I would ask my agent now. Reproduce the slow request. Write a correctness test. Show me where the time goes.",
-      "do": [
-        {
-          "at": 0,
-          "kind": "hero",
-          "heading": "Before you port",
-          "detail": "Reproduce the request. Test the answer. Profile the whole path.",
-          "art": "finish"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Then benchmark the smallest fix against a batched native call. Include copies. Show the end to end difference. Stop when we hit our target.",
-      "do": [
-        {
-          "at": 0,
-          "kind": "hero",
-          "heading": "Give it a finish line",
-          "detail": "Compare the smallest fix with one native call. Include conversion costs.",
-          "art": "finish"
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "What is the slowest line in your app? Tell us below. The benchmark is in the description. Subscribe for more Python experiments at Dunder Quest.",
-      "do": [
-        {
-          "at": 0,
-          "kind": "outro",
-          "heading": "What would you port?",
-          "detail": "Run the race on your machine.",
-          "art": "finish",
-          "sfx": "goal"
-        }
-      ]
-    }
+  "colin": {
+   "name": "Colin the Python",
+   "voice": "WAixHs5LYSwPVDJxQgN7"
+  },
+  "errol": {
+   "name": "Brother Errol",
+   "voice": "cwo4ramDmreHdb4b1Jxz"
+  },
+  "snail": {
+   "name": "The Holy Snail",
+   "voice": "UmQN7jS1Ee8B1czsUtQh"
+  }
+ },
+ "chapters": [
+  {
+   "at": "0:00",
+   "title": "Rewrite it in Rust?"
+  },
+  {
+   "at": "0:23",
+   "title": "Find where the time goes"
+  },
+  {
+   "at": "1:08",
+   "title": "The one-line fix"
+  },
+  {
+   "at": "1:42",
+   "title": "A cartload at a time"
+  },
+  {
+   "at": "2:06",
+   "title": "When Rust does win"
+  },
+  {
+   "at": "2:49",
+   "title": "What to ask the oracle"
+  }
+ ],
+ "youtube": {
+  "title": "Don't Rewrite Your Python in Rust Until You've Seen This Snail",
+  "description": "A million turnips, four ways to count the rotten ones. One line of Python beats the loop by 52×, Rust loses by twenty times and then wins, and none of it was why the page was slow.\n\nSir Render and the Holy Snail • Python course, chapter 6 of 6. A parody of Monty Python and the Holy Grail, drawn as a medieval manuscript: A stone oracle tells Sir Render to rewrite everything in Rust. Every example really runs, in Python 3.14. Not affiliated with or endorsed by the makers of Monty Python.\n\nRun the benchmark yourself (Python + Rust, no third-party packages):\nhttps://github.com/rlancer/dunder-quest/tree/main/content/videos/python/python-before-rust\n\nOur timings are medians of 11 runs on one Windows machine, with CPython 3.12.12 and optimized Rust 1.99.1. The input was already in memory. The 500 ms page is an example. Your turnips will differ.\n\nCopy this prompt into your coding agent:\nReproduce my slow request with representative data. Write a correctness test. Profile the whole request, including database and network waits. Compare the smallest fix with a batched native call, including packing and copies. Report end-to-end timings and deployment costs. Stop when you meet my target of ___ ms.\n\nChapters\n0:00 Rewrite it in Rust?\n0:23 Find where the time goes\n1:08 The one-line fix\n1:42 A cartload at a time\n2:06 When Rust does win\n2:49 What to ask the oracle\n\nTry the code, read all the lessons and take the quick checks for free at https://dunderquest.com/learn/python/\n\nLike and subscribe for more Dunder Quest coding lessons! #Python #Rust #Performance",
+  "tags": [
+   "python vs rust",
+   "rewrite it in rust",
+   "python performance",
+   "python optimization",
+   "python profiling",
+   "python ctypes",
+   "rust from python",
+   "python bytes count",
+   "walrus operator",
+   "AI coding agents",
+   "coding comedy",
+   "Dunder Quest"
   ],
-  "duration": "3 min 15 sec",
-  "durationIso": "PT3M15S",
-  "codeLabel": "PYTHON  •  3.12+"
+  "playlists": [
+   "Dunder Quest",
+   "Lessons"
+  ],
+  "video": ""
+ },
+ "snippets": {
+  "loop": {
+   "code": [
+    "def rotten(turnips):",
+    "    total = 0",
+    "    for turnip in turnips:",
+    "        if turnip == 0:",
+    "            total += 1",
+    "    return total",
+    "",
+    "print(rotten(bytes([1, 0, 0, 2])))"
+   ],
+   "out": "2"
+  },
+  "cellar": {
+   "code": [
+    "import sqlite3",
+    "cellar = sqlite3.connect(':memory:')",
+    "cellar.execute('CREATE TABLE turnips (state INT)')",
+    "cellar.execute('INSERT INTO turnips VALUES (1), (0), (0), (2)')"
+   ],
+   "out": ""
+  },
+  "sql": {
+   "code": [
+    "rotten = cellar.execute('''",
+    "    SELECT COUNT(*)",
+    "    FROM turnips",
+    "    WHERE state = 0",
+    "''').fetchone()[0]",
+    "print(rotten)"
+   ],
+   "uses": "cellar",
+   "out": "2"
+  },
+  "builtin": {
+   "code": [
+    "turnips = bytes([1, 0, 0, 2])",
+    "print(turnips.count(0))"
+   ],
+   "out": "2",
+   "doodle": "none"
+  },
+  "same": {
+   "code": [
+    "turnips = bytes([1, 0, 0, 2])",
+    "assert turnips.count(0) == rotten(turnips)",
+    "print('Same answer')"
+   ],
+   "uses": "loop",
+   "out": "Same answer",
+   "doodle": "hen"
+  },
+  "blocks": {
+   "code": [
+    "from io import BytesIO",
+    "",
+    "cellar = BytesIO(bytes([1, 0, 0, 2]))",
+    "total = 0",
+    "while load := cellar.read(2):",
+    "    total += load.count(0)",
+    "print(total)"
+   ],
+   "out": "2"
+  },
+  "single": {
+   "lang": "bench",
+   "code": [
+    "sum(rejected(bytes([s]), 1) for s in data)"
+   ],
+   "doodle": "snail"
+  },
+  "batch": {
+   "lang": "bench",
+   "code": [
+    "rejected.argtypes = [ct.c_char_p, ct.c_size_t]",
+    "rejected.restype = ct.c_size_t",
+    "",
+    "rejected(data, len(data))"
+   ],
+   "doodle": "none"
+  }
+ },
+ "beats": [
+  {
+   "who": "errol",
+   "text": "Chapter the sixth, and last. A rider came out of the east, shouting.",
+   "chapter": "Rewrite it in Rust?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "road",
+     "chars": [
+      {
+       "who": "render",
+       "x": -300,
+       "props": {
+        "gloved": true
+       },
+       "cues": [
+        {
+         "at": "shouting",
+         "pose": "trip",
+         "x": 2100,
+         "speed": 1.4
+        }
+       ]
+      }
+     ],
+     "slam": {
+      "at": 0,
+      "title": "Rewrite Me in Rust",
+      "sub": "in which a boot is polished",
+      "dur": 2.7,
+      "size": 140
+     },
+     "sounds": [
+      [
+       0,
+       "fanfare"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "TOM! My code's too slow! I must rewrite it ALL, in RUST!",
+   "say": "[panting, frantic] TOM! My code's too slow! I must rewrite it ALL, in RUST!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "fear",
+       "props": {
+        "gloved": true
+       },
+       "from": "left",
+       "speed": 2,
+       "cues": [
+        {
+         "at": 1.2,
+         "pose": "both"
+        },
+        {
+         "at": "RUST",
+         "pose": "hero"
+        }
+       ]
+      },
+      {
+       "who": "tom",
+       "x": 1200,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 890,
+       "y": 430,
+       "z": 1.08
+      }
+     ],
+     "shakes": [
+      {
+       "at": "RUST"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "You're a knight. You're mostly rust already.",
+   "say": "[drily] You're a knight. You're mostly rust already.",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "hero",
+       "props": {
+        "gloved": true
+       },
+       "cues": [
+        {
+         "at": "rust",
+         "pose": "think"
+        }
+       ]
+      },
+      {
+       "who": "tom",
+       "x": 1200,
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "tom",
+       "z": 1.45,
+       "dy": 60
+      },
+      {
+       "at": "rust",
+       "x": 890,
+       "y": 430,
+       "z": 1.1
+      }
+     ],
+     "sounds": [
+      [
+       "end-0.1",
+       "squeak"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "But I asked the Oracle! It was very sure!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "night",
+     "chars": [
+      {
+       "who": "render",
+       "x": 520,
+       "pose": "declare",
+       "props": {
+        "gloved": true
+       }
+      }
+     ],
+     "props": [
+      {
+       "p": "oracle",
+       "x": 1250,
+       "y": 806,
+       "args": [
+        "GREAT QUESTION!"
+       ],
+       "s": 0.82
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 430,
+       "z": 1
+      }
+     ],
+     "sounds": [
+      [
+       "Oracle",
+       "choir"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "It's ALWAYS sure.",
+   "say": "[flatly] It's ALWAYS sure.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "night",
+     "chars": [],
+     "props": [
+      {
+       "p": "oracle",
+       "x": 1250,
+       "y": 806,
+       "args": [
+        "ABSOLUTELY!"
+       ],
+       "s": 0.82,
+       "pop": false
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1250,
+       "y": 340,
+       "z": 1.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "It told me I've got legs.",
+   "say": "[deadpan] It told me I've got legs.",
+   "hold": 0.6,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "render",
+       "x": 520,
+       "pose": "think",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "colin",
+       "x": 1240,
+       "pose": "stern",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "colin",
+       "z": 1.65
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "What's slow, exactly?",
+   "chapter": "Find where the time goes",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "think",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "tom",
+       "x": 1200,
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 890,
+       "y": 430,
+       "z": 1.12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "My royal turnip page. It counts the rotten ones, in a million. It takes half a second!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "market",
+     "snippet": "loop",
+     "heading": "Rotten turnips",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": 0,
+       "n": 6
+      }
+     ],
+     "focus": [
+      {
+       "at": "rotten",
+       "lines": 4
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Then find out where the half a second goes. Fetching the turnips: four hundred and twenty. Counting them: forty-six. Drawing the page: thirty-four.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "budget",
+     "heading": "one slow page (an example)",
+     "marks": {
+      "fetch": "Fetching",
+      "count": "Counting",
+      "draw": "Drawing"
+     },
+     "sounds": [
+      [
+       "Fetching",
+       "slide"
+      ],
+      [
+       "Counting",
+       "pop"
+      ],
+      [
+       "Drawing",
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "So if I rewrote the counting, and it took no time at all...",
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "budget",
+     "heading": "one slow page (an example)",
+     "marks": {
+      "fetch": -9,
+      "count": -9,
+      "draw": -9,
+      "cut": "no"
+     },
+     "sounds": [
+      [
+       "no",
+       "chop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "You'd have a page that takes four hundred and fifty-four.",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "budget",
+     "heading": "still slow",
+     "marks": {
+      "fetch": -9,
+      "count": -9,
+      "draw": -9,
+      "cut": -9
+     }
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "I have been polishing the wrong boot.",
+   "say": "[devastated] I have been polishing... the wrong boot.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "render",
+       "x": 700,
+       "pose": "sad",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "tom",
+       "x": 1240,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.6
+      }
+     ],
+     "sounds": [
+      [
+       0.2,
+       "sad"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "snail",
+   "text": "The fetching's me. Sorry.",
+   "say": "[apologetic, very polite] The fetching's me. Sorry.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "road",
+     "chars": [
+      {
+       "who": "snail",
+       "x": 1130,
+       "flip": true,
+       "s": 1.1,
+       "props": {
+        "glove": false
+       },
+       "cues": [
+        {
+         "at": 0,
+         "x": 1090,
+         "speed": 0.03
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "cart",
+       "x": 1480,
+       "y": 806,
+       "args": [
+        1
+       ],
+       "s": 0.8,
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1180,
+       "y": 520,
+       "z": 1.25
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "choir"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "You bring them ONE at a TIME?",
+   "say": "[aghast] You bring them ONE... at a TIME?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "road",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "gasp",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "snail",
+       "x": 1130,
+       "flip": true,
+       "s": 1.1,
+       "props": {
+        "glove": false
+       }
+      }
+     ],
+     "props": [
+      {
+       "p": "cart",
+       "x": 1480,
+       "y": 806,
+       "args": [
+        1
+       ],
+       "s": 0.8,
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 860,
+       "y": 440,
+       "z": 1.08
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "snail",
+   "text": "You only ever asked for one.",
+   "say": "[mildly] You only ever asked for one.",
+   "hold": 0.7,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "road",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "sad",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "snail",
+       "x": 1130,
+       "flip": true,
+       "s": 1.1,
+       "props": {
+        "glove": false
+       }
+      }
+     ],
+     "props": [
+      {
+       "p": "cart",
+       "x": 1480,
+       "y": 806,
+       "args": [
+        1
+       ],
+       "s": 0.8,
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1180,
+       "y": 540,
+       "z": 1.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "So ask for the lot, in one go. Or better, have the cellar count them, and only send up the number.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "road",
+     "snippet": "sql",
+     "heading": "Let the cellar count",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "think",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": "better",
+       "n": 6
+      }
+     ],
+     "focus": [
+      {
+       "at": "count",
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       "better",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "But the counting IS slow! Forty-six milliseconds!",
+   "chapter": "The one-line fix",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "market",
+     "snippet": "loop",
+     "heading": "Rotten turnips",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "angry",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 6
+      }
+     ],
+     "focus": [
+      {
+       "at": 0,
+       "lines": [
+        3,
+        4,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "I'm not slow. I'm looking at every turnip. Personally.",
+   "say": "[offended] I'm not slow. I'm looking at every turnip. [pause] Personally.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "render",
+       "x": 520,
+       "pose": "hips",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "colin",
+       "x": 1240,
+       "pose": "stern",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "colin",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "You know I can just count them?",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "market",
+     "snippet": "builtin",
+     "heading": "Just count them",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "think",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": 0.1,
+       "n": 2
+      }
+     ],
+     "focus": [
+      {
+       "at": "count",
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       0.1,
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "And how long does that take?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "render",
+       "x": 520,
+       "pose": "think",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "colin",
+       "x": 1240,
+       "pose": "bored",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 880,
+       "y": 440,
+       "z": 1.12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Under one.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "race",
+     "heading": "counting a million turnips",
+     "marks": {
+      "a": -9,
+      "b": "Under"
+     },
+     "args": {
+      "rows": [
+       [
+        "the loop",
+        "46.105",
+        "a",
+        "#c23a22",
+        760
+       ],
+       [
+        "turnips.count(0)",
+        "0.882",
+        "b",
+        "#e0a92e",
+        14.5
+       ]
+      ]
+     },
+     "sounds": [
+      [
+       "Under",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Fifty-two times faster. One line. No Rust.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "race",
+     "heading": "52 times faster",
+     "marks": {
+      "a": -9,
+      "b": -9
+     },
+     "args": {
+      "rows": [
+       [
+        "the loop",
+        "46.105",
+        "a",
+        "#c23a22",
+        760
+       ],
+       [
+        "turnips.count(0)",
+        "0.882",
+        "b",
+        "#e0a92e",
+        14.5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Why didn't you SAY?",
+   "say": "[outraged] Why didn't you SAY?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "render",
+       "x": 520,
+       "pose": "angry",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "colin",
+       "x": 1240,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.55
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "You never asked me. You asked him.",
+   "hold": 1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "render",
+       "x": 520,
+       "pose": "gasp",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "colin",
+       "x": 1240,
+       "pose": "stern",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "colin",
+       "z": 1.6
+      }
+     ]
+    },
+    {
+     "at": "@asked#2",
+     "kind": "scene",
+     "back": "night",
+     "chars": [],
+     "props": [
+      {
+       "p": "oracle",
+       "x": 900,
+       "y": 806,
+       "args": [
+        "GREAT QUESTION!"
+       ],
+       "s": 0.82
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 380,
+       "z": 1.15
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "choir"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Before you swap it, check that the new way gives the same answer as the old. A quick wrong answer is only wrong sooner.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "market",
+     "snippet": "same",
+     "heading": "Same answer?",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": 0,
+       "n": 1
+      },
+      {
+       "at": "check",
+       "n": 3
+      }
+     ],
+     "focus": [
+      {
+       "at": "same",
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       "check",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Same answer.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "market",
+     "snippet": "same",
+     "heading": "Same answer?",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "hero",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": 0,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 3
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "And if there are too many to hold at once, read them a cartload at a time, and add up the counts.",
+   "chapter": "A cartload at a time",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "road",
+     "snippet": "blocks",
+     "heading": "A cartload at a time",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": 0,
+       "n": 4
+      },
+      {
+       "at": "cartload",
+       "n": 7
+      }
+     ],
+     "focus": [
+      {
+       "at": "cartload",
+       "lines": 5
+      },
+      {
+       "at": "add",
+       "lines": 6
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "quill"
+      ],
+      [
+       "cartload",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "What's that thing? The colon, and the equals?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "road",
+     "snippet": "blocks",
+     "heading": "A cartload at a time",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "think",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "focus": [
+      {
+       "at": 0,
+       "lines": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "That's the walrus.",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "road",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "gasp",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "colin",
+       "x": 1240,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "colin",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "I have never seen a walrus. I've done my best.",
+   "say": "[humbly] I have never seen a walrus. [quietly proud] I've done my best.",
+   "hold": 1.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "scriptorium",
+     "chars": [],
+     "props": [
+      {
+       "p": "walrus",
+       "x": 860,
+       "y": 790,
+       "args": [],
+       "at": 0,
+       "s": 1.15
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 430,
+       "z": 1
+      },
+      {
+       "at": 0.5,
+       "x": 960,
+       "y": 400,
+       "z": 1.2,
+       "slow": 3
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "choir"
+      ]
+     ],
+     "roundel": "left"
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "It names the cartload, and checks it, in one go. An empty cart is false, so the loop stops.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "road",
+     "snippet": "blocks",
+     "heading": "A cartload at a time",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "focus": [
+      {
+       "at": 0,
+       "lines": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Two.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "road",
+     "snippet": "blocks",
+     "heading": "A cartload at a time",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "hips",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": 0,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 7
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "So I can NEVER have Rust?",
+   "say": "[pitifully] So I can NEVER have Rust?",
+   "chapter": "When Rust does win",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "sad",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "tom",
+       "x": 1200,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "You can. We gave Rust the very same turnips. One at a time.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "carts",
+     "heading": "a million little trips",
+     "marks": {},
+     "sounds": [
+      [
+       0,
+       "whoosh"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Nine hundred and eighty-nine milliseconds.",
+   "say": "[with quiet satisfaction] Nine hundred and eighty-nine milliseconds.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "race",
+     "heading": "Rust, a turnip at a time",
+     "marks": {
+      "a": -9,
+      "c": 0
+     },
+     "args": {
+      "rows": [
+       [
+        "the loop",
+        "46.105",
+        "a",
+        "#c23a22",
+        35.4
+       ],
+       [
+        "Rust, one by one",
+        "989.024",
+        "c",
+        "#c4622d",
+        760
+       ]
+      ]
+     },
+     "sounds": [
+      [
+       0,
+       "slide"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "That's twenty times SLOWER than the snake!",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "render",
+       "x": 520,
+       "pose": "fear",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "colin",
+       "x": 1240,
+       "pose": "sly",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 880,
+       "y": 440,
+       "z": 1.12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Rust wasn't slow. The trips were. A million times, you wrapped one turnip, sent it over, and carried the answer back.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "market",
+     "snippet": "single",
+     "heading": "A million trips",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": 0,
+       "n": 1
+      }
+     ],
+     "focus": [
+      {
+       "at": "million",
+       "lines": 1
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Send the whole cart, and how many are in it. C types needs to know what goes in, and what comes out.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "carts",
+     "heading": "one trip",
+     "marks": {
+      "all": "whole"
+     },
+     "sounds": [
+      [
+       "whole",
+       "whoosh"
+      ]
+     ]
+    },
+    {
+     "at": "@types",
+     "kind": "code",
+     "back": "market",
+     "snippet": "batch",
+     "heading": "One trip",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": 0,
+       "n": 4
+      }
+     ],
+     "focus": [
+      {
+       "at": 0,
+       "lines": [
+        1,
+        2
+       ]
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Half a millisecond.",
+   "say": "[grudgingly] Half a millisecond.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "race",
+     "heading": "Rust, all at once",
+     "marks": {
+      "b": -9,
+      "d": 0
+     },
+     "args": {
+      "rows": [
+       [
+        "turnips.count(0)",
+        "0.882",
+        "b",
+        "#e0a92e",
+        760
+       ],
+       [
+        "Rust, all at once",
+        "0.514",
+        "d",
+        "#c4622d",
+        443
+       ]
+      ]
+     },
+     "sounds": [
+      [
+       0,
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "HA! Rust WINS! By how much?",
+   "say": "[triumphant, shouting] HA! Rust WINS! [eagerly] By how much?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "render",
+       "x": 520,
+       "pose": "hero",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "colin",
+       "x": 1240,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.35,
+       "dy": 30
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "fanfare"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "You missed it.",
+   "say": "[deadpan] You missed it.",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "render",
+       "x": 520,
+       "pose": "hero",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "colin",
+       "x": 1240,
+       "pose": "bored",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "colin",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "If you count a billion times a day, take it. For one page, go and fix the snail.",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "market",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "think",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "tom",
+       "x": 1160,
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 860,
+       "y": 430,
+       "z": 1.12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Then what do I ask the Oracle?",
+   "chapter": "What to ask the oracle",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "night",
+     "chars": [
+      {
+       "who": "render",
+       "x": 520,
+       "pose": "think",
+       "props": {
+        "gloved": true
+       }
+      }
+     ],
+     "props": [
+      {
+       "p": "oracle",
+       "x": 1250,
+       "y": 806,
+       "args": [
+        "GREAT QUESTION!"
+       ],
+       "s": 0.82
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 430,
+       "z": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Show me where the time goes. Write a test. Try the smallest fix first. Measure the whole trip again. And stop, when it's fast enough.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "ask",
+     "heading": "Don't say: rewrite it",
+     "marks": {
+      "a": "Show",
+      "b": "Write",
+      "c": "Try",
+      "d": "Measure",
+      "e": "stop"
+     },
+     "sounds": [
+      [
+       "Show",
+       "quill"
+      ],
+      [
+       "Write",
+       "quill"
+      ],
+      [
+       "Try",
+       "quill"
+      ],
+      [
+       "Measure",
+       "quill"
+      ],
+      [
+       "stop",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "And so the page was quick, the turnips were counted, and Sir Render rode for home.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 300,
+       "pose": "hips",
+       "props": {
+        "gloved": true
+       },
+       "cues": [
+        {
+         "at": 0,
+         "x": 900,
+         "speed": 0.28,
+         "pose": "hips"
+        }
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 430,
+       "z": 1
+      }
+     ],
+     "roundel": "right"
+    }
+   ]
+  },
+  {
+   "who": "snail",
+   "text": "Morning.",
+   "say": "[brightly] Morning!",
+   "hold": 1.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 900,
+       "pose": "idle",
+       "props": {
+        "gloved": true
+       },
+       "cues": [
+        {
+         "at": 0.9,
+         "pose": "gasp"
+        }
+       ]
+      },
+      {
+       "who": "snail",
+       "x": 260,
+       "s": 0.95,
+       "props": {
+        "glove": false
+       },
+       "cues": [
+        {
+         "at": 0,
+         "x": 1900,
+         "speed": 2.1
+        }
+       ]
+      }
+     ],
+     "props": [],
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 430,
+       "z": 1
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "whoosh"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "How is it faster than ME?",
+   "say": "[screaming] How is it FASTER than ME?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 900,
+       "pose": "fear",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "tom",
+       "x": 1360,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "It stopped carrying one turnip at a time.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "render",
+       "x": 900,
+       "pose": "sad",
+       "props": {
+        "gloved": true
+       }
+      },
+      {
+       "who": "tom",
+       "x": 1360,
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "tom",
+       "z": 1.45,
+       "dy": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "The benchmark's in the description. The lessons are free, at dunderquest dot com slash learn slash python.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "outro",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "tom",
+       "x": 240,
+       "pose": "explain"
+      },
+      {
+       "who": "snail",
+       "x": 1440,
+       "flip": true,
+       "s": 0.9,
+       "props": {
+        "glove": false
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "Here ends the tale of Sir Render, and the Holy Snail.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "outro",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "tom",
+       "x": 240,
+       "pose": "idle"
+      },
+      {
+       "who": "snail",
+       "x": 1440,
+       "flip": true,
+       "s": 0.9,
+       "props": {
+        "glove": false
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Like and subscribe. Once is enough. Don't loop it.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "outro",
+     "back": "hills",
+     "chars": [
+      {
+       "who": "tom",
+       "x": 240,
+       "pose": "idle"
+      },
+      {
+       "who": "colin",
+       "x": 1500,
+       "flip": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }
