@@ -167,9 +167,6 @@ export function check(): string[] {
         for (const [who, info] of Object.entries<any>(json.cast ?? {})) {
           if (typeof info?.voice === "string" && info.voice) {
             const voice = info.voice.toLowerCase();
-            if (topic === "python" && name === "dq-list-copy" && json.game === "dunder-quest") {
-              returningCast.set(`The Copper Road:${who}`, `${info.name}:${voice}`);
-            }
             if (topic === "javascript" && json.game === "flatmates") {
               returningCast.set(`Peep Scope:${who}`, `${info.name}:${voice}`);
             }
@@ -204,7 +201,7 @@ export function check(): string[] {
         // These casts shared stock voices in the games and Shorts before the
         // rule, and only the original characters can return.
         const grandfathered = [
-          ["Just One More JOIN:brandt", "The Copper Road:tom", "Peep Scope:jazz"],
+          ["Just One More JOIN:brandt", "Peep Scope:jazz"],
           ["Curb Your Oxidation:sharon", "Just One More JOIN:bannister"],
         ];
         const returningPair = returning && existingVideo && returningCast.has(existingVideo)

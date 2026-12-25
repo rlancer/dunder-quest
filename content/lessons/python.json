@@ -83,8 +83,8 @@
       ],
       "video": {
         "slug": "python-first-program",
-        "start": "0:00",
-        "label": "Variables and assignment"
+        "start": "0:55",
+        "label": "Variables: a name for a value"
       }
     },
     {
@@ -165,8 +165,8 @@
       ],
       "video": {
         "slug": "python-first-program",
-        "start": "1:41",
-        "label": "Lists and indexes"
+        "start": "2:13",
+        "label": "Lists start at zero"
       }
     },
     {
@@ -256,8 +256,8 @@
       ],
       "video": {
         "slug": "python-first-program",
-        "start": "2:49",
-        "label": "Conditions and the bridge toll"
+        "start": "3:11",
+        "label": "If, else, and a bridge"
       }
     },
     {
@@ -348,7 +348,7 @@
       "video": {
         "slug": "python-loops-dictionaries",
         "start": "0:00",
-        "label": "For loops and a running total"
+        "label": "For loops and running totals"
       }
     },
     {
@@ -432,8 +432,8 @@
       ],
       "video": {
         "slug": "python-loops-dictionaries",
-        "start": "1:21",
-        "label": "Dictionary keys and get"
+        "start": "1:29",
+        "label": "Dictionaries: look it up by name"
       }
     },
     {
@@ -528,7 +528,7 @@
       "video": {
         "slug": "python-functions-comprehensions",
         "start": "0:00",
-        "label": "Functions and return values"
+        "label": "Functions: print is not return"
       }
     },
     {
@@ -612,7 +612,7 @@
       "video": {
         "slug": "python-functions-comprehensions",
         "start": "0:55",
-        "label": "List and dictionary comprehensions"
+        "label": "Comprehensions"
       }
     },
     {
@@ -710,8 +710,8 @@
       ],
       "video": {
         "slug": "python-functions-comprehensions",
-        "start": "1:36",
-        "label": "Exceptions and damaged slips"
+        "start": "1:40",
+        "label": "Exceptions: try and except"
       }
     },
     {
@@ -803,7 +803,7 @@
       "video": {
         "slug": "python-shared-lists",
         "start": "0:00",
-        "label": "Assignment and shared lists"
+        "label": "Two names, one list"
       }
     },
     {
@@ -910,8 +910,8 @@
       ],
       "video": {
         "slug": "python-shared-lists",
-        "start": "1:30",
-        "label": "Mutable default arguments"
+        "start": "1:23",
+        "label": "The haunted bag: default arguments"
       }
     },
     {
@@ -1112,8 +1112,8 @@
       ],
       "video": {
         "slug": "python-generators-ledger",
-        "start": "0:58",
-        "label": "Parse and validate a slip"
+        "start": "1:20",
+        "label": "Reading one slip"
       }
     },
     {
@@ -1125,7 +1125,7 @@
       "video": {
         "slug": "python-before-rust",
         "start": "0:00",
-        "label": "The slow Rust call"
+        "label": "Rewrite it in Rust?"
       },
       "cards": [
         {
