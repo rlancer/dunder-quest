@@ -167,6 +167,9 @@ Not done yet: the brand kit's YouTube page (/brand/youtube/) lists a "Vertical S
 - **Never make one public before its review's day has passed**, or it gives away the answer. Exuvia's queue doesn't know the review dates, so upload a Short whose day hasn't passed with `--publish-at`, not `--private`.
 - Say it plainly: "which example does it get wrong?", "it should return", not "test case" or "patch".
 
+- Their pinned comments are in [content/daily/youtube/shorts-comments.md](../daily/youtube/shorts-comments.md).
+- **YouTube's stickers can't be added by our upload script.** The Q&A, poll and quiz stickers are added in the YouTube app's Shorts editor, before the Short is posted ([YouTube Help](https://support.google.com/youtube/answer/16215842), read 25 December 2026). A quiz sticker has two answers, not our four, and doesn't work while a Short is private. So a Short with one has to be posted by hand from a phone.
+
 The first two (`flatmates-or-vs-nullish` and `dq-all-empty-list`) came before the shared files and have pages of their own.
 
 ## Shorts so far
