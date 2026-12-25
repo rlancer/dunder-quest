@@ -206,7 +206,7 @@ ${headTags(title, JJ_DESC, "lieutenant/", "lieutenant.png", JJ_ALT)}
 <a class="skip" href="#main">Skip to content</a>
 <header class="jj-bar">
   <a class="jj-brand" href="./">Just One More JOIN</a>
-  <nav aria-label="Just One More JOIN"><a href="#how">How it plays</a><a href="#cases">The cases</a><a href="#real">Real SQL</a><a href="${prefix}">All games</a></nav>
+  <nav aria-label="Just One More JOIN"><a href="#how">How it plays</a><a href="#cases">The cases</a><a href="#real">Real SQL</a><a href="${prefix}learn/">All topics</a></nav>
   <a class="jj-btn jj-btn-small" href="play/">Play</a>
 </header>
 <main id="main">

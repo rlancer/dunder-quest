@@ -11,7 +11,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 // ---- Coins from empty patches of page ----
 
-const EMPTY = "html, body, main, .section, .band, .date, .date-copy, .hearts-head, .slots, .wall-games, .topic-grid, .posts, .foot, .page-head";
+const EMPTY = "html, body, main, .section, .band, .date, .date-copy, .hearts-head, .slots, .courses, .shorts-home, .vid-grid, .topic-grid, .posts, .foot, .page-head";
 
 let coins = Number(sessionStorage.getItem("dq-coins")) || 0;
 

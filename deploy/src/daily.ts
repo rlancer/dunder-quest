@@ -48,7 +48,7 @@ function archive(url: URL, today: number): Response {
   <script src="/static/daily-archive.js" defer></script>`;
   return html(shell(url.origin, {
     title: "Code review archive · Dunder Quest", description: "Practice with past daily code reviews.",
-    url: url.href, image: url.origin + "/static/img/og/home.png", imageAlt: "Dunder Quest",
+    url: url.href, image: url.origin + "/static/img/og/site.png", imageAlt: "Dunder Quest",
   }, body), 200, "no-store");
 }
 

@@ -232,7 +232,7 @@ ${headTags(title, YS_DESC, "shell/", "shell.png", YS_ALT)}
 <a class="skip" href="#main">Skip to content</a>
 <header class="ys-bar">
   <a class="ys-brand" href="./">Yes, Shell!</a>
-  <nav aria-label="${YS_NAME}"><a href="#how">How it plays</a><a href="#shifts">The shifts</a><a href="#real">Real shell</a><a href="${prefix}">All games</a></nav>
+  <nav aria-label="${YS_NAME}"><a href="#how">How it plays</a><a href="#shifts">The shifts</a><a href="#real">Real shell</a><a href="${prefix}learn/">All topics</a></nav>
   <a class="ys-btn ys-btn-small" href="play/">Play</a>
 </header>
 <main id="main">

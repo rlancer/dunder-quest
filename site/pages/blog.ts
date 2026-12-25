@@ -3,12 +3,11 @@
 
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { gamePage } from "../static/social/bar.ts";
 import { clubJoinHtml } from "../static/social/club_button.ts";
 import { GAMES, type GameDef, type GameKey } from "../static/social/games.ts";
 import { KINDS, type Post, type PostKind, longDate, postLinks, readPost, renderHtml, sortPosts } from "../../deploy/src/post.ts";
 import { ROOT, SITE_PAGE, SITE_URL, esc, page, read } from "../lib.ts";
-import { type TopicKey, isTopic } from "../../content/topics.ts";
+import { TOPICS, type TopicKey, isTopic } from "../../content/topics.ts";
 
 // ---- The blog ----
 //
@@ -18,7 +17,7 @@ import { type TopicKey, isTopic } from "../../content/topics.ts";
 // draws it with the same parser this does, so the two can't drift apart.
 
 export const BLOG = join(ROOT, "content", "blog");
-export const BLOG_DESC = "The Dunder Quest blog: each new game when it's ready, and the things we tried that didn't work. It's the Dunder Club's newsletter too.";
+export const BLOG_DESC = "The Dunder Quest blog: what's new on the site, how it's made, and the things we tried that didn't work. It's the Dunder Club's newsletter too.";
 /** The blog's feed, for a page's <head>. */
 export const feedLink = (prefix: string) => `<link rel="alternate" type="application/rss+xml" title="The Dunder Quest blog" href="${prefix}blog/feed.xml">`;
 
@@ -70,14 +69,14 @@ export function postCard(post: Post, prefix: string, heading = "h2"): string {
 /** /blog/: every post, newest first, with a filter by kind that needs no script (`.blog:has(...)` in style.css). */
 export function buildBlogIndex(posts: Post[], prefix: string): string {
   const kinds = (Object.keys(KINDS) as PostKind[]).filter((kind) => posts.some((p) => p.kind === kind));
-  const plural: Record<PostKind, string> = { news: "New games", tried: "Things we tried", notes: "Behind the scenes" };
+  const plural: Record<PostKind, string> = { news: "The games", tried: "Things we tried", notes: "Behind the scenes" };
   const filter = [["all", "Everything"], ...kinds.map((kind) => [kind, plural[kind]])].map(([value, label], i) =>
     `<label><input type="radio" name="kind" value="${value}"${i ? "" : " checked"}><span>${label}</span></label>`).join("");
   const body = `
 <section class="section page-head blog">
   <p class="kicker">The blog</p>
-  <h1>New games, and the things we tried</h1>
-  <p class="lede">Each new game when it's ready to play, and what happened on the way, the ideas that didn't make it included. It's the Dunder Club's newsletter too, so <a href="${prefix}club/?from=blog">join the club</a> and each post comes to you.</p>
+  <h1>What’s new, and the things we tried</h1>
+  <p class="lede">What’s new, and what happened on the way, the ideas that didn't make it included. It's the Dunder Club's newsletter too, so <a href="${prefix}club/?from=blog">join the club</a> and each post comes to you.</p>
   <form class="post-filter" aria-label="Show">${filter}</form>
   <ul class="posts">${posts.map((post) => postCard(post, prefix)).join("")}
   </ul>
@@ -89,7 +88,7 @@ export function buildBlogIndex(posts: Post[], prefix: string): string {
     <div>
       <p class="kicker">Dunder Club</p>
       <h2 id="blog-club-h">Get the next post by email</h2>
-      <p class="lede">The club's newsletter is this blog: a post when a new game is ready, and now and then the story of something we tried. Nothing else, and one click to leave.</p>
+      <p class="lede">The club's newsletter is this blog: a post when there's something new to watch or try, and now and then the story of something we tried. Nothing else, and one click to leave.</p>
     </div>
     <div class="club-end-join">${clubJoinHtml(`${prefix}club/`, "blog")}</div>
   </div>
@@ -99,15 +98,17 @@ export function buildBlogIndex(posts: Post[], prefix: string): string {
   });
 }
 
-/** /blog/<slug>/: one post, with the game it's about, the club's invitation, and the posts either side of it. */
+/** /blog/<slug>/: one post, with where to learn what it's about, the club's invitation, and the posts either side of it. */
 export function buildBlogPost(post: Post, posts: Post[], prefix: string): string {
   const game = postGame(post);
   const at = posts.indexOf(post);
   const newer = posts[at - 1], older = posts[at + 1];
   const hero = game ? `
-  <a class="post-hero" href="${gamePage(post.game as GameKey, prefix)}"><img src="${prefix}static/img/og/${game.og}" alt="${esc(GAMES[post.game as GameKey].ogAlt)}" width="1200" height="630"></a>` : "";
-  const play = game ? `
-  <div class="cta post-play"><a class="btn" href="${prefix}${game.play.slice(1)}">Play ${esc(game.name)}</a><a class="btn btn-ghost" href="${gamePage(post.game as GameKey, prefix)}">${GAMES[post.game as GameKey].home.more}</a><a class="btn btn-ghost" href="${prefix}learn/${game.topic}/">Learn ${esc(game.lang)} hub</a></div>` : "";
+  <img class="post-hero" src="${prefix}static/img/og/${game.og}" alt="${esc(GAMES[post.game as GameKey].ogAlt)}" width="1200" height="630">` : "";
+  // On to what teaches it. A post's own words can link to its game; the page around them doesn't.
+  const about = postTopics(post).slice(0, 3);
+  const learn = about.length ? `
+  <div class="cta post-play">${about.map((key, i) => `<a class="btn${i ? " btn-ghost" : ""}" href="${prefix}learn/${key}/">Learn ${esc(TOPICS[key].name)}</a>`).join("")}</div>` : "";
   const ld = `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -115,7 +116,7 @@ export function buildBlogPost(post: Post, posts: Post[], prefix: string): string
     description: post.summary,
     datePublished: post.date,
     url: `${SITE_URL}blog/${post.slug}/`,
-    image: `${SITE_URL}static/img/og/${game ? game.og : "home.png"}`,
+    image: `${SITE_URL}static/img/og/${game ? game.og : "site.png"}`,
     publisher: { "@type": "Organization", name: "Dunder Quest", url: SITE_URL },
   }).replace(/</g, "\\u003c")}</script>`;
   const beside = (p: Post | undefined, label: string, cls: string) => (p
@@ -128,7 +129,7 @@ export function buildBlogPost(post: Post, posts: Post[], prefix: string): string
   <p class="lede">${esc(post.summary)}</p>${hero}
   <div class="post-body">
 ${renderHtml(post.body, { url })}
-  </div>${play}
+  </div>${learn}
 </article>
 
 <section class="section post-after" aria-labelledby="post-club-h">
@@ -136,7 +137,7 @@ ${renderHtml(post.body, { url })}
     <div>
       <p class="kicker">Dunder Club</p>
       <h2 id="post-club-h">Get the next one by email</h2>
-      <p class="lede">The club's newsletter is this blog: a post when a new game is ready, and now and then the story of something we tried. Nothing else, and one click to leave.</p>
+      <p class="lede">The club's newsletter is this blog: a post when there's something new to watch or try, and now and then the story of something we tried. Nothing else, and one click to leave.</p>
     </div>
     <div class="club-end-join">${clubJoinHtml(`${prefix}club/`, "blog-post")}</div>
   </div>

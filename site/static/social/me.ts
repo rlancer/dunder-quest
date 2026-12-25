@@ -139,7 +139,7 @@ function shotsBlock(shots: Shot[]): HTMLElement {
 /** The Dunder Club: not part of your player (it keeps only an email), so it's a box of its own. */
 function clubBlock(): HTMLElement {
   return section("Dunder Club",
-    h("p", {}, "An email when the next game is ready to play, and the blog's other posts in between. It's separate from your player, and keeps your email address and nothing else."),
+    h("p", {}, "An email when there's something new to watch or try, and the blog's other posts in between. It's separate from your player, and keeps your email address and nothing else."),
     clubButton("me"));
 }
 
@@ -159,7 +159,7 @@ async function render(message = ""): Promise<void> {
       status,
       section("Not playing yet",
         h("p", {}, "You don't have a player on this browser yet. One is made for you, with a silly name, the first time you clear a level in any game. Nothing to sign up for."),
-        h("div.dq-actions", {}, h("a.btn", { href: latest.play }, `Play ${latest.name}`), h("a.btn.btn-ghost", { href: "/learn/" }, "Learn by topic"), h("a.btn.btn-ghost", { href: "/" }, "All games"))),
+        h("div.dq-actions", {}, h("a.btn", { href: latest.play }, `Play ${latest.name}`), h("a.btn.btn-ghost", { href: "/learn/" }, "Learn by topic"))),
       section("Already playing somewhere else?", signInBlock(null, status), keyBlock(status, false)),
     );
     return;

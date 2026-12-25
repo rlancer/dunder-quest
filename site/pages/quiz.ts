@@ -1,13 +1,13 @@
 // The quizzes at /quiz/: the index, each quiz, a page for every score, and
 // their preview cards (content/quiz/ has the questions).
 
-import { PLAYGROUND_TOPICS, gamePage } from "../static/social/bar.ts";
 import { GAMES, type GameKey } from "../static/social/games.ts";
-import { type TopicKey } from "../../content/topics.ts";
+import { TOPICS, type TopicKey } from "../../content/topics.ts";
 import { Pixels } from "../../deploy/src/png.ts";
 import { THEMES } from "../../deploy/src/cards.ts";
 import { QUESTIONS, type Quiz, loadQuizzes, quizWord, rankFor } from "../../content/quiz/quiz.ts";
-import { SITE_PAGE, esc, page, topic } from "../lib.ts";
+import { SITE_PAGE, esc, page } from "../lib.ts";
+import { topicVideosRow } from "./watch.ts";
 
 // The quizzes (content/quiz/<topic>.json; content/quiz/quiz.ts says what's in one
 // and content/quiz/verify.ts holds every answer to the real tool). /quiz/ lists
@@ -15,7 +15,7 @@ import { SITE_PAGE, esc, page, topic } from "../lib.ts";
 // /quiz/<slug>/<score>/ is the page a shared score links to, with a card of
 // its own for the link preview, drawn here like the Worker's certificates.
 
-export const QUIZ_DESC = "Ten-question quizzes on Python, JavaScript, Rust, Git, SQL, regex, the shell, HTTP, Docker and CSS, asked by the characters of the Dunder Quest games. Every answer is checked by running it.";
+export const QUIZ_DESC = "Ten-question quizzes on Python, JavaScript, Rust, Git, SQL, regex, the shell, HTTP, Docker and CSS, asked by our cast. Every answer is checked by running it.";
 export let quizzesRead: Quiz[] | undefined;
 export const allQuizzes = (): Quiz[] => (quizzesRead ??= loadQuizzes());
 export const quizSlug = (quiz: Quiz) => quiz.key;
@@ -111,7 +111,7 @@ export function quizCards(quizzes: Quiz[], prefix: string): string {
   return quizzes.map((quiz) => `
     <li class="quiz-card" style="--accent:${GAMES[quiz.game].accent}" data-quiz-card="${quizSlug(quiz)}">
       <a href="${prefix}quiz/${quizSlug(quiz)}/"><img src="${prefix}static/img/${quiz.host.img}" alt="" loading="lazy">
-        <span class="quiz-card-copy"><span class="kicker">${esc(GAMES[quiz.game].name)}</span><b>${esc(quiz.title)}</b><span class="quiz-card-host">Asked by ${esc(quiz.host.name)}</span><span class="quiz-card-best" hidden></span></span></a>
+        <span class="quiz-card-copy"><span class="kicker">${esc(TOPICS[quiz.key as TopicKey].word)}</span><b>${esc(quiz.title)}</b><span class="quiz-card-host">Asked by ${esc(quiz.host.name)}</span><span class="quiz-card-best" hidden></span></span></a>
     </li>`).join("");
 }
 
@@ -120,7 +120,7 @@ export function buildQuizIndex(quizzes: Quiz[], prefix: string): string {
 <section class="section page-head">
   <h1>How good are you, really?</h1>
   <p class="daily-invite">Daily code review: <a href="${prefix}daily/">Does today’s AI code work? →</a></p>
-  <p class="lede">Ten questions on each thing our games teach, asked by their characters. Most are about the traps that catch people out, so a good score is harder than it looks. Every answer was checked by running the code in the real thing, from Python and rustc to git, SQLite, bash, Docker and Chrome. When you're done, share your score and see if your friends can beat it.</p>
+  <p class="lede">Ten questions on each topic, asked by our cast. Most are about the traps that catch people out, so a good score is harder than it looks. Every answer was checked by running the code in the real thing, from Python and rustc to git, SQLite, bash, Docker and Chrome. When you're done, share your score and see if your friends can beat it.</p>
   <ul class="quiz-cards">${quizCards(quizzes, prefix)}
   </ul>
   <p class="fine">No sign-up, and nothing you answer leaves your browser: your best score is kept on this device only.</p>
@@ -138,13 +138,14 @@ export function buildQuiz(quiz: Quiz, quizzes: Quiz[], prefix: string): string {
   const slug = quizSlug(quiz);
   const ranks = JSON.stringify(quiz.ranks.map((r) => ({ min: r.min, title: r.title, line: r.line })));
   const others = quizzes.filter((q) => q !== quiz);
-  const hasPlay = PLAYGROUND_TOPICS.has(quiz.key as TopicKey);
+  const word = TOPICS[quiz.key as TopicKey].word;
+  const videos = topicVideosRow(quiz.key as TopicKey, prefix);
   const body = `
 <section class="section quiz" id="quiz" style="--accent:${game.accent}" data-quiz="${slug}" data-title="${esc(quiz.title)}" data-ranks="${esc(ranks)}">
   <div class="quiz-head">
     <img class="quiz-host" src="${prefix}static/img/${quiz.host.img}" alt="${esc(quiz.host.name)}">
     <div class="quiz-intro">
-      <p class="kicker">Quiz · <a href="${prefix}learn/${slug}/">${esc(quizTopic(quiz))}</a> · from <a href="${gamePage(quiz.game, prefix)}">${esc(game.name)}</a></p>
+      <p class="kicker">Quiz · <a href="${prefix}learn/${slug}/">${esc(quizTopic(quiz))}</a></p>
       <h1>${esc(quiz.title)}</h1>
       <p class="quiz-blurb"><b>${esc(quiz.host.name)}:</b> “${esc(quiz.blurb)}”</p>
       <p class="fine">${quiz.questions.length} questions, about three minutes. Every answer was checked by running the code in ${QUIZ_TOOL[quiz.tool]}.</p>
@@ -158,25 +159,18 @@ export function buildQuiz(quiz: Quiz, quizzes: Quiz[], prefix: string): string {
 </section>
 
 <section class="section quiz-more" aria-labelledby="quiz-learn-h">
-  <div class="quiz-learn" style="--accent:${game.accent}">
-    <img src="${prefix}static/img/og/${game.og}" alt="" width="1200" height="630" loading="lazy">
-    <div>
-      <p class="kicker">Learn ${esc(topic(quiz.game))} properly</p>
-      <h2 id="quiz-learn-h">Play ${esc(game.name)}</h2>
-      <p>${GAMES[quiz.game].home.hook}</p>
-      <div class="cta"><a class="btn" href="${prefix}${game.play.slice(1)}">Play ${esc(game.name)}</a><a class="btn btn-ghost" href="${prefix}learn/${slug}/">${hasPlay ? "Playground &amp; lessons" : "Topic hub &amp; Shorts"}</a><a class="btn btn-ghost" href="${gamePage(quiz.game, prefix)}">${esc(GAMES[quiz.game].home.more)}</a></div>
-    </div>
-  </div>
+  <div class="shelf-head"><h2 id="quiz-learn-h">Get better at ${esc(word)}</h2><a href="${prefix}learn/${slug}/">Everything on ${esc(word)} →</a></div>
+  ${videos ? `<p>Press a video and it plays right here.</p>\n  ${videos}` : ""}
   <h2>More quizzes</h2>
   <ul class="quiz-cards">${quizCards(others, prefix)}
   </ul>
 </section>`;
   return page(quiz.title, body, prefix, {
-    description: `${quiz.questions.length} questions on ${quizTopic(quiz)}, asked by ${quiz.host.name} from ${game.name}. Mostly the traps that catch people out, and every answer checked in ${QUIZ_TOOL[quiz.tool]}. How many can you get?`,
+    description: `${quiz.questions.length} questions on ${quizTopic(quiz)}, asked by ${quiz.host.name}. Mostly the traps that catch people out, and every answer checked in ${QUIZ_TOOL[quiz.tool]}. How many can you get?`,
     path: `quiz/${slug}/`, active: "quiz/", ...SITE_PAGE, social: true, image: `quiz/${slug}.png`,
-    imageAlt: `${quiz.title}: ${quiz.questions.length} questions from ${game.name}. How many can you get?`,
+    imageAlt: `${quiz.title}: ${quiz.questions.length} questions, asked by ${quiz.host.name}. How many can you get?`,
     fullTitle: `${quiz.title}: ${quiz.questions.length} questions on ${quizTopic(quiz)} · Dunder Quest`,
-    scripts: `<script src="${prefix}static/quiz.js" defer></script>`,
+    scripts: `<script src="${prefix}static/quiz.js" defer></script>\n<script src="${prefix}static/trailer.js" defer></script>`,
   });
 }
 
@@ -191,11 +185,11 @@ export function buildQuizScore(quiz: Quiz, score: number, prefix: string): strin
   <h1>${score} out of ${QUESTIONS} on ${esc(quiz.title.replace(/^The /, "the "))}</h1>
   <img class="quiz-shared-card" src="${prefix}static/img/og/quiz/${slug}-${score}.png" alt="" width="1200" height="630">
   <p class="lede">Rank: <b>${esc(rank.title)}</b>. ${esc(rank.line)}</p>
-  <p class="lede">${QUESTIONS} questions on ${esc(quizTopic(quiz))}, asked by ${esc(quiz.host.name)} from ${esc(game.name)}. Can you beat it?</p>
+  <p class="lede">${QUESTIONS} questions on ${esc(quizTopic(quiz))}, asked by ${esc(quiz.host.name)}. Can you beat it?</p>
   <div class="cta"><a class="btn" href="${prefix}quiz/${slug}/">Take ${esc(quiz.title.replace(/^The /, "the "))}</a><a class="btn btn-ghost" href="${prefix}quiz/">Every quiz</a></div>
 </section>`;
   return page(`${score}/${QUESTIONS} on ${quiz.title.replace(/^The /, "the ")}`, body, prefix, {
-    description: `${rank.title}: ${score} out of ${QUESTIONS} on ${quiz.title.replace(/^The /, "the ")}, from ${game.name}. Can you beat it?`,
+    description: `${rank.title}: ${score} out of ${QUESTIONS} on ${quiz.title.replace(/^The /, "the ")}. Can you beat it?`,
     path: `quiz/${slug}/${score}/`, ...SITE_PAGE, social: true, noindex: true, image: `quiz/${slug}-${score}.png`,
     imageAlt: `${score} out of ${QUESTIONS} on ${quiz.title}. Rank: ${rank.title}.`,
   });

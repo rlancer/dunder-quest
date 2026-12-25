@@ -284,7 +284,7 @@ ${rooms}
 <a class="skip" href="#main">Skip to content</a>
 <header class="gd-bar">
   <a class="gd-brand" href="./">Grid Designs</a>
-  <nav aria-label="${GD_NAME}"><a href="#how">How it plays</a><a href="#builds">The builds</a><a href="#real">Real CSS</a><a href="${prefix}">All games</a></nav>
+  <nav aria-label="${GD_NAME}"><a href="#how">How it plays</a><a href="#builds">The builds</a><a href="#real">Real CSS</a><a href="${prefix}learn/">All topics</a></nav>
   <a class="gd-btn gd-btn-small" href="play/">Play</a>
 </header>
 <main id="main">

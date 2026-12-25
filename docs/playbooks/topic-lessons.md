@@ -100,7 +100,8 @@ content/videos/<topic>/<slug>/
   voice/         # normalized -16 LUFS mono .ogg dialogue clips (committed)
   out/           # git-ignored renders (<slug>.mp4, <slug>.srt, stills.png, chapters.txt)
 
-site/static/img/videos/<slug>.png   # custom 1920x1080 YouTube & site thumbnail (< 2 MB)
+site/static/img/videos/<slug>.png   # custom 1920x1080 YouTube thumbnail (< 2 MB)
+site/static/img/videos/<slug>.webp  # the 960x540 copy the site's pages show; --thumb writes both
 ```
 
 Folder slugs must start with `<topic>-` (e.g. `mcp-complete-guide`, `sql-joins-explained`).
@@ -135,7 +136,7 @@ Per [Generated art, music and sound](../decisions/assets-and-music.md):
 - **HUD & captions:** Top HUD bar (`Series · Ep N | Chapter` + segmented progress bar) and bottom floating word-by-word captions (color-coded speaker pill + bold outlined words over a subtle dark scrim, zero bulky dialog box).
 - **Music you can hear:** a music bed at `gain_db` -26 is inaudible under -16 LUFS dialogue. Set `"duck": true` in `music` and a `gain_db` around -8, and `render.ts` keys a sidechain compressor off the voices, so the music carries the gaps and drops under every line.
 - **Fonts:** Reference local repo fonts (`../../../../games/greedy/assets/fonts/PixelifySans.ttf` and `../../../../games/curb/assets/fonts/LibreFranklin.ttf`); `render.ts` injects `font-variant-ligatures: none` automatically.
-- **Thumbnails (`setupThumb` + `--thumb`):** Left-aligned dark gradient scrim over hero art, cyan course pill top-left (`<TOPIC> COURSE · EPISODE N`), huge 2-line Pixelify Sans title, amber keyword sub-line, single-line `DUNDER QUEST` footer bar (`white-space: nowrap`), and character art unobstructed on the right. Must be PNG `< 2 MB` (`render.ts --thumb` enforces this).
+- **Thumbnails (`setupThumb` + `--thumb`):** Left-aligned dark gradient scrim over hero art, cyan course pill top-left (`<TOPIC> COURSE · EPISODE N`), huge 2-line Pixelify Sans title, amber keyword sub-line, single-line `DUNDER QUEST` footer bar (`white-space: nowrap`), and character art unobstructed on the right. Must be PNG `< 2 MB` (`render.ts --thumb` enforces this). The site puts its yellow play mark on the bottom-left corner, so keep nothing there but the footer bar. A topic's first video also needs its key in `COURSE_TOPICS` (`site/static/social/bar.ts`); the build stops without it.
 
 ### Truth verification (`verify.ts`)
 

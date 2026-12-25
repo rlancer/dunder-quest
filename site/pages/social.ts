@@ -41,7 +41,7 @@ export function buildFeedback(prefix: string): string {
 <section class="section page-head dq-page">
   <p class="kicker">Feedback</p>
   <h1>Tell us what you think</h1>
-  <p class="lede">A bug, a level you're stuck on, an idea for the next game, or just what you liked. No sign-up needed.</p>
+  <p class="lede">Something that's wrong, something you're stuck on, a video you'd like us to make, or just what you liked. No sign-up needed.</p>
   <div class="dq-fb-page">
     <div class="dq-fb-card" id="dq-feedback"><noscript>The form needs JavaScript. You can also <a href="${REPO}/issues">open an issue on GitHub</a>.</noscript></div>
     <aside class="dq-fb-aside">
@@ -58,26 +58,26 @@ export function buildFeedback(prefix: string): string {
   </div>
 </section>`;
   return page("Feedback", body, prefix, {
-    description: "Send feedback about any Dunder Quest game, or the site: a bug, a level you're stuck on, or an idea. No sign-up.",
+    description: "Send feedback about Dunder Quest: something that's wrong, something you're stuck on, or an idea for a video. No sign-up.",
     path: "feedback/", ...SITE_PAGE, social: true,
   });
 }
 
-export const CLUB_DESC = "Join the Dunder Club: an email when the next Dunder Quest game is ready to play, and the blog's other posts in between. Nothing else. Free.";
+export const CLUB_DESC = "Join the Dunder Club: an email when there's something new to watch or try, and the blog's other posts in between. Nothing else. Free.";
 
 /** /club/: the Dunder Club, its join form (site/static/social/club.ts). `?from=<place>` says where the link was. */
 export function buildClub(prefix: string): string {
   const body = `
 <section class="section page-head dq-page">
   <p class="kicker">Dunder Club</p>
-  <h1>Know when the next game is ready</h1>
-  <p class="lede">A new game, or a new act of one, comes out every few weeks. Join the Dunder Club and we'll write when each one is ready to play.</p>
+  <h1>Know when there's something new</h1>
+  <p class="lede">Join the Dunder Club and we'll write when there's a new video course, a new topic or something else worth your while.</p>
   <div class="dq-fb-page">
     <div class="dq-fb-card" data-dq-club="club"><noscript>The form needs JavaScript.</noscript></div>
     <aside class="dq-fb-aside">
       <div class="dq-fb-note">
         <h2>What you get</h2>
-        <p>The club's newsletter is the <a href="${prefix}blog/">blog</a>, by email: a post when a new game or act is ready, with a link to play it, and now and then the story of something we tried. That's all: no sales, and nothing that isn't on the blog.</p>
+        <p>The club's newsletter is the <a href="${prefix}blog/">blog</a>, by email: a post when there's something new, with a link to it, and now and then the story of something we tried. That's all: no sales, and nothing that isn't on the blog.</p>
       </div>
       <div class="dq-fb-note">
         <h2>Google or email</h2>

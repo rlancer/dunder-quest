@@ -342,7 +342,7 @@ ${headTags(title, FLATMATES_DESC, "flatmates/", "flatmates.png", FLATMATES_ALT)}
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <a class="brand" href="./"><img src="${prefix}static/img/flatmates/clive.png" alt="" width="16" height="24"><span>flatmates<i>.js</i></span></a>
-  <nav aria-label="Flatmates.js">${links}<a class="fm-home" href="${prefix}">All games</a></nav>
+  <nav aria-label="Flatmates.js">${links}<a class="fm-home" href="${prefix}learn/">All topics</a></nav>
   <a class="btn btn-small" href="play/">Play</a>
 </header>
 <main id="main">

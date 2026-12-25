@@ -1,7 +1,10 @@
 // Everybody's dating profile, for the home page's speed dating (home.ts) and the
 // top of each topic's page (learn.ts). The portraits are characters from the
 // games and the video courses, in static/img/dates/: crops of their own sprites,
-// and a paper bag for auth, who would rather not say. Every joke is true of the
+// and a paper bag for auth, who would rather not say. A topic with a course gets
+// somebody from that course, never from another topic's: hosting is the Meter
+// (Hosting Nightmares), mcp is ORBIT-9 (The Switchboard), ai is Max Tokens
+// (Token's Eleven), databases is Null, the Lieutenant's dog (Just One More JOIN). Every joke is true of the
 // real thing (docs/decisions/site-design.md), so check a new one before adding it.
 // A new topic without a profile fails the build.
 
@@ -101,7 +104,7 @@ export const DATES = {
     hello: "Woof. (Rough translation: one row returned.)",
   },
   hosting: {
-    wall: "#0f9d9d", glow: "#b8f5ea",
+    wall: "#0f9d9d", glow: "#b8f5ea", tall: 280,
     bio: "Up all night, every night. It’s romantic until the bill comes.",
     likes: "Being available 99.9% of the time", flag: "The other 0.1% is always your launch day.",
     ad: "seeks someone to stay up with. Bills separately.",
@@ -122,7 +125,7 @@ export const DATES = {
     hello: "You’re absolutely the most interesting person here. What did you say your name was?",
   },
   mcp: {
-    wall: "#d946a0", glow: "#ffd0ee", tall: 260,
+    wall: "#d946a0", glow: "#ffd0ee", tall: 280,
     bio: "Gets on with absolutely everybody. Ask what he can do and he hands you a list.",
     likes: "Being introduced", flag: "Will read your diary if you hand him the key.",
     ad: "seeks anyone with a compatible socket.",

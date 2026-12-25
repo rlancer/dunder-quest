@@ -4,7 +4,7 @@ Decisions made with Rob, with when they were made and what asked for them. Keep 
 
 ## A place to try code on a topic's page, where the real thing can run
 
-(11 December 2026; Rob asked whether to add REPLs, then for the first batch with Rust run through the Rust Playground.) A topic's page (`/learn/<topic>/`) has a **Try it** section under its games when `content/try/<topic>.json` exists: examples as buttons, drawn from the topic's game (its cast, its world, the first case's tables) and linked to the Short that teaches the same thing once that Short is public. `site/pages/try.ts` draws it, `site/static/try.ts` builds it, and `content/try/try.ts` says what a file holds.
+(11 December 2026; Rob asked whether to add REPLs, then for the first batch with Rust run through the Rust Playground.) A topic's page (`/learn/<topic>/`) has a **Try it** section under its videos when `content/try/<topic>.json` exists: examples as buttons, drawn from the topic's game (its cast, its world, the first case's tables) and linked to the Short that teaches the same thing once that Short is public. `site/pages/try.ts` draws it, `site/static/try.ts` builds it, and `content/try/try.ts` says what a file holds.
 
 **Never teach anything that isn't real** holds here as everywhere, so a topic has a playground only if the real engine can run it from a web page:
 
