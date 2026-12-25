@@ -60,3 +60,18 @@ body { position: relative; font-family: "Franklin", sans-serif; color: var(--pap
 #end .cta { top: 1140px; display: flex; justify-content: center; gap: 28px; }
 .btn { display: flex; align-items: center; gap: 14px; padding: 20px 36px; border: 4px solid #000; border-radius: 14px; font-weight: 900; font-size: 44px; box-shadow: 0 8px 0 rgba(0,0,0,.6); }
 .btn svg { width: 44px; height: 44px; }
+
+/* With room for YouTube's quiz sticker: 172 to 432 px stays empty (STICKER in daily-review.js). */
+.sticker #hook .small { top: 30px; }
+.sticker #hook .big { top: 80px; font-size: 70px; line-height: 76px; letter-spacing: -1px; text-shadow: 0 4px 0 #000; }
+.sticker #wash { background: linear-gradient(180deg, rgba(8,8,14,.94) 0%, rgba(8,8,14,.9) 22%, rgba(10,10,18,.3) 30%, rgba(10,10,18,.3) 82%, rgba(6,6,10,.55) 100%); }
+.sticker #strip { top: 442px; height: 438px; }
+.sticker #strip > :not(#scrim, #subs) { margin-top: -102px; }
+.sticker #stamp { top: 210px; font-size: 48px; border-width: 6px; }
+.sticker #count { top: 130px; }
+.sticker #end .eyebrow { top: 456px; }
+.sticker #end .name { top: 510px; font-size: 132px; line-height: 122px; }
+.sticker #end .tag { top: 784px; font-size: 54px; line-height: 64px; }
+.sticker #end .url { top: 936px; }
+.sticker #end .sub { top: 1080px; }
+.sticker #end .cta { top: 1190px; }

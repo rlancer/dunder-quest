@@ -5,7 +5,7 @@
   "url": "dunderquest.com/daily",
   "youtube": {
     "title": "Does this AI's code work? JavaScript sort and numbers #javascript",
-    "description": "An AI sorted a list to find the biggest number. Can you spot the example it gets wrong before the timer runs out? With no instructions, JavaScript's sort compares numbers as text, and \"9\" comes after \"100\". Go through the list and keep the bigger number each time instead. (→ below is JavaScript's arrow.)\n\nThe bug:\nfunction slowest(ms) {\n  return ms.sort().at(-1);\n}\n\nThe fix:\nfunction slowest(ms) {\n  return ms.reduce((a, b) → Math.max(a, b));\n}\n\nThere's a new AI code review to solve every day, free with no sign-up: https://dunderquest.com/daily/\n\nLike and subscribe for more one-minute coding lessons.",
+    "description": "An AI sorted a list to find the biggest number. Does its code work? Tap your answer before the timer runs out. With no instructions, JavaScript's sort compares numbers as text, and \"9\" comes after \"100\". Go through the list and keep the bigger number each time instead. (→ below is JavaScript's arrow.)\n\nThe bug:\nfunction slowest(ms) {\n  return ms.sort().at(-1);\n}\n\nThe fix:\nfunction slowest(ms) {\n  return ms.reduce((a, b) → Math.max(a, b));\n}\n\nThere's a new AI code review to solve every day, free with no sign-up: https://dunderquest.com/daily/\n\nLike and subscribe for more one-minute coding lessons.",
     "tags": [
       "javascript sort numbers",
       "javascript sort wrong",
@@ -78,11 +78,11 @@
   "hook": {
     "small": "DAILY CODE REVIEW",
     "big": [
-      "DOES THIS",
-      "AI'S CODE WORK?"
+      "DOES THIS AI'S CODE WORK?"
     ]
   },
   "review": "latency",
+  "sticker": true,
   "language": "javascript",
   "task": "Return the biggest number of milliseconds in the list.",
   "programs": {
@@ -165,8 +165,8 @@
     },
     {
       "who": "jazz",
-      "text": "Which example does it get wrong? Or is it fine? Three seconds!",
-      "say": "[excited] Which example does it get wrong? Or is it fine? Three seconds!",
+      "text": "Yes or no? Tap your answer! Three seconds!",
+      "say": "[excited] Yes or no? Tap your answer! Three seconds!",
       "do": [
         {
           "at": 0,
@@ -219,8 +219,8 @@
     },
     {
       "who": "clive",
-      "text": "It's A! It says nine is bigger than a hundred!",
-      "say": "[exasperated] It's A! It says NINE is bigger than a HUNDRED!",
+      "text": "No, it doesn't! It says nine is bigger than a hundred!",
+      "say": "[exasperated] No, it doesn't! It says NINE is bigger than a HUNDRED!",
       "do": [
         {
           "at": 0.15,
@@ -229,7 +229,7 @@
         },
         {
           "at": 0.2,
-          "stamp": "A IS WRONG",
+          "stamp": "NO, IT DOESN'T",
           "ok": true,
           "check": "foundIt",
           "tone": "bad",

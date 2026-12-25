@@ -168,7 +168,7 @@ Not done yet: the brand kit's YouTube page (/brand/youtube/) lists a "Vertical S
 - Say it plainly: "which example does it get wrong?", "it should return", not "test case" or "patch".
 
 - Their pinned comments are in [content/daily/youtube/shorts-comments.md](../daily/youtube/shorts-comments.md).
-- **YouTube's stickers can't be added by our upload script.** The Q&A, poll and quiz stickers are added in the YouTube app's Shorts editor, before the Short is posted ([YouTube Help](https://support.google.com/youtube/answer/16215842), read 25 December 2026). A quiz sticker has two answers, not our four, and doesn't work while a Short is private. So a Short with one has to be posted by hand from a phone.
+- **YouTube's stickers can't be added by our upload script.** The Q&A, poll and quiz stickers are added in the YouTube app's Shorts editor, before the Short is posted ([YouTube Help](https://support.google.com/youtube/answer/16215842), read 25 December 2026). A quiz sticker has two answers, not our four, and doesn't work while a Short is private. So a Short with one has to be posted by hand from a phone. `"sticker": true` in short.json makes that version: it asks "does it work?", yes or no, and leaves 172 to 432 px from the top empty on every frame for the sticker. `flatmates-sort-latency` is the first try.
 
 The first two (`flatmates-or-vs-nullish` and `dq-all-empty-list`) came before the shared files and have pages of their own.
 

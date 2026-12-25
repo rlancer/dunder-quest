@@ -9,6 +9,10 @@
 // The order of play: `task`, `ask`, `count` 3 2 1 0, `result` for each row, a
 // stamp ("C IS WRONG", or "D. IT WORKS"), `mark`, `fix`, the results again, and
 // "ALL THREE RIGHT". content/shorts/README.md says how to make one.
+//
+// `"sticker": true` leaves STICKER (below) empty on every frame, for a YouTube
+// quiz sticker added by hand in the app. A sticker has two answers, so the
+// question is "does it work?", the examples have no letters, and there's no D.
 "use strict";
 document.body.innerHTML = `<img class="amb" alt=""><div id="wash"></div>
   <div id="hook"><div class="small"></div><div class="big"></div></div>
@@ -36,6 +40,7 @@ document.body.innerHTML = `<img class="amb" alt=""><div id="wash"></div>
 
 const $ = (id) => document.getElementById(id);
 const LOOP = 0.4;
+const STICKER = { top: 172, bottom: 432 }; // the room for the sticker, right across the frame
 const FLOOR = 412;             // where the cast stand, in the scene
 const CODE_TOP = 1070, BOTTOM = 1650, GAP = 14;
 const clamp = (x) => Math.max(0, Math.min(1, x));
@@ -66,6 +71,7 @@ function setup(tl) {
   q("#hook .small", SHORT.hook.small);
   document.querySelector("#hook .big").innerHTML = SHORT.hook.big.map(esc).join("<br>");
   q("#task p", SHORT.task);
+  document.body.classList.toggle("sticker", !!SHORT.sticker);
   const [front, end] = document.querySelectorAll(".amb");
   front.src = SHORT.stage.ambient; end.src = SHORT.stage.endAmbient;
   $("bg").src = tl.background; $("bg").style.cssText = SHORT.stage.bg;
@@ -73,7 +79,7 @@ function setup(tl) {
   SIDES = Object.keys(SHORT.cast);
   ["left", "right"].forEach((side, i) => {
     const c = CAST[SIDES[i]];
-    for (const [el, x, floor] of [[$(side), i ? 690 : 310, FLOOR], [$("end-" + side), i ? 640 : 420, 1625]]) {
+    for (const [el, x, floor] of [[$(side), SHORT.sticker ? (i ? 880 : 136) : i ? 690 : 310, FLOOR], [$("end-" + side), i ? 640 : 420, 1625]]) {
       el.style.width = c.w * c.k + "px"; el.style.height = c.h * c.k + "px";
       el.style.left = x - c.w * c.k / 2 + "px"; el.style.right = "auto";
       el.style.top = floor - c.h * c.k + "px";
@@ -117,9 +123,9 @@ function rows(program, shown) {
   // Hidden results keep their room, so nothing moves when they appear.
   $("rows").innerHTML = SHORT.examples.map((e, i) => {
     const on = shown.includes(i);
-    return `<tr class="${on ? (e[program] === e.want ? "right" : "wrong") : ""}"><td><b>${"ABC"[i]}</b></td><td class="call">${esc(e.call)}</td>`
+    return `<tr class="${on ? (e[program] === e.want ? "right" : "wrong") : ""}">${SHORT.sticker ? "" : `<td><b>${"ABC"[i]}</b></td>`}<td class="call">${esc(e.call)}</td>`
       + `<td class="want"><small>should return</small> <i>${esc(e.want)}</i></td><td class="got" style="visibility:${on ? "visible" : "hidden"}">${seen(e, program)}</td></tr>`;
-  }).join("") + `<tr class="${all && program === "bug" ? "right" : ""}"><td><b>D</b></td><td colspan="3">None. It gets all three right.</td></tr>`;
+  }).join("") + (SHORT.sticker ? "" : `<tr class="${all && program === "bug" ? "right" : ""}"><td><b>D</b></td><td colspan="3">None. It gets all three right.</td></tr>`);
 }
 
 function colour(line, mark, cls) {
@@ -154,7 +160,7 @@ function render(t) {
     `<div class="ln">${colour(l, marked && SHORT.marks[program], program === "fix" || works ? "good" : "bad")}</div>`).join("");
   if (marked && !$("lines").querySelector(".op")) throw new Error(`nothing to mark: ${SHORT.marks[program]}`);
   $("task").classList.toggle("lit", task !== null && at - task < 3.4);
-  document.querySelector("#ex .head").textContent = (program === "fix" ? "EVERY EXAMPLE, RUN AGAIN" : "WHICH EXAMPLE IS WRONG?")
+  document.querySelector("#ex .head").textContent = (program === "fix" ? "EVERY EXAMPLE, RUN AGAIN" : SHORT.sticker ? "THREE EXAMPLES" : "WHICH EXAMPLE IS WRONG?")
     + (SHORT.table ? `  ·  ROWS IN ${SHORT.table}` : "");
   const head = document.querySelector("#ex .head");
   for (let size = 25; head.style.fontSize = size + "px", head.scrollWidth > head.clientWidth; size--) if (size < 18) throw new Error("the table's name is too long");
@@ -212,13 +218,17 @@ function render(t) {
     const el = $(panel);
     if (el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight) throw new Error(`#${panel} runs out of its panel at ${t.toFixed(2)}`);
   }
+  if (SHORT.sticker) for (const el of document.querySelectorAll(e > 0 ? "#end > div:not(.vig)" : "#hook > div, #strip")) {
+    const r = el.getBoundingClientRect();
+    if (r.top < STICKER.bottom && r.bottom > STICKER.top) throw new Error(`#${el.id || el.className} is where the sticker goes at ${t.toFixed(2)}`);
+  }
   if ($("words").getBoundingClientRect().height > 112) throw new Error(`three lines of caption at ${t.toFixed(2)}: ${sentence.words.map((w) => w.text).join(" ")}`);
 
   const right = SHORT.examples.map((x) => x[program] === x.want);
   const all = right.every((_, i) => shown.includes(i));
   return {
     program, shown,
-    foundIt: program === "bug" && all && right.filter((x) => !x).length === 1 && (!stamp || stamp.text === `${"ABC"[right.indexOf(false)]} IS WRONG`),
+    foundIt: program === "bug" && all && right.filter((x) => !x).length === 1 && (!stamp || stamp.text === (SHORT.sticker ? "NO, IT DOESN'T" : `${"ABC"[right.indexOf(false)]} IS WRONG`)),
     allRight: (works || program === "fix") && all && right.every(Boolean),
   };
 }
