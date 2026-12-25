@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { allTopicLessons, topicLessons } from "../../content/lessons/lessons.ts";
 import { TOPICS, type TopicKey } from "../../content/topics.ts";
-import { topicVideos } from "../../content/videos/videos.ts";
+import { allTopicVideos, topicVideos } from "../../content/videos/videos.ts";
 import { ROOT } from "../lib.ts";
 import { COURSE_TOPICS, orderedTopics, siteNav } from "../static/social/bar.ts";
 import { courseProgress, loadSaved, saveResult } from "../static/lessons/progress.ts";
@@ -213,6 +213,29 @@ describe("videos first", () => {
       if (path.startsWith("/quiz/")) continue; // drawn by the build
       const card = html.match(/og:image" content="https:\/\/dunderquest\.com\/([^"]+)"/)![1];
       expect(existsSync(join(ROOT, "site", card)), `${path} ${card}`).toBe(true);
+    }
+  });
+});
+
+describe("JavaScript written lessons", () => {
+  test("the syllabus, search and teachers page link to the course, and its videos are cued", () => {
+    const bank = topicLessons("javascript")!;
+    expect(bank.lessons.map((l) => l.level)).toEqual([...Array(4).fill("beginner"), ...Array(4).fill("intermediate"), ...Array(4).fill("advanced")]);
+    const hub = buildLearnTopic("javascript", [], "../../");
+    expect(buildTeachers("../")).toContain('href="../learn/javascript/#learn-lessons"');
+    const entries = buildSearchIndex([]);
+    bank.lessons.forEach((lesson, i) => {
+      const url = `/learn/javascript/${lesson.slug}/`;
+      expect(hub).toContain(`href="../..${url}"`);
+      expect(entries.some((e) => e.kind === "lesson" && e.url === url)).toBe(true);
+      const html = buildTopicLesson("javascript", bank, i, topicAccent("javascript"), "../../../");
+      expect(html).toContain(`Lesson ${i + 1} of 12`);
+      for (const card of lesson.cards) expect(html).toContain(`id="${card.id}"`);
+    });
+    // What each lesson's cue points at is a chapter of an episode, whether or not it's public yet.
+    const episodes = new Map(allTopicVideos().filter((v) => v.topic === "javascript").map((v) => [v.slug, v]));
+    for (const { slug, video } of bank.lessons) {
+      if (video) expect(episodes.get(video.slug)?.chapters.map((c) => c.at), slug).toContain(video.start!);
     }
   });
 });

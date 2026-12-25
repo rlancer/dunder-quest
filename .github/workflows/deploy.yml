@@ -264,7 +264,7 @@ jobs:
           echo "JSONSCHEMA_PYTHON=$RUNNER_TEMP/jsonschema/bin/python" >> "$GITHUB_ENV"
 
       - name: Test live Shorts resolution, daily code reviews and topic lessons
-        run: bun test site/pages/shorts.test.ts site/pages/learn.test.ts site/pages/daily.test.ts content/lessons/ai.test.ts content/lessons/auth.test.ts content/lessons/hosting.test.ts
+        run: bun test site/pages/shorts.test.ts site/pages/learn.test.ts site/pages/daily.test.ts content/lessons/ai.test.ts content/lessons/auth.test.ts content/lessons/hosting.test.ts content/lessons/javascript.test.ts
 
       # What Godot made of each game last time, kept under the game's git
       # tree, so a game that hasn't changed isn't exported again
