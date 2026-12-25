@@ -127,9 +127,11 @@ jobs:
 
   # The written lessons that need real servers or tools to check: the
   # enterprise auth lessons (content/lessons/verify.ts), against Keycloak, an
-  # MIT Kerberos KDC, OpenLDAP, and curl --negotiate with python-gssapi; and
+  # MIT Kerberos KDC, OpenLDAP, and curl --negotiate with python-gssapi;
   # the hosting lessons (content/lessons/verify-hosting.ts), against Docker,
-  # Vite, Miniflare with D1, git, named-checkzone and the Railway CLI. Run
+  # Vite, Miniflare with D1, git, named-checkzone and the Railway CLI; and
+  # the plugins lesson (content/lessons/verify-plugins.ts), against Claude
+  # Code and the Agent Plugins schemas. Run
   # when a pull request touched the lessons and on every push. Named like a
   # game's check, so a push waits for it before deploying.
   lessons:
@@ -187,6 +189,15 @@ jobs:
       # request once the hosting prices are more than 90 days old.
       - name: Check the hosting lessons against the real tools
         run: bun content/lessons/verify-hosting.ts --require
+
+      # Builds the skills vs MCP vs plugins lesson's plugin from its cards and
+      # installs it with Claude Code, at the version pinned in the script (no
+      # account, no model calls), and checks it with the Agent Plugins schemas.
+      - name: Check the plugins lesson against Claude Code and the Agent Plugins schemas
+        run: |
+          python3 -m venv "$RUNNER_TEMP/jsonschema"
+          "$RUNNER_TEMP/jsonschema/bin/pip" install --quiet jsonschema
+          JSONSCHEMA_PYTHON="$RUNNER_TEMP/jsonschema/bin/python" bun content/lessons/verify-plugins.ts --require
 
   # Builds the site and every game, and deploys them: a pull request to
   # dev.dunderquest.com straight away, without waiting for the checks, and

@@ -40,7 +40,7 @@ window.setupThumb = async cfg => {
   el('scene').className = 'thumbnail';
   el('scene').innerHTML = `<div id="world" style="transform:translate(${-24*S}px,${-14*S}px)">
       <img class="bg" src="${art[video.thumbArt ?? 'street']}" style="width:${BG_W*S}px">
-      ${sprites.map(([key, x]) => sprite(art, key, x, 1, false, 0, '', floorOf(video.thumbArt))).join('')}</div>
+      ${sprites.map(([key, x, scale = 1]) => sprite(art, key, x, scale, false, 0, '', floorOf(video.thumbArt))).join('')}</div>
     <div class="thumb"><div class="label">AI COURSE &nbsp; / &nbsp; EPISODE ${video.episode}</div>
     <h1>${esc(top)}<br><em>${esc(bottom)}</em></h1>
     <strong>${esc(tag)}</strong><footer>DUNDER QUEST</footer></div>`;
@@ -66,8 +66,10 @@ function layers(art, pose, body, mouth, shut, tape, headX, headY) {
 }
 let RIG = {};
 
-function highlight(line) {
-  const parts = line.split(/("[^"]*"|'[^']*'|`[^`]*`|\b(?:const|function|async|await|return|if|new|export|default|null|true|false|npm|git|npx|ls|cat)\b|\b\d{3}\b)/g);
+// Prose (a SKILL.md) has no keywords, and neither do names like handle-return.
+function highlight(line, lang) {
+  if (lang === 'Markdown') return line.split(/(`[^`]*`)/g).map((part,i) => i%2 ? `<span class="string">${esc(part)}</span>` : esc(part)).join('');
+  const parts = line.split(/("[^"]*"|'[^']*'|`[^`]*`|(?<!-)\b(?:const|function|async|await|return|if|new|export|default|null|true|false|npm|git|npx|ls|cat)\b|\b\d{3}\b)/g);
   return parts.map((part,i) => i%2 ? `<span class="${/^["'`]/.test(part)?'string':/^\d/.test(part)?'number':'keyword'}">${esc(part)}</span>` : esc(part)).join('');
 }
 // Largest font (38px down to 17px) at which the card fits, wrapping long lines.
@@ -114,7 +116,7 @@ function build(i) {
         ${who ? sprite(art, who.who, 170, who.scale ?? 1, who.flip, 0, '', floorOf(a.art), who.cues) : ''}</div></div>
         <h2>${esc(a.heading)}</h2><p>${esc(a.detail ?? '')}</p></div>
       <section><header>${esc(lang)} &nbsp; / &nbsp; ${esc(title)}</header>
-      <pre style="font-size:${size}px">${code.map((line, n) => `<div class="${[].concat(a.focus ?? []).includes(n+1) ? 'current' : ''}">${highlight(line) || ' '}</div>`).join('')}</pre></section></div>`;
+      <pre style="font-size:${size}px">${code.map((line, n) => `<div class="${[].concat(a.focus ?? []).includes(n+1) ? 'current' : ''}">${highlight(line, lang) || ' '}</div>`).join('')}</pre></section></div>`;
   }
   if (kind === 'diagram') {
     html += `<div class="diagram"><h2>${esc(a.heading)}</h2><p>${esc(a.detail ?? '')}</p>

@@ -98,7 +98,7 @@ def write(slug, episode, beats, snippets, title, summary, story, thumb, thumb_ca
         "chapters": chapters,
         "youtube": {
             "title": title,
-            "description": (f"{summary}\n\nToken's Eleven • AI engineering course, episode {episode} of 5. {PARODY}{story} The snippets on "
+            "description": (f"{summary}\n\nToken's Eleven • AI engineering course, {'bonus episode' if episode > 5 else f'episode {episode} of 5'}. {PARODY}{story} The snippets on "
                             "screen come from our checked lesson cards; they follow the Claude Messages API. Not affiliated with or "
                             f"endorsed by the makers of Ocean's Eleven.\n\nChapters\n{times}\n\n"
                             "Read the lessons and take the quick checks for free at https://dunderquest.com/learn/ai/\n\n"

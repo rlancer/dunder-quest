@@ -104,9 +104,9 @@ function schemasIn(value: any, where: string, out: { where: string; schema: any 
 }
 
 describe("content/lessons/ai.json", () => {
-  test("has 12 lessons, ordered beginner to advanced, in the AI engineering topic", () => {
+  test("has 13 lessons, ordered beginner to advanced, in the AI engineering topic", () => {
     expect(bank).not.toBeNull();
-    expect(lessons.length).toBe(12);
+    expect(lessons.length).toBe(13);
     const ranks = lessons.map((l) => SHORT_LEVELS.indexOf(l.level));
     expect([...ranks].sort((a, b) => a - b)).toEqual(ranks);
     expect(new Set(lessons.map((l) => l.level)).size).toBe(3);

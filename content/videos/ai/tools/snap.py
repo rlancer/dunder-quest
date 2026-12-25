@@ -42,7 +42,9 @@ SHEETS = {"sheet_max": (["max_explain", "max_baffled", "max_smooth"], 154),
           "sheet_fingers_waiter": (["fingers_waiter", "fingers_flambe", "fingers_folder"], 172),
           "sheet_max_papers": (["max_read", "max_note", "max_triumph"], (154, 154, 162)),
           "sheet_fingers_bell": (["fingers_bell", "fingers_receipt"], 172),
-          "sheet_duarte_bell": (["duarte_bell", "duarte_receipt"], 184)}
+          "sheet_duarte_bell": (["duarte_bell", "duarte_receipt"], 184),
+          "sheet_fingers_suitcase": (["fingers_both", "fingers_suitcase", "fingers_open"], 172),
+          "sheet_duarte_phone": (["duarte_phone", "duarte_lookup"], 184)}
 for sheet, (names, height) in SHEETS.items():
     if not (RAW / f"{sheet}.png").exists():
         continue

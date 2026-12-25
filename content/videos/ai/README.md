@@ -1,8 +1,8 @@
 # Token's Eleven
 
-The video course for [AI engineering](../../lessons/ai.json), five episodes. Rob picked it from three pitches on 21 December 2026 (the others were *Mementoken*, an amnesia thriller, and *I Dream of JSON*, a genie sitcom).
+The video course for [AI engineering](../../lessons/ai.json), five episodes and a bonus. Rob picked it from three pitches on 21 December 2026 (the others were *Mementoken*, an amnesia thriller, and *I Dream of JSON*, a genie sitcom).
 
-**Status:** episode 1 is live on YouTube (`RDx-Nm3ra1A`, 21 December 2026) and cued on lessons 1 to 4. Its script and shots are in [tools/episode1.py](tools/episode1.py). Episode 2 is live too (`cMZcgByv2sA`, 22 December 2026) and cued on lessons 5 and 6; its script and shots are in [tools/episode2.py](tools/episode2.py). Episodes 3 (`ai-embeddings-rag`, `HCLbaqTHY_I`), 4 (`ai-skills-caching`, `e5vWQz9HLrM`) and 5 (`ai-evals-safety`, `LO60zKEYLZA`) went live the same day, cued on lessons 7 to 12. The series is complete.
+**Status:** episode 1 is live on YouTube (`RDx-Nm3ra1A`, 21 December 2026) and cued on lessons 1 to 4. Its script and shots are in [tools/episode1.py](tools/episode1.py). Episode 2 is live too (`cMZcgByv2sA`, 22 December 2026) and cued on lessons 5 and 6; its script and shots are in [tools/episode2.py](tools/episode2.py). Episodes 3 (`ai-embeddings-rag`, `HCLbaqTHY_I`), 4 (`ai-skills-caching`, `e5vWQz9HLrM`) and 5 (`ai-evals-safety`, `LO60zKEYLZA`) went live the same day, cued on lessons 7 to 12. The five-episode story is complete; a bonus episode follows it (below).
 
 **The premise.** A slick casino heist, except the mastermind can't leave the van. Max is a model: he plans everything, touches nothing, and forgets the whole job between radio calls. The crew are the code around him. They want back the brass bell from their own bicycle shop, which the Casino Grande in Lisbon won't return. Nobody gets hurt, and nothing is taken that isn't theirs.
 
@@ -19,6 +19,14 @@ The video course for [AI engineering](../../lessons/ai.json), five episodes. Rob
 | **Penny Ledger** | usage and cost | Tiny, deadpan accountant with an adding machine. Counts every token out loud. | `jVMsZEw3hfmEAe9OUUtS`: crisp, elderly, deadpan |
 | **Senhor Duarte** (from episode 2) | a tool with a strict form | The casino restaurant's maître d': very tall, burgundy tailcoat, unimpressed. Takes a date, a time and a number, and nothing else. | `uKrIE6rRnTbWQegQc2T4`: deep, dignified, Portuguese |
 | **Dona Graça** (episode 3) | the embedding model | Keeper of the city's blueprints: tiny, huge glasses, blueprints in her hair. Files by meaning and only ever whispers (`[whispering]` in a line's `say`). | `cyD08lEy76q03ER1jZ7y`: a clear stage whisper, Portuguese-speaking |
+
+## The bonus episode
+
+Episode 6, **One More Job** (`ai-skills-mcp-plugins`, 25 December 2026; Rob asked for a skills vs MCP vs plugins video), goes with lesson 13. It isn't on YouTube yet, so the lesson has no video cue. Once it's uploaded, add this to the lesson in `ai.json`, or `learn.test.ts` fails: `"video": { "slug": "ai-skills-mcp-plugins", "start": "0:00", "label": "Skills vs MCP vs plugins" }`.
+
+- **The story:** a casino in Porto has Senhor Duarte's cousin's bell, and the crew there needs everything this one knows. The props are the lesson: a skill is the folder, MCP is the telephone, and a plugin is the suitcase both travel in. Duarte answers the phone as the server: "I look things up. I do not know your rules."
+- **What it's careful about:** they aren't rivals, so nobody wins. Plugins aren't only Claude Code's: Agent Plugins 1.0.0 (agent-plugins.org, August 2026) is an open format, and Claude Code documents its own manifest. That can change, so check it before reusing the line. `content/lessons/verify-plugins.ts` builds the lesson's plugin from its cards, installs it in Claude Code and checks it against the open format's schemas.
+- **New poses:** `fingers_both`, `fingers_suitcase`, `fingers_open`, `duarte_phone`, `duarte_lookup`. A `thumb_cast` entry can take a scale as its third value.
 
 ## Limits
 
