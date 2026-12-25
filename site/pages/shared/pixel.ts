@@ -1,4 +1,4 @@
-// Pixel art drawn as grids of letters. site/sky.ts draws the dusk pages' sky
+// Pixel art drawn as grids of letters. site/sky.ts draws the site's coins, pointer and sky
 // with it at build time, and the game pages' playthings (site/pages/<game>/fun.ts)
 // draw theirs in the browser, so nothing here may touch the DOM: that's in
 // page.ts.

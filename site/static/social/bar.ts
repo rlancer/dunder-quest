@@ -61,5 +61,5 @@ export function siteNav(prefix = "/", active = ""): string {
     + link("quiz/", "Quizzes") + link("shorts/", "Shorts") + link("blog/", "Blog") + link("search/", "Search");
 }
 
-/** The script that closes the menus and drives the home arcade rail. Put it after the bar. */
+/** The script that closes the menus. Put it after the bar. */
 export const menuScript = (prefix = "/"): string => `<script src="${prefix}static/menu.js" defer></script>`;

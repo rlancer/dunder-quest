@@ -21,7 +21,7 @@
   --dq-green: var(--emerald, #3de092);
   --dq-red: var(--crimson, #ff7086);
   --dq-font: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --dq-display: var(--display, "Space Grotesk", "Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, sans-serif);
+  --dq-display: var(--dq-font);
 }
 
 /* Keep ligatures off for consistent rendering across headings and code. */
@@ -380,15 +380,14 @@ h1, h2, h3, .kicker, [class*="dq-"], [class*="dq-"] * { font-variant-ligatures: 
    opens the join dialog. Joined, it shows emerald confirmation instead. */
 .dq-club-join {
   display: flex; align-items: center; gap: 14px; width: 100%; max-width: 460px; padding: 15px 20px;
-  background: var(--signal, #e54826); border: 1.5px solid var(--signal, #e54826); border-radius: 12px;
+  background: var(--signal, #e54826); border: 0; border-radius: 0;
   color: var(--signal-ink, #ffffff); text-decoration: none;
-  box-shadow: 0 4px 16px rgba(229, 72, 38, 0.28);
+  box-shadow: var(--bevel, none);
   transition: transform 0.12s ease, box-shadow 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
 }
 a.dq-club-join:hover, a.dq-club-join:focus-visible {
   background: var(--signal-hover, #cc3a1b); border-color: var(--signal-hover, #cc3a1b);
-  color: var(--signal-ink, #ffffff); transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(229, 72, 38, 0.36);
+  color: var(--signal-ink, #ffffff);
 }
 a.dq-club-join:active { transform: translateY(0); }
 a.dq-club-join:focus-visible { outline: 2.5px solid var(--signal-ink, #ffffff); outline-offset: 3px; }

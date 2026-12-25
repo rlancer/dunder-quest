@@ -118,7 +118,6 @@ export function quizCards(quizzes: Quiz[], prefix: string): string {
 export function buildQuizIndex(quizzes: Quiz[], prefix: string): string {
   const body = `
 <section class="section page-head">
-  <p class="kicker">Quizzes</p>
   <h1>How good are you, really?</h1>
   <p class="daily-invite">Daily code review: <a href="${prefix}daily/">Does today’s AI code work? →</a></p>
   <p class="lede">Ten questions on each thing our games teach, asked by their characters. Most are about the traps that catch people out, so a good score is harder than it looks. Every answer was checked by running the code in the real thing, from Python and rustc to git, SQLite, bash, Docker and Chrome. When you're done, share your score and see if your friends can beat it.</p>

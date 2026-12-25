@@ -5,7 +5,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { menuScript, siteNav } from "./static/social/bar.ts";
-import { skyHtml } from "./sky.ts";
 import { GAMES, ORDER, RELEASED, type GameKey } from "./static/social/games.ts";
 
 export const SITE = import.meta.dir;
@@ -117,7 +116,7 @@ export function headTags(title: string, description: string, path: string | null
     `<meta name="twitter:description" content="${esc(description)}">`,
     `<meta name="twitter:image" content="${SITE_URL}static/img/og/${image}">`,
     `<meta name="twitter:image:alt" content="${esc(alt)}">`,
-    '<meta name="theme-color" content="#111216">',
+    '<meta name="theme-color" content="#1a2396">',
   ];
   if (CF_ANALYTICS_TOKEN) {
     tags.push(`<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${CF_ANALYTICS_TOKEN}"}'></script>`);
@@ -141,9 +140,6 @@ export type PageOptions = {
   /** More for the <head> (the blog's feed). */
   head?: string;
 };
-
-/** The subtle three-layer Midnight Arcade parallax backdrop behind every site page. */
-export const SKY = skyHtml();
 
 export function page(title: string, body: string, prefix: string, {
   active = "", description = "", scripts = "", path = null, image = "home.png", imageAlt = HOME_ALT,
@@ -215,11 +211,10 @@ ${headTags(fullTitle, desc, path, image, imageAlt)}
 <link rel="icon" href="${prefix}static/img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Space+Grotesk:wght@600;700${fonts}&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Jersey+15${fonts}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${prefix}static/style.css">${social ? "\n" + SOCIAL_CSS : ""}${head ? "\n" + head : ""}
 </head>
 <body>
-${SKY}
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <a class="brand" href="${prefix}${brand}"><span class="brand-badge"><img src="${prefix}static/img/squire.png" alt="" width="16" height="24"></span>${WORDMARK}</a>

@@ -1,6 +1,7 @@
-// The site root, /: "What do you want to learn?" opens straight into the
-// topic picker, with starter guidance, how-it-works overview, a compact
-// Dunder Club strip, and the castle/gorge cameos in the gaps.
+// The site root, /: "What do you want to learn?" over a channel guide, a
+// channel per topic with its painting on the screen beside the list. Below it:
+// something to do for however long you've got, every game in play, what the
+// site is checked against, the Dunder Club, and the castle and gorge cameos.
 
 import { gameIcon, gamePage } from "../static/social/bar.ts";
 import { clubJoinHtml } from "../static/social/club_button.ts";
@@ -10,8 +11,9 @@ import { playground } from "../../content/try/try.ts";
 import { allTopicVideos } from "../../content/videos/videos.ts";
 import { type Post } from "../../deploy/src/post.ts";
 import { CURB, FLATMATES, LIEUTENANT, PRINCE, QUEST, QUEST_PAGE, SITE_PAGE, SITE_URL, esc, page, resumePanel, topic } from "../lib.ts";
-import { learnTopics, topicFilterHtml, topicGridHtml } from "./learn.ts";
+import { guidePanelsHtml, guideRowsHtml, learnTopics } from "./learn.ts";
 import { allQuizzes } from "./quiz.ts";
+import { IN_PLAY, PARODY_OF } from "./screens.ts";
 import { allShorts } from "./shorts.ts";
 
 /** "Rust in Curb Your Oxidation, Python in Dunder Quest ... and CSS in Grid Designs", for the descriptions search engines show. */
@@ -78,12 +80,7 @@ export function homeGames(): Record<GameKey, HomeGame> {
   })) as Record<GameKey, HomeGame>;
 }
 
-const VERIFIED_TOOLS = ["CPython", "Node.js", "rustc", "git", "SQLite", "RegExp", "bash", "HTTP fetch", "Docker", "Chrome"];
-
-/** The site root: reimagined "Dunder Press" studio layout — opens straight into
- * "What do you want to learn?" with search, starter tracks and a filterable
- * topic cartridge shelf, followed by the Playable Worlds gallery, framed
- * interactive diorama, 3-step overview, Dunder Club card and gorge parade. */
+/** The site root. */
 export function buildSplash(_posts: Post[], prefix = ""): string {
   const home = homeGames();
   const img = (key: GameKey, file: string) => gameIcon(key, prefix).replace("icon.svg", file);
@@ -92,32 +89,22 @@ export function buildSplash(_posts: Post[], prefix = ""): string {
   const playgrounds = topics.filter((key) => Boolean(playground(key)));
   const quizzes = allQuizzes();
   const shorts = allShorts();
-  const writtenLessons = [...allTopicLessons().values()].reduce((n, bank) => n + bank.lessons.length, 0);
+  const banks = [...allTopicLessons().values()];
+  const writtenLessons = banks.reduce((n, bank) => n + bank.lessons.length, 0);
   const publishedVideos = allTopicVideos().filter((v) => v.youtube.video && v.youtube.published).length;
-  const levels = RELEASED.reduce((n, key) => n + GAMES[key].levels.length, 0);
 
-  const arcadeCards = [...RELEASED].reverse().map((key) => {
+  // Newest first. As many of the newest as it takes are double width, so the
+  // wall's rows of four (and of two, on a phone) always come out full.
+  const wide = (4 - (RELEASED.length % 4)) % 4;
+  const wall = [...RELEASED].reverse().map((key, i) => {
     const def = GAMES[key];
-    const badge = isNew(key) ? '<span class="arcade-badge">New release</span>' : "";
     return `
-      <li class="arcade-card" data-topic="${def.topic}">
-        <a class="arcade-art" href="${prefix}${def.play.slice(1)}" tabindex="-1" aria-hidden="true">
-          <img src="${prefix}static/img/og/${def.og}" alt="" width="1200" height="630" loading="lazy">
-          ${badge}
-        </a>
-        <div class="arcade-body">
-          <div class="arcade-meta">
-            <span>${esc(def.lang)}</span>
-            <span>${def.levels.length} ${esc(def.unit[1])}</span>
-          </div>
-          <h3><a href="${gamePage(key, prefix)}">${esc(def.name)}</a></h3>
-          <p>${def.home.hook}</p>
-          <div class="arcade-actions">
-            <a class="btn btn-small" href="${prefix}${def.play.slice(1)}">Play free</a>
-            <a class="arcade-link" href="${prefix}learn/${def.topic}/">Topic hub →</a>
-          </div>
-        </div>
-      </li>`;
+    <li class="wall-game${i < wide ? " wall-wide" : ""}" data-topic="${def.topic}">
+      <a class="wall-art" href="${prefix}${def.play.slice(1)}" tabindex="-1" aria-hidden="true"><img src="${prefix}static/img/${IN_PLAY[key]}" alt="" width="960" height="540" loading="lazy"></a>
+      <h3><a href="${gamePage(key, prefix)}">${esc(def.name)}</a>${isNew(key) ? ' <span class="wall-new">New</span>' : ""}</h3>
+      <p>${esc(def.lang)}, by way of ${esc(PARODY_OF[key])}.</p>
+      <a class="wall-play" href="${prefix}${def.play.slice(1)}">Play<span class="sr"> ${esc(def.name)}</span></a>
+    </li>`;
   }).join("");
 
   const ld = `<script type="application/ld+json">${JSON.stringify({
@@ -134,98 +121,60 @@ export function buildSplash(_posts: Post[], prefix = ""): string {
   }).replace(/</g, "\\u003c")}</script>`;
 
   const body = `
-<section class="home-open" id="games" aria-labelledby="home-h">
-  <div class="home-hero-grid">
-    <div class="home-hero-copy">
-      <p class="home-eyebrow">Free · In your browser · No&nbsp;sign&#8209;up</p>
-      <h1 id="home-h">What do you want to learn?</h1>
-      <p class="home-sub">Pick a subject to jump into a free playable game, a live browser code editor, step-by-step written lessons, video courses, a 3-minute quiz, or one-minute Shorts.</p>
-      <p class="daily-invite">Daily code review: <a href="${prefix}daily/">Does today’s AI code work? →</a></p>
-    </div>
-    <div class="home-hero-tools">
-      <form class="home-search" action="${prefix}search/" method="get" role="search">
-        <svg class="home-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <label class="sr" for="home-q">Search a programming concept</label>
-        <input id="home-q" type="search" name="q" placeholder="Search JOIN, git, SQL…">
-        <button class="btn btn-small" type="submit">Search</button>
-      </form>
-      <div class="starter-paths">
-        <p class="starter-label">Not sure where to start?</p>
-        <ul>
-          <li><b>New to coding?</b> <a href="${prefix}learn/python/">Python →</a></li>
-          <li><b>Web?</b> <a href="${prefix}learn/javascript/">JS</a> &amp; <a href="${prefix}learn/css/">CSS</a></li>
-          <li><b>Dev tools?</b> <a href="${prefix}learn/git/">Git</a>, <a href="${prefix}learn/sql/">SQL</a>, <a href="${prefix}learn/docker/">Docker</a></li>
-        </ul>
-      </div>
-    </div>
+<section class="guide" id="games" aria-labelledby="home-h" data-guide>
+  <div class="guide-head">
+    <h1 id="home-h">What do you want to learn?</h1>
+    <p>Pick a channel. Every one is free, runs in your browser and needs no sign&#8209;up. New to coding? Start with <a href="${prefix}learn/python/">Python</a>. Building for the web? Try <a href="${prefix}learn/javascript/">JavaScript</a> or <a href="${prefix}learn/css/">CSS</a>.</p>
+    <form class="home-search" action="${prefix}search/" method="get" role="search">
+      <label class="sr" for="home-q">Search a programming concept</label>
+      <input id="home-q" type="search" name="q" placeholder="LEFT JOIN, git revert…">
+      <button class="btn" type="submit">Search</button>
+    </form>
   </div>
   ${resumePanel("any", "btn btn-small")}
-  <div class="topic-filter-wrap">
-    ${topicFilterHtml("home-topic-filter")}
-    <ul class="topic-grid">${topicGridHtml(prefix)}
-    </ul>
+  <div class="guide-set">
+    <ol class="guide-list">${guideRowsHtml(prefix)}
+    </ol>
+    <div class="guide-screen">${guidePanelsHtml(prefix)}
+    </div>
   </div>
 </section>
 
-<section class="section home-arcade" aria-labelledby="arcade-h">
-  <div class="arcade-head">
-    <div>
-      <p class="kicker">Playable worlds</p>
-      <h2 id="arcade-h">${RELEASED.length} free games, right in your browser</h2>
-      <p class="lede">Every game has its own world, voice cast, and mechanics — built to teach real syntax and mental models.</p>
-    </div>
-    <div class="arcade-controls" aria-label="Scroll games">
-      <button type="button" class="arcade-arrow arcade-prev" aria-label="Previous games">←</button>
-      <button type="button" class="arcade-arrow arcade-next" aria-label="Next games">→</button>
-    </div>
-  </div>
-  <ul class="arcade-rail">${arcadeCards}
+<section class="section" aria-labelledby="slots-h">
+  <h2 id="slots-h">How long have you got?</h2>
+  <ul class="slots">
+    <li><a href="${prefix}shorts/"><span>One minute</span><b>Watch a Short</b><p>${shorts.length} of them. Each shows one trap, then the fix.</p></a></li>
+    <li><a href="${prefix}quiz/"><span>Three minutes</span><b>Take a quiz</b><p>Ten questions on any of ${quizzes.length} topics, with the reason for every answer.</p></a></li>
+    <li><a href="${prefix}daily/"><span>A few minutes a day</span><b>Review some AI code</b><p>Three questions on whether today’s AI code really works. Keep a streak going.</p></a></li>
+    <li><a href="${prefix}learn/"><span>As long as you like</span><b>Take a course</b><p>${writtenLessons} written lessons and ${publishedVideos} video episodes, and an editor to try the code in for ${playgrounds.length} topics.</p></a></li>
   </ul>
 </section>
 
-${cast.top ? `<div class="diorama-section"><div class="diorama-frame">${cast.top}<div class="diorama-caption"><span><b>Interactive stage</b> · move your cursor to lead the squire, hover the bunny, or click a cloud in the sky</span><span>${RELEASED.length} original pixel-art worlds</span></div></div></div>` : ""}
+<section class="section" aria-labelledby="wall-h">
+  <h2 id="wall-h">${RELEASED.length} games where the code is the controls</h2>
+  <p class="lede">Each one is a parody of something you may have watched or played, and you get through it by writing real code. Finish one and there’s a certificate with your name on it.</p>
+  <ul class="wall-games">${wall}
+  </ul>
+  <p class="fine">Parodies, made with affection. None of them is affiliated with or endorsed by the makers of what it sends up.</p>
+</section>
 
-<section class="section home-how" aria-labelledby="how-h">
-  <p class="kicker">How every topic works</p>
-  <h2 id="how-h">Learn by doing — verified against the real tools</h2>
-  <ol class="how-steps">
-    <li>
-      <span class="how-num" aria-hidden="true">01</span>
-      <h3>Play a short game</h3>
-      <p>${RELEASED.length} free pixel-art browser games teach core subjects from start to finish, with a shareable certificate when you finish.</p>
-      <a href="${prefix}learn/">Browse all ${topics.length} topics →</a>
-    </li>
-    <li>
-      <span class="how-num" aria-hidden="true">02</span>
-      <h3>Run real code &amp; test yourself</h3>
-      <p>${playgrounds.length} topics include a live browser playground, and ${quizzes.length} have a 3-minute quiz with instant explanations.</p>
-      <a href="${prefix}quiz/">Take a quiz →</a>
-    </li>
-    <li>
-      <span class="how-num" aria-hidden="true">03</span>
-      <h3>Courses, lessons &amp; 1-min Shorts</h3>
-      <p>${publishedVideos} chaptered video episodes, ${writtenLessons} written lessons with quick checks, and ${shorts.length} one-minute Shorts with copyable code.</p>
-      <a href="${prefix}shorts/">Browse ${shorts.length} Shorts →</a>
-    </li>
-  </ol>
-  <div class="tools-strip">
-    <p class="tools-strip-label">Checked automatically in:</p>
-    <ul class="tools-pills">${VERIFIED_TOOLS.map((t) => `<li>${t}</li>`).join("")}</ul>
-  </div>
-  <p class="fine home-proof"><b>${topics.length}</b> topics · <b>${levels}</b> playable game levels · <b>${playgrounds.length}</b> live playgrounds · <b>${writtenLessons}</b> written lessons · <b>${publishedVideos}</b> video episodes · <b>${shorts.length}</b> Shorts</p>
+${cast.top ? `<div class="stage">${cast.top}</div>` : ""}
+
+<section class="section checked" aria-labelledby="checked-h">
+  <h2 id="checked-h">Every answer has been run for real</h2>
+  <p class="lede">The code we teach is run before you see it: Python in CPython, Rust in rustc, SQL in SQLite, and the rest in Node, git, bash, Docker and Chrome. If a lesson says a line prints 4, it printed 4. <a href="${prefix}about/">How we check it</a></p>
 </section>
 
 <section class="section" aria-labelledby="club-end-h">
   <div class="club-end">
     <div>
-      <p class="kicker">Dunder Club</p>
-      <h2 id="club-end-h">Know when a new topic or game drops</h2>
-      <p class="lede">Occasional updates from the <a href="${prefix}blog/">blog</a> when something new is ready to play. Free, and one click to leave.</p>
+      <h2 id="club-end-h">Hear when there’s a new game</h2>
+      <p class="lede">The Dunder Club is an occasional email, sent when something new is ready to play. It’s the same news as <a href="${prefix}blog/">the blog</a>, and one click to leave.</p>
     </div>
     <div class="club-end-join">${clubJoinHtml(`${prefix}club/`, "home-end")}</div>
   </div>
 </section>
-${cast.parade ? `<div class="diorama-section"><div class="diorama-frame">${cast.parade}</div></div>` : ""}
+${cast.parade ? `<div class="stage stage-foot">${cast.parade}</div>` : ""}
 `;
   // Links to the old home's sections (in trailer descriptions, for one) now
   // belong to Dunder Quest's page.
@@ -234,6 +183,6 @@ ${cast.parade ? `<div class="diorama-section"><div class="diorama-frame">${cast.
     description: `What do you want to learn? Free pixel-art games, live playgrounds, quizzes and one-minute lessons teaching ${topicsInGames(RELEASED)}.`,
     path: "", ...SITE_PAGE, fullTitle: "Dunder Quest · Learn Python, JavaScript, SQL, Git, Rust, CSS & more",
     head: ld,
-    scripts: `${old}\n<script src="${prefix}static/cameo.js" defer></script>\n<script src="${prefix}static/lesson-check.js" defer></script>`, social: true,
+    scripts: `${old}\n<script src="${prefix}static/guide.js" defer></script>\n<script src="${prefix}static/cameo.js" defer></script>\n<script src="${prefix}static/lesson-check.js" defer></script>`, social: true,
   });
 }

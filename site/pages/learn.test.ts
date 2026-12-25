@@ -9,6 +9,9 @@ import { orderedTopics, siteNav } from "../static/social/bar.ts";
 import { courseProgress, loadSaved, saveResult } from "../static/lessons/progress.ts";
 import { buildLearnIndex, buildLearnTopic, learnTopics, topicAccent, topicGridHtml } from "./learn.ts";
 import { buildTopicLesson, parseMarkdownTable } from "./lessons.ts";
+import { buildSplash } from "./home.ts";
+import { IN_PLAY, SCREENS } from "./screens.ts";
+import { RELEASED } from "../static/social/games.ts";
 import { buildSearch, buildSearchIndex } from "./search.ts";
 import { buildTeachers } from "./teachers.ts";
 
@@ -98,6 +101,28 @@ for (const [topic, count] of [["python", 6], ["databases", 5]] as const) {
     });
   });
 }
+
+describe("the home page's channel guide", () => {
+  const home = buildSplash([], "");
+  const channels = (attr: string) => [...home.matchAll(new RegExp(`data-${attr}="([^"]+)"`, "g"))].map((m) => m[1]);
+
+  test("every topic has a row, a panel and a painting, in the same order, with one showing", () => {
+    expect(channels("channel")).toEqual(learnTopics());
+    expect(channels("panel")).toEqual(learnTopics());
+    expect(home.match(/<div class="guide-panel"[^>]*>/g)!.filter((tag) => !tag.includes(" hidden"))).toHaveLength(1);
+    for (const key of learnTopics()) {
+      expect(existsSync(join(ROOT, SCREENS[key]))).toBe(true);
+      expect(home).toContain(`href="learn/${key}/"`);
+    }
+  });
+
+  test("the wall has every released game, and its rows of four come out full", () => {
+    const games = home.match(/<li class="wall-game[^>]*>/g)!;
+    expect(games).toHaveLength(RELEASED.length);
+    expect((games.length + games.filter((li) => li.includes("wall-wide")).length) % 4).toBe(0);
+    for (const game of RELEASED) expect(home).toContain(`static/img/${IN_PLAY[game]}`);
+  });
+});
 
 describe("Python written lessons", () => {
   test("the syllabus, search and teachers page link to the course alongside the game", () => {
@@ -370,9 +395,12 @@ describe("site UX improvements", () => {
     expect(skillHtml).not.toContain('<table class="lesson-table">');
   });
 
-  test("topic hubs include section-jump nav, balanced starter grids, compact multi-episode video grids, and progress hooks", () => {
+  test("topic hubs include section-jump nav, a screen for the first way in, compact multi-episode video grids, and progress hooks", () => {
     const pyHub = buildLearnTopic("python", [], "../../");
-    expect(pyHub).toContain('class="learn-paths learn-paths-3"');
+    // One way in has the channel's screen; the rest are listed beside it, a row each.
+    const ways = pyHub.match(/<li class="learn-path[ "]/g)!.length;
+    expect(pyHub.match(/learn-path-main"><span class="learn-picture">/g)).toHaveLength(1);
+    expect(pyHub).toContain(`class="learn-paths" style="--rows:${ways - 1}"`);
     expect(pyHub).toContain('class="learn-jump"');
     expect(pyHub).toContain('class="video-lessons video-lessons-multi"');
     expect(pyHub).toContain('class="video-chapters-fold"');

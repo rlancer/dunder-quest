@@ -54,7 +54,7 @@ Each file is a list of decisions made with Rob, with when and why. Read the one 
 - [Building, CI and exports](docs/decisions/build-and-ci.md): Bun and TypeScript, not Python, and no Node or npm as tooling; a build and a check per game, side by side; files every game shares are copied from `shared/`; bots count frames, never the clock; every scene node keeps a `unique_id` (run `bun scripts/scene_ids.ts` after writing a scene by hand).
 - [Generated art, music and sound](docs/decisions/assets-and-music.md): generating assets is pre-approved; music keeps players awake; Grok as an optional image source.
 - [Parodies people can follow](docs/decisions/parodies.md): name what's being spoofed, lean on the familiar setups; still no actors' likenesses, copied lines or original music.
-- [The site's design](docs/decisions/site-design.md): the home page (club first, nothing ordered by hand), cameos, the pixel sky and arcade things, each game page's playthings.
+- [The site's design](docs/decisions/site-design.md): the TV channel guide (its colours, type and what to avoid), the home page (nothing ordered by hand), cameos, arcade things, each game page's playthings.
 - [The social layer](docs/decisions/social-layer.md): no sign-up, ever; the three places with fixed names; feedback to a private inbox.
 - [The Dunder Club and the blog](docs/decisions/club-and-blog.md): the email list, its newsletter is the blog, everything on the blog is true, no blooper reels.
 - [Quizzes](docs/decisions/quizzes.md): one per topic at /quiz/, every answer run in the real tool.

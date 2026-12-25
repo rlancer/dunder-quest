@@ -355,7 +355,6 @@ export function buildShorts(shorts: Short[], prefix: string): string {
   const jump = shortTopics(shorts).map((key) => `<a href="#${key}">${esc(TOPICS[key].word)}</a>`).join("");
   const body = `
 <section class="section page-head shorts">
-  <p class="kicker">Shorts</p>
   <h1>One-minute programming lessons</h1>
   <p class="lede">Each Short is one thing people search for, acted by our cast: the trap first, then the fix, shown working. Pick a topic to see all its lessons, each with the code it teaches and every word that's said. More are on <a href="${CHANNEL}/shorts">the YouTube channel</a>.</p>
   <nav class="shorts-jump" aria-label="Topics">${jump}</nav>

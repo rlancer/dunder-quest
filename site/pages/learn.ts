@@ -18,6 +18,7 @@ import { courseData, topicLessonUrl, topicLessonsListHtml } from "./lessons.ts";
 import { type TopicVideo, topicVideos } from "../../content/videos/videos.ts";
 import { playground } from "../../content/try/try.ts";
 import { playgroundSection } from "./try.ts";
+import { PARODY_OF, channel, onChannel, programme, screenUrl, topicGame } from "./screens.ts";
 
 const joinTopicNames = (keys: TopicKey[]) => {
   const names = keys.map((key) => TOPICS[key].name);
@@ -90,51 +91,89 @@ export function topicFilterHtml(name: string): string {
   return `<form class="topic-filter" aria-label="Filter topics">${labels}</form>`;
 }
 
-/** The topic picker cards shared by `/` and `/learn/`. */
-export function topicGridHtml(prefix: string): string {
-  const quizzes = allQuizzes();
-  const shorts = allShorts();
-  return learnTopics().map((key) => {
-    const game = RELEASED.find((g) => GAMES[g].topic === key);
-    const accent = topicAccent(key);
-    const hasPlay = Boolean(playground(key));
-    const videos = topicVideos(key);
-    const lessons = topicLessons(key);
-    const hasQuiz = quizzes.some((q) => q.key === key);
-    const shortCount = shorts.filter((s) => s.topic === key).length;
-    const hasContent = Boolean(game) || videos.length > 0 || Boolean(lessons) || hasPlay || hasQuiz || shortCount > 0;
-    const pill = hasPlay
-      ? '<span class="topic-pill">Live editor</span>'
-      : (lessons && !game ? `<span class="topic-pill">${count(lessons.lessons.length, "lesson", "lessons")}</span>`
-        : (!hasContent ? '<span class="topic-pill topic-pill-soon">Coming soon</span>' : ""));
-    const parts = [
-      game ? "Game" : "",
-      videos.length ? count(videos.length, "video", "videos") : "",
-      lessons ? count(lessons.lessons.length, "lesson", "lessons") : "",
-      hasQuiz ? "Quiz" : "",
-      shortCount ? `${shortCount} ${shortCount === 1 ? "Short" : "Shorts"}` : "",
-    ].filter(Boolean);
-    const meta = parts.length ? parts.join(" · ") : "In progress";
-    const group = TOPIC_GROUP[key] ?? "systems";
-    return `
-    <li class="topic-card" data-topic="${key}" data-group="${group}" data-has-play="${hasPlay}" style="--accent:${accent}">
-      <a class="topic-hub" href="${prefix}learn/${key}/">
-        <span class="topic-card-top">
-          <span class="topic-mark"><img src="${topicIcon(key, prefix)}" alt="" width="28" height="28"></span>
-          ${pill}
-          ${game ? `<span class="dq-card-prog" data-dq-card="${game}" hidden></span>` : ""}
-        </span>
-        <b>${esc(TOPICS[key].word)}</b>
-        <span class="topic-tag">${esc(TOPICS[key].tagline)}</span>
-        <span class="topic-foot">
-          <span class="topic-meta">${meta}</span>
-          <span class="topic-go" aria-hidden="true">→</span>
-        </span>
-      </a>
-      ${lessons ? `<a class="topic-resume" ${courseData(lessons)} hidden>
-        <span class="sr">${esc(TOPICS[key].word)} · </span><span data-resume-label></span>
+/** What a topic has on its channel, for the guide's lists. */
+export function topicHas(key: TopicKey): string[] {
+  return onChannel(key, {
+    videos: topicVideos(key).length,
+    lessons: topicLessons(key)?.lessons.length ?? 0,
+    play: Boolean(playground(key)),
+    quiz: allQuizzes().some((q) => q.key === key),
+    shorts: allShorts().filter((s) => s.topic === key).length,
+  });
+}
+
+/** "Carry on with lesson 4": a link static/lesson-check.ts shows and fills in once a topic's written course is under way. */
+const resumeLink = (key: TopicKey): string => {
+  const lessons = topicLessons(key);
+  return lessons ? `
+      <a class="topic-resume" ${courseData(lessons)} hidden>
+        <span class="sr">${esc(TOPICS[key].word)}: </span><span data-resume-label></span>
         <span data-resume-count></span>
-      </a>` : ""}
+      </a>` : "";
+};
+const progressBadge = (key: TopicKey): string => {
+  const game = topicGame(key);
+  return game ? `<span class="dq-card-prog" data-dq-card="${game}" hidden></span>` : "";
+};
+
+/** The home page's channel list: a row per topic, with its number, its logo and what's showing. */
+export function guideRowsHtml(prefix: string): string {
+  return learnTopics().map((key, i) => `
+    <li class="topic-card guide-row${i ? "" : " is-on"}" data-topic="${key}" data-channel="${key}">
+      <a class="topic-hub" href="${prefix}learn/${key}/">
+        <img class="guide-thumb" src="${screenUrl(key, prefix)}" alt="" width="480" height="270" loading="lazy">
+        <span class="guide-num" aria-hidden="true">${channel(key)}</span>
+        <img class="guide-logo" src="${topicIcon(key, prefix)}" alt="" width="24" height="24">
+        <b>${esc(TOPICS[key].word)}</b>
+        <span class="guide-show">${esc(programme(key))}</span>
+        ${progressBadge(key)}
+      </a>${resumeLink(key)}
+    </li>`).join("");
+}
+
+/** The screen beside the list: a panel per topic, one showing at a time (static/guide.ts). */
+export function guidePanelsHtml(prefix: string): string {
+  return learnTopics().map((key, i) => {
+    const game = topicGame(key);
+    const word = esc(TOPICS[key].word);
+    const hub = `${prefix}learn/${key}/`;
+    const video = topicVideos(key)[0];
+    const main = game
+      ? `<a class="btn" href="${prefix}${GAMES[game].play.slice(1)}">Play ${esc(GAMES[game].name)}</a>`
+      : video ? `<a class="btn" href="${hub}#learn-video">Watch the course</a>` : "";
+    const blurb = game ? GAMES[game].home.hook : video ? esc(video.summary) : esc(TOPICS[key].tagline);
+    return `
+    <div class="guide-panel" data-panel="${key}" data-topic="${key}"${i ? " hidden" : ""}>
+      <div class="guide-picture">
+        <img src="${screenUrl(key, prefix)}" alt="" width="960" height="540"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>
+        <span class="guide-osd" aria-hidden="true">${channel(key)} ${word}</span>
+      </div>
+      <div class="guide-info">
+        <h2>${esc(programme(key))}</h2>
+        <p class="guide-parody">Teaches ${esc(TOPICS[key].name)}${game ? `. A parody of ${esc(PARODY_OF[game])}` : ""}.</p>
+        <p>${blurb}</p>
+        <div class="guide-act">${main}<a class="btn btn-ghost" href="${hub}">Everything on ${word}</a></div>
+        <p class="guide-has">${topicHas(key).join(" · ")}</p>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+/** /learn/'s cards: every topic with its picture. */
+export function topicGridHtml(prefix: string): string {
+  return learnTopics().map((key) => {
+    const has = topicHas(key);
+    return `
+    <li class="topic-card" data-topic="${key}" data-group="${TOPIC_GROUP[key] ?? "systems"}" data-has-play="${Boolean(playground(key))}" style="--accent:${topicAccent(key)}">
+      <a class="topic-hub" href="${prefix}learn/${key}/">
+        <span class="topic-art">
+          <img src="${screenUrl(key, prefix)}" alt="" width="480" height="270" loading="lazy">
+          <span class="guide-osd" aria-hidden="true">${channel(key)}</span>
+        </span>
+        <span class="topic-name"><img src="${topicIcon(key, prefix)}" alt="" width="24" height="24"><b>${esc(TOPICS[key].word)}</b>${progressBadge(key)}</span>
+        <span class="topic-tag">${esc(TOPICS[key].tagline)}</span>
+        <span class="topic-meta">${has.length ? has.join(" · ") : "Coming soon"}</span>
+      </a>${resumeLink(key)}
     </li>`;
   }).join("");
 }
@@ -151,9 +190,8 @@ export function buildLearnIndex(_posts: Post[], prefix: string): string {
   }
   const body = `
 <section class="section page-head">
-  <p class="kicker">Topics</p>
   <h1>What do you want to learn?</h1>
-  <p class="lede">Pick a subject to start with a free pixel-art game, step-by-step written lessons, a 3-minute quiz, one-minute lessons — and for ${playCount} topics, a live code playground right in your browser.</p>
+  <p class="lede">Pick a subject to start with a free pixel-art game, step-by-step written lessons, a 3-minute quiz, and one-minute lessons. ${playCount} topics also have a live code editor, right in your browser.</p>
   <div class="topic-filter-wrap">
     ${topicFilterHtml("learn-topic-filter")}
     <ul class="topic-grid">${topicGridHtml(prefix)}
@@ -165,9 +203,8 @@ export function buildLearnIndex(_posts: Post[], prefix: string): string {
 <section class="section" aria-labelledby="learn-club-h">
   <div class="club-end">
     <div>
-      <p class="kicker">Dunder Club</p>
-      <h2 id="learn-club-h">Know when a new topic or game drops</h2>
-      <p class="lede">Occasional updates from the blog when something new is ready to play. Free, and one click to leave.</p>
+      <h2 id="learn-club-h">Hear when there’s a new game</h2>
+      <p class="lede">The Dunder Club is an occasional email, sent when something new is ready to play. Free, and one click to leave.</p>
     </div>
     <div class="club-end-join">${clubJoinHtml(`${prefix}club/`, "learn")}</div>
   </div>
@@ -188,6 +225,8 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
   const word = TOPICS[key].word;
 
   const leadVideo = all.videos[0] ?? null;
+  // The first way in gets the channel's screen; the rest are listed beside it.
+  const picture = `<span class="learn-picture"><img src="${screenUrl(key, prefix)}" alt="" width="960" height="540" fetchpriority="high"><span class="guide-osd" aria-hidden="true">${channel(key)} ${esc(word)}</span></span>`;
   const pathItems = [
     lead ? `<li class="learn-path learn-path-main">
       <span class="learn-path-kick">Start from scratch</span>
@@ -256,9 +295,7 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
       </div>
     </li>`);
   }
-  const paths = pathItems.join("");
-  const pathCols = pathItems.length === 1 ? " learn-paths-1"
-    : (pathItems.length === 2 || pathItems.length === 4 ? " learn-paths-2" : " learn-paths-3");
+  const paths = pathItems.join("").replace(/(<li class="learn-path learn-path-main">)/, (li) => li + picture);
 
   const jumpLinks = [
     all.play ? { href: "#try", label: "Playground" } : null,
@@ -315,23 +352,22 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
     </li>`;
   };
   const shorts = all.shorts.map((s) => shortCard(s, prefix)).join("");
-  const section = (id: string, kicker: string, heading: string, inner: string) => `
+  const section = (id: string, heading: string, inner: string) => `
 <section class="section" id="learn-${id}" aria-labelledby="learn-${id}-h">
-  <p class="kicker">${kicker}</p>
   <h2 id="learn-${id}-h">${heading}</h2>${inner}
 </section>`;
   const otherTopics = learnTopics().filter((other) => other !== key).map((other) => {
     return `<li><a href="${prefix}learn/${other}/" data-topic="${other}" style="--accent:${topicAccent(other)}">${esc(TOPICS[other].word)}</a></li>`;
   }).join("");
   const videoSection = all.videos.length
-    ? section("video", isMultiVideo ? "Video course" : "Video lesson", isMultiVideo ? `${word} video course (${all.videos.length} episodes)` : `Watch the ${word} walkthrough`, `
+    ? section("video", isMultiVideo ? `${word} video course (${all.videos.length} episodes)` : `Watch the ${word} walkthrough`, `
   <div class="video-lessons${isMultiVideo ? " video-lessons-multi" : ""}">${all.videos.map(videoCard).join("")}
   </div>`)
     : "";
   const gameGuides = key === "python" ? `
   <div class="cta"><a class="btn btn-small" href="${prefix}lessons/">Read the six Dunder Quest stages</a><a class="btn btn-small btn-ghost" href="${prefix}guide/">How to play Dunder Quest</a></div>` : "";
   const writtenLessons = all.lessons
-    ? section("lessons", "Written lessons", `${count(all.lessons.lessons.length, `${word} lesson`, `${word} lessons`)}, beginner to advanced`, topicLessonsListHtml(key, all.lessons, accent, prefix) + gameGuides)
+    ? section("lessons", `${count(all.lessons.lessons.length, `${word} lesson`, `${word} lessons`)}, beginner to advanced`, topicLessonsListHtml(key, all.lessons, accent, prefix) + gameGuides)
     : "";
   const ldDesc = all.games.length
     ? `Learn ${TOPICS[key].name} with ${all.games.map((g) => GAMES[g].name).join(" and ")}, free in your browser.`
@@ -364,18 +400,18 @@ export function buildLearnTopic(key: TopicKey, posts: Post[], prefix: string): s
   ].map((raw) => `<script type="application/ld+json">${raw.replace(/</g, "\\u003c")}</script>`).join("\n");
   const body = `
 <section class="section page-head learn" data-topic="${key}" style="--accent:${accent}">
-  <p class="kicker"><a href="${prefix}learn/">← All topics</a>${key === "sql" ? ` / <a href="${prefix}learn/databases/">Databases</a>` : ""}</p>
-  <h1 class="learn-head"><span class="learn-mark"><img src="${topicIcon(key, prefix)}" alt="" width="38" height="38"></span>Learn ${esc(TOPICS[key].name)}</h1>
-  <p class="lede">${esc(TOPICS[key].tagline)} — free in your browser, no sign-up.</p>
-  <ul class="learn-paths${pathCols}">${paths}</ul>
+  <p class="learn-back"><a href="${prefix}learn/">All topics</a>${key === "sql" ? ` / <a href="${prefix}learn/databases/">Databases</a>` : ""}</p>
+  <h1 class="learn-head"><img src="${topicIcon(key, prefix)}" alt="" width="48" height="48">Learn ${esc(TOPICS[key].name)}</h1>
+  <p class="lede">${esc(TOPICS[key].tagline)}. Free in your browser, no sign-up.</p>
+  <ul class="learn-paths" style="--rows:${Math.max(1, pathItems.length - 1)}">${paths}</ul>
   ${jumpNav}
 </section>
 ${all.play ? playgroundSection(all.play, prefix) : ""}
-${all.games.length ? section("games", all.games.length === 1 ? "The game" : "The games", "What you'll build and learn", `
+${all.games.length ? section("games", all.games.length === 1 ? "What the game teaches" : "What the games teach", `
   <ul class="learn-games">${all.games.map(gameCard).join("")}
   </ul>`) : ""}
 ${videoSection}
-${shorts ? section("shorts", "Shorts", "One-minute lessons", `
+${shorts ? section("shorts", "One-minute lessons", `
   <p class="lede">Ordered from fundamentals to deep cuts. Pick a skill level or jump straight into any lesson.</p>
   <div class="shorts-filter-wrap">
     ${shortLevelFilter(all.shorts)}
@@ -384,20 +420,18 @@ ${shorts ? section("shorts", "Shorts", "One-minute lessons", `
   </div>
   <div class="cta"><a class="btn btn-small btn-ghost" href="${prefix}shorts/${key}/">All ${all.shorts.length} ${esc(word)} Shorts with code →</a></div>`) : ""}
 ${writtenLessons}
-${all.posts.length ? section("posts", "From the blog", "Behind the scenes", `
+${all.posts.length ? section("posts", "From the blog", `
   <ul class="posts">${all.posts.map((post) => postCard(post, prefix, "h3")).join("")}
   </ul>`) : ""}
 <section class="section" aria-labelledby="learn-more-h">
-  <p class="kicker">Keep exploring</p>
   <h2 id="learn-more-h">Pick another topic</h2>
   <ul class="chips">${otherTopics}</ul>
 </section>
 <section class="section" aria-labelledby="learn-topic-club-h">
   <div class="club-end">
     <div>
-      <p class="kicker">Dunder Club</p>
-      <h2 id="learn-topic-club-h">Know when a new topic or game drops</h2>
-      <p class="lede">Occasional updates from the blog when something new is ready to play. Free, and one click to leave.</p>
+      <h2 id="learn-topic-club-h">Hear when there’s a new game</h2>
+      <p class="lede">The Dunder Club is an occasional email, sent when something new is ready to play. Free, and one click to leave.</p>
     </div>
     <div class="club-end-join">${clubJoinHtml(`${prefix}club/`, `learn-${key}`)}</div>
   </div>
