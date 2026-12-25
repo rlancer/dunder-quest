@@ -71,6 +71,54 @@
   "head": false,
   "pov": false
  },
+ "clive_cheese": {
+  "w": 76,
+  "h": 188,
+  "left": -20,
+  "bodies": 1,
+  "head": false,
+  "pov": false
+ },
+ "clive_sniff": {
+  "w": 79,
+  "h": 187,
+  "left": -26,
+  "bodies": 1,
+  "head": false,
+  "pov": false
+ },
+ "clive_label": {
+  "w": 64,
+  "h": 188,
+  "left": -22,
+  "bodies": 1,
+  "head": false,
+  "pov": false
+ },
+ "jazz_haul": {
+  "w": 67,
+  "h": 166,
+  "left": -34,
+  "bodies": 1,
+  "head": false,
+  "pov": false
+ },
+ "jazz_tub": {
+  "w": 65,
+  "h": 161,
+  "left": -32,
+  "bodies": 1,
+  "head": false,
+  "pov": false
+ },
+ "jazz_innocent": {
+  "w": 80,
+  "h": 164,
+  "left": -41,
+  "bodies": 1,
+  "head": false,
+  "pov": false
+ },
  "clive_weary": {
   "w": 127,
   "h": 226,

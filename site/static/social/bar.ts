@@ -16,7 +16,7 @@ export const PLAYGROUND_TOPICS: ReadonlySet<TopicKey> = new Set([
 
 /** Topics with a video course on /learn/<topic>/ (content/videos/): marked in the menu, and listed first everywhere. */
 export const COURSE_TOPICS: ReadonlySet<TopicKey> = new Set([
-  "python", "rust", "databases", "hosting", "auth", "ai", "mcp",
+  "python", "javascript", "rust", "databases", "hosting", "auth", "ai", "mcp",
 ]);
 
 const esc = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
