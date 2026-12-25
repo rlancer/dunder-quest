@@ -1,29 +1,23 @@
 // The site root, /: "What do you want to learn?", as a speed-dating night. Every
-// topic has a profile card (dates.ts); turn it down, or match and get its game or
-// its course. Below that: the lonely hearts column, which is every topic with a
-// link to its page; something to do for however long you've got; every game in
-// play; what the site is checked against; the Dunder Club; and the cameos.
+// topic has a profile card (dates.ts); swipe it away, or match and watch its first
+// video. Below that: every video course; the newest Shorts; the lonely hearts
+// column, which is every topic with a link to its page; what else there is to do;
+// what the site is checked against; the Dunder Club; and the cameos.
+// The games aren't linked from here (docs/decisions/site-design.md).
 
-import { gameIcon, gamePage } from "../static/social/bar.ts";
+import { gameIcon } from "../static/social/bar.ts";
 import { clubJoinHtml } from "../static/social/club_button.ts";
-import { GAMES, RELEASED, type GameKey, isNew } from "../static/social/games.ts";
+import { GAMES, RELEASED, type GameKey } from "../static/social/games.ts";
 import { allTopicLessons } from "../../content/lessons/lessons.ts";
 import { playground } from "../../content/try/try.ts";
-import { allTopicVideos } from "../../content/videos/videos.ts";
 import { TOPICS } from "../../content/topics.ts";
 import { type Post } from "../../deploy/src/post.ts";
-import { CURB, FLATMATES, LIEUTENANT, PRINCE, QUEST, QUEST_PAGE, SITE_PAGE, SITE_URL, esc, page, resumePanel, topic } from "../lib.ts";
+import { CURB, FLATMATES, LIEUTENANT, PRINCE, QUEST, QUEST_PAGE, SITE_PAGE, SITE_URL, esc, page } from "../lib.ts";
 import { dateCardsHtml, heartsHtml, learnTopics } from "./learn.ts";
 import { FIRST_DATE } from "./dates.ts";
 import { allQuizzes } from "./quiz.ts";
-import { IN_PLAY, PARODY_OF } from "./screens.ts";
-import { allShorts } from "./shorts.ts";
-
-/** "Rust in Curb Your Oxidation, Python in Dunder Quest ... and CSS in Grid Designs", for the descriptions search engines show. */
-export function topicsInGames(order: GameKey[]): string {
-  const all = order.map((key) => `${topic(key)} in ${GAMES[key].name}`);
-  return `${all.slice(0, -1).join(", ")} and ${all[all.length - 1]}`;
-}
+import { allShorts, newestPerTopic } from "./shorts.ts";
+import { courseShelf, courseTopics, shortsStrip } from "./watch.ts";
 
 /** What a game's game.json holds for the site's home/cameo setup. */
 export type HomeGame = { hook: string; more: string; alt: string; trailer: string; thumbAlt: string; cameo: Cameo };
@@ -96,30 +90,19 @@ export function buildSplash(_posts: Post[], prefix = ""): string {
   const playgrounds = topics.filter((key) => Boolean(playground(key)));
   const quizzes = allQuizzes();
   const shorts = allShorts();
+  const courses = courseTopics();
   const banks = [...allTopicLessons().values()];
   const writtenLessons = banks.reduce((n, bank) => n + bank.lessons.length, 0);
-  const publishedVideos = allTopicVideos().filter((v) => v.youtube.video && v.youtube.published).length;
-
-  // Newest first. As many of the newest as it takes are double width, so the
-  // wall's rows of four (and of two, on a phone) always come out full.
-  const wide = (4 - (RELEASED.length % 4)) % 4;
-  const wall = [...RELEASED].reverse().map((key, i) => {
-    const def = GAMES[key];
-    return `
-    <li class="wall-game${i < wide ? " wall-wide" : ""}" data-topic="${def.topic}">
-      <a class="wall-art" href="${prefix}${def.play.slice(1)}" tabindex="-1" aria-hidden="true"><img src="${prefix}static/img/${IN_PLAY[key]}" alt="" width="960" height="540" loading="lazy"></a>
-      <h3><a href="${gamePage(key, prefix)}">${esc(def.name)}</a>${isNew(key) ? ' <span class="wall-new">New</span>' : ""}</h3>
-      <p>${esc(def.lang)}, by way of ${esc(PARODY_OF[key])}.</p>
-      <a class="wall-play" href="${prefix}${def.play.slice(1)}">Play<span class="sr"> ${esc(def.name)}</span></a>
-    </li>`;
-  }).join("");
+  const allFilmed = banks.every((bank) => bank.lessons.every((lesson) => lesson.video));
+  const names = topics.map((key) => TOPICS[key].word);
+  const nameList = `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 
   const ld = `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Dunder Quest",
     url: SITE_URL,
-    description: `Free pixel-art games, playgrounds, quizzes and one-minute lessons that teach real programming: ${topicsInGames(RELEASED)}.`,
+    description: `Free videos, lessons, quizzes and live playgrounds that teach real programming: ${nameList}.`,
     potentialAction: {
       "@type": "SearchAction",
       target: `${SITE_URL}search/?q={search_term_string}`,
@@ -129,15 +112,30 @@ export function buildSplash(_posts: Post[], prefix = ""): string {
 
   const body = `
 <div class="band band-pink">
-<section class="date" id="games" aria-labelledby="home-h" data-dates>
+<section class="date" aria-labelledby="home-h" data-dates>
   <div class="date-copy">
     <h1 id="home-h">What do you want to learn?</h1>
     <p class="date-intro">${words(topics.length)} technologies are single and in your area. You have three minutes with each. Try not to mention the ex you learned at school.</p>
     <p class="date-says" role="status" data-date-says>First up is ${esc(TOPICS[FIRST_DATE].word)}. Be nice. They’ve had their hair done.</p>
-    ${resumePanel("any", "btn btn-small")}
+    <p class="date-how">Swipe left if they’re not your type. Swipe right and they’ll show you a video.</p>
   </div>
   <div class="date-table">${dateCardsHtml(prefix)}
   </div>
+</section>
+</div>
+
+<section class="section" aria-labelledby="courses-h">
+  <div class="shelf-head"><h2 id="courses-h">${words(courses.length)} of them have made a film about it</h2><a href="${prefix}videos/">All the videos →</a></div>
+  <p class="lede">Free video courses, a few minutes an episode. Press one and it plays right here.</p>
+  <ul class="courses">${courseShelf(prefix)}
+  </ul>
+</section>
+
+<div class="band band-yellow">
+<section class="section" aria-labelledby="coffee-h">
+  <div class="shelf-head"><h2 id="coffee-h">Just a coffee?</h2><a href="${prefix}shorts/">All ${shorts.length} Shorts →</a></div>
+  <p class="lede">These are a minute each. You can fake a phone call if it goes badly.</p>
+  ${shortsStrip(newestPerTopic(shorts, 6), prefix)}
 </section>
 </div>
 
@@ -157,25 +155,16 @@ export function buildSplash(_posts: Post[], prefix = ""): string {
   </ul>
 </section>
 
-<div class="band band-yellow">
+<div class="band band-pink">
 <section class="section" aria-labelledby="slots-h">
-  <h2 id="slots-h">Not ready to commit?</h2>
+  <h2 id="slots-h">Ready for the next step?</h2>
   <ul class="slots">
-    <li><h3><a href="${prefix}shorts/">Just a coffee</a></h3><p>Watch a Short. It’s a minute or so, and there are ${shorts.length} of them. You can fake a phone call if it goes badly.</p></li>
     <li><h3><a href="${prefix}quiz/">An awkward first date</a></h3><p>Take a quiz. It asks you ten questions about itself, then explains why you’re wrong. ${words(quizzes.length)} topics do this.</p></li>
     <li><h3><a href="${prefix}daily/">Seeing each other every day</a></h3><p>Review some AI code. Three questions on whether it really works. It says it does. It always says it does.</p></li>
-    <li><h3><a href="${prefix}learn/">Moving in together</a></h3><p>Take a course. ${writtenLessons} written lessons, ${publishedVideos} video episodes, and an editor to try the code in for ${playgrounds.length} topics. You’ll need a bigger shelf.</p></li>
+    <li><h3><a href="${prefix}learn/">Moving in together</a></h3><p>Read the lot. ${writtenLessons} written lessons, ${allFilmed ? "each with a video beside it" : "most with a video beside them"}, and an editor to try the code in for ${playgrounds.length} topics. You’ll need a bigger shelf.</p></li>
   </ul>
 </section>
 </div>
-
-<section class="section" aria-labelledby="wall-h">
-  <h2 id="wall-h">${words(RELEASED.length)} of them have planned the whole evening</h2>
-  <p class="lede">Each one is a free game in your browser where the code is the controls, and a parody of something you may have watched or played. Finish it and there’s a certificate with your name on it, which is more than you get from most dates.</p>
-  <ul class="wall-games">${wall}
-  </ul>
-  <p class="fine">Parodies, made with affection. None of them is affiliated with or endorsed by the makers of what it sends up.</p>
-</section>
 
 ${cast.top ? `<div class="stage">${cast.top}</div>` : ""}
 
@@ -190,7 +179,7 @@ ${cast.top ? `<div class="stage">${cast.top}</div>` : ""}
 <section class="section club-number" aria-labelledby="club-end-h">
   <div>
     <h2 id="club-end-h">Give us your number</h2>
-    <p class="lede">Your email, really. The Dunder Club writes when there’s something new to play, with the same news as <a href="${prefix}blog/">the blog</a>. One click to leave, and we promise not to text at 2 a.m.</p>
+    <p class="lede">Your email, really. The Dunder Club writes when there’s something new to watch or try, with the same news as <a href="${prefix}blog/">the blog</a>. One click to leave, and we promise not to text at 2 a.m.</p>
     <p class="fine">Not an actual dating site. Please don’t bring flowers.</p>
   </div>
   <div class="club-end-join">${clubJoinHtml(`${prefix}club/`, "home-end")}</div>
@@ -202,9 +191,9 @@ ${cast.parade ? `<div class="stage stage-foot">${cast.parade}</div>` : ""}
   // belong to Dunder Quest's page.
   const old = `<script>if (/^#(download|trailer)$/.test(location.hash)) location.replace("${prefix}${QUEST_PAGE}" + location.hash);</script>`;
   return page("", body, prefix, {
-    description: `What do you want to learn? Free pixel-art games, live playgrounds, quizzes and one-minute lessons teaching ${topicsInGames(RELEASED)}.`,
+    description: `What do you want to learn? Free video courses, one-minute lessons, quizzes and live playgrounds on ${nameList}.`,
     path: "", ...SITE_PAGE, fullTitle: "Dunder Quest · Learn Python, JavaScript, SQL, Git, Rust, CSS & more",
     head: ld,
-    scripts: `${old}\n<script src="${prefix}static/dates.js" defer></script>\n<script src="${prefix}static/cameo.js" defer></script>\n<script src="${prefix}static/lesson-check.js" defer></script>`, social: true,
+    scripts: `${old}\n<script src="${prefix}static/dates.js" defer></script>\n<script src="${prefix}static/trailer.js" defer></script>\n<script src="${prefix}static/cameo.js" defer></script>\n<script src="${prefix}static/lesson-check.js" defer></script>`, social: true,
   });
 }

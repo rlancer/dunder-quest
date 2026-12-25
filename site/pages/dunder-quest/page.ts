@@ -251,7 +251,7 @@ ${shortsSection("dunder-quest", prefix, "section", "The squire and Tom the Encha
   <p class="lede">Try Python live in your browser, take the ten-question Python quiz, or watch the one-minute lessons on <a href="${prefix}learn/python/">Learn Python</a>. Dunder Quest is also the first of ten free games teaching Python, JavaScript, Rust, Git, SQL, regular expressions, the Unix shell, HTTP, Docker and CSS.</p>
   <div class="cta">
     <a class="btn" href="${prefix}learn/python/">Learn Python hub &amp; playground</a>
-    <a class="btn btn-ghost" href="${prefix}">All games →</a>
+    <a class="btn btn-ghost" href="${prefix}learn/">All topics →</a>
   </div>
 </section>
 ${downloadsSection(prefix)}

@@ -8,6 +8,10 @@ type Entry = {
   meta: string;
   accent: string;
   terms: string;
+  img?: string;
+  long?: string;
+  pop?: { v: string }[];
+  tall?: 1;
 };
 
 type Indexed = Entry & { tLow: string; sLow: string; mLow: string; all: string };
@@ -50,10 +54,9 @@ if (form && input && filterForm && statusEl && listEl) {
       else if (item.mLow.includes(w)) pts += 12;
       else if (item.sLow.includes(w)) pts += 8;
     }
-    if (item.kind === "topic") pts += 10;
-    else if (item.kind === "game") pts += 8;
-    else if (item.kind === "video") pts += 6;
-    else if (item.kind === "short") pts += 5;
+    if (item.kind === "video") pts += 14;
+    else if (item.kind === "topic") pts += 10;
+    else if (item.kind === "short") pts += 8;
     return pts;
   }
 
@@ -84,11 +87,14 @@ if (form && input && filterForm && statusEl && listEl) {
       : `Showing ${shown.length} of ${hits.length} items. Type above to search everything.`;
 
     listEl!.innerHTML = shown.map(({ item }) => `
-      <li class="search-item" style="--accent:${esc(item.accent)}">
-        <a href="${esc(item.url)}">
-          <span class="search-meta">${esc(item.meta)}</span>
-          <b>${esc(item.title)}</b>
-          <span class="search-sub">${esc(item.sub)}</span>
+      <li class="search-item${item.pop ? " search-vid" : ""}" style="--accent:${esc(item.accent)}">
+        <a href="${esc(item.url)}"${item.pop ? ` data-yt="${item.pop[0].v}" data-yt-pop="${esc(JSON.stringify(item.pop))}"` : ""}>${item.pop ? `
+          <span class="vid-art${item.tall ? " vid-tall" : ""}"><img src="${item.img}" alt="" loading="lazy"><span class="vid-mark" aria-hidden="true"><i>${item.long}</i></span></span>` : ""}
+          <span class="search-copy">
+            <span class="search-meta">${esc(item.meta)}</span>
+            <b>${item.pop ? '<span class="sr">Watch: </span>' : ""}${esc(item.title)}</b>
+            <span class="search-sub">${esc(item.sub)}</span>
+          </span>
         </a>
       </li>`).join("");
 

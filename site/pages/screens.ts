@@ -1,14 +1,12 @@
-// Each topic's painting, and what its game is a parody of (home.ts, learn.ts). The
+// Each topic's painting, for its card on /learn/ (learn.ts). The
 // paintings are the games' and the video courses' own backgrounds, copied to
 // static/img/screens/ by site/build.ts (auth's and MCP's are there already, at a
 // size for the web: the originals are theirs in content/videos/). A new
-// topic without a painting, or a game without its capture and parody, fails the build.
+// topic without a painting fails the build.
 
 import { existsSync } from "node:fs";
 import { extname, join } from "node:path";
 import { TOPICS, type TopicKey } from "../../content/topics.ts";
-import { GAMES, RELEASED, type GameKey } from "../static/social/games.ts";
-import { topicVideos } from "../../content/videos/videos.ts";
 import { ROOT } from "../lib.ts";
 
 /** Each topic's painting, from the repo's root: a background with no text or menu in it, 16:9. */
@@ -30,63 +28,9 @@ export const SCREENS = {
   mcp: "site/static/img/screens/mcp.jpg",
 } satisfies Record<TopicKey, string>;
 
-/** What each game is a parody of (docs/decisions/parodies.md: name it). */
-export const PARODY_OF = {
-  "dunder-quest": "Monty Python and the Holy Grail",
-  flatmates: "Peep Show",
-  curb: "Curb Your Enthusiasm",
-  prince: "Prince of Persia",
-  lieutenant: "Columbo",
-  greedy: "the spaghetti western",
-  shell: "The Bear",
-  nothing: "Seinfeld",
-  who: "Doctor Who",
-  grid: "Grand Designs",
-} satisfies Record<GameKey, string>;
-
-/** What playing each game looks like: a capture with its code on screen, under static/img/. */
-export const IN_PLAY = {
-  "dunder-quest": "shots/tour_amber_slice.png",
-  flatmates: "flatmates/stage3_editor.png",
-  curb: "curb/03_run.png",
-  prince: "prince/commit.png",
-  lieutenant: "lieutenant/query.png",
-  greedy: "greedy/street.png",
-  shell: "shell/pass.png",
-  nothing: "nothing/order.png",
-  who: "who/fleet.png",
-  grid: "grid/glassbox.png",
-} satisfies Record<GameKey, string>;
-
 for (const key of Object.keys(TOPICS) as TopicKey[]) {
   if (!SCREENS[key] || !existsSync(join(ROOT, SCREENS[key]))) throw new Error(`site/pages/screens.ts: no painting for "${key}"`);
-}
-for (const game of RELEASED) {
-  if (!IN_PLAY[game] || !PARODY_OF[game]) throw new Error(`site/pages/screens.ts: "${game}" needs its IN_PLAY and PARODY_OF`);
 }
 
 /** Where a topic's painting is served, under the site root at `prefix`. */
 export const screenUrl = (key: TopicKey, prefix: string): string => `${prefix}static/img/screens/${key}${extname(SCREENS[key])}`;
-
-/** The game that teaches a topic, if there is one yet. */
-export const topicGame = (key: TopicKey): GameKey | undefined => RELEASED.find((game) => GAMES[game].topic === key);
-
-/** What a topic has made: its game, or its video course. */
-export const programme = (key: TopicKey): string => {
-  const game = topicGame(key);
-  return game ? GAMES[game].name : topicVideos(key)[0]?.series ?? "Coming soon";
-};
-
-/** Everything a topic has, for its card: "Game, 6 stages", "13 lessons". */
-export function whatsOn(key: TopicKey, has: { videos: number; lessons: number; play: boolean; quiz: boolean; shorts: number }): string[] {
-  const game = topicGame(key);
-  const n = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
-  return [
-    game ? `Game, ${GAMES[game].levels.length} ${GAMES[game].unit[1]}` : "",
-    has.videos ? n(has.videos, "video", "videos") : "",
-    has.lessons ? n(has.lessons, "lesson", "lessons") : "",
-    has.play ? "Live editor" : "",
-    has.quiz ? "Quiz" : "",
-    has.shorts ? n(has.shorts, "Short", "Shorts") : "",
-  ].filter(Boolean);
-}

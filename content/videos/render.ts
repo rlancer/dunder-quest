@@ -149,6 +149,8 @@ if (args.includes("--thumb")) {
     // Palette quantization fallback only if needed to stay under YouTube's 2 MB PNG limit.
     run("ffmpeg", ["-y", "-loglevel", "error", "-i", rawPng, "-vf", "split[s0][s1];[s0]palettegen=max_colors=256[p];[s1][p]paletteuse=dither=floyd_steinberg", dest]);
   }
+  // The small copy the site's pages show; the PNG is for YouTube and search engines.
+  run("ffmpeg", ["-y", "-loglevel", "error", "-i", rawPng, "-vf", "scale=960:540:flags=lanczos", "-c:v", "libwebp", "-quality", "80", dest.replace(/\.png$/, ".webp")]);
   console.log(`wrote thumbnail ${relative(REPO, dest)} (${(statSync(dest).size / 1024).toFixed(0)} KB)`);
   process.exit(0);
 }

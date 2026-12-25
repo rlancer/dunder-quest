@@ -146,12 +146,10 @@ test("topic-native Shorts without a Godot game load and render cleanly once live
 
   const indexHtml = buildShorts(withMcp, "../");
   expect(indexHtml).toContain("Model Context Protocol");
-  expect(indexHtml).toContain("The Switchboard");
   expect(indexHtml).toContain("mcp-stdio-console-log");
 
   const topicHtml = buildShortsTopic("mcp", withMcp, "../../");
   expect(topicHtml).toContain("Why console.log() breaks your MCP server");
-  expect(topicHtml).toContain("The Switchboard");
   expect(topicHtml).toContain('href="../../learn/mcp/"');
   expect(topicHtml).not.toContain("undefined");
 });

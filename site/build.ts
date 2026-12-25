@@ -5,12 +5,13 @@
  * module in site/pages/, and what they all share (the page frame, escaping,
  * the social layer's tags) is in site/lib.ts.
  *
- *   pages/home.ts            the site root: speed dating, every game
+ *   pages/home.ts            the site root: speed dating, the videos, every topic
  *   pages/<game>/page.ts     each game's page at /<game>/, its play page's tags,
  *                            its trailer's facts and upload copy; beside it its
  *                            style.css (static/<game>.css) and its playthings,
  *                            fun.ts (static/fun/<game>.js). Dunder Quest's is
  *                            /dunder-quest/, with its lessons and guide.
+ *   pages/watch.ts           /videos/, and how every page shows a video
  *   pages/blog.ts, quiz.ts, shorts.ts, learn.ts, social.ts, legal.ts, not-found.ts
  *   pages/try.ts             the playground on a topic's page (content/try/), run by
  *                            static/try.ts and its workers in static/worker/
@@ -43,6 +44,7 @@ import { buildPrivacy, buildTerms } from "./pages/legal.ts";
 import { allTopicLessons } from "../content/lessons/lessons.ts";
 import { allShorts, buildShorts, buildShortsTopic, initLiveShorts, shortTopics } from "./pages/shorts.ts";
 import { buildLearnIndex, buildLearnTopic, learnTopics, topicAccent } from "./pages/learn.ts";
+import { buildVideos } from "./pages/watch.ts";
 import { buildTopicLesson } from "./pages/lessons.ts";
 import { allQuizzes, buildQuiz, buildQuizIndex, buildQuizScore, quizIndexPng, quizPng, quizSlug } from "./pages/quiz.ts";
 import { buildBrand, buildBrandArt, buildBrandIdentity, buildBrandLaunch } from "./pages/brand/kit.ts";
@@ -204,9 +206,10 @@ async function main(): Promise<void> {
   write(join(out, "me", "index.html"), buildMe("../"));
   write(join(out, "privacy", "index.html"), buildPrivacy("../"));
   write(join(out, "terms", "index.html"), buildTerms("../"));
-  // Each Short's poster on /shorts/ and its topic's page is the game art its first frame is drawn on.
+  // Each Short's picture is a frame of it (render.ts --cover), or until it has one, the art its first frame is drawn on.
   mkdirSync(join(statics, "img", "shorts"), { recursive: true });
-  for (const short of allShorts()) copyFileSync(join(ROOT, short.background), join(statics, "img", "shorts", `${short.name}.png`));
+  for (const short of allShorts()) copyFileSync(join(ROOT, short.cover ?? short.background), join(statics, "img", "shorts", `${short.name}.${short.cover ? "webp" : "png"}`));
+  write(join(out, "videos", "index.html"), buildVideos("../"));
   write(join(out, "shorts", "index.html"), buildShorts(allShorts(), "../"));
   for (const key of shortTopics(allShorts())) write(join(out, "shorts", key, "index.html"), buildShortsTopic(key, allShorts(), "../../"));
   write(join(out, "learn", "index.html"), buildLearnIndex(posts, "../"));
@@ -235,7 +238,7 @@ async function main(): Promise<void> {
   write(join(out, "feedback", "index.html"), buildFeedback("../"));
   write(join(out, "about", "index.html"), buildAbout("../"));
   write(join(out, "teachers", "index.html"), buildTeachers("../"));
-  const searchEntries = buildSearchIndex(posts, bank);
+  const searchEntries = buildSearchIndex(posts);
   write(join(statics, "search-index.json"), JSON.stringify(searchEntries));
   write(join(out, "search", "index.html"), buildSearch(searchEntries.length, "../"));
   write(join(out, "club", "index.html"), buildClub("../"));
@@ -249,6 +252,7 @@ async function main(): Promise<void> {
   const sitemapPaths = [
     "",
     "learn/",
+    "videos/",
     ...learnTopics().map((key) => `learn/${key}/`),
     ...[...topicLessonBanks.entries()].flatMap(([key, lessonBank]) =>
       lessonBank.lessons.map((lesson) => `learn/${key}/${lesson.slug}/`),

@@ -236,7 +236,7 @@ ${headTags(title, AN_DESC, "nothing/", "nothing.png", AN_ALT)}
 <a class="skip" href="#main">Skip to content</a>
 <header class="an-bar">
   <a class="an-brand" href="./">A Game About Nothing</a>
-  <nav aria-label="${AN_NAME}"><a href="#how">How it plays</a><a href="#episodes">The episodes</a><a href="#real">Real HTTP</a><a href="${prefix}">All games</a></nav>
+  <nav aria-label="${AN_NAME}"><a href="#how">How it plays</a><a href="#episodes">The episodes</a><a href="#real">Real HTTP</a><a href="${prefix}learn/">All topics</a></nav>
   <a class="an-btn an-btn-small" href="play/">Play</a>
 </header>
 <main id="main">

@@ -6,6 +6,7 @@
 import { LEVEL_LABELS } from "../../content/shorts/levels.ts";
 import { type LessonCard, type LessonCheck, type TopicLesson, type TopicLessonBank } from "../../content/lessons/lessons.ts";
 import { topicVideos } from "../../content/videos/videos.ts";
+import { thumb } from "./watch.ts";
 import { TOPICS, type TopicKey, topicTitle } from "../../content/topics.ts";
 import { SITE_PAGE, SITE_URL, esc, page, trailerPlayer } from "../lib.ts";
 import { topicIcon } from "../static/social/bar.ts";
@@ -47,7 +48,7 @@ export function topicLessonsListHtml(key: TopicKey, bank: TopicLessonBank, accen
         <span class="li-stage">Lesson ${i + 1} · <span class="short-level short-level-${lesson.level}">${esc(LEVEL_LABELS[lesson.level])}</span><span class="li-done" hidden></span></span>
         <span class="li-topic">${esc(lesson.title)}</span>
         <span class="li-scrolls">${esc(lesson.summary)}</span>
-        <span class="li-meta">${count(lesson.cards.length, "concept", "concepts")} · ${count(lesson.checks.length, "quick check", "quick checks")}${lesson.video && published.has(lesson.video.slug) ? " · Video" : ""}</span>
+        <span class="li-meta">${count(lesson.cards.length, "concept", "concepts")} · ${count(lesson.checks.length, "quick check", "quick checks")}${lesson.video && published.has(lesson.video.slug) ? ' <i class="has-vid">Video</i>' : ""}</span>
       </a>
     </li>`).join("");
   return `
@@ -139,7 +140,7 @@ export function buildTopicLesson(
   <section class="section lesson-video" id="watch" aria-labelledby="watch-h">
     <p class="kicker">Watch this lesson · ${esc(companion.series)}</p>
     <h2 id="watch-h">${esc(lesson.video?.label ?? companion.title)}</h2>
-    ${trailerPlayer(companion.youtube.video, `${prefix}static/img/${companion.thumbnail}`, companion.thumbnailAlt, companion.title, cueSec)}
+    ${trailerPlayer(companion.youtube.video, thumb(companion, prefix), companion.thumbnailAlt, companion.title, cueSec)}
     ${companion.slug === "python-before-rust" ? `<p><a href="https://github.com/rlancer/dunder-quest/tree/main/content/videos/python/python-before-rust">Run the Python and Rust benchmark on your machine ↗</a></p>` : ""}
     <p class="fine lesson-video-meta">${cueSec > 0 ? `Cued to <code>${esc(lesson.video!.start!)}</code> in ` : ""}${esc(companion.title)} (${esc(companion.duration)}) · <a href="https://www.youtube.com/watch?v=${companion.youtube.video}" target="_blank" rel="noopener">Watch full video on YouTube ↗</a></p>
   </section>` : "";
@@ -172,13 +173,12 @@ export function buildTopicLesson(
 <article class="lesson topic-lesson" data-topic="${esc(key)}" style="--tint:${accent};--accent:${accent}">
   <header class="lesson-head">
     <p class="kicker"><a href="${prefix}learn/${key}/">← Learn ${esc(TOPICS[key].name)}</a> · <span class="lesson-pos">Lesson ${index + 1} of ${bank.lessons.length}</span> · <span class="short-level short-level-${lesson.level}">${esc(LEVEL_LABELS[lesson.level])}</span></p>
-    <h1 class="learn-head"><span class="learn-mark"><img src="${topicIcon(key, prefix)}" alt="" width="38" height="38"></span>${esc(lesson.title)}</h1>
+    <h1 class="learn-head"><img class="topic-logo" src="${topicIcon(key, prefix)}" alt="" width="48" height="48">${esc(lesson.title)}</h1>
     <p class="lede">${esc(lesson.intro)}</p>
     <p class="fine">${esc(bank.specNote)}${key === "python" ? ` <a href="${prefix}learn/python/#try">Open the Python playground</a>` : ""}</p>
     <nav class="learn-jump" aria-label="In this lesson">
-      <span>Jump to</span>
       <ul>
-        ${companion ? '<li><a href="#watch">Video</a></li>' : ""}
+        ${companion ? '<li><a class="has-vid" href="#watch">Video</a></li>' : ""}
         <li><a href="#concepts-h">Concepts (${lesson.cards.length})</a></li>
         <li><a href="#check">Quick check (${lesson.checks.length})</a></li>
       </ul>

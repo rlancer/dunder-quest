@@ -233,7 +233,7 @@ ${headTags(title, DW_DESC, "who/", "who.png", DW_ALT)}
 <a class="skip" href="#main">Skip to content</a>
 <header class="dw-bar">
   <a class="dw-brand" href="./">Docker Who</a>
-  <nav aria-label="${DW_NAME}"><a href="#how">How it plays</a><a href="#episodes">The episodes</a><a href="#real">Real Docker</a><a href="${prefix}">All games</a></nav>
+  <nav aria-label="${DW_NAME}"><a href="#how">How it plays</a><a href="#episodes">The episodes</a><a href="#real">Real Docker</a><a href="${prefix}learn/">All topics</a></nav>
   <a class="dw-btn dw-btn-small" href="play/">Play</a>
 </header>
 <main id="main">

@@ -266,7 +266,7 @@ ${headTags(title, GR_DESC, "greedy/", "greedy.png", GR_ALT)}
 <a class="skip" href="#main">Skip to content</a>
 <header class="gr-bar">
   <a class="gr-brand" href="./">The Good, the Bad and the Greedy</a>
-  <nav aria-label="${GR_NAME}"><a href="#how">How it plays</a><a href="#jobs">The jobs</a><a href="#real">Real regex</a><a href="${prefix}">All games</a></nav>
+  <nav aria-label="${GR_NAME}"><a href="#how">How it plays</a><a href="#jobs">The jobs</a><a href="#real">Real regex</a><a href="${prefix}learn/">All topics</a></nav>
   <a class="gr-btn gr-btn-small" href="play/">Play</a>
 </header>
 <main id="main">

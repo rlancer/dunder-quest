@@ -1,18 +1,22 @@
 import { describe, expect, test } from "bun:test";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { allTopicLessons, topicLessons } from "../../content/lessons/lessons.ts";
 import { TOPICS, type TopicKey } from "../../content/topics.ts";
 import { topicVideos } from "../../content/videos/videos.ts";
 import { ROOT } from "../lib.ts";
-import { orderedTopics, siteNav } from "../static/social/bar.ts";
+import { COURSE_TOPICS, orderedTopics, siteNav } from "../static/social/bar.ts";
 import { courseProgress, loadSaved, saveResult } from "../static/lessons/progress.ts";
 import { buildLearnIndex, buildLearnTopic, learnTopics, topicAccent, topicGridHtml } from "./learn.ts";
 import { buildTopicLesson, parseMarkdownTable } from "./lessons.ts";
 import { buildSplash } from "./home.ts";
 import { FIRST_DATE, portraitUrl } from "./dates.ts";
-import { IN_PLAY, SCREENS, topicGame } from "./screens.ts";
+import { SCREENS } from "./screens.ts";
 import { GAMES, RELEASED } from "../static/social/games.ts";
+import { allQuizzes, buildQuiz, buildQuizIndex } from "./quiz.ts";
+import { allShorts, buildShorts, buildShortsTopic, shortTopics } from "./shorts.ts";
+import { buildAbout } from "./about.ts";
+import { buildVideos, thumb } from "./watch.ts";
 import { buildSearch, buildSearchIndex } from "./search.ts";
 import { buildTeachers } from "./teachers.ts";
 
@@ -75,7 +79,7 @@ for (const [topic, count] of [["python", 6], ["databases", 5]] as const) {
     const course = topicVideos(topic);
     expect(course.map(v => v.episode)).toEqual(Array.from({ length: count }, (_, i) => i + 1));
     const hub = buildLearnTopic(topic, [], "../../");
-    const search = buildSearchIndex([], {});
+    const search = buildSearchIndex([]);
     expect(hub).toContain(`${count}-episode video course`);
     expect(hub.match(/"@type":"VideoObject"/g)).toHaveLength(count);
     let previous = -1;
@@ -112,15 +116,26 @@ describe("the home page's speed dating", () => {
     expect(cards.filter((c) => !/^<article[^>]* hidden>/.test(c.html)).map((c) => c.key)).toEqual([FIRST_DATE]);
   });
 
-  test("a card's buttons go to the topic's game, or else its course, and its page", () => {
+  test("saying yes goes to the topic's page, and a match plays its first video", () => {
     for (const { key, html } of cards) {
-      const game = topicGame(key);
-      const go = html.match(/<a class="btn" href="([^"]+)" data-date-yes>/)![1];
-      expect(go).toBe(game ? GAMES[game].play.slice(1) : `learn/${key}/#learn-video`);
-      expect(html).toContain(`<a class="btn btn-dark" href="${go}" data-date-go>`);
-      expect(html).toContain(`href="learn/${key}/"`);
+      expect(html).toContain(`<a class="btn" href="learn/${key}/" data-date-yes>`);
+      const first = topicVideos(key)[0]?.youtube.video;
+      const go = html.match(/<a class="btn btn-play" href="https:\/\/www\.youtube\.com\/[^"]+" data-yt="([^"]+)" data-yt-pop="[^"]+" data-date-go>/);
+      if (first) expect(go![1]).toBe(first);
+      else if (go) expect(allShorts().find((short) => short.video === go[1])!.topic).toBe(key);
+      else expect(allShorts().some((short) => short.topic === key)).toBe(false);
       expect(html).toContain(`src="${portraitUrl(key, "")}"`);
+      // What swiping stamps on it (static/dates.ts).
+      expect(html).toContain("date-stamp-yes");
+      expect(html).toContain("date-stamp-no");
     }
+  });
+
+  test("hosting's portrait is the Meter, from its own course, and nobody shares one", () => {
+    const art = (key: TopicKey) => readFileSync(join(ROOT, "site", portraitUrl(key, "")));
+    expect(art("hosting").equals(readFileSync(join(ROOT, "content", "videos", "hosting", "art", "meter_calm.png")))).toBe(true);
+    const all = learnTopics().map((key) => art(key).toString("base64"));
+    expect(new Set(all).size).toBe(all.length);
   });
 
   test("without the script, nothing's there to press that wouldn't work", () => {
@@ -136,25 +151,81 @@ describe("the home page's speed dating", () => {
     for (const key of hearts) expect(existsSync(join(ROOT, SCREENS[key]))).toBe(true);
   });
 
-  test("the wall has every released game, and its rows of four come out full", () => {
-    const games = home.match(/<li class="wall-game[^>]*>/g)!;
-    expect(games).toHaveLength(RELEASED.length);
-    expect((games.length + games.filter((li) => li.includes("wall-wide")).length) % 4).toBe(0);
-    for (const game of RELEASED) expect(home).toContain(`static/img/${IN_PLAY[game]}`);
+  test("every video course is on it, ready to play, and the rows of four come out full", () => {
+    const shelf = home.match(/<li class="course[^>]*>/g)!;
+    expect(shelf).toHaveLength(COURSE_TOPICS.size);
+    expect((shelf.length + shelf.filter((li) => li.includes("course-wide")).length) % 4).toBe(0);
+    for (const key of COURSE_TOPICS) expect(home).toContain(`href="https://www.youtube.com/watch?v=${topicVideos(key as TopicKey)[0].youtube.video}" data-yt=`);
+  });
+});
+
+describe("videos first", () => {
+  const pages: Record<string, string> = {
+    "/": buildSplash([], ""),
+    "/learn/": buildLearnIndex([], "../"),
+    "/videos/": buildVideos("../"),
+    "/shorts/": buildShorts(allShorts(), "../"),
+    "/quiz/": buildQuizIndex(allQuizzes(), "../"),
+    "/about/": buildAbout("../"),
+    "/teachers/": buildTeachers("../"),
+    "/search/": buildSearch(1, "../"),
+    ...Object.fromEntries(learnTopics().map((key) => [`/learn/${key}/`, buildLearnTopic(key, [], "../../")])),
+    ...Object.fromEntries(shortTopics(allShorts()).map((key) => [`/shorts/${key}/`, buildShortsTopic(key, allShorts(), "../../")])),
+    ...Object.fromEntries(allQuizzes().map((quiz) => [`/quiz/${quiz.key}/`, buildQuiz(quiz, allQuizzes(), "../../")])),
+  };
+  const games = RELEASED.flatMap((key) => [GAMES[key].page, GAMES[key].play]).concat("/lessons/", "/guide/", "/leaderboards/");
+
+  test("no page of the site links to a game", () => {
+    for (const [path, html] of Object.entries(pages)) {
+      const links = [...html.matchAll(/href="([^"#?]*)/g)].map((m) => new URL(m[1], `https://dunderquest.com${path}`)).filter((url) => url.host === "dunderquest.com").map((url) => url.pathname);
+      expect(links.filter((link) => games.includes(link)), path).toEqual([]);
+    }
+    expect(buildSearchIndex([]).filter((entry) => games.includes(entry.url.split("#")[0]))).toEqual([]);
+  });
+
+  test("/videos/ has every published episode, in a picture that plays it, and the small pictures exist", () => {
+    for (const key of learnTopics()) {
+      expect(COURSE_TOPICS.has(key)).toBe(topicVideos(key).length > 0);
+      for (const v of topicVideos(key)) {
+        expect(pages["/videos/"]).toContain(`data-yt="${v.youtube.video}" data-yt-pop=`);
+        expect(thumb(v, "")).toEndWith(".webp");
+        expect(existsSync(join(ROOT, "site", thumb(v, "")))).toBe(true);
+      }
+    }
+  });
+
+  test("a topic's videos come before anything else on its page", () => {
+    for (const key of learnTopics()) {
+      const first = [...pages[`/learn/${key}/`].matchAll(/<section class="section[^"]*" id="([^"]+)"/g)].map((m) => m[1]).find((id) => id !== "");
+      if (COURSE_TOPICS.has(key)) expect(first).toBe("learn-video");
+      else if (allShorts().some((s) => s.topic === key)) expect(first).toBe("learn-shorts");
+    }
+  });
+
+  test("a page with a video that plays over it has the script that plays it", () => {
+    for (const [path, html] of Object.entries(pages)) {
+      if (/data-yt[=-]/.test(html)) expect(html, path).toContain("static/trailer.js");
+    }
+  });
+
+  test("every page has a preview card that's there", () => {
+    for (const [path, html] of Object.entries(pages)) {
+      if (path.startsWith("/quiz/")) continue; // drawn by the build
+      const card = html.match(/og:image" content="https:\/\/dunderquest\.com\/([^"]+)"/)![1];
+      expect(existsSync(join(ROOT, "site", card)), `${path} ${card}`).toBe(true);
+    }
   });
 });
 
 describe("Python written lessons", () => {
-  test("the syllabus, search and teachers page link to the course alongside the game", () => {
+  test("the syllabus, search and teachers page link to the course", () => {
     const bank = topicLessons("python")!;
     expect(bank.lessons.map(l => l.level)).toEqual([
       ...Array(3).fill("beginner"), ...Array(5).fill("intermediate"), ...Array(5).fill("advanced"),
     ]);
     const hub = buildLearnTopic("python", [], "../../");
-    expect(hub).toContain('href="../../lessons/"');
-    expect(hub).toContain('href="../../guide/"');
     expect(buildTeachers("../")).toContain('href="../learn/python/#learn-lessons"');
-    const entries = buildSearchIndex([], {});
+    const entries = buildSearchIndex([]);
     bank.lessons.forEach((lesson, i) => {
       const url = `/learn/python/${lesson.slug}/`;
       expect(hub).toContain(`href="../..${url}"`);
@@ -203,12 +274,13 @@ describe("topics, game-less topic hubs, and MCP written lessons", () => {
     expect(existsSync(join(ROOT, "site", "static", "img", "topics", "mcp.svg"))).toBe(true);
   });
 
-  test("orderedTopics and learnTopics include every topic, with mcp listed after game-backed topics", () => {
+  test("orderedTopics and learnTopics include every topic, those with a video course first", () => {
     const ordered = orderedTopics();
     expect(ordered).toEqual(learnTopics());
     expect(ordered).toContain("mcp");
     expect(ordered.length).toBe(Object.keys(TOPICS).length);
-    expect(ordered.at(-1)).toBe("mcp");
+    const courses = ordered.map((key) => COURSE_TOPICS.has(key));
+    expect(courses.lastIndexOf(true)).toBeLessThan(courses.indexOf(false));
   });
 
   test("siteNav lists mcp and uses the total topic count", () => {
@@ -247,12 +319,14 @@ describe("topics, game-less topic hubs, and MCP written lessons", () => {
     }
   });
 
-  test("topicGridHtml and /learn/ show mcp's video + lesson count and Start learning CTA", () => {
+  test("topicGridHtml and /learn/ say what mcp has to watch, and what else", () => {
     const grid = topicGridHtml("../");
     expect(grid).toContain('href="../learn/mcp/"');
     expect(grid).toContain(`--accent:${topicAccent("mcp")}`);
     expect(grid).toContain("Tools, resources, prompts &amp; transports");
-    expect(grid).toContain("5 videos · 12 lessons");
+    const mcp = grid.split('data-topic="mcp"')[1].split("</li>")[0];
+    expect(mcp).toContain('<i class="has-vid">5 videos</i>');
+    expect(mcp).toContain("12 lessons");
     expect(grid).not.toContain('data-dq-card="undefined"');
 
     const indexHtml = buildLearnIndex([], "../");
@@ -272,11 +346,11 @@ describe("topics, game-less topic hubs, and MCP written lessons", () => {
       expect(pos).toBeGreaterThan(prevPos);
       prevPos = pos;
     }
-    expect(html).toContain("static/img/videos/mcp-complete-guide.png");
-    expect(html).toContain("static/img/videos/mcp-production-2026-spec.png");
+    expect(html).toContain("static/img/videos/mcp-complete-guide.webp");
+    expect(html).toContain("static/img/videos/mcp-production-2026-spec.webp");
     expect(html).toContain('"@type":"VideoObject"');
     expect(html).toContain("static/trailer.js");
-    expect(html).toContain("12 step-by-step lessons");
+    expect(html).toContain("12 MCP lessons to read");
     expect(html).toContain('href="../../learn/mcp/protocol-basics/"');
     expect(html).toContain('href="../../learn/mcp/testing-and-debugging/"');
     expect(html).toContain('id="learn-lessons"');
@@ -325,11 +399,12 @@ describe("topics, game-less topic hubs, and MCP written lessons", () => {
   });
 
   test("search index and teachers page include all 12 MCP lessons and all 5 course videos", () => {
-    const entries = buildSearchIndex([], {});
+    const entries = buildSearchIndex([]);
     const mcpHub = entries.find((e) => e.url === "/learn/mcp/");
     expect(mcpHub).toBeDefined();
     expect(mcpHub!.title).toBe("Learn Model Context Protocol");
-    expect(mcpHub!.sub).toBe("Topic hub: 12 lessons.");
+    expect(mcpHub!.sub).toContain("5 videos");
+    expect(mcpHub!.sub).toContain("12 lessons");
     expect(mcpHub!.accent).toBe(topicAccent("mcp"));
 
     for (const slug of [
@@ -353,8 +428,6 @@ describe("topics, game-less topic hubs, and MCP written lessons", () => {
 
     const teachers = buildTeachers("../");
     expect(teachers).toContain('href="../learn/mcp/"');
-    // Every topic with lessons has a video too, since AI engineering's first episode.
-    expect(teachers).toMatch(/Video course &(amp;)? lessons/);
     expect(teachers).toContain("12 lessons");
     expect(teachers).not.toContain('href="../quiz/mcp/"');
   });
@@ -415,25 +488,24 @@ describe("site UX improvements", () => {
     expect(skillHtml).not.toContain('<table class="lesson-table">');
   });
 
-  test("topic hubs include section-jump nav, a painting for the first way in, compact multi-episode video grids, and progress hooks", () => {
+  test("topic hubs include section-jump nav, a player with the other episodes beside it, and progress hooks", () => {
     const pyHub = buildLearnTopic("python", [], "../../");
-    // One way in has the topic's painting; the rest are listed beside it, a row each.
-    const ways = pyHub.match(/<li class="learn-path[ "]/g)!.length;
-    expect(pyHub.match(/learn-path-main"><span class="learn-picture">/g)).toHaveLength(1);
-    expect(pyHub).toContain(`class="learn-paths" style="--rows:${ways - 1}"`);
     expect(pyHub).toContain('class="learn-jump"');
-    expect(pyHub).toContain('class="video-lessons video-lessons-multi"');
-    expect(pyHub).toContain('class="video-chapters-fold"');
+    const course = topicVideos("python");
+    // One episode shows, and each has its place in the list and its chapters.
+    expect(pyHub.match(/data-watch-ep="[^"]+">/g)).toHaveLength(1);
+    expect([...pyHub.matchAll(/data-watch-go="([^"]+)"/g)].map((m) => m[1])).toEqual(course.map((v) => v.slug));
+    expect(pyHub.match(/data-yt-seek=/g)).toHaveLength(course.reduce((n, v) => n + v.chapters.length, 0));
     expect(pyHub).toContain('data-topic-lessons="python"');
     expect(pyHub).toContain("static/lesson-check.js");
 
     const rustHub = buildLearnTopic("rust", [], "../../");
-    expect(rustHub).not.toContain("video-lessons-multi");
-    expect(rustHub).not.toContain("video-chapters-fold");
+    expect(rustHub).toContain('class="watch watch-one"');
+    expect(rustHub).not.toContain("watch-list");
   });
 
   test("search separates video courses from written lessons and includes pagination", () => {
-    const entries = buildSearchIndex([], {});
+    const entries = buildSearchIndex([]);
     const videoEntries = entries.filter((e) => e.kind === "video");
     const lessonEntries = entries.filter((e) => e.kind === "lesson");
     expect(videoEntries.length).toBeGreaterThan(10);

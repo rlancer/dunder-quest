@@ -74,11 +74,11 @@ export function len(text: string): number {
 export const WORDMARK = '<span class="wordmark"><span class="sr">Dunder Quest</span>'
   + '<span aria-hidden="true"><i>__</i>dunder_<wbr>quest<i>__</i></span></span>';
 
-// The site root is a splash of every game; Dunder Quest's own page is
+// The site root is about every topic; Dunder Quest's own page is
 // `dunder-quest/`, and its pages' logo goes there.
 export const QUEST_PAGE = "dunder-quest/";
 export const NAV: [string, string][] = [["lessons/", "Lessons"], ["guide/", "How to play"], [`${QUEST_PAGE}#download`, "Download"], ["", "All topics"]];
-/** The site-wide bar: a Topics menu, Quizzes, Shorts, Blog and Search (static/social/bar.ts), which the Worker's pages share. */
+/** The site-wide bar: a Topics menu, Videos, Quizzes and Search (static/social/bar.ts), which the Worker's pages share. */
 export const HOME_NAV = "site";
 /** A page that belongs to the whole site, not to one game: the site-wide bar with no competing Play button. */
 export const SITE_PAGE = { nav: HOME_NAV, brand: "", play: "" } as const;
@@ -142,10 +142,13 @@ export type PageOptions = {
 };
 
 export function page(title: string, body: string, prefix: string, {
-  active = "", description = "", scripts = "", path = null, image = "home.png", imageAlt = HOME_ALT,
+  active = "", description = "", scripts = "", path = null, image = "", imageAlt = "",
   nav = NAV, brand = QUEST_PAGE, play = "play/", fonts = "", fullTitle = "", foot = "", social = false, noindex = false, head = "",
 }: PageOptions = {}): string {
   const site = nav === HOME_NAV;
+  // The site's own card, unless it's one of Dunder Quest's pages or a page that brings its own.
+  imageAlt ||= image ? "Dunder Quest" : site ? "What do you want to learn? Free videos, lessons and quizzes at Dunder Quest" : HOME_ALT;
+  image ||= site ? "site.png" : "home.png";
   const links = nav === HOME_NAV ? siteNav(prefix, active) : nav.map(([href, label]) => {
     const current = active && active === href ? ' aria-current="page"' : "";
     return `<a href="${prefix}${href}"${current}>${label}</a>`;
@@ -156,14 +159,16 @@ export function page(title: string, body: string, prefix: string, {
     ? `<div class="foot-inner">
     <div class="foot-brand-col">
       <a class="brand" href="${prefix}"><span class="brand-badge"><img src="${prefix}static/img/squire.png" alt="" width="16" height="24"></span>${WORDMARK}</a>
-      <p>${foot || "Free browser games, live playgrounds, verified quizzes and one-minute lessons for learning real code — with zero sign-up."}</p>
+      <p>${foot || "Free videos, lessons, quizzes and live playgrounds for learning real code, with nothing to sign up for."}</p>
     </div>
     <div class="foot-col">
       <h3>Learn</h3>
       <ul>
         <li><a href="${prefix}learn/"${current("learn/")}>All topics</a></li>
-        <li><a href="${prefix}quiz/"${current("quiz/")}>Quizzes</a></li>
+        <li><a href="${prefix}videos/"${current("videos/")}>Videos</a></li>
         <li><a href="${prefix}shorts/"${current("shorts/")}>One-minute Shorts</a></li>
+        <li><a href="${prefix}quiz/"${current("quiz/")}>Quizzes</a></li>
+        <li><a href="${prefix}daily/"${current("daily/")}>Daily code review</a></li>
         <li><a href="${prefix}search/"${current("search/")}>Search</a></li>
       </ul>
     </div>
@@ -171,8 +176,6 @@ export function page(title: string, body: string, prefix: string, {
       <h3>Community</h3>
       <ul>
         <li><a href="${prefix}club/"${current("club/")}>Dunder Club</a></li>
-        <li><a href="${prefix}leaderboards/"${current("leaderboards/")}>Leaderboards</a></li>
-        <li><a href="${prefix}me/"${current("me/")}>Your progress</a></li>
         <li><a href="${prefix}blog/"${current("blog/")}>Blog</a></li>
         <li><a href="${CHANNEL}">YouTube</a></li>
       </ul>

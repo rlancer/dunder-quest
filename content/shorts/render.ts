@@ -5,6 +5,9 @@
 //   bun content/shorts/render.ts grid-center-a-div
 //   ... --stills          a contact sheet, one frame per beat and one per stamp, and no video
 //   ... --at 3.2 10       just those frames, as PNGs
+//   ... --cover [t]       the frame the site shows for it, cover.webp beside short.json: at t, or
+//                         "coverAt" in short.json, or else just after its first stamp (for a daily
+//                         review, while it asks its question, so the answer isn't on it)
 //   ... --audio-only      mix the sound again onto the last render's picture
 //   ... --workers 2       parallel Chromium capture pages (default: min(4, max(2, CPUs)))
 //   ... --png             capture lossless PNG frames instead of fast JPEG-95
@@ -168,7 +171,8 @@ console.log(`${short.beats.length} beats, ${T.toFixed(2)} s, ${Math.ceil(T * FPS
 for (const b of beats) console.log(`  ${b.start.toFixed(2)}-${b.end.toFixed(2)}  ${b.who}: ${b.sentences.map((s: any) => s.words.map((w: any) => w.text).join(" ")).join(" ")}`);
 
 // The first truth check: the Short's own verify.ts, against the real thing.
-if (existsSync(join(DIR, "verify.ts"))) {
+// (A cover is one frame of a Short that has been through this already.)
+if (existsSync(join(DIR, "verify.ts")) && !args.includes("--cover")) {
   const v = spawnSync("bun", [join(DIR, "verify.ts")], { encoding: "utf8", stdio: "inherit", cwd: REPO });
   if (v.status !== 0) throw new Error(`${relative(REPO, DIR)}/verify.ts failed: the Short would show something untrue`);
 }
@@ -203,6 +207,20 @@ for (const a of actions.filter((a) => a.kind === "stamp")) {
 }
 if (problems.length) { await browser.close(); throw new Error("The Short would show something untrue:\n" + problems.join("\n")); }
 console.log("every stamp is true");
+
+if (args.includes("--cover")) {
+  const given = args.find((a) => /^[\d.]+$/.test(a));
+  const stamp = actions.find((a) => a.kind === "stamp");
+  // A daily review asks a question: show it being asked, before anything on screen gives the answer.
+  const ask = actions.find((a) => a.kind === "ask");
+  await frame(given ? +given : short.coverAt ?? (ask ? ask.t + 1.2 : stamp ? Math.min(stamp.t + 0.4, endAt - 0.1) : endAt * 0.4));
+  const png = join(OUT, "cover.png");
+  await page.screenshot({ path: png });
+  await browser.close();
+  run("ffmpeg", ["-y", "-loglevel", "error", "-i", png, "-vf", "scale=360:640:flags=lanczos", "-c:v", "libwebp", "-quality", "82", join(DIR, "cover.webp")]);
+  console.log(`cover: ${relative(REPO, join(DIR, "cover.webp"))}`);
+  process.exit(0);
+}
 
 const ats = args.includes("--at") ? args.filter((a) => /^[\d.]+$/.test(a)).map(Number) : [];
 if (args.includes("--stills")) { ats.push(...beats.map((b) => b.end - 0.05), ...actions.filter((a) => a.kind === "stamp").map((a) => a.t + 0.3), endAt + 1); ats.sort((x, y) => x - y); }

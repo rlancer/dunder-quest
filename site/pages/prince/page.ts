@@ -187,7 +187,7 @@ ${headTags(title, PV_DESC, "prince/", "prince.png", PV_ALT)}
 <a class="skip" href="#main">Skip to content</a>
 <header class="pv-bar">
   <a class="pv-brand" href="./">Prince of Versions</a>
-  <nav aria-label="Prince of Versions"><a href="#how">How it plays</a><a href="#rooms">The rooms</a><a href="#real">Real Git</a><a href="${prefix}">All games</a></nav>
+  <nav aria-label="Prince of Versions"><a href="#how">How it plays</a><a href="#rooms">The rooms</a><a href="#real">Real Git</a><a href="${prefix}learn/">All topics</a></nav>
   <a class="pv-btn pv-btn-small" href="play/">Play</a>
 </header>
 <main id="main">

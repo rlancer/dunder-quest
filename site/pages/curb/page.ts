@@ -359,7 +359,7 @@ ${headTags(title, CURB_DESC, "curb/", "curb.png", CURB_ALT)}
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <a class="brand" href="./"><img src="${prefix}static/img/curb/barry.png" alt="" width="12" height="24"><span>Curb Your Oxidation</span></a>
-  <nav aria-label="Curb Your Oxidation">${links}<a class="cy-home" href="${prefix}">All games</a></nav>
+  <nav aria-label="Curb Your Oxidation">${links}<a class="cy-home" href="${prefix}learn/">All topics</a></nav>
   <a class="btn btn-small" href="play/">Play</a>
 </header>
 <main id="main">
