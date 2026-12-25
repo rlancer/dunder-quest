@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { allTopicLessons, topicLessons } from "../../content/lessons/lessons.ts";
-import { TOPICS } from "../../content/topics.ts";
+import { TOPICS, type TopicKey } from "../../content/topics.ts";
 import { topicVideos } from "../../content/videos/videos.ts";
 import { ROOT } from "../lib.ts";
 import { orderedTopics, siteNav } from "../static/social/bar.ts";
@@ -10,8 +10,9 @@ import { courseProgress, loadSaved, saveResult } from "../static/lessons/progres
 import { buildLearnIndex, buildLearnTopic, learnTopics, topicAccent, topicGridHtml } from "./learn.ts";
 import { buildTopicLesson, parseMarkdownTable } from "./lessons.ts";
 import { buildSplash } from "./home.ts";
-import { IN_PLAY, SCREENS } from "./screens.ts";
-import { RELEASED } from "../static/social/games.ts";
+import { FIRST_DATE, portraitUrl } from "./dates.ts";
+import { IN_PLAY, SCREENS, topicGame } from "./screens.ts";
+import { GAMES, RELEASED } from "../static/social/games.ts";
 import { buildSearch, buildSearchIndex } from "./search.ts";
 import { buildTeachers } from "./teachers.ts";
 
@@ -102,18 +103,37 @@ for (const [topic, count] of [["python", 6], ["databases", 5]] as const) {
   });
 }
 
-describe("the home page's channel guide", () => {
+describe("the home page's speed dating", () => {
   const home = buildSplash([], "");
-  const channels = (attr: string) => [...home.matchAll(new RegExp(`data-${attr}="([^"]+)"`, "g"))].map((m) => m[1]);
+  const cards = [...home.matchAll(/<article class="date-card" data-date="([^"]+)"[\s\S]*?<\/article>/g)].map((m) => ({ key: m[1] as TopicKey, html: m[0] }));
 
-  test("every topic has a row, a panel and a painting, in the same order, with one showing", () => {
-    expect(channels("channel")).toEqual(learnTopics());
-    expect(channels("panel")).toEqual(learnTopics());
-    expect(home.match(/<div class="guide-panel"[^>]*>/g)!.filter((tag) => !tag.includes(" hidden"))).toHaveLength(1);
-    for (const key of learnTopics()) {
-      expect(existsSync(join(ROOT, SCREENS[key]))).toBe(true);
-      expect(home).toContain(`href="learn/${key}/"`);
+  test("every topic has one card, with one showing", () => {
+    expect(cards.map((c) => c.key).sort()).toEqual([...learnTopics()].sort());
+    expect(cards.filter((c) => !/^<article[^>]* hidden>/.test(c.html)).map((c) => c.key)).toEqual([FIRST_DATE]);
+  });
+
+  test("a card's buttons go to the topic's game, or else its course, and its page", () => {
+    for (const { key, html } of cards) {
+      const game = topicGame(key);
+      const go = html.match(/<a class="btn" href="([^"]+)" data-date-yes>/)![1];
+      expect(go).toBe(game ? GAMES[game].play.slice(1) : `learn/${key}/#learn-video`);
+      expect(html).toContain(`<a class="btn btn-dark" href="${go}" data-date-go>`);
+      expect(html).toContain(`href="learn/${key}/"`);
+      expect(html).toContain(`src="${portraitUrl(key, "")}"`);
     }
+  });
+
+  test("without the script, nothing's there to press that wouldn't work", () => {
+    for (const { html } of cards) {
+      expect(html).toContain('<div class="date-after" hidden>');
+      expect(html).toMatch(/<button class="btn btn-ghost" type="button" data-date-no hidden>/);
+    }
+  });
+
+  test("the lonely hearts column has every topic, in the site's order, with a painting for its page", () => {
+    const hearts = [...home.matchAll(/<li class="topic-card heart" data-topic="([^"]+)"/g)].map((m) => m[1] as TopicKey);
+    expect(hearts).toEqual(learnTopics());
+    for (const key of hearts) expect(existsSync(join(ROOT, SCREENS[key]))).toBe(true);
   });
 
   test("the wall has every released game, and its rows of four come out full", () => {
@@ -395,9 +415,9 @@ describe("site UX improvements", () => {
     expect(skillHtml).not.toContain('<table class="lesson-table">');
   });
 
-  test("topic hubs include section-jump nav, a screen for the first way in, compact multi-episode video grids, and progress hooks", () => {
+  test("topic hubs include section-jump nav, a painting for the first way in, compact multi-episode video grids, and progress hooks", () => {
     const pyHub = buildLearnTopic("python", [], "../../");
-    // One way in has the channel's screen; the rest are listed beside it, a row each.
+    // One way in has the topic's painting; the rest are listed beside it, a row each.
     const ways = pyHub.match(/<li class="learn-path[ "]/g)!.length;
     expect(pyHub.match(/learn-path-main"><span class="learn-picture">/g)).toHaveLength(1);
     expect(pyHub).toContain(`class="learn-paths" style="--rows:${ways - 1}"`);

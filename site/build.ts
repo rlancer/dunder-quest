@@ -5,7 +5,7 @@
  * module in site/pages/, and what they all share (the page frame, escaping,
  * the social layer's tags) is in site/lib.ts.
  *
- *   pages/home.ts            the site root: the channel guide, every game
+ *   pages/home.ts            the site root: speed dating, every game
  *   pages/<game>/page.ts     each game's page at /<game>/, its play page's tags,
  *                            its trailer's facts and upload copy; beside it its
  *                            style.css (static/<game>.css) and its playthings,

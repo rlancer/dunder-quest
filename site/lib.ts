@@ -116,7 +116,7 @@ export function headTags(title: string, description: string, path: string | null
     `<meta name="twitter:description" content="${esc(description)}">`,
     `<meta name="twitter:image" content="${SITE_URL}static/img/og/${image}">`,
     `<meta name="twitter:image:alt" content="${esc(alt)}">`,
-    '<meta name="theme-color" content="#1a2396">',
+    '<meta name="theme-color" content="#ff8fc0">',
   ];
   if (CF_ANALYTICS_TOKEN) {
     tags.push(`<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${CF_ANALYTICS_TOKEN}"}'></script>`);
@@ -211,7 +211,7 @@ ${headTags(fullTitle, desc, path, image, imageAlt)}
 <link rel="icon" href="${prefix}static/img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Jersey+15${fonts}&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Shrikhand${fonts}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${prefix}static/style.css">${social ? "\n" + SOCIAL_CSS : ""}${head ? "\n" + head : ""}
 </head>
 <body>
