@@ -170,6 +170,9 @@ export function check(): string[] {
             if (topic === "python" && name === "dq-list-copy" && json.game === "dunder-quest") {
               returningCast.set(`The Copper Road:${who}`, `${info.name}:${voice}`);
             }
+            if (topic === "javascript" && json.game === "flatmates") {
+              returningCast.set(`Peep Scope:${who}`, `${info.name}:${voice}`);
+            }
             if (topic === "rust" && name === "curb-rewrite-python-index" && json.game === "curb") {
               returningCast.set(`Curb Your Oxidation:${who}`, `${info.name}:${voice}`);
             }
@@ -198,12 +201,14 @@ export function check(): string[] {
           say(video.slug, `cast.${who} (${info.name}) reuses voice "${info.voice}" already used by ${existingOther}`);
         }
         const existingVideo = videoVoices.get(voice);
-        // Brandt and Bannister predate the courses and share stock voices
-        // with Tom and Sharon. Only the original characters can return.
-        const pair = [existingVideo, charKey].sort().join("|");
+        // These casts shared stock voices in the games and Shorts before the
+        // rule, and only the original characters can return.
+        const grandfathered = [
+          ["Just One More JOIN:brandt", "The Copper Road:tom", "Peep Scope:jazz"],
+          ["Curb Your Oxidation:sharon", "Just One More JOIN:bannister"],
+        ];
         const returningPair = returning && existingVideo && returningCast.has(existingVideo)
-          && (pair === "Just One More JOIN:brandt|The Copper Road:tom"
-            || pair === "Curb Your Oxidation:sharon|Just One More JOIN:bannister");
+          && grandfathered.some((g) => g.includes(existingVideo) && g.includes(charKey));
         if (existingVideo && existingVideo !== charKey && !returningPair) {
           say(video.slug, `cast.${who} (${info.name}) reuses voice "${info.voice}" already used by ${existingVideo}`);
         }

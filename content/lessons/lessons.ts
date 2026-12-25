@@ -10,7 +10,7 @@ import { type TopicKey, isTopic } from "../topics.ts";
 
 export const LESSONS_DIR = dirname(Bun.fileURLToPath(import.meta.url));
 
-export const LESSON_LANGS = ["JSON", "TypeScript", "HTTP", "Shell", "Python", "SQL", "Markdown", "XML", "Dockerfile", "DNS"] as const;
+export const LESSON_LANGS = ["JSON", "TypeScript", "JavaScript", "HTML", "HTTP", "Shell", "Python", "SQL", "Markdown", "XML", "Dockerfile", "DNS"] as const;
 export type LessonLang = (typeof LESSON_LANGS)[number];
 
 export type LessonCard = {
@@ -86,6 +86,7 @@ export type TopicLessonBank = {
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const START_RE = /^\d+:\d{2}$/;
 const tsTranspiler = new Bun.Transpiler({ loader: "ts" });
+const AsyncFunction = Object.getPrototypeOf(async () => {}).constructor;
 
 /** Validates a topic lesson bank and every JSON / TypeScript code snippet inside it. */
 export function checkTopicLessons(bank: TopicLessonBank, file: string): TopicLessonBank {
@@ -139,6 +140,13 @@ export function checkTopicLessons(bank: TopicLessonBank, file: string): TopicLes
           tsTranspiler.transformSync(source);
         } catch (err) {
           fail(`${cat}: TypeScript syntax error (${err})`);
+        }
+      } else if (card.lang === "JavaScript") {
+        // Syntax only: content/lessons/javascript.test.ts runs them in Node and Chrome.
+        try {
+          new AsyncFunction(source);
+        } catch (err) {
+          fail(`${cat}: JavaScript syntax error (${err})`);
         }
       }
     });
