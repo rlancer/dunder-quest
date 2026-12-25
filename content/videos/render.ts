@@ -201,7 +201,21 @@ for (const beat of video.beats) {
     const at = typeof a.at === "string" && a.at.startsWith("@") ? said(a.at.slice(1)) : when(a.at);
     const rel = (x: number | string) => (typeof x === "string" ? Math.max(0, said(x) - at) : x);
     const timed = (c: any) => (c.cues ? { ...c, cues: c.cues.map((q: any) => ({ ...q, at: rel(q.at) })) } : c);
-    actions.push({ ...a, t: at, ...(a.chars ? { chars: a.chars.map(timed) } : {}), ...(a.panels ? { panels: a.panels.map(timed) } : {}) });
+    // "deepTimes": every `at` and `until` inside a shot, and each of its `marks`, may be a word of the line (or
+    // "end", "end-0.5"), and `sounds` is a list of [when, name].
+    const deep = (x: any): any => {
+      const time = (v: number | string) => (typeof v === "string" && /^end([+-]|$)/.test(v) ? when(v) - at : rel(v));
+      if (Array.isArray(x)) return x.map(deep);
+      if (!x || typeof x !== "object") return x;
+      return Object.fromEntries(Object.entries<any>(x).map(([k, v]) => [k, k === "at" || k === "until" || k === "out" || k === "faint" ? (typeof v === "object" ? deep(v) : time(v))
+        : k === "marks" ? Object.fromEntries(Object.entries<any>(v).map(([m, w]) => [m, time(w)])) : k === "sounds" ? v.map(([w, name]: any) => [time(w), name]) : deep(v)]));
+    };
+    if (video.deepTimes) {
+      const { at: _, ...rest } = a;
+      const shot = deep(rest);
+      actions.push({ ...shot, t: at });
+      for (const [w, name] of shot.sounds ?? []) sfx.push({ name, at: at + w });
+    } else actions.push({ ...a, t: at, ...(a.chars ? { chars: a.chars.map(timed) } : {}), ...(a.panels ? { panels: a.panels.map(timed) } : {}) });
     if (a.sfx) sfx.push({ name: a.sfx, at: at + rel(a.sfxAt ?? 0) });
   }
   t = end + Math.max(GAP, beat.hold ?? 0);

@@ -1,473 +1,2766 @@
 {
-  "episode": 2,
-  "series": "The Copper Road",
-  "title": "Python Loops and Dictionaries — Count a Ferry’s Fares",
-  "summary": "Trace a for loop, number tickets with range and count repeated orders with a dictionary.",
-  "level": "intermediate",
-  "thumbnail": "videos/python-loops-dictionaries.png",
-  "thumbnailAlt": "The Squire catches a shower of ferry fares while Tom keeps count.",
-  "thumb": [
-    "LOOPS",
-    "& DICTS",
-    "Count every fare"
+ "episode": 2,
+ "series": "Sir Render and the Holy Snail",
+ "title": "Python Loops and Dictionaries, Taught by the Worst Army in England",
+ "summary": "For loops, running totals with +=, why range stops early, dictionaries, KeyError and get, and counting things with a dictionary, taught while a knight fails to count to eight.",
+ "level": "beginner",
+ "duration": "3 min 5 sec",
+ "durationIso": "PT3M5S",
+ "thumbnail": "videos/python-loops-dictionaries.png",
+ "thumbnailAlt": "A medieval manuscript painting: a shocked knight with a ginger moustache beside Gerald, a sad villager in a green tunic whom nobody counted.",
+ "thumb": {
+  "back": "camp",
+  "lines": [
+   [
+    "LOOPS &",
+    70,
+    330,
+    210,
+    "#f4d675"
+   ],
+   [
+    "DICTIONARIES",
+    70,
+    510,
+    176,
+    "#f4d675"
+   ],
+   [
+    "who forgot Gerald?",
+    78,
+    660,
+    116
+   ]
   ],
-  "url": "dunderquest.com/learn/python",
-  "fps": 30,
-  "tempo": 1.07,
-  "art": {
-    "start": "content/videos/python/python-loops-dictionaries/art/start.jpg",
-    "middle": "content/videos/python/python-loops-dictionaries/art/middle.jpg",
-    "finish": "content/videos/python/python-loops-dictionaries/art/finish.jpg"
+  "chars": [
+   {
+    "who": "render",
+    "x": 1080,
+    "pose": "gasp",
+    "flip": false,
+    "s": 0.98,
+    "y": 850
+   },
+   {
+    "who": "villager3s",
+    "kind": 3,
+    "x": 1560,
+    "pose": "sad",
+    "s": 1.75,
+    "y": 850,
+    "flip": true
+   }
+  ]
+ },
+ "url": "dunderquest.com/learn/python",
+ "fps": 24,
+ "tempo": 1.05,
+ "lipsync": true,
+ "deepTimes": true,
+ "art": {
+  "camp": "content/videos/python/art/camp.jpg",
+  "hall": "content/videos/python/art/hall.jpg",
+  "night": "content/videos/python/art/night.jpg",
+  "page": "content/videos/python/art/page.jpg"
+ },
+ "music": {
+  "file": "games/dunder-quest/assets/audio/music_shoppe.ogg",
+  "gain_db": -13,
+  "duck": true
+ },
+ "sfxFiles": {
+  "cheer": "content/videos/python/sfx/cheer.ogg",
+  "choir": "content/videos/python/sfx/choir.ogg",
+  "ding": "content/videos/python/sfx/ding.ogg",
+  "fanfare": "content/videos/python/sfx/fanfare.ogg",
+  "pop": "content/videos/python/sfx/pop.ogg",
+  "quill": "content/videos/python/sfx/quill.ogg",
+  "sad": "content/videos/python/sfx/sad.ogg",
+  "scroll": "content/videos/python/sfx/scroll.ogg",
+  "slide": "content/videos/python/sfx/slide.ogg",
+  "squeak": "content/videos/python/sfx/squeak.ogg",
+  "thud": "content/videos/python/sfx/thud.ogg"
+ },
+ "sfxGain": {
+  "cheer": -13,
+  "choir": -9,
+  "ding": -13,
+  "fanfare": -10,
+  "pop": -14,
+  "quill": -20,
+  "sad": -9,
+  "scroll": -14,
+  "slide": -10,
+  "squeak": -9,
+  "thud": -9
+ },
+ "cast": {
+  "render": {
+   "name": "Sir Render",
+   "voice": "jcm0A25XPeyOWvAQUhFK"
   },
-  "music": {
-    "file": "games/dunder-quest/assets/audio/music_shoppe.ogg",
-    "gain_db": -25
+  "tom": {
+   "name": "Tom the Enchanter",
+   "voice": "b1A9OAVD1Yu0SjoFdv4A"
   },
-  "sfxFiles": {
-    "coin": "games/dunder-quest/assets/audio/jump.wav",
-    "card": "games/who/assets/audio/card.wav",
-    "goal": "games/dunder-quest/assets/audio/goal.wav"
+  "colin": {
+   "name": "Colin the Python",
+   "voice": "WAixHs5LYSwPVDJxQgN7"
   },
-  "sfxGain": {
-    "coin": -18,
-    "card": -19,
-    "goal": -17
+  "errol": {
+   "name": "Brother Errol",
+   "voice": "cwo4ramDmreHdb4b1Jxz"
+  }
+ },
+ "chapters": [
+  {
+   "at": "0:00",
+   "title": "For loops and running totals"
   },
-  "cast": {
-    "squire": {
-      "name": "The Squire",
-      "voice": "will"
-    },
-    "tom": {
-      "name": "Tom the Enchanter",
-      "voice": "callum"
-    }
+  {
+   "at": "0:57",
+   "title": "Numbers with range"
   },
-  "chapters": [
-    {
-      "at": "0:00",
-      "title": "For loops and a running total"
-    },
-    {
-      "at": "0:49",
-      "title": "Ticket numbers with range"
-    },
-    {
-      "at": "1:21",
-      "title": "Dictionary keys and get"
-    },
-    {
-      "at": "1:48",
-      "title": "Count repeated orders"
-    }
+  {
+   "at": "1:29",
+   "title": "Dictionaries: look it up by name"
+  },
+  {
+   "at": "2:07",
+   "title": "Counting with a dictionary"
+  }
+ ],
+ "youtube": {
+  "title": "Python Loops and Dictionaries, Taught by the Worst Army in England",
+  "description": "For loops, running totals with +=, why range stops early, dictionaries, KeyError and get, and counting things with a dictionary, taught while a knight fails to count to eight.\n\nSir Render and the Holy Snail • Python course, chapter 2 of 6. A parody of Monty Python and the Holy Grail, drawn as a medieval manuscript: Sir Render raises an army against the snail. It's mostly turnips. Every example really runs, in Python 3.14. Not affiliated with or endorsed by the makers of Monty Python.\n\nChapters\n0:00 For loops and running totals\n0:57 Numbers with range\n1:29 Dictionaries: look it up by name\n2:07 Counting with a dictionary\n\nTry the code, read all the lessons and take the quick checks for free at https://dunderquest.com/learn/python/\n\nLike and subscribe for more Dunder Quest coding lessons! #Python #LearnPython #Coding",
+  "tags": [
+   "python loops",
+   "python for loop",
+   "python dictionary",
+   "python range",
+   "python dictionary get",
+   "KeyError python",
+   "python tutorial",
+   "learn python",
+   "python for beginners",
+   "python count items",
+   "coding comedy",
+   "Dunder Quest"
   ],
-  "youtube": {
-    "title": "Python Loops and Dictionaries — Count a Ferry’s Fares",
-    "description": "Trace a for loop, number tickets with range and count repeated orders with a dictionary.\n\nThe Copper Road • Python course, episode 2 of 5. Follow the Squire and Tom the Enchanter from the market to the castle. Every example runs in Python 3.14.\n\nChapters\n0:00 For loops and a running total\n0:49 Ticket numbers with range\n1:21 Dictionary keys and get\n1:48 Count repeated orders\n\nTry the code and take all 24 quick checks for free at https://dunderquest.com/learn/python/\n\nLike and subscribe for more Dunder Quest coding lessons! #Python #LearnPython",
-    "tags": [
-      "python",
-      "learn python",
-      "python tutorial",
-      "Dunder Quest",
-      "python for loop",
-      "python range",
-      "python dictionary get",
-      "running total"
-    ],
-    "playlists": [
-      "Dunder Quest",
-      "Lessons"
-    ],
-    "video": "AcHwBHoiJFE",
-    "published": "2026-12-13"
-  },
-  "snippets": {
-    "step1": {
-      "code": [
-        "total = 0",
-        "for fare in [3, 1, 4]:",
-        "    total = fare",
-        "print(total)"
-      ],
-      "out": "4"
-    },
-    "step2": {
-      "code": [
-        "total = 0",
-        "for fare in [3, 1, 4]:",
-        "    total += fare",
-        "print(total)"
-      ],
-      "out": "8"
-    },
-    "step3": {
-      "code": [
-        "tickets = []",
-        "for n in range(1, 4):",
-        "    tickets.append(n)",
-        "print(tickets)"
-      ],
-      "out": "[1, 2, 3]"
-    },
-    "step5": {
-      "code": [
-        "prices = {'rope': 2, 'torch': 5}",
-        "print(prices['torch'])",
-        "print(prices.get('map', 'Ask'))"
-      ],
-      "out": "5\nAsk"
-    },
-    "step6": {
-      "code": [
-        "orders = {}",
-        "for item in ['map', 'rope', 'map']:",
-        "    orders[item] = orders.get(item, 0) + 1",
-        "print(orders)"
-      ],
-      "out": "{'map': 2, 'rope': 1}"
-    }
-  },
-  "beats": [
-    {
-      "who": "squire",
-      "text": "Three passengers paid me three coins, one coin, and four coins. My program says we collected four. Nobody leaves the ferry.",
-      "chapter": "For loops and a running total",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "hero",
-          "heading": "The till is short",
-          "detail": "Three payments. One lonely coin.",
-          "sfx": "coin"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Before you search anyone's pockets, let's see what your loop remembers.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "hero",
-          "heading": "The till is short",
-          "detail": "Three payments. One lonely coin."
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "I started at zero. For each fare in the list, I set total equal to the fare. Then I printed the total after the loop.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Find the missing money",
-          "detail": "Assignment replaces the old total.",
-          "snippet": "step1",
-          "focus": 1,
-          "sfx": "card"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Walk through that line. The first time you set total to three. The next time you replace it with one. Finally you replace it with four.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Find the missing money",
-          "detail": "Assignment replaces the old total.",
-          "snippet": "step1",
-          "focus": 2
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "So the till remembers only the last passenger. I'd like to withdraw several accusations.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Find the missing money",
-          "detail": "Assignment replaces the old total.",
-          "snippet": "step1",
-          "focus": 3
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Use plus equals to add each fare to the previous total. Keep that starting zero above the loop.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Keep what you had",
-          "detail": "The old total goes into the new one.",
-          "snippet": "step2",
-          "focus": 1,
-          "sfx": "card"
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "Three, then four, then eight. If I put the zero inside the loop, I'd wipe the till every time a passenger boarded.",
-      "do": [
-        {
-          "at": 0,
-          "art": "start",
-          "kind": "split",
-          "heading": "Keep what you had",
-          "detail": "The old total goes into the new one.",
-          "snippet": "step2",
-          "focus": 3
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "Three passengers need tickets. Why is there a four in the code?",
-      "chapter": "Ticket numbers with range",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "split",
-          "heading": "Number the tickets",
-          "detail": "Start at 1 and stop before 4.",
-          "snippet": "step3",
-          "focus": 1,
-          "sfx": "coin"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Range includes the start and stops before the end. One, two, three. Each pass calls append to add that number to the end of the ticket list.",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "split",
-          "heading": "Number the tickets",
-          "detail": "Start at 1 and stop before 4.",
-          "snippet": "step3",
-          "focus": 2
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "If I just write range three, do I still get three tickets?",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "split",
-          "heading": "Number the tickets",
-          "detail": "Start at 1 and stop before 4.",
-          "snippet": "step3",
-          "focus": 3
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Yes, but the first passenger gets ticket zero. That's also why range of the length of a list gives you its valid forward indexes.",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "diagram",
-          "heading": "Same count, different labels",
-          "detail": "The default start is zero.",
-          "columns": [
-            [
-              "range(3)",
-              "0  1  2",
-              "Three numbers"
-            ],
-            [
-              "range(1, 4)",
-              "1  2  3",
-              "Three numbers"
-            ]
-          ],
-          "sfx": "card"
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "Fine for a list. Hard to explain to the man who waited an hour to be first.",
-      "do": [
-        {
-          "at": 0,
-          "art": "middle",
-          "kind": "diagram",
-          "heading": "Same count, different labels",
-          "detail": "The default start is zero.",
-          "columns": [
-            [
-              "range(3)",
-              "0  1  2",
-              "Three numbers"
-            ],
-            [
-              "range(1, 4)",
-              "1  2  3",
-              "Three numbers"
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "Now they want supplies. The rope and torch keep swapping shelves. How do I look up a price without knowing its position?",
-      "chapter": "Dictionary keys and get",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "One price per item",
-          "detail": "A key takes you to its price.",
-          "snippet": "step5",
-          "focus": 1,
-          "sfx": "coin"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Pair each name with a price inside braces. The name is a key. Ask for torch and the dictionary returns five.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "One price per item",
-          "detail": "A key takes you to its price.",
-          "snippet": "step5",
-          "focus": 1
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "And if I ask for a map we haven't priced yet?",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "One price per item",
-          "detail": "A key takes you to its price.",
-          "snippet": "step5",
-          "focus": 2
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Square brackets on a missing key raise a key error. Use get with a fallback to display Ask. That lookup leaves the dictionary alone.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "One price per item",
-          "detail": "A key takes you to its price.",
-          "snippet": "step5",
-          "focus": 3
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "Now I need a separate count for each kind of order. Do I have to know all their names before I start?",
-      "chapter": "Count repeated orders",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "Add one to the right key",
-          "detail": "Each item gets its own total.",
-          "snippet": "step6",
-          "focus": 1,
-          "sfx": "coin"
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Start with an empty dictionary. The first map has no entry, so get supplies zero. Add one and store it under map. Do the same for rope.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "Add one to the right key",
-          "detail": "Each item gets its own total.",
-          "snippet": "step6",
-          "focus": 2
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "When the next map arrives, get finds one. One plus one makes two maps. And the rope still has its own count.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "split",
-          "heading": "Add one to the right key",
-          "detail": "Each item gets its own total.",
-          "snippet": "step6",
-          "focus": 3
-        }
-      ]
-    },
-    {
-      "who": "tom",
-      "text": "Try an empty list in the playground. Predict what the till and the dictionary will show before you run it.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "outro",
-          "heading": "Try an empty ferry",
-          "detail": "Loops • Range • Dictionaries",
-          "sfx": "goal"
-        }
-      ]
-    },
-    {
-      "who": "squire",
-      "text": "Like and subscribe. Next time, one fare rule for the whole fleet.",
-      "do": [
-        {
-          "at": 0,
-          "art": "finish",
-          "kind": "outro",
-          "heading": "Try an empty ferry",
-          "detail": "Loops • Range • Dictionaries"
-        }
-      ]
-    }
+  "playlists": [
+   "Dunder Quest",
+   "Lessons"
   ],
-  "duration": "2 min 25 sec",
-  "durationIso": "PT2M25S"
+  "video": "tAn2LDS6q9g",
+  "published": "2026-12-25"
+ },
+ "snippets": {
+  "last": {
+   "code": [
+    "total = 0",
+    "for men in [3, 1, 4]:",
+    "    total = men",
+    "print(total)"
+   ],
+   "out": "4"
+  },
+  "total": {
+   "code": [
+    "total = 0",
+    "for men in [3, 1, 4]:",
+    "    total += men",
+    "print(total)"
+   ],
+   "out": "8"
+  },
+  "short": {
+   "code": [
+    "for number in range(1, 8):",
+    "    print(number, end=' ')"
+   ],
+   "out": "1 2 3 4 5 6 7 ",
+   "doodle": "gerald"
+  },
+  "full": {
+   "code": [
+    "for number in range(1, 9):",
+    "    print(number, end=' ')"
+   ],
+   "out": "1 2 3 4 5 6 7 8 ",
+   "doodle": "gerald"
+  },
+  "lookup": {
+   "code": [
+    "armoury = {'swords': 1, 'turnips': 7}",
+    "print(armoury['turnips'])"
+   ],
+   "out": "7",
+   "doodle": "sack"
+  },
+  "missing": {
+   "code": [
+    "armoury = {'swords': 1, 'turnips': 7}",
+    "print(armoury['cannons'])"
+   ],
+   "err": "KeyError: 'cannons'",
+   "doodle": "sack"
+  },
+  "get": {
+   "code": [
+    "armoury = {'swords': 1, 'turnips': 7}",
+    "print(armoury.get('cannons', 0))"
+   ],
+   "out": "0",
+   "doodle": "sack"
+  },
+  "tally": {
+   "code": [
+    "tally = {}",
+    "for item in ['turnip', 'sword', 'turnip']:",
+    "    tally[item] = tally.get(item, 0) + 1",
+    "print(tally)"
+   ],
+   "out": "{'turnip': 2, 'sword': 1}",
+   "doodle": "none"
+  }
+ },
+ "beats": [
+  {
+   "who": "errol",
+   "text": "Chapter the second. Sir Render had a plan.",
+   "chapter": "For loops and running totals",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "camp",
+     "chars": [
+      {
+       "who": "render",
+       "x": 700,
+       "pose": "think"
+      },
+      {
+       "who": "tom",
+       "x": 1160,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "slam": {
+      "title": "The Army",
+      "sub": "in which nobody can count",
+      "dur": 2.6
+     },
+     "sounds": [
+      [
+       0,
+       "fanfare"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "An ARMY! I've asked three villages for soldiers!",
+   "say": "[triumphant] An ARMY! I've asked three villages for soldiers!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "camp",
+     "chars": [
+      {
+       "who": "render",
+       "x": 700,
+       "pose": "hero"
+      },
+      {
+       "who": "tom",
+       "x": 1160,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.35
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "They sent three, one, and four.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "camp",
+     "chars": [
+      {
+       "who": "render",
+       "x": 250,
+       "pose": "hips"
+      },
+      {
+       "who": "villager00",
+       "kind": 0,
+       "x": 560,
+       "pose": "idle",
+       "s": 0.78
+      },
+      {
+       "who": "villager11",
+       "kind": 1,
+       "x": 710,
+       "pose": "idle",
+       "s": 0.78
+      },
+      {
+       "who": "villager22",
+       "kind": 2,
+       "x": 860,
+       "pose": "idle",
+       "s": 0.78
+      },
+      {
+       "who": "villager43",
+       "kind": 4,
+       "x": 1010,
+       "pose": "idle",
+       "s": 0.78
+      },
+      {
+       "who": "villager04",
+       "kind": 0,
+       "x": 1160,
+       "pose": "idle",
+       "s": 0.78
+      },
+      {
+       "who": "villager15",
+       "kind": 1,
+       "x": 1310,
+       "pose": "idle",
+       "s": 0.78
+      },
+      {
+       "who": "villager26",
+       "kind": 2,
+       "x": 1460,
+       "pose": "idle",
+       "s": 0.78
+      },
+      {
+       "who": "villager37",
+       "kind": 3,
+       "x": 1610,
+       "pose": "idle",
+       "s": 0.78
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 980,
+       "y": 480,
+       "z": 1.1
+      }
+     ],
+     "roundel": "right",
+     "sounds": [
+      [
+       "four",
+       "cheer"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Magnificent! Colin, count them! For each village, total equals the men!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "camp",
+     "snippet": "last",
+     "heading": "Counting an army",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": 0,
+       "n": 1
+      },
+      {
+       "at": "each",
+       "n": 4
+      }
+     ],
+     "focus": [
+      {
+       "at": "total",
+       "lines": 3
+      }
+     ],
+     "sounds": [
+      [
+       "each",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Four.",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "camp",
+     "snippet": "last",
+     "heading": "Counting an army",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "gasp"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": 0,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 4
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "There are EIGHT of them! They're right THERE!",
+   "say": "[exasperated] There are EIGHT of them! They're right THERE!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "camp",
+     "chars": [
+      {
+       "who": "render",
+       "x": 250,
+       "pose": "point"
+      },
+      {
+       "who": "villager00",
+       "kind": 0,
+       "x": 560,
+       "pose": "wave",
+       "s": 0.78
+      },
+      {
+       "who": "villager11",
+       "kind": 1,
+       "x": 710,
+       "pose": "wave",
+       "s": 0.78
+      },
+      {
+       "who": "villager22",
+       "kind": 2,
+       "x": 860,
+       "pose": "wave",
+       "s": 0.78
+      },
+      {
+       "who": "villager43",
+       "kind": 4,
+       "x": 1010,
+       "pose": "wave",
+       "s": 0.78
+      },
+      {
+       "who": "villager04",
+       "kind": 0,
+       "x": 1160,
+       "pose": "wave",
+       "s": 0.78
+      },
+      {
+       "who": "villager15",
+       "kind": 1,
+       "x": 1310,
+       "pose": "wave",
+       "s": 0.78
+      },
+      {
+       "who": "villager26",
+       "kind": 2,
+       "x": 1460,
+       "pose": "wave",
+       "s": 0.78
+      },
+      {
+       "who": "villager37",
+       "kind": 3,
+       "x": 1610,
+       "pose": "wave",
+       "s": 0.78
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 430,
+       "z": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "You said total equals men. So it was three. Then it was one. Then it was four. I threw the rest away.",
+   "say": "[deadpan] You said total equals men. So it was three. Then it was one. Then it was four. I threw the rest away.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "camp",
+     "chars": [
+      {
+       "who": "render",
+       "x": 250,
+       "pose": "gasp"
+      },
+      {
+       "who": "villager00",
+       "kind": 0,
+       "x": 560,
+       "s": 0.78,
+       "cues": [
+        {
+         "at": "threw",
+         "pose": "scared"
+        },
+        {
+         "at": "threw",
+         "y": 806
+        },
+        {
+         "at": "rest",
+         "y": 1500,
+         "dur": 0.5
+        }
+       ]
+      },
+      {
+       "who": "villager11",
+       "kind": 1,
+       "x": 710,
+       "s": 0.78,
+       "cues": [
+        {
+         "at": "threw",
+         "pose": "scared"
+        },
+        {
+         "at": "threw",
+         "y": 806
+        },
+        {
+         "at": "rest",
+         "y": 1500,
+         "dur": 0.5
+        }
+       ]
+      },
+      {
+       "who": "villager22",
+       "kind": 2,
+       "x": 860,
+       "s": 0.78,
+       "cues": [
+        {
+         "at": "threw",
+         "pose": "scared"
+        },
+        {
+         "at": "threw",
+         "y": 806
+        },
+        {
+         "at": "rest",
+         "y": 1500,
+         "dur": 0.5
+        }
+       ]
+      },
+      {
+       "who": "villager43",
+       "kind": 4,
+       "x": 1010,
+       "s": 0.78,
+       "cues": [
+        {
+         "at": "threw",
+         "pose": "scared"
+        },
+        {
+         "at": "threw",
+         "y": 806
+        },
+        {
+         "at": "rest",
+         "y": 1500,
+         "dur": 0.5
+        }
+       ]
+      },
+      {
+       "who": "villager04",
+       "kind": 0,
+       "x": 1160,
+       "pose": "idle",
+       "s": 0.78
+      },
+      {
+       "who": "villager15",
+       "kind": 1,
+       "x": 1310,
+       "pose": "idle",
+       "s": 0.78
+      },
+      {
+       "who": "villager26",
+       "kind": 2,
+       "x": 1460,
+       "pose": "idle",
+       "s": 0.78
+      },
+      {
+       "who": "villager37",
+       "kind": 3,
+       "x": 1610,
+       "pose": "idle",
+       "s": 0.78
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 980,
+       "y": 480,
+       "z": 1.1
+      }
+     ],
+     "roundel": "right",
+     "sounds": [
+      [
+       "rest",
+       "slide"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "You threw away my SOLDIERS?",
+   "say": "[horrified] You threw away my SOLDIERS?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "camp",
+     "chars": [
+      {
+       "who": "render",
+       "x": 250,
+       "pose": "fear"
+      },
+      {
+       "who": "villager04",
+       "kind": 0,
+       "x": 1160,
+       "pose": "look",
+       "s": 0.78
+      },
+      {
+       "who": "villager15",
+       "kind": 1,
+       "x": 1310,
+       "pose": "look",
+       "s": 0.78
+      },
+      {
+       "who": "villager26",
+       "kind": 2,
+       "x": 1460,
+       "pose": "look",
+       "s": 0.78
+      },
+      {
+       "who": "villager37",
+       "kind": 3,
+       "x": 1610,
+       "pose": "look",
+       "s": 0.78
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.55
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "You didn't say keep them.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "camp",
+     "chars": [
+      {
+       "who": "render",
+       "x": 480,
+       "pose": "gasp"
+      },
+      {
+       "who": "colin",
+       "x": 1200,
+       "pose": "bored",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "colin",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "A for loop runs the indented lines once for each thing in the list. So use plus equals, to add to what's already there.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "camp",
+     "snippet": "total",
+     "heading": "A running total",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 2
+      },
+      {
+       "at": "indented",
+       "n": 4
+      }
+     ],
+     "focus": [
+      {
+       "at": "for",
+       "lines": 2
+      },
+      {
+       "at": "indented",
+       "lines": 3
+      }
+     ],
+     "sounds": [
+      [
+       "indented",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Three. Add one, four. Add four, eight.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "total",
+     "heading": "total += men",
+     "marks": {
+      "zero": -1,
+      "a": "Three",
+      "b": "Add",
+      "c": "Add#2"
+     },
+     "sounds": [
+      [
+       "Three",
+       "ding"
+      ],
+      [
+       "Add",
+       "ding"
+      ],
+      [
+       "Add#2",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "And why is the zero outside the loop?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "camp",
+     "snippet": "total",
+     "heading": "A running total",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "think"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": -9,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Because if it's inside, you go back to zero every single time round.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "camp",
+     "snippet": "total",
+     "heading": "A running total",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "think"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "out": -9,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "I'd do it, too. I wouldn't say a word.",
+   "say": "[deadpan] I'd do it, too. I wouldn't say a word.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "camp",
+     "chars": [
+      {
+       "who": "tom",
+       "x": 480,
+       "pose": "idle"
+      },
+      {
+       "who": "colin",
+       "x": 1200,
+       "pose": "sly",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "colin",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Now, everyone gets a number! One to eight! Range, one, eight!",
+   "chapter": "Numbers with range",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "camp",
+     "snippet": "short",
+     "heading": "Numbers in order",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": "Range",
+       "n": 2
+      }
+     ],
+     "focus": [
+      {
+       "at": "eight#2",
+       "lines": 1
+      }
+     ],
+     "sounds": [
+      [
+       "Range",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "One, two, three, four, five, six, seven.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "camp",
+     "chars": [
+      {
+       "who": "render",
+       "x": 250,
+       "pose": "hips"
+      },
+      {
+       "who": "villager00",
+       "kind": 0,
+       "x": 560,
+       "pose": "idle",
+       "s": 0.78
+      },
+      {
+       "who": "villager11",
+       "kind": 1,
+       "x": 710,
+       "pose": "idle",
+       "s": 0.78
+      },
+      {
+       "who": "villager22",
+       "kind": 2,
+       "x": 860,
+       "pose": "idle",
+       "s": 0.78
+      },
+      {
+       "who": "villager43",
+       "kind": 4,
+       "x": 1010,
+       "pose": "idle",
+       "s": 0.78
+      },
+      {
+       "who": "villager04",
+       "kind": 0,
+       "x": 1160,
+       "pose": "idle",
+       "s": 0.78
+      },
+      {
+       "who": "villager15",
+       "kind": 1,
+       "x": 1310,
+       "pose": "idle",
+       "s": 0.78
+      },
+      {
+       "who": "villager26",
+       "kind": 2,
+       "x": 1460,
+       "pose": "idle",
+       "s": 0.78
+      },
+      {
+       "who": "villager37",
+       "kind": 3,
+       "x": 1610,
+       "pose": "idle",
+       "s": 0.78
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 980,
+       "y": 480,
+       "z": 1.1
+      }
+     ],
+     "roundel": "right",
+     "props": [
+      {
+       "p": "mono",
+       "x": 560,
+       "y": 390,
+       "args": [
+        1,
+        84,
+        {
+         "fill": "#fffaf0",
+         "halo": "#2a1710",
+         "haloWidth": 16
+        }
+       ],
+       "at": "One",
+       "front": true,
+       "plain": true
+      },
+      {
+       "p": "mono",
+       "x": 710,
+       "y": 390,
+       "args": [
+        2,
+        84,
+        {
+         "fill": "#fffaf0",
+         "halo": "#2a1710",
+         "haloWidth": 16
+        }
+       ],
+       "at": "two",
+       "front": true,
+       "plain": true
+      },
+      {
+       "p": "mono",
+       "x": 860,
+       "y": 390,
+       "args": [
+        3,
+        84,
+        {
+         "fill": "#fffaf0",
+         "halo": "#2a1710",
+         "haloWidth": 16
+        }
+       ],
+       "at": "three",
+       "front": true,
+       "plain": true
+      },
+      {
+       "p": "mono",
+       "x": 1010,
+       "y": 390,
+       "args": [
+        4,
+        84,
+        {
+         "fill": "#fffaf0",
+         "halo": "#2a1710",
+         "haloWidth": 16
+        }
+       ],
+       "at": "four",
+       "front": true,
+       "plain": true
+      },
+      {
+       "p": "mono",
+       "x": 1160,
+       "y": 390,
+       "args": [
+        5,
+        84,
+        {
+         "fill": "#fffaf0",
+         "halo": "#2a1710",
+         "haloWidth": 16
+        }
+       ],
+       "at": "five",
+       "front": true,
+       "plain": true
+      },
+      {
+       "p": "mono",
+       "x": 1310,
+       "y": 390,
+       "args": [
+        6,
+        84,
+        {
+         "fill": "#fffaf0",
+         "halo": "#2a1710",
+         "haloWidth": 16
+        }
+       ],
+       "at": "six",
+       "front": true,
+       "plain": true
+      },
+      {
+       "p": "mono",
+       "x": 1460,
+       "y": 390,
+       "args": [
+        7,
+        84,
+        {
+         "fill": "#fffaf0",
+         "halo": "#2a1710",
+         "haloWidth": 16
+        }
+       ],
+       "at": "seven",
+       "front": true,
+       "plain": true
+      }
+     ],
+     "sounds": [
+      [
+       "One",
+       "pop"
+      ],
+      [
+       "two",
+       "pop"
+      ],
+      [
+       "three",
+       "pop"
+      ],
+      [
+       "four",
+       "pop"
+      ],
+      [
+       "five",
+       "pop"
+      ],
+      [
+       "six",
+       "pop"
+      ],
+      [
+       "seven",
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Who's been left out?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "camp",
+     "chars": [
+      {
+       "who": "render",
+       "x": 250,
+       "pose": "point"
+      },
+      {
+       "who": "villager00",
+       "kind": 0,
+       "x": 560,
+       "pose": "idle",
+       "s": 0.78
+      },
+      {
+       "who": "villager11",
+       "kind": 1,
+       "x": 710,
+       "pose": "idle",
+       "s": 0.78
+      },
+      {
+       "who": "villager22",
+       "kind": 2,
+       "x": 860,
+       "pose": "idle",
+       "s": 0.78
+      },
+      {
+       "who": "villager43",
+       "kind": 4,
+       "x": 1010,
+       "pose": "idle",
+       "s": 0.78
+      },
+      {
+       "who": "villager04",
+       "kind": 0,
+       "x": 1160,
+       "pose": "idle",
+       "s": 0.78
+      },
+      {
+       "who": "villager15",
+       "kind": 1,
+       "x": 1310,
+       "pose": "idle",
+       "s": 0.78
+      },
+      {
+       "who": "villager26",
+       "kind": 2,
+       "x": 1460,
+       "pose": "idle",
+       "s": 0.78
+      },
+      {
+       "who": "villager3x",
+       "kind": 3,
+       "x": 1610,
+       "pose": "sad",
+       "s": 0.78
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1450,
+       "y": 560,
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "Gerald. It's always Gerald.",
+   "say": "[wearily] Gerald. It's always Gerald.",
+   "hold": 0.6,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "camp",
+     "chars": [
+      {
+       "who": "villager15",
+       "kind": 1,
+       "x": 1310,
+       "pose": "idle",
+       "s": 0.78
+      },
+      {
+       "who": "villager26",
+       "kind": 2,
+       "x": 1460,
+       "pose": "idle",
+       "s": 0.78
+      },
+      {
+       "who": "villager3x",
+       "kind": 3,
+       "x": 1610,
+       "pose": "sad",
+       "s": 0.78
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1500,
+       "y": 580,
+       "z": 2
+      }
+     ],
+     "roundel": "left",
+     "sounds": [
+      [
+       "always",
+       "sad"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Range stops before the end, just like a slice. To get to eight, ask for one, nine.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "camp",
+     "snippet": "full",
+     "heading": "Numbers in order",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 2
+      }
+     ],
+     "focus": [
+      {
+       "at": 0,
+       "lines": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Eight.",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "camp",
+     "chars": [
+      {
+       "who": "villager15",
+       "kind": 1,
+       "x": 1310,
+       "pose": "cheer",
+       "s": 0.78
+      },
+      {
+       "who": "villager26",
+       "kind": 2,
+       "x": 1460,
+       "pose": "cheer",
+       "s": 0.78
+      },
+      {
+       "who": "villager3x",
+       "kind": 3,
+       "x": 1610,
+       "pose": "cheer",
+       "s": 0.78
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1500,
+       "y": 560,
+       "z": 1.8
+      }
+     ],
+     "roundel": "left",
+     "props": [
+      {
+       "p": "mono",
+       "x": 1610,
+       "y": 390,
+       "args": [
+        8,
+        84,
+        {
+         "fill": "#f4d675",
+         "halo": "#2a1710",
+         "haloWidth": 16
+        }
+       ],
+       "at": 0,
+       "front": true,
+       "plain": true
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "cheer"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Leave out the start, and range counts from zero. Range eight gives you zero to seven. Still eight numbers.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "ranges",
+     "heading": "range(8)",
+     "marks": {
+      "row": "zero",
+      "last": "seven"
+     },
+     "sounds": [
+      [
+       "zero",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "To the armoury! What have we got?",
+   "chapter": "Dictionaries: look it up by name",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hall",
+     "chars": [
+      {
+       "who": "render",
+       "x": 520,
+       "from": "left"
+      },
+      {
+       "who": "tom",
+       "x": 1500,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "chest",
+       "x": 1060,
+       "y": 800,
+       "args": [
+        [
+         [
+          "'swords'",
+          1,
+          0
+         ],
+         [
+          "'turnips'",
+          7,
+          0
+         ]
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "It's a dictionary. Each drawer has a name on the front, called the key, and something inside it, the value.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hall",
+     "chars": [
+      {
+       "who": "render",
+       "x": 420,
+       "pose": "think"
+      },
+      {
+       "who": "tom",
+       "x": 1500,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "chest",
+       "x": 1060,
+       "y": 800,
+       "args": [
+        [
+         [
+          "'swords'",
+          1,
+          0
+         ],
+         [
+          "'turnips'",
+          7,
+          0
+         ]
+        ]
+       ],
+       "until": "inside"
+      },
+      {
+       "p": "chest",
+       "x": 1060,
+       "y": 800,
+       "args": [
+        [
+         [
+          "'swords'",
+          1,
+          0.1
+         ],
+         [
+          "'turnips'",
+          7,
+          1
+         ]
+        ]
+       ],
+       "at": "inside",
+       "pop": false
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1100,
+       "y": 520,
+       "z": 1.3
+      }
+     ],
+     "sounds": [
+      [
+       "inside",
+       "squeak"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Curly braces. Swords, one. Turnips, SEVEN?",
+   "say": "Curly braces. Swords, one. Turnips... [appalled] SEVEN?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hall",
+     "snippet": "lookup",
+     "heading": "The armoury",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": 0,
+       "n": 1
+      }
+     ],
+     "focus": [
+      {
+       "at": "SEVEN",
+       "lines": 1
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "It was a turnip sort of village.",
+   "hold": 0.6,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hall",
+     "chars": [
+      {
+       "who": "villager0a",
+       "kind": 0,
+       "x": 620,
+       "pose": "hold",
+       "held": "turnip"
+      },
+      {
+       "who": "villager1a",
+       "kind": 1,
+       "x": 880,
+       "pose": "hold",
+       "held": "turnip"
+      },
+      {
+       "who": "villager3a",
+       "kind": 3,
+       "x": 1140,
+       "pose": "hold",
+       "held": "turnip"
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 880,
+       "y": 480,
+       "z": 1.25
+      }
+     ],
+     "roundel": "right"
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "To look inside, put the key in square brackets.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hall",
+     "snippet": "lookup",
+     "heading": "The armoury",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "sad"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 1
+      },
+      {
+       "at": "put",
+       "n": 2
+      }
+     ],
+     "focus": [
+      {
+       "at": "square",
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       "put",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "And how many CANNONS?",
+   "say": "[hopefully] And how many CANNONS?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hall",
+     "snippet": "missing",
+     "heading": "The armoury",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "hero"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 1
+      },
+      {
+       "at": 0,
+       "n": 2
+      }
+     ],
+     "focus": [
+      {
+       "at": "CANNONS",
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Key error. Cannons.",
+   "say": "[alarmed] Key error! [groaning] Cannons...",
+   "hold": 0.7,
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hall",
+     "snippet": "missing",
+     "heading": "The armoury",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "fear"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": 0,
+     "faint": "Cannons",
+     "focus": [
+      {
+       "at": 0,
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ],
+      [
+       "Cannons",
+       "thud"
+      ]
+     ],
+     "shakes": [
+      {
+       "at": "Cannons"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "I've BROKEN him!",
+   "say": "[panicking] I've BROKEN him!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hall",
+     "chars": [
+      {
+       "who": "render",
+       "x": 560,
+       "pose": "fear"
+      },
+      {
+       "who": "tom",
+       "x": 1050,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "There's no such drawer, so he stops. If a key might be missing, use get, and tell him what you'd like instead.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hall",
+     "snippet": "get",
+     "heading": "Ask politely",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "think"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 1
+      },
+      {
+       "at": "use",
+       "n": 2
+      }
+     ],
+     "focus": [
+      {
+       "at": "tell",
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       "use",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Zero. See? Civilised.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "hall",
+     "snippet": "get",
+     "heading": "Ask politely",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "hips"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "out": 0,
+     "focus": [
+      {
+       "at": 0,
+       "lines": 2
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "Soldiers! Choose your weapons!",
+   "chapter": "Counting with a dictionary",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "camp",
+     "chars": [
+      {
+       "who": "render",
+       "x": 330,
+       "pose": "declare"
+      },
+      {
+       "who": "villager00",
+       "kind": 0,
+       "x": 820,
+       "pose": "idle",
+       "s": 1
+      },
+      {
+       "who": "villager11",
+       "kind": 1,
+       "x": 1140,
+       "pose": "idle",
+       "s": 1
+      },
+      {
+       "who": "villager22",
+       "kind": 2,
+       "x": 1460,
+       "pose": "idle",
+       "s": 1
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 430,
+       "z": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "Turnip. Sword. Turnip.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "camp",
+     "chars": [
+      {
+       "who": "render",
+       "x": 330,
+       "pose": "gasp"
+      },
+      {
+       "who": "villager0w",
+       "kind": 0,
+       "x": 820,
+       "pose": "idle",
+       "cues": [
+        {
+         "at": "Turnip",
+         "pose": "hold"
+        }
+       ]
+      },
+      {
+       "who": "villager3w",
+       "kind": 3,
+       "x": 1140,
+       "pose": "idle",
+       "cues": [
+        {
+         "at": "Sword",
+         "pose": "hold"
+        }
+       ]
+      },
+      {
+       "who": "villager2w",
+       "kind": 2,
+       "x": 1460,
+       "pose": "idle",
+       "cues": [
+        {
+         "at": "Turnip#2",
+         "pose": "hold"
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "item",
+       "x": 880,
+       "y": 560,
+       "args": [
+        "turnip",
+        1.1
+       ],
+       "at": "Turnip",
+       "front": true
+      },
+      {
+       "p": "item",
+       "x": 1200,
+       "y": 560,
+       "args": [
+        "sword",
+        1.1
+       ],
+       "at": "Sword",
+       "front": true
+      },
+      {
+       "p": "item",
+       "x": 1520,
+       "y": 560,
+       "args": [
+        "turnip",
+        1.1
+       ],
+       "at": "Turnip#2",
+       "front": true
+      }
+     ],
+     "roundel": "right",
+     "sounds": [
+      [
+       "Turnip",
+       "pop"
+      ],
+      [
+       "Sword",
+       "pop"
+      ],
+      [
+       "Turnip#2",
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Count them as they come. Start with an empty dictionary. For each one, get the count so far, or zero if it's new. Add one, and put it back.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "camp",
+     "snippet": "tally",
+     "heading": "Keeping a tally",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "read"
+      },
+      {
+       "who": "tom",
+       "x": 1120
+      }
+     ],
+     "type": [
+      {
+       "at": "empty",
+       "n": 1
+      },
+      {
+       "at": "each",
+       "n": 3
+      }
+     ],
+     "focus": [
+      {
+       "at": "empty",
+       "lines": 1
+      },
+      {
+       "at": "get",
+       "lines": 3
+      }
+     ],
+     "sounds": [
+      [
+       "empty",
+       "quill"
+      ],
+      [
+       "each",
+       "quill"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "First turnip: zero, plus one. Then a sword. Then the next turnip finds one already there, and makes it two.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "viz",
+     "viz": "tally",
+     "heading": "tally[item] = tally.get(item, 0) + 1",
+     "marks": {
+      "a": "First",
+      "b": "sword",
+      "c": "next"
+     },
+     "sounds": [
+      [
+       "First",
+       "pop"
+      ],
+      [
+       "sword",
+       "pop"
+      ],
+      [
+       "next",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Turnip, two. Sword, one.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "code",
+     "back": "camp",
+     "snippet": "tally",
+     "heading": "Keeping a tally",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "gasp"
+      },
+      {
+       "who": "tom",
+       "x": 1120,
+       "pose": "idle"
+      }
+     ],
+     "type": [
+      {
+       "at": -9,
+       "n": 4
+      }
+     ],
+     "focus": [
+      {
+       "at": 0,
+       "lines": 4
+      }
+     ],
+     "out": 0,
+     "sounds": [
+      [
+       0,
+       "scroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "My entire army has ONE sword?",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "camp",
+     "chars": [
+      {
+       "who": "render",
+       "x": 620,
+       "pose": "sad"
+      },
+      {
+       "who": "villager3s",
+       "kind": 3,
+       "x": 1150,
+       "pose": "wave"
+      }
+     ],
+     "props": [
+      {
+       "p": "item",
+       "x": 1080,
+       "y": 520,
+       "args": [
+        "sword",
+        1.2
+       ],
+       "front": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 880,
+       "y": 440,
+       "z": 1.25
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "And so, at dusk, they met the enemy.",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "night",
+     "chars": [
+      {
+       "who": "render",
+       "x": 260,
+       "pose": "hero"
+      },
+      {
+       "who": "villager00",
+       "kind": 0,
+       "x": 480,
+       "pose": "hold",
+       "s": 0.7
+      },
+      {
+       "who": "villager11",
+       "kind": 1,
+       "x": 595,
+       "pose": "hold",
+       "s": 0.7
+      },
+      {
+       "who": "villager22",
+       "kind": 2,
+       "x": 710,
+       "pose": "hold",
+       "s": 0.7
+      },
+      {
+       "who": "villager43",
+       "kind": 4,
+       "x": 825,
+       "pose": "hold",
+       "s": 0.7
+      },
+      {
+       "who": "villager04",
+       "kind": 0,
+       "x": 940,
+       "pose": "hold",
+       "s": 0.7
+      },
+      {
+       "who": "villager15",
+       "kind": 1,
+       "x": 1055,
+       "pose": "hold",
+       "s": 0.7
+      },
+      {
+       "who": "villager26",
+       "kind": 2,
+       "x": 1170,
+       "pose": "hold",
+       "s": 0.7
+      },
+      {
+       "who": "villager37",
+       "kind": 3,
+       "x": 1285,
+       "pose": "hold",
+       "s": 0.7
+      },
+      {
+       "who": "snail",
+       "x": 1580,
+       "flip": true,
+       "s": 0.95
+      }
+     ],
+     "props": [
+      {
+       "p": "item",
+       "x": 528,
+       "y": 640,
+       "args": [
+        "turnip",
+        0.62
+       ],
+       "front": true
+      },
+      {
+       "p": "item",
+       "x": 643,
+       "y": 640,
+       "args": [
+        "turnip",
+        0.62
+       ],
+       "front": true
+      },
+      {
+       "p": "item",
+       "x": 758,
+       "y": 640,
+       "args": [
+        "turnip",
+        0.62
+       ],
+       "front": true
+      },
+      {
+       "p": "item",
+       "x": 873,
+       "y": 640,
+       "args": [
+        "turnip",
+        0.62
+       ],
+       "front": true
+      },
+      {
+       "p": "item",
+       "x": 988,
+       "y": 640,
+       "args": [
+        "turnip",
+        0.62
+       ],
+       "front": true
+      },
+      {
+       "p": "item",
+       "x": 1103,
+       "y": 640,
+       "args": [
+        "turnip",
+        0.62
+       ],
+       "front": true
+      },
+      {
+       "p": "item",
+       "x": 1218,
+       "y": 640,
+       "args": [
+        "sword",
+        0.62
+       ],
+       "front": true
+      }
+     ],
+     "sounds": [
+      [
+       "enemy",
+       "choir"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "CHARGE!",
+   "say": "[screaming] CHAAARGE!",
+   "hold": 0.6,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "night",
+     "chars": [
+      {
+       "who": "render",
+       "x": 260,
+       "pose": "sword"
+      },
+      {
+       "who": "villager00",
+       "kind": 0,
+       "x": 480,
+       "pose": "hold",
+       "s": 0.7
+      },
+      {
+       "who": "villager11",
+       "kind": 1,
+       "x": 595,
+       "pose": "hold",
+       "s": 0.7
+      },
+      {
+       "who": "villager22",
+       "kind": 2,
+       "x": 710,
+       "pose": "hold",
+       "s": 0.7
+      },
+      {
+       "who": "villager43",
+       "kind": 4,
+       "x": 825,
+       "pose": "hold",
+       "s": 0.7
+      },
+      {
+       "who": "villager04",
+       "kind": 0,
+       "x": 940,
+       "pose": "hold",
+       "s": 0.7
+      },
+      {
+       "who": "villager15",
+       "kind": 1,
+       "x": 1055,
+       "pose": "hold",
+       "s": 0.7
+      },
+      {
+       "who": "villager26",
+       "kind": 2,
+       "x": 1170,
+       "pose": "hold",
+       "s": 0.7
+      },
+      {
+       "who": "villager37",
+       "kind": 3,
+       "x": 1285,
+       "pose": "hold",
+       "s": 0.7
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.7
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "fanfare"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "They thought it was lovely.",
+   "say": "[drily] They thought it was lovely.",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "night",
+     "chars": [
+      {
+       "who": "render",
+       "x": 260,
+       "pose": "gasp"
+      },
+      {
+       "who": "villager00",
+       "kind": 0,
+       "x": 640,
+       "pose": "pet",
+       "s": 0.8
+      },
+      {
+       "who": "villager11",
+       "kind": 1,
+       "x": 770,
+       "pose": "pet",
+       "s": 0.8
+      },
+      {
+       "who": "villager22",
+       "kind": 2,
+       "x": 900,
+       "pose": "pet",
+       "s": 0.8
+      },
+      {
+       "who": "villager43",
+       "kind": 4,
+       "x": 1030,
+       "pose": "pet",
+       "s": 0.8
+      },
+      {
+       "who": "snail",
+       "x": 1290,
+       "pose": "shut",
+       "flip": true,
+       "s": 1.1
+      },
+      {
+       "who": "villager15",
+       "kind": 1,
+       "x": 1480,
+       "pose": "pet",
+       "s": 0.8,
+       "flip": true
+      },
+      {
+       "who": "villager26",
+       "kind": 2,
+       "x": 1610,
+       "pose": "pet",
+       "s": 0.8,
+       "flip": true
+      },
+      {
+       "who": "villager37",
+       "kind": 3,
+       "x": 1740,
+       "pose": "pet",
+       "s": 0.8,
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1000,
+       "y": 430,
+       "z": 1.12
+      }
+     ],
+     "roundel": "right",
+     "sounds": [
+      [
+       0.3,
+       "cheer"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "render",
+   "text": "TRAITORS! Even GERALD?",
+   "say": "[betrayed] TRAITORS! Even... GERALD?",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "night",
+     "chars": [
+      {
+       "who": "render",
+       "x": 420,
+       "pose": "angry"
+      },
+      {
+       "who": "villager3s",
+       "kind": 3,
+       "x": 1050,
+       "pose": "wave",
+       "flip": true
+      },
+      {
+       "who": "snail",
+       "x": 1400,
+       "pose": "shut",
+       "flip": true,
+       "s": 1.1
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "render",
+       "z": 1.4
+      },
+      {
+       "at": "GERALD",
+       "x": 1200,
+       "y": 480,
+       "z": 1.35
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "tom",
+   "text": "Practise your loops, for free, at dunderquest dot com slash learn slash python.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "outro",
+     "back": "night",
+     "chars": [
+      {
+       "who": "tom",
+       "x": 240,
+       "pose": "explain"
+      },
+      {
+       "who": "snail",
+       "x": 1440,
+       "flip": true,
+       "s": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "errol",
+   "text": "Next time, Sir Render goes shopping.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "outro",
+     "back": "night",
+     "chars": [
+      {
+       "who": "tom",
+       "x": 240,
+       "pose": "idle"
+      },
+      {
+       "who": "snail",
+       "x": 1440,
+       "flip": true,
+       "s": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "colin",
+   "text": "Like and subscribe. Once for each of you.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "outro",
+     "back": "night",
+     "chars": [
+      {
+       "who": "tom",
+       "x": 240,
+       "pose": "idle"
+      },
+      {
+       "who": "colin",
+       "x": 1500,
+       "flip": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }
