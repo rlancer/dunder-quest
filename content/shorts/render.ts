@@ -89,11 +89,13 @@ function clipOf(beat: any): string {
   return path;
 }
 
-// The clip with its long pauses closed up, and the stretches where it talks.
-function tighten(clip: string) {
+// The clip with its long pauses closed up, and the stretches where it talks. Where lips move to it (`synced`: a beat
+// with a "shot"), only the silence after the last word goes.
+function tighten(clip: string, synced: boolean) {
   const dest = join(OUT, "tight", basename(clip).replace(/\.ogg$/, ".wav"));
   run("ffmpeg", ["-y", "-loglevel", "error", "-i", clip, "-af",
-    `silenceremove=stop_periods=-1:stop_duration=${PAUSE}:stop_threshold=-40dB:stop_silence=${PAUSE},atempo=${TEMPO}`, "-ar", "48000", "-ac", "1", dest]);
+    synced ? `areverse,silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.05,areverse,atempo=${TEMPO}`
+      : `silenceremove=stop_periods=-1:stop_duration=${PAUSE}:stop_threshold=-40dB:stop_silence=${PAUSE},atempo=${TEMPO}`, "-ar", "48000", "-ac", "1", dest]);
   const d = duration(dest);
   const log = spawnSync("ffmpeg", ["-hide_banner", "-i", dest, "-af", "silencedetect=n=-40dB:d=0.08", "-f", "null", "-"], { encoding: "utf8" }).stderr;
   const quiet: [number, number][] = [];
@@ -132,7 +134,7 @@ const actions: any[] = [];
 const voices: { path: string; at: number }[] = [];
 const sfx: { name: string; at: number }[] = [];
 for (const beat of short.beats) {
-  const clip = tighten(clipOf(beat));
+  const clip = tighten(clipOf(beat), Boolean(beat.shot));
   const start = t, end = start + clip.d;
   const when = (at: number | string) => {
     if (typeof at === "number") return start + at;

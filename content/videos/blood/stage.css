@@ -47,3 +47,8 @@ em { font-style: normal; color: var(--gold) }
 #end nav div:first-child { background: var(--bone); color: var(--ink) }
 #end b { display: block; margin: 56px 0 24px; font: 900 72px Libre; letter-spacing: -2px; color: var(--gold) }
 #end small { font: 800 34px/1.45 Libre; color: var(--bone) }
+/* An animated Short: the picture fills the page, darkened only where the words are. */
+.film #room { height: 1920px; mask-image: none }
+.film #stamp { left: 720px; font-size: 80px; padding: 9px 24px 2px; border-width: 8px }
+.film #room img { inset: 0; mask-image: linear-gradient(#000 88%, transparent); width: 1080px; height: 1920px; filter: none }
+.film #shade { background: linear-gradient(#0b1024cc, #0b102466 12%, transparent 20%, transparent 58%, #0b1024a0 76%, #0b1024e0 92%) }

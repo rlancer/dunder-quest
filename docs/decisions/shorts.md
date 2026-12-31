@@ -21,4 +21,6 @@ Decisions made with Rob, most with when they were made and what asked for them. 
 - **Float word-by-word captions cleanly over the scene** (bold outlined text over a subtle bottom scrim, no heavy bottom dialog box or duplicate character portrait), giving the reclaimed ~200 px back to larger artwork and larger, easier-to-read code panels.
 - **Fill the full 1080×1920 vertical frame** with a pre-blurred scene-synced ambient backdrop (and only non-essential decorative branding in the bottom mobile overlay zone) so there is zero dead black space on desktop, previews, or cross-posts while critical code and captions stay clear of YouTube's mobile buttons.
 
+## A story, with people who act
 
+(31 December 2026; Rob, on the first Blood Shorts: the characters just shaking isn't the bar, and there's no story, just people.) Cut-outs that bob while they talk aren't good enough for a cast of people, and a lesson handed round between speakers isn't a plot. Somebody has to want something, and the bug has to be what's in the way. *What is Blood* was made again with drawn shots animated by a video model and lip-synced to our own voices; [its README](../../content/videos/blood/README.md) has how. The code on screen is still set by the page and checked against the real compiler: a video model never draws it.
