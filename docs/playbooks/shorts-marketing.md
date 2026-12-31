@@ -20,7 +20,7 @@ From the numbers on 30 December 2026: 149 public videos, 8 subscribers, 2,958 ch
 A ranking gives people something to argue with, and a joke gives them a reason to stay. (The hosting tier list's Short got 17, so a tier list isn't enough by itself.) So, in order:
 
 1. [ ] **Find out where the footgun video's 575 views came from.** YouTube Studio → that video → Analytics → Reach → Traffic source types. Our API token can't read this. Search says make more videos with that title's shape; Browse or Suggested says the thumbnail did it; External says somebody posted it, and it's worth finding out where.
-2. [ ] **Put out the Git ranking** (`git-disaster-tier-list` and its Short) once Rob has watched them, then compare it with the footgun video at 2 and 7 days before making a third.
+2. [x] **Put out the Git ranking**: `git-disaster-tier-list` (`w_XS8DtHowo`) and its Short (`LCWjDM99oZ4`) went public on 31 December 2026. Compare them with the footgun video on 2 and 7 January before making a third.
 3. [ ] **Schedule the quiz posts** in `content/daily/youtube/`. `bun content/daily/posts.ts <first day> 14` writes the next batch.
 4. [ ] **Post the launch copy** in Section 5, a different place each week, with Rob's approval each time. Show HN first.
 5. [ ] **Studio's by-hand jobs** on the four videos above: a pinned comment that asks for an opinion, and an end screen or Related Video pointing at the topic's video course.
@@ -283,5 +283,5 @@ Console reviews tools, and this isn't one. Don't pitch the lessons. If anything,
 #### 6. TLDR (`tldr.tech`)
 
 - **Subject:** The most dangerous Git command isn't the one you think
-- **Copy (once the Git ranking is public):**
-  > Seven Git commands, ranked by one question: can you get it back? `branch -D` prints you a receipt. `reset --hard` is mostly undoable. `clean -fdx` isn't, and the one at the top is the one you ran this morning. A five-minute cartoon, with every disaster done in real Git and how to undo each in the description. (link once it's up)
+- **Copy:**
+  > Seven Git commands, ranked by one question: can you get it back? `branch -D` prints you a receipt. `reset --hard` is mostly undoable. `clean -fdx` isn't, and the one at the top is the one you ran this morning. A five-minute cartoon, with every disaster done in real Git and how to undo each in the description. https://www.youtube.com/watch?v=w_XS8DtHowo

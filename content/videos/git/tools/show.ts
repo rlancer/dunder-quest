@@ -67,7 +67,7 @@ export function write(slug: string, m: { title: string; ytTitle: string; summary
     youtube: {
       title: m.ytTitle,
       description: `${m.summary}\n\n${m.story}\n\n${m.extra}\n\nChapters\n${chapters.map((c) => `${c.at} ${c.title}`).join("\n")}\n\nMore Git, free: one-minute videos and a quiz at https://dunderquest.com/learn/git/\n\nLike and subscribe for more Dunder Quest coding lessons! ${m.hashtags}`,
-      tags: m.tags, playlists: ["Dunder Quest", "Lessons"], video: old.youtube?.video ?? "", ...(old.youtube?.published ? { published: old.youtube.published } : {}),
+      tags: m.tags, playlists: ["Prince of Versions", "Lessons"], video: old.youtube?.video ?? "", ...(old.youtube?.published ? { published: old.youtube.published } : {}),
     },
     runs, beats,
   };

@@ -2,7 +2,7 @@
 
 The Git videos, as awards night at a palace: a paper theatre with the cast of [Prince of Versions](../../../games/prince/AGENTS.md). Made in December 2026 after the languages tier list turned out to be the channel's most-watched video. The ask was that everything be funny and very engaging, like the [Python remake](../python/README.md), so it's built the same way: paper puppets, a gag in every shot, and nothing that isn't true.
 
-**Status:** `git-disaster-tier-list` (5:38) and its Short, [`prince-worst-git-command`](../../shorts/git/prince-worst-git-command/) (49 s), are made and not uploaded. They go up when Rob has watched them; then add `git` to `COURSE_TOPICS` in `site/static/social/bar.ts`.
+**Status:** both are live on YouTube (31 December 2026): `git-disaster-tier-list` (5:38, [w_XS8DtHowo](https://www.youtube.com/watch?v=w_XS8DtHowo)) and its Short, [`prince-worst-git-command`](../../shorts/git/prince-worst-git-command/) (49 s, [LCWjDM99oZ4](https://www.youtube.com/shorts/LCWjDM99oZ4)).
 
 **The premise.** Grand Vizier Rebasir hosts the Golden Ruins, for the Git command that's ruined the most days. He's also a nominee, and has already put up a shelf. Princess Shirin judges on one rule: **can you get it back?** The Prince has brought a week of work.
 
