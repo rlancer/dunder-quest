@@ -38,4 +38,5 @@ deploy/.cloudflare/
 # YouTube Shorts & Video Lessons renders (content/shorts/README.md)
 content/shorts/*/*/out/
 content/videos/*/*/out/
+content/videos/*/music/raw/
 

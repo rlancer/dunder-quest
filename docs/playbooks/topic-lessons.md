@@ -169,6 +169,7 @@ Every episode folder must include `verify.ts` (run automatically by `render.ts`)
 6. **Synthesize voices** (uses `ELEVEN_RAW_API_KEY` / `ELEVENLABS_API_KEY` or `OPENROUTER_API_KEY`):
    ```bash
    python3 content/videos/voice.py <slug>
+   python3 content/videos/listen.py <slug>   # hears whether each clip says what's written, and only once
    ```
 7. **Generate contact sheet & lock exact chapters:**
    ```bash

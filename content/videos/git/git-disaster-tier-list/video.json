@@ -92,9 +92,11 @@
   "stage": "content/videos/git/art/stage.jpg"
  },
  "music": {
-  "file": "games/prince/assets/audio/music_title.ogg",
-  "gain_db": -13,
-  "duck": true
+  "file": "content/videos/git/music/gala.ogg",
+  "gain_db": -9,
+  "duck": {
+   "ratio": 5
+  }
  },
  "sfxFiles": {
   "applause": "content/videos/git/sfx/applause.ogg",
@@ -636,6 +638,7 @@
       }
      ],
      "clap": true,
+     "music": "content/videos/git/music/gala.ogg",
      "slam": {
       "at": "prize",
       "top": "tonight, live from the palace",
@@ -1177,8 +1180,8 @@
   },
   {
    "who": "vizier",
-   "text": "A RECEIPT?",
-   "say": "[shrieking, betrayed] A RECEIPT?",
+   "text": "A receipt? A RECEIPT?",
+   "say": "[shrieking, betrayed] A receipt? A RECEIPT?",
    "hold": 0.3,
    "do": [
     {
@@ -2396,6 +2399,7 @@
        ]
       }
      ],
+     "hush": true,
      "cams": [
       {
        "at": 0,
@@ -2448,6 +2452,7 @@
        ]
       }
      ],
+     "hush": true,
      "cams": [
       {
        "at": 0,
@@ -3030,6 +3035,7 @@
       }
      ],
      "clap": true,
+     "music": "content/videos/git/music/brass.ogg",
      "sounds": [
       [
        "Git",
@@ -3041,8 +3047,8 @@
   },
   {
    "who": "cleaner",
-   "text": "Effie Dix! Ooh, look at the STATE of this place!",
-   "say": "[bright cockney] Effie Dix! [gasping] Ooh, look at the STATE of this place!",
+   "text": "Effie! F, D, X! Ooh, look at the STATE of this place!",
+   "say": "[bright cockney, introducing herself] EFFIE! [proudly] F, D, X! [gasping] Ooh, look at the STATE of this place!",
    "do": [
     {
      "at": 0,
@@ -4014,6 +4020,7 @@
       }
      ],
      "mute": false,
+     "hush": true,
      "sounds": [
       [
        0.1,
@@ -4253,6 +4260,7 @@
        ]
       }
      ],
+     "hush": true,
      "props": [
       {
        "p": "envelope",
@@ -4357,7 +4365,7 @@
   {
    "who": "dot",
    "text": "I just pick things up, dear. Git add, dot.",
-   "say": "[warmly] I just pick things up, dear. Git add, dot.",
+   "say": "[warmly] I just pick things up, dear. [slowly and very clearly] Git. Add. DOT.",
    "hold": 0.4,
    "do": [
     {
@@ -4636,6 +4644,7 @@
        "look": 0
       }
      ],
+     "hush": true,
      "cams": [
       {
        "at": 0,
@@ -4709,6 +4718,7 @@
       }
      ],
      "clear": true,
+     "hush": true,
      "mark": [
       {
        "at": "end+0.6",
@@ -4767,6 +4777,7 @@
       }
      ],
      "dim": 0.35,
+     "hush": true,
      "cams": [
       {
        "at": 0,
@@ -5095,6 +5106,7 @@
        }
       }
      ],
+     "hush": true,
      "cams": [
       {
        "at": 0,
