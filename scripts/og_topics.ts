@@ -29,7 +29,7 @@ const portrait = (key: TopicKey) => {
 function photo(key: TopicKey, style: string): string {
   const { wall, glow, tall }: Profile = DATES[key];
   return `<div class="card" style="${style}"><div class="photo" style="background:radial-gradient(circle at 50% 60%, ${glow} 0 150px, ${wall} 151px)">
-    <img src="${portrait(key)}" style="height:${Math.round((tall ?? 300) * 1.2)}px"></div><b>${TOPICS[key].word}</b></div>`;
+    <img src="${portrait(key)}" style="height:${Math.round((tall ?? 300) * 1.2)}px${key === "blood" ? ";image-rendering:auto" : ""}"></div><b>${TOPICS[key].word}</b></div>`;
 }
 
 const html = (body: string) => `<!doctype html><meta charset="utf-8">
