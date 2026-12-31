@@ -390,6 +390,8 @@ main { display: block; position: relative; z-index: 1; }
   background: radial-gradient(circle at 50% 60%, var(--glow) 0 124px, var(--wall) 125px);
 }
 .date-photo img { display: block; width: auto; height: 300px; max-width: 90%; object-fit: contain; object-position: 50% 100%; image-rendering: pixelated; }
+/* Vlad is drawn, not pixel art, so he's scaled smoothly. */
+:is(.date-photo, .learn-hello, .learn-quiz) img[src$="dates/blood.png"] { image-rendering: auto; }
 .date-match {
   position: absolute; left: 50%; bottom: 14px; padding: 10px 24px 14px; white-space: nowrap; visibility: hidden;
   background: var(--cherry); color: #ffffff; font: clamp(1.8rem, 3.4vw, 2.7rem)/1 var(--display); transform: translateX(-50%) rotate(-6deg);
