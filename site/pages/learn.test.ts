@@ -456,7 +456,7 @@ describe("topics, game-less topic hubs, and MCP written lessons", () => {
   });
 });
 
-for (const [topic, series] of [["auth", "The Glass Sea"], ["hosting", "Hosting Nightmares"], ["ai", "Token's Eleven"]] as const) {
+for (const [topic, series] of [["auth", "Deny"], ["hosting", "Hosting Nightmares"], ["ai", "Token's Eleven"]] as const) {
   test(`${topic} lessons cue ${series}'s published episodes at their real chapters`, () => {
     const course = topicVideos(topic);
     expect(course.length).toBeGreaterThan(0);

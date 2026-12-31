@@ -16,15 +16,18 @@ export const CAST: Record<string, { name: string; voice: string }> = {
   noah: { name: "Noah Entry", voice: "7rQX8r6PVq3gfJ8rZzyE" },
   baron: { name: "The Baron Mallory", voice: "tUVMjP56ZNYXlKLsRXbo" },
   polly: { name: "Polly Cy", voice: "NNlPuk2Pv2RnraA6G8yp" },
+  samuel: { name: "Lord Samuel", voice: "UlQzP061AqptrSLuYnFf" },
+  bob: { name: "Bob Okafor", voice: "lL4hpA5hxNF3ovpnRQT5" },
+  kerry: { name: "Kerry B. Ross", voice: "r3jX8PdCqoCV8ddsyMEg" },
 };
 /** Sound effects, and how loud each plays (dB). Ours are in sfx/; the rest are The Golden Ruins' and Sir Render's. */
-export const SFX: Record<string, number> = { rumble: -9, groan: -8, gulp: -6, tone: -12, stone: -11, knock: -7, doors: -12, balloon: -7, deflate: -12, shimmer: -15, hiss: -10, gasp: -13, stamp: -7, ding: -13, sad: -9, choir: -11, titter: -13, whoosh: -13, pop: -14, thud: -9, boom: -9, cheer: -13, parp: -8 };
+export const SFX: Record<string, number> = { rumble: -9, groan: -8, gulp: -6, tone: -12, stone: -11, knock: -7, doors: -12, balloon: -7, deflate: -12, shimmer: -15, hiss: -10, gasp: -13, stamp: -7, ding: -13, sad: -9, choir: -11, titter: -13, whoosh: -13, pop: -14, thud: -9, boom: -9, cheer: -13, parp: -8, beep: -11, phone: -12, fanfare: -10, barks: -10, crowd: -13, pour: -9, squeak: -10, squelch: -11, slide: -12, coins: -10, applause: -14 };
 
 type Time = number | string;
 export type Any = Record<string, any>;
 /** Someone in the picture: O(x, pose, extras). x is 0 to 1920 across the stage. */
 const who = (name: string) => (x: number, pose?: string | null, o: Any = {}) => ({ who: name, x, ...(pose ? { pose } : {}), ...o });
-export const O = who("otto"), M = who("mother"), N = who("noah"), B = who("baron"), P = who("polly"), A = who("alice");
+export const O = who("otto"), M = who("mother"), N = who("noah"), B = who("baron"), P = who("polly"), A = who("alice"), S = who("samuel"), K = who("bob"), W = who("worker"), D = who("kerry");
 export const to = (...steps: [Time, string | null, Any?][]) => steps.map(([at, pose, o]) => ({ at, ...(pose ? { pose } : {}), ...o }));
 export const scene = (back: string, chars: Any[], o: Any = {}) => ({ at: 0, kind: "scene", back, chars, ...o });
 /** A lesson card's code, carved in a slab. The snippet is a run of that card's lines: all of it, or `cut` [first, last]. */

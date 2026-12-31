@@ -15,19 +15,25 @@ const POSES = {
   otto: {
     idle: { la: [-16, -8], ra: [16, 18] }, hero: { la: [-44, 80], ra: [44, -80], head: -7, brow: 7, smile: .9, lookY: -.5 }, talk: { la: [-18, -14], ra: [58, 52], brow: 5 }, both: { la: [-72, -46], ra: [72, 46], brow: 10, tilt: -8 }, point: { la: [-18, -20], ra: [88, 4], lean: 3, brow: 5 }, plead: { la: [-28, 122], ra: [28, -122], brow: 12, tilt: -22, smile: -.6 },
     shock: { la: [-126, -84], ra: [126, 84], eye: 'wide', brow: 17, tilt: -14, lean: -5 }, fear: { la: [-138, -36], ra: [138, 36], eye: 'wide', brow: 18, tilt: -20, lean: -8, smile: -.8 }, sad: { la: [-8, -4], ra: [8, 4], head: 14, eye: 'half', tilt: -26, lookY: .8, smile: -.9 }, angry: { la: [-40, 76], ra: [96, 40], tilt: 24, brow: -2, lean: 5, smile: -.8 }, flat: { la: [-12, -6], ra: [12, 6], eye: 'half', smile: -.1, look: 0 },
+    silly1: { la: [-150, -40], ra: [40, -100], lean: 18, head: -14, brow: 12 }, silly2: { la: [40, 100], ra: [160, 20], lean: -20, head: 16, eye: 'wide' }, silly3: { la: [-90, -90], ra: [90, 90], head: 0, eye: 'shut', smile: 1 },
     up: { la: [-14, -8], ra: [14, 8], head: -15, lookY: -1, eye: 'wide', brow: 12 }, box: { la: [-18, 20], ra: [76, 8], lean: 5, brow: 8, tilt: -14 }, pain: { la: [-150, -20], ra: [76, 8], lean: -9, head: -13, eye: 'wide', brow: 18, tilt: -26, smile: -1 }, knock: { la: [-16, -8], ra: [96, 60], lean: 3 }, read: { la: [-20, 96], ra: [20, 96], head: 8, lookY: .8 }, hold: { la: [-16, -8], ra: [40, 104], brow: 6, smile: .9 }, vision: { la: [-60, -20], ra: [96, 100], head: -10, eye: 'shut', brow: 10, tilt: -10 }, pant: { la: [-10, 60], ra: [10, -60], lean: 22, head: 8, eye: 'half', tilt: -16 },
   },
   mother: {
-    idle: { la: [-20, 40], ra: [20, -40], cross: true }, portent: { la: [-70, -60], ra: [70, 60], head: -5, brow: 7 }, point: { la: [-20, 40], ra: [84, 8], lean: 2 }, explain: { la: [-20, 40], ra: [60, 62], brow: 4 }, count: { la: [-20, 40], ra: [40, 112], brow: 4, head: 3 }, flat: { la: [-20, 40], ra: [20, -40], cross: true, eye: 'half', smile: 0, look: 0, tilt: -8 }, tone: { la: [-60, -30], ra: [104, 20], lean: 7, eye: 'wide', tilt: 16, glint: .75 }, slow: { la: [-20, 40], ra: [20, -40], cross: true, head: 9, eye: 'half' }, hush: { la: [-20, 40], ra: [36, 140], brow: 6 }, turn: { la: [-20, 40], ra: [20, -40], cross: true, head: -8, look: 1 },
+    idle: { la: [-20, 40], ra: [20, -40], cross: true }, portent: { la: [-70, -60], ra: [70, 60], head: -5, brow: 7 }, point: { la: [-20, 40], ra: [84, 8], lean: 2 }, explain: { la: [-20, 40], ra: [60, 62], brow: 4 }, count: { la: [-20, 40], ra: [40, 112], brow: 4, head: 3 }, flat: { la: [-20, 40], ra: [20, -40], cross: true, eye: 'half', smile: 0, look: 0, tilt: -8 }, silly1: { la: [-140, -40], ra: [50, -90], lean: 16, head: -12, eye: 'half' }, silly2: { la: [30, 90], ra: [150, 30], lean: -18, head: 12, eye: 'half' }, silly3: { la: [-90, -90], ra: [90, 90], eye: 'half', smile: 0 }, mind: { la: [-20, 40], ra: [20, -40], cross: true, eye: 'tear', smile: .3, head: 6 },
+    tone: { la: [-60, -30], ra: [104, 20], lean: 7, eye: 'wide', tilt: 16, glint: .75 }, slow: { la: [-20, 40], ra: [20, -40], cross: true, head: 9, eye: 'half' }, hush: { la: [-20, 40], ra: [36, 140], brow: 6 }, turn: { la: [-20, 40], ra: [20, -40], cross: true, head: -8, look: 1 },
   },
-  noah: { idle: { la: [-14, 14], ra: [18, 34] }, halt: { la: [-14, 14], ra: [86, 74], brow: 4, tilt: 10 }, shrug: { la: [-40, -80], ra: [40, 80], brow: 10 }, fond: { la: [-14, 14], ra: [30, 70], eye: 'happy', head: 7, smile: .8 }, no: { la: [-14, 14], ra: [18, 34], eye: 'half', smile: -.2, look: 0 }, read: { la: [-14, 14], ra: [44, 92], head: 9, lookY: .8 }, mug: { la: [-14, 14], ra: [40, 104], head: 5 }, alarm: { la: [-120, -60], ra: [120, 60], eye: 'wide', brow: 14, tilt: -16 }, wave: { la: [-14, 14], ra: [140, 20], eye: 'happy', head: -5 }, cry: { la: [-14, 14], ra: [110, 100], eye: 'tear', tilt: -20, head: 8 } },
+  noah: { silly1: { la: [-140, -40], ra: [40, -60], lean: 12, head: -10, eye: 'wide' }, silly2: { la: [40, 60], ra: [150, 30], lean: -14, head: 10, eye: 'wide' }, silly3: { la: [-90, -90], ra: [90, 90], eye: 'happy' }, idle: { la: [-14, 14], ra: [18, 34] }, halt: { la: [-14, 14], ra: [86, 74], brow: 4, tilt: 10 }, shrug: { la: [-40, -80], ra: [40, 80], brow: 10 }, fond: { la: [-14, 14], ra: [30, 70], eye: 'happy', head: 7, smile: .8 }, no: { la: [-14, 14], ra: [18, 34], eye: 'half', smile: -.2, look: 0 }, read: { la: [-14, 14], ra: [44, 92], head: 9, lookY: .8 }, mug: { la: [-14, 14], ra: [40, 104], head: 5 }, alarm: { la: [-120, -60], ra: [120, 60], eye: 'wide', brow: 14, tilt: -16 }, wave: { la: [-14, 14], ra: [140, 20], eye: 'happy', head: -5 }, cry: { la: [-14, 14], ra: [110, 100], eye: 'tear', tilt: -20, head: 8 } },
   baron: { idle: { la: [-40, -20], ra: [40, 20] }, both: { la: [-104, -40], ra: [104, 40], brow: 8, smile: 1 }, sly: { la: [-24, 110], ra: [24, -110], head: 6, eye: 'half', smile: 1 }, present: { la: [-30, -10], ra: [92, 30], brow: 6, smile: 1, lean: 4 }, shock: { la: [-140, -40], ra: [140, 40], eye: 'wide', brow: 14, tilt: -40, smile: -.8 }, fall: { la: [-160, 0], ra: [160, 0], eye: 'wide', brow: 16, tilt: -40, smile: -1 } },
   polly: { idle: { la: [-14, -10], ra: [14, 20] }, reach: { la: [-14, -10], ra: [88, 14], brow: 5 }, away: { la: [-14, -10], ra: [14, 20], look: -1 } },
-  alice: { idle: { gape: .3 }, wide: { gape: 1 }, small: { gape: .02 }, hum: { gape: .55, hum: 1 } },
+  samuel: { idle: { la: [-20, 30], ra: [30, 60] }, declaim: { la: [-50, -30], ra: [126, 30], head: -9, brow: 10 }, read: { la: [-20, 40], ra: [44, 92], head: 6, lookY: .7 }, point: { la: [-30, 60], ra: [92, 6], brow: 8, lean: 3 }, huff: { la: [-40, 78], ra: [40, -78], head: -8, eye: 'half', smile: -.7 } },
+  bob: { idle: { la: [-12, 10], ra: [14, 24] }, hope: { la: [-28, 118], ra: [28, -118], brow: 12, tilt: -14, eye: 'wide' }, joy: { la: [-130, -30], ra: [130, 30], brow: 14, eye: 'happy', smile: 1, head: -6 }, shrug: { la: [-34, -80], ra: [34, 80], brow: 9 }, shifty: { la: [-14, 40], ra: [100, 110], eye: 'half', look: -1 }, wave: { la: [-12, 10], ra: [140, 20], eye: 'happy', smile: 1 } },
+  worker: { idle: {} },
+  kerry: { idle: { la: [-14, 0], ra: [14, 0] }, stern: { la: [-14, 0], ra: [14, 0], tilt: 16, brow: 0, eye: 'half' }, point: { la: [-14, 0], ra: [70, 0], brow: 6 }, shock: { la: [-60, 0], ra: [60, 0], eye: 'wide', brow: 12 }, soft: { la: [-14, 0], ra: [14, 0], eye: 'happy', brow: 8 } },
+  alice: { idle: { gape: .3 }, lean: { gape: .05, eye: 'half' }, wide: { gape: 1 }, small: { gape: .02 }, hum: { gape: .55, hum: 1 } },
 };
 // What someone does with their hands while they talk, a gesture a sentence, unless the shot says otherwise.
-const TALK = { otto: ['talk', 'both', 'point'], mother: ['explain', 'count', 'portent', 'point'], noah: ['idle', 'shrug', 'read'], baron: ['both', 'present', 'sly'], polly: ['idle'], alice: ['hum'] };
-const SIZE = { otto: .92, mother: .94, noah: 1.02, baron: .95, polly: 1, alice: 1 };
+const TALK = { otto: ['talk', 'both', 'point'], mother: ['explain', 'count', 'portent', 'point'], noah: ['idle', 'shrug', 'read'], baron: ['both', 'present', 'sly'], polly: ['idle'], alice: ['hum'], samuel: ['declaim', 'read', 'point'], bob: ['idle', 'hope', 'shrug'], worker: ['idle'], kerry: ['idle', 'point', 'stern'] };
+const SIZE = { otto: .92, mother: .94, noah: 1.02, baron: .95, polly: 1, alice: 1, samuel: .96, bob: .94, worker: 1, kerry: 1.02 };
 const NUM = { head: 0, lean: 0, brow: 0, tilt: 0, lookY: 0, gape: 0 };
 const blend = (a, b, k) => {
   const o = { ...b };
@@ -37,6 +43,8 @@ const blend = (a, b, k) => {
 };
 const beatAt = t => TL.beats.findLast(b => t >= b.start - .02 && t <= b.end + .05);
 
+// What a shot can put straight on a character: costumes, and how they hold themselves.
+const worn = ch => Object.fromEntries(['crown', 'balloons', 'boxhat', 'lanyard', 'necklace', 'hatless', 'mouthOpen', 'hop', 'shiver', 'act', 'dusty', 'gape', 'eye', 'look', 'lookY'].filter(k => ch[k] !== undefined).map(k => [k, ch[k]]));
 // Who's doing what right now. `ch`: { who, x, y, s, flip, pose, from, cues: [{at, pose, x, speed, flip, ...}] }.
 function acting(ch, i, t) {
   const a = TL.actions[i], age = t - a.t, who = ch.who, beat = beatAt(t), talking = beat?.who === who && !ch.mute, clock = Math.round(t * FPS), seed = hash(who);
@@ -64,7 +72,7 @@ function acting(ch, i, t) {
   }
   poses.sort((p1, p2) => p1[0] - p2[0]);
   const idx = Math.max(0, poses.findLastIndex(p1 => p1[0] <= age)), cur = POSES[who][poses[idx][1]] ?? {}, before = idx > 0 ? POSES[who][poses[idx - 1][1]] : cur;
-  const o = { ...blend(before ?? cur, cur, backOut((age - poses[idx][0]) / .28)), ...ch.face, ...extra, clock, walk };
+  const o = { ...blend(before ?? cur, cur, backOut((age - poses[idx][0]) / .28)), ...worn(ch), ...ch.face, ...extra, clock, walk };
   // Mouth, blinks, and a head that never sits quite still.
   o.mouth = talking ? beat.mouth[Math.min(beat.mouth.length - 1, Math.max(0, Math.floor((t - beat.start) * 12)))] ?? 0 : 0;
   if (o.mouthOpen !== undefined) o.mouth = o.mouthOpen;
@@ -80,8 +88,8 @@ function acting(ch, i, t) {
     const other = beat && !talking ? (a.chars ?? []).find(q => q.who === beat.who) : null;
     if (o.look === undefined) o.look = other ? clamp(((other.x ?? 500) - x) / 260, -1, 1) * (flip ? -1 : 1) : a.kind !== 'scene' && !talking ? .9 * (flip ? -1 : 1) : [.4, .4, .75, .1][Math.floor((clock + seed) / 30) % 4];
   } else flip = facing < 0;
-  const k = (ch.s ?? 1) * SIZE[who];
-  return { x, y: y - Math.abs(walk) * (who === 'mother' ? 0 : 9) - (o.hop ? Math.abs(Math.sin(clock * .8)) * o.hop : 0), flip, k, q: { ...o, mirrored: flip, held: (o.held ?? ch.held) ? at(0, 0, PROPS[(o.held ?? ch.held)[0]](...(o.held ?? ch.held).slice(1)), 0, flip ? -1 : 1, 1) : undefined }, who };
+  const k = (ch.s ?? 1) * SIZE[who], hold = 'held' in o ? o.held : ch.held;
+  return { x, y: y - Math.abs(walk) * (who === 'mother' ? 0 : 9) - (o.hop ? Math.abs(Math.sin(clock * .8)) * o.hop : 0), flip, k, q: { ...o, mirrored: flip, held: hold ? at(0, 0, PROPS[hold[0]](...hold.slice(1)), 0, flip ? -1 : 1, 1) : undefined }, who };
 }
 const flat = (svg, col) => svg.replace(/(fill|stroke)="(?!none)[^"]*"/g, `$1="${col}"`).replace(/ opacity="[^"]*"/g, '').replace(/<text.*?<\/text>/g, '');
 // Everyone throws a long hard shadow along the floor, away from the sun.
@@ -94,7 +102,7 @@ const puppet = (ch, i, t) => {
 
 // ---------- props ----------
 // { p: 'glass', args: [...], x, y, s, rot, at, until, front, pop, drop, to: { x, y, rot, s, dur, after, arc } }.
-const PROPS = { token: (...z) => at(0, 70, tablet(...z), 0, .8), glass, plinth, beam, box, fakebox, tablet, ticket, mug, clip, slabnum, chip, pain, puff, words: (s, size, o) => words(0, 0, s, size, o), mono: (s, size, o) => mono(0, 0, s, size, o) };
+const PROPS = { token: (...z) => at(0, 16, tablet(...z), 0, .66), code: () => at(92, 6, ticket(), 0, .58), pass: (...z) => at(112, 6, stub(...z), 0, .62), tape: () => at(0, 50, cassette(), 0, .7), cup: (v = 1) => at(0, 40, glass(v), 0, .62), sheet: () => at(0, 20, scroll(['xmlns:', 'samlp=', 'urn:']), 0, .62), glass, plinth, beam, box, fakebox, tablet, ticket, mug, clip, slabnum, chip, pain, puff, wellsign, scroll, seal, letter, phone, giftshop, oldmap, envelope, crowd, sundial, window3, counter, stub, cassette, bigtap, splash, halo, words: (s, size, o) => words(0, 0, s, size, o), mono: (s, size, o) => mono(0, 0, s, size, o) };
 const LIVE = { dust: (k) => dust(k), knock: (k) => knock(k * 1.6), shock: (k) => shock(k), runner: (k, clock) => runner(clock) };
 function props(list, age, front, t) {
   return (list ?? []).filter(q => !!q.front === front && age >= (q.at ?? -1) && age < (q.until ?? 1e9)).map(q => {
@@ -106,7 +114,7 @@ function props(list, age, front, t) {
     return at(x, y, PROPS[q.p](...(q.args ?? [])), rot + (q.wobble ? Math.sin(clock * 1.7) * q.wobble : 0), (q.flip ? -1 : 1) * s * k, s * k);
   }).join('');
 }
-const BUST = { otto: [2, -390, .78], mother: [2, -530, .62], noah: [2, -450, .64], baron: [2, -290, .86], polly: [2, -400, .74], alice: [0, -1000, .2] };
+const BUST = { otto: [2, -390, .78], mother: [2, -530, .62], noah: [2, -450, .64], baron: [2, -290, .86], polly: [2, -400, .74], alice: [0, -1000, .2], samuel: [2, -430, .7], bob: [4, -350, .78], worker: [0, -150, .8], kerry: [2, -400, .55] };
 function camera(a, i, t) {
   const age = t - a.t, wide = { x: 960, y: 540, z: 1 }, span = (TL.actions[i + 1]?.t ?? TL.T) - a.t;
   const spot = q => {
@@ -189,7 +197,7 @@ const superOf = (q, age) => { if (!q || age < (q.at ?? 0) || age > (q.until ?? 1
 // A speaker who isn't in the picture talks from a round window.
 function porthole(who, x, y, r, t, i) {
   const b = beatAt(t), k = backOut((t - b.start) / .2), [bx, by, bs] = BUST[who], z = bs * r / 128, a = acting({ who, x: 0, y: 0 }, i, t);
-  return at(x, y, c(0, 0, r + 12, BONE) + c(0, 0, r, { otto: '#8a4526', mother: '#26343f', noah: '#5b423a', baron: '#4c2540', polly: '#d97b34' }[who]) + `<clipPath id="ph"><circle cx="0" cy="0" r="${r}"/></clipPath><g clip-path="url(#ph)">` + at(-bx * z, -by * z + 20, PUPPETS[who](a.q), 0, z) + '</g>', 0, Math.max(.01, k));
+  return at(x, y, c(0, 0, r + 12, BONE) + c(0, 0, r, { otto: '#8a4526', mother: '#26343f', noah: '#5b423a', baron: '#4c2540', polly: '#d97b34', samuel: '#5b423a', bob: '#4a3438', kerry: '#26343f' }[who]) + `<clipPath id="ph"><circle cx="0" cy="0" r="${r}"/></clipPath><g clip-path="url(#ph)">` + at(-bx * z, -by * z + 20, PUPPETS[who](a.q), 0, z) + '</g>', 0, Math.max(.01, k));
 }
 function draw(t) {
   const { actions } = TL; let i = actions.findLastIndex(q => q.t <= t + 1e-6); if (i < 0) i = 0;
