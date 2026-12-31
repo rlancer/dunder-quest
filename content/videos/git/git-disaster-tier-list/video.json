@@ -1,0 +1,5369 @@
+{
+ "series": "Prince of Versions",
+ "title": "Git Commands Ranked by How Badly They Can Ruin Your Day",
+ "summary": "Seven dangerous Git commands go up for an award, on one rule: can you get it back? How to undo branch -D, stash drop, reset --hard, rebase and a force push, and why the sweet old lady who runs git add . is the worst of them.",
+ "level": "beginner",
+ "duration": "5 min 36 sec",
+ "durationIso": "PT5M36S",
+ "thumbnail": "videos/git-disaster-tier-list.png",
+ "thumbnailAlt": "A paper-cut Grand Vizier clutches his face in horror beside a tiny smiling old lady with an enormous handbag and a red S tier badge. The words: worst Git command? It's her.",
+ "thumb": {
+  "back": "stage",
+  "dim": 0.3,
+  "chars": [
+   {
+    "who": "vizier",
+    "x": 1120,
+    "pose": "horror",
+    "flip": false,
+    "s": 1.32,
+    "y": 1230,
+    "still": true,
+    "stare": true,
+    "face": {
+     "mouthOpen": 2
+    }
+   },
+   {
+    "who": "dot",
+    "x": 1640,
+    "pose": "stare",
+    "flip": true,
+    "s": 1.75,
+    "y": 1010,
+    "still": true,
+    "stare": true,
+    "face": {
+     "full": 1,
+     "eye": "happy"
+    }
+   }
+  ],
+  "props": [
+   {
+    "p": "badge",
+    "x": 1700,
+    "y": 215,
+    "args": [
+     "S"
+    ],
+    "s": 1.05,
+    "rot": 8
+   }
+  ],
+  "lines": [
+   [
+    "WORST",
+    60,
+    250,
+    230,
+    "#ff5c6c"
+   ],
+   [
+    "GIT",
+    60,
+    480,
+    230
+   ],
+   [
+    "COMMAND?",
+    60,
+    660,
+    142
+   ],
+   [
+    "it's HER",
+    64,
+    900,
+    170,
+    "#f8dc8c"
+   ]
+  ]
+ },
+ "url": "dunderquest.com/learn/git",
+ "fps": 24,
+ "tempo": 1.17,
+ "lipsync": true,
+ "deepTimes": true,
+ "art": {
+  "alley": "content/videos/git/art/alley.jpg",
+  "cloak": "content/videos/git/art/cloak.jpg",
+  "dark": "content/videos/git/art/dark.jpg",
+  "stage": "content/videos/git/art/stage.jpg"
+ },
+ "music": {
+  "file": "games/prince/assets/audio/music_title.ogg",
+  "gain_db": -13,
+  "duck": true
+ },
+ "sfxFiles": {
+  "applause": "content/videos/git/sfx/applause.ogg",
+  "boom": "content/videos/python/sfx/boom.ogg",
+  "cheer": "content/videos/python/sfx/cheer.ogg",
+  "chop": "content/videos/python/sfx/chop.ogg",
+  "clasp": "content/videos/git/sfx/clasp.ogg",
+  "ding": "content/videos/python/sfx/ding.ogg",
+  "drumroll": "content/videos/git/sfx/drumroll.ogg",
+  "elephant": "content/videos/git/sfx/elephant.ogg",
+  "fanfare": "content/videos/python/sfx/fanfare.ogg",
+  "gasp": "content/videos/git/sfx/gasp.ogg",
+  "keys": "content/videos/git/sfx/keys.ogg",
+  "mallet": "content/videos/git/sfx/mallet.ogg",
+  "parp": "content/videos/git/sfx/parp.ogg",
+  "pop": "content/videos/python/sfx/pop.ogg",
+  "sad": "content/videos/python/sfx/sad.ogg",
+  "sands": "content/videos/git/sfx/sands.ogg",
+  "slide": "content/videos/python/sfx/slide.ogg",
+  "squelch": "content/videos/python/sfx/squelch.ogg",
+  "stamp": "content/videos/git/sfx/stamp.ogg",
+  "sweep": "content/videos/git/sfx/sweep.ogg",
+  "thud": "content/videos/python/sfx/thud.ogg",
+  "titter": "content/videos/git/sfx/titter.ogg",
+  "whoosh": "content/videos/python/sfx/whoosh.ogg"
+ },
+ "sfxGain": {
+  "applause": -14,
+  "boom": -9,
+  "cheer": -13,
+  "chop": -8,
+  "clasp": -7,
+  "ding": -13,
+  "drumroll": -13,
+  "elephant": -9,
+  "fanfare": -10,
+  "gasp": -10,
+  "keys": -10,
+  "mallet": -7,
+  "parp": -8,
+  "pop": -14,
+  "sad": -9,
+  "sands": -12,
+  "slide": -11,
+  "squelch": -11,
+  "stamp": -7,
+  "sweep": -12,
+  "thud": -9,
+  "titter": -13,
+  "whoosh": -14
+ },
+ "cast": {
+  "vizier": {
+   "name": "Grand Vizier Rebasir",
+   "voice": "callum"
+  },
+  "princess": {
+   "name": "Princess Shirin",
+   "voice": "lily"
+  },
+  "prince": {
+   "name": "The Prince",
+   "voice": "harry"
+  },
+  "axeman": {
+   "name": "Mr. Dee",
+   "voice": "xru6qZB94sJdkyqP12qN"
+  },
+  "hard": {
+   "name": "Hard",
+   "voice": "KTAbPR4QFlhaTpde6md8"
+  },
+  "cleaner": {
+   "name": "Effie Dix",
+   "voice": "jUPSOpRcPt8GMPsWx5fy"
+  },
+  "dot": {
+   "name": "Dot",
+   "voice": "kkPJzQOWz2Oz9cUaEaQd"
+  }
+ },
+ "chapters": [
+  {
+   "at": "0:00",
+   "title": "Welcome to the Golden Ruins"
+  },
+  {
+   "at": "0:31",
+   "title": "git branch -D"
+  },
+  {
+   "at": "1:06",
+   "title": "git stash drop"
+  },
+  {
+   "at": "1:37",
+   "title": "git reset --hard"
+  },
+  {
+   "at": "2:09",
+   "title": "git push --force"
+  },
+  {
+   "at": "2:46",
+   "title": "git clean -fdx"
+  },
+  {
+   "at": "3:24",
+   "title": "git rebase"
+  },
+  {
+   "at": "4:02",
+   "title": "The winner"
+  },
+  {
+   "at": "4:57",
+   "title": "What to do about it"
+  }
+ ],
+ "youtube": {
+  "title": "Git Commands Ranked by How Badly They Can Ruin Your Day (Tier List)",
+  "description": "Seven dangerous Git commands go up for an award, on one rule: can you get it back? How to undo branch -D, stash drop, reset --hard, rebase and a force push, and why the sweet old lady who runs git add . is the worst of them.\n\nThe Golden Ruins: awards night at the palace, hosted by Grand Vizier Rebasir, who is also a nominee and has already put up a shelf. Every disaster was run in real Git, and what's on the terminal is what Git printed. A parody of awards shows, with the cast of Prince of Versions.\n\nHow to get it back:\n• git branch -D: git branch <name> <the number it printed>\n• git stash drop: git stash apply <the number it printed> (lost it? git fsck --no-reflogs | grep dangling)\n• git reset --hard: git reflog, then git reset --hard HEAD@{1}. Edits you never committed are gone.\n• git rebase: git reset --hard ORIG_HEAD\n• git push --force: use --force-with-lease instead, and push again from a copy that still has the work\n• git clean -fdx: you can't. Run git clean -ndx first\n• a key you've pushed: cancel it and make a new one FIRST. Deleting the file doesn't take it out of the history\n\nChapters\n0:00 Welcome to the Golden Ruins\n0:31 git branch -D\n1:06 git stash drop\n1:37 git reset --hard\n2:09 git push --force\n2:46 git clean -fdx\n3:24 git rebase\n4:02 The winner\n4:57 What to do about it\n\nMore Git, free: one-minute videos and a quiz at https://dunderquest.com/learn/git/\n\nLike and subscribe for more Dunder Quest coding lessons! #Git #Programming #TierList",
+  "tags": [
+   "git",
+   "git tier list",
+   "git commands",
+   "git reset hard undo",
+   "git force push",
+   "force with lease",
+   "git reflog",
+   "git stash drop recover",
+   "git clean fdx",
+   "git rebase",
+   "git add .",
+   "leaked api key",
+   "env file committed",
+   "learn git",
+   "coding comedy",
+   "Prince of Versions",
+   "Dunder Quest"
+  ],
+  "playlists": [
+   "Dunder Quest",
+   "Lessons"
+  ],
+  "video": ""
+ },
+ "runs": {
+  "branch": [
+   {
+    "cmd": "git branch -d bridge",
+    "out": [
+     "error: the branch 'bridge' is not fully merged.",
+     "If you are sure you want to delete it, run 'git branch -D bridge'"
+    ],
+    "exit": 1
+   },
+   {
+    "cmd": "git branch -D bridge",
+    "out": [
+     "Deleted branch bridge (was 622f760)."
+    ],
+    "exit": 0
+   },
+   {
+    "cmd": "git branch bridge 622f760",
+    "out": [],
+    "exit": 0
+   },
+   {
+    "cmd": "git log -1 --oneline bridge",
+    "out": [
+     "622f760 Build the bridge"
+    ],
+    "exit": 0
+   }
+  ],
+  "stash": [
+   {
+    "cmd": "git stash",
+    "out": [
+     "Saved working directory and index state WIP on main: f86ffe4 Hang up the coat"
+    ],
+    "exit": 0
+   },
+   {
+    "cmd": "git stash drop",
+    "out": [
+     "Dropped refs/stash@{0} (e31dcc28bfa5ba27c1fac513d6f2b42d6c2f4ac3)"
+    ],
+    "exit": 0
+   },
+   {
+    "cmd": "git stash apply e31dcc2",
+    "out": [
+     "On branch main",
+     "Changes not staged for commit:",
+     "  (use \"git add <file>...\" to update what will be committed)",
+     "  (use \"git restore <file>...\" to discard changes in working directory)",
+     "\tmodified:   coat",
+     "no changes added to commit (use \"git add\" and/or \"git commit -a\")"
+    ],
+    "exit": 0
+   },
+   {
+    "cmd": "git fsck --no-reflogs | grep dangling",
+    "out": [
+     "dangling commit e31dcc28bfa5ba27c1fac513d6f2b42d6c2f4ac3"
+    ],
+    "exit": 0
+   }
+  ],
+  "reset": [
+   {
+    "cmd": "git status --short",
+    "out": [
+     " M roof"
+    ],
+    "exit": 0
+   },
+   {
+    "cmd": "git reset --hard HEAD~1",
+    "out": [
+     "HEAD is now at 9cf1835 Build the walls"
+    ],
+    "exit": 0
+   },
+   {
+    "cmd": "git reflog -2",
+    "out": [
+     "9cf1835 HEAD@{0}: reset: moving to HEAD~1",
+     "94655b6 HEAD@{1}: commit: Build the towers"
+    ],
+    "exit": 0
+   },
+   {
+    "cmd": "git reset --hard HEAD@{1}",
+    "out": [
+     "HEAD is now at 94655b6 Build the towers"
+    ],
+    "exit": 0
+   },
+   {
+    "cmd": "git status --short",
+    "out": [],
+    "exit": 0
+   }
+  ],
+  "force": [
+   {
+    "cmd": "git push",
+    "out": [
+     "To ../server.git",
+     " ! [rejected]        main -> main (fetch first)",
+     "error: failed to push some refs to '../server.git'",
+     "hint: Updates were rejected because the remote contains work that you do not",
+     "hint: have locally. This is usually caused by another repository pushing to",
+     "hint: the same ref. If you want to integrate the remote changes, use",
+     "hint: 'git pull' before pushing again.",
+     "hint: See the 'Note about fast-forwards' in 'git push --help' for details."
+    ],
+    "exit": 1
+   },
+   {
+    "cmd": "git push --force-with-lease",
+    "out": [
+     "To ../server.git",
+     " ! [rejected]        main -> main (stale info)",
+     "error: failed to push some refs to '../server.git'"
+    ],
+    "exit": 1
+   },
+   {
+    "cmd": "git push --force",
+    "out": [
+     "To ../server.git",
+     " + 7b3b1c1...78c503e main -> main (forced update)"
+    ],
+    "exit": 0
+   },
+   {
+    "cmd": "git ls-tree --name-only origin/main",
+    "out": [
+     "torch",
+     "walls"
+    ],
+    "exit": 0
+   }
+  ],
+  "clean": [
+   {
+    "cmd": "git clean -ndx",
+    "out": [
+     "Would remove .env",
+     "Would remove notes.txt"
+    ],
+    "exit": 0
+   },
+   {
+    "cmd": "git clean -fdx",
+    "out": [
+     "Removing .env",
+     "Removing notes.txt"
+    ],
+    "exit": 0
+   },
+   {
+    "cmd": "git reflog",
+    "out": [
+     "09e0fe7 HEAD@{0}: commit (initial): Build the walls"
+    ],
+    "exit": 0
+   },
+   {
+    "cmd": "git fsck --lost-found",
+    "out": [],
+    "exit": 0
+   }
+  ],
+  "rebase": [
+   {
+    "cmd": "git log -2 --oneline",
+    "out": [
+     "99ce9c0 Add the crocodile",
+     "451b8e1 Dig the moat"
+    ],
+    "exit": 0
+   },
+   {
+    "cmd": "git rebase main",
+    "out": [
+     "Successfully rebased and updated refs/heads/moat."
+    ],
+    "exit": 0
+   },
+   {
+    "cmd": "git log -2 --oneline",
+    "out": [
+     "f0c33c9 Add the crocodile",
+     "727690a Dig the moat"
+    ],
+    "exit": 0
+   },
+   {
+    "cmd": "git reset --hard ORIG_HEAD",
+    "out": [
+     "HEAD is now at 99ce9c0 Add the crocodile"
+    ],
+    "exit": 0
+   },
+   {
+    "cmd": "git log -2 --oneline",
+    "out": [
+     "99ce9c0 Add the crocodile",
+     "451b8e1 Dig the moat"
+    ],
+    "exit": 0
+   }
+  ],
+  "add": [
+   {
+    "cmd": "git add .",
+    "out": [],
+    "exit": 0
+   },
+   {
+    "cmd": "git commit -m \"Small fix\"",
+    "out": [
+     "[main b2130c5] Small fix",
+     " 2 files changed, 2 insertions(+), 1 deletion(-)",
+     " create mode 100644 .env"
+    ],
+    "exit": 0
+   },
+   {
+    "cmd": "git push",
+    "out": [
+     "To ../public.git",
+     "   b8ec878..b2130c5  main -> main"
+    ],
+    "exit": 0
+   },
+   {
+    "cmd": "git rm .env",
+    "out": [
+     "rm '.env'"
+    ],
+    "exit": 0
+   },
+   {
+    "cmd": "git commit -m \"Oops\"",
+    "out": [
+     "[main cb6fc46] Oops",
+     " 1 file changed, 1 deletion(-)",
+     " delete mode 100644 .env"
+    ],
+    "exit": 0
+   },
+   {
+    "cmd": "git push",
+    "out": [
+     "To ../public.git",
+     "   b2130c5..cb6fc46  main -> main"
+    ],
+    "exit": 0
+   },
+   {
+    "cmd": "git show HEAD~1:.env",
+    "out": [
+     "API_KEY=open-sesame"
+    ],
+    "exit": 0
+   }
+  ],
+  "ignore": [
+   {
+    "cmd": "echo .env >> .gitignore",
+    "out": [],
+    "exit": 0
+   },
+   {
+    "cmd": "git add .",
+    "out": [],
+    "exit": 0
+   },
+   {
+    "cmd": "git status --short",
+    "out": [
+     "A  .gitignore"
+    ],
+    "exit": 0
+   }
+  ]
+ },
+ "beats": [
+  {
+   "who": "vizier",
+   "text": "Every day, somewhere, a programmer runs one Git command... and goes very, very quiet.",
+   "say": "[hushed, ominous] Every day, somewhere, a programmer runs one Git command... [slowly] and goes very, very quiet.",
+   "hold": 0.9,
+   "chapter": "Welcome to the Golden Ruins",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dark",
+     "chars": [
+      {
+       "who": "prince",
+       "x": 960,
+       "pose": "type",
+       "flip": false,
+       "still": true,
+       "stare": true,
+       "cues": [
+        {
+         "at": "quiet",
+         "pose": "freeze"
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "beam",
+       "x": 1010,
+       "y": 900,
+       "args": [
+        "#cfe0ff",
+        0.16,
+        420
+       ]
+      },
+      {
+       "p": "desk",
+       "x": 1130,
+       "y": 892,
+       "args": [],
+       "front": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1040,
+       "y": 560,
+       "z": 1.15
+      },
+      {
+       "at": "quiet",
+       "x": 1000,
+       "y": 470,
+       "z": 1.9,
+       "slow": 1.2
+      }
+     ],
+     "black": 0.6,
+     "mute": true
+    }
+   ]
+  },
+  {
+   "who": "vizier",
+   "text": "Tonight, we give that command a PRIZE!",
+   "say": "[shouting, a showman] Tonight, we give that command... a PRIZE!",
+   "hold": 2.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 960,
+       "pose": "both",
+       "cues": [
+        {
+         "at": "prize",
+         "pose": "declare"
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "beam",
+       "x": 960,
+       "y": 900,
+       "args": []
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1
+      }
+     ],
+     "clap": true,
+     "slam": {
+      "at": "prize",
+      "top": "tonight, live from the palace",
+      "title": "The Golden Ruins",
+      "sub": "Git commands, ranked by how badly",
+      "sub2": "they can ruin your day",
+      "dur": 3.4,
+      "size": 150
+     },
+     "sounds": [
+      [
+       0,
+       "drumroll"
+      ],
+      [
+       "prize",
+       "fanfare"
+      ],
+      [
+       "prize",
+       "applause"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "vizier",
+   "text": "I am your host, Grand Vizier Rebasir. I'm also a nominee. I have already put up a shelf.",
+   "say": "[smoothly] I am your host, Grand Vizier Rebasir. [casually] I'm also a nominee. [whispering] I have already put up a shelf.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 700,
+       "pose": "host",
+       "cues": [
+        {
+         "at": "nominee",
+         "pose": "scheme"
+        }
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "vizier",
+       "z": 1.45
+      }
+     ]
+    },
+    {
+     "at": "@shelf",
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 620,
+       "pose": "cradle",
+       "look": 1
+      }
+     ],
+     "props": [
+      {
+       "p": "shelf",
+       "x": 1010,
+       "y": 470,
+       "args": []
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 520,
+       "z": 1.25
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "titter"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "I'm the judge. There's one rule. Can you get it back?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "princess",
+       "x": 620
+      },
+      {
+       "who": "vizier",
+       "x": 1300,
+       "pose": "look",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "princess",
+       "z": 1.5
+      },
+      {
+       "at": "back",
+       "x": 940,
+       "y": 540,
+       "z": 1.06
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "prince",
+   "text": "Hello! I've brought a week of work.",
+   "say": "[cheerfully] Hello! I've brought a week of work!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "prince",
+       "x": 420,
+       "pose": "proud",
+       "from": "left"
+      },
+      {
+       "who": "princess",
+       "x": 1420,
+       "pose": "fold",
+       "flip": true
+      },
+      {
+       "who": "vizier",
+       "x": 1660,
+       "pose": "scheme",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "plinth",
+       "x": 960,
+       "y": 900,
+       "args": [
+        "MY WEEK"
+       ],
+       "s": 1
+      },
+      {
+       "p": "palace",
+       "x": 960,
+       "y": 782,
+       "args": [
+        "whole"
+       ],
+       "at": 1,
+       "to": {
+        "dur": 0.01,
+        "x": 960
+       }
+      }
+     ],
+     "sounds": [
+      [
+       1,
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "prince",
+   "text": "Is this going to be safe?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "prince",
+       "x": 420,
+       "pose": "talk"
+      },
+      {
+       "who": "princess",
+       "x": 1420,
+       "pose": "fold",
+       "flip": true
+      },
+      {
+       "who": "vizier",
+       "x": 1660,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "plinth",
+       "x": 960,
+       "y": 900,
+       "args": [
+        "MY WEEK"
+       ],
+       "s": 1
+      },
+      {
+       "p": "palace",
+       "x": 960,
+       "y": 782,
+       "args": [
+        "whole"
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "prince",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "vizier",
+   "text": "Ha ha ha ha ha! No.",
+   "say": "[laughing hard] Ha ha ha ha ha! [suddenly flat] No.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 1240,
+       "pose": "laugh",
+       "flip": true,
+       "cues": [
+        {
+         "at": "No",
+         "pose": "idle",
+         "look": 0,
+         "eye": "half"
+        }
+       ]
+      },
+      {
+       "who": "princess",
+       "x": 1560,
+       "pose": "fold",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "vizier",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "vizier",
+   "text": "Our first nominee kills branches for a living. Git branch, dash CAPITAL D!",
+   "chapter": "git branch -D",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 520,
+       "pose": "point"
+      },
+      {
+       "who": "axeman",
+       "x": 1300,
+       "pose": "idle",
+       "from": "right",
+       "speed": 0.75
+      }
+     ],
+     "props": [
+      {
+       "p": "block",
+       "x": 900,
+       "y": 892,
+       "args": []
+      }
+     ],
+     "sounds": [
+      [
+       "Git",
+       "drumroll"
+      ]
+     ],
+     "clap": true
+    }
+   ]
+  },
+  {
+   "who": "axeman",
+   "text": "Evening, all. Lovely branch, this. Was it important?",
+   "say": "[a very polite butler] Evening, all. Lovely branch, this. [kindly] Was it important?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "prince",
+       "x": 420,
+       "pose": "idle"
+      },
+      {
+       "who": "axeman",
+       "x": 1260,
+       "pose": "bow",
+       "flip": true,
+       "cues": [
+        {
+         "at": "Lovely",
+         "pose": "give"
+        },
+        {
+         "at": "important",
+         "pose": "coy"
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "block",
+       "x": 880,
+       "y": 892,
+       "args": []
+      },
+      {
+       "p": "branch",
+       "x": 880,
+       "y": 760,
+       "args": []
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "axeman",
+       "z": 1.4,
+       "dy": 60
+      },
+      {
+       "at": "Lovely",
+       "x": 900,
+       "y": 540,
+       "z": 1.12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "prince",
+   "text": "Well, it's got all my...",
+   "say": "[nervously] Well, it's got all my—",
+   "hold": 0.85,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "prince",
+       "x": 420,
+       "pose": "talk",
+       "cues": [
+        {
+         "at": "end-0.05",
+         "pose": "gasp"
+        }
+       ]
+      },
+      {
+       "who": "axeman",
+       "x": 1190,
+       "pose": "up",
+       "flip": true,
+       "cues": [
+        {
+         "at": "end-0.12",
+         "pose": "chop"
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "block",
+       "x": 880,
+       "y": 892,
+       "args": []
+      },
+      {
+       "p": "branch",
+       "x": 880,
+       "y": 760,
+       "args": [],
+       "until": "end"
+      },
+      {
+       "p": "branch",
+       "x": 880,
+       "y": 760,
+       "args": [
+        true
+       ],
+       "at": "end",
+       "pop": false
+      }
+     ],
+     "shakes": [
+      {
+       "at": "end"
+      }
+     ],
+     "sounds": [
+      [
+       "end-0.08",
+       "chop"
+      ],
+      [
+       "end+0.1",
+       "gasp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "axeman",
+   "text": "There we are, sir. And here's your receipt.",
+   "say": "[pleasantly] There we are, sir. [helpfully] And here's your receipt.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "prince",
+       "x": 420,
+       "pose": "cry"
+      },
+      {
+       "who": "axeman",
+       "x": 1190,
+       "pose": "give",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "block",
+       "x": 880,
+       "y": 892,
+       "args": []
+      },
+      {
+       "p": "branch",
+       "x": 880,
+       "y": 760,
+       "args": [
+        true
+       ]
+      },
+      {
+       "p": "receipt",
+       "x": 830,
+       "y": 520,
+       "args": [
+        "622f760"
+       ],
+       "at": "receipt",
+       "front": true,
+       "s": 0.9
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 540,
+       "z": 1.1
+      }
+     ],
+     "sounds": [
+      [
+       "receipt",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "vizier",
+   "text": "A RECEIPT?",
+   "say": "[shrieking, betrayed] A RECEIPT?",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 960,
+       "pose": "horror"
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "vizier",
+       "z": 2
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0,
+       "k": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "It's the commit's number. Git branch, the name, the number... and it's back.",
+   "hold": 0.6,
+   "do": [
+    {
+     "at": 0,
+     "kind": "term",
+     "back": "stage",
+     "run": "branch",
+     "heading": "git branch -D",
+     "steps": [
+      {
+       "at": -9,
+       "i": 1
+      },
+      {
+       "at": "Git",
+       "i": 2,
+       "none": "(nothing to report)"
+      },
+      {
+       "at": "number#2",
+       "i": 3
+      }
+     ],
+     "chars": [
+      {
+       "who": "princess",
+       "x": 290,
+       "pose": "explain"
+      }
+     ],
+     "mark": [
+      {
+       "at": 0,
+       "text": "622f760"
+      }
+     ],
+     "sounds": [
+      [
+       "back",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "vizier",
+   "text": "What kind of executioner gives out RECEIPTS?",
+   "say": "[outraged] What kind of executioner gives out RECEIPTS?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 560,
+       "pose": "both"
+      },
+      {
+       "who": "axeman",
+       "x": 1260,
+       "pose": "coy",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 520,
+       "z": 1.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "axeman",
+   "text": "Four point nine stars.",
+   "say": "[modestly] Four point nine stars.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 560,
+       "pose": "gasp"
+      },
+      {
+       "who": "axeman",
+       "x": 1260,
+       "pose": "bow",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "words",
+       "x": 1260,
+       "y": 250,
+       "args": [
+        "★★★★★",
+        92,
+        {
+         "fill": "#e9b949",
+         "font": "Mono",
+         "halo": "#160f26"
+        }
+       ],
+       "at": 0
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "axeman",
+       "z": 1.5
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "axeman",
+   "text": "My brother's the little d. He asks if you're SURE first. Can't watch him work.",
+   "say": "[confiding] My brother's the little d. He asks if you're SURE first. [shuddering] Can't watch him work.",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "term",
+     "back": "stage",
+     "run": "branch",
+     "heading": "the little d",
+     "steps": [
+      {
+       "at": 0.1,
+       "i": 0
+      }
+     ],
+     "chars": [
+      {
+       "who": "axeman",
+       "x": 300,
+       "pose": "shudder",
+       "s": 0.92
+      }
+     ],
+     "mark": [
+      {
+       "at": "sure",
+       "text": "not fully merged"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "F tier. He's practically customer service.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "board",
+     "back": "stage",
+     "has": [],
+     "put": {
+      "cmd": "branch -D",
+      "tier": "F",
+      "at": "F"
+     },
+     "chars": [
+      {
+       "who": "princess",
+       "x": 290,
+       "pose": "smug"
+      }
+     ],
+     "shakes": [
+      {
+       "at": "F",
+       "k": 0.7
+      }
+     ],
+     "sounds": [
+      [
+       "F",
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "vizier",
+   "text": "Next! Git stash: a cloakroom, for work that isn't fit to be seen.",
+   "chapter": "git stash drop",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cloak",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 1300,
+       "pose": "host",
+       "flip": true
+      },
+      {
+       "who": "prince",
+       "x": 560,
+       "pose": "proud",
+       "from": "left"
+      }
+     ],
+     "props": [
+      {
+       "p": "coat",
+       "x": 760,
+       "y": 860,
+       "args": [],
+       "at": 1.4,
+       "s": 0.95
+      }
+     ],
+     "sounds": [
+      [
+       "stash",
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "vizier",
+   "text": "And git stash DROP... is what's behind the cloakroom.",
+   "say": "[grandly] And git stash DROP... [gleeful whisper] is what's behind the cloakroom.",
+   "hold": 1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cloak",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 1300,
+       "pose": "scheme",
+       "flip": true
+      },
+      {
+       "who": "prince",
+       "x": 560,
+       "pose": "talk"
+      }
+     ],
+     "props": [
+      {
+       "p": "coat",
+       "x": 760,
+       "y": 860,
+       "args": [],
+       "s": 0.95
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "vizier",
+       "z": 1.5
+      }
+     ]
+    },
+    {
+     "at": "@behind",
+     "kind": "scene",
+     "back": "alley",
+     "chars": [],
+     "props": [
+      {
+       "p": "bin",
+       "x": 780,
+       "y": 892,
+       "args": [],
+       "s": 1.5
+      },
+      {
+       "p": "coat",
+       "x": 420,
+       "y": 560,
+       "args": [],
+       "at": 0,
+       "pop": false,
+       "until": 0.8,
+       "to": {
+        "x": 780,
+        "y": 720,
+        "rot": 260,
+        "dur": 0.7,
+        "arc": 260
+       }
+      },
+      {
+       "p": "flies",
+       "x": 780,
+       "y": 560,
+       "args": []
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 700,
+       "y": 620,
+       "z": 1.25
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "whoosh"
+      ],
+      [
+       0.7,
+       "thud"
+      ]
+     ],
+     "mute": true
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "Did you keep the ticket?",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "term",
+     "back": "stage",
+     "run": "stash",
+     "heading": "git stash drop",
+     "steps": [
+      {
+       "at": 0,
+       "i": 1
+      }
+     ],
+     "chars": [
+      {
+       "who": "princess",
+       "x": 290,
+       "pose": "fold"
+      }
+     ],
+     "mark": [
+      {
+       "at": "ticket",
+       "text": "e31dcc2"
+      }
+     ],
+     "sounds": [
+      [
+       "ticket",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "Git prints it as your work goes in the bin. Git stash apply, the ticket... and there's your coat.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "term",
+     "back": "stage",
+     "run": "stash",
+     "heading": "git stash drop",
+     "steps": [
+      {
+       "at": -9,
+       "i": 1
+      },
+      {
+       "at": "Git#2",
+       "i": 2,
+       "lines": [
+        0,
+        4
+       ]
+      }
+     ],
+     "chars": [
+      {
+       "who": "princess",
+       "x": 290,
+       "pose": "count"
+      }
+     ],
+     "mark": [
+      {
+       "at": 0,
+       "text": "e31dcc2"
+      },
+      {
+       "at": "there's",
+       "text": "modified:   coat"
+      }
+     ]
+    },
+    {
+     "at": "@coat",
+     "kind": "scene",
+     "back": "alley",
+     "chars": [
+      {
+       "who": "prince",
+       "x": 700,
+       "pose": "sniff"
+      },
+      {
+       "who": "princess",
+       "x": 1300,
+       "pose": "point",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "coat",
+       "x": 960,
+       "y": 860,
+       "args": [
+        true
+       ],
+       "at": 0,
+       "s": 1.1
+      },
+      {
+       "p": "flies",
+       "x": 960,
+       "y": 560,
+       "args": []
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 920,
+       "y": 560,
+       "z": 1.2
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "squelch"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "prince",
+   "text": "It smells of fish.",
+   "say": "[flatly] It smells of fish.",
+   "hold": 0.7,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "alley",
+     "chars": [
+      {
+       "who": "prince",
+       "x": 960,
+       "pose": "sniff"
+      }
+     ],
+     "props": [
+      {
+       "p": "coat",
+       "x": 1150,
+       "y": 860,
+       "args": [
+        true
+       ],
+       "s": 1.1
+      },
+      {
+       "p": "flies",
+       "x": 1150,
+       "y": 560,
+       "args": []
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "prince",
+       "z": 1.7,
+       "dx": 70
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "No ticket? Then you're going in after it, with git fsck. And in a couple of weeks, the bin men come.",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "alley",
+     "chars": [
+      {
+       "who": "princess",
+       "x": 1180,
+       "pose": "explain",
+       "flip": true
+      },
+      {
+       "who": "prince",
+       "x": 700,
+       "pose": "dive",
+       "y": 480,
+       "tip": 180,
+       "cues": [
+        {
+         "at": "going",
+         "y": 300,
+         "dur": 0.3
+        },
+        {
+         "at": "after",
+         "y": 420,
+         "dur": 0.2
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "bin",
+       "x": 700,
+       "y": 892,
+       "args": [],
+       "s": 1.5,
+       "front": true
+      },
+      {
+       "p": "flies",
+       "x": 700,
+       "y": 560,
+       "args": [],
+       "front": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 560,
+       "z": 1.12
+      }
+     ],
+     "sounds": [
+      [
+       "after",
+       "thud"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "C tier.",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "board",
+     "back": "stage",
+     "has": [
+      {
+       "cmd": "branch -D",
+       "tier": "F"
+      }
+     ],
+     "put": {
+      "cmd": "stash drop",
+      "tier": "C",
+      "at": 0.1
+     },
+     "chars": [
+      {
+       "who": "princess",
+       "x": 290,
+       "pose": "fold"
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0.1,
+       "k": 0.7
+      }
+     ],
+     "sounds": [
+      [
+       0.1,
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "vizier",
+   "text": "And the next envelope is... not me. Fine.",
+   "say": "[excited] And the next envelope is... [deflating] not me. [icily] Fine.",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 960,
+       "pose": "envelope",
+       "cues": [
+        {
+         "at": "not",
+         "pose": "peek"
+        },
+        {
+         "at": "Fine",
+         "pose": "sad"
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "envelope",
+       "x": 1110,
+       "y": 590,
+       "args": [
+        false
+       ],
+       "until": "not",
+       "front": true,
+       "s": 0.62
+      },
+      {
+       "p": "envelope",
+       "x": 1110,
+       "y": 590,
+       "args": [
+        true,
+        "RESET"
+       ],
+       "at": "not",
+       "front": true,
+       "s": 0.7
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "vizier",
+       "z": 1.55
+      }
+     ],
+     "sounds": [
+      [
+       "not",
+       "pop"
+      ],
+      [
+       "Fine",
+       "titter"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "vizier",
+   "text": "Our next nominee does ONE thing. Git reset, dash dash...",
+   "chapter": "git reset --hard",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 420,
+       "pose": "point"
+      },
+      {
+       "who": "prince",
+       "x": 660,
+       "pose": "idle",
+       "s": 0.9
+      },
+      {
+       "who": "hard",
+       "x": 1500,
+       "pose": "idle",
+       "from": "right",
+       "speed": 0.8,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "plinth",
+       "x": 960,
+       "y": 900,
+       "args": [
+        "MY WEEK"
+       ],
+       "s": 1
+      },
+      {
+       "p": "palace",
+       "x": 960,
+       "y": 782,
+       "args": [
+        "whole"
+       ]
+      }
+     ],
+     "sounds": [
+      [
+       0.4,
+       "thud"
+      ],
+      [
+       1.1,
+       "thud"
+      ],
+      [
+       1.8,
+       "thud"
+      ],
+      [
+       2.5,
+       "thud"
+      ]
+     ],
+     "shakes": [
+      {
+       "at": 0.4,
+       "k": 0.4
+      },
+      {
+       "at": 1.1,
+       "k": 0.5
+      },
+      {
+       "at": 1.8,
+       "k": 0.6
+      },
+      {
+       "at": 2.5,
+       "k": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "hard",
+   "text": "HARD.",
+   "say": "[bellowing] HARD!",
+   "hold": 1.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "prince",
+       "x": 520,
+       "pose": "idle",
+       "cues": [
+        {
+         "at": 0.25,
+         "pose": "gasp"
+        }
+       ]
+      },
+      {
+       "who": "hard",
+       "x": 1420,
+       "pose": "up",
+       "flip": true,
+       "cues": [
+        {
+         "at": 0.2,
+         "pose": "smash",
+         "x": 1330,
+         "speed": 2
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "plinth",
+       "x": 960,
+       "y": 900,
+       "args": [
+        "MY WEEK"
+       ],
+       "s": 1
+      },
+      {
+       "p": "palace",
+       "x": 960,
+       "y": 782,
+       "args": [
+        "whole"
+       ],
+       "until": 0.34
+      },
+      {
+       "p": "palace",
+       "x": 960,
+       "y": 782,
+       "args": [
+        "rubble"
+       ],
+       "at": 0.34,
+       "pop": false
+      },
+      {
+       "p": "dust",
+       "x": 960,
+       "y": 780,
+       "args": [],
+       "at": 0.34,
+       "front": true,
+       "s": 1.5
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0.34,
+       "k": 2
+      }
+     ],
+     "sounds": [
+      [
+       0.3,
+       "mallet"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "prince",
+   "text": "That was my WEEK!",
+   "say": "[anguished] That was my WEEK!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "prince",
+       "x": 520,
+       "pose": "fear"
+      },
+      {
+       "who": "hard",
+       "x": 1420,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "plinth",
+       "x": 960,
+       "y": 900,
+       "args": [
+        "MY WEEK"
+       ],
+       "s": 1
+      },
+      {
+       "p": "palace",
+       "x": 960,
+       "y": 782,
+       "args": [
+        "rubble"
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "prince",
+       "z": 1.45,
+       "dx": 160
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "Git keeps a diary, called the reflog. Everywhere you've been. Even the bits you'd rather not discuss.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "princess",
+       "x": 960,
+       "pose": "book"
+      }
+     ],
+     "props": [
+      {
+       "p": "diary",
+       "x": 960,
+       "y": 640,
+       "args": [
+        [
+         "Monday: walls",
+         "Tuesday: towers",
+         "Weds: HARD",
+         "never again",
+         "(again)"
+        ],
+        "reflog"
+       ],
+       "front": true,
+       "s": 0.72
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "princess",
+       "z": 1.4,
+       "dy": 60
+      }
+     ]
+    },
+    {
+     "at": "@Everywhere",
+     "kind": "term",
+     "back": "stage",
+     "run": "reset",
+     "heading": "the reflog",
+     "steps": [
+      {
+       "at": 0,
+       "i": 2
+      }
+     ],
+     "chars": [
+      {
+       "who": "princess",
+       "x": 290,
+       "pose": "book"
+      }
+     ],
+     "mark": [
+      {
+       "at": "rather",
+       "text": "Build the towers"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "Reset to the line before the disaster... and your commits are back.",
+   "hold": 0.7,
+   "do": [
+    {
+     "at": 0,
+     "kind": "term",
+     "back": "stage",
+     "run": "reset",
+     "heading": "the reflog",
+     "steps": [
+      {
+       "at": -9,
+       "i": 2
+      },
+      {
+       "at": 0,
+       "i": 3
+      }
+     ],
+     "chars": [
+      {
+       "who": "princess",
+       "x": 290,
+       "pose": "point"
+      }
+     ],
+     "mark": [
+      {
+       "at": 0,
+       "text": "HEAD@{1}"
+      }
+     ]
+    },
+    {
+     "at": "@back",
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "prince",
+       "x": 520,
+       "pose": "both"
+      },
+      {
+       "who": "princess",
+       "x": 1420,
+       "pose": "smug",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "plinth",
+       "x": 960,
+       "y": 900,
+       "args": [
+        "MY WEEK"
+       ]
+      },
+      {
+       "p": "palace",
+       "x": 960,
+       "y": 782,
+       "args": [
+        "noroof"
+       ],
+       "at": 0
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "sands"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "prince",
+   "text": "Where's my roof?",
+   "say": "[puzzled] Where's my roof?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "prince",
+       "x": 560,
+       "pose": "point"
+      },
+      {
+       "who": "princess",
+       "x": 1380,
+       "pose": "fold",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "plinth",
+       "x": 960,
+       "y": 900,
+       "args": [
+        "MY WEEK"
+       ],
+       "s": 1
+      },
+      {
+       "p": "palace",
+       "x": 960,
+       "y": 782,
+       "args": [
+        "noroof"
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 840,
+       "y": 560,
+       "z": 1.35
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "Did you COMMIT the roof?",
+   "say": "[dangerously sweet] Did you COMMIT the roof?",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "prince",
+       "x": 560,
+       "pose": "shifty"
+      },
+      {
+       "who": "princess",
+       "x": 1380,
+       "pose": "fold",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "plinth",
+       "x": 960,
+       "y": 900,
+       "args": [
+        "MY WEEK"
+       ],
+       "s": 1
+      },
+      {
+       "p": "palace",
+       "x": 960,
+       "y": 782,
+       "args": [
+        "noroof"
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "princess",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "prince",
+   "text": "I was GOING to.",
+   "say": "[tiny voice] I was GOING to.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "prince",
+       "x": 560,
+       "pose": "sad"
+      },
+      {
+       "who": "princess",
+       "x": 1380,
+       "pose": "fold",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "plinth",
+       "x": 960,
+       "y": 900,
+       "args": [
+        "MY WEEK"
+       ],
+       "s": 1
+      },
+      {
+       "p": "palace",
+       "x": 960,
+       "y": 782,
+       "args": [
+        "noroof"
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "prince",
+       "z": 1.75
+      }
+     ],
+     "sounds": [
+      [
+       "end",
+       "sad"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "hard",
+   "text": "Hard.",
+   "say": "[softly, with real sympathy] Hard.",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "prince",
+       "x": 640,
+       "pose": "cry"
+      },
+      {
+       "who": "hard",
+       "x": 980,
+       "pose": "sad",
+       "mallet": false,
+       "face": {
+        "mallet": false
+       }
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 800,
+       "y": 540,
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "B tier. What you committed comes back. What you didn't, was a lovely idea you once had.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "board",
+     "back": "stage",
+     "has": [
+      {
+       "cmd": "branch -D",
+       "tier": "F"
+      },
+      {
+       "cmd": "stash drop",
+       "tier": "C"
+      }
+     ],
+     "put": {
+      "cmd": "reset --hard",
+      "tier": "B",
+      "at": 0.1
+     },
+     "chars": [
+      {
+       "who": "princess",
+       "x": 290,
+       "pose": "count"
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0.1,
+       "k": 0.7
+      }
+     ],
+     "sounds": [
+      [
+       0.1,
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "vizier",
+   "text": "So far you've only ruined YOURSELVES. Amateurs! Bring in git push... dash dash FORCE!",
+   "say": "[sneering] So far you've only ruined YOURSELVES. Amateurs! [building to a roar] Bring in git push... dash dash FORCE!",
+   "chapter": "git push --force",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 520,
+       "pose": "declare",
+       "cues": [
+        {
+         "at": "Amateurs",
+         "pose": "scheme"
+        },
+        {
+         "at": "force",
+         "pose": "both"
+        }
+       ]
+      },
+      {
+       "who": "princess",
+       "x": 1420,
+       "pose": "smug",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "bridge",
+       "x": 1080,
+       "y": 892,
+       "args": [],
+       "s": 0.95
+      },
+      {
+       "p": "sign",
+       "x": 1080,
+       "y": 720,
+       "args": [
+        "SHIRIN'S BRIDGE",
+        40
+       ],
+       "s": 0.9
+      }
+     ],
+     "shakes": [
+      {
+       "at": "force",
+       "k": 1.2
+      }
+     ],
+     "sounds": [
+      [
+       "Bring",
+       "drumroll"
+      ],
+      [
+       "force",
+       "elephant"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "Wait. That's MY bridge it's about to...",
+   "say": "[alarmed] Wait. That's MY bridge it's about to—",
+   "hold": 1.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "elephant",
+       "x": -420,
+       "pose": "trumpet",
+       "flip": false,
+       "cues": [
+        {
+         "at": 0.2,
+         "x": 870,
+         "speed": 1.1,
+         "pose": "happy"
+        }
+       ]
+      },
+      {
+       "who": "princess",
+       "x": 1520,
+       "pose": "stop",
+       "flip": true,
+       "cues": [
+        {
+         "at": "about",
+         "pose": "gasp"
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "bridge",
+       "x": 1080,
+       "y": 892,
+       "args": [],
+       "until": "end+0.1",
+       "s": 0.95
+      },
+      {
+       "p": "bridge",
+       "x": 1080,
+       "y": 892,
+       "args": [
+        true
+       ],
+       "at": "end+0.1",
+       "pop": false,
+       "s": 1.15
+      },
+      {
+       "p": "sign",
+       "x": 1080,
+       "y": 720,
+       "args": [
+        "SHIRIN'S BRIDGE",
+        40
+       ],
+       "s": 0.9,
+       "until": "end+0.1"
+      },
+      {
+       "p": "dust",
+       "x": 1080,
+       "y": 870,
+       "args": [],
+       "at": "end+0.1",
+       "front": true,
+       "s": 1.4
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0.6,
+       "k": 0.5
+      },
+      {
+       "at": 1.3,
+       "k": 0.7
+      },
+      {
+       "at": "end+0.1",
+       "k": 2
+      }
+     ],
+     "sounds": [
+      [
+       0.5,
+       "thud"
+      ],
+      [
+       1.1,
+       "thud"
+      ],
+      [
+       1.7,
+       "thud"
+      ],
+      [
+       "end+0.05",
+       "mallet"
+      ],
+      [
+       "end+0.4",
+       "gasp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "vizier",
+   "text": "It got the JUDGE!",
+   "say": "[ecstatic, giggling] It got the JUDGE!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 960,
+       "pose": "awe",
+       "hop": 30
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "vizier",
+       "z": 1.6
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "cheer"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "Git says: forced update. Which is a funny way to spell, we sat on Shirin.",
+   "say": "[seething, very calm] Git says: forced update. Which is a funny way to spell, we sat on Shirin.",
+   "hold": 0.6,
+   "do": [
+    {
+     "at": 0,
+     "kind": "term",
+     "back": "stage",
+     "run": "force",
+     "heading": "git push --force",
+     "steps": [
+      {
+       "at": 0,
+       "i": 2
+      }
+     ],
+     "chars": [
+      {
+       "who": "princess",
+       "x": 290,
+       "pose": "angry"
+      }
+     ],
+     "mark": [
+      {
+       "at": "forced",
+       "text": "(forced update)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "My copy's still on my machine, so I can put it back. If I ever find out it's gone.",
+   "hold": 0.7,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "princess",
+       "x": 620,
+       "pose": "count",
+       "cues": [
+        {
+         "at": "ever",
+         "pose": "grave"
+        }
+       ]
+      },
+      {
+       "who": "elephant",
+       "x": 1330,
+       "pose": "shy",
+       "flip": true,
+       "s": 0.9
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 860,
+       "y": 540,
+       "z": 1.1
+      }
+     ],
+     "sounds": [
+      [
+       "end",
+       "parp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "So use force with LEASE. If somebody's pushed since you last looked, it stops.",
+   "hold": 1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "term",
+     "back": "stage",
+     "run": "force",
+     "heading": "--force-with-lease",
+     "steps": [
+      {
+       "at": 0,
+       "i": 1
+      }
+     ],
+     "chars": [
+      {
+       "who": "princess",
+       "x": 290,
+       "pose": "explain"
+      }
+     ],
+     "mark": [
+      {
+       "at": "stops",
+       "text": "(stale info)"
+      }
+     ]
+    },
+    {
+     "at": "@stops",
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "elephant",
+       "x": 560,
+       "pose": "idle",
+       "cues": [
+        {
+         "at": 0.1,
+         "pose": "shy"
+        }
+       ]
+      },
+      {
+       "who": "princess",
+       "x": 1500,
+       "pose": "stop",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "bridge",
+       "x": 1180,
+       "y": 892,
+       "args": [],
+       "s": 0.9
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 560,
+       "z": 1.08
+      }
+     ],
+     "sounds": [
+      [
+       0.2,
+       "parp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "vizier",
+   "text": "An elephant... that KNOCKS.",
+   "say": "[appalled whisper] An elephant... that KNOCKS.",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 960,
+       "pose": "horror"
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "vizier",
+       "z": 1.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "A tier. For ruining somebody ELSE'S day.",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "board",
+     "back": "stage",
+     "has": [
+      {
+       "cmd": "branch -D",
+       "tier": "F"
+      },
+      {
+       "cmd": "stash drop",
+       "tier": "C"
+      },
+      {
+       "cmd": "reset --hard",
+       "tier": "B"
+      }
+     ],
+     "put": {
+      "cmd": "push --force",
+      "tier": "A",
+      "at": 0.1
+     },
+     "chars": [
+      {
+       "who": "princess",
+       "x": 290,
+       "pose": "angry"
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0.1,
+       "k": 0.7
+      }
+     ],
+     "sounds": [
+      [
+       0.1,
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "vizier",
+   "text": "Our next nominee LOVES her work. Git clean, dash f, d, x!",
+   "chapter": "git clean -fdx",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 480,
+       "pose": "host"
+      },
+      {
+       "who": "cleaner",
+       "x": 1200,
+       "pose": "glee",
+       "from": "right",
+       "flip": true
+      }
+     ],
+     "clap": true,
+     "sounds": [
+      [
+       "Git",
+       "drumroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "cleaner",
+   "text": "Effie Dix! Ooh, look at the STATE of this place!",
+   "say": "[bright cockney] Effie Dix! [gasping] Ooh, look at the STATE of this place!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "cleaner",
+       "x": 960,
+       "pose": "look",
+       "cues": [
+        {
+         "at": "Effie",
+         "pose": "glee"
+        },
+        {
+         "at": "Ooh",
+         "pose": "look"
+        }
+       ]
+      },
+      {
+       "who": "prince",
+       "x": 360,
+       "pose": "idle"
+      }
+     ],
+     "props": [
+      {
+       "p": "file",
+       "x": 620,
+       "y": 850,
+       "args": [
+        "notes.txt"
+       ],
+       "rot": -6
+      },
+      {
+       "p": "file",
+       "x": 1300,
+       "y": 850,
+       "args": [
+        ".env",
+        "#ffe6b0"
+       ],
+       "rot": 5
+      },
+      {
+       "p": "lamp",
+       "x": 1540,
+       "y": 880,
+       "args": []
+      },
+      {
+       "p": "sock",
+       "x": 760,
+       "y": 890,
+       "args": []
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "cleaner",
+       "z": 1.5
+      },
+      {
+       "at": "look",
+       "x": 960,
+       "y": 540,
+       "z": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "cleaner",
+   "text": "Not in Git? Don't know it. Ignored? Don't care! Is this anybody's? No? LOVELY!",
+   "say": "[singsong, sweeping] Not in Git? Don't know it! Ignored? Don't care! Is this anybody's? No? LOVELY!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "prince",
+       "x": 360,
+       "pose": "gasp",
+       "cues": [
+        {
+         "at": "anybody's",
+         "pose": "point"
+        }
+       ]
+      },
+      {
+       "who": "cleaner",
+       "x": 700,
+       "pose": "sweep",
+       "flip": false,
+       "cues": [
+        {
+         "at": 0,
+         "x": 1000,
+         "speed": 0.7,
+         "pose": "sweep"
+        },
+        {
+         "at": "Ignored",
+         "x": 1700,
+         "speed": 0.9,
+         "pose": "sweep"
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "file",
+       "x": 860,
+       "y": 850,
+       "args": [
+        "notes.txt"
+       ],
+       "rot": -6,
+       "at": 0,
+       "pop": false,
+       "to": {
+        "x": 2200,
+        "y": 300,
+        "rot": 500,
+        "dur": 0.7,
+        "after": 1.1
+       }
+      },
+      {
+       "p": "file",
+       "x": 1400,
+       "y": 850,
+       "args": [
+        ".env",
+        "#ffe6b0"
+       ],
+       "rot": 5,
+       "at": 0,
+       "pop": false,
+       "to": {
+        "x": 2300,
+        "y": 200,
+        "rot": 700,
+        "dur": 0.7,
+        "after": 3
+       }
+      },
+      {
+       "p": "lamp",
+       "x": 1600,
+       "y": 880,
+       "args": [],
+       "at": 0,
+       "pop": false,
+       "to": {
+        "x": 2300,
+        "y": 500,
+        "rot": 400,
+        "dur": 0.6,
+        "after": 3.5
+       }
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "sweep"
+      ],
+      [
+       1,
+       "whoosh"
+      ],
+      [
+       1.5,
+       "sweep"
+      ],
+      [
+       2.9,
+       "whoosh"
+      ],
+      [
+       3.5,
+       "sweep"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "prince",
+   "text": "That was the only copy of my notes!",
+   "say": "[panicking] That was the only copy of my notes!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "term",
+     "back": "stage",
+     "run": "clean",
+     "heading": "git clean -fdx",
+     "steps": [
+      {
+       "at": -9,
+       "i": 1
+      }
+     ],
+     "chars": [
+      {
+       "who": "prince",
+       "x": 290,
+       "pose": "fear"
+      }
+     ],
+     "mark": [
+      {
+       "at": "notes",
+       "text": "notes.txt"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "cleaner",
+   "text": "WAS, love.",
+   "say": "[tenderly] WAS, love.",
+   "hold": 0.6,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "cleaner",
+       "x": 960,
+       "pose": "hug"
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "cleaner",
+       "z": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "prince",
+   "text": "The diary! Check the diary!",
+   "say": "[desperate] The diary! Check the diary!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "prince",
+       "x": 560,
+       "pose": "both",
+       "hop": 24
+      },
+      {
+       "who": "princess",
+       "x": 1240,
+       "pose": "book",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "diary",
+       "x": 1240,
+       "y": 640,
+       "args": [
+        [
+         "..."
+        ],
+        "reflog"
+       ],
+       "front": true,
+       "s": 0.7
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 540,
+       "z": 1.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "It isn't in there. Git never met your notes. You can't miss someone you've never met.",
+   "say": "[gently] It isn't in there. Git never met your notes. [softly] You can't miss someone you've never met.",
+   "hold": 0.7,
+   "do": [
+    {
+     "at": 0,
+     "kind": "term",
+     "back": "stage",
+     "run": "clean",
+     "heading": "the reflog",
+     "steps": [
+      {
+       "at": 0,
+       "i": 2
+      }
+     ],
+     "chars": [
+      {
+       "who": "princess",
+       "x": 290,
+       "pose": "book"
+      }
+     ]
+    },
+    {
+     "at": "@Git",
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "princess",
+       "x": 960,
+       "pose": "grave"
+      },
+      {
+       "who": "prince",
+       "x": 560,
+       "pose": "cry"
+      }
+     ],
+     "props": [
+      {
+       "p": "diary",
+       "x": 960,
+       "y": 640,
+       "args": [
+        [],
+        "notes.txt"
+       ],
+       "front": true,
+       "s": 0.72
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "princess",
+       "z": 1.35,
+       "dy": 70,
+       "dx": -120
+      }
+     ],
+     "sounds": [
+      [
+       "miss",
+       "sad"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "So put an N in it. Then she only SAYS what she'd bin.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "term",
+     "back": "stage",
+     "run": "clean",
+     "heading": "the n is for no",
+     "steps": [
+      {
+       "at": 0,
+       "i": 0
+      }
+     ],
+     "chars": [
+      {
+       "who": "princess",
+       "x": 290,
+       "pose": "count"
+      }
+     ],
+     "mark": [
+      {
+       "at": "says",
+       "text": "Would remove"
+      }
+     ]
+    },
+    {
+     "at": "@bin",
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "cleaner",
+       "x": 700,
+       "pose": "look"
+      },
+      {
+       "who": "vizier",
+       "x": 1300,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "list",
+       "x": 1000,
+       "y": 300,
+       "args": [
+        [
+         "notes.txt",
+         ".env",
+         "the Vizier"
+        ],
+        2
+       ],
+       "at": 0,
+       "front": true,
+       "s": 0.95
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1000,
+       "y": 540,
+       "z": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "cleaner",
+   "text": "I'd bin that. I'd bin that. ...I'd bin that.",
+   "say": "[ticking off a list] I'd bin that. I'd bin that. [long pause, darker] I'd bin that.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "cleaner",
+       "x": 700,
+       "pose": "look",
+       "cues": [
+        {
+         "at": 0,
+         "pose": "look",
+         "look": 0.9
+        }
+       ]
+      },
+      {
+       "who": "vizier",
+       "x": 1300,
+       "pose": "idle",
+       "flip": true,
+       "cues": [
+        {
+         "at": "bin#3",
+         "pose": "gasp"
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "list",
+       "x": 1000,
+       "y": 300,
+       "args": [
+        [
+         "notes.txt",
+         ".env",
+         "the Vizier"
+        ],
+        2
+       ],
+       "until": "bin#3",
+       "front": true,
+       "s": 0.95
+      },
+      {
+       "p": "list",
+       "x": 1000,
+       "y": 300,
+       "args": [
+        [
+         "notes.txt",
+         ".env",
+         "the Vizier"
+        ],
+        3
+       ],
+       "at": "bin#3",
+       "front": true,
+       "s": 0.95,
+       "pop": false
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1000,
+       "y": 540,
+       "z": 1.2
+      },
+      {
+       "at": "bin#3",
+       "on": "vizier",
+       "z": 1.7,
+       "dx": -80
+      }
+     ],
+     "sounds": [
+      [
+       "bin",
+       "pop"
+      ],
+      [
+       "bin#2",
+       "pop"
+      ],
+      [
+       "bin#3",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "A tier. Nobody has it. Not even the diary.",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "board",
+     "back": "stage",
+     "has": [
+      {
+       "cmd": "branch -D",
+       "tier": "F"
+      },
+      {
+       "cmd": "stash drop",
+       "tier": "C"
+      },
+      {
+       "cmd": "reset --hard",
+       "tier": "B"
+      },
+      {
+       "cmd": "push --force",
+       "tier": "A"
+      }
+     ],
+     "put": {
+      "cmd": "clean -fdx",
+      "tier": "A",
+      "at": 0.1
+     },
+     "chars": [
+      {
+       "who": "princess",
+       "x": 290,
+       "pose": "grave"
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0.1,
+       "k": 0.7
+      }
+     ],
+     "sounds": [
+      [
+       0.1,
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "vizier",
+   "text": "And so. The big one. It says... it says... it's ME! GIT REBASE!",
+   "say": "[trembling] And so. The big one. It says... it says... [screaming with joy] it's ME! GIT REBASE!",
+   "chapter": "git rebase",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 960,
+       "pose": "envelope",
+       "cues": [
+        {
+         "at": "says#2",
+         "pose": "peek"
+        },
+        {
+         "at": "me",
+         "pose": "both",
+         "hop": 40
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "envelope",
+       "x": 1110,
+       "y": 590,
+       "args": [
+        false
+       ],
+       "until": "says#2",
+       "front": true,
+       "s": 0.62
+      },
+      {
+       "p": "envelope",
+       "x": 1110,
+       "y": 590,
+       "args": [
+        true,
+        "REBASE"
+       ],
+       "at": "says#2",
+       "until": "Git",
+       "front": true,
+       "s": 0.7
+      },
+      {
+       "p": "confetti",
+       "x": 0,
+       "y": 0,
+       "args": [],
+       "at": "me",
+       "front": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "vizier",
+       "z": 1.5
+      },
+      {
+       "at": "me",
+       "x": 960,
+       "y": 540,
+       "z": 1
+      }
+     ],
+     "clap": true,
+     "shakes": [
+      {
+       "at": "me"
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "drumroll"
+      ],
+      [
+       "me",
+       "fanfare"
+      ],
+      [
+       "Git",
+       "applause"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "vizier",
+   "text": "I'd like to thank my mother, who chose the name. And everyone I've ever ruined. Hello, Kevin.",
+   "say": "[weeping, clutching a trophy] I'd like to thank my mother, who chose the name. And everyone I've ever ruined. [brightly] Hello, Kevin!",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 960,
+       "pose": "cradle",
+       "cues": [
+        {
+         "at": "Hello",
+         "pose": "host",
+         "look": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "trophy",
+       "x": 1080,
+       "y": 640,
+       "args": [],
+       "front": true,
+       "s": 0.8
+      },
+      {
+       "p": "confetti",
+       "x": 0,
+       "y": 0,
+       "args": [
+        24
+       ],
+       "front": true,
+       "at": -3
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "vizier",
+       "z": 1.6
+      }
+     ],
+     "sounds": [
+      [
+       "Kevin",
+       "titter"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "vizier",
+   "text": "I rewrite HISTORY! Every commit gets a new number, and the old ones are DESTROYED!",
+   "say": "[megalomaniac] I rewrite HISTORY! Every commit gets a new number, and the old ones are DESTROYED!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "term",
+     "back": "stage",
+     "run": "rebase",
+     "heading": "git rebase",
+     "steps": [
+      {
+       "at": -9,
+       "i": 0
+      },
+      {
+       "at": 0,
+       "i": 1
+      },
+      {
+       "at": "number",
+       "i": 2
+      }
+     ],
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 300,
+       "pose": "declare",
+       "s": 0.92
+      }
+     ],
+     "sounds": [
+      [
+       "destroyed",
+       "boom"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "They're not destroyed. You made copies. The old ones are still there.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "term",
+     "back": "stage",
+     "run": "rebase",
+     "heading": "git rebase",
+     "steps": [
+      {
+       "at": -9,
+       "i": 2
+      },
+      {
+       "at": 0,
+       "i": 3
+      },
+      {
+       "at": "copies",
+       "i": 4
+      }
+     ],
+     "chars": [
+      {
+       "who": "princess",
+       "x": 290,
+       "pose": "fold"
+      }
+     ],
+     "clear": true,
+     "mark": [
+      {
+       "at": "still",
+       "text": "99ce9c0"
+      },
+      {
+       "at": "still",
+       "text": "451b8e1"
+      }
+     ],
+     "sounds": [
+      [
+       "still",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "vizier",
+   "text": "But I'm still S tier?",
+   "say": "[very small voice] But I'm still... S tier?",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "board",
+     "back": "stage",
+     "has": [
+      {
+       "cmd": "branch -D",
+       "tier": "F"
+      },
+      {
+       "cmd": "stash drop",
+       "tier": "C"
+      },
+      {
+       "cmd": "reset --hard",
+       "tier": "B"
+      },
+      {
+       "cmd": "push --force",
+       "tier": "A"
+      },
+      {
+       "cmd": "clean -fdx",
+       "tier": "A"
+      }
+     ],
+     "put": {
+      "cmd": "rebase",
+      "tier": "D",
+      "wrong": "S",
+      "at": 0,
+      "moved": {
+       "at": 60
+      }
+     },
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 300,
+       "pose": "pray",
+       "s": 0.92
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "D.",
+   "say": "[flatly] D.",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "board",
+     "back": "stage",
+     "has": [
+      {
+       "cmd": "branch -D",
+       "tier": "F"
+      },
+      {
+       "cmd": "stash drop",
+       "tier": "C"
+      },
+      {
+       "cmd": "reset --hard",
+       "tier": "B"
+      },
+      {
+       "cmd": "push --force",
+       "tier": "A"
+      },
+      {
+       "cmd": "clean -fdx",
+       "tier": "A"
+      }
+     ],
+     "put": {
+      "cmd": "rebase",
+      "tier": "D",
+      "wrong": "S",
+      "at": -9,
+      "moved": {
+       "at": 0.1
+      }
+     },
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 300,
+       "pose": "horror",
+       "s": 0.92
+      }
+     ],
+     "mute": false,
+     "sounds": [
+      [
+       0.1,
+       "slide"
+      ],
+      [
+       0.6,
+       "stamp"
+      ]
+     ],
+     "shakes": [
+      {
+       "at": 0.6,
+       "k": 0.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "vizier",
+   "text": "D... for DEVASTATING?",
+   "say": "[hopefully] D... for DEVASTATING?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 960,
+       "pose": "pray",
+       "eye": "wide",
+       "face": {
+        "eye": "wide"
+       }
+      }
+     ],
+     "props": [
+      {
+       "p": "confetti",
+       "x": 0,
+       "y": 0,
+       "args": [
+        10
+       ],
+       "front": true,
+       "at": -3
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "vizier",
+       "z": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "D for D. Just don't rebase work other people already have. Publishing THAT takes the elephant.",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "princess",
+       "x": 560,
+       "pose": "count"
+      },
+      {
+       "who": "elephant",
+       "x": 1360,
+       "pose": "happy",
+       "flip": true,
+       "s": 0.95
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "princess",
+       "z": 1.5
+      },
+      {
+       "at": "Publishing",
+       "x": 960,
+       "y": 540,
+       "z": 1.04
+      }
+     ],
+     "sounds": [
+      [
+       "elephant",
+       "elephant"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "cleaner",
+   "text": "Scuse me, love.",
+   "say": "[cheerily, sweeping] Scuse me, love!",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 1080,
+       "pose": "cry"
+      },
+      {
+       "who": "cleaner",
+       "x": 300,
+       "pose": "sweep",
+       "cues": [
+        {
+         "at": 0,
+         "x": 860,
+         "speed": 0.9,
+         "pose": "sweep"
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "confetti",
+       "x": 0,
+       "y": 0,
+       "args": [
+        8
+       ],
+       "front": true,
+       "at": -3
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1.15
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "sweep"
+      ],
+      [
+       0.8,
+       "sweep"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "vizier",
+   "text": "Then who on earth is in the LAST envelope?",
+   "say": "[sniffling, bitter] Then who on EARTH is in the LAST envelope?",
+   "chapter": "The winner",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 960,
+       "pose": "peek",
+       "held": null
+      }
+     ],
+     "props": [
+      {
+       "p": "envelope",
+       "x": 1110,
+       "y": 590,
+       "args": [
+        false
+       ],
+       "front": true,
+       "s": 0.62
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "vizier",
+       "z": 1.5
+      }
+     ],
+     "sounds": [
+      [
+       0.3,
+       "drumroll"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "vizier",
+   "text": "It just says... Dot.",
+   "say": "[baffled] It just says... Dot.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 960,
+       "pose": "look",
+       "cues": [
+        {
+         "at": "Dot",
+         "pose": "look",
+         "look": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "envelope",
+       "x": 960,
+       "y": 640,
+       "args": [
+        true,
+        "."
+       ],
+       "front": true,
+       "s": 1.2,
+       "at": 0
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "vizier",
+       "z": 1.6,
+       "dy": 80
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "dot",
+   "text": "Ooh! That's me, dear.",
+   "say": "[a sweet old lady, delighted] Ooh! That's me, dear!",
+   "hold": 0.7,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 620,
+       "pose": "look"
+      },
+      {
+       "who": "dot",
+       "x": 1240,
+       "pose": "wave",
+       "from": "left",
+       "flip": true,
+       "speed": 1.1,
+       "full": 1,
+       "face": {
+        "full": 1
+       }
+      }
+     ],
+     "dotUp": true,
+     "sounds": [
+      [
+       0,
+       "ding"
+      ]
+     ],
+     "clap": true
+    }
+   ]
+  },
+  {
+   "who": "vizier",
+   "text": "That's a little old LADY! What does she even DO?",
+   "say": "[incredulous] That's a little old LADY! What does she even DO?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 620,
+       "pose": "point"
+      },
+      {
+       "who": "dot",
+       "x": 1240,
+       "pose": "idle",
+       "flip": true,
+       "face": {
+        "full": 1
+       }
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 930,
+       "y": 560,
+       "z": 1.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "dot",
+   "text": "I just pick things up, dear. Git add, dot.",
+   "say": "[warmly] I just pick things up, dear. Git add, dot.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "term",
+     "back": "stage",
+     "run": "add",
+     "heading": "git add .",
+     "steps": [
+      {
+       "at": "Git",
+       "i": 0,
+       "none": "(says nothing)"
+      }
+     ],
+     "chars": [
+      {
+       "who": "dot",
+       "x": 290,
+       "pose": "chuckle",
+       "flip": false,
+       "s": 1.25,
+       "face": {
+        "full": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "What things?",
+   "say": "[suspicious] What things?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "princess",
+       "x": 560,
+       "pose": "fold"
+      },
+      {
+       "who": "dot",
+       "x": 1240,
+       "pose": "idle",
+       "flip": true,
+       "face": {
+        "full": 1
+       }
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "princess",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "dot",
+   "text": "Whatever's lying about! A teapot. Somebody's cat. All the node modules. And this was on the side.",
+   "say": "[cheerfully, rummaging] Whatever's lying about! A teapot. Somebody's cat. All the node modules. [brightly] And this was on the side!",
+   "hold": 0.6,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "dot",
+       "x": 420,
+       "pose": "chuckle",
+       "flip": false,
+       "face": {
+        "full": 0.5
+       }
+      },
+      {
+       "who": "prince",
+       "x": 1640,
+       "pose": "idle",
+       "flip": true,
+       "keyless": true
+      }
+     ],
+     "props": [
+      {
+       "p": "teapot",
+       "x": 740,
+       "y": 892,
+       "args": [],
+       "at": "teapot",
+       "s": 1.1
+      },
+      {
+       "p": "cat",
+       "x": 960,
+       "y": 892,
+       "args": [],
+       "at": "cat",
+       "s": 1.1
+      },
+      {
+       "p": "crate",
+       "x": 1250,
+       "y": 892,
+       "args": [
+        "node_modules"
+       ],
+       "at": "node",
+       "s": 1.25
+      },
+      {
+       "p": "key",
+       "x": 700,
+       "y": 480,
+       "args": [],
+       "at": "side",
+       "s": 2.2,
+       "rot": 20,
+       "front": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1
+      },
+      {
+       "at": "side",
+       "x": 640,
+       "y": 540,
+       "z": 1.55
+      }
+     ],
+     "sounds": [
+      [
+       "teapot",
+       "pop"
+      ],
+      [
+       "cat",
+       "pop"
+      ],
+      [
+       "node",
+       "thud"
+      ],
+      [
+       "side",
+       "keys"
+      ]
+     ],
+     "shakes": [
+      {
+       "at": "node",
+       "k": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "prince",
+   "text": "That's the key to the PALACE!",
+   "say": "[horrified] That's the key to the PALACE!",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "prince",
+       "x": 960,
+       "pose": "neck",
+       "keyless": true,
+       "cues": [
+        {
+         "at": "key",
+         "pose": "fear"
+        }
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "prince",
+       "z": 1.8
+      }
+     ],
+     "shakes": [
+      {
+       "at": "palace",
+       "k": 0.6
+      }
+     ],
+     "sounds": [
+      [
+       "end",
+       "gasp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "You committed it. You pushed it. Git even TOLD you. Third line.",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "term",
+     "back": "stage",
+     "run": "add",
+     "heading": "git add .",
+     "steps": [
+      {
+       "at": -9,
+       "i": 0
+      },
+      {
+       "at": 0,
+       "i": 1
+      },
+      {
+       "at": "pushed",
+       "i": 2
+      }
+     ],
+     "chars": [
+      {
+       "who": "princess",
+       "x": 290,
+       "pose": "point"
+      }
+     ],
+     "mark": [
+      {
+       "at": "third",
+       "text": "create mode 100644 .env"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "prince",
+   "text": "Nobody reads the third line.",
+   "say": "[hollow] Nobody reads the third line.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "prince",
+       "x": 960,
+       "pose": "sad",
+       "keyless": true,
+       "look": 0
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "prince",
+       "z": 1.75
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "vizier",
+   "text": "So delete it! Commit! Push! Gone!",
+   "say": "[dismissive] So delete it! Commit! Push! Gone!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "term",
+     "back": "stage",
+     "run": "add",
+     "heading": "just delete it",
+     "steps": [
+      {
+       "at": "delete",
+       "i": 3
+      },
+      {
+       "at": "Commit",
+       "i": 4
+      },
+      {
+       "at": "Push",
+       "i": 5
+      }
+     ],
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 300,
+       "pose": "declare",
+       "s": 0.92
+      }
+     ],
+     "clear": true
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "Now anyone at all can ask Git for yesterday.",
+   "say": "[quietly] Now anyone at all can ask Git for yesterday.",
+   "hold": 1.7,
+   "do": [
+    {
+     "at": 0,
+     "kind": "term",
+     "back": "stage",
+     "run": "add",
+     "heading": "ask for yesterday",
+     "steps": [
+      {
+       "at": "yesterday",
+       "i": 6
+      }
+     ],
+     "chars": [
+      {
+       "who": "princess",
+       "x": 290,
+       "pose": "grave"
+      }
+     ],
+     "clear": true,
+     "mark": [
+      {
+       "at": "end+0.6",
+       "text": "API_KEY=open-sesame"
+      }
+     ],
+     "sounds": [
+      [
+       "end+0.6",
+       "keys"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "Every other disaster tonight was Git forgetting something. This one... is Git remembering.",
+   "say": "[slow, grave] Every other disaster tonight was Git forgetting something. [pause] This one... is Git remembering.",
+   "hold": 1.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "princess",
+       "x": 960,
+       "pose": "grave"
+      },
+      {
+       "who": "vizier",
+       "x": 1560,
+       "pose": "look",
+       "flip": true,
+       "at": 60
+      }
+     ],
+     "props": [
+      {
+       "p": "keys",
+       "x": 0,
+       "y": 0,
+       "args": [
+        70
+       ],
+       "at": "remembering",
+       "front": true
+      },
+      {
+       "p": "beam",
+       "x": 960,
+       "y": 900,
+       "args": []
+      }
+     ],
+     "dim": 0.35,
+     "cams": [
+      {
+       "at": 0,
+       "on": "princess",
+       "z": 1.35
+      },
+      {
+       "at": "remembering",
+       "x": 960,
+       "y": 540,
+       "z": 1,
+       "slow": 1.4
+      }
+     ],
+     "sounds": [
+      [
+       "remembering",
+       "keys"
+      ],
+      [
+       "end+0.6",
+       "gasp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "vizier",
+   "text": "It's the most beautiful thing I've ever seen.",
+   "say": "[choked with emotion] It's the most beautiful thing I've ever seen.",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 700,
+       "pose": "awe"
+      },
+      {
+       "who": "dot",
+       "x": 1240,
+       "pose": "idle",
+       "flip": true,
+       "face": {
+        "full": 1
+       }
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "vizier",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "S tier. And it's not even evil. It's Tuesday.",
+   "hold": 0.6,
+   "do": [
+    {
+     "at": 0,
+     "kind": "board",
+     "back": "stage",
+     "has": [
+      {
+       "cmd": "branch -D",
+       "tier": "F"
+      },
+      {
+       "cmd": "stash drop",
+       "tier": "C"
+      },
+      {
+       "cmd": "reset --hard",
+       "tier": "B"
+      },
+      {
+       "cmd": "push --force",
+       "tier": "A"
+      },
+      {
+       "cmd": "clean -fdx",
+       "tier": "A"
+      },
+      {
+       "cmd": "rebase",
+       "tier": "D"
+      }
+     ],
+     "put": {
+      "cmd": "add .",
+      "tier": "S",
+      "at": 0.1
+     },
+     "chars": [
+      {
+       "who": "princess",
+       "x": 290,
+       "pose": "flat"
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0.1,
+       "k": 0.7
+      }
+     ],
+     "sounds": [
+      [
+       0.1,
+       "stamp"
+      ],
+      [
+       0.2,
+       "fanfare"
+      ]
+     ],
+     "clap": true
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "So change the locks FIRST: cancel the key, and make a new one. Then gitignore it, BEFORE you add.",
+   "hold": 0.8,
+   "chapter": "What to do about it",
+   "do": [
+    {
+     "at": 0,
+     "kind": "term",
+     "back": "stage",
+     "run": "ignore",
+     "heading": "how to live with Dot",
+     "steps": [
+      {
+       "at": "gitignore",
+       "i": 0
+      },
+      {
+       "at": "before",
+       "i": 1
+      },
+      {
+       "at": "add",
+       "i": 2
+      }
+     ],
+     "chars": [
+      {
+       "who": "princess",
+       "x": 290,
+       "pose": "count"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "vizier",
+   "text": "Madam. The Golden Ruin... is yours.",
+   "say": "[humbled, noble] Madam. The Golden Ruin... is yours.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 720,
+       "pose": "bow",
+       "cues": [
+        {
+         "at": "Ruin",
+         "pose": "cradle"
+        }
+       ]
+      },
+      {
+       "who": "dot",
+       "x": 1200,
+       "pose": "idle",
+       "flip": true,
+       "face": {
+        "full": 0.6
+       }
+      }
+     ],
+     "props": [
+      {
+       "p": "trophy",
+       "x": 930,
+       "y": 700,
+       "args": [],
+       "front": true,
+       "s": 0.9
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 930,
+       "y": 600,
+       "z": 1.25
+      }
+     ],
+     "clap": true,
+     "sounds": [
+      [
+       0,
+       "applause"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "dot",
+   "text": "Ooh, lovely. In you go.",
+   "say": "[pleased] Ooh, lovely. In you go!",
+   "hold": 0.6,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 720,
+       "pose": "idle",
+       "cues": [
+        {
+         "at": "end",
+         "pose": "look"
+        }
+       ]
+      },
+      {
+       "who": "dot",
+       "x": 1200,
+       "pose": "chuckle",
+       "flip": true,
+       "face": {
+        "full": 0.8
+       }
+      }
+     ],
+     "props": [
+      {
+       "p": "trophy",
+       "x": 930,
+       "y": 700,
+       "args": [],
+       "at": 0,
+       "pop": false,
+       "front": true,
+       "s": 0.9,
+       "until": "end-0.1",
+       "to": {
+        "x": 1130,
+        "y": 860,
+        "s": 0.1,
+        "dur": 0.5,
+        "arc": 200,
+        "after": 0.8
+       }
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 930,
+       "y": 600,
+       "z": 1.25
+      }
+     ],
+     "sounds": [
+      [
+       "end-0.1",
+       "clasp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "dot",
+   "text": "And you, dear.",
+   "say": "[sweetly, unmistakably a threat] And you, dear.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "vizier",
+       "x": 720,
+       "pose": "look",
+       "cues": [
+        {
+         "at": 0.5,
+         "pose": "fear"
+        }
+       ]
+      },
+      {
+       "who": "dot",
+       "x": 1200,
+       "pose": "stare",
+       "flip": true,
+       "stare": true,
+       "face": {
+        "full": 0.9
+       }
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 930,
+       "y": 600,
+       "z": 1.25
+      },
+      {
+       "at": 0.5,
+       "on": "dot",
+       "z": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "vizier",
+   "text": "I've been STAGED!",
+   "say": "[muffled, furious, from inside a bag] I've been STAGED!",
+   "think": true,
+   "hold": 1.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "princess",
+       "x": 420,
+       "pose": "gasp"
+      },
+      {
+       "who": "prince",
+       "x": 700,
+       "pose": "gasp",
+       "keyless": true
+      },
+      {
+       "who": "dot",
+       "x": 1040,
+       "pose": "idle",
+       "flip": false,
+       "face": {
+        "full": 1.25,
+        "stuff": "plume"
+       },
+       "cues": [
+        {
+         "at": 0.9,
+         "x": 2300,
+         "speed": 0.55,
+         "pose": "chuckle"
+        }
+       ]
+      }
+     ],
+     "mute": true,
+     "cams": [
+      {
+       "at": 0,
+       "x": 1010,
+       "y": 640,
+       "z": 1.45
+      },
+      {
+       "at": 1.3,
+       "x": 960,
+       "y": 560,
+       "z": 1.1,
+       "slow": 1
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "clasp"
+      ],
+      [
+       "end",
+       "titter"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "prince",
+   "text": "Hypothetically... what if somebody pushed one THIS morning?",
+   "say": "[far too casual] Hypothetically... what if somebody pushed one THIS morning?",
+   "hold": 0.6,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "princess",
+       "x": 700,
+       "pose": "fold"
+      },
+      {
+       "who": "prince",
+       "x": 1180,
+       "pose": "shifty",
+       "flip": true,
+       "keyless": true
+      }
+     ],
+     "dotDown": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "prince",
+       "z": 1.6
+      },
+      {
+       "at": "this",
+       "x": 940,
+       "y": 540,
+       "z": 1.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "Change the locks.",
+   "say": "[deadpan] Change. The locks.",
+   "hold": 1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "princess",
+       "x": 700,
+       "pose": "flat"
+      },
+      {
+       "who": "prince",
+       "x": 1180,
+       "pose": "shifty",
+       "flip": true,
+       "keyless": true,
+       "cues": [
+        {
+         "at": "end",
+         "x": 2400,
+         "speed": 2.6,
+         "pose": "fear"
+        }
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 940,
+       "y": 540,
+       "z": 1.15
+      }
+     ],
+     "sounds": [
+      [
+       "end",
+       "whoosh"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "princess",
+   "text": "Which one ruined YOUR day? Tell us in the comments. And there's more Git, free, at dunderquest dot com, slash learn, slash git.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "outro",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "princess",
+       "x": 330,
+       "pose": "explain"
+      },
+      {
+       "who": "axeman",
+       "x": 1210,
+       "pose": "idle",
+       "flip": true,
+       "s": 0.8
+      },
+      {
+       "who": "hard",
+       "x": 1490,
+       "pose": "idle",
+       "flip": true,
+       "s": 0.8,
+       "face": {
+        "mallet": false
+       }
+      },
+      {
+       "who": "cleaner",
+       "x": 1740,
+       "pose": "idle",
+       "flip": true,
+       "s": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "axeman",
+   "text": "Do subscribe. I'll give you a receipt.",
+   "say": "[a polite butler] Do subscribe. I'll give you a receipt.",
+   "hold": 1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "outro",
+     "back": "stage",
+     "chars": [
+      {
+       "who": "princess",
+       "x": 330,
+       "pose": "smug"
+      },
+      {
+       "who": "axeman",
+       "x": 1210,
+       "pose": "bow",
+       "flip": true,
+       "s": 0.8
+      },
+      {
+       "who": "hard",
+       "x": 1490,
+       "pose": "idle",
+       "flip": true,
+       "s": 0.8,
+       "face": {
+        "mallet": false
+       }
+      },
+      {
+       "who": "cleaner",
+       "x": 1740,
+       "pose": "glee",
+       "flip": true,
+       "s": 0.8
+      }
+     ],
+     "clap": true,
+     "sounds": [
+      [
+       "end",
+       "applause"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

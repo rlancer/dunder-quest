@@ -173,6 +173,9 @@ export function check(): string[] {
             if (topic === "rust" && name === "curb-rewrite-python-index" && json.game === "curb") {
               returningCast.set(`Curb Your Oxidation:${who}`, `${info.name}:${voice}`);
             }
+            if (topic === "git" && json.game === "prince" && who !== "narrator") {
+              returningCast.set(`Prince of Versions:${who}`, `${info.name}:${voice}`);
+            }
             if (topic === "hosting" && json.series === "Hosting Nightmares" && !usedVoices.has(voice)) {
               returningCast.set(`${json.series}:${who}`, `${info.name}:${voice}`);
             }
@@ -203,6 +206,8 @@ export function check(): string[] {
         const grandfathered = [
           ["Just One More JOIN:brandt", "Peep Scope:jazz"],
           ["Curb Your Oxidation:sharon", "Just One More JOIN:bannister"],
+          ["Prince of Versions:vizier", "Peep Scope:jazz"],
+          ["Prince of Versions:princess", "Just One More JOIN:harrow"],
         ];
         const returningPair = returning && existingVideo && returningCast.has(existingVideo)
           && grandfathered.some((g) => g.includes(existingVideo) && g.includes(charKey));
