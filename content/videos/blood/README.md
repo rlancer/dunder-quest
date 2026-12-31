@@ -11,7 +11,7 @@ The [Blood programming language](https://github.com/anomalyco/blood), as a parod
 - **Glossy teen drama, played straight.** Everyone is far too good-looking, wind-blown and tragic about a memory bug. They're all grown adults (Rob asked for the look the same day).
 - **Buffer slays something in every Short** (Rob, the same day). No blood: they go up in dust.
 
-`blood-needs-provide` and `blood-vs-rust` are still the old kind. Don't upload them: make them again this way first.
+The other two were made again the same way once Rob had seen it, and the cut-outs are gone. *needs and provide*: Vlad wants into Buffer's party, nobody gets in without an invitation, and he's so used to being let in that he can't tell the cardboard house from the real one. *Blood vs Rust*: Buffer needs the longer weapon now, and Ferrous needs a form filled in first.
 
 ## The jokes are true
 
@@ -31,7 +31,7 @@ Each has a voice nobody else on the channel has. Their character sheets are in `
 | Vlad | Her ex, Count of Castle Heap. Smoulders. Won't stay buried | `4MQev7xxYPuQHlUvk604` |
 | Ms. Files | The librarian, and the friend who tells you the truth | `OOk3INdXVLRmSaQoAX9D` |
 | Kevin | Another ex. Finger guns | `rHWSYoq8UlV0YIBKMryp` |
-| Count Dangle, Ferrous | From the old Shorts: a goofy vampire, and the Rust slayer | `Tj9l48J9AJbry5yCP5eW`, `TLS15X9bCEDl1vGoUK57` |
+| Ferrous | The Rust slayer, a Highlander. Stable since 2015, tender about paperwork | `TLS15X9bCEDl1vGoUK57` |
 
 Our own names and lines: none of the show's characters, places or catchphrases, and nothing like its theme tune.
 
@@ -39,7 +39,7 @@ Our own names and lines: none of the show's characters, places or catchphrases, 
 
 1. Write `short.json`: the beats, each with the `shot` it plays over. `bun content/videos/blood/verify.ts` runs its programs.
 2. Voice it (`content/shorts/voice.py`), and listen, because the lips are animated to these clips. Spell a word the way it sounds in `say` if it's misheard ("Berry" for Bury).
-3. Write `film.json`: who's in each shot, the frame it opens on, and how it plays. Then `tools/film.ts <short> frames`, look at every one, and `tools/film.ts <short> shots`. Eighteen shots cost about $11 of OpenRouter credit, with the fight made on `bytedance/seedance-2.6`.
+3. Write `film.json`: who's in each shot, the frame it opens on, and how it plays. Then `tools/film.ts <short> frames`, look at every one, and `tools/film.ts <short> shots`. Eighteen shots at 1080p cost about $11 of OpenRouter credit, with the fight made on `bytedance/seedance-2.6`; the other two Shorts, at 768p, cost about $5 each, pictures and fights included. OpenRouter holds each job's highest price until it's done, so near the end of the credit it lets one or two through at a time.
 4. Cut it in `short.json`: a `shot` can be a list of clips, each with its seconds, where to start in it, and how far to lift it clear of the code. Watch the last second of each: things grow and vanish there (a stake turned into a plank).
 5. Render it as [the Shorts' process](../../shorts/README.md) says. `render.ts` doesn't close up the pauses in a beat with a `shot`, or the lips would drift.
 
@@ -49,6 +49,6 @@ Our own names and lines: none of the show's characters, places or catchphrases, 
 | `verify.ts` | Runs every program in every Blood Short through that compiler, rustc, or the C compiler. CI runs it in `check (lessons)`. Its first lines say how to move to a newer Blood |
 | `shots.ts` | Cuts a Short's `clips/` into frames for the page |
 | `stage.js`, `stage.css` | Draw a Short from its `short.json` |
-| `tools/film.ts` | The character sheets, the frames and the shots |
-| `tools/art.ts`, `tools/cut.py` | The old cut-outs, and the graveyard every shot is set in |
+| `cast.json` | What everybody looks like, and the places |
+| `tools/film.ts` | The character sheets, the places, the frames and the shots |
 | `tools/sound.ts` | The tune and the effects. `music/slayer.ogg` is 75 seconds of the raw take from 0.31 s |
