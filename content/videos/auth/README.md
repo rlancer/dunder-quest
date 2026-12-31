@@ -2,7 +2,7 @@
 
 The video course for [enterprise auth and SSO](../../lessons/auth.json) in five parts: a parody of *Dune*. It replaces *The Glass Sea*, whose two people calmly explained auth to each other over still paintings. The ask (31 December 2026): "we should really spoof dune hard", make everything "funny and very engaging" like the [Python remake](../python/README.md), and keep the music upbeat.
 
-**Status:** all five are on YouTube (31 December 2026): `WJD8ZqgOoog`, `lt3gKLnzXf4`, `ndtyHp3gtRk`, `Z-Fe1xU8UBI`, `vcJDDBdc-VI`. They replaced *The Glass Sea*, whose five videos (`IrF0Qc9yV80`, `6eJx5CnDhaY`, `GgkNygs9V2E`, `ptlyEUPVGLo`, `_g935XvEakA`) are still up until Rob says whether to delete them or make them private.
+**Status:** all five are on YouTube (31 December 2026): `WJD8ZqgOoog`, `lt3gKLnzXf4`, `ndtyHp3gtRk`, `Z-Fe1xU8UBI`, `vcJDDBdc-VI`. They replaced *The Glass Sea*, whose five videos were deleted the same day, at Rob's request.
 
 **The premise.** Acme is a planet of sand with one glass of water left, behind a door. Otto Rized only came in for a glass of water. But there's a prophecy: one shall come who signs in ONCE, and every door will open. Everybody thinks it's him. It's single sign-on.
 
