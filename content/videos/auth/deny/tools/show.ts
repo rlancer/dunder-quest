@@ -18,7 +18,7 @@ export const CAST: Record<string, { name: string; voice: string }> = {
   polly: { name: "Polly Cy", voice: "NNlPuk2Pv2RnraA6G8yp" },
 };
 /** Sound effects, and how loud each plays (dB). Ours are in sfx/; the rest are The Golden Ruins' and Sir Render's. */
-export const SFX: Record<string, number> = { rumble: -8, groan: -7, gulp: -6, tone: -8, stone: -10, knock: -7, doors: -9, balloon: -7, deflate: -8, shimmer: -12, hiss: -10, gasp: -9, stamp: -7, ding: -13, sad: -9, choir: -11, titter: -13, whoosh: -13, pop: -14, thud: -9, boom: -9, cheer: -13, parp: -8 };
+export const SFX: Record<string, number> = { rumble: -9, groan: -8, gulp: -6, tone: -12, stone: -11, knock: -7, doors: -12, balloon: -7, deflate: -12, shimmer: -15, hiss: -10, gasp: -13, stamp: -7, ding: -13, sad: -9, choir: -11, titter: -13, whoosh: -13, pop: -14, thud: -9, boom: -9, cheer: -13, parp: -8 };
 
 type Time = number | string;
 export type Any = Record<string, any>;
@@ -58,7 +58,7 @@ export function write(slug: string, m: { episode: number; title: string; ytTitle
     thumbnail: `videos/${slug}.png`, thumbnailAlt: m.thumbAlt, thumb: m.thumb,
     url: "dunderquest.com/learn/auth", fps: 24, tempo: 1.16, lipsync: true, deepTimes: true,
     art: Object.fromEntries(backs.map((k) => [k, `${REL}/art/${k}.jpg`])),
-    music: { file: m.music, gain_db: m.musicDb ?? -9, duck: { ratio: 5 } },
+    music: { file: m.music, gain_db: m.musicDb ?? -9, duck: { ratio: 7 } },
     sfxFiles: Object.fromEntries(sounds.map((k) => [k, `${home(k)}/sfx/${k}.ogg`])), sfxGain: Object.fromEntries(sounds.map((k) => { if (SFX[k] === undefined) throw new Error(`how loud is "${k}"?`); return [k, SFX[k]]; })),
     cast: Object.fromEntries(Object.entries(CAST).filter(([k]) => beats.some((b) => b.who === k))),
     chapters, snippets: used,

@@ -87,7 +87,7 @@
   "file": "content/videos/auth/deny/music/epic.ogg",
   "gain_db": -9,
   "duck": {
-   "ratio": 5
+   "ratio": 7
   }
  },
  "sfxFiles": {
@@ -119,23 +119,23 @@
   "boom": -9,
   "cheer": -13,
   "choir": -11,
-  "deflate": -8,
+  "deflate": -12,
   "ding": -13,
-  "doors": -9,
-  "gasp": -9,
-  "groan": -7,
+  "doors": -12,
+  "gasp": -13,
+  "groan": -8,
   "gulp": -6,
   "hiss": -10,
   "knock": -7,
   "pop": -14,
-  "rumble": -8,
+  "rumble": -9,
   "sad": -9,
-  "shimmer": -12,
+  "shimmer": -15,
   "stamp": -7,
-  "stone": -10,
+  "stone": -11,
   "thud": -9,
   "titter": -13,
-  "tone": -8,
+  "tone": -12,
   "whoosh": -13
  },
  "cast": {
@@ -2369,59 +2369,69 @@
        "x": 120,
        "y": 884,
        "args": [],
-       "s": 0.8,
+       "at": 0,
+       "pop": false,
+       "s": 1.15,
        "to": {
-        "x": 1790,
-        "dur": 6.4
+        "x": 1800,
+        "dur": 5.3
        }
       },
       {
        "p": "puff",
-       "x": 320,
+       "x": 301,
        "y": 884,
        "args": [],
-       "at": 0.78,
-       "until": 1.28
+       "at": 0.666,
+       "until": 1.166
       },
       {
        "p": "puff",
-       "x": 520,
+       "x": 512,
        "y": 884,
        "args": [],
-       "at": 1.56,
-       "until": 2.06
+       "at": 1.332,
+       "until": 1.832
       },
       {
        "p": "puff",
-       "x": 720,
+       "x": 723,
        "y": 884,
        "args": [],
-       "at": 2.34,
-       "until": 2.84
+       "at": 1.9980000000000002,
+       "until": 2.498
       },
       {
        "p": "puff",
-       "x": 920,
+       "x": 934,
        "y": 884,
        "args": [],
-       "at": 3.12,
-       "until": 3.62
+       "at": 2.664,
+       "until": 3.164
       },
       {
        "p": "puff",
-       "x": 1120,
+       "x": 1145,
        "y": 884,
        "args": [],
-       "at": 3.9000000000000004,
-       "until": 4.4
+       "at": 3.33,
+       "until": 3.83
       },
       {
        "p": "puff",
-       "x": 1320,
+       "x": 1356,
        "y": 884,
        "args": [],
-       "at": 4.68,
-       "until": 5.18
+       "at": 3.9960000000000004,
+       "until": 4.496
+      },
+      {
+       "p": "puff",
+       "x": 1567,
+       "y": 884,
+       "args": [],
+       "at": 4.662,
+       "until": 5.162
       }
      ],
      "cams": [
@@ -3833,12 +3843,21 @@
       {
        "who": "alice",
        "x": 1300,
-       "pose": "small",
+       "pose": "idle",
        "flip": false,
        "s": 0.66,
        "y": 1040,
        "look": -0.5,
-       "eye": "half"
+       "cues": [
+        {
+         "at": "end+0.2",
+         "pose": "wide"
+        },
+        {
+         "at": "end+0.8",
+         "pose": "small"
+        }
+       ]
       },
       {
        "who": "noah",
