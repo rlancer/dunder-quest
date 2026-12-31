@@ -6,7 +6,6 @@
 // The games aren't linked (docs/decisions/site-design.md).
 
 import { PLAYGROUND_TOPICS, orderedTopics, topicIcon } from "../static/social/bar.ts";
-import { clubJoinHtml } from "../static/social/club_button.ts";
 import { GAMES, RELEASED } from "../static/social/games.ts";
 import { type Post } from "../../deploy/src/post.ts";
 import { TOPICS, type TopicKey, topicTitle } from "../../content/topics.ts";
@@ -227,16 +226,6 @@ export function buildLearnIndex(_posts: Post[], prefix: string): string {
     </ul>
   </div>
   <p class="fine learn-search-hint">Looking for a specific concept like <code>LEFT JOIN</code>, <code>flex-wrap</code> or <code>git revert</code>? <a href="${prefix}search/">Search the whole site →</a></p>
-</section>
-
-<section class="section" aria-labelledby="learn-club-h">
-  <div class="club-end">
-    <div>
-      <h2 id="learn-club-h">Hear when there’s something new</h2>
-      <p class="lede">The Dunder Club is an occasional email, sent when there’s something new to watch or try. Free, and one click to leave.</p>
-    </div>
-    <div class="club-end-join">${clubJoinHtml(`${prefix}club/`, "learn")}</div>
-  </div>
 </section>`;
   return page("Topics", body, prefix, {
     description: LEARN_DESC, path: "learn/", active: "learn/", ...SITE_PAGE, social: true,
@@ -364,15 +353,6 @@ ${all.posts.length ? section("posts", "From the blog", `
 <section class="section" aria-labelledby="learn-more-h">
   <h2 id="learn-more-h">Pick another topic</h2>
   <ul class="chips">${otherTopics}</ul>
-</section>
-<section class="section" aria-labelledby="learn-topic-club-h">
-  <div class="club-end">
-    <div>
-      <h2 id="learn-topic-club-h">Hear when there’s something new</h2>
-      <p class="lede">The Dunder Club is an occasional email, sent when there’s something new to watch or try. Free, and one click to leave.</p>
-    </div>
-    <div class="club-end-join">${clubJoinHtml(`${prefix}club/`, `learn-${key}`)}</div>
-  </div>
 </section>`;
   const scripts = [
     all.play ? `<script src="${prefix}static/try.js" defer></script>` : "",

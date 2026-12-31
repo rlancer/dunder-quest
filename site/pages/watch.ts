@@ -7,7 +7,6 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { COURSE_TOPICS, orderedTopics } from "../static/social/bar.ts";
-import { clubJoinHtml } from "../static/social/club_button.ts";
 import { TOPICS, type TopicKey } from "../../content/topics.ts";
 import { type TopicVideo, topicVideos } from "../../content/videos/videos.ts";
 import { SITE, SITE_PAGE, SITE_URL, esc, page, trailerPlayer } from "../lib.ts";
@@ -152,15 +151,6 @@ ${courses}
   <p>One thing people search for, the trap first and then the fix. The newest from each topic:</p>
   ${shortsStrip(newestPerTopic(shorts, 12), prefix)}
   <nav class="shorts-jump" aria-label="Shorts by topic">${shortTopics(shorts).map((key) => `<a href="${prefix}shorts/${key}/">${esc(TOPICS[key].word)}</a>`).join("")}</nav>
-</section>
-<section class="section" aria-labelledby="videos-club-h">
-  <div class="club-end">
-    <div>
-      <h2 id="videos-club-h">Hear about the next one</h2>
-      <p class="lede">The Dunder Club is an occasional email, sent when there’s something new. Free, and one click to leave.</p>
-    </div>
-    <div class="club-end-join">${clubJoinHtml(`${prefix}club/`, "videos")}</div>
-  </div>
 </section>`;
   const ld = `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org", "@type": "CollectionPage", name: "Videos", url: `${SITE_URL}videos/`,

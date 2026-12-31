@@ -2,14 +2,16 @@
 title: The blog is the newsletter
 date: 2026-12-06
 kind: notes
-summary: The Dunder Club's email and this blog are now the same writing. And a correction: members don't play new games early. They hear when each one is ready.
+summary: How the Dunder Club's email and this blog came to be the same writing. The club has since closed, and the blog carries on here.
 ---
+
+**Update, 31 December 2026:** the Dunder Club has closed, so posts no longer go out by email. The blog carries on here, and it has a [feed](/blog/feed.xml) for readers that take one. The rest of this post is as it was, without the invitations to join.
 
 The Dunder Club opened on 5 December: an email list for people who want to know when the next game is out. A day later it has a blog, and this is it.
 
 ## One piece of writing, two places
 
-Every post here is also the club's newsletter. They aren't two versions of a thing: the email is made from the same file as the page, so what lands in a member's inbox is what's on the blog. If you'd rather read it here, read it here. If you'd rather it came to you, [join the club](/club/).
+Every post here is also the club's newsletter. They aren't two versions of a thing: the email is made from the same file as the page, so what lands in a member's inbox is what's on the blog. If you'd rather read it here, read it here.
 
 There are two kinds of post:
 
@@ -20,7 +22,7 @@ Nothing else goes out, and nothing is for sale.
 
 ## A correction
 
-When the club opened, its card said members would play each new game a week early. That was wrong. There is no early copy: a game is ready when it's on the site, and that's when members hear. So the promise is now the true one. Join, and we'll write when the next game is ready to play.
+When the club opened, its card said members would play each new game a week early. That was wrong. There is no early copy: a game is ready when it's on the site, and that's when members hear. So the promise is now the true one.
 
 If you joined on that first day for the week's head start, we're sorry. Every email has a link that takes you off the list in one click, and using it deletes your address.
 

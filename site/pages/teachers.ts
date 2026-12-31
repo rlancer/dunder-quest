@@ -2,7 +2,6 @@
 // The curriculum table is built straight from topics.json and what's in content/,
 // so it never drifts out of date.
 
-import { clubJoinHtml } from "../static/social/club_button.ts";
 import { TOPICS, topicTitle } from "../../content/topics.ts";
 import { topicLessons } from "../../content/lessons/lessons.ts";
 import { topicVideos } from "../../content/videos/videos.ts";
@@ -87,16 +86,6 @@ export function buildTeachers(prefix: string): string {
     <a class="btn btn-play" href="${prefix}videos/">Browse the videos</a>
     <a class="btn btn-ghost" href="${prefix}learn/">All topics</a>
     <a class="btn btn-ghost" href="${prefix}feedback/">Suggest a topic or ask a question</a>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="teachers-club-h">
-  <div class="club-end">
-    <div>
-      <h2 id="teachers-club-h">Hear when there’s something new</h2>
-      <p class="lede">Join the Dunder Club and we’ll email you when there’s a new course or topic to use in your class.</p>
-    </div>
-    <div class="club-end-join">${clubJoinHtml(`${prefix}club/`, "teachers")}</div>
   </div>
 </section>`;
   return page("For teachers", body, prefix, {

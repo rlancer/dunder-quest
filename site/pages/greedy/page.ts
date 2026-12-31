@@ -274,7 +274,7 @@ ${body}
 </main>
 <footer class="gr-foot">
   <p>The Good, the Bad and the Greedy. One sheriff, one lazy deputy, and a town full of Hobsons who all fit the description.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · ${otherGames("greedy", prefix)} · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/greedy">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-greedy">Dunder Club</a> · <a href="${prefix}feedback/?game=greedy">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · ${otherGames("greedy", prefix)} · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/greedy">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}feedback/?game=greedy">Feedback</a></p>
 </footer>
 ${GREEDY_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>` : ""}
 <script src="${prefix}static/fun/greedy.js" defer></script>

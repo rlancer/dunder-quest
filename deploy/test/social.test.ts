@@ -8,7 +8,6 @@ import { join } from "node:path";
 import { assets, d1 } from "../dev";
 import worker, { type Env } from "../src/worker";
 import { bestLine, merge, normalize, summarize } from "../../site/static/social/games.ts";
-import { CLUB_FROM, CONFIRM_TTL, confirmMail, newsletterMail, renderBody } from "../src/mail";
 
 const CLIENT_ID = "test-client.apps.googleusercontent.com";
 let site: string;
@@ -23,8 +22,8 @@ beforeAll(() => {
 
 afterAll(() => rmSync(site, { recursive: true, force: true }));
 
-// Google's side of sign-in, played by a key made here: Google sign-in and
-// joining the Dunder Club take ID tokens signed with it.
+// Google's side of sign-in, played by a key made here: Google sign-in takes
+// ID tokens signed with it.
 let keys: CryptoKeyPair;
 const KID = "test-key";
 
@@ -480,210 +479,13 @@ describe("feedback", () => {
   });
 });
 
-describe("the Dunder Club", () => {
-  type Member = { id: string; email: string; token: string; status: string; source: string; confirmed_at: number | null };
-  const member = (email: string) => env.DB.prepare("SELECT * FROM club_members WHERE email = ?").bind(email).first<Member>();
-  const join = async (claims: Record<string, unknown>, extra: Record<string, unknown> = {}) =>
-    call("POST", "/api/club", { body: { credential: await idToken("sub-club", claims), ...extra } });
-
-  test("joining with Google keeps the address Google verified, and nothing from the player", async () => {
-    const { token } = await newPlayer("Club Fan");
-    const res = await call("POST", "/api/club", {
-      token, body: { credential: await idToken("sub-ada", { email: "Ada@Example.com", email_verified: true }), source: "home" },
-    });
-    expect(res.status).toBe(201);
-    expect(res.body).toEqual({ ok: true, email: "ada@example.com", already: false });
-    const kept = await member("ada@example.com");
-    expect(kept).toMatchObject({ status: "member", source: "home" });
-    expect(kept!.token).toMatch(/^[a-z0-9]{24}$/);
-    // Joining again is fine, and says so.
-    const again = await join({ email: "ada@example.com", email_verified: true });
-    expect(again.body).toEqual({ ok: true, email: "ada@example.com", already: true });
-    // The player row knows nothing about it.
-    const me = await call("GET", "/api/me", { token });
-    expect(JSON.stringify(me.body)).not.toContain("ada@example.com");
-  });
-
-  test("no verified email or a bad sign-in are turned away, and nothing is kept", async () => {
-    const count = async () => (await env.DB.prepare("SELECT COUNT(*) AS n FROM club_members").first<{ n: number }>())?.n;
-    const before = await count();
-    expect((await join({ email: "unverified@example.com", email_verified: false })).status).toBe(400);
-    expect((await join({})).status).toBe(400);
-    expect((await join({ email: "x@example.com", email_verified: true, aud: "someone-else" })).status).toBe(401);
-    expect((await call("POST", "/api/club", { body: { credential: "not.a.token" } })).status).toBe(401);
-    expect(await count()).toBe(before);
-  });
-
-  test("with Google sign-in switched off, the club isn't open", async () => {
-    env.GOOGLE_CLIENT_ID = "";
-    try {
-      expect((await join({ email: "early@example.com", email_verified: true })).status).toBe(503);
-    } finally {
-      env.GOOGLE_CLIENT_ID = CLIENT_ID;
-    }
-  });
-
-  describe("by email", () => {
-    type Sent = { from: string; to: string; subject: string; text: string; html: string };
-    let sent: Sent[] = [];
-    let resendDown = false;
-    const realFetch = globalThis.fetch;
-    const typed = (email: string, extra: Record<string, unknown> = {}) => call("POST", "/api/club", { body: { email, ...extra } });
-    const linkOf = (mail: Sent) => /https:\/\/dunderquest\.com\/club\/confirm\/\?t=([a-z0-9]+)/.exec(mail.text)?.[1];
-
-    beforeAll(() => {
-      const before = globalThis.fetch;
-      globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
-        const url = String(input instanceof Request ? input.url : input);
-        if (url !== "https://api.resend.com/emails") return before(input, init);
-        expect((init?.headers as Record<string, string>).Authorization).toBe("Bearer re_test");
-        if (resendDown) return Response.json({ name: "internal_server_error", message: "down" }, { status: 500 });
-        sent.push(JSON.parse(String(init?.body)));
-        return Response.json({ id: `mail-${sent.length}` });
-      }) as typeof fetch;
-      env.RESEND_API_KEY = "re_test";
-    });
-    afterAll(() => {
-      globalThis.fetch = realFetch;
-      env.RESEND_API_KEY = "";
-    });
-
-    test("an address typed in waits for its link, and is a member once it's clicked", async () => {
-      expect((await call("GET", "/api/config")).body.clubEmail).toBe(true);
-      sent = [];
-      const res = await typed(" Cy@Example.com ", { source: "home" });
-      expect(res.status).toBe(202);
-      expect(res.body).toEqual({ ok: true, pending: true, email: "cy@example.com" });
-      expect(await member("cy@example.com")).toMatchObject({ status: "pending", source: "home", confirmed_at: null });
-      expect(sent.length).toBe(1);
-      expect(sent[0]).toMatchObject({ from: CLUB_FROM, to: "cy@example.com", subject: "Confirm you'd like to join the Dunder Club" });
-      const token = linkOf(sent[0]);
-      expect(token).toBe((await member("cy@example.com"))!.token);
-      expect(sent[0].html).toContain(`/club/confirm/?t=${token}`);
-
-      // Asking again straight away sends nothing more.
-      expect((await typed("cy@example.com")).status).toBe(202);
-      expect(sent.length).toBe(1);
-
-      expect((await call("POST", "/api/club/confirm", { body: { token: "nosuchtoken0000000000000" } })).status).toBe(404);
-      const ok = await call("POST", "/api/club/confirm", { body: { token } });
-      expect(ok.body).toEqual({ ok: true, email: "cy@example.com", already: false });
-      expect(await member("cy@example.com")).toMatchObject({ status: "member" });
-      expect((await call("POST", "/api/club/confirm", { body: { token } })).body.already).toBe(true);
-    });
-
-    test("the answer never says who's on the list, and a member is sent nothing", async () => {
-      sent = [];
-      const res = await typed("cy@example.com");
-      expect(res.status).toBe(202);
-      expect(res.body).toEqual({ ok: true, pending: true, email: "cy@example.com" });
-      expect(sent.length).toBe(0);
-    });
-
-    test("a waiting address is sent its link again after a while, with the same code", async () => {
-      sent = [];
-      await typed("dee@example.com");
-      await env.DB.prepare("UPDATE club_members SET asked_at = asked_at - 3600 WHERE email = ?").bind("dee@example.com").run();
-      await typed("dee@example.com");
-      expect(sent.length).toBe(2);
-      expect(linkOf(sent[1])).toBe(linkOf(sent[0]));
-    });
-
-    test("a link not clicked within a week is forgotten", async () => {
-      sent = [];
-      await typed("old@example.com");
-      const token = linkOf(sent[0]);
-      await env.DB.prepare("UPDATE club_members SET asked_at = asked_at - ? WHERE email = ?").bind(CONFIRM_TTL + 1, "old@example.com").run();
-      expect((await call("POST", "/api/club/confirm", { body: { token } })).status).toBe(404);
-      expect(await member("old@example.com")).toBeNull();
-    });
-
-    test("Google vouching for a waiting address makes it a member", async () => {
-      await typed("eve@example.com");
-      expect((await member("eve@example.com"))!.status).toBe("pending");
-      const res = await join({ email: "eve@example.com", email_verified: true });
-      expect(res.body).toEqual({ ok: true, email: "eve@example.com", already: false });
-      expect((await member("eve@example.com"))!.status).toBe("member");
-    });
-
-    test("a bad address, a bot, a failed bot check or a failed send keeps nothing", async () => {
-      const count = async () => (await env.DB.prepare("SELECT COUNT(*) AS n FROM club_members").first<{ n: number }>())?.n;
-      sent = [];
-      const before = await count();
-      expect((await typed("not an address")).status).toBe(400);
-      expect((await typed("bot@example.com", { website: "http://spam.example" })).status).toBe(202);
-      resendDown = true;
-      try {
-        expect((await typed("unlucky@example.com")).status).toBe(502);
-      } finally {
-        resendDown = false;
-      }
-      env.TURNSTILE_SITE_KEY = "site-key";
-      env.TURNSTILE_SECRET = "secret-key";
-      try {
-        expect((await typed("robot@example.com")).status).toBe(403);
-      } finally {
-        env.TURNSTILE_SITE_KEY = "";
-        env.TURNSTILE_SECRET = "";
-      }
-      expect(await count()).toBe(before);
-      expect(sent.length).toBe(0);
-    });
-  });
-
-  test("without Resend's key, joining by email is closed and the form says Google only", async () => {
-    expect((await call("GET", "/api/config")).body.clubEmail).toBe(false);
-    expect((await call("POST", "/api/club", { body: { email: "typed@example.com" } })).status).toBe(503);
-    expect(await member("typed@example.com")).toBeNull();
-  });
-
-  test("leaving deletes the address, from the page or with a mail app's one-click POST", async () => {
-    await join({ email: "bob@example.com", email_verified: true });
-    const ada = await member("ada@example.com");
-    const left = await call("POST", "/api/club/leave", { body: { token: ada!.token } });
-    expect(left.body).toEqual({ ok: true, left: true });
-    expect(await member("ada@example.com")).toBeNull();
-
-    const bob = await member("bob@example.com");
-    const res = await worker.fetch(new Request(`https://dunderquest.test/api/club/leave?t=${bob!.token}`, {
-      method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "List-Unsubscribe=One-Click",
-    }), env, ctx);
-    expect(res.status).toBe(200);
-    expect(await member("bob@example.com")).toBeNull();
-    // Already gone is still fine.
-    expect((await call("POST", "/api/club/leave", { body: { token: bob!.token } })).body).toEqual({ ok: true, left: false });
-  });
-});
-
-describe("the newsletter", () => {
-  test("a body's light Markdown becomes safe HTML and plain text", () => {
-    const { html, text } = renderBody("## New game\n\nIt's **out**: [play it](https://dunderquest.com/grid/) <now>\nor https://x.example/a.\n\n\n\nBye");
-    expect(html).toContain("<h2");
-    expect(html).toContain("<strong>out</strong>");
-    expect(html).toContain('<a href="https://dunderquest.com/grid/"');
-    expect(html).toContain("&lt;now&gt;<br>");
-    expect(html).toContain('<a href="https://x.example/a."');
-    expect(html).not.toContain("<now>");
-    expect(text).toBe("New game\n\nIt's out: play it (https://dunderquest.com/grid/) <now>\nor https://x.example/a.\n\nBye");
-  });
-
-  test("each copy carries its own unsubscribe link, the one-click headers and the postal address", () => {
-    const mail = newsletterMail("https://dunderquest.com", "tok123tok123tok123", "Hi", "Hello", "PO Box 1, Town", "m1");
-    expect(mail.headers).toEqual({
-      "List-Unsubscribe": "<https://dunderquest.com/api/club/leave?t=tok123tok123tok123>",
-      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-    });
-    expect(mail.text).toContain("https://dunderquest.com/club/leave/?t=tok123tok123tok123");
-    expect(mail.html).toContain("/club/leave/?t=tok123tok123tok123");
-    expect(mail.text).toContain("PO Box 1, Town");
-    expect(mail.html).toContain("PO Box 1, Town");
-  });
-
-  test("the join-by-email mail carries its link, and says what happens if it's ignored", () => {
-    const mail = confirmMail("https://dunderquest.com", "tok123tok123tok123");
-    expect(mail.text).toContain("https://dunderquest.com/club/confirm/?t=tok123tok123tok123");
-    expect(mail.html).toContain('href="https://dunderquest.com/club/confirm/?t=tok123tok123tok123"');
-    expect(mail.text).toContain("Ignore this email");
-    expect(mail.headers).toBeUndefined();
+describe("the Dunder Club, which closed", () => {
+  test("any address it kept is deleted, and its API is gone", async () => {
+    const db = d1(":memory:");
+    await db.prepare("CREATE TABLE club_members (id TEXT PRIMARY KEY, email TEXT NOT NULL)").run();
+    await db.prepare("INSERT INTO club_members (id, email) VALUES ('a', 'ada@example.com')").run();
+    const res = await worker.fetch(new Request("https://dunderquest.test/api/club", { method: "POST" }), { ...env, DB: db }, ctx);
+    expect(res.status).toBe(404);
+    expect(await db.prepare("SELECT name FROM sqlite_master WHERE name LIKE 'club_%'").first()).toBeNull();
   });
 });

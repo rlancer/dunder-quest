@@ -292,7 +292,7 @@ ${body}
 </main>
 <footer class="gd-foot">
   <p>Grid Designs. Five builds, a box of chips, and the rain.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · ${otherGames("grid", prefix)} · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/grid">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}shorts/">Shorts</a> · <a href="${prefix}club/?from=foot-grid">Dunder Club</a> · <a href="${prefix}feedback/?game=grid">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · ${otherGames("grid", prefix)} · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/grid">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}shorts/">Shorts</a> · <a href="${prefix}feedback/?game=grid">Feedback</a></p>
 </footer>
 ${GRID_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>` : ""}
 <script src="${prefix}static/fun/grid.js" defer></script>

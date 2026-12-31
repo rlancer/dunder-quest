@@ -2,11 +2,10 @@
 // topic has a profile card (dates.ts); swipe it away, or match and watch its first
 // video. Below that: every video course; the newest Shorts; the lonely hearts
 // column, which is every topic with a link to its page; what else there is to do;
-// what the site is checked against; the Dunder Club; and the cameos.
+// what the site is checked against; and the cameos.
 // The games aren't linked from here (docs/decisions/site-design.md).
 
 import { gameIcon } from "../static/social/bar.ts";
-import { clubJoinHtml } from "../static/social/club_button.ts";
 import { GAMES, RELEASED, type GameKey } from "../static/social/games.ts";
 import { allTopicLessons } from "../../content/lessons/lessons.ts";
 import { playground } from "../../content/try/try.ts";
@@ -172,19 +171,10 @@ ${cast.top ? `<div class="stage">${cast.top}</div>` : ""}
 <section class="section checked" aria-labelledby="checked-h">
   <h2 id="checked-h">We’ve checked everyone’s story</h2>
   <p class="lede">The code we teach is run before you see it: Python in CPython, Rust in rustc, SQL in SQLite, and the rest in Node, git, bash, Docker and Chrome. If a lesson says a line prints 4, it printed 4. <a href="${prefix}about/">How we check it</a></p>
+  <p class="fine">Not an actual dating site. Please don’t bring flowers.</p>
 </section>
 </div>
 
-<div class="band band-pink">
-<section class="section club-number" aria-labelledby="club-end-h">
-  <div>
-    <h2 id="club-end-h">Give us your number</h2>
-    <p class="lede">Your email, really. The Dunder Club writes when there’s something new to watch or try, with the same news as <a href="${prefix}blog/">the blog</a>. One click to leave, and we promise not to text at 2 a.m.</p>
-    <p class="fine">Not an actual dating site. Please don’t bring flowers.</p>
-  </div>
-  <div class="club-end-join">${clubJoinHtml(`${prefix}club/`, "home-end")}</div>
-</section>
-</div>
 ${cast.parade ? `<div class="stage stage-foot">${cast.parade}</div>` : ""}
 `;
   // Links to the old home's sections (in trailer descriptions, for one) now

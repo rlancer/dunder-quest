@@ -89,7 +89,7 @@ Open **YouTube Studio -> Analytics -> Content -> Shorts** (and individual Short 
 
 Open **Google Search Console** for `https://dunderquest.com/`:
 
-1. **Sitemaps:** Confirm `https://dunderquest.com/sitemap.xml` is submitted and shows 0 fetch errors. It lists `/learn/`, all 10 `/learn/<topic>/` pages, `/shorts/`, all 10 `/shorts/<topic>/` pages, all 10 `/quiz/<topic>/` pages, all 10 game & play pages, and `/blog/`. (`robots.txt` intentionally disallows `/brand/`, `/club/confirm/`, `/club/leave/`.)
+1. **Sitemaps:** Confirm `https://dunderquest.com/sitemap.xml` is submitted and shows 0 fetch errors. It lists `/learn/`, all 10 `/learn/<topic>/` pages, `/shorts/`, all 10 `/shorts/<topic>/` pages, all 10 `/quiz/<topic>/` pages, all 10 game & play pages, and `/blog/`. (`robots.txt` intentionally disallows `/brand/`.)
 2. **Search results -> Pages filter:**
    - Compare `/learn/<topic>/` vs `/shorts/<topic>/` impressions, clicks, average position, and CTR.
    - Watch **Queries** with high impressions and low CTR (positions 5–20, e.g., `"left join where vs on"`, `"python mutable default argument"`, `"rust e0502"`, `"css 100vw scrollbar"`). Sharpen page meta descriptions or add a matching playground example / Beginner Short where learners search for those terms.

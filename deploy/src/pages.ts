@@ -67,7 +67,7 @@ ${body}
   <div class="foot-simple">
     <p>Dunder Quest — Free games, playgrounds, quizzes and one-minute lessons for learning real code.</p>
     <p class="foot-row"><b>Learn:</b> <a href="/learn/">Topics</a> · <a href="/quiz/">Quizzes</a> · <a href="/shorts/">Shorts</a> · <a href="/search/">Search</a></p>
-    <p class="foot-row"><b>Community:</b> <a href="/club/">Dunder Club</a> · <a href="/leaderboards/">Leaderboards</a> · <a href="/me/">Your progress</a> · <a href="/blog/">Blog</a></p>
+    <p class="foot-row"><b>Community:</b> <a href="/leaderboards/">Leaderboards</a> · <a href="/me/">Your progress</a> · <a href="/blog/">Blog</a></p>
     <p class="foot-row"><b>Info:</b> <a href="/about/">About</a> · <a href="/teachers/">For teachers</a> · <a href="/feedback/">Feedback</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
   </div>
 </footer>

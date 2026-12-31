@@ -241,7 +241,7 @@ ${body}
 </main>
 <footer class="dw-foot">
   <p>Docker Who. One blue box, five stops, and a dock that changes with every command.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · ${otherGames("who", prefix)} · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/who">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-who">Dunder Club</a> · <a href="${prefix}feedback/?game=who">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · ${otherGames("who", prefix)} · <a href="${CHANNEL}">YouTube</a> · <a href="${REPO}/tree/main/games/who">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}feedback/?game=who">Feedback</a></p>
 </footer>
 ${WHO_TRAILER_ID ? `<script src="${prefix}static/trailer.js"></script>` : ""}
 <script src="${prefix}static/fun/who.js" defer></script>

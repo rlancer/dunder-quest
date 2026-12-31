@@ -350,7 +350,7 @@ ${body}
 </main>
 <footer class="foot">
   <p><img src="${prefix}static/img/flatmates/jazz.png" alt="" width="16" height="24"> Flatmates.js. Two flatmates, one Croydon, six stops of JavaScript.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="#line">The stops</a> · ${otherGames("flatmates", prefix)} · <a href="${REPO}/tree/main/games/flatmates">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-flatmates">Dunder Club</a> · <a href="${prefix}feedback/?game=flatmates">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="#line">The stops</a> · ${otherGames("flatmates", prefix)} · <a href="${REPO}/tree/main/games/flatmates">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}feedback/?game=flatmates">Feedback</a></p>
 </footer>
 <script src="${prefix}static/laptop.js"></script>
 <script src="${prefix}static/trailer.js"></script>

@@ -4,8 +4,7 @@
 // name. Signing in with Google only ties that player to a Google account, so
 // the same progress follows them to another device. The server keeps a
 // SHA-256 of each token, never the token itself, and of Google keeps only the
-// account's opaque `sub`: no email, no name, no picture. (Joining the Dunder
-// Club with Google keeps the email, in the club's own table: see club.ts.)
+// account's opaque `sub`: no email, no name, no picture.
 
 import { type Env, type PlayerRow, now, randomId } from "./db";
 
@@ -92,14 +91,12 @@ async function googleKey(kid: string): Promise<CryptoKey | null> {
   return crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
 }
 
-/** What the site reads from a Google ID token. */
-export type GoogleClaims = { sub: string; email: string; emailVerified: boolean };
-
 /**
- * The claims in a Sign in with Google ID token, once its signature, issuer,
- * audience and expiry check out; otherwise null.
+ * The Google account (`sub`) in a Sign in with Google ID token, once its
+ * signature, issuer, audience and expiry check out; otherwise null. Signing
+ * in keeps only this.
  */
-export async function verifyGoogleToken(credential: string, clientId: string): Promise<GoogleClaims | null> {
+export async function verifyGoogle(credential: string, clientId: string): Promise<string | null> {
   const parts = credential.split(".");
   if (parts.length !== 3 || !clientId) return null;
   try {
@@ -115,18 +112,8 @@ export async function verifyGoogleToken(credential: string, clientId: string): P
     if (payload.iss !== "accounts.google.com" && payload.iss !== "https://accounts.google.com") return null;
     if (payload.aud !== clientId) return null;
     if (typeof payload.exp !== "number" || payload.exp * 1000 < Date.now()) return null;
-    if (typeof payload.sub !== "string") return null;
-    return {
-      sub: payload.sub,
-      email: typeof payload.email === "string" ? payload.email : "",
-      emailVerified: payload.email_verified === true || payload.email_verified === "true",
-    };
+    return typeof payload.sub === "string" ? payload.sub : null;
   } catch {
     return null;
   }
-}
-
-/** The Google account `sub` in a verified ID token, or null. Signing in keeps only this. */
-export async function verifyGoogle(credential: string, clientId: string): Promise<string | null> {
-  return (await verifyGoogleToken(credential, clientId))?.sub ?? null;
 }

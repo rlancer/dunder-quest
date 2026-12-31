@@ -10,7 +10,6 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ClubRouteImport } from './routes/club'
 import { Route as DevRouteImport } from './routes/dev'
 import { Route as EggsRouteImport } from './routes/eggs'
 import { Route as FeedbackRouteImport } from './routes/feedback'
@@ -21,11 +20,6 @@ import { Route as StagesStageRouteImport } from './routes/stages/$stage'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ClubRoute = ClubRouteImport.update({
-  id: '/club',
-  path: '/club',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DevRoute = DevRouteImport.update({
@@ -61,7 +55,6 @@ const StagesStageRoute = StagesStageRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/club': typeof ClubRoute
   '/dev': typeof DevRoute
   '/eggs': typeof EggsRoute
   '/feedback': typeof FeedbackRoute
@@ -71,7 +64,6 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/club': typeof ClubRoute
   '/dev': typeof DevRoute
   '/eggs': typeof EggsRoute
   '/feedback': typeof FeedbackRoute
@@ -82,7 +74,6 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/club': typeof ClubRoute
   '/dev': typeof DevRoute
   '/eggs': typeof EggsRoute
   '/feedback': typeof FeedbackRoute
@@ -94,7 +85,6 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/club'
     | '/dev'
     | '/eggs'
     | '/feedback'
@@ -104,7 +94,6 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/club'
     | '/dev'
     | '/eggs'
     | '/feedback'
@@ -114,7 +103,6 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/club'
     | '/dev'
     | '/eggs'
     | '/feedback'
@@ -125,7 +113,6 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  ClubRoute: typeof ClubRoute
   DevRoute: typeof DevRoute
   EggsRoute: typeof EggsRoute
   FeedbackRoute: typeof FeedbackRoute
@@ -141,13 +128,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/club': {
-      id: '/club'
-      path: '/club'
-      fullPath: '/club'
-      preLoaderRoute: typeof ClubRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dev': {
@@ -197,7 +177,6 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  ClubRoute: ClubRoute,
   DevRoute: DevRoute,
   EggsRoute: EggsRoute,
   FeedbackRoute: FeedbackRoute,

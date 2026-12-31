@@ -1,16 +1,14 @@
-// A post: what the blog (site/build.ts, from content/blog/*.md) and the Dunder
-// Club's newsletter (mail.ts, sent from the admin area in stats/) are both
-// written in, so one piece of writing is both. A post is a Markdown file with
-// a few lines of front matter; the body is a small subset of Markdown, read
-// here into blocks and drawn twice: as the blog's HTML, styled by the site's
-// CSS, and as an email's, which has to carry its styles inline.
+// A post: what the blog (site/build.ts, from content/blog/*.md) is written in.
+// A post is a Markdown file with a few lines of front matter; the body is a
+// small subset of Markdown, read here into blocks and drawn as the blog's
+// HTML, styled by the site's CSS.
 //
 // The subset: paragraphs split by a blank line (a single line break inside
 // one is kept), "# ", "## " and "### " headings, "- " and "1. " lists, "> "
 // quotes, "---" for a rule, a fenced code block, an image alone in its
 // paragraph, and inline **bold**, *italic*, `code`, [links](https://...) and
 // bare https:// links. A link or an image may be a path on the site ("/grid/"),
-// which each drawing turns into the address it needs.
+// which the drawing turns into the address it needs.
 //
 // Nothing here touches a page, a file or the network, so the site build, the
 // Worker and the admin area can all import it.
@@ -142,34 +140,17 @@ export function escapeHtml(text: string): string {
 /** How a drawing writes its links: `url` turns a post's link or image address into the one to print. */
 export interface Draw {
   url: (href: string) => string;
-  /** An email: every tag carries its own style. */
-  email?: boolean;
 }
-
-const MAIL = {
-  link: "color:#b8501d",
-  h1: "margin:0 0 14px;font-size:26px;line-height:1.2;color:#15122a",
-  h2: "margin:28px 0 8px;font-size:20px;line-height:1.3;color:#15122a",
-  h3: "margin:24px 0 6px;font-size:17px;line-height:1.3;color:#15122a",
-  p: "margin:0 0 16px",
-  list: "margin:0 0 16px;padding:0 0 0 22px",
-  quote: "margin:0 0 16px;padding:2px 0 2px 14px;border-left:3px solid #f2b544;color:#5a4f47",
-  pre: "margin:0 0 16px;padding:12px 14px;background:#15122a;color:#f4e4c4;border-radius:6px;font:14px/1.5 Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere",
-  code: "padding:1px 4px;background:#e9e1d3;border-radius:3px;font:0.92em Menlo,Consolas,monospace",
-  img: "display:block;max-width:100%;height:auto;margin:0 0 16px;border:0;border-radius:6px",
-  hr: "margin:28px 0;border:0;border-top:1px solid #ddd3c4",
-};
 
 function inline(raw: string, draw: Draw): string {
   const held: string[] = [];
   const hold = (html: string) => `\u0000${held.push(html) - 1}\u0000`;
-  const st = (key: keyof typeof MAIL) => (draw.email ? ` style="${MAIL[key]}"` : "");
   // Code and links first, out of the way of escaping and of each other.
-  let s = raw.replace(/`([^`\n]+)`/g, (_, code: string) => hold(`<code${st("code")}>${escapeHtml(code)}</code>`));
+  let s = raw.replace(/`([^`\n]+)`/g, (_, code: string) => hold(`<code>${escapeHtml(code)}</code>`));
   s = s.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s)]*)\)/g, (_, label: string, url: string) =>
-    hold(`<a href="${escapeHtml(draw.url(url))}"${st("link")}>${inlineMarks(escapeHtml(label))}</a>`));
+    hold(`<a href="${escapeHtml(draw.url(url))}">${inlineMarks(escapeHtml(label))}</a>`));
   s = escapeHtml(s)
-    .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, (_, pre: string, url: string) => `${pre}<a href="${url}"${st("link")}>${url}</a>`);
+    .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, (_, pre: string, url: string) => `${pre}<a href="${url}">${url}</a>`);
   s = inlineMarks(s).replace(/\n/g, "<br>");
   // A held piece can hold another (code inside a link's label), so until none are left.
   while (/\u0000\d+\u0000/.test(s)) s = s.replace(/\u0000(\d+)\u0000/g, (_, i: string) => held[Number(i)]);
@@ -183,42 +164,19 @@ function inlineMarks(s: string): string {
     .replace(/(^|[^\w*])\*([^\s*](?:[^*\n]*[^\s*])?)\*(?![\w*])/g, "$1<em>$2</em>");
 }
 
-/** A post's body as HTML: the blog's (plain tags, for the site's CSS), or an email's when `draw.email`. */
+/** A post's body as HTML: plain tags, for the site's CSS. */
 export function renderHtml(body: string, draw: Draw): string {
-  const st = (key: keyof typeof MAIL) => (draw.email ? ` style="${MAIL[key]}"` : "");
   return parseBlocks(body).map((b) => {
     switch (b.type) {
-      case "h1": case "h2": case "h3": return `<${b.type}${st(b.type)}>${inline(b.text, draw)}</${b.type}>`;
-      case "p": return `<p${st("p")}>${inline(b.text, draw)}</p>`;
-      case "quote": return `<blockquote${st("quote")}>${inline(b.text, draw)}</blockquote>`;
-      case "ul": case "ol": return `<${b.type}${st("list")}>${b.items.map((item) => `<li>${inline(item, draw)}</li>`).join("")}</${b.type}>`;
-      case "code": return `<pre${st("pre")}><code>${escapeHtml(b.text)}</code></pre>`;
-      case "img": return draw.email
-        ? `<img src="${escapeHtml(draw.url(b.src))}" alt="${escapeHtml(b.alt)}" width="520" style="${MAIL.img}">`
-        : `<figure><img src="${escapeHtml(draw.url(b.src))}" alt="${escapeHtml(b.alt)}" loading="lazy"></figure>`;
-      case "hr": return `<hr${st("hr")}>`;
+      case "h1": case "h2": case "h3": return `<${b.type}>${inline(b.text, draw)}</${b.type}>`;
+      case "p": return `<p>${inline(b.text, draw)}</p>`;
+      case "quote": return `<blockquote>${inline(b.text, draw)}</blockquote>`;
+      case "ul": case "ol": return `<${b.type}>${b.items.map((item) => `<li>${inline(item, draw)}</li>`).join("")}</${b.type}>`;
+      case "code": return `<pre><code>${escapeHtml(b.text)}</code></pre>`;
+      case "img": return `<figure><img src="${escapeHtml(draw.url(b.src))}" alt="${escapeHtml(b.alt)}" loading="lazy"></figure>`;
+      case "hr": return `<hr>`;
     }
   }).join("\n");
-}
-
-/** A post's body as plain text, for an email's text part. */
-export function renderText(body: string, url: (href: string) => string): string {
-  const plain = (raw: string) => raw
-    .replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s)]*)\)/g, (_, label: string, href: string) => `${label} (${url(href)})`)
-    .replace(/\*\*([^*\n]+(?:\*[^*\n]+)*?)\*\*/g, "$1")
-    .replace(/(^|[^\w*])\*([^\s*](?:[^*\n]*[^\s*])?)\*(?![\w*])/g, "$1$2")
-    .replace(/`([^`\n]+)`/g, "$1");
-  return parseBlocks(body).map((b) => {
-    switch (b.type) {
-      case "h1": case "h2": case "h3": case "p": return plain(b.text);
-      case "quote": return plain(b.text).split("\n").map((l) => `> ${l}`).join("\n");
-      case "ul": return b.items.map((item) => `- ${plain(item)}`).join("\n");
-      case "ol": return b.items.map((item, i) => `${i + 1}. ${plain(item)}`).join("\n");
-      case "code": return b.text;
-      case "img": return b.alt ? `[${b.alt}]` : "";
-      case "hr": return "--";
-    }
-  }).filter((t) => t).join("\n\n");
 }
 
 /** A post's links and images, as written: for the site build to check that each one goes somewhere. */
@@ -232,16 +190,4 @@ export function postLinks(body: string): string[] {
     }
   }
   return out;
-}
-
-/**
- * A post as the newsletter's subject and body: the post, under its title,
- * with a line at the foot that says it's on the blog too. The body is what
- * the admin area's editor is filled with, so it can still be changed there.
- */
-export function postAsMail(post: Post): { subject: string; body: string } {
-  return {
-    subject: post.title,
-    body: `# ${post.title}\n\n${post.body}\n\n---\n\nThis is on the blog too, with every post before it: [dunderquest.com/blog](/blog/${post.slug}/).`,
-  };
 }

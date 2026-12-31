@@ -135,7 +135,7 @@ export type PageOptions = {
   active?: string; description?: string; scripts?: string; path?: string | null; image?: string; imageAlt?: string;
   nav?: [string, string][] | typeof HOME_NAV; brand?: string; play?: string; fonts?: string; fullTitle?: string; foot?: string;
   social?: boolean;
-  /** Keep the page out of search engines (the club's leave page). */
+  /** Keep the page out of search engines. */
   noindex?: boolean;
   /** More for the <head> (the blog's feed). */
   head?: string;
@@ -175,7 +175,6 @@ export function page(title: string, body: string, prefix: string, {
     <div class="foot-col">
       <h3>Community</h3>
       <ul>
-        <li><a href="${prefix}club/"${current("club/")}>Dunder Club</a></li>
         <li><a href="${prefix}blog/"${current("blog/")}>Blog</a></li>
         <li><a href="${CHANNEL}">YouTube</a></li>
       </ul>

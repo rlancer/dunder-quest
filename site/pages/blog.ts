@@ -1,9 +1,8 @@
 // The blog at /blog/: a page for each post in content/blog/, the index and the
-// RSS feed. The posts are the Dunder Club's newsletter too (deploy/src/post.ts).
+// RSS feed (deploy/src/post.ts reads and draws the posts).
 
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { clubJoinHtml } from "../static/social/club_button.ts";
 import { GAMES, type GameDef, type GameKey } from "../static/social/games.ts";
 import { KINDS, type Post, type PostKind, longDate, postLinks, readPost, renderHtml, sortPosts } from "../../deploy/src/post.ts";
 import { ROOT, SITE_PAGE, SITE_URL, esc, page, read } from "../lib.ts";
@@ -12,12 +11,10 @@ import { TOPICS, type TopicKey, isTopic } from "../../content/topics.ts";
 // ---- The blog ----
 //
 // content/blog/*.md, one post a file (deploy/src/post.ts says how they're
-// written). The Dunder Club's newsletter is these posts, mailed: the admin
-// area's editor (stats/src/routes/club.tsx) starts from one, and mail.ts
-// draws it with the same parser this does, so the two can't drift apart.
+// written).
 
 export const BLOG = join(ROOT, "content", "blog");
-export const BLOG_DESC = "The Dunder Quest blog: what's new on the site, how it's made, and the things we tried that didn't work. It's the Dunder Club's newsletter too.";
+export const BLOG_DESC = "The Dunder Quest blog: what's new on the site, how it's made, and the things we tried that didn't work.";
 /** The blog's feed, for a page's <head>. */
 export const feedLink = (prefix: string) => `<link rel="alternate" type="application/rss+xml" title="The Dunder Quest blog" href="${prefix}blog/feed.xml">`;
 
@@ -76,29 +73,18 @@ export function buildBlogIndex(posts: Post[], prefix: string): string {
 <section class="section page-head blog">
   <p class="kicker">The blog</p>
   <h1>What’s new, and the things we tried</h1>
-  <p class="lede">What’s new, and what happened on the way, the ideas that didn't make it included. It's the Dunder Club's newsletter too, so <a href="${prefix}club/?from=blog">join the club</a> and each post comes to you.</p>
+  <p class="lede">What’s new, and what happened on the way, the ideas that didn't make it included.</p>
   <form class="post-filter" aria-label="Show">${filter}</form>
   <ul class="posts">${posts.map((post) => postCard(post, prefix)).join("")}
   </ul>
   <p class="fine">The blog began in December 2026. Posts dated before that were written then, and dated for when the thing happened. There's a <a href="${prefix}blog/feed.xml">feed</a> for readers that take one.</p>
-</section>
-
-<section class="section" aria-labelledby="blog-club-h">
-  <div class="club-end">
-    <div>
-      <p class="kicker">Dunder Club</p>
-      <h2 id="blog-club-h">Get the next post by email</h2>
-      <p class="lede">The club's newsletter is this blog: a post when there's something new to watch or try, and now and then the story of something we tried. Nothing else, and one click to leave.</p>
-    </div>
-    <div class="club-end-join">${clubJoinHtml(`${prefix}club/`, "blog")}</div>
-  </div>
 </section>`;
   return page("Blog", body, prefix, {
     description: BLOG_DESC, path: "blog/", ...SITE_PAGE, active: "blog/", social: true, head: feedLink(prefix),
   });
 }
 
-/** /blog/<slug>/: one post, with where to learn what it's about, the club's invitation, and the posts either side of it. */
+/** /blog/<slug>/: one post, with where to learn what it's about, and the posts either side of it. */
 export function buildBlogPost(post: Post, posts: Post[], prefix: string): string {
   const game = postGame(post);
   const at = posts.indexOf(post);
@@ -132,15 +118,7 @@ ${renderHtml(post.body, { url })}
   </div>${learn}
 </article>
 
-<section class="section post-after" aria-labelledby="post-club-h">
-  <div class="club-end">
-    <div>
-      <p class="kicker">Dunder Club</p>
-      <h2 id="post-club-h">Get the next one by email</h2>
-      <p class="lede">The club's newsletter is this blog: a post when there's something new to watch or try, and now and then the story of something we tried. Nothing else, and one click to leave.</p>
-    </div>
-    <div class="club-end-join">${clubJoinHtml(`${prefix}club/`, "blog-post")}</div>
-  </div>
+<section class="section post-after">
   <nav class="post-nav" aria-label="More posts">
     ${beside(older, "← Before this", "post-older")}
     ${beside(newer, "After this →", "post-newer")}
