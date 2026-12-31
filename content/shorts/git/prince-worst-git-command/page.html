@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Short: Which Git command ruins the most days?</title>
+<!-- The paper theatre of The Golden Ruins (content/videos/git), stood on its end: the title, the stage, Dot walking along
+     the front of it, then the tier board, with a terminal let down over it. Everything's drawn from the time alone. The
+     cast, their poses, the cameras and the props are that stage's; this page only lays them out. -->
+<link rel="stylesheet" href="../../../videos/git/stage.css">
+<svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="../../../videos/git/puppets.js"></script>
+<script src="../../../videos/git/props.js"></script>
+<script src="../../../videos/git/stage.js"></script>
+<script>
+const LOOP = .4, TOP = 236, VIEW = 700, BASE = TOP + VIEW, WALK = BASE + 142, PANEL = 1112, PH = 82; // the panel ends at 1604, above YouTube's buttons
+let ranks = [], terms = [], upAt = 1e9, linkAt = 1e9;
+const FLAP = [1, 2, 1, 0, 2, 1, 2, 0, 1, 1];
+
+window.setup = async tl => {
+  const { short } = tl;
+  TL = { ...tl, video: short, chapters: [], actions: tl.actions.filter(a => a.kind === 'scene'), art: { stage: '../../../videos/git/art/stage.jpg' } };
+  // The mouths: open while a word is being said, shut between sentences.
+  TL.beats = tl.beats.map(b => { const all = b.sentences.flatMap(s => s.words); return { ...b, mouth: Array.from({ length: Math.ceil((b.end - b.start) * 12) + 1 }, (_, k) => { const t = b.start + k / 12, w = all.findLast(q => q.start <= t); return w && t < w.start + .11 + w.text.length * .055 && t < b.end - .06 ? FLAP[(k + w.text.length) % FLAP.length] : 0; }) }; });
+  ranks = tl.actions.filter(a => a.kind === 'rank'); terms = tl.actions.filter(a => a.kind === 'term');
+  upAt = TL.actions.find(a => a.up)?.t ?? 1e9; linkAt = tl.actions.find(a => a.kind === 'link')?.t ?? 1e9;
+  await load(TL.art); svg = document.getElementById('stage'); window.render(0);
+};
+
+// ---------- the words, at the foot of the stage, a few at a time ----------
+function said(t) {
+  const b = TL.beats.findLast(q => t >= q.start - .02 && t <= q.end + .12); if (!b) return '';
+  const chunks = [];
+  for (const s of b.sentences) { let now = []; for (const w of s.words) { if (now.length && [...now, w].map(q => q.text).join(' ').length > 17) { chunks.push(now); now = []; } now.push(w); } if (now.length) chunks.push(now); }
+  const chunk = chunks.findLast(q => q[0].start <= t + .05) ?? chunks[0], k = backOut((t - chunk[0].start + .05) / .14), hot = chunk.findLast(q => q.start <= t + .05);
+  const spans = chunk.map((w, i) => `<tspan fill="${w === hot ? '#ffd34d' : '#fffdf4'}">${esc(w.text)}${i < chunk.length - 1 ? ' ' : ''}</tspan>`).join(''), size = Math.min(84, 1500 / chunk.map(w => w.text).join(' ').length);
+  return at(520, BASE - 38, `<text text-anchor="middle" font-family="Limelight" font-size="${n(size)}" stroke="${INK}" stroke-width="20" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">${spans}</text>`, 0, lerp(.8, 1, k));
+}
+
+// ---------- the front of the house: Dot, and what she finds ----------
+const FINDS = [[.07, 'coin', 1.3], [.19, 'sock', .8], [.3, 'teapot', .6], [.42, 'sandwich', .8], [.53, 'cat', .72], [.65, 'crate', .42], [.77, 'coin', 1.3], [.9, 'key', .8]];
+function front(t) {
+  const clock = Math.round(t * FPS), k = clamp(t / upAt), x = lerp(80, 930, k), gone = t >= upAt;
+  const bits = FINDS.filter(([q]) => k < q).map(([q, what, s]) => at(lerp(80, 930, q) + 46, what === 'key' ? WALK - 26 : WALK - 4, PROPS[what]('node_modules'), 0, s)).join('');
+  const last = FINDS.findLast(([q]) => k >= q), since = last ? (k - last[0]) * upAt : 9, bend = since < .6 ? Math.sin(clamp(since / .6) * Math.PI) : 0, walk = Math.sin(t * 8);
+  const dot = gone ? at(800, WALK - 2, sign('BACK IN 5 MINUTES', 48), 0, .72 * Math.max(.01, backOut((t - upAt) / .25))) : at(x, WALK - 2 - Math.abs(walk) * 4, PUPPETS.dot({ walk, full: k, sway: walk * .6, lean: bend * 22, shut: clock % 40 < 2 }), 0, .44);
+  return `<rect x="0" y="${BASE}" width="1080" height="${PANEL - BASE + 20}" fill="#241448"/>` + p(`M-20 ${BASE - 8} H1100 V${BASE + 12} H-20 Z`, GOLD, 5) + `<rect x="0" y="${WALK - 4}" width="1080" height="30" fill="#160c30"/>` + bits + dot;
+}
+
+// ---------- the tiers, and the terminal over them ----------
+const LETTERS = ['S', 'A', 'B', 'C', 'D', 'F'], PX = 40, PW = 900;
+function tiers(t) {
+  let o = p(`M${PX - 12} ${PANEL - 12} h${PW + 24} v${PH * 6 + 24} h${-PW - 24} Z`, GOLD, 7), ups = '';
+  LETTERS.forEach((r, j) => { const y = PANEL + j * PH; o += p(`M${PX} ${y} h112 v${PH} h-112 Z`, TIERS[r][0], 5) + p(`M${PX + 112} ${y} h${PW - 112} v${PH} h${112 - PW} Z`, j % 2 ? '#232a66' : '#1c2254', 5) + words(PX + 56, y + 62, r, 62, { fill: '#fffdf4', halo: INK, haloWidth: 9 }); });
+  if (!ranks.some(q => q.tier === 'S' && t >= q.t)) o += words(PX + 506, PANEL + 62, '?   ?   ?', 58, { fill: '#ffd34d' });
+  const count = {};
+  for (const q of ranks) if (t >= q.t) {
+    const k = count[q.tier] = (count[q.tier] ?? -1) + 1, wide = q.tier === 'S', since = t - q.t, x = wide ? PX + 506 : PX + 306 + k * 390, y = PANEL + LETTERS.indexOf(q.tier) * PH + PH / 2;
+    ups += PAPER(at(x, y, p('M-184 -32 H184 V32 H-184 Z', CREAM, 5) + mono(0, 13, q.cmd, 38, { fill: wide ? RED : INK }), hash(q.cmd) % 5 - 2, lerp(2.4, 1, easeOut(since / .2)) * (wide ? 1.12 : 1)));
+  }
+  return PAPER(o) + ups;
+}
+function terminal(t) {
+  const a = terms.findLast(q => q.t <= t); if (!a) return '';
+  const off = ranks.find(q => q.t > a.t)?.t ?? linkAt, end = Math.min(off - .3, linkAt), age = t - a.t; if (t > end + .25) return '';
+  const y0 = (terms.some(q => q !== a && q.t < a.t && !ranks.some(r => r.t > q.t && r.t < a.t)) ? 0 : -560 * (1 - backOut(age / .28))) + 560 * clamp((t - end) / .22) ** 2, step = TL.short.runs[a.run][a.i], H0 = PH * 6 + 24;
+  const lines = a.lines ? a.lines.map(j => step.out[j]) : step.out.length ? step.out : ['(says nothing)'], typed = Math.floor(age * 60), w = PW - 60;
+  // As big as fits: a line may wrap, never in the middle of what's going to be marked.
+  let size = 60, rows;
+  for (; size > 30; size--) { const cols = Math.floor(w / (size * .6)), keep = l => a.mark ? l.trim().replaceAll(a.mark, a.mark.replaceAll(' ', '\u00a0')) : l.trim(); rows = [wrap(step.cmd, cols - 2), lines.flatMap(l => wrap(keep(l), cols)).map(l => l.replaceAll('\u00a0', ' '))]; if ((rows[0].length + rows[1].length) * size * 1.36 <= H0 - 130 && rows[0].length < 3) break; }
+  let y = PANEL + 106, left = typed, o = '';
+  for (const [r, row] of rows[0].entries()) { o += `<text x="${PX + 26}" y="${n(y)}" font-family="Mono" font-weight="800" font-size="${size}" xml:space="preserve"><tspan fill="${PROMPT}">${r ? ' ' : '$'} </tspan><tspan fill="${CMD}">${esc(row.slice(0, Math.max(0, left)))}</tspan></text>`; left -= row.length; y += size * 1.36; }
+  y += size * .3;
+  if (typed > step.cmd.length + 3) for (const row of rows[1]) {
+    const c0 = a.mark && age >= a.markAt ? row.indexOf(a.mark) : -1, cw = size * .6;
+    if (c0 >= 0) o += `<rect x="${n(PX + 26 + c0 * cw - 7)}" y="${n(y - size * .92)}" width="${n(a.mark.length * cw + 14)}" height="${n(size * 1.26)}" rx="6" fill="${GOLD}" stroke="${INK}" stroke-width="4"/>`;
+    o += `<text x="${PX + 26}" y="${n(y)}" font-family="Mono" font-weight="700" font-size="${size}" fill="${step.out.length ? outColor(row) : DIM}" xml:space="preserve">${c0 >= 0 ? `${esc(row.slice(0, c0))}<tspan fill="${INK}">${esc(a.mark)}</tspan>${esc(row.slice(c0 + a.mark.length))}` : esc(row)}</text>`; y += size * 1.36;
+  }
+  return `<clipPath id="pit"><rect x="0" y="${PANEL - 30}" width="1080" height="${H0 + 40}"/></clipPath><g clip-path="url(#pit)"><g transform="translate(0 ${n(y0)})">` + PAPER(p(`M${PX - 12} ${PANEL - 12} h${PW + 24} v${H0} h${-PW - 24} Z`, GOLD, 7) + p(`M${PX + 4} ${PANEL + 4} h${PW - 8} v${H0 - 32} h${8 - PW} Z`, '#0e1130', 5)) + o + '</g></g>';
+}
+function portrait(t) {
+  const { actions, short } = TL, i = Math.max(0, actions.findLastIndex(q => q.t <= t + 1e-6)), a = actions[i], clock = Math.round(t * FPS);
+  const stage = `<svg x="0" y="${TOP}" width="1080" height="${VIEW}" viewBox="420 262 1080 ${VIEW}" preserveAspectRatio="xMidYMid slice">${scene(a, i, t)}</svg>`;
+  const drape = s => `<g transform="translate(${s > 0 ? 0 : 1080} 0) scale(${s} 1)">` + p(`M-20 ${TOP - 30} H52 Q${n(40 + Math.sin(clock / 14) * 4)} ${TOP + 300} 34 ${BASE + 6} H-20 Z`, '#a3203c', 6) + line(`M16 ${TOP} Q${n(14 + Math.sin(clock / 14) * 3)} ${TOP + 300} 12 ${BASE}`, 5, '#6d1230') + '</g>';
+  const head = `<rect width="1080" height="${TOP}" fill="#8d1a35"/>` + Array.from({ length: 9 }, (_, j) => p(`M${j * 135} ${TOP - 28} H${j * 135 + 135} V${TOP - 8} Q${j * 135 + 67} ${n(TOP + 30 + Math.sin(clock / 12 + j) * 3)} ${j * 135} ${TOP - 8} Z`, j % 2 ? '#a3203c' : '#b82a46', 5)).join('') + words(540, 134, short.hook.big.join(' '), 78, { fill: CREAM, halo: INK, haloWidth: 15 }) + mono(540, 192, short.hook.small, 36, { fill: '#ffd977' });
+  const crowd = `<rect y="1600" width="1080" height="320" fill="#1a1036"/>` + Array.from({ length: 24 }, (_, j) => { const row = j < 11 ? 0 : 1; return at((row ? j - 11 : j) * 96 + row * -40 + (j * 37) % 24, (row ? 1920 : 1790) + Math.sin(clock / 11 + j * 2.1) * 4, `<path d="M-52 160 Q-50 0 -17 -8 A30 32 0 1 1 17 -8 Q50 0 52 160 Z" fill="${row ? '#0d071e' : '#120a28'}"/>`); }).join('');
+  let o = stage + drape(1) + drape(-1) + head + crowd + front(t) + tiers(t) + terminal(t) + said(t);
+  if (t >= linkAt) o += PAPER(at(490, PANEL + 380, p('M-440 -96 L436 -104 L442 100 L-444 94 Z', '#fffdf4', 7) + mono(0, 0, 'dunderquest.com/learn', 58, { fill: '#2f63c4' }) + words(0, 62, 'more Git, free', 48), -1, Math.max(.01, backOut((t - linkAt) / .3))));
+  return o;
+}
+let shown = -1;
+window.render = t => {
+  const end = clamp((t - (TL.T - LOOP)) / LOOP), clock = Math.floor(t * FPS + 1e-4), key = clock + end * 1000;
+  if (key === shown) return {}; shown = key;
+  svg.innerHTML = portrait(clock / FPS) + (end > 0 ? `<g opacity="${n(end)}">${portrait(0)}</g>` : '');
+  return {};
+};
+</script>
+</html>
