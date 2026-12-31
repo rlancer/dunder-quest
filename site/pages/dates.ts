@@ -1,10 +1,10 @@
 // Everybody's dating profile, for the home page's speed dating (home.ts) and the
 // top of each topic's page (learn.ts). The portraits are characters from the
 // games and the video courses, in static/img/dates/: crops of their own sprites,
-// and a paper bag for auth, who would rather not say. A topic with a course gets
+// never a stranger. A topic with a course gets
 // somebody from that course, never from another topic's: hosting is the Meter
 // (Hosting Nightmares), mcp is ORBIT-9 (The Switchboard), ai is Max Tokens
-// (Token's Eleven), databases is Null, the Lieutenant's dog (Just One More JOIN), javascript is
+// (Token's Eleven), auth is Noah Entry, the guard (Deny), databases is Null, the Lieutenant's dog (Just One More JOIN), javascript is
 // Jazz (Peep Scope). Every joke is true of the
 // real thing (docs/decisions/site-design.md), so check a new one before adding it.
 // A new topic without a profile fails the build.
@@ -113,9 +113,9 @@ export const DATES = {
   },
   auth: {
     wall: "#5b8c3a", glow: "#e2f5b8",
-    bio: "Mysterious. Won’t give a name, but has a signed note from somebody you both trust.",
+    bio: "Lovely man. Doesn’t know you? No. Knows you? Also no, but he’ll say it by name.",
     likes: "Three redirects before dinner", flag: "Tends to expire in the middle of things.",
-    ad: "seeks someone who is who they say they are.",
+    ad: "seeks someone who is who they say they are. Bring a signed note.",
     hello: "Lovely to meet you. Now go back to the door, prove it’s you, and come in again.",
   },
   ai: {
@@ -137,7 +137,7 @@ export const DATES = {
 /** Who's sitting at the table when the page opens. Everybody after that comes in a new order each visit (static/dates.ts). */
 export const FIRST_DATE: TopicKey = "regex";
 
-const portrait = (key: TopicKey) => `${key}.${key === "auth" ? "svg" : "png"}`;
+const portrait = (key: TopicKey) => `${key}.png`;
 for (const key of Object.keys(TOPICS) as TopicKey[]) {
   if (!DATES[key]) throw new Error(`site/pages/dates.ts: "${key}" needs a profile`);
   if (!existsSync(join(SITE, "static", "img", "dates", portrait(key)))) throw new Error(`site/static/img/dates/: no portrait for "${key}"`);

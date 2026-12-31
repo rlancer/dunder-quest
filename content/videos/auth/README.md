@@ -64,6 +64,7 @@ The pictures are SVG, worked out from the time alone and stepped at 12 a second.
 | `backs.js`, `art/` | The sets: `bun content/videos/auth/deny/tools/backs.ts` paints them again |
 | `music/`, `tools/music.ts` | The two tunes (Lyria), about 138 and 140 BPM, and their briefs |
 | `sfx/`, `tools/sound.ts` | The sound effects (ElevenLabs); the rest are borrowed from The Golden Ruins and Sir Render |
+| `tools/site.ts` | Draws Noah for Auth's dating profile, and the wall for its card on /learn/ |
 | `verify.ts` | The truth check, run before every render |
 
 To change a line, from the root:
