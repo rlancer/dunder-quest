@@ -39,4 +39,5 @@ deploy/.cloudflare/
 content/shorts/*/*/out/
 content/videos/*/*/out/
 content/videos/*/music/raw/
+content/videos/*/*/music/raw/
 
