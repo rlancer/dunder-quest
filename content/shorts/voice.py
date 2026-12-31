@@ -168,7 +168,7 @@ def main() -> None:
     with ThreadPoolExecutor(max_workers=workers) as pool:
         failed = sum(0 if ok else 1 for ok in pool.map(one, todo))
     if "--prune" in sys.argv:
-        keep = {f"{clip_name(b)}.ogg" for b in beats}
+        keep = {f"{clip_name(b)}.ogg" for b in short["beats"]}
         for clip in out.glob("*.ogg"):
             if clip.name not in keep:
                 clip.unlink()

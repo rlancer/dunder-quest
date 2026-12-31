@@ -1,0 +1,109 @@
+{
+  "set": "doorway",
+  "resolution": "768p",
+  "shots": {
+    "crash": {
+      "who": [
+        "buffer"
+      ],
+      "frame": "very tight waist-up two-shot filling the frame edge to edge, heads large (each about a sixth of the frame height), nobody's legs visible: inside the open red front door on the right, Buffer, stake raised, fierce; outside on the left a hulking bald grey-skinned vampire brute in a torn black tuxedo is flattened face-first against an invisible wall across the doorway, his cheek, nose and both palms squashed flat as if on a window, golden ripples spreading from his face.",
+      "plays": "Buffer shouts the line at the brute, who slides down the invisible wall, cheek squeaking; then without looking she jabs the stake out through the doorway into his chest and he bursts into a cloud of glittering grey dust. Bloodless, quick, comic."
+    },
+    "porch": {
+      "who": [
+        "vlad"
+      ],
+      "frame": "medium close-up: Vlad leaning one forearm on the outside of the door frame, rain-damp hair falling over his brow, moonlight behind him, warm light from the house on his face, holding out the red rose.",
+      "plays": "Vlad says it wounded and smouldering, lowers his eyes, then looks up through his lashes with a hopeful little smile."
+    },
+    "sneaky": {
+      "who": [
+        "files",
+        "vlad"
+      ],
+      "frame": "tight waist-up two-shot on the front porch of the cosy house at night, big red front door standing open with golden light: Ms. Files in the centre-left foreground holding an open plain dark laptop, looking at us over her glasses, unimpressed; behind her right shoulder Vlad on the porch looks caught out.",
+      "plays": "Only Ms. Files speaks: she taps the laptop, then jabs a thumb over her shoulder at Vlad, whose face goes from smouldering to caught out. Vlad keeps his mouth closed."
+    },
+    "squash": {
+      "who": [
+        "vlad"
+      ],
+      "frame": "extreme close-up filling the frame, as if looking at someone through a window he is leaning on: Vlad's face is pressed sideways hard against invisible glass right in front of us, one cheek, his nose and his lips squashed completely flat and white, both flattened palms beside his face, a patch of fogged breath, one eye looking at us, still trying to smoulder. Very funny. Warm light on him, dark porch behind.",
+      "plays": "Vlad whines the line with his cheek pressed on the invisible wall, slides slowly down it a little way leaving a fogged streak, then looks up hopefully."
+    },
+    "melt": {
+      "who": [
+        "buffer"
+      ],
+      "frame": "close-up of Buffer in the warm hallway light, hand on her heart, melting against her will, brows tilted, biting back a smile.",
+      "plays": "Buffer rolls her eyes and groans, then gives in: her shoulders drop and she asks it, twisting the cross on her necklace."
+    },
+    "sign": {
+      "who": [
+        "files"
+      ],
+      "frame": "medium close-up of Ms. Files in the warm hallway, holding up a gold fountain pen in one hand and a blank cream invitation card in the other, one eyebrow raised.",
+      "plays": "Ms. Files writes on the card with a flourish as she speaks, holds it up, gives it a brisk tap with the pen, and allows herself a small satisfied smile."
+    },
+    "invited": {
+      "who": [
+        "vlad"
+      ],
+      "frame": "low-angle medium close-up: Vlad on the porch holding the cream invitation card beside his jaw between two fingers, coat and hair streaming in a wind of his own, bats wheeling across the moon, triumphant smoulder.",
+      "plays": "Vlad purrs the line with enormous satisfaction, kisses the card, and flips his collar up as bats sweep past."
+    },
+    "fake": {
+      "who": [
+        "files"
+      ],
+      "frame": "medium close-up of Ms. Files leaning towards us conspiratorially, one hand shielding her mouth, eyes sparkling over her glasses, a tiny cardboard model house balanced on her other palm.",
+      "plays": "Ms. Files confides it with delight, glances over her shoulder, lifts the little cardboard house and wiggles it."
+    },
+    "home": {
+      "who": [
+        "vlad"
+      ],
+      "frame": "medium shot, waist-up: Vlad, hand on heart and tears in his eyes, inside an obviously fake living room like a school-play set made of brown corrugated cardboard: the fireplace, the flames, the bookshelf, the cat and the window are crudely painted in bright flat poster paint on flat cardboard sheets, held together with strips of silver tape, a wooden prop strut visible behind one edge and the night sky showing over the top of the wall. He is completely fooled.",
+      "plays": "Vlad breathes in deeply, gazes round in rapture, says it overcome, spreads his arms and turns his face up in bliss."
+    },
+    "wall": {
+      "who": [
+        "vlad"
+      ],
+      "frame": "medium shot: a big flat painted cardboard house front has just fallen forwards onto the lawn around Vlad, who stands untouched exactly in its square window hole, dust puffing up around, a scrap of paper in his hand; the real house behind him.",
+      "plays": "Vlad looks slowly down at the fallen cardboard, prods it with his boot, asks, then peers at the scrap of paper and looks up at us, scandalised."
+    },
+    "pass": {
+      "who": [
+        "files"
+      ],
+      "frame": "medium close-up of Ms. Files on the porch hugging the red book, a smug smile, one thumb up, a little confetti falling.",
+      "plays": "Ms. Files announces it happily, tosses a pinch of confetti over her shoulder and winks."
+    },
+    "wig": {
+      "who": [
+        "kevin"
+      ],
+      "frame": "medium close-up: Kevin on the porch in a terrible crooked long red wig over his frosted tips and a floral headscarf, his bowling shirt still on, fluttering his eyelashes, holding a bowl of crisps, tiny fangs showing.",
+      "plays": "Kevin says it brightly, flutters his eyelashes and gives a little wave; the wig slips over one eye and he blows it away."
+    },
+    "door": {
+      "who": [
+        "buffer",
+        "kevin"
+      ],
+      "frame": "very tight waist-up two-shot filling the frame edge to edge, heads large (each about a sixth of the frame height), nobody's legs visible: Buffer in the doorway on the right, arms folded, stake in one hand, deadpan; on the left, nose to nose with her, Kevin in the crooked long red wig, grinning hopefully with tiny fangs.",
+      "plays": "Buffer says it flatly; Kevin's grin fades; then she flicks the stake into his chest with barely a glance and he bursts into glittering grey dust with a resigned little shrug, leaving the red wig to drop on the mat. Buffer keeps her arms folded and sighs. Bloodless, quick, comic.",
+      "pad": 6
+    },
+    "slain": {
+      "who": [
+        "buffer",
+        "kevin"
+      ],
+      "seconds": 5,
+      "frame": "very tight waist-up two-shot filling the frame edge to edge, heads large (each about a sixth of the frame height), nobody's legs visible: in the open red front door on the right, Buffer looks straight at us, deadpan and bored, one arm flung out sideways without looking, the tip of her wooden stake just touching the chest of Kevin on the left; Kevin, in a crooked long red wig over his frosted hair and his flame bowling shirt, looks down at the stake with a small 'fair enough' face.",
+      "plays": "In the first half second Buffer jabs the stake into Kevin without looking at him; he gives a tiny resigned shrug and at once bursts completely into a big cloud of glittering grey dust. The dust blows away and there is nobody there any more, only the empty porch; his long red wig drops through the air and lands hanging on the end of her stake. Buffer glances at the wig, sighs and looks back at us. Bloodless, quick, comic. Nobody speaks, mouths closed."
+    }
+  }
+}

@@ -5,8 +5,8 @@
   "url": "dunderquest.com",
   "blood": "0.0.28",
   "youtube": {
-    "title": "Blood programming language vs Rust: no lifetimes #rustlang #coding",
-    "description": "The same function in Rust and in Blood: return the longer of two borrowed strings. Rust needs a named lifetime in the signature here. Blood has no lifetime syntax: you return a view, and its compiler works out what it borrows from. Both then refuse to let you give away a string that's still borrowed.\n\nRust, refused: E0106, missing lifetime specifier\nfn longer(a: &str, b: &str) → &str {\n    if a.len() › b.len() { a } else { b }\n}\n\nRust, with a named lifetime\nfn longer‹'a›(a: &'a str, b: &'a str) → &'a str {\n    if a.len() › b.len() { a } else { b }\n}\n\nBlood\nfn longer(a: str, b: str) → view str {\n    if a.len() › b.len() { a } else { b }\n}\n\nRust refuses this: E0505\nlet win = longer(&a, &b);\ndrop(b);\nprintln!(\"{win}\");\n\nBlood refuses it too: live_view\nlet win = longer(a, b)\nbury(move b)\nstd.sys.Stdio.write_out(win)?\n\nBlood is early pre-alpha: checked with Blood 0.0.28, and it will change.\nhttps://github.com/anomalyco/blood\n\nLike and subscribe for more one-minute coding lessons. Learn free at https://dunderquest.com/\n\nBuffer the Vampire Slayer is a parody of Buffy the Vampire Slayer. It isn't affiliated with or endorsed by that show's makers, or by the Blood project.",
+    "title": "He's stable, she's pre-alpha. Blood language vs Rust #rustlang",
+    "description": "Buffer needs the longer weapon, right now. Ferrous, the Rust slayer, needs a form filled in first.\n\nThe same function in Rust and in Blood: return the longer of two borrowed strings. Rust needs a named lifetime in the signature here. Blood has no lifetime syntax: you return a view, and its compiler works out what it borrows from. Both then refuse to let you give away a string that's still borrowed.\n\nRust, refused: E0106, missing lifetime specifier\nfn longer(a: &str, b: &str) → &str {\n    if a.len() › b.len() { a } else { b }\n}\n\nRust, with a named lifetime\nfn longer‹'a›(a: &'a str, b: &'a str) → &'a str {\n    if a.len() › b.len() { a } else { b }\n}\n\nBlood\nfn longer(a: str, b: str) → view str {\n    if a.len() › b.len() { a } else { b }\n}\n\nRust refuses this: E0505\nlet win = longer(&a, &b);\ndrop(b);\nprintln!(\"{win}\");\n\nBlood refuses it too: live_view\nlet win = longer(a, b)\nbury(move b)\nstd.sys.Stdio.write_out(win)?\n\nBlood is early pre-alpha: checked with Blood 0.0.28, and it will change.\nhttps://github.com/anomalyco/blood\n\nLike and subscribe for more one-minute coding lessons. Learn free at https://dunderquest.com/\n\nBuffer the Vampire Slayer is a parody of Buffy the Vampire Slayer. It isn't affiliated with or endorsed by that show's makers, or by the Blood project.",
     "tags": [
       "blood programming language",
       "blood vs rust",
@@ -70,7 +70,7 @@
     }
   ],
   "fps": 30,
-  "tempo": 1.12,
+  "tempo": 1.15,
   "background": "content/videos/blood/art/graveyard.jpg",
   "music": {
     "file": "content/videos/blood/music/slayer.ogg",
@@ -89,10 +89,10 @@
     "stamp": "content/videos/blood/sfx/rubber.ogg"
   },
   "sfxGain": {
-    "stab": -12,
+    "stab": -17,
     "creak": -10,
     "bats": -12,
-    "poof": -9,
+    "poof": -12,
     "pencil": -13,
     "rubber": -7,
     "bell": -12,
@@ -116,9 +116,9 @@
       "name": "Ferrous",
       "voice": "TLS15X9bCEDl1vGoUK57"
     },
-    "count": {
-      "name": "Count Dangle",
-      "voice": "Tj9l48J9AJbry5yCP5eW"
+    "vlad": {
+      "name": "Vlad",
+      "voice": "4MQev7xxYPuQHlUvk604"
     }
   },
   "programs": {
@@ -231,65 +231,52 @@
   },
   "beats": [
     {
-      "who": "ferrous",
-      "text": "Halt! Who did ye borrow that from? Fill in the form!",
-      "say": "[shouting] Halt! Who did ye borrow that from? [barking] Fill in the form!",
-      "title": "BLOOD <em>VS</em> RUST",
-      "set": "graveyard",
-      "actors": [
+      "who": "buffer",
+      "text": "Quick! Hand me whichever's longer!",
+      "say": "[mid-fight, shouting] Quick! Hand me whichever's LONGER!",
+      "shot": [
         [
-          "ferrous_form",
-          510,
-          900
+          "fight",
+          0,
+          -0.29
         ]
       ],
       "do": [
         {
+          "at": 0.0,
+          "kind": "sound",
+          "sfx": "whoosh"
+        }
+      ],
+      "title": "BLOOD <em>VS</em> RUST",
+      "hold": 0.3
+    },
+    {
+      "who": "ferrous",
+      "text": "Aye. But which one are ye borrowing?",
+      "say": "[calm, deep, smouldering] Aye. [slowly] But which one are ye... borrowing?",
+      "shot": "aye",
+      "do": [
+        {
           "at": 0,
           "kind": "cue",
-          "sfx": "stab"
+          "sfx": "creak"
         }
-      ]
+      ],
+      "title": "BLOOD <em>VS</em> RUST"
     },
     {
       "who": "buffer",
-      "text": "Two slayers, one job. Return the longer of two strings.",
-      "say": "[brisk] Two slayers, one job. Return the longer of two strings.",
-      "title": "TWO <em>SLAYERS</em>",
-      "set": "graveyard",
-      "actors": [
-        [
-          "buffer_smug",
-          280,
-          900
-        ],
-        [
-          "ferrous_proud",
-          730,
-          760
-        ]
-      ],
-      "do": [
-        {
-          "at": 0,
-          "kind": "cue",
-          "sfx": "whoosh"
-        }
-      ]
+      "text": "Does it matter?!",
+      "say": "[straining, exasperated] Does it MATTER?!",
+      "shot": "matter",
+      "do": []
     },
     {
       "who": "ferrous",
-      "text": "In Rust, this won't compile. Is it A ye're handing back, or B?",
-      "say": "[gruff] In Rust, this won't compile. [suspicious] Is it A ye're handing back, or B?",
-      "title": "RUST: <em>A OR B?</em>",
-      "set": "graveyard",
-      "actors": [
-        [
-          "ferrous_form",
-          510,
-          860
-        ]
-      ],
+      "text": "In Rust, it does. This won't compile.",
+      "say": "[patient, proud] In Rust, it does. This won't compile.",
+      "shot": "rust",
       "do": [
         {
           "at": 0,
@@ -300,28 +287,21 @@
           "sfx": "type"
         },
         {
-          "at": "end-0.2",
+          "at": "end-0.6",
           "stamp": "REFUSED",
           "ok": false,
           "check": "compiles",
           "sfx": "stab"
         }
       ],
-      "hold": 0.8
+      "title": "A, <em>OR</em> B?",
+      "hold": 0.5
     },
     {
       "who": "ferrous",
-      "text": "So ye name the lifetime. Tick A, four times. Lovely paperwork.",
-      "say": "[proudly] So ye name the lifetime. Tick A, four times. [blissful] Lovely paperwork.",
-      "title": "NAME THE <em>LIFETIME</em>",
-      "set": "library",
-      "actors": [
-        [
-          "ferrous_proud",
-          510,
-          860
-        ]
-      ],
+      "text": "Name the lifetime. Tick A. Everywhere.",
+      "say": "[blissful, savouring paperwork] Name the lifetime. [writing] Tick A. [content sigh] Everywhere.",
+      "shot": "form",
       "do": [
         {
           "at": 0,
@@ -332,26 +312,28 @@
           "sfx": "pencil"
         },
         {
-          "at": "end-0.2",
+          "at": "end-0.5",
           "stamp": "COMPILES",
           "ok": true,
           "check": "compiles",
-          "sfx": "rubber"
+          "sfx": "cheer"
         }
       ],
-      "hold": 0.7
+      "title": "NAME THE <em>LIFETIME</em>",
+      "hold": 0.5
     },
     {
       "who": "buffer",
-      "text": "In Blood, you return a view. That's it.",
-      "say": "[casual, clearly] In Blood, you return... a view. [shrugging] That's it.",
-      "title": "BLOOD: A <em>VIEW</em>",
-      "set": "graveyard",
-      "actors": [
+      "text": "In Blood, I just return a view!",
+      "say": "[breezy, over her shoulder] In Blood, I just return a VIEW!",
+      "shot": [
         [
-          "buffer_shrug",
-          510,
-          920
+          "view",
+          2.75
+        ],
+        [
+          "swing",
+          0
         ]
       ],
       "do": [
@@ -364,73 +346,67 @@
           "sfx": "type"
         },
         {
-          "at": "end-0.2",
+          "at": "end-0.6",
           "stamp": "COMPILES",
           "ok": true,
           "check": "compiles",
           "sfx": "cheer"
+        },
+        {
+          "at": 2.72,
+          "kind": "cue",
+          "sfx": "whoosh"
+        },
+        {
+          "at": 2.98,
+          "kind": "sound",
+          "sfx": "stab"
+        },
+        {
+          "at": 3.2,
+          "kind": "sound",
+          "sfx": "poof"
         }
       ],
-      "hold": 0.7
+      "title": "BLOOD: A <em>VIEW</em>",
+      "hold": 2.75
+    },
+    {
+      "who": "buffer",
+      "text": "Done.",
+      "say": "[brisk, satisfied] Done.",
+      "shot": [
+        [
+          "swing",
+          0,
+          3.0
+        ]
+      ],
+      "do": [],
+      "hold": 0.3
     },
     {
       "who": "ferrous",
-      "text": "No form?! Then who knows what it borrowed?",
-      "say": "[outraged] No form?! Then who knows what it borrowed?",
-      "title": "NO <em>FORM?!</em>",
-      "set": "library",
-      "actors": [
-        [
-          "ferrous_form",
-          510,
-          880
-        ]
-      ],
-      "do": [
-        {
-          "at": 0,
-          "kind": "cue",
-          "sfx": "scratch"
-        }
-      ]
+      "text": "No form? Then who tracks the loan?",
+      "say": "[scandalised, quietly impressed] No form? Then who tracks the loan?",
+      "shot": "noform",
+      "do": []
     },
     {
       "who": "buffer",
       "text": "The compiler works it out.",
-      "say": "[smug] The compiler works it out.",
-      "title": "IT WORKS IT <em>OUT</em>",
-      "set": "library",
-      "actors": [
-        [
-          "buffer_smug",
-          510,
-          940
-        ]
-      ],
-      "do": [
-        {
-          "at": 0,
-          "kind": "cue",
-          "sfx": "blip"
-        }
-      ]
+      "say": "[flirting, smug] The compiler works it out.",
+      "shot": "smug",
+      "do": []
     },
     {
-      "who": "count",
-      "text": "Then bury the garlic, and I'll read it anyway!",
-      "say": "[gleeful, quickly] Then bury the garlic, and I'll read it anyway!",
-      "title": "BURY THE <em>GARLIC</em>",
-      "set": "graveyard",
-      "actors": [
-        [
-          "count_loom",
-          500,
-          900
-        ]
-      ],
+      "who": "vlad",
+      "text": "Then I'll bury the garlic.",
+      "say": "[jealous, menacing] Then I'll bury the garlic.",
+      "shot": "jealous",
       "do": [
         {
-          "at": 0,
+          "at": 0.2,
           "kind": "code",
           "show": [
             "rust_grave",
@@ -442,87 +418,77 @@
     },
     {
       "who": "buffer",
-      "text": "Nope. It's still borrowed. Both of us refuse.",
-      "say": "[flat] Nope. It's still borrowed. [warmly] Both of us refuse.",
-      "title": "<em>BOTH</em> REFUSE",
-      "set": "graveyard",
-      "actors": [
+      "text": "No! It's still borrowed!",
+      "say": "[shouting] No! It's still borrowed!",
+      "shot": [
         [
-          "buffer_point",
-          300,
-          880
-        ],
-        [
-          "ferrous_form",
-          760,
-          740
+          "both",
+          0,
+          0,
+          330
         ]
       ],
       "do": [
         {
-          "at": 0.35,
+          "at": 0.3,
           "stamp": "REFUSED TWICE",
           "ok": false,
           "check": "compiles",
           "sfx": "stab"
         }
       ],
-      "hold": 0.6
+      "title": "<em>BOTH</em> SAY NO",
+      "hold": 1.8,
+      "clip": "content/shorts/blood/blood-vs-rust/voice/both.ogg",
+      "speaker": "Buffer and Ferrous"
     },
     {
       "who": "ferrous",
-      "text": "Aye, but I've been stable since twenty fifteen.",
-      "say": "[proudly] Aye, but I've been stable since twenty fifteen.",
-      "title": "STABLE SINCE <em>2015</em>",
-      "set": "library",
-      "actors": [
-        [
-          "ferrous_proud",
-          510,
-          880
-        ]
-      ],
+      "text": "I've been stable since twenty fifteen.",
+      "say": "[very low, intimate, romantic] I've been... stable. Since twenty fifteen.",
+      "shot": "stable",
       "do": [
         {
           "at": 0,
           "kind": "cue",
-          "sfx": "slam"
+          "sfx": "bell"
         }
-      ]
+      ],
+      "title": "STABLE SINCE <em>2015</em>"
     },
     {
       "who": "buffer",
-      "text": "And I'm early pre-alpha, with gaps in my checker. So, who would you pick?",
-      "say": "[honest] And I'm early pre-alpha, with gaps in my checker. [playful] So, who would you pick?",
-      "title": "WHO WOULD <em>YOU</em> PICK?",
-      "set": "graveyard",
-      "actors": [
-        [
-          "buffer_shrug",
-          300,
-          900
-        ],
-        [
-          "ferrous_proud",
-          760,
-          760
-        ]
-      ],
+      "text": "Stable? I'm pre-alpha. My checker's got gaps.",
+      "say": "[breathless] Stable? [confessing, vulnerable] I'm pre-alpha. My checker's got gaps.",
+      "shot": "gaps",
+      "do": [],
+      "title": "STILL <em>PRE-ALPHA</em>"
+    },
+    {
+      "who": "vlad",
+      "text": "I am right here.",
+      "say": "[wounded, flat] I am RIGHT here.",
+      "shot": "here",
       "do": [
         {
           "at": 0,
           "kind": "cue",
-          "sfx": "blip"
+          "sfx": "scratch"
         }
       ],
-      "hold": 0.3
+      "hold": 0.9
     },
     {
       "who": "buffer",
       "text": "Like and subscribe for more one-minute coding lessons. Learn free at dunderquest.com.",
       "say": "[upbeat] Like and subscribe for more one-minute coding lessons. Learn free at dunder quest dot com.",
-      "set": "graveyard",
-      "actors": [],
+      "shot": [
+        [
+          "here",
+          0,
+          5.5
+        ]
+      ],
       "do": [
         {
           "at": 0,
@@ -531,5 +497,6 @@
         }
       ]
     }
-  ]
+  ],
+  "coverAt": 4.0
 }

@@ -6,11 +6,8 @@
 * { box-sizing: border-box; margin: 0 }
 body { width: 1080px; height: 1920px; overflow: hidden; background: #0b1024; color: #fff; font: 800 40px Libre; --bone: #f6ead2; --red: #e02b3c; --gold: #ffc94a; --ink: #0b1024; --mint: #74f0b4 }
 main, .fill { position: absolute; inset: 0; overflow: hidden }
-#amb { background-size: cover; background-position: center }
-#room { height: 1350px; mask-image: linear-gradient(#000 78%, transparent) }
-#room .set { position: absolute; inset: 0; background-size: cover; transform-origin: 50% 60% }
-#room img { position: absolute; transform-origin: 50% 90%; filter: drop-shadow(0 0 3px #f6ead2) drop-shadow(0 14px 10px #0008) }
-#shade { background: linear-gradient(#0b1024f2 0%, #0b1024b8 13%, transparent 22%, transparent 46%, #0b1024b0 66%, #0b1024f0 88%) }
+#room img { position: absolute; inset: 0; width: 1080px; height: 1920px; mask-image: linear-gradient(#000 88%, transparent) }
+#shade { background: linear-gradient(#0b1024cc, #0b102466 12%, transparent 20%, transparent 58%, #0b1024a0 76%, #0b1024e0 92%) }
 #brand { position: absolute; left: 40px; width: 900px; top: 56px; text-align: center; font: 400 46px Title; letter-spacing: 5px; color: var(--bone) }
 #brand b { color: #ff5a68; font-weight: 400 }
 #title { position: absolute; left: 40px; width: 900px; top: 116px; text-align: center; font: 400 150px/1 Title; white-space: nowrap; -webkit-text-stroke: 16px var(--ink); paint-order: stroke; text-shadow: 0 10px var(--ink) }
@@ -29,7 +26,7 @@ em { font-style: normal; color: var(--gold) }
 .says { border-top: 4px solid currentColor; padding: 12px 22px 14px; font: 700 27px/37px Code; font-variant-ligatures: none; color: #ff9aa4; background: #2b0d18 }
 .good .says { color: var(--mint); background: #0c2a24 }
 .says b { color: #fff }
-#stamp { position: absolute; left: 490px; font: 400 104px/1 Title; letter-spacing: 3px; padding: 12px 30px 4px; border: 10px solid; border-radius: 12px; white-space: nowrap; background: var(--ink) }
+#stamp { position: absolute; left: 720px; font: 400 80px/1 Title; letter-spacing: 3px; padding: 9px 24px 2px; border: 8px solid; border-radius: 12px; white-space: nowrap; background: var(--ink) }
 #stamp.two { font-size: 76px; padding: 8px 24px 2px; border-width: 8px }
 #stamp.bad { color: #ff5a68 } #stamp.good { color: var(--mint) }
 #subs { position: absolute; left: 40px; width: 900px; top: 1390px; text-align: center }
@@ -47,8 +44,3 @@ em { font-style: normal; color: var(--gold) }
 #end nav div:first-child { background: var(--bone); color: var(--ink) }
 #end b { display: block; margin: 56px 0 24px; font: 900 72px Libre; letter-spacing: -2px; color: var(--gold) }
 #end small { font: 800 34px/1.45 Libre; color: var(--bone) }
-/* An animated Short: the picture fills the page, darkened only where the words are. */
-.film #room { height: 1920px; mask-image: none }
-.film #stamp { left: 720px; font-size: 80px; padding: 9px 24px 2px; border-width: 8px }
-.film #room img { inset: 0; mask-image: linear-gradient(#000 88%, transparent); width: 1080px; height: 1920px; filter: none }
-.film #shade { background: linear-gradient(#0b1024cc, #0b102466 12%, transparent 20%, transparent 58%, #0b1024a0 76%, #0b1024e0 92%) }
