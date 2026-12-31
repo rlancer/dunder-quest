@@ -1,0 +1,10 @@
+@font-face{font-family:Krona;src:url(fonts/krona-one-latin-400-normal.woff2)}
+@font-face{font-family:Jost;font-weight:400;src:url(fonts/jost-latin-400-normal.woff2)}
+@font-face{font-family:Jost;font-weight:700;src:url(fonts/jost-latin-700-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(fonts/jetbrains-mono-latin-700-normal.woff2)}
+@font-face{font-family:Mono;font-weight:800;src:url(fonts/jetbrains-mono-latin-800-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{background:#0c0809;overflow:hidden}
+svg{display:block}
+path,line{stroke-linejoin:round}
+text{font-variant-ligatures:none;font-feature-settings:'liga' 0,'clig' 0,'calt' 0}
