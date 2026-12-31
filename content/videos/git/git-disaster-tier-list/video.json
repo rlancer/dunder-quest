@@ -218,31 +218,30 @@
  ],
  "youtube": {
   "title": "Git Commands Ranked by How Badly They Can Ruin Your Day (Tier List)",
-  "description": "Seven dangerous Git commands go up for an award, on one rule: can you get it back? How to undo branch -D, stash drop, reset --hard, rebase and a force push, and why the sweet old lady who runs git add . is the worst of them.\n\nThe Golden Ruins: awards night at the palace, hosted by Grand Vizier Rebasir, who is also a nominee and has already put up a shelf. Every disaster was run in real Git, and what's on the terminal is what Git printed. A parody of awards shows, with the cast of Prince of Versions.\n\nHow to get it back:\n• git branch -D: git branch <name> <the number it printed>\n• git stash drop: git stash apply <the number it printed> (lost it? git fsck --no-reflogs | grep dangling)\n• git reset --hard: git reflog, then git reset --hard HEAD@{1}. Edits you never committed are gone.\n• git rebase: git reset --hard ORIG_HEAD\n• git push --force: use --force-with-lease instead, and push again from a copy that still has the work\n• git clean -fdx: you can't. Run git clean -ndx first\n• a key you've pushed: cancel it and make a new one FIRST. Deleting the file doesn't take it out of the history\n\nChapters\n0:00 Welcome to the Golden Ruins\n0:31 git branch -D\n1:06 git stash drop\n1:37 git reset --hard\n2:09 git push --force\n2:46 git clean -fdx\n3:25 git rebase\n4:03 The winner\n4:59 What to do about it\n\nMore Git, free: one-minute videos and a quiz at https://dunderquest.com/learn/git/\n\nLike and subscribe for more Dunder Quest coding lessons! #Git #Programming #TierList",
+  "description": "Seven dangerous Git commands go up for an award, on one rule: can you get it back? How to undo branch -D, stash drop, reset --hard, rebase and a force push, and why the sweet old lady who runs git add . is the worst of them.\n\nThe Golden Ruins: awards night at the palace, hosted by Grand Vizier Rebasir, who is also a nominee and has already put up a shelf. Every disaster was run in real Git, and what's on the terminal is what Git printed. A parody of awards shows, with the cast of Prince of Versions.\n\nHow to get it back:\n• git branch -D: git branch NAME, then the number it printed\n• git stash drop: git stash apply, then the number it printed (lost it? git fsck --no-reflogs | grep dangling)\n• git reset --hard: git reflog, then git reset --hard HEAD@{1}. Edits you never committed are gone.\n• git rebase: git reset --hard ORIG_HEAD\n• git push --force: use --force-with-lease instead, and push again from a copy that still has the work\n• git clean -fdx: you can't. Run git clean -ndx first\n• a key you've pushed: cancel it and make a new one FIRST. Deleting the file doesn't take it out of the history\n\nChapters\n0:00 Welcome to the Golden Ruins\n0:31 git branch -D\n1:06 git stash drop\n1:37 git reset --hard\n2:09 git push --force\n2:46 git clean -fdx\n3:25 git rebase\n4:03 The winner\n4:59 What to do about it\n\nMore Git, free: one-minute videos and a quiz at https://dunderquest.com/learn/git/\n\nLike and subscribe for more Dunder Quest coding lessons! #Git #Programming #TierList",
   "tags": [
    "git",
    "git tier list",
-   "git commands",
    "git reset hard undo",
    "git force push",
    "force with lease",
    "git reflog",
-   "git stash drop recover",
+   "git stash drop",
    "git clean fdx",
    "git rebase",
    "git add .",
    "leaked api key",
-   "env file committed",
    "learn git",
    "coding comedy",
    "Prince of Versions",
    "Dunder Quest"
   ],
   "playlists": [
-   "Dunder Quest",
+   "Prince of Versions",
    "Lessons"
   ],
-  "video": ""
+  "video": "w_XS8DtHowo",
+    "published": "2026-12-31"
  },
  "runs": {
   "branch": [
