@@ -1,0 +1,461 @@
+{
+  "title": "Blood programming language: needs and provide, explained",
+  "series": "Buffer the Vampire Slayer",
+  "level": "intermediate",
+  "url": "dunderquest.com",
+  "blood": "0.0.28",
+  "youtube": {
+    "title": "Blood programming language: needs and provide, explained #coding",
+    "description": "In Blood, a function lists the services it uses, such as the file system, in its signature with needs. Leave it out and it doesn't compile. A test swaps the real service for a fake one with provide, so it never touches the disk.\n\nRefused: service_wiring\nfn guest_list() → str {\n    std.sys.Fs.read_text(\"guests.txt\") ?? \"nobody\"\n}\n\nSay what it needs\nfn guest_list() → str needs { std.sys.Fs } {\n    std.sys.Fs.read_text(\"guests.txt\") ?? \"nobody\"\n}\n\nGive the test a file system in memory\ntest \"reads the guest list\" {\n    provide { std.sys.MemFs } {\n        std.sys.write_text(\"guests.txt\", \"Willa\")?\n        assert guest_list() == \"Willa\"\n    }\n}\n\nBlood is early pre-alpha: checked with Blood 0.0.28, and it will change.\nhttps://github.com/anomalyco/blood\n\nLike and subscribe for more one-minute coding lessons. Learn free at https://dunderquest.com/\n\nBuffer the Vampire Slayer is a parody of Buffy the Vampire Slayer. It isn't affiliated with or endorsed by that show's makers, or by the Blood project.",
+    "tags": [
+      "blood programming language",
+      "blood lang",
+      "needs and provide",
+      "effect system",
+      "dependency injection",
+      "mock file system",
+      "unit testing files",
+      "testing without mocks",
+      "new programming language",
+      "Buffer the Vampire Slayer",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Buffer the Vampire Slayer"
+    ],
+    "video": "",
+    "published": ""
+  },
+  "lesson": [
+    {
+      "label": "Refused: service_wiring",
+      "code": [
+        "fn guest_list() -> str {",
+        "    std.sys.Fs.read_text(\"guests.txt\") ?? \"nobody\"",
+        "}"
+      ]
+    },
+    {
+      "label": "Say what it needs",
+      "code": [
+        "fn guest_list() -> str needs { std.sys.Fs } {",
+        "    std.sys.Fs.read_text(\"guests.txt\") ?? \"nobody\"",
+        "}"
+      ]
+    },
+    {
+      "label": "Give the test a file system in memory",
+      "code": [
+        "test \"reads the guest list\" {",
+        "    provide { std.sys.MemFs } {",
+        "        std.sys.write_text(\"guests.txt\", \"Willa\")?",
+        "        assert guest_list() == \"Willa\"",
+        "    }",
+        "}"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.12,
+  "background": "content/videos/blood/art/graveyard.jpg",
+  "music": {
+    "file": "content/videos/blood/music/slayer.ogg",
+    "gain_db": -15,
+    "duck": true
+  },
+  "sfx": "content/videos/hosting/sfx",
+  "sfxFiles": {
+    "creak": "content/videos/blood/sfx/creak.ogg",
+    "bats": "content/videos/blood/sfx/bats.ogg",
+    "poof": "content/videos/blood/sfx/poof.ogg",
+    "stab": "content/videos/blood/sfx/stab.ogg",
+    "pencil": "content/videos/blood/sfx/pencil.ogg",
+    "rubber": "content/videos/blood/sfx/rubber.ogg",
+    "bell": "content/videos/blood/sfx/bell.ogg",
+    "stamp": "content/videos/blood/sfx/rubber.ogg"
+  },
+  "sfxGain": {
+    "stab": -12,
+    "creak": -10,
+    "bats": -12,
+    "poof": -9,
+    "pencil": -13,
+    "rubber": -7,
+    "bell": -12,
+    "whoosh": -15,
+    "slam": -11,
+    "cheer": -15,
+    "sad": -15,
+    "blip": -14,
+    "type": -14,
+    "sting": -12,
+    "alarm": -18,
+    "scratch": -12,
+    "stamp": -7
+  },
+  "cast": {
+    "buffer": {
+      "name": "Buffer",
+      "voice": "o9B86nZP8mMLaT5FBEzP"
+    },
+    "files": {
+      "name": "Ms. Files",
+      "voice": "OOk3INdXVLRmSaQoAX9D"
+    },
+    "count": {
+      "name": "Count Dangle",
+      "voice": "Tj9l48J9AJbry5yCP5eW"
+    }
+  },
+  "programs": {
+    "uninvited": {
+      "lang": "blood",
+      "lines": [
+        "fn guest_list() -> str {",
+        "    std.sys.Fs.read_text(\"guests.txt\") ?? \"nobody\"",
+        "}"
+      ],
+      "refused": {
+        "code": "service_wiring",
+        "message": "this call needs `std.sys.Fs`, which the enclosing definition does not hold"
+      },
+      "hot": [
+        1
+      ]
+    },
+    "invited": {
+      "lang": "blood",
+      "lines": [
+        "fn guest_list() -> str needs { std.sys.Fs } {",
+        "    std.sys.Fs.read_text(\"guests.txt\") ?? \"nobody\"",
+        "}"
+      ],
+      "mark": [
+        "needs { std.sys.Fs }"
+      ]
+    },
+    "faked": {
+      "lang": "blood",
+      "before": [
+        "fn guest_list() -> str needs { std.sys.Fs } {",
+        "    std.sys.Fs.read_text(\"guests.txt\") ?? \"nobody\"",
+        "}",
+        ""
+      ],
+      "lines": [
+        "test \"reads the guest list\" {",
+        "    provide { std.sys.MemFs } {",
+        "        std.sys.write_text(\"guests.txt\", \"Willa\")?",
+        "        assert guest_list() == \"Willa\"",
+        "    }",
+        "}"
+      ],
+      "tests": "passed=1 failed=0",
+      "mark": [
+        "provide { std.sys.MemFs }"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "who": "count",
+      "text": "Let me in! I only want to read one little file.",
+      "say": "[pleading, quickly] Let me in! [sweetly] I only want to read one little file.",
+      "title": "WHO <em>INVITED</em> YOU?",
+      "set": "doorway",
+      "actors": [
+        [
+          "count_plead",
+          510,
+          960
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "cue",
+          "sfx": "bell"
+        }
+      ]
+    },
+    {
+      "who": "buffer",
+      "text": "Vampires can't come in unless you invite them. In Blood, neither can your functions.",
+      "say": "[dry] Vampires can't come in unless you invite them. [brisk] In Blood, neither can your functions.",
+      "title": "THE <em>INVITE</em> RULE",
+      "set": "doorway",
+      "actors": [
+        [
+          "buffer_smug",
+          700,
+          900
+        ],
+        [
+          "count_sulk",
+          260,
+          820
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "cue",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "files",
+      "text": "This one reads a file, but its signature never says so.",
+      "say": "[noticing] This one reads a file, [disapproving] but its signature never says so.",
+      "title": "READS A <em>FILE</em>",
+      "set": "library",
+      "actors": [
+        [
+          "files_worried",
+          520,
+          940
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "code",
+          "show": [
+            "uninvited"
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "buffer",
+      "text": "So it doesn't compile.",
+      "say": "[flat] So it doesn't compile.",
+      "title": "NOT <em>INVITED</em>",
+      "set": "doorway",
+      "actors": [
+        [
+          "buffer_point",
+          640,
+          900,
+          true
+        ],
+        [
+          "count_sulk",
+          230,
+          800
+        ]
+      ],
+      "do": [
+        {
+          "at": 0.3,
+          "stamp": "REFUSED",
+          "ok": false,
+          "check": "compiles",
+          "sfx": "stab"
+        }
+      ],
+      "hold": 0.7
+    },
+    {
+      "who": "buffer",
+      "text": "Write the invitation. Needs, file system.",
+      "say": "[brisk] Write the invitation. Needs, file system.",
+      "title": "<em>NEEDS</em>",
+      "set": "doorway",
+      "actors": [
+        [
+          "buffer_smug",
+          510,
+          940
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "code",
+          "show": [
+            "invited"
+          ],
+          "sfx": "pencil"
+        },
+        {
+          "at": "end-0.2",
+          "stamp": "COMPILES",
+          "ok": true,
+          "check": "compiles",
+          "sfx": "cheer"
+        }
+      ],
+      "hold": 0.7
+    },
+    {
+      "who": "files",
+      "text": "Now anyone can see what it touches, without reading the body.",
+      "say": "[pleased] Now anyone can see what it touches, without reading the body.",
+      "title": "READ THE <em>SIGNATURE</em>",
+      "set": "library",
+      "actors": [
+        [
+          "files_explain",
+          520,
+          940
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "cue",
+          "sfx": "blip"
+        }
+      ]
+    },
+    {
+      "who": "count",
+      "text": "But to test it, you need a real file. On your real disk!",
+      "say": "[slyly] But to test it, you need a real file. [gleeful] On your real disk!",
+      "title": "TESTING <em>TIME</em>",
+      "set": "doorway",
+      "actors": [
+        [
+          "count_loom",
+          500,
+          940
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "cue",
+          "sfx": "creak"
+        }
+      ]
+    },
+    {
+      "who": "buffer",
+      "text": "No, I don't. I provide a fake one.",
+      "say": "[smug] No, I don't. I provide a fake one.",
+      "title": "<em>PROVIDE</em> A FAKE",
+      "set": "doorway",
+      "actors": [
+        [
+          "buffer_smug",
+          700,
+          900
+        ],
+        [
+          "count_sulk",
+          260,
+          820
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "code",
+          "show": [
+            "faked"
+          ],
+          "sfx": "type",
+          "lines": 2
+        }
+      ]
+    },
+    {
+      "who": "files",
+      "text": "Mem F S is a file system in memory. The test writes the guest list, reads it back, and never touches the disk.",
+      "say": "[delighted] Mem F S is a file system in memory. The test writes the guest list, reads it back, and never touches the disk.",
+      "title": "A DISK IN <em>MEMORY</em>",
+      "set": "library",
+      "actors": [
+        [
+          "files_explain",
+          520,
+          940
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "code",
+          "show": [
+            "faked"
+          ],
+          "sfx": "type"
+        },
+        {
+          "at": "end-0.3",
+          "stamp": "TEST PASSES",
+          "ok": true,
+          "check": "passes",
+          "sfx": "cheer"
+        }
+      ],
+      "hold": 0.7
+    },
+    {
+      "who": "count",
+      "text": "And am I on the list?",
+      "say": "[hopeful] And am I on the list?",
+      "title": "THE <em>GUEST LIST</em>",
+      "set": "doorway",
+      "actors": [
+        [
+          "count_plead",
+          510,
+          960
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "cue",
+          "sfx": "bats"
+        }
+      ]
+    },
+    {
+      "who": "buffer",
+      "text": "Willa. Just Willa.",
+      "say": "[deadpan] Willa. [pause] Just Willa.",
+      "title": "JUST <em>WILLA</em>",
+      "set": "doorway",
+      "actors": [
+        [
+          "buffer_shrug",
+          690,
+          900
+        ],
+        [
+          "count_sulk",
+          260,
+          820
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "cue",
+          "sfx": "sad"
+        }
+      ],
+      "hold": 0.4
+    },
+    {
+      "who": "buffer",
+      "text": "Like and subscribe for more one-minute coding lessons. Learn free at dunderquest.com.",
+      "say": "[upbeat] Like and subscribe for more one-minute coding lessons. Learn free at dunder quest dot com.",
+      "set": "graveyard",
+      "actors": [],
+      "do": [
+        {
+          "at": 0,
+          "end": true,
+          "sfx": "sting"
+        }
+      ]
+    }
+  ]
+}

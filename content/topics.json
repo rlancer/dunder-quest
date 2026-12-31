@@ -13,5 +13,6 @@
   "hosting": { "name": "hosting and deployment", "word": "Hosting", "tagline": "Deploys, providers, pricing & surprise bills", "accent": "#818cf8" },
   "auth": { "name": "enterprise auth and SSO", "word": "Auth", "tagline": "OAuth, OIDC, SAML, Kerberos & Keycloak", "accent": "#a3e635" },
   "ai": { "name": "AI engineering", "word": "AI", "tagline": "Tool use, agents, RAG & evals", "accent": "#ff7ad9" },
-  "mcp": { "name": "Model Context Protocol", "word": "MCP", "tagline": "Tools, resources, prompts & transports", "accent": "#7dd3fc" }
+  "mcp": { "name": "Model Context Protocol", "word": "MCP", "tagline": "Tools, resources, prompts & transports", "accent": "#7dd3fc" },
+  "blood": { "name": "the Blood programming language", "word": "Blood", "tagline": "Ownership, needs & provide, no lifetimes", "accent": "#ff5a68" }
 }

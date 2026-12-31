@@ -5,7 +5,7 @@
 // somebody from that course, never from another topic's: hosting is the Meter
 // (Hosting Nightmares), mcp is ORBIT-9 (The Switchboard), ai is Max Tokens
 // (Token's Eleven), auth is Noah Entry, the guard (Deny), databases is Null, the Lieutenant's dog (Just One More JOIN), javascript is
-// Jazz (Peep Scope). Every joke is true of the
+// Jazz (Peep Scope), blood is Count Dangle (Buffer the Vampire Slayer). Every joke is true of the
 // real thing (docs/decisions/site-design.md), so check a new one before adding it.
 // A new topic without a profile fails the build.
 
@@ -131,6 +131,13 @@ export const DATES = {
     likes: "Being introduced", flag: "Will read your diary if you hand him the key.",
     ad: "seeks anyone with a compatible socket.",
     hello: "Beep. Here is a list of everything I can do. Please choose one. Beep.",
+  },
+  blood: {
+    wall: "#5b2a86", glow: "#f0c9e8",
+    bio: "Can’t come in unless you invite him, in writing, in your signature. Once you do, he’s charming.",
+    likes: "Being told exactly what you need", flag: "A completely different person every few days. Says he’ll settle down by 1.0.",
+    ad: "seeks someone who says what they need up front.",
+    hello: "You wrote me into your signature! Most people forget, and then I don’t get past the compiler.",
   },
 } satisfies Record<TopicKey, Profile>;
 

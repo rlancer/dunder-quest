@@ -150,6 +150,9 @@ jobs:
             /content/lessons/
             /content/topics.*
             /content/shorts/levels.ts
+            /content/shorts/blood/
+            /content/videos/blood/*
+            !/content/videos/blood/*/
 
       - uses: oven-sh/setup-bun@v2
         with:
@@ -198,6 +201,12 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/jsonschema"
           "$RUNNER_TEMP/jsonschema/bin/pip" install --quiet jsonschema
           JSONSCHEMA_PYTHON="$RUNNER_TEMP/jsonschema/bin/python" bun content/lessons/verify-plugins.ts --require
+
+      # Every program in the Blood Shorts, run through the Blood compiler
+      # pinned in content/videos/blood/toolchain.json (it's pre-alpha, and
+      # breaks between releases) and the runner's rustc.
+      - name: Check the Blood Shorts against the real compilers
+        run: bun content/videos/blood/verify.ts
 
   # Builds the site and every game, and deploys them: a pull request to
   # dev.dunderquest.com straight away, without waiting for the checks, and

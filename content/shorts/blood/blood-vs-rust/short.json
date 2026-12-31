@@ -1,0 +1,535 @@
+{
+  "title": "Blood programming language vs Rust: no lifetimes",
+  "series": "Buffer the Vampire Slayer",
+  "level": "advanced",
+  "url": "dunderquest.com",
+  "blood": "0.0.28",
+  "youtube": {
+    "title": "Blood programming language vs Rust: no lifetimes #rustlang #coding",
+    "description": "The same function in Rust and in Blood: return the longer of two borrowed strings. Rust needs a named lifetime in the signature here. Blood has no lifetime syntax: you return a view, and its compiler works out what it borrows from. Both then refuse to let you give away a string that's still borrowed.\n\nRust, refused: E0106, missing lifetime specifier\nfn longer(a: &str, b: &str) → &str {\n    if a.len() › b.len() { a } else { b }\n}\n\nRust, with a named lifetime\nfn longer‹'a›(a: &'a str, b: &'a str) → &'a str {\n    if a.len() › b.len() { a } else { b }\n}\n\nBlood\nfn longer(a: str, b: str) → view str {\n    if a.len() › b.len() { a } else { b }\n}\n\nRust refuses this: E0505\nlet win = longer(&a, &b);\ndrop(b);\nprintln!(\"{win}\");\n\nBlood refuses it too: live_view\nlet win = longer(a, b)\nbury(move b)\nstd.sys.Stdio.write_out(win)?\n\nBlood is early pre-alpha: checked with Blood 0.0.28, and it will change.\nhttps://github.com/anomalyco/blood\n\nLike and subscribe for more one-minute coding lessons. Learn free at https://dunderquest.com/\n\nBuffer the Vampire Slayer is a parody of Buffy the Vampire Slayer. It isn't affiliated with or endorsed by that show's makers, or by the Blood project.",
+    "tags": [
+      "blood programming language",
+      "blood vs rust",
+      "rust lifetimes",
+      "rust lifetimes explained",
+      "missing lifetime specifier",
+      "E0106",
+      "borrow checker",
+      "blood lang",
+      "memory safety",
+      "Buffer the Vampire Slayer",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Buffer the Vampire Slayer"
+    ],
+    "video": "",
+    "published": ""
+  },
+  "lesson": [
+    {
+      "label": "Rust, refused: E0106, missing lifetime specifier",
+      "code": [
+        "fn longer(a: &str, b: &str) -> &str {",
+        "    if a.len() > b.len() { a } else { b }",
+        "}"
+      ]
+    },
+    {
+      "label": "Rust, with a named lifetime",
+      "code": [
+        "fn longer<'a>(a: &'a str, b: &'a str) -> &'a str {",
+        "    if a.len() > b.len() { a } else { b }",
+        "}"
+      ]
+    },
+    {
+      "label": "Blood",
+      "code": [
+        "fn longer(a: str, b: str) -> view str {",
+        "    if a.len() > b.len() { a } else { b }",
+        "}"
+      ]
+    },
+    {
+      "label": "Rust refuses this: E0505",
+      "code": [
+        "let win = longer(&a, &b);",
+        "drop(b);",
+        "println!(\"{win}\");"
+      ]
+    },
+    {
+      "label": "Blood refuses it too: live_view",
+      "code": [
+        "let win = longer(a, b)",
+        "bury(move b)",
+        "std.sys.Stdio.write_out(win)?"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.12,
+  "background": "content/videos/blood/art/graveyard.jpg",
+  "music": {
+    "file": "content/videos/blood/music/slayer.ogg",
+    "gain_db": -15,
+    "duck": true
+  },
+  "sfx": "content/videos/hosting/sfx",
+  "sfxFiles": {
+    "creak": "content/videos/blood/sfx/creak.ogg",
+    "bats": "content/videos/blood/sfx/bats.ogg",
+    "poof": "content/videos/blood/sfx/poof.ogg",
+    "stab": "content/videos/blood/sfx/stab.ogg",
+    "pencil": "content/videos/blood/sfx/pencil.ogg",
+    "rubber": "content/videos/blood/sfx/rubber.ogg",
+    "bell": "content/videos/blood/sfx/bell.ogg",
+    "stamp": "content/videos/blood/sfx/rubber.ogg"
+  },
+  "sfxGain": {
+    "stab": -12,
+    "creak": -10,
+    "bats": -12,
+    "poof": -9,
+    "pencil": -13,
+    "rubber": -7,
+    "bell": -12,
+    "whoosh": -15,
+    "slam": -11,
+    "cheer": -15,
+    "sad": -15,
+    "blip": -14,
+    "type": -14,
+    "sting": -12,
+    "alarm": -18,
+    "scratch": -12,
+    "stamp": -7
+  },
+  "cast": {
+    "buffer": {
+      "name": "Buffer",
+      "voice": "o9B86nZP8mMLaT5FBEzP"
+    },
+    "ferrous": {
+      "name": "Ferrous",
+      "voice": "TLS15X9bCEDl1vGoUK57"
+    },
+    "count": {
+      "name": "Count Dangle",
+      "voice": "Tj9l48J9AJbry5yCP5eW"
+    }
+  },
+  "programs": {
+    "rust_plain": {
+      "lang": "rust",
+      "lines": [
+        "fn longer(a: &str, b: &str) -> &str {",
+        "    if a.len() > b.len() { a } else { b }",
+        "}"
+      ],
+      "after": [
+        "fn main() {}"
+      ],
+      "refused": {
+        "code": "E0106",
+        "message": "missing lifetime specifier"
+      },
+      "hot": [
+        0
+      ]
+    },
+    "rust_form": {
+      "lang": "rust",
+      "lines": [
+        "fn longer<'a>(a: &'a str, b: &'a str) -> &'a str {",
+        "    if a.len() > b.len() { a } else { b }",
+        "}"
+      ],
+      "after": [
+        "fn main() { println!(\"{}\", longer(\"stake\", \"garlic\")); }"
+      ],
+      "prints": "garlic",
+      "mark": [
+        "<'a>",
+        "&'a"
+      ]
+    },
+    "blood_view": {
+      "lang": "blood",
+      "lines": [
+        "fn longer(a: str, b: str) -> view str {",
+        "    if a.len() > b.len() { a } else { b }",
+        "}"
+      ],
+      "after": [
+        "",
+        "pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {",
+        "    std.sys.Stdio.write_out(longer(\"stake\", \"garlic\"))?",
+        "}"
+      ],
+      "prints": "garlic",
+      "mark": [
+        "view str"
+      ]
+    },
+    "rust_grave": {
+      "lang": "rust",
+      "before": [
+        "fn longer<'a>(a: &'a str, b: &'a str) -> &'a str {",
+        "    if a.len() > b.len() { a } else { b }",
+        "}",
+        "fn main() {",
+        "let (a, b) = (String::from(\"stake\"), String::from(\"garlic\"));"
+      ],
+      "lines": [
+        "let win = longer(&a, &b);",
+        "drop(b);",
+        "println!(\"{win}\");"
+      ],
+      "after": [
+        "}"
+      ],
+      "refused": {
+        "code": "E0505",
+        "message": "cannot move out of `b` because it is borrowed"
+      },
+      "hot": [
+        1
+      ]
+    },
+    "blood_grave": {
+      "lang": "blood",
+      "before": [
+        "fn longer(a: str, b: str) -> view str {",
+        "    if a.len() > b.len() { a } else { b }",
+        "}",
+        "",
+        "fn bury(move who: str) {}",
+        "",
+        "pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {",
+        "    let a = \"stake\".clone()",
+        "    let b = \"garlic\".clone()"
+      ],
+      "lines": [
+        "let win = longer(a, b)",
+        "bury(move b)",
+        "std.sys.Stdio.write_out(win)?"
+      ],
+      "after": [
+        "}"
+      ],
+      "refused": {
+        "code": "live_view",
+        "message": "cannot mutate or move `b` while view `win`"
+      },
+      "hot": [
+        1
+      ]
+    }
+  },
+  "beats": [
+    {
+      "who": "ferrous",
+      "text": "Halt! Who did ye borrow that from? Fill in the form!",
+      "say": "[shouting] Halt! Who did ye borrow that from? [barking] Fill in the form!",
+      "title": "BLOOD <em>VS</em> RUST",
+      "set": "graveyard",
+      "actors": [
+        [
+          "ferrous_form",
+          510,
+          900
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "cue",
+          "sfx": "stab"
+        }
+      ]
+    },
+    {
+      "who": "buffer",
+      "text": "Two slayers, one job. Return the longer of two strings.",
+      "say": "[brisk] Two slayers, one job. Return the longer of two strings.",
+      "title": "TWO <em>SLAYERS</em>",
+      "set": "graveyard",
+      "actors": [
+        [
+          "buffer_smug",
+          280,
+          900
+        ],
+        [
+          "ferrous_proud",
+          730,
+          760
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "cue",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "ferrous",
+      "text": "In Rust, this won't compile. Is it A ye're handing back, or B?",
+      "say": "[gruff] In Rust, this won't compile. [suspicious] Is it A ye're handing back, or B?",
+      "title": "RUST: <em>A OR B?</em>",
+      "set": "graveyard",
+      "actors": [
+        [
+          "ferrous_form",
+          510,
+          860
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "code",
+          "show": [
+            "rust_plain"
+          ],
+          "sfx": "type"
+        },
+        {
+          "at": "end-0.2",
+          "stamp": "REFUSED",
+          "ok": false,
+          "check": "compiles",
+          "sfx": "stab"
+        }
+      ],
+      "hold": 0.8
+    },
+    {
+      "who": "ferrous",
+      "text": "So ye name the lifetime. Tick A, four times. Lovely paperwork.",
+      "say": "[proudly] So ye name the lifetime. Tick A, four times. [blissful] Lovely paperwork.",
+      "title": "NAME THE <em>LIFETIME</em>",
+      "set": "library",
+      "actors": [
+        [
+          "ferrous_proud",
+          510,
+          860
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "code",
+          "show": [
+            "rust_form"
+          ],
+          "sfx": "pencil"
+        },
+        {
+          "at": "end-0.2",
+          "stamp": "COMPILES",
+          "ok": true,
+          "check": "compiles",
+          "sfx": "rubber"
+        }
+      ],
+      "hold": 0.7
+    },
+    {
+      "who": "buffer",
+      "text": "In Blood, you return a view. That's it.",
+      "say": "[casual, clearly] In Blood, you return... a view. [shrugging] That's it.",
+      "title": "BLOOD: A <em>VIEW</em>",
+      "set": "graveyard",
+      "actors": [
+        [
+          "buffer_shrug",
+          510,
+          920
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "code",
+          "show": [
+            "blood_view"
+          ],
+          "sfx": "type"
+        },
+        {
+          "at": "end-0.2",
+          "stamp": "COMPILES",
+          "ok": true,
+          "check": "compiles",
+          "sfx": "cheer"
+        }
+      ],
+      "hold": 0.7
+    },
+    {
+      "who": "ferrous",
+      "text": "No form?! Then who knows what it borrowed?",
+      "say": "[outraged] No form?! Then who knows what it borrowed?",
+      "title": "NO <em>FORM?!</em>",
+      "set": "library",
+      "actors": [
+        [
+          "ferrous_form",
+          510,
+          880
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "cue",
+          "sfx": "scratch"
+        }
+      ]
+    },
+    {
+      "who": "buffer",
+      "text": "The compiler works it out.",
+      "say": "[smug] The compiler works it out.",
+      "title": "IT WORKS IT <em>OUT</em>",
+      "set": "library",
+      "actors": [
+        [
+          "buffer_smug",
+          510,
+          940
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "cue",
+          "sfx": "blip"
+        }
+      ]
+    },
+    {
+      "who": "count",
+      "text": "Then bury the garlic, and I'll read it anyway!",
+      "say": "[gleeful, quickly] Then bury the garlic, and I'll read it anyway!",
+      "title": "BURY THE <em>GARLIC</em>",
+      "set": "graveyard",
+      "actors": [
+        [
+          "count_loom",
+          500,
+          900
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "code",
+          "show": [
+            "rust_grave",
+            "blood_grave"
+          ],
+          "sfx": "type"
+        }
+      ]
+    },
+    {
+      "who": "buffer",
+      "text": "Nope. It's still borrowed. Both of us refuse.",
+      "say": "[flat] Nope. It's still borrowed. [warmly] Both of us refuse.",
+      "title": "<em>BOTH</em> REFUSE",
+      "set": "graveyard",
+      "actors": [
+        [
+          "buffer_point",
+          300,
+          880
+        ],
+        [
+          "ferrous_form",
+          760,
+          740
+        ]
+      ],
+      "do": [
+        {
+          "at": 0.35,
+          "stamp": "REFUSED TWICE",
+          "ok": false,
+          "check": "compiles",
+          "sfx": "stab"
+        }
+      ],
+      "hold": 0.6
+    },
+    {
+      "who": "ferrous",
+      "text": "Aye, but I've been stable since twenty fifteen.",
+      "say": "[proudly] Aye, but I've been stable since twenty fifteen.",
+      "title": "STABLE SINCE <em>2015</em>",
+      "set": "library",
+      "actors": [
+        [
+          "ferrous_proud",
+          510,
+          880
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "cue",
+          "sfx": "slam"
+        }
+      ]
+    },
+    {
+      "who": "buffer",
+      "text": "And I'm early pre-alpha, with gaps in my checker. So, who would you pick?",
+      "say": "[honest] And I'm early pre-alpha, with gaps in my checker. [playful] So, who would you pick?",
+      "title": "WHO WOULD <em>YOU</em> PICK?",
+      "set": "graveyard",
+      "actors": [
+        [
+          "buffer_shrug",
+          300,
+          900
+        ],
+        [
+          "ferrous_proud",
+          760,
+          760
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "cue",
+          "sfx": "blip"
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "buffer",
+      "text": "Like and subscribe for more one-minute coding lessons. Learn free at dunderquest.com.",
+      "say": "[upbeat] Like and subscribe for more one-minute coding lessons. Learn free at dunder quest dot com.",
+      "set": "graveyard",
+      "actors": [],
+      "do": [
+        {
+          "at": 0,
+          "end": true,
+          "sfx": "sting"
+        }
+      ]
+    }
+  ]
+}
