@@ -1,0 +1,3373 @@
+{
+ "episode": 5,
+ "series": "Deny",
+ "title": "Kerberos and SPNEGO, Explained by a Desert Planet",
+ "summary": "One sign in, every door, and a dog with three heads. Kerberos tickets and service names, keytabs, signing in to the web without typing anything, why the clocks have to agree, and the end of the prophecy.",
+ "level": "advanced",
+ "duration": "4 min 18 sec",
+ "durationIso": "PT4M18S",
+ "thumbnail": "videos/auth-deny-part-five.png",
+ "thumbnailAlt": "A three-headed dog in a ticket clerk's uniform barks at a frightened boy in a huge navy cape. The words: Kerberos, three heads, one sign-in.",
+ "thumb": {
+  "back": "office",
+  "chars": [
+   {
+    "who": "kerry",
+    "x": 1370,
+    "pose": "shock",
+    "s": 1.62,
+    "y": 1060,
+    "still": true,
+    "stare": true,
+    "face": {
+     "mouthOpen": 2
+    }
+   },
+   {
+    "who": "otto",
+    "x": 640,
+    "pose": "fear",
+    "s": 1,
+    "y": 1040,
+    "still": true,
+    "stare": true
+   }
+  ],
+  "lines": [
+   [
+    "KERBEROS",
+    60,
+    250,
+    124,
+    "#ffbe5c"
+   ],
+   [
+    "3 HEADS",
+    60,
+    420,
+    140
+   ],
+   [
+    "1 sign-in",
+    64,
+    530,
+    74,
+    "#ff8a3c"
+   ]
+  ]
+ },
+ "url": "dunderquest.com/learn/auth",
+ "fps": 24,
+ "tempo": 1.16,
+ "lipsync": true,
+ "deepTimes": true,
+ "art": {
+  "dunes": "content/videos/auth/deny/art/dunes.jpg",
+  "gate": "content/videos/auth/deny/art/gate.jpg",
+  "hall": "content/videos/auth/deny/art/hall.jpg",
+  "inside": "content/videos/auth/deny/art/inside.jpg",
+  "office": "content/videos/auth/deny/art/office.jpg",
+  "tapwall": "content/videos/auth/deny/art/tapwall.jpg",
+  "vault": "content/videos/auth/deny/art/vault.jpg"
+ },
+ "music": {
+  "file": "content/videos/auth/deny/music/epic.ogg",
+  "gain_db": -9,
+  "duck": {
+   "ratio": 7
+  }
+ },
+ "sfxFiles": {
+  "applause": "content/videos/git/sfx/applause.ogg",
+  "balloon": "content/videos/auth/deny/sfx/balloon.ogg",
+  "barks": "content/videos/auth/deny/sfx/barks.ogg",
+  "boom": "content/videos/python/sfx/boom.ogg",
+  "cheer": "content/videos/python/sfx/cheer.ogg",
+  "choir": "content/videos/python/sfx/choir.ogg",
+  "deflate": "content/videos/auth/deny/sfx/deflate.ogg",
+  "ding": "content/videos/python/sfx/ding.ogg",
+  "doors": "content/videos/auth/deny/sfx/doors.ogg",
+  "groan": "content/videos/auth/deny/sfx/groan.ogg",
+  "pour": "content/videos/auth/deny/sfx/pour.ogg",
+  "sad": "content/videos/python/sfx/sad.ogg",
+  "shimmer": "content/videos/auth/deny/sfx/shimmer.ogg",
+  "stamp": "content/videos/git/sfx/stamp.ogg",
+  "stone": "content/videos/auth/deny/sfx/stone.ogg",
+  "thud": "content/videos/python/sfx/thud.ogg",
+  "titter": "content/videos/git/sfx/titter.ogg",
+  "tone": "content/videos/auth/deny/sfx/tone.ogg"
+ },
+ "sfxGain": {
+  "applause": -14,
+  "balloon": -7,
+  "barks": -10,
+  "boom": -9,
+  "cheer": -13,
+  "choir": -11,
+  "deflate": -12,
+  "ding": -13,
+  "doors": -12,
+  "groan": -8,
+  "pour": -9,
+  "sad": -9,
+  "shimmer": -15,
+  "stamp": -7,
+  "stone": -11,
+  "thud": -9,
+  "titter": -13,
+  "tone": -12
+ },
+ "cast": {
+  "otto": {
+   "name": "Otto Rized",
+   "voice": "P0SJWrIqnGXE2qxjsVX5"
+  },
+  "mother": {
+   "name": "Mother Superuser",
+   "voice": "fgDJOgmENIR82PueQrVs"
+  },
+  "noah": {
+   "name": "Noah Entry",
+   "voice": "7rQX8r6PVq3gfJ8rZzyE"
+  },
+  "baron": {
+   "name": "The Baron Mallory",
+   "voice": "tUVMjP56ZNYXlKLsRXbo"
+  },
+  "polly": {
+   "name": "Polly Cy",
+   "voice": "NNlPuk2Pv2RnraA6G8yp"
+  },
+  "kerry": {
+   "name": "Kerry B. Ross",
+   "voice": "r3jX8PdCqoCV8ddsyMEg"
+  }
+ },
+ "chapters": [
+  {
+   "at": "0:00",
+   "title": "Kerberos: sign in once"
+  },
+  {
+   "at": "0:37",
+   "title": "Service tickets and SPNs"
+  },
+  {
+   "at": "1:00",
+   "title": "Keytabs: how services sign in"
+  },
+  {
+   "at": "1:28",
+   "title": "SPNEGO: Kerberos on the web"
+  },
+  {
+   "at": "2:10",
+   "title": "Clock skew"
+  },
+  {
+   "at": "2:40",
+   "title": "The one who signs in once"
+  }
+ ],
+ "snippets": {
+  "kinit": {
+   "card": "kinit",
+   "lang": "Shell",
+   "code": [
+    "$ kinit alice",
+    "Password for alice@ACME.TEST:",
+    "$ klist",
+    "Ticket cache: FILE:/tmp/krb5cc_1000",
+    "Default principal: alice@ACME.TEST",
+    "",
+    "Valid starting     Expires            Service principal",
+    "12/15/26 18:26:30  12/16/26 18:26:30  krbtgt/ACME.TEST@ACME.TEST"
+   ]
+  },
+  "kvno-1-2": {
+   "card": "kvno",
+   "lang": "Shell",
+   "code": [
+    "$ kvno HTTP/intranet.acme.test",
+    "HTTP/intranet.acme.test@ACME.TEST: kvno = 2"
+   ]
+  },
+  "keytab-1-8": {
+   "card": "keytab",
+   "lang": "Shell",
+   "code": [
+    "$ kadmin.local -q \"addprinc -randkey HTTP/intranet.acme.test\"",
+    "$ kadmin.local -q \"ktadd -k http.keytab HTTP/intranet.acme.test\"",
+    "$ klist -k http.keytab",
+    "Keytab name: FILE:http.keytab",
+    "KVNO Principal",
+    "---- --------------------------------------------------------------------------",
+    "   2 HTTP/intranet.acme.test@ACME.TEST",
+    "   2 HTTP/intranet.acme.test@ACME.TEST"
+   ]
+  },
+  "negotiate-4-12": {
+   "card": "negotiate",
+   "lang": "HTTP",
+   "code": [
+    "HTTP/1.1 401 Unauthorized",
+    "WWW-Authenticate: Negotiate",
+    "",
+    "GET / HTTP/1.1",
+    "Host: intranet.acme.test",
+    "Authorization: Negotiate YIIC7AYGKwYBBQUCoIIC4DCCAtygDTALBgkqhkiG9xIBAgKiggLJBIICxWCCAsEG...",
+    "",
+    "HTTP/1.1 200 OK",
+    "WWW-Authenticate: Negotiate oYG3MIG0oAMKAQChCwYJKoZIhvcSAQICooGfBIGcYIGZBgkqhkiG9xIBAgICAG+B..."
+   ]
+  },
+  "curl": {
+   "card": "curl",
+   "lang": "Shell",
+   "code": [
+    "$ kinit alice",
+    "Password for alice@ACME.TEST:",
+    "$ curl --negotiate -u : https://intranet.acme.test/",
+    "hello alice@ACME.TEST"
+   ]
+  },
+  "accept-3-10": {
+   "card": "accept",
+   "lang": "Python",
+   "code": [
+    "def who_is(authorization: str) -> str:",
+    "    token = base64.b64decode(authorization.removeprefix(\"Negotiate \"))",
+    "    server = gssapi.Credentials(usage=\"accept\")  # keys from the keytab in KRB5_KTNAME",
+    "    ctx = gssapi.SecurityContext(creds=server, usage=\"accept\")",
+    "    ctx.step(token)",
+    "    if not ctx.complete:  # raises the step's GSSError, if it failed",
+    "        raise PermissionError(\"Negotiate needs another round\")",
+    "    return str(ctx.initiator_name)  # \"alice@ACME.TEST\""
+   ]
+  },
+  "clock-skew": {
+   "card": "clock-skew",
+   "lang": "Shell",
+   "code": [
+    "# the server's clock is 6 minutes fast",
+    "Minor (2529638949): Clock skew too great",
+    "# the server's clock is 6 minutes slow",
+    "Minor (2529638945): Ticket not yet valid"
+   ]
+  }
+ },
+ "youtube": {
+  "title": "Kerberos, Keytabs and SPNEGO Explained (a Dune Parody) | DENY: Part Five",
+  "description": "One sign in, every door, and a dog with three heads. Kerberos tickets and service names, keytabs, signing in to the web without typing anything, why the clocks have to agree, and the end of the prophecy.\n\nDENY is a comedy course in how sign-in works at companies, and a parody of Dune. This is the last part. Does Otto Rized get his glass of water? Everything on screen was checked against a real Kerberos server or run as real code. Not affiliated with or endorsed by the makers of Dune.\n\nWhat's in it\n• Ticket-granting tickets, and proving your password once\n• Service tickets, SPNs, and why an IP address gets you nothing\n• Keytabs, and what ktadd does to the old ones\n• SPNEGO: Kerberos over HTTP, and trying it with curl\n• Clock skew, and why five minutes matters\n\nChapters\n0:00 Kerberos: sign in once\n0:37 Service tickets and SPNs\n1:00 Keytabs: how services sign in\n1:28 SPNEGO: Kerberos on the web\n2:10 Clock skew\n2:40 The one who signs in once\n\nTwelve free lessons on enterprise sign-in, with quick checks: https://dunderquest.com/learn/auth/\n\nLike and subscribe for more Dunder Quest coding lessons! No token needed.\n\n#OAuth #JWT #Programming",
+  "tags": [
+   "kerberos explained",
+   "spnego",
+   "keytab",
+   "kerberos tickets",
+   "ticket granting ticket",
+   "service principal name",
+   "active directory",
+   "clock skew",
+   "curl negotiate",
+   "single sign-on",
+   "enterprise sso",
+   "dune parody",
+   "coding comedy",
+   "learn programming",
+   "Dunder Quest"
+  ],
+  "playlists": [
+   "Enterprise Auth and SSO",
+   "Lessons"
+  ],
+  "video": "vcJDDBdc-VI",
+  "published": "2026-12-31"
+ },
+ "beats": [
+  {
+   "who": "polly",
+   "text": "One boy. One glass of water. One sign in. And one dog.",
+   "say": "[epic movie prologue, slow breathy whisper] One boy. One glass of WATER. One sign in. And one... DOG.",
+   "hold": 0.3,
+   "chapter": "Kerberos: sign in once",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dunes",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 960,
+       "pose": "up",
+       "s": 0.4,
+       "y": 850,
+       "still": true
+      }
+     ],
+     "mute": true,
+     "black": 0.5,
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 600,
+       "z": 1.5
+      },
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1,
+       "slow": 6
+      }
+     ],
+     "sounds": [
+      [
+       0.3,
+       "shimmer"
+      ]
+     ]
+    },
+    {
+     "at": "@dog",
+     "kind": "scene",
+     "back": "office",
+     "chars": [
+      {
+       "who": "kerry",
+       "x": 1300,
+       "pose": "stern",
+       "flip": true,
+       "y": 830,
+       "still": true
+      }
+     ],
+     "mute": true,
+     "props": [
+      {
+       "p": "counter",
+       "x": 1300,
+       "y": 884,
+       "args": [],
+       "front": true,
+       "s": 1.05
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "kerry",
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kerry",
+   "text": "Three heads, one dog. NEXT!",
+   "say": "[brisk Glasgow ticket clerk] Three heads. ONE dog. NEXT!",
+   "hold": 3.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "office",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "shock"
+      },
+      {
+       "who": "kerry",
+       "x": 1300,
+       "pose": "point",
+       "flip": true,
+       "y": 830
+      }
+     ],
+     "props": [
+      {
+       "p": "counter",
+       "x": 1300,
+       "y": 884,
+       "args": [],
+       "front": true,
+       "s": 1.05
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1100,
+       "y": 520,
+       "z": 1.25
+      }
+     ],
+     "super": {
+      "top": true,
+      "until": "end",
+      "text": "Kerry B. Ross",
+      "sub": "The key distribution centre"
+     },
+     "slam": {
+      "at": "end+0.35",
+      "dur": 3,
+      "sub": "Part Five",
+      "sub2": "a parody of Dune, with working code"
+     },
+     "sounds": [
+      [
+       0,
+       "barks"
+      ],
+      [
+       "end+0.35",
+       "boom"
+      ],
+      [
+       "end+0.47",
+       "thud"
+      ],
+      [
+       "end+0.59",
+       "thud"
+      ],
+      [
+       "end+0.71",
+       "thud"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "Hello! I've got the role now. Can I have some water, please?",
+   "say": "[polite, hopeful] Hello! I've got the role now. Can I have some water, please?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "office",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "hero"
+      },
+      {
+       "who": "kerry",
+       "x": 1300,
+       "pose": "idle",
+       "flip": true,
+       "y": 830
+      }
+     ],
+     "music": "content/videos/auth/deny/music/epic.ogg",
+     "props": [
+      {
+       "p": "counter",
+       "x": 1300,
+       "y": 884,
+       "args": [],
+       "front": true,
+       "s": 1.05
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kerry",
+   "text": "Have you got a ticket?",
+   "say": "[unimpressed] Have you got a ticket?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "office",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "talk"
+      },
+      {
+       "who": "kerry",
+       "x": 1300,
+       "pose": "stern",
+       "flip": true,
+       "y": 830
+      }
+     ],
+     "props": [
+      {
+       "p": "counter",
+       "x": 1300,
+       "y": 884,
+       "args": [],
+       "front": true,
+       "s": 1.05
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "kerry",
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "No.",
+   "say": "[deflating] ...No.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "office",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "flat"
+      },
+      {
+       "who": "kerry",
+       "x": 1300,
+       "pose": "stern",
+       "flip": true,
+       "y": 830,
+       "act": 0
+      }
+     ],
+     "props": [
+      {
+       "p": "counter",
+       "x": 1300,
+       "y": 884,
+       "args": [],
+       "front": true,
+       "s": 1.05
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kerry",
+   "text": "Then you'll need a ticket. To get a ticket.",
+   "say": "[as if to a child] Then you'll need a TICKET. [second thought] To get a ticket.",
+   "hold": 0.7,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "office",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "sad"
+      },
+      {
+       "who": "kerry",
+       "x": 1300,
+       "pose": "point",
+       "flip": true,
+       "y": 830,
+       "act": 2,
+       "cues": [
+        {
+         "at": "To",
+         "act": 0
+        }
+       ]
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "counter",
+       "x": 1300,
+       "y": 884,
+       "args": [],
+       "front": true,
+       "s": 1.05
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "kerry",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "This is Kerberos. It's how Windows networks sign people in. You prove your password once, and you get a ticket-granting ticket.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "kinit",
+     "heading": "Once",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "explain"
+      }
+     ],
+     "mark": [
+      {
+       "at": "prove",
+       "text": "kinit alice"
+      },
+      {
+       "at": "ticket-granting",
+       "text": "krbtgt/ACME.TEST@ACME.TEST"
+      }
+     ],
+     "sounds": [
+      [
+       "ticket-granting",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kerry",
+   "text": "Good for twenty-four hours. Don't lose it, don't lend it, don't lick it.",
+   "say": "[rattling it off] Good for twenty-four hours. Don't LOSE it. Don't LEND it. Don't LICK it.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "office",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 620,
+       "pose": "hold",
+       "held": [
+        "pass",
+        "TGT",
+        "a ticket for tickets"
+       ]
+      },
+      {
+       "who": "kerry",
+       "x": 1300,
+       "pose": "point",
+       "flip": true,
+       "y": 830,
+       "act": 0,
+       "cues": [
+        {
+         "at": "lend",
+         "act": 1
+        },
+        {
+         "at": "lick",
+         "act": 2
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "counter",
+       "x": 1300,
+       "y": 884,
+       "args": [],
+       "front": true,
+       "s": 1.05
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1.12
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "It's a ticket for getting TICKETS.",
+   "say": "[turning it over, baffled] It's a ticket... for getting TICKETS.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "office",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 620,
+       "pose": "read",
+       "held": [
+        "pass",
+        "TGT",
+        "a ticket for tickets"
+       ]
+      },
+      {
+       "who": "kerry",
+       "x": 1300,
+       "pose": "idle",
+       "flip": true,
+       "y": 830
+      }
+     ],
+     "props": [
+      {
+       "p": "counter",
+       "x": 1300,
+       "y": 884,
+       "args": [],
+       "front": true,
+       "s": 1.05
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "For every door, you show that one, and get a ticket with the door's own name on. The kind of service, then the host.",
+   "say": "For every door, you show that one, and get a ticket with the door's own name on. The kind of service, then the host.",
+   "chapter": "Service tickets and SPNs",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "kvno-1-2",
+     "heading": "One for each door",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "count"
+      }
+     ],
+     "mark": [
+      {
+       "at": "name",
+       "text": "HTTP/intranet.acme.test@ACME.TEST"
+      }
+     ],
+     "sounds": [
+      [
+       "name",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "One for ten dot nought dot nought dot one, please.",
+   "say": "[confident] One for ten, dot nought, dot nought, dot one, please!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "office",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 620,
+       "pose": "talk"
+      },
+      {
+       "who": "kerry",
+       "x": 1300,
+       "pose": "idle",
+       "flip": true,
+       "y": 830
+      }
+     ],
+     "props": [
+      {
+       "p": "counter",
+       "x": 1300,
+       "y": 884,
+       "args": [],
+       "front": true,
+       "s": 1.05
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kerry",
+   "text": "Never heard of it.",
+   "say": "[flatly] Never heard of it.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "office",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 620,
+       "pose": "talk"
+      },
+      {
+       "who": "kerry",
+       "x": 1300,
+       "pose": "stern",
+       "flip": true,
+       "y": 830
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "counter",
+       "x": 1300,
+       "y": 884,
+       "args": [],
+       "front": true,
+       "s": 1.05
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "kerry",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "It's THAT one. It's BEHIND you.",
+   "say": "[pointing] It's THAT one. It's right BEHIND you.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "office",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 620,
+       "pose": "point"
+      },
+      {
+       "who": "kerry",
+       "x": 1300,
+       "pose": "idle",
+       "flip": true,
+       "y": 830,
+       "act": 0
+      }
+     ],
+     "props": [
+      {
+       "p": "counter",
+       "x": 1300,
+       "y": 884,
+       "args": [],
+       "front": true,
+       "s": 1.05
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1000,
+       "y": 540,
+       "z": 1.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "Doors are filed by NAME. Go by the number, and there's no ticket. You just get a password box.",
+   "say": "Doors are filed by NAME. Go by the number, and there's no ticket. You just get a password... box.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "office",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "idle",
+       "cues": [
+        {
+         "at": "box",
+         "pose": "fear",
+         "shiver": 6
+        }
+       ]
+      },
+      {
+       "who": "mother",
+       "x": 960,
+       "pose": "count",
+       "cues": [
+        {
+         "at": "box",
+         "pose": "slow"
+        }
+       ]
+      },
+      {
+       "who": "kerry",
+       "x": 1300,
+       "pose": "idle",
+       "flip": true,
+       "y": 830
+      }
+     ],
+     "props": [
+      {
+       "p": "counter",
+       "x": 1300,
+       "y": 884,
+       "args": [],
+       "front": true,
+       "s": 1.05
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1.05
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "NOT THE BOX!",
+   "say": "[screaming flashback] NOT THE BOX!",
+   "hold": 0.7,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "office",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "pain",
+       "shiver": 9
+      },
+      {
+       "who": "kerry",
+       "x": 1300,
+       "pose": "shock",
+       "flip": true,
+       "y": 830
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "counter",
+       "x": 1300,
+       "y": 884,
+       "args": [],
+       "front": true,
+       "s": 1.05
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.8
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0,
+       "k": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "How does a DOOR sign in? It hasn't got any fingers.",
+   "say": "[genuinely wondering] How does a DOOR sign in? It hasn't got any fingers.",
+   "chapter": "Keytabs: how services sign in",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 860,
+       "pose": "talk"
+      },
+      {
+       "who": "mother",
+       "x": 480,
+       "pose": "idle"
+      },
+      {
+       "who": "noah",
+       "x": 1600,
+       "pose": "idle",
+       "flip": true,
+       "necklace": true
+      }
+     ],
+     "music": "content/videos/auth/deny/music/chase.ogg",
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.45
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "It has a keytab. A little file with its keys in. So it can open your ticket by itself, without asking anybody.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "keytab-1-8",
+     "heading": "A door's keys",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "explain"
+      }
+     ],
+     "mark": [
+      {
+       "at": "keytab",
+       "text": "ktadd -k http.keytab"
+      },
+      {
+       "at": "keys",
+       "text": "2 HTTP/intranet.acme.test@ACME.TEST"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "I wear mine round my neck.",
+   "say": "[proudly] I wear mine round my neck.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 760,
+       "pose": "idle"
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "fond",
+       "flip": true,
+       "necklace": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "noah",
+       "z": 1.5,
+       "dy": 50
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kerry",
+   "text": "Oh, we made a new one this morning. New keys. That's just a necklace now.",
+   "say": "[breezily] Oh, we made a new one this morning. New keys. That's just a NECKLACE now.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "office",
+     "chars": [
+      {
+       "who": "kerry",
+       "x": 1300,
+       "pose": "point",
+       "flip": true,
+       "y": 830,
+       "act": 0,
+       "cues": [
+        {
+         "at": "New",
+         "act": 1
+        },
+        {
+         "at": "just",
+         "act": 2
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "counter",
+       "x": 1300,
+       "y": 884,
+       "args": [],
+       "front": true,
+       "s": 1.05
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "kerry",
+       "z": 1.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "I LIKE it. I like it.",
+   "say": "[hurt, clutching it] I LIKE it.",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 760,
+       "pose": "sad"
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "cry",
+       "flip": true,
+       "necklace": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "noah",
+       "z": 1.7,
+       "dy": 40
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "Run ktadd again, and every old copy stops working at once. And guard the new one like a password. It is one.",
+   "say": "Run K, T, add again, and every old copy stops working at once. And guard the new one like a password. It IS one.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 620,
+       "pose": "count"
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "idle",
+       "flip": true,
+       "necklace": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "mother",
+       "z": 1.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "On the web, they call this spuh nay go. The door says, Negotiate. Your browser sends the ticket. And you type nothing.",
+   "say": "On the web, they call this spuh-NAY-go. The door says: Negotiate. Your browser sends the ticket. And YOU type... nothing.",
+   "chapter": "SPNEGO: Kerberos on the web",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "negotiate-4-12",
+     "heading": "Spuh-nay-go",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "explain"
+      }
+     ],
+     "mark": [
+      {
+       "at": "Negotiate",
+       "text": "WWW-Authenticate: Negotiate"
+      },
+      {
+       "at": "ticket",
+       "text": "Authorization: Negotiate"
+      },
+      {
+       "at": "nothing",
+       "text": "200 OK"
+      }
+     ],
+     "sounds": [
+      [
+       "nothing",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "Nothing? No box?",
+   "say": "[voice trembling] Nothing? No... box?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 620,
+       "pose": "plead"
+      },
+      {
+       "who": "mother",
+       "x": 1060,
+       "pose": "slow",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "No box.",
+   "say": "[tenderly] No box.",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 620,
+       "pose": "plead"
+      },
+      {
+       "who": "mother",
+       "x": 1060,
+       "pose": "mind",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "mother",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "Evening, Otto. In you go. IN YOU GO! I've waited YEARS to say that!",
+   "say": "[choking up] Evening, Otto. In you go. [sobbing with joy] IN YOU GO! I've waited YEARS to say that!",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 620,
+       "pose": "hero",
+       "cues": [
+        {
+         "at": "In",
+         "x": 1330,
+         "speed": 0.75,
+         "pose": "hold"
+        }
+       ]
+      },
+      {
+       "who": "noah",
+       "x": 1690,
+       "pose": "fond",
+       "flip": true,
+       "cues": [
+        {
+         "at": "IN#2",
+         "pose": "cry"
+        },
+        {
+         "at": "waited",
+         "pose": "wave"
+        }
+       ]
+      }
+     ],
+     "music": "content/videos/auth/deny/music/epic.ogg",
+     "part": {
+      "at": "In",
+      "dur": 1.2,
+      "gap": 420
+     },
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1.04
+      }
+     ],
+     "sounds": [
+      [
+       "In",
+       "doors"
+      ],
+      [
+       "IN#2",
+       "cheer"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "It opened! And that one! And THAT one! ALL of them!",
+   "say": "[running, ecstatic] It opened! And THAT one! And THAT one! ALL of them!",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "inside",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 500,
+       "pose": "both",
+       "hop": 16,
+       "cues": [
+        {
+         "at": 0,
+         "x": 1500,
+         "speed": 0.7
+        }
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1
+      },
+      {
+       "at": 0,
+       "x": 960,
+       "y": 520,
+       "z": 1.25,
+       "slow": 4
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "doors"
+      ],
+      [
+       "that",
+       "doors"
+      ],
+      [
+       "THAT#2",
+       "doors"
+      ],
+      [
+       "ALL",
+       "applause"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "Try it with curl. Sign in once, add negotiate, and the server already knows your name.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "curl",
+     "heading": "Every door knows your name",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "point"
+      }
+     ],
+     "mark": [
+      {
+       "at": "once",
+       "text": "kinit alice"
+      },
+      {
+       "at": "negotiate",
+       "text": "--negotiate"
+      },
+      {
+       "at": "name",
+       "text": "hello alice@ACME.TEST"
+      }
+     ],
+     "sounds": [
+      [
+       "name",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "That's not MY name.",
+   "say": "[slowly] That's not MY name.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "inside",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 700,
+       "pose": "flat"
+      },
+      {
+       "who": "mother",
+       "x": 1200,
+       "pose": "turn",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "Keep walking.",
+   "say": "[too quickly, avoiding his eyes] Keep walking.",
+   "hold": 0.7,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "inside",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 700,
+       "pose": "flat"
+      },
+      {
+       "who": "mother",
+       "x": 1200,
+       "pose": "turn",
+       "flip": true,
+       "look": 1
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "mother",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "On the server, the keytab opens the ticket, and out comes a name. Check it's complete first. Or a bad ticket turns into a very baffling error.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "accept-3-10",
+     "heading": "The door's side",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "count"
+      }
+     ],
+     "mark": [
+      {
+       "at": "opens",
+       "text": "ctx.step(token)"
+      },
+      {
+       "at": "name",
+       "text": "ctx.initiator_name"
+      },
+      {
+       "at": "complete",
+       "text": "ctx.complete"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "Last door! Ticket! Oh. Oh no.",
+   "say": "[jolly] LAST door! Ticket! [reading] Oh. [dread] Oh, no.",
+   "chapter": "Clock skew",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 760,
+       "pose": "hold",
+       "held": [
+        "pass",
+        "WATER",
+        "admit one"
+       ]
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "fond",
+       "flip": true,
+       "cues": [
+        {
+         "at": "Oh",
+         "pose": "read"
+        },
+        {
+         "at": "no",
+         "pose": "alarm"
+        }
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1040,
+       "y": 540,
+       "z": 1.15
+      }
+     ],
+     "sounds": [
+      [
+       "no",
+       "sad"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "Clock skew too great.",
+   "say": "[hollow, official] Clock skew too great.",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 700,
+       "pose": "shock"
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "no",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "chip",
+       "x": 760,
+       "y": 330,
+       "args": [
+        "CLOCK SKEW",
+        88,
+        "#b4451f",
+        "#fff6e0"
+       ],
+       "at": 0.1,
+       "drop": true,
+       "rot": -3
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0.26,
+       "k": 1.6
+      }
+     ],
+     "sounds": [
+      [
+       0.2,
+       "stone"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "Every request carries the time. More than five minutes out, and it's refused.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "clock-skew",
+     "heading": "Six minutes out",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "count"
+      }
+     ],
+     "mark": [
+      {
+       "at": "five",
+       "text": "Clock skew too great"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "baron",
+   "text": "But I've got a RECORDING of him signing in! From this MORNING!",
+   "say": "[triumphant] But I've got a RECORDING of him signing in! From this MORNING!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "baron",
+       "x": 760,
+       "pose": "present",
+       "y": 735,
+       "s": 0.84,
+       "held": [
+        "tape"
+       ]
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 980,
+       "y": 520,
+       "z": 1.12
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "balloon"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "And THAT is why. PIANO PRACTICE.",
+   "say": "[calmly] And THAT is why. [terrifying, enormous command] PIANO PRACTICE!",
+   "hold": 1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 460,
+       "pose": "flat",
+       "cues": [
+        {
+         "at": "PIANO",
+         "pose": "tone"
+        }
+       ]
+      },
+      {
+       "who": "baron",
+       "x": 960,
+       "pose": "shock",
+       "y": 735,
+       "s": 0.84,
+       "held": [
+        "tape"
+       ],
+       "cues": [
+        {
+         "at": "end-0.1",
+         "x": 2500,
+         "y": 100,
+         "dur": 0.6,
+         "speed": 5,
+         "pose": "fall",
+         "tip": 70
+        }
+       ]
+      },
+      {
+       "who": "noah",
+       "x": 1500,
+       "pose": "alarm",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "shock",
+       "x": 640,
+       "y": 440,
+       "args": [],
+       "at": "PIANO",
+       "pop": false,
+       "front": true
+      }
+     ],
+     "shakes": [
+      {
+       "at": "PIANO",
+       "k": 2.2,
+       "len": 1.4
+      }
+     ],
+     "sounds": [
+      [
+       "PIANO",
+       "tone"
+      ],
+      [
+       "end-0.1",
+       "deflate"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "It's a SUNDIAL. How can a sundial be FAST?",
+   "say": "[losing it] It's a SUNDIAL! How can a SUNDIAL be FAST?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dunes",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "both"
+      },
+      {
+       "who": "alice",
+       "x": 1500,
+       "pose": "lean",
+       "flip": false,
+       "s": 0.5,
+       "y": 1010,
+       "look": -0.3,
+       "still": true
+      },
+      {
+       "who": "mother",
+       "x": 860,
+       "pose": "idle"
+      }
+     ],
+     "props": [
+      {
+       "p": "sundial",
+       "x": 1180,
+       "y": 884,
+       "args": [],
+       "s": 1.2,
+       "rot": -14
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 560,
+       "z": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "Somebody's leaning on it.",
+   "say": "[drily] Somebody's leaning on it.",
+   "hold": 1.6,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dunes",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 560,
+       "pose": "flat"
+      },
+      {
+       "who": "alice",
+       "x": 1440,
+       "pose": "lean",
+       "flip": false,
+       "s": 0.72,
+       "y": 1040,
+       "look": -0.6,
+       "still": true
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "sundial",
+       "x": 1010,
+       "y": 884,
+       "args": [],
+       "s": 1.2,
+       "rot": -14,
+       "front": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1060,
+       "y": 520,
+       "z": 1.05
+      }
+     ],
+     "sounds": [
+      [
+       "end+0.1",
+       "groan"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "One door broken, and the others fine? Check its clock before anything else.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dunes",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 1000,
+       "pose": "idle"
+      },
+      {
+       "who": "mother",
+       "x": 620,
+       "pose": "count"
+      }
+     ],
+     "props": [
+      {
+       "p": "sundial",
+       "x": 1320,
+       "y": 884,
+       "args": [],
+       "s": 1.2
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "mother",
+       "z": 1.4
+      }
+     ],
+     "sounds": [
+      [
+       "clock",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "The glass. The last glass of water.",
+   "say": "[breathless awe] The glass. The last glass... of WATER.",
+   "chapter": "The one who signs in once",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "vault",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 420,
+       "pose": "up"
+      }
+     ],
+     "props": [
+      {
+       "p": "beam",
+       "x": 960,
+       "y": 880,
+       "args": [
+        300,
+        0.34
+       ]
+      },
+      {
+       "p": "plinth",
+       "x": 960,
+       "y": 884,
+       "args": []
+      },
+      {
+       "p": "beam",
+       "x": 960,
+       "y": 690,
+       "args": [
+        120,
+        0.5
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 700,
+       "y": 560,
+       "z": 1.35
+      },
+      {
+       "at": "last",
+       "x": 960,
+       "y": 560,
+       "z": 1.5,
+       "slow": 1.4
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "choir"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "It's EMPTY!",
+   "say": "[a howl of despair] It's EMPTY!",
+   "hold": 0.7,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "vault",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 480,
+       "pose": "shock"
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "beam",
+       "x": 960,
+       "y": 880,
+       "args": [
+        300,
+        0.34
+       ]
+      },
+      {
+       "p": "plinth",
+       "x": 960,
+       "y": 884,
+       "args": []
+      },
+      {
+       "p": "glass",
+       "x": 960,
+       "y": 690,
+       "args": [
+        0
+       ],
+       "at": 0,
+       "pop": false
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 860,
+       "y": 600,
+       "z": 1.6
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0,
+       "k": 0.8
+      }
+     ],
+     "sounds": [
+      [
+       "end",
+       "sad"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "Audit complete!",
+   "say": "[brightly] Audit complete!",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "vault",
+     "chars": [
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "wave",
+       "flip": true
+      },
+      {
+       "who": "otto",
+       "x": 480,
+       "pose": "sad"
+      }
+     ],
+     "props": [
+      {
+       "p": "beam",
+       "x": 960,
+       "y": 880,
+       "args": [
+        300,
+        0.34
+       ]
+      },
+      {
+       "p": "plinth",
+       "x": 960,
+       "y": 884,
+       "args": []
+      },
+      {
+       "p": "glass",
+       "x": 960,
+       "y": 690,
+       "args": [
+        0
+       ]
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "noah",
+       "z": 1.4
+      }
+     ],
+     "sounds": [
+      [
+       "end",
+       "groan"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "polly",
+   "text": "Otto? Otto! Oh, thank GOODNESS. It's Polly, from IT.",
+   "say": "[brisk, cheery, out of breath receptionist] Otto? OTTO! Oh, thank GOODNESS. It's Polly, from I.T.!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "vault",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "sad",
+       "cues": [
+        {
+         "at": "Otto#2",
+         "pose": "up"
+        },
+        {
+         "at": "thank",
+         "pose": "shock"
+        }
+       ]
+      },
+      {
+       "who": "polly",
+       "x": 1240,
+       "pose": "reach",
+       "from": "right",
+       "speed": 1.4,
+       "flip": true,
+       "held": [
+        "clip"
+       ],
+       "cues": [
+        {
+         "at": "thank",
+         "pose": "idle"
+        }
+       ]
+      }
+     ],
+     "music": "content/videos/auth/deny/music/chase.ogg",
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 560,
+       "z": 1.12
+      },
+      {
+       "at": "thank",
+       "on": "polly",
+       "z": 1.5
+      }
+     ],
+     "super": {
+      "at": "Polly",
+      "text": "Polly Cy",
+      "sub": "Password policy"
+     }
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "You're the woman from my VISIONS!",
+   "say": "[awestruck] You're the woman from my VISIONS!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "vault",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 640,
+       "pose": "point"
+      },
+      {
+       "who": "polly",
+       "x": 1240,
+       "pose": "idle",
+       "flip": true,
+       "held": [
+        "clip"
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "polly",
+   "text": "Those are reminders, love. Your password expires in three days. Well. It did.",
+   "say": "[kindly, matter-of-fact] Those are REMINDERS, love. Your password expires in three days. [checks clipboard] Well. It DID.",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "vault",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 640,
+       "pose": "shock"
+      },
+      {
+       "who": "polly",
+       "x": 1240,
+       "pose": "idle",
+       "flip": true,
+       "held": [
+        "clip"
+       ]
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "polly",
+       "z": 1.6
+      }
+     ],
+     "sounds": [
+      [
+       "end+0.1",
+       "titter"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "But I'm the ONE! Who signs in once! And every door opens!",
+   "say": "[desperate] But I'm the ONE! Who signs in ONCE! And every door opens!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "vault",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 640,
+       "pose": "hero"
+      },
+      {
+       "who": "mother",
+       "x": 1040,
+       "pose": "slow",
+       "flip": true
+      },
+      {
+       "who": "polly",
+       "x": 1480,
+       "pose": "idle",
+       "flip": true,
+       "held": [
+        "clip"
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.45
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "How many times have you signed in, dear?",
+   "say": "[very gently] How many times have you signed in, dear?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "vault",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 640,
+       "pose": "flat"
+      },
+      {
+       "who": "mother",
+       "x": 1040,
+       "pose": "flat",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "mother",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "Six. There was a box.",
+   "say": "[small voice] ...Six. There was a BOX.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "vault",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 640,
+       "pose": "sad"
+      },
+      {
+       "who": "mother",
+       "x": 1040,
+       "pose": "flat",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "And Alice?",
+   "say": "[turning slowly] And Alice?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "vault",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 480,
+       "pose": "idle"
+      },
+      {
+       "who": "mother",
+       "x": 860,
+       "pose": "turn"
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "mother",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "Once. Part One. I've never had to ask her again.",
+   "say": "[thinking] Once. In Part One. [dawning wonder] I've never had to ask her AGAIN.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "vault",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 480,
+       "pose": "up"
+      },
+      {
+       "who": "mother",
+       "x": 860,
+       "pose": "portent"
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "idle",
+       "flip": true,
+       "cues": [
+        {
+         "at": "never",
+         "pose": "alarm"
+        }
+       ]
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "noah",
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "It was the WORM. The chosen one is the WORM.",
+   "say": "[hushed, overwhelmed] It was the WORM. The chosen one... is the WORM.",
+   "hold": 1.6,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dunes",
+     "chars": [
+      {
+       "who": "alice",
+       "x": 960,
+       "pose": "small",
+       "flip": false,
+       "s": 0.72,
+       "y": 1130,
+       "look": 0,
+       "up": 1,
+       "rise": {
+        "from": 0.1,
+        "dur": 1.6
+       }
+      },
+      {
+       "who": "otto",
+       "x": 300,
+       "pose": "shock",
+       "s": 0.6
+      },
+      {
+       "who": "mother",
+       "x": 1500,
+       "pose": "portent",
+       "flip": true,
+       "s": 0.6
+      },
+      {
+       "who": "noah",
+       "x": 1720,
+       "pose": "alarm",
+       "flip": true,
+       "s": 0.55
+      }
+     ],
+     "music": "content/videos/auth/deny/music/epic.ogg",
+     "props": [
+      {
+       "p": "halo",
+       "x": 960,
+       "y": 128,
+       "args": [],
+       "at": 1.5,
+       "front": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0,
+       "k": 0.8,
+       "len": 1.6
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "choir"
+      ],
+      [
+       "end",
+       "groan"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "Who even WROTE that prophecy?",
+   "say": "[furious] Who even WROTE that prophecy?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dunes",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 620,
+       "pose": "angry"
+      },
+      {
+       "who": "mother",
+       "x": 1200,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "We did. Four hundred years ago. Single sign-on's only in the enterprise plan.",
+   "say": "[unashamed] We did. Four hundred years ago. [confiding] Single sign-on's only in the enterprise plan.",
+   "hold": 1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dunes",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 620,
+       "pose": "flat"
+      },
+      {
+       "who": "mother",
+       "x": 1200,
+       "pose": "flat",
+       "flip": true,
+       "cues": [
+        {
+         "at": "only",
+         "pose": "count"
+        }
+       ]
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "mother",
+       "z": 1.6
+      }
+     ],
+     "sounds": [
+      [
+       "end+0.1",
+       "titter"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "I only wanted a glass of WATER.",
+   "say": "[broken, near tears] I only wanted a glass of WATER.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 760,
+       "pose": "sad"
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "fond",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "You could've used the tap.",
+   "say": "[helpfully] You could've used the tap.",
+   "hold": 2.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 760,
+       "pose": "sad"
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "noah",
+       "z": 1.6
+      },
+      {
+       "at": "end+0.2",
+       "x": 1690,
+       "y": 640,
+       "z": 3,
+       "slow": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "There's a TAP?",
+   "say": "[gasping, astonished] There's a TAP?!",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tapwall",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "shock"
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "bigtap",
+       "x": 1200,
+       "y": 760,
+       "args": [],
+       "s": 1.5
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1.05
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0,
+       "k": 1.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "That one. It's always been there. It's public.",
+   "say": "[pointing, puzzled] That one. It's always been there. It's PUBLIC.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "shock"
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "point",
+       "flip": true,
+       "cues": [
+        {
+         "at": 0,
+         "flip": false,
+         "pose": "halt"
+        }
+       ]
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "x": 1100,
+       "y": 540,
+       "z": 1.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "Why didn't you SAY?",
+   "say": "[strangled whisper] Why didn't you SAY?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 760,
+       "pose": "plead"
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "You asked for the GLASS.",
+   "say": "[completely reasonable] You asked for the GLASS.",
+   "hold": 1.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 760,
+       "pose": "flat"
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "shrug",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "noah",
+       "z": 1.7
+      }
+     ],
+     "sounds": [
+      [
+       "end+0.2",
+       "titter"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "Two hundred. OK.",
+   "say": "[softly, proud] Two hundred. OK.",
+   "hold": 2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tapwall",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 700,
+       "pose": "hold",
+       "held": [
+        "cup",
+        1
+       ]
+      }
+     ],
+     "music": "content/videos/auth/deny/music/epic.ogg",
+     "mute": true,
+     "props": [
+      {
+       "p": "slabnum",
+       "x": 660,
+       "y": 330,
+       "args": [
+        "200"
+       ],
+       "at": 0.1,
+       "drop": true,
+       "s": 0.7
+      },
+      {
+       "p": "bigtap",
+       "x": 1200,
+       "y": 760,
+       "args": [
+        1
+       ],
+       "s": 1.5
+      },
+      {
+       "p": "splash",
+       "x": 1430,
+       "y": 880,
+       "args": [],
+       "s": 1.2
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0.26,
+       "k": 1.2
+      }
+     ],
+     "sounds": [
+      [
+       0.2,
+       "stone"
+      ],
+      [
+       0,
+       "pour"
+      ],
+      [
+       "end",
+       "applause"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "So. Prove who you are, once. Carry a sealed token. Check the seal, who it's for, and what it lets them do. And try the door. Some of them are open.",
+   "say": "[warmly, summing up] So. Prove who you are, ONCE. Carry a sealed token. Check the seal, who it's for, and what it lets them do. And try the door. Some of them are open.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 420,
+       "pose": "hold",
+       "held": [
+        "cup",
+        0.7
+       ]
+      },
+      {
+       "who": "mother",
+       "x": 860,
+       "pose": "count"
+      },
+      {
+       "who": "polly",
+       "x": 1130,
+       "pose": "idle",
+       "flip": true
+      },
+      {
+       "who": "noah",
+       "x": 1480,
+       "pose": "fond",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 940,
+       "y": 540,
+       "z": 1.05
+      },
+      {
+       "at": "And",
+       "on": "mother",
+       "z": 1.4,
+       "slow": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "baron",
+   "text": "Can I have some? Please?",
+   "say": "[tiny, humble] Can I have some? ...Please?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 520,
+       "pose": "idle",
+       "held": [
+        "cup",
+        0.7
+       ]
+      },
+      {
+       "who": "mother",
+       "x": 920,
+       "pose": "slow"
+      },
+      {
+       "who": "baron",
+       "x": 1330,
+       "pose": "sly",
+       "y": 735,
+       "s": 0.84,
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "baron",
+       "z": 1.4,
+       "dy": -30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "There's the word.",
+   "say": "[moved to tears] There's the word.",
+   "hold": 1.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 520,
+       "pose": "hero",
+       "held": [
+        "cup",
+        0.7
+       ]
+      },
+      {
+       "who": "mother",
+       "x": 920,
+       "pose": "mind"
+      },
+      {
+       "who": "baron",
+       "x": 1330,
+       "pose": "both",
+       "y": 735,
+       "s": 0.84,
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "mother",
+       "z": 1.6
+      }
+     ],
+     "sounds": [
+      [
+       "end+0.1",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "It's LUKEWARM!",
+   "say": "[pure joy, shouting to the horizon] It's LUKEWARM!",
+   "hold": 1.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dunes",
+     "chars": [
+      {
+       "who": "alice",
+       "x": 960,
+       "pose": "idle",
+       "flip": false,
+       "s": 0.52,
+       "y": 1070,
+       "look": 0.2
+      },
+      {
+       "who": "otto",
+       "x": 960,
+       "pose": "both",
+       "y": 412,
+       "s": 0.56,
+       "hop": 14,
+       "noShadow": true,
+       "held": [
+        "cup",
+        0.5
+       ]
+      }
+     ],
+     "music": "content/videos/auth/deny/music/chase.ogg",
+     "props": [
+      {
+       "p": "dust",
+       "x": 760,
+       "y": 900,
+       "args": [],
+       "at": 0.2,
+       "pop": false,
+       "s": 1.6,
+       "front": true
+      },
+      {
+       "p": "dust",
+       "x": 1160,
+       "y": 900,
+       "args": [],
+       "at": 0.7,
+       "pop": false,
+       "s": 1.6,
+       "front": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "cheer"
+      ],
+      [
+       0.3,
+       "groan"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "That's the whole story. Twelve lessons, free, at dunderquest dot com, slash learn, slash auth.",
+   "say": "[warmly] That's the whole story. Twelve lessons, FREE, at dunderquest dot com, slash learn, slash auth.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "outro",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 280,
+       "pose": "portent",
+       "s": 0.95
+      }
+     ],
+     "next": "All five parts are in the playlist"
+    }
+   ]
+  },
+  {
+   "who": "kerry",
+   "text": "Like and subscribe. NEXT!",
+   "say": "[brisk Glasgow ticket clerk] Like and subscribe. NEXT!",
+   "hold": 1.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "outro",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "kerry",
+       "x": 270,
+       "pose": "soft",
+       "s": 0.86
+      }
+     ],
+     "next": "All five parts are in the playlist",
+     "sounds": [
+      [
+       "end+0.1",
+       "barks"
+      ],
+      [
+       "end+0.3",
+       "applause"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -10,7 +10,7 @@ through the YouTube Data API v3, from a terminal: the video, its thumbnail
     mise exec -- python scripts/youtube_upload.py grid-center-a-div --publish-at 2026-12-20T15:00:00Z
     mise exec -- python scripts/youtube_upload.py grid-center-a-div --publish
     mise exec -- python scripts/youtube_upload.py grid-center-a-div --update
-    mise exec -- python scripts/youtube_upload.py auth-sso-explained --captions   # a Video's .srt
+    mise exec -- python scripts/youtube_upload.py auth-deny-part-one --captions   # a Video's .srt
 
 Run from the repo root. The name is a game's folder under games/ or a
 Short's under content/shorts/<topic>/.

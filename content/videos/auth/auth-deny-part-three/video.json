@@ -1,0 +1,3022 @@
+{
+ "episode": 3,
+ "series": "Deny",
+ "title": "How to Validate a JWT, Explained by a Desert Planet",
+ "summary": "The guard's been on a course, and the Baron's got a potato. How to check a JWT's signature and claims properly, how services sign in with no person there, and when to ask whether a token's still active.",
+ "level": "intermediate",
+ "duration": "3 min 48 sec",
+ "durationIso": "PT3M48S",
+ "thumbnail": "videos/auth-deny-part-three.png",
+ "thumbnailAlt": "A guard in stone armour looks flatly at a tiny shocked baron on balloons, whose official seal is a carved potato. The words: real JWT?",
+ "thumb": {
+  "back": "gate",
+  "chars": [
+   {
+    "who": "noah",
+    "x": 1540,
+    "pose": "no",
+    "flip": true,
+    "s": 1.5,
+    "y": 1150,
+    "still": true,
+    "stare": true,
+    "lanyard": true
+   },
+   {
+    "who": "baron",
+    "x": 1010,
+    "pose": "shock",
+    "y": 850,
+    "s": 1.15,
+    "still": true,
+    "stare": true,
+    "face": {
+     "mouthOpen": 2
+    }
+   }
+  ],
+  "props": [
+   {
+    "p": "seal",
+    "x": 330,
+    "y": 800,
+    "args": [
+     "potato"
+    ],
+    "s": 1.7,
+    "rot": -8
+   }
+  ],
+  "lines": [
+   [
+    "REAL",
+    60,
+    270,
+    210,
+    "#ffbe5c"
+   ],
+   [
+    "JWT?",
+    60,
+    490,
+    210
+   ]
+  ]
+ },
+ "url": "dunderquest.com/learn/auth",
+ "fps": 24,
+ "tempo": 1.16,
+ "lipsync": true,
+ "deepTimes": true,
+ "art": {
+  "dunes": "content/videos/auth/deny/art/dunes.jpg",
+  "gate": "content/videos/auth/deny/art/gate.jpg",
+  "gatewide": "content/videos/auth/deny/art/gatewide.jpg",
+  "hall": "content/videos/auth/deny/art/hall.jpg",
+  "inside": "content/videos/auth/deny/art/inside.jpg",
+  "spire": "content/videos/auth/deny/art/spire.jpg",
+  "vault": "content/videos/auth/deny/art/vault.jpg",
+  "vision": "content/videos/auth/deny/art/vision.jpg"
+ },
+ "music": {
+  "file": "content/videos/auth/deny/music/epic.ogg",
+  "gain_db": -9,
+  "duck": {
+   "ratio": 7
+  }
+ },
+ "sfxFiles": {
+  "balloon": "content/videos/auth/deny/sfx/balloon.ogg",
+  "beep": "content/videos/auth/deny/sfx/beep.ogg",
+  "boom": "content/videos/python/sfx/boom.ogg",
+  "cheer": "content/videos/python/sfx/cheer.ogg",
+  "deflate": "content/videos/auth/deny/sfx/deflate.ogg",
+  "ding": "content/videos/python/sfx/ding.ogg",
+  "doors": "content/videos/auth/deny/sfx/doors.ogg",
+  "gulp": "content/videos/auth/deny/sfx/gulp.ogg",
+  "phone": "content/videos/auth/deny/sfx/phone.ogg",
+  "pop": "content/videos/python/sfx/pop.ogg",
+  "sad": "content/videos/python/sfx/sad.ogg",
+  "shimmer": "content/videos/auth/deny/sfx/shimmer.ogg",
+  "stamp": "content/videos/git/sfx/stamp.ogg",
+  "thud": "content/videos/python/sfx/thud.ogg",
+  "titter": "content/videos/git/sfx/titter.ogg",
+  "tone": "content/videos/auth/deny/sfx/tone.ogg",
+  "whoosh": "content/videos/python/sfx/whoosh.ogg"
+ },
+ "sfxGain": {
+  "balloon": -7,
+  "beep": -11,
+  "boom": -9,
+  "cheer": -13,
+  "deflate": -12,
+  "ding": -13,
+  "doors": -12,
+  "gulp": -6,
+  "phone": -12,
+  "pop": -14,
+  "sad": -9,
+  "shimmer": -15,
+  "stamp": -7,
+  "thud": -9,
+  "titter": -13,
+  "tone": -12,
+  "whoosh": -13
+ },
+ "cast": {
+  "otto": {
+   "name": "Otto Rized",
+   "voice": "P0SJWrIqnGXE2qxjsVX5"
+  },
+  "mother": {
+   "name": "Mother Superuser",
+   "voice": "fgDJOgmENIR82PueQrVs"
+  },
+  "noah": {
+   "name": "Noah Entry",
+   "voice": "7rQX8r6PVq3gfJ8rZzyE"
+  },
+  "baron": {
+   "name": "The Baron Mallory",
+   "voice": "tUVMjP56ZNYXlKLsRXbo"
+  },
+  "polly": {
+   "name": "Polly Cy",
+   "voice": "NNlPuk2Pv2RnraA6G8yp"
+  }
+ },
+ "chapters": [
+  {
+   "at": "0:00",
+   "title": "JWKS: the realm's public keys"
+  },
+  {
+   "at": "0:34",
+   "title": "Checking the signature"
+  },
+  {
+   "at": "1:17",
+   "title": "Checking the claims"
+  },
+  {
+   "at": "1:55",
+   "title": "Client credentials: machine to machine"
+  },
+  {
+   "at": "2:34",
+   "title": "Audiences and introspection"
+  }
+ ],
+ "snippets": {
+  "jwks": {
+   "card": "jwks",
+   "lang": "JSON",
+   "code": [
+    "{",
+    "  \"keys\": [",
+    "    { \"kid\": \"17W3dVIFEHQ-ny5Le1Hd1QpxIYbKyK7wfUL1u0E5gtE\", \"kty\": \"RSA\", \"alg\": \"RS256\", \"use\": \"sig\", \"n\": \"tQ486gNP9tRz...\", \"e\": \"AQAB\" },",
+    "    { \"kid\": \"XdtwFBwnZeR7fTSQX1aaP3KJjm1HdAnz6OMtd2HGb2E\", \"kty\": \"RSA\", \"alg\": \"RSA-OAEP\", \"use\": \"enc\", \"n\": \"j1NJVRH6TqkS...\", \"e\": \"AQAB\" }",
+    "  ]",
+    "}"
+   ]
+  },
+  "verify-signature-1-6": {
+   "card": "verify-signature",
+   "lang": "TypeScript",
+   "code": [
+    "const ALLOWED = [\"RS256\"];",
+    "",
+    "async function verifySignature(token: string, jwks: { keys: any[] }) {",
+    "  const [h, p, s] = token.split(\".\");",
+    "  const { header, payload } = decodeJwt(token);",
+    "  if (!ALLOWED.includes(header.alg)) throw new Error(`alg ${header.alg} not allowed`);"
+   ]
+  },
+  "verify-signature-9-13": {
+   "card": "verify-signature",
+   "lang": "TypeScript",
+   "code": [
+    "  const key = await crypto.subtle.importKey(\"jwk\", jwk, { name: \"RSASSA-PKCS1-v1_5\", hash: \"SHA-256\" }, false, [\"verify\"]);",
+    "  const signed = new TextEncoder().encode(`${h}.${p}`);",
+    "  if (!(await crypto.subtle.verify(\"RSASSA-PKCS1-v1_5\", key, base64urlBytes(s), signed))) throw new Error(\"bad signature\");",
+    "  return payload;",
+    "}"
+   ]
+  },
+  "payload-1-8": {
+   "card": "payload",
+   "lang": "JSON",
+   "code": [
+    "{",
+    "  \"exp\": 1797360019,",
+    "  \"iat\": 1797359719,",
+    "  \"iss\": \"https://sso.acme.test/realms/acme\",",
+    "  \"aud\": \"account\",",
+    "  \"sub\": \"0116c17f-65da-40c5-bc2c-496aa3ad4559\",",
+    "  \"typ\": \"Bearer\",",
+    "  \"azp\": \"web\","
+   ]
+  },
+  "check-claims": {
+   "card": "check-claims",
+   "lang": "TypeScript",
+   "code": [
+    "function checkClaims(claims: any, expect: { iss: string; aud: string }, now = Date.now() / 1000, leeway = 60) {",
+    "  if (claims.iss !== expect.iss) throw new Error(\"wrong issuer\");",
+    "  const aud = Array.isArray(claims.aud) ? claims.aud : [claims.aud];",
+    "  if (!aud.includes(expect.aud)) throw new Error(\"not for this audience\");",
+    "  if (typeof claims.exp !== \"number\" || now > claims.exp + leeway) throw new Error(\"expired\");",
+    "  if (typeof claims.nbf === \"number\" && now + leeway < claims.nbf) throw new Error(\"not yet valid\");",
+    "  return claims;",
+    "}"
+   ]
+  },
+  "client-credentials-1-6": {
+   "card": "client-credentials",
+   "lang": "HTTP",
+   "code": [
+    "POST /realms/acme/protocol/openid-connect/token HTTP/1.1",
+    "Host: sso.acme.test",
+    "Authorization: Basic YmlsbGluZy13b3JrZXI6czNjcmV0",
+    "Content-Type: application/x-www-form-urlencoded",
+    "",
+    "grant_type=client_credentials"
+   ]
+  },
+  "client-credentials-8-11": {
+   "card": "client-credentials",
+   "lang": "HTTP",
+   "code": [
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "",
+    "{\"access_token\":\"eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6...\",\"expires_in\":300,\"refresh_expires_in\":0,\"token_type\":\"Bearer\",\"not-before-policy\":0,\"scope\":\"email profile\"}"
+   ]
+  },
+  "audience-mapper": {
+   "card": "audience-mapper",
+   "lang": "JSON",
+   "code": [
+    "{",
+    "  \"name\": \"invoices-api audience\",",
+    "  \"protocol\": \"openid-connect\",",
+    "  \"protocolMapper\": \"oidc-audience-mapper\",",
+    "  \"config\": {",
+    "    \"included.client.audience\": \"invoices-api\",",
+    "    \"access.token.claim\": \"true\",",
+    "    \"id.token.claim\": \"false\",",
+    "    \"introspection.token.claim\": \"true\"",
+    "  }",
+    "}"
+   ]
+  },
+  "introspection-1-6": {
+   "card": "introspection",
+   "lang": "HTTP",
+   "code": [
+    "POST /realms/acme/protocol/openid-connect/token/introspect HTTP/1.1",
+    "Host: sso.acme.test",
+    "Authorization: Basic aW52b2ljZXMtYXBpOmludjBpY2Vz",
+    "Content-Type: application/x-www-form-urlencoded",
+    "",
+    "token=eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6..."
+   ]
+  },
+  "introspection-8-11": {
+   "card": "introspection",
+   "lang": "HTTP",
+   "code": [
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json",
+    "",
+    "{\"exp\":1797360060,\"iat\":1797359760,\"iss\":\"https://sso.acme.test/realms/acme\",\"aud\":[\"invoices-api\",\"account\"],\"azp\":\"billing-worker\",\"preferred_username\":\"service-account-billing-worker\",\"client_id\":\"billing-worker\",\"token_type\":\"Bearer\",\"active\":true}"
+   ]
+  }
+ },
+ "youtube": {
+  "title": "How to Validate a JWT: Signatures, Audiences, Client Credentials (Dune Parody) | DENY: Part Three",
+  "description": "The guard's been on a course, and the Baron's got a potato. How to check a JWT's signature and claims properly, how services sign in with no person there, and when to ask whether a token's still active.\n\nDENY is a comedy course in how sign-in works at companies, and a parody of Dune. Otto Rized still only wants a glass of water. Everything on screen was checked against a real Keycloak server or run as real code. Not affiliated with or endorsed by the makers of Dune.\n\nWhat's in it\n• JWKS: finding the right public key by its ID and use\n• Why the algorithm comes from your list, never from the token\n• Issuer, audience and expiry, in that order, after the signature\n• Client credentials, for services with no person there\n• Audience mappers, and token introspection\n\nChapters\n0:00 JWKS: the realm's public keys\n0:34 Checking the signature\n1:17 Checking the claims\n1:55 Client credentials: machine to machine\n2:34 Audiences and introspection\n\nTwelve free lessons on enterprise sign-in, with quick checks: https://dunderquest.com/learn/auth/\n\nLike and subscribe for more Dunder Quest coding lessons! No token needed.\n\n#OAuth #JWT #Programming",
+  "tags": [
+   "jwt validation",
+   "verify jwt signature",
+   "jwks",
+   "jwt audience",
+   "client credentials",
+   "oauth machine to machine",
+   "token introspection",
+   "keycloak",
+   "alg none",
+   "api security",
+   "sso",
+   "dune parody",
+   "coding comedy",
+   "learn programming",
+   "Dunder Quest"
+  ],
+  "playlists": [
+   "Enterprise Auth and SSO",
+   "Lessons"
+  ],
+  "video": "ndtyHp3gtRk",
+  "published": "2026-12-31"
+ },
+ "beats": [
+  {
+   "who": "polly",
+   "text": "Every house has a seal. Every seal has a key. And the guard went on a course.",
+   "say": "[epic movie prologue, slow breathy whisper] Every house has a seal. Every seal has a key. And the guard... went on a course.",
+   "hold": 0.4,
+   "chapter": "JWKS: the realm's public keys",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dunes",
+     "chars": [],
+     "mute": true,
+     "black": 0.5,
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 500,
+       "z": 1.25
+      },
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1,
+       "slow": 6
+      }
+     ],
+     "sounds": [
+      [
+       0.3,
+       "shimmer"
+      ]
+     ]
+    },
+    {
+     "at": "@guard",
+     "kind": "scene",
+     "back": "gatewide",
+     "chars": [
+      {
+       "who": "noah",
+       "x": 1115,
+       "pose": "idle",
+       "s": 0.19,
+       "y": 926,
+       "flip": true,
+       "still": true,
+       "lanyard": true
+      }
+     ],
+     "mute": true,
+     "cams": [
+      {
+       "at": 0,
+       "x": 1160,
+       "y": 800,
+       "z": 1.6
+      },
+      {
+       "at": 0,
+       "x": 1130,
+       "y": 840,
+       "z": 3.2,
+       "slow": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "Two days. There was a buffet.",
+   "say": "[proudly] Two days. There was a BUFFET.",
+   "hold": 3.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 520,
+       "pose": "idle"
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "fond",
+       "flip": true,
+       "lanyard": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "noah",
+       "z": 1.6
+      }
+     ],
+     "slam": {
+      "at": "end+0.35",
+      "dur": 3,
+      "sub": "Part Three",
+      "sub2": "a parody of Dune, with working code"
+     },
+     "sounds": [
+      [
+       "end+0.35",
+       "boom"
+      ],
+      [
+       "end+0.47",
+       "thud"
+      ],
+      [
+       "end+0.59",
+       "thud"
+      ],
+      [
+       "end+0.71",
+       "thud"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "I check SEALS now. I'm a changed man.",
+   "say": "[pompous] I check SEALS now. I'm a changed man.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 700,
+       "pose": "talk"
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "halt",
+       "flip": true,
+       "lanyard": true,
+       "cues": [
+        {
+         "at": "changed",
+         "pose": "mug"
+        }
+       ]
+      }
+     ],
+     "music": "content/videos/auth/deny/music/epic.ogg",
+     "cams": [
+      {
+       "at": 0,
+       "x": 1000,
+       "y": 560,
+       "z": 1.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "How do you know what a real one looks like?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 700,
+       "pose": "talk"
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "idle",
+       "flip": true,
+       "lanyard": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "I publish the keys to check them with. Anyone can have those. The keys that MAKE the seals stay under my hat.",
+   "say": "I publish the keys to CHECK them with. Anyone can have those. [low, possessive] The keys that MAKE the seals... stay under my hat.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "jwks",
+     "heading": "The realm's public keys",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "explain"
+      }
+     ],
+     "mark": [
+      {
+       "at": "keys",
+       "text": "\"keys\""
+      }
+     ]
+    },
+    {
+     "at": "@stay",
+     "kind": "scene",
+     "back": "spire",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "up"
+      },
+      {
+       "who": "mother",
+       "x": 1230,
+       "pose": "hush",
+       "flip": true,
+       "s": 1.18
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "mother",
+       "z": 1.35,
+       "dy": -70
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "Match the key by its ID. And make sure it's one for signing. That other one's for encryption.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "jwks",
+     "heading": "The realm's public keys",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "count"
+      }
+     ],
+     "mark": [
+      {
+       "at": "Match",
+       "text": "\"kid\": \"17W3dVIFEHQ-ny5Le1Hd1QpxIYbKyK7wfUL1u0E5gtE\""
+      },
+      {
+       "at": "signing",
+       "text": "\"use\": \"sig\""
+      },
+      {
+       "at": "other",
+       "text": "\"use\": \"enc\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "I've been trying them all till one fits.",
+   "say": "[innocently] I've been trying them all till one fits.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 620,
+       "pose": "flat"
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "shrug",
+       "flip": true,
+       "lanyard": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "noah",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "Noah.",
+   "say": "[low, disappointed] ...Noah.",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 620,
+       "pose": "slow"
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "alarm",
+       "flip": true,
+       "lanyard": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "mother",
+       "z": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "baron",
+   "text": "Good EVENING! One token! Sealed by the REALM ITSELF!",
+   "say": "[grand] Good EVENING! One token! Sealed by the REALM ITSELF!",
+   "chapter": "Checking the signature",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "baron",
+       "x": 760,
+       "pose": "present",
+       "y": 735,
+       "s": 0.84
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "halt",
+       "flip": true,
+       "lanyard": true
+      }
+     ],
+     "props": [
+      {
+       "p": "letter",
+       "x": 960,
+       "y": 430,
+       "args": [
+        "baron"
+       ],
+       "at": "Sealed",
+       "s": 0.8
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1010,
+       "y": 520,
+       "z": 1.1
+      }
+     ],
+     "music": "content/videos/auth/deny/music/chase.ogg",
+     "sounds": [
+      [
+       0,
+       "balloon"
+      ],
+      [
+       "Sealed",
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "That's your face.",
+   "say": "[flatly] That's your face.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "baron",
+       "x": 620,
+       "pose": "both",
+       "y": 735,
+       "s": 0.84
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "read",
+       "flip": true,
+       "lanyard": true
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "letter",
+       "x": 960,
+       "y": 480,
+       "args": [
+        "baron"
+       ],
+       "s": 1.05
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1120,
+       "y": 480,
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "baron",
+   "text": "It's a family RESEMBLANCE! Fine. THIS one!",
+   "say": "[flustered] It's a family RESEMBLANCE! [quickly] Fine. THIS one!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "baron",
+       "x": 760,
+       "pose": "shock",
+       "y": 735,
+       "s": 0.84,
+       "cues": [
+        {
+         "at": "Fine",
+         "pose": "sly"
+        },
+        {
+         "at": "this",
+         "pose": "present"
+        }
+       ]
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "no",
+       "flip": true,
+       "lanyard": true
+      }
+     ],
+     "props": [
+      {
+       "p": "letter",
+       "x": 1000,
+       "y": 440,
+       "args": [
+        "sticker"
+       ],
+       "at": "this",
+       "s": 0.85
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 520,
+       "z": 1.12
+      }
+     ],
+     "sounds": [
+      [
+       "this",
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "That's a sticker.",
+   "say": "[flatly] That's a sticker.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "baron",
+       "x": 620,
+       "pose": "both",
+       "y": 735,
+       "s": 0.84
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "read",
+       "flip": true,
+       "lanyard": true
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "letter",
+       "x": 960,
+       "y": 480,
+       "args": [
+        "sticker"
+       ],
+       "s": 1.05
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1120,
+       "y": 480,
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "baron",
+   "text": "THIS one!",
+   "say": "[desperate] THIS one!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "baron",
+       "x": 760,
+       "pose": "present",
+       "y": 735,
+       "s": 0.84
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "no",
+       "flip": true,
+       "lanyard": true
+      }
+     ],
+     "props": [
+      {
+       "p": "letter",
+       "x": 1000,
+       "y": 440,
+       "args": [
+        "potato"
+       ],
+       "at": 0,
+       "s": 0.85
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 520,
+       "z": 1.12
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "That's a potato.",
+   "say": "[gently] That's a potato.",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "baron",
+       "x": 620,
+       "pose": "idle",
+       "y": 735,
+       "s": 0.84
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "read",
+       "flip": true,
+       "lanyard": true
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "seal",
+       "x": 960,
+       "y": 480,
+       "args": [
+        "potato"
+       ],
+       "s": 1.5
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1100,
+       "y": 480,
+       "z": 1.6
+      }
+     ],
+     "sounds": [
+      [
+       "end+0.1",
+       "titter"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "baron",
+   "text": "It's ORGANIC! Then read the HEADER! Algorithm, none! It says I don't NEED a seal!",
+   "say": "[indignant] It's ORGANIC! [triumphant] Then read the HEADER! Algorithm: NONE! It says I don't NEED a seal!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "baron",
+       "x": 760,
+       "pose": "both",
+       "y": 735,
+       "s": 0.84,
+       "cues": [
+        {
+         "at": "Then",
+         "pose": "present"
+        },
+        {
+         "at": "need",
+         "pose": "both"
+        }
+       ]
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "idle",
+       "flip": true,
+       "lanyard": true
+      }
+     ],
+     "props": [
+      {
+       "p": "chip",
+       "x": 1010,
+       "y": 330,
+       "args": [
+        "alg: none",
+        62
+       ],
+       "at": "Algorithm",
+       "rot": -4,
+       "front": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1.1
+      }
+     ],
+     "sounds": [
+      [
+       "Algorithm",
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "Oh. Well, if it SAYS so.",
+   "say": "[easily convinced] Oh. Well, if it SAYS so.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 300,
+       "pose": "tone"
+      },
+      {
+       "who": "baron",
+       "x": 700,
+       "pose": "sly",
+       "y": 735,
+       "s": 0.84
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "shrug",
+       "flip": true,
+       "lanyard": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "noah",
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "He WROTE it, Noah. You don't let people mark their own exams.",
+   "say": "[exasperated] He WROTE it, Noah! You don't let people mark their own EXAMS.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 620,
+       "pose": "tone",
+       "cues": [
+        {
+         "at": "You",
+         "pose": "count"
+        }
+       ]
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "alarm",
+       "flip": true,
+       "lanyard": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "mother",
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "YOU decide which algorithms you take. Never the token. If it isn't on the list, stop there.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "verify-signature-1-6",
+     "heading": "Checking the seal",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "count"
+      }
+     ],
+     "mark": [
+      {
+       "at": "decide",
+       "text": "ALLOWED = [\"RS256\"]"
+      },
+      {
+       "at": "list",
+       "text": "!ALLOWED.includes(header.alg)"
+      }
+     ],
+     "sounds": [
+      [
+       "stop",
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "Then find the key, and check the signature, over the first two parts, exactly as they were sent.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "verify-signature-9-13",
+     "heading": "Checking the seal",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "explain"
+      }
+     ],
+     "clear": true,
+     "mark": [
+      {
+       "at": "find",
+       "text": "importKey(\"jwk\", jwk"
+      },
+      {
+       "at": "first",
+       "text": "`${h}.${p}`"
+      },
+      {
+       "at": "signature",
+       "text": "crypto.subtle.verify"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "Bad signature.",
+   "say": "[with enormous satisfaction] BAD signature.",
+   "hold": 1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "baron",
+       "x": 760,
+       "pose": "shock",
+       "y": 735,
+       "s": 0.84,
+       "cues": [
+        {
+         "at": "end",
+         "x": -500,
+         "speed": 3.6,
+         "pose": "fall",
+         "tip": -50
+        }
+       ]
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "no",
+       "flip": true,
+       "lanyard": true
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "chip",
+       "x": 760,
+       "y": 300,
+       "args": [
+        "BAD SIGNATURE",
+        74,
+        "#b4451f",
+        "#fff6e0"
+       ],
+       "at": 0.1,
+       "drop": true,
+       "rot": -3
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0.25,
+       "k": 1.3
+      }
+     ],
+     "sounds": [
+      [
+       0.2,
+       "stamp"
+      ],
+      [
+       "end",
+       "deflate"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "Oh, that felt GOOD.",
+   "say": "[blissful sigh] Ohh, that felt GOOD.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 620,
+       "pose": "idle"
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "fond",
+       "flip": true,
+       "lanyard": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "noah",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "MINE'S real! Look! Straight from Mother!",
+   "say": "[so excited] MINE'S real! Look! Straight from Mother!",
+   "chapter": "Checking the claims",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 760,
+       "pose": "hold",
+       "hop": 16
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "idle",
+       "flip": true,
+       "lanyard": true
+      }
+     ],
+     "props": [
+      {
+       "p": "letter",
+       "x": 1010,
+       "y": 420,
+       "args": [
+        "realm"
+       ],
+       "at": "Look",
+       "s": 0.8
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1000,
+       "y": 540,
+       "z": 1.12
+      }
+     ],
+     "music": "content/videos/auth/deny/music/epic.ogg",
+     "sounds": [
+      [
+       "Look",
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "Ooh. That IS a real seal. This is for the gift shop.",
+   "say": "[impressed] Ooh. That IS a real seal. [turning it over] This is for the gift shop.",
+   "hold": 0.6,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 700,
+       "pose": "hero",
+       "cues": [
+        {
+         "at": "gift",
+         "pose": "sad"
+        }
+       ]
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "read",
+       "flip": true,
+       "lanyard": true,
+       "cues": [
+        {
+         "at": "gift",
+         "pose": "no"
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "letter",
+       "x": 1000,
+       "y": 430,
+       "args": [
+        "realm",
+        "GIFT SHOP"
+       ],
+       "s": 0.85
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "noah",
+       "z": 1.3
+      },
+      {
+       "at": "gift",
+       "x": 1000,
+       "y": 450,
+       "z": 1.9
+      }
+     ],
+     "sounds": [
+      [
+       "gift",
+       "sad"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "There's a GIFT SHOP?",
+   "say": "[baffled] There's a GIFT SHOP?",
+   "hold": 0.6,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dunes",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 620,
+       "pose": "shock"
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "giftshop",
+       "x": 1280,
+       "y": 880,
+       "args": [],
+       "at": 0,
+       "s": 1.15
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 560,
+       "z": 1.1
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "Real seal, wrong letter. Read the audience. It says account. That's MY account page. It isn't his API.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "payload-1-8",
+     "heading": "Who is it for?",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "explain"
+      }
+     ],
+     "mark": [
+      {
+       "at": "audience",
+       "text": "\"aud\": \"account\""
+      }
+     ],
+     "sounds": [
+      [
+       "audience",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "So. The seal, first. THEN the claims. Is the issuer right? Does the audience include you? Has it expired?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "check-claims",
+     "heading": "Then what it claims",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "count"
+      }
+     ],
+     "focus": [
+      {
+       "at": "issuer",
+       "lines": 2
+      },
+      {
+       "at": "audience",
+       "lines": [
+        3,
+        4
+       ]
+      },
+      {
+       "at": "expired",
+       "lines": 5
+      }
+     ],
+     "sounds": [
+      [
+       "issuer",
+       "stamp"
+      ],
+      [
+       "audience",
+       "stamp"
+      ],
+      [
+       "expired",
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "I let them have sixty seconds. All our clocks are full of sand.",
+   "say": "[kindly] I let them have sixty seconds. All our clocks are full of SAND.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "check-claims",
+     "heading": "Then what it claims",
+     "chars": [
+      {
+       "who": "noah",
+       "x": 320,
+       "pose": "fond",
+       "s": 0.86,
+       "lanyard": true
+      }
+     ],
+     "mark": [
+      {
+       "at": 0.1,
+       "text": "leeway = 60"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "Couldn't he just skip the audience bit?",
+   "say": "[wheedling] Couldn't he just... skip the audience bit?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 620,
+       "pose": "plead"
+      },
+      {
+       "who": "mother",
+       "x": 1000,
+       "pose": "slow",
+       "flip": true
+      },
+      {
+       "who": "noah",
+       "x": 1430,
+       "pose": "idle",
+       "flip": true,
+       "lanyard": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "NO.",
+   "say": "[terrifying, enormous command] NO!",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 620,
+       "pose": "shock",
+       "shiver": 5
+      },
+      {
+       "who": "mother",
+       "x": 1000,
+       "pose": "tone",
+       "flip": true,
+       "s": 1.12
+      },
+      {
+       "who": "noah",
+       "x": 1430,
+       "pose": "alarm",
+       "flip": true,
+       "lanyard": true
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "shock",
+       "x": 860,
+       "y": 440,
+       "args": [],
+       "at": 0.05,
+       "pop": false,
+       "front": true
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0,
+       "k": 2,
+       "len": 1.2
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "tone"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "You fix the audience. You don't skip the check.",
+   "say": "[perfectly calm again] You FIX the audience. You don't skip the check.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 620,
+       "pose": "flat"
+      },
+      {
+       "who": "mother",
+       "x": 1000,
+       "pose": "flat",
+       "flip": true
+      },
+      {
+       "who": "noah",
+       "x": 1430,
+       "pose": "idle",
+       "flip": true,
+       "lanyard": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "mother",
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "Here's a funny one. It's midnight, and there's nobody THERE.",
+   "say": "[hushed, spooked] Here's a funny one. It's midnight, and there's nobody... THERE.",
+   "chapter": "Client credentials: machine to machine",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "worker",
+       "x": 300,
+       "from": "left",
+       "speed": 0.7,
+       "cues": [
+        {
+         "at": 0,
+         "x": 900,
+         "speed": 0.6
+        }
+       ]
+      },
+      {
+       "who": "otto",
+       "x": 140,
+       "pose": "talk",
+       "s": 0.8
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "look",
+       "flip": true,
+       "lanyard": true,
+       "cues": [
+        {
+         "at": 0,
+         "pose": "read"
+        },
+        {
+         "at": "nobody",
+         "pose": "alarm"
+        }
+       ]
+      }
+     ],
+     "dim": 0.3,
+     "cams": [
+      {
+       "at": 0,
+       "x": 980,
+       "y": 560,
+       "z": 1.08
+      }
+     ],
+     "super": {
+      "top": true,
+      "text": "The billing worker",
+      "sub": "Does nights"
+     },
+     "sounds": [
+      [
+       0.6,
+       "beep"
+      ],
+      [
+       "end",
+       "beep"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "It's a service. No person. No browser. No code. It signs in as ITSELF, with its own ID and secret.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "client-credentials-1-6",
+     "heading": "A service signs in",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "explain"
+      }
+     ],
+     "mark": [
+      {
+       "at": "itself",
+       "text": "grant_type=client_credentials"
+      },
+      {
+       "at": "secret",
+       "text": "Authorization: Basic"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "And there's no refresh token. When this one runs out, it just asks for another.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "client-credentials-8-11",
+     "heading": "A service signs in",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "count"
+      }
+     ],
+     "clear": true,
+     "mark": [
+      {
+       "at": "refresh",
+       "text": "\"refresh_expires_in\":0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "Invoices, is it? In you go.",
+   "say": "[tenderly] Invoices, is it? In you go!",
+   "hold": 1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "worker",
+       "x": 900,
+       "mouthOpen": 1,
+       "cues": [
+        {
+         "at": "In",
+         "x": 1330,
+         "speed": 0.9
+        }
+       ]
+      },
+      {
+       "who": "otto",
+       "x": 420,
+       "pose": "shock"
+      },
+      {
+       "who": "noah",
+       "x": 1640,
+       "pose": "wave",
+       "flip": true,
+       "lanyard": true
+      }
+     ],
+     "dim": 0.3,
+     "part": {
+      "at": "In",
+      "dur": 0.8,
+      "gap": 260
+     },
+     "cams": [
+      {
+       "at": 0,
+       "x": 1000,
+       "y": 560,
+       "z": 1.06
+      }
+     ],
+     "sounds": [
+      [
+       0.1,
+       "beep"
+      ],
+      [
+       "In",
+       "doors"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "The TOASTER gets in?",
+   "say": "[furious] The TOASTER gets in?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 760,
+       "pose": "angry"
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "idle",
+       "flip": true,
+       "lanyard": true
+      }
+     ],
+     "hush": true,
+     "dim": 0.3,
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "He works NIGHTS, Otto. What do YOU do?",
+   "say": "[quietly cutting] He works NIGHTS, Otto. What do YOU do?",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 760,
+       "pose": "sad"
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "shrug",
+       "flip": true,
+       "lanyard": true
+      }
+     ],
+     "hush": true,
+     "dim": 0.3,
+     "cams": [
+      {
+       "at": 0,
+       "on": "noah",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "Beep. I am a billing worker.",
+   "say": "[terrible robot voice] BEEP. I. AM. A. BILLING. WORKER.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 820,
+       "pose": "flat",
+       "from": "left",
+       "speed": 0.8,
+       "boxhat": true
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "halt",
+       "flip": true,
+       "lanyard": true
+      }
+     ],
+     "dim": 0.3,
+     "cams": [
+      {
+       "at": 0,
+       "x": 1040,
+       "y": 560,
+       "z": 1.15
+      }
+     ],
+     "sounds": [
+      [
+       0.8,
+       "beep"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "Are you, now. And what's your secret?",
+   "say": "[suspicious] Are you, now. And what's your SECRET?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 820,
+       "pose": "flat",
+       "boxhat": true
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "read",
+       "flip": true,
+       "lanyard": true,
+       "held": [
+        "clip"
+       ]
+      }
+     ],
+     "dim": 0.3,
+     "cams": [
+      {
+       "at": 0,
+       "on": "noah",
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "I'm scared of the worm.",
+   "say": "[small, honest, from inside a box] I'm scared of the worm.",
+   "hold": 1.1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 820,
+       "pose": "sad",
+       "boxhat": true
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "fond",
+       "flip": true,
+       "lanyard": true
+      }
+     ],
+     "dim": 0.3,
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.7
+      }
+     ],
+     "sounds": [
+      [
+       "end+0.2",
+       "titter"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "A client secret has to live on a SERVER. Put it in a browser app, and everyone's got it.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "spire",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "read",
+       "boxhat": true
+      },
+      {
+       "who": "mother",
+       "x": 1230,
+       "pose": "explain",
+       "flip": true,
+       "s": 1.18
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1.05
+      },
+      {
+       "at": "Put",
+       "on": "mother",
+       "z": 1.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "Now. Tell me which API a token is for. Add an audience mapper, and it's in there.",
+   "chapter": "Audiences and introspection",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "audience-mapper",
+     "heading": "Fixing the audience",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "point"
+      }
+     ],
+     "mark": [
+      {
+       "at": "audience",
+       "text": "\"oidc-audience-mapper\""
+      },
+      {
+       "at": "there",
+       "text": "\"included.client.audience\": \"invoices-api\""
+      }
+     ],
+     "sounds": [
+      [
+       "there",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "What if you cancel a token, and it hasn't run out yet?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "spire",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "talk"
+      },
+      {
+       "who": "mother",
+       "x": 1230,
+       "pose": "idle",
+       "flip": true,
+       "s": 1.18
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.45
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "Then the seal's still good. He can't tell. So if it REALLY matters, he asks me.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "spire",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "idle"
+      },
+      {
+       "who": "mother",
+       "x": 1230,
+       "pose": "count",
+       "flip": true,
+       "s": 1.18
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "mother",
+       "z": 1.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "Hello? Mother? It's Noah. From the door.",
+   "say": "[telephone voice, far too loud] HELLO? Mother? It's NOAH. From the DOOR.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 860,
+       "pose": "slow"
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "mug",
+       "flip": true,
+       "lanyard": true,
+       "held": [
+        "phone"
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "noah",
+       "z": 1.3
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "phone"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "I'm standing right next to you.",
+   "say": "[deadpan] I'm standing right next to you.",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 980,
+       "pose": "flat"
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "mug",
+       "flip": true,
+       "lanyard": true,
+       "held": [
+        "phone"
+       ]
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "x": 1160,
+       "y": 420,
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "It's called introspection. He signs in as himself, sends me the token, and I say if it's still active.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "introspection-1-6",
+     "heading": "Asking Mother",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "explain"
+      }
+     ],
+     "mark": [
+      {
+       "at": "himself",
+       "text": "Authorization: Basic"
+      },
+      {
+       "at": "token",
+       "text": "token="
+      }
+     ]
+    },
+    {
+     "at": "@say",
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "introspection-8-11",
+     "heading": "Asking Mother",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "count"
+      }
+     ],
+     "mark": [
+      {
+       "at": "active",
+       "text": "\"active\":true"
+      }
+     ],
+     "sounds": [
+      [
+       "active",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "But ask about a token that isn't addressed to you, and I'll say active, FALSE. Even if it's perfect.",
+   "say": "But ask about a token that isn't addressed to you, and I'll say active: FALSE. Even if it's perfect.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "spire",
+     "chars": [
+      {
+       "who": "noah",
+       "x": 560,
+       "pose": "idle",
+       "lanyard": true
+      },
+      {
+       "who": "mother",
+       "x": 1230,
+       "pose": "count",
+       "flip": true,
+       "s": 1.18,
+       "cues": [
+        {
+         "at": "false",
+         "pose": "flat"
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "chip",
+       "x": 900,
+       "y": 250,
+       "args": [
+        "active: false",
+        58
+       ],
+       "at": "false",
+       "rot": -3
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1000,
+       "y": 540,
+       "z": 1.1
+      }
+     ],
+     "sounds": [
+      [
+       "false",
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "That's cold.",
+   "say": "[wounded] That's cold.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "spire",
+     "chars": [
+      {
+       "who": "noah",
+       "x": 560,
+       "pose": "cry",
+       "lanyard": true
+      },
+      {
+       "who": "mother",
+       "x": 1230,
+       "pose": "flat",
+       "flip": true,
+       "s": 1.18
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "noah",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "That's Keycloak.",
+   "say": "[icy, proud] That's KEYCLOAK.",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "spire",
+     "chars": [
+      {
+       "who": "noah",
+       "x": 560,
+       "pose": "cry",
+       "lanyard": true
+      },
+      {
+       "who": "mother",
+       "x": 1230,
+       "pose": "flat",
+       "flip": true,
+       "s": 1.18
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "mother",
+       "z": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "So! Right algorithm. Right key. Right issuer. Right audience. Not expired. Right?",
+   "say": "[counting them off, faster and faster] So! RIGHT algorithm. RIGHT key. RIGHT issuer. RIGHT audience. Not expired. [hopeful] ...Right?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 700,
+       "cues": [
+        {
+         "at": "algorithm",
+         "pose": "talk"
+        },
+        {
+         "at": "key",
+         "pose": "both"
+        },
+        {
+         "at": "issuer",
+         "pose": "point"
+        },
+        {
+         "at": "audience",
+         "pose": "both"
+        },
+        {
+         "at": "Right#5",
+         "pose": "hero"
+        }
+       ]
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "idle",
+       "flip": true,
+       "lanyard": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1000,
+       "y": 540,
+       "z": 1.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "Right. No.",
+   "say": "[delighted] RIGHT! [instantly flat] No.",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 700,
+       "pose": "hero",
+       "cues": [
+        {
+         "at": "No",
+         "pose": "sad"
+        }
+       ]
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "fond",
+       "flip": true,
+       "lanyard": true,
+       "cues": [
+        {
+         "at": "No",
+         "pose": "no"
+        }
+       ]
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "noah",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "Evening, Alice.",
+   "say": "[fondly] Evening, Alice!",
+   "hold": 1.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "alice",
+       "x": 1300,
+       "pose": "idle",
+       "flip": false,
+       "s": 0.66,
+       "y": 1040,
+       "look": -0.4,
+       "cues": [
+        {
+         "at": "end+0.2",
+         "pose": "wide"
+        },
+        {
+         "at": "end+0.9",
+         "pose": "small"
+        }
+       ]
+      },
+      {
+       "who": "otto",
+       "x": 520,
+       "pose": "angry",
+       "s": 0.85
+      },
+      {
+       "who": "noah",
+       "x": 1720,
+       "pose": "wave",
+       "flip": true,
+       "lanyard": true
+      }
+     ],
+     "part": {
+      "at": -9
+     },
+     "shakes": [
+      {
+       "at": 0,
+       "k": 1,
+       "len": 1.2
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "doors"
+      ],
+      [
+       "end+0.3",
+       "gulp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "How BIG are these samples?",
+   "say": "[strangled] How BIG are these SAMPLES?",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "vault",
+     "chars": [],
+     "hush": true,
+     "props": [
+      {
+       "p": "beam",
+       "x": 960,
+       "y": 880,
+       "args": [
+        300,
+        0.34
+       ]
+      },
+      {
+       "p": "plinth",
+       "x": 960,
+       "y": 884,
+       "args": []
+      },
+      {
+       "p": "glass",
+       "x": 960,
+       "y": 690,
+       "args": [
+        0.4
+       ],
+       "at": 0,
+       "pop": false
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 600,
+       "z": 1.9
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "Statistically significant.",
+   "say": "[coolly] Statistically significant.",
+   "hold": 1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 860,
+       "pose": "sad"
+      },
+      {
+       "who": "mother",
+       "x": 480,
+       "pose": "flat"
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "mother",
+       "z": 1.7
+      }
+     ],
+     "sounds": [
+      [
+       "end+0.1",
+       "titter"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "polly",
+   "text": "Otto! Your password...",
+   "say": "[mysterious, urgent breathy whisper] Otto! Your password...",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "vision",
+     "chars": [
+      {
+       "who": "polly",
+       "x": 1080,
+       "pose": "reach",
+       "flip": true,
+       "s": 1.05,
+       "still": true
+      }
+     ],
+     "vision": true,
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "x": 1000,
+       "y": 520,
+       "z": 1.2
+      },
+      {
+       "at": 0,
+       "x": 1040,
+       "y": 480,
+       "z": 1.9,
+       "slow": 2.6
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "shimmer"
+      ],
+      [
+       "end",
+       "whoosh"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "My PASSWORD! It's a sign! I must tell EVERYONE my password!",
+   "say": "[ecstatic revelation] My PASSWORD! It's a sign! I must tell EVERYONE my PASSWORD!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 640,
+       "pose": "vision",
+       "cues": [
+        {
+         "at": "sign",
+         "pose": "both"
+        },
+        {
+         "at": "everyone",
+         "pose": "hero"
+        }
+       ]
+      },
+      {
+       "who": "mother",
+       "x": 1180,
+       "pose": "idle",
+       "flip": true,
+       "cues": [
+        {
+         "at": "everyone",
+         "pose": "tone"
+        }
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "DON'T.",
+   "say": "[terrifying, enormous command] DON'T!",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 640,
+       "pose": "shock",
+       "shiver": 5
+      },
+      {
+       "who": "mother",
+       "x": 1180,
+       "pose": "tone",
+       "flip": true,
+       "s": 1.12
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "shock",
+       "x": 1040,
+       "y": 440,
+       "args": [],
+       "at": 0.05,
+       "pop": false,
+       "front": true
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0,
+       "k": 2,
+       "len": 1.2
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "tone"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "In Part Four, we look under my hat. The lessons are at dunderquest dot com, slash learn, slash auth.",
+   "say": "[ominous trailer voice] In Part Four... we look under my HAT. [helpfully] The lessons are at dunderquest dot com, slash learn, slash auth.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "outro",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 280,
+       "pose": "portent",
+       "s": 0.95
+      }
+     ],
+     "next": "Next: what's under the hat"
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "Like and subscribe. I'll check your seal on the way out.",
+   "say": "[warmly] Like and subscribe! I'll check your seal on the way out.",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "outro",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "noah",
+       "x": 280,
+       "pose": "wave",
+       "s": 0.92,
+       "lanyard": true
+      }
+     ],
+     "next": "Next: what's under the hat",
+     "sounds": [
+      [
+       "end+0.1",
+       "cheer"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

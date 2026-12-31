@@ -1,0 +1,2886 @@
+{
+ "episode": 4,
+ "series": "Deny",
+ "title": "Keycloak, SAML and LDAP, Explained by a Desert Planet",
+ "summary": "There's a laptop under Mother's hat, a herald who only speaks XML, and a man who exists only in the directory. Keycloak realms, clients and roles, checking a SAML response, and LDAP binds and filters.",
+ "level": "advanced",
+ "duration": "4 min 24 sec",
+ "durationIso": "PT4M24S",
+ "thumbnail": "videos/auth-deny-part-four.png",
+ "thumbnailAlt": "A bewigged herald in green bellows from a scroll beside a dusty old man in a cardigan who looks up hopefully. The words: SAML? LDAP? Is it Friday?",
+ "thumb": {
+  "back": "archive",
+  "dim": 0.15,
+  "chars": [
+   {
+    "who": "samuel",
+    "x": 1500,
+    "pose": "declaim",
+    "flip": true,
+    "s": 1.45,
+    "y": 1120,
+    "still": true,
+    "stare": true,
+    "held": [
+     "sheet"
+    ],
+    "face": {
+     "mouthOpen": 2
+    }
+   },
+   {
+    "who": "bob",
+    "x": 930,
+    "pose": "hope",
+    "s": 1.12,
+    "y": 1010,
+    "still": true,
+    "stare": true
+   }
+  ],
+  "lines": [
+   [
+    "SAML?",
+    60,
+    270,
+    190,
+    "#ffbe5c"
+   ],
+   [
+    "LDAP?",
+    60,
+    480,
+    190
+   ],
+   [
+    "is it Friday?",
+    64,
+    600,
+    74,
+    "#ff8a3c"
+   ]
+  ]
+ },
+ "url": "dunderquest.com/learn/auth",
+ "fps": 24,
+ "tempo": 1.16,
+ "lipsync": true,
+ "deepTimes": true,
+ "art": {
+  "archive": "content/videos/auth/deny/art/archive.jpg",
+  "dunes": "content/videos/auth/deny/art/dunes.jpg",
+  "gate": "content/videos/auth/deny/art/gate.jpg",
+  "hall": "content/videos/auth/deny/art/hall.jpg",
+  "inside": "content/videos/auth/deny/art/inside.jpg",
+  "spire": "content/videos/auth/deny/art/spire.jpg",
+  "vault": "content/videos/auth/deny/art/vault.jpg",
+  "vision": "content/videos/auth/deny/art/vision.jpg"
+ },
+ "music": {
+  "file": "content/videos/auth/deny/music/epic.ogg",
+  "gain_db": -9,
+  "duck": {
+   "ratio": 7
+  }
+ },
+ "sfxFiles": {
+  "balloon": "content/videos/auth/deny/sfx/balloon.ogg",
+  "boom": "content/videos/python/sfx/boom.ogg",
+  "cheer": "content/videos/python/sfx/cheer.ogg",
+  "choir": "content/videos/python/sfx/choir.ogg",
+  "crowd": "content/videos/auth/deny/sfx/crowd.ogg",
+  "deflate": "content/videos/auth/deny/sfx/deflate.ogg",
+  "ding": "content/videos/python/sfx/ding.ogg",
+  "doors": "content/videos/auth/deny/sfx/doors.ogg",
+  "fanfare": "content/videos/python/sfx/fanfare.ogg",
+  "gasp": "content/videos/git/sfx/gasp.ogg",
+  "gulp": "content/videos/auth/deny/sfx/gulp.ogg",
+  "pop": "content/videos/python/sfx/pop.ogg",
+  "sad": "content/videos/python/sfx/sad.ogg",
+  "shimmer": "content/videos/auth/deny/sfx/shimmer.ogg",
+  "stamp": "content/videos/git/sfx/stamp.ogg",
+  "stone": "content/videos/auth/deny/sfx/stone.ogg",
+  "thud": "content/videos/python/sfx/thud.ogg",
+  "tone": "content/videos/auth/deny/sfx/tone.ogg",
+  "whoosh": "content/videos/python/sfx/whoosh.ogg"
+ },
+ "sfxGain": {
+  "balloon": -7,
+  "boom": -9,
+  "cheer": -13,
+  "choir": -11,
+  "crowd": -13,
+  "deflate": -12,
+  "ding": -13,
+  "doors": -12,
+  "fanfare": -10,
+  "gasp": -13,
+  "gulp": -6,
+  "pop": -14,
+  "sad": -9,
+  "shimmer": -15,
+  "stamp": -7,
+  "stone": -11,
+  "thud": -9,
+  "tone": -12,
+  "whoosh": -13
+ },
+ "cast": {
+  "otto": {
+   "name": "Otto Rized",
+   "voice": "P0SJWrIqnGXE2qxjsVX5"
+  },
+  "mother": {
+   "name": "Mother Superuser",
+   "voice": "fgDJOgmENIR82PueQrVs"
+  },
+  "noah": {
+   "name": "Noah Entry",
+   "voice": "7rQX8r6PVq3gfJ8rZzyE"
+  },
+  "baron": {
+   "name": "The Baron Mallory",
+   "voice": "tUVMjP56ZNYXlKLsRXbo"
+  },
+  "polly": {
+   "name": "Polly Cy",
+   "voice": "NNlPuk2Pv2RnraA6G8yp"
+  },
+  "samuel": {
+   "name": "Lord Samuel",
+   "voice": "UlQzP061AqptrSLuYnFf"
+  },
+  "bob": {
+   "name": "Bob Okafor",
+   "voice": "lL4hpA5hxNF3ovpnRQT5"
+  }
+ },
+ "chapters": [
+  {
+   "at": "0:00",
+   "title": "Keycloak: realms, clients and roles"
+  },
+  {
+   "at": "1:09",
+   "title": "SAML single sign-on"
+  },
+  {
+   "at": "1:47",
+   "title": "Checking a SAML response"
+  },
+  {
+   "at": "2:18",
+   "title": "LDAP directories"
+  },
+  {
+   "at": "3:17",
+   "title": "Keycloak in front of LDAP"
+  }
+ ],
+ "snippets": {
+  "start-dev": {
+   "card": "start-dev",
+   "lang": "Shell",
+   "code": [
+    "$ curl -LO https://github.com/keycloak/keycloak/releases/download/26.8.3/keycloak-26.8.3.tar.gz",
+    "$ tar xzf keycloak-26.8.3.tar.gz && cd keycloak-26.8.3",
+    "$ KC_BOOTSTRAP_ADMIN_USERNAME=admin KC_BOOTSTRAP_ADMIN_PASSWORD=admin bin/kc.sh start-dev --http-port 8080"
+   ]
+  },
+  "create-realm": {
+   "card": "create-realm",
+   "lang": "HTTP",
+   "code": [
+    "POST /admin/realms HTTP/1.1",
+    "Host: sso.acme.test",
+    "Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6...",
+    "Content-Type: application/json",
+    "",
+    "{\"realm\":\"acme\",\"enabled\":true}",
+    "",
+    "HTTP/1.1 201 Created",
+    "Location: https://sso.acme.test/admin/realms/acme"
+   ]
+  },
+  "clients-2-10": {
+   "card": "clients",
+   "lang": "JSON",
+   "code": [
+    "  {",
+    "    \"clientId\": \"web\",",
+    "    \"publicClient\": true,",
+    "    \"standardFlowEnabled\": true,",
+    "    \"directAccessGrantsEnabled\": false,",
+    "    \"redirectUris\": [\"https://app.acme.test/callback\"],",
+    "    \"webOrigins\": [\"https://app.acme.test\"],",
+    "    \"attributes\": { \"pkce.code.challenge.method\": \"S256\" }",
+    "  },"
+   ]
+  },
+  "clients-11-17": {
+   "card": "clients",
+   "lang": "JSON",
+   "code": [
+    "  {",
+    "    \"clientId\": \"billing-worker\",",
+    "    \"publicClient\": false,",
+    "    \"secret\": \"s3cret\",",
+    "    \"serviceAccountsEnabled\": true,",
+    "    \"standardFlowEnabled\": false",
+    "  }"
+   ]
+  },
+  "roles": {
+   "card": "roles",
+   "lang": "JSON",
+   "code": [
+    "{",
+    "  \"realm_access\": { \"roles\": [\"default-roles-acme\", \"offline_access\", \"auditor\", \"uma_authorization\"] },",
+    "  \"resource_access\": { \"account\": { \"roles\": [\"manage-account\", \"manage-account-links\", \"view-profile\"] } }",
+    "}"
+   ]
+  },
+  "authn-request-3-8": {
+   "card": "authn-request",
+   "lang": "XML",
+   "code": [
+    "    ID=\"_a1b2c3d4\" Version=\"2.0\" IssueInstant=\"2026-12-15T18:29:15Z\"",
+    "    Destination=\"https://sso.acme.test/realms/acme/protocol/saml\"",
+    "    AssertionConsumerServiceURL=\"https://wiki.acme.test/saml/acs\"",
+    "    ProtocolBinding=\"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST\">",
+    "  <saml:Issuer>https://wiki.acme.test/saml</saml:Issuer>",
+    "</samlp:AuthnRequest>"
+   ]
+  },
+  "redirect-binding-3-6": {
+   "card": "redirect-binding",
+   "lang": "TypeScript",
+   "code": [
+    "function samlRedirectUrl(sso: string, authnRequest: string, relayState: string): string {",
+    "  const SAMLRequest = deflateRawSync(authnRequest).toString(\"base64\");",
+    "  return `${sso}?${new URLSearchParams({ SAMLRequest, RelayState: relayState })}`;",
+    "}"
+   ]
+  },
+  "assertion-2-6": {
+   "card": "assertion",
+   "lang": "XML",
+   "code": [
+    "    ID=\"ID_520601f7-a775-4f24-b398-8bd5acadfe67\" InResponseTo=\"_a1b2c3d4\" Version=\"2.0\"",
+    "    Destination=\"https://wiki.acme.test/saml/acs\" IssueInstant=\"2026-12-15T18:29:15.855Z\">",
+    "  <saml:Issuer>https://sso.acme.test/realms/acme</saml:Issuer>",
+    "  <!-- dsig:Signature, Reference URI=\"#ID_520601f7-a775-4f24-b398-8bd5acadfe67\" -->",
+    "  <samlp:Status><samlp:StatusCode Value=\"urn:oasis:names:tc:SAML:2.0:status:Success\"/></samlp:Status>"
+   ]
+  },
+  "assertion-15-17": {
+   "card": "assertion",
+   "lang": "XML",
+   "code": [
+    "    <saml:Conditions NotBefore=\"2026-12-15T18:29:13.851Z\" NotOnOrAfter=\"2026-12-15T18:30:13.851Z\">",
+    "      <saml:AudienceRestriction><saml:Audience>https://wiki.acme.test/saml</saml:Audience></saml:AudienceRestriction>",
+    "    </saml:Conditions>"
+   ]
+  },
+  "search": {
+   "card": "search",
+   "lang": "Shell",
+   "code": [
+    "$ ldapsearch -x -H ldap://ldap.acme.test -D cn=admin,dc=acme,dc=test -W \\",
+    "    -b ou=people,dc=acme,dc=test -LLL '(uid=bob)' cn mail memberOf",
+    "dn: uid=bob,ou=people,dc=acme,dc=test",
+    "cn: Bob Okafor",
+    "mail: bob@acme.test",
+    "memberOf: cn=auditors,ou=groups,dc=acme,dc=test"
+   ]
+  },
+  "bind": {
+   "card": "bind",
+   "lang": "Shell",
+   "code": [
+    "$ ldapwhoami -x -H ldap://ldap.acme.test -D uid=bob,ou=people,dc=acme,dc=test -w hunter22",
+    "dn:uid=bob,ou=people,dc=acme,dc=test",
+    "$ ldapwhoami -x -H ldap://ldap.acme.test -D uid=bob,ou=people,dc=acme,dc=test -w nope",
+    "ldap_bind: Invalid credentials (49)"
+   ]
+  },
+  "escape-filter": {
+   "card": "escape-filter",
+   "lang": "TypeScript",
+   "code": [
+    "function escapeFilter(value: string): string {",
+    "  return value.replace(/[\\\\*()\\0]/g, (c) => \"\\\\\" + c.charCodeAt(0).toString(16).padStart(2, \"0\"));",
+    "}",
+    "",
+    "`(uid=${escapeFilter(\"*\")})`;          // (uid=\\2a)",
+    "`(uid=${escapeFilter(\"bob)(uid=*\")})`; // (uid=bob\\29\\28uid=\\2a)"
+   ]
+  },
+  "federation-2-10": {
+   "card": "federation",
+   "lang": "JSON",
+   "code": [
+    "  \"name\": \"corp-ldap\",",
+    "  \"providerId\": \"ldap\",",
+    "  \"providerType\": \"org.keycloak.storage.UserStorageProvider\",",
+    "  \"config\": {",
+    "    \"vendor\": [\"other\"],",
+    "    \"connectionUrl\": [\"ldap://ldap.acme.test\"],",
+    "    \"bindDn\": [\"cn=admin,dc=acme,dc=test\"],",
+    "    \"bindCredential\": [\"adminpw\"],",
+    "    \"usersDn\": [\"ou=people,dc=acme,dc=test\"],"
+   ]
+  }
+ },
+ "youtube": {
+  "title": "Keycloak, SAML and LDAP Explained (a Dune Parody) | DENY: Part Four",
+  "description": "There's a laptop under Mother's hat, a herald who only speaks XML, and a man who exists only in the directory. Keycloak realms, clients and roles, checking a SAML response, and LDAP binds and filters.\n\nDENY is a comedy course in how sign-in works at companies, and a parody of Dune. Otto Rized still only wants a glass of water. Everything on screen was checked against real Keycloak and OpenLDAP servers or run as real code. Not affiliated with or endorsed by the makers of Dune.\n\nWhat's in it\n• Running Keycloak, and what a realm is\n• Public and confidential clients, and where roles show up\n• SAML sign-in: the request, the response, and what to check\n• Signature wrapping, and how to avoid it\n• LDAP searches, binds and filter injection, and putting Keycloak in front\n\nChapters\n0:00 Keycloak: realms, clients and roles\n1:09 SAML single sign-on\n1:47 Checking a SAML response\n2:18 LDAP directories\n3:17 Keycloak in front of LDAP\n\nTwelve free lessons on enterprise sign-in, with quick checks: https://dunderquest.com/learn/auth/\n\nLike and subscribe for more Dunder Quest coding lessons! No token needed.\n\n#OAuth #JWT #Programming",
+  "tags": [
+   "keycloak tutorial",
+   "saml explained",
+   "ldap explained",
+   "saml sso",
+   "keycloak realm",
+   "ldap injection",
+   "signature wrapping",
+   "active directory",
+   "user federation",
+   "enterprise sso",
+   "identity provider",
+   "dune parody",
+   "coding comedy",
+   "learn programming",
+   "Dunder Quest"
+  ],
+  "playlists": [
+   "Enterprise Auth and SSO",
+   "Lessons"
+  ],
+  "video": "Z-Fe1xU8UBI",
+  "published": "2026-12-31"
+ },
+ "beats": [
+  {
+   "who": "polly",
+   "text": "A thousand years ago, the great houses went to war. Over who got to be admin.",
+   "say": "[epic movie prologue, slow breathy whisper] A thousand years ago, the great houses went to WAR. Over who got to be... admin.",
+   "hold": 0.4,
+   "chapter": "Keycloak: realms, clients and roles",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dunes",
+     "chars": [],
+     "mute": true,
+     "black": 0.5,
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 500,
+       "z": 1.25
+      },
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1,
+       "slow": 6
+      }
+     ],
+     "sounds": [
+      [
+       0.3,
+       "shimmer"
+      ]
+     ]
+    },
+    {
+     "at": "@war",
+     "kind": "scene",
+     "back": "spire",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 960,
+       "pose": "tone",
+       "s": 1.2,
+       "still": true
+      }
+     ],
+     "mute": true,
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1
+      },
+      {
+       "at": 0,
+       "x": 960,
+       "y": 500,
+       "z": 1.4,
+       "slow": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "It was a Tuesday.",
+   "say": "[bored] It was a Tuesday.",
+   "hold": 3.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "spire",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "up"
+      },
+      {
+       "who": "mother",
+       "x": 1230,
+       "pose": "flat",
+       "flip": true,
+       "s": 1.18
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "mother",
+       "z": 1.7
+      }
+     ],
+     "slam": {
+      "at": "end+0.35",
+      "dur": 3,
+      "sub": "Part Four",
+      "sub2": "a parody of Dune, with working code"
+     },
+     "sounds": [
+      [
+       "end+0.35",
+       "boom"
+      ],
+      [
+       "end+0.47",
+       "thud"
+      ],
+      [
+       "end+0.59",
+       "thud"
+      ],
+      [
+       "end+0.71",
+       "thud"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "What IS under that hat?",
+   "say": "[bursting to know] What IS under that hat?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "spire",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "talk"
+      },
+      {
+       "who": "mother",
+       "x": 1230,
+       "pose": "idle",
+       "flip": true,
+       "s": 1.18
+      }
+     ],
+     "music": "content/videos/auth/deny/music/epic.ogg",
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "Four hundred years, and nobody's ever asked. It's a laptop.",
+   "say": "[moved] Four hundred years, and nobody's ever asked. [grandly] It's a LAPTOP.",
+   "hold": 1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "spire",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "up",
+       "cues": [
+        {
+         "at": "laptop",
+         "pose": "shock"
+        }
+       ]
+      },
+      {
+       "who": "mother",
+       "x": 1230,
+       "pose": "idle",
+       "flip": true,
+       "s": 1.18,
+       "cues": [
+        {
+         "at": "laptop",
+         "pose": "portent",
+         "hatless": true
+        }
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "mother",
+       "z": 1.2
+      },
+      {
+       "at": "laptop",
+       "on": "mother",
+       "z": 1.6,
+       "dy": -60
+      }
+     ],
+     "super": {
+      "at": "laptop",
+      "text": "Keycloak",
+      "sub": "Open source. Slightly warm."
+     },
+     "sounds": [
+      [
+       "laptop",
+       "choir"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "Download it. Unpack it. Start it. That's dev mode, for trying things out. A real one wants HTTPS, and a proper database.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "start-dev",
+     "heading": "What's under the hat",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "count",
+       "hatless": true
+      }
+     ],
+     "mark": [
+      {
+       "at": "Download",
+       "text": "curl -LO"
+      },
+      {
+       "at": "Unpack",
+       "text": "tar xzf"
+      },
+      {
+       "at": "Start",
+       "text": "bin/kc.sh start-dev"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "And a great house? That's called a realm. Its own people, its own apps, its own keys.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "create-realm",
+     "heading": "How to make a great house",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "explain"
+      }
+     ],
+     "mark": [
+      {
+       "at": "realm",
+       "text": "{\"realm\":\"acme\",\"enabled\":true}"
+      },
+      {
+       "at": "keys",
+       "text": "201 Created"
+      }
+     ],
+     "sounds": [
+      [
+       "keys",
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "That's IT? That's how you make a GREAT HOUSE?",
+   "say": "[incredulous] That's IT? That's how you make a GREAT HOUSE?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "spire",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "both"
+      },
+      {
+       "who": "mother",
+       "x": 1230,
+       "pose": "idle",
+       "flip": true,
+       "s": 1.18
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.55
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "There was also a war.",
+   "say": "[remembering] There was also a war.",
+   "hold": 0.7,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "spire",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "flat"
+      },
+      {
+       "who": "mother",
+       "x": 1230,
+       "pose": "flat",
+       "flip": true,
+       "s": 1.18
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "mother",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "Every app is a client. This one's public. It runs in a browser, so it can't keep a secret. It gets pixie, and one exact address to come back to.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "clients-2-10",
+     "heading": "A public client",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "count"
+      }
+     ],
+     "mark": [
+      {
+       "at": "public",
+       "text": "\"publicClient\": true"
+      },
+      {
+       "at": "pixie",
+       "text": "\"S256\""
+      },
+      {
+       "at": "address",
+       "text": "\"https://app.acme.test/callback\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "This one's confidential. It lives on a server. It has a secret, and no browser sign-in at all. Turn off what you don't use.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "clients-11-17",
+     "heading": "A confidential client",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "explain"
+      }
+     ],
+     "clear": true,
+     "mark": [
+      {
+       "at": "confidential",
+       "text": "\"publicClient\": false"
+      },
+      {
+       "at": "secret",
+       "text": "\"secret\": \"s3cret\""
+      },
+      {
+       "at": "browser",
+       "text": "\"standardFlowEnabled\": false"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "And roles? Where do ROLES come from?",
+   "say": "[trying to sound casual, failing] And roles? Where do ROLES come from?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "spire",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "plead"
+      },
+      {
+       "who": "mother",
+       "x": 1230,
+       "pose": "turn",
+       "flip": true,
+       "s": 1.18
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "I hand them out. They go in the access token, for the guards to read. That's Alice's. Auditor.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "roles",
+     "heading": "What the guards read",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "point"
+      }
+     ],
+     "mark": [
+      {
+       "at": "access",
+       "text": "\"realm_access\""
+      },
+      {
+       "at": "Auditor",
+       "text": "\"auditor\""
+      }
+     ],
+     "sounds": [
+      [
+       "Auditor",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "So you could just GIVE me one. Right now.",
+   "say": "[slowly, dangerously] So you could just GIVE me one. Right NOW.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "spire",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 620,
+       "pose": "angry"
+      },
+      {
+       "who": "mother",
+       "x": 1230,
+       "pose": "idle",
+       "flip": true,
+       "s": 1.18
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "There's a form.",
+   "say": "[blandly] There's a form.",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "spire",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 620,
+       "pose": "angry"
+      },
+      {
+       "who": "mother",
+       "x": 1230,
+       "pose": "flat",
+       "flip": true,
+       "s": 1.18
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "mother",
+       "z": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "samuel",
+   "text": "HEAR YE! X M L N S, colon, S A M L P! EQUALS! U R N, colon, OASIS!",
+   "say": "[bellowing royal herald] HEAR YE! X, M, L, N, S! Colon! S, A, M, L, P! EQUALS! U, R, N! Colon! OASIS!",
+   "chapter": "SAML single sign-on",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hall",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 360,
+       "pose": "shock"
+      },
+      {
+       "who": "samuel",
+       "x": 1050,
+       "pose": "declaim",
+       "from": "right",
+       "speed": 1.3,
+       "flip": true,
+       "held": [
+        "sheet"
+       ]
+      },
+      {
+       "who": "mother",
+       "x": 1560,
+       "pose": "slow",
+       "flip": true
+      }
+     ],
+     "music": "content/videos/auth/deny/music/chase.ogg",
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1.05
+      },
+      {
+       "at": "colon",
+       "on": "samuel",
+       "z": 1.35
+      }
+     ],
+     "super": {
+      "top": true,
+      "text": "Lord Samuel",
+      "sub": "SAML two point oh. Since 2005."
+     },
+     "sounds": [
+      [
+       0,
+       "fanfare"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "An OASIS? WHERE?",
+   "say": "[wild with hope] An OASIS? WHERE?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hall",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "both",
+       "hop": 24
+      },
+      {
+       "who": "samuel",
+       "x": 1100,
+       "pose": "huff",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.7
+      }
+     ],
+     "sounds": [
+      [
+       "end",
+       "gasp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "It's a standards body.",
+   "say": "[flatly] It's a standards body.",
+   "hold": 1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hall",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "sad"
+      },
+      {
+       "who": "mother",
+       "x": 1180,
+       "pose": "flat",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "mother",
+       "z": 1.7
+      }
+     ],
+     "sounds": [
+      [
+       "end+0.1",
+       "sad"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "This is SAML. Same idea as OpenID Connect, only older, and in XML. Half the company wikis still speak nothing else.",
+   "say": "This is SAML. Same idea as OpenID Connect, only older, and in X, M, L. Half the company wikis still speak nothing else.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hall",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 420,
+       "pose": "idle"
+      },
+      {
+       "who": "mother",
+       "x": 820,
+       "pose": "explain"
+      },
+      {
+       "who": "samuel",
+       "x": 1300,
+       "pose": "huff",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 540,
+       "z": 1.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "samuel",
+   "text": "The WIKI doth ask! WHO is asking! And WHERE the answer must be sent!",
+   "say": "[proclaiming] The WIKI doth ask! WHO is asking! And WHERE the answer must be sent!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "authn-request-3-8",
+     "heading": "The wiki asks",
+     "chars": [
+      {
+       "who": "samuel",
+       "x": 320,
+       "pose": "declaim",
+       "held": [
+        "sheet"
+       ]
+      }
+     ],
+     "mark": [
+      {
+       "at": "who",
+       "text": "<saml:Issuer>https://wiki.acme.test/saml</saml:Issuer>"
+      },
+      {
+       "at": "where",
+       "text": "AssertionConsumerServiceURL"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "It's deflated, and squeezed into the address bar. And RelayState is the wiki's bookmark. It comes back just as it went.",
+   "say": "It's DEFLATED, and squeezed into the address bar. And Relay State is the wiki's bookmark. It comes back just as it went.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "redirect-binding-3-6",
+     "heading": "How it travels",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "count"
+      }
+     ],
+     "mark": [
+      {
+       "at": "deflated",
+       "text": "deflateRawSync(authnRequest)"
+      },
+      {
+       "at": "RelayState",
+       "text": "RelayState: relayState"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "baron",
+   "text": "Deflated?",
+   "say": "[tiny, frightened] ...DEFLATED?",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hall",
+     "chars": [
+      {
+       "who": "baron",
+       "x": 960,
+       "pose": "shock",
+       "y": 735,
+       "s": 0.84
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "baron",
+       "z": 1.35,
+       "dy": -40
+      }
+     ],
+     "sounds": [
+      [
+       "end",
+       "balloon"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "samuel",
+   "text": "The ANSWER! Status, SUCCESS! In response to the very thing you asked!",
+   "say": "[bursting with pride] The ANSWER! Status: SUCCESS! In response to the VERY THING you asked!",
+   "chapter": "Checking a SAML response",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "assertion-2-6",
+     "heading": "The answer",
+     "chars": [
+      {
+       "who": "samuel",
+       "x": 320,
+       "pose": "declaim",
+       "held": [
+        "sheet"
+       ]
+      }
+     ],
+     "mark": [
+      {
+       "at": "success",
+       "text": "status:Success"
+      },
+      {
+       "at": "response",
+       "text": "InResponseTo=\"_a1b2c3d4\""
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "fanfare"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "samuel",
+   "text": "For the WIKI! And NO OTHER! Valid for ONE! WHOLE! MINUTE!",
+   "say": "[running out of breath] For the WIKI! And NO OTHER! Valid for ONE! WHOLE! MINUTE!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "assertion-15-17",
+     "heading": "The small print",
+     "chars": [
+      {
+       "who": "samuel",
+       "x": 320,
+       "pose": "point",
+       "held": [
+        "sheet"
+       ]
+      }
+     ],
+     "clear": true,
+     "mark": [
+      {
+       "at": "wiki",
+       "text": "<saml:Audience>https://wiki.acme.test/saml</saml:Audience>"
+      },
+      {
+       "at": "minute",
+       "text": "NotOnOrAfter=\"2026-12-15T18:30:13.851Z\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "Check the seal first. Then: did it work? Did I ask for it? Is it for ME? Is it still fresh?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hall",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 420,
+       "pose": "read"
+      },
+      {
+       "who": "mother",
+       "x": 860,
+       "pose": "count"
+      },
+      {
+       "who": "samuel",
+       "x": 1400,
+       "pose": "huff",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "envelope",
+       "x": 1130,
+       "y": 880,
+       "args": [],
+       "s": 0.95
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 980,
+       "y": 560,
+       "z": 1.12
+      }
+     ],
+     "sounds": [
+      [
+       "seal",
+       "stamp"
+      ],
+      [
+       "work",
+       "stamp"
+      ],
+      [
+       "ask",
+       "stamp"
+      ],
+      [
+       "me",
+       "stamp"
+      ],
+      [
+       "fresh",
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "baron",
+   "text": "Nobody in here! Only us ASSERTIONS!",
+   "say": "[muffled falsetto from inside an envelope] Nobody in here! Only us ASSERTIONS!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hall",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 360,
+       "pose": "up"
+      },
+      {
+       "who": "baron",
+       "x": 1130,
+       "pose": "sly",
+       "y": 790,
+       "s": 0.8,
+       "cues": [
+        {
+         "at": 0,
+         "y": 735,
+         "dur": 0.5
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "envelope",
+       "x": 1130,
+       "y": 890,
+       "args": [],
+       "s": 1.25,
+       "front": true,
+       "wobble": 1.5
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1060,
+       "y": 560,
+       "z": 1.2
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "balloon"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "The seal's REAL. But it's on a different page. He's slipped his own in beside it. That's signature wrapping. Only read the part that was signed.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hall",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 300,
+       "pose": "shock"
+      },
+      {
+       "who": "mother",
+       "x": 700,
+       "pose": "point"
+      },
+      {
+       "who": "baron",
+       "x": 1230,
+       "pose": "shock",
+       "y": 735,
+       "s": 0.8
+      }
+     ],
+     "props": [
+      {
+       "p": "envelope",
+       "x": 1230,
+       "y": 890,
+       "args": [],
+       "s": 1.25,
+       "front": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1.05
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "BED.",
+   "say": "[terrifying, enormous command] BED!",
+   "hold": 0.6,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "hall",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 260,
+       "pose": "shock"
+      },
+      {
+       "who": "mother",
+       "x": 640,
+       "pose": "tone",
+       "s": 1.15
+      },
+      {
+       "who": "baron",
+       "x": 1230,
+       "pose": "shock",
+       "y": 735,
+       "s": 0.8,
+       "cues": [
+        {
+         "at": "end-0.1",
+         "x": 2500,
+         "y": 300,
+         "dur": 0.6,
+         "speed": 5,
+         "pose": "fall",
+         "tip": 60
+        }
+       ]
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "envelope",
+       "x": 1230,
+       "y": 890,
+       "args": [],
+       "s": 1.25,
+       "front": true,
+       "until": "end-0.1"
+      },
+      {
+       "p": "envelope",
+       "x": 1230,
+       "y": 890,
+       "args": [],
+       "at": "end-0.1",
+       "pop": false,
+       "s": 1.25,
+       "front": true,
+       "to": {
+        "x": 2300,
+        "y": 500,
+        "rot": 400,
+        "dur": 0.6
+       }
+      },
+      {
+       "p": "shock",
+       "x": 830,
+       "y": 440,
+       "args": [],
+       "at": 0.1,
+       "pop": false,
+       "front": true
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0,
+       "k": 2.2,
+       "len": 1.4
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "tone"
+      ],
+      [
+       "end-0.1",
+       "deflate"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "baron",
+   "text": "It's only half past SEVEN!",
+   "say": "[distant, wailing, flying away] It's only half past SEVEN!",
+   "hold": 0.6,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dunes",
+     "chars": [],
+     "mute": true,
+     "hush": true,
+     "props": [
+      {
+       "p": "puff",
+       "x": 1700,
+       "y": 250,
+       "args": [],
+       "s": 2
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1
+      }
+     ],
+     "sounds": [
+      [
+       "end",
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "Where do all the NAMES come from? In the first place?",
+   "chapter": "LDAP directories",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "spire",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "talk"
+      },
+      {
+       "who": "mother",
+       "x": 1230,
+       "pose": "slow",
+       "flip": true,
+       "s": 1.18
+      }
+     ],
+     "music": "content/videos/auth/deny/music/epic.ogg",
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "Down there. We don't go down there.",
+   "say": "[whispering, uneasy] Down THERE. We don't go down there.",
+   "hold": 1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "spire",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "idle"
+      },
+      {
+       "who": "mother",
+       "x": 1230,
+       "pose": "hush",
+       "flip": true,
+       "s": 1.18
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "mother",
+       "z": 1.6
+      }
+     ]
+    },
+    {
+     "at": "@go",
+     "kind": "scene",
+     "back": "archive",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "up",
+       "s": 0.7,
+       "y": 860
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1
+      },
+      {
+       "at": 0,
+       "x": 960,
+       "y": 500,
+       "z": 1.2,
+       "slow": 3
+      }
+     ],
+     "super": {
+      "top": true,
+      "text": "The Directory",
+      "sub": "Bring a cardigan"
+     },
+     "sounds": [
+      [
+       0,
+       "stone"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "bob",
+   "text": "Hello? Is it Friday?",
+   "say": "[frail, hopeful old man] Hello? Is it... is it FRIDAY?",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "archive",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 420,
+       "pose": "fear"
+      },
+      {
+       "who": "bob",
+       "x": 1180,
+       "pose": "hope",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "bob",
+       "z": 1.55
+      }
+     ],
+     "super": {
+      "at": "Friday",
+      "top": true,
+      "text": "Bob Okafor",
+      "sub": "Exists only in the directory"
+     }
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "This is LDAP. Everyone has a place in the tree, and you read it from the leaf up. Bob. In people. In Acme.",
+   "say": "This is L, DAP. Everyone has a place in the tree, and you read it from the leaf up. Bob. In people. In Acme.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "search",
+     "heading": "Looking Bob up",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "explain"
+      }
+     ],
+     "mark": [
+      {
+       "at": "leaf",
+       "text": "dn: uid=bob,ou=people,dc=acme,dc=test"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "bob",
+   "text": "That's me! I'm a LEAF!",
+   "say": "[thrilled] That's me! I'm a LEAF!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "archive",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "idle"
+      },
+      {
+       "who": "bob",
+       "x": 1100,
+       "pose": "joy",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "bob",
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "How long have you BEEN down here?",
+   "say": "[gently horrified] How long have you BEEN down here?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "archive",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "talk"
+      },
+      {
+       "who": "bob",
+       "x": 1100,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "bob",
+   "text": "I came in to change my password.",
+   "say": "[wistfully] I came in to change my password.",
+   "hold": 1.1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "archive",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 560,
+       "pose": "sad"
+      },
+      {
+       "who": "bob",
+       "x": 1100,
+       "pose": "shrug",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "bob",
+       "z": 1.6
+      }
+     ],
+     "sounds": [
+      [
+       "end+0.1",
+       "sad"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "An app never sees the stored password. It finds your entry, and tries to sign in AS you. Forty-nine means you got it wrong.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "bind",
+     "heading": "A bind is a password check",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "count"
+      }
+     ],
+     "mark": [
+      {
+       "at": "sign",
+       "text": "ldapwhoami"
+      },
+      {
+       "at": "Forty-nine",
+       "text": "Invalid credentials (49)"
+      }
+     ],
+     "sounds": [
+      [
+       "Forty-nine",
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "bob",
+   "text": "Mine's hunter twenty-two!",
+   "say": "[shouting it proudly] Mine's hunter twenty-two!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "archive",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 620,
+       "pose": "tone"
+      },
+      {
+       "who": "bob",
+       "x": 1180,
+       "pose": "joy",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "bob",
+       "z": 1.5
+      }
+     ],
+     "sounds": [
+      [
+       "end",
+       "gasp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "Not out LOUD, Bob. And it's the same with plain LDAP. The whole network can hear. Use LDAPS.",
+   "say": "[wincing] Not out LOUD, Bob. [teaching] And it's the same with plain L, DAP. The whole network can hear. Use L, DAP, S.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "archive",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 620,
+       "pose": "slow",
+       "cues": [
+        {
+         "at": "Use",
+         "pose": "count"
+        }
+       ]
+      },
+      {
+       "who": "bob",
+       "x": 1180,
+       "pose": "shifty",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "mother",
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "baron",
+   "text": "I should like to find someone. The name is star.",
+   "say": "[suave] I should like to find someone. The name is... STAR.",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "archive",
+     "chars": [
+      {
+       "who": "baron",
+       "x": 900,
+       "pose": "sly",
+       "y": 735,
+       "s": 0.84
+      },
+      {
+       "who": "bob",
+       "x": 1500,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "baron",
+       "z": 1.3,
+       "dy": -30
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "balloon"
+      ],
+      [
+       "star",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "A star matches EVERYONE!",
+   "say": "[alarmed] A star matches EVERYONE!",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "archive",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 260,
+       "pose": "tone"
+      },
+      {
+       "who": "baron",
+       "x": 960,
+       "pose": "both",
+       "y": 700,
+       "s": 0.7
+      }
+     ],
+     "props": [
+      {
+       "p": "crowd",
+       "x": 990,
+       "y": 900,
+       "args": [],
+       "at": 0.15,
+       "pop": false,
+       "front": true,
+       "s": 1.1,
+       "to": {
+        "dur": 0.01,
+        "y": 900
+       }
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0.15,
+       "k": 1
+      }
+     ],
+     "sounds": [
+      [
+       0.1,
+       "crowd"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "So escape what people type. A star becomes backslash two A. Or a stranger gets to rewrite your question.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "escape-filter",
+     "heading": "Escaping a filter",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "explain"
+      }
+     ],
+     "mark": [
+      {
+       "at": "star",
+       "text": "\"*\""
+      },
+      {
+       "at": "backslash",
+       "text": "(uid=\\2a)"
+      },
+      {
+       "at": "rewrite",
+       "text": "(uid=bob\\29\\28uid=\\2a)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "Now, put ME in front. I look Bob up, I check his password, and I give him an ordinary token. The apps never know this place is here.",
+   "chapter": "Keycloak in front of LDAP",
+   "do": [
+    {
+     "at": 0,
+     "kind": "slab",
+     "back": "hall",
+     "snippet": "federation-2-10",
+     "heading": "Keycloak in front of LDAP",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 310,
+       "pose": "portent"
+      }
+     ],
+     "mark": [
+      {
+       "at": "look",
+       "text": "\"usersDn\""
+      },
+      {
+       "at": "check",
+       "text": "\"bindDn\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "bob",
+   "text": "Bob Okafor. Auditors.",
+   "say": "[shy, stepping into the sunlight] Bob Okafor. Auditors.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 300,
+       "pose": "idle",
+       "s": 0.9
+      },
+      {
+       "who": "bob",
+       "x": 800,
+       "pose": "wave",
+       "from": "left",
+       "speed": 0.55
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "read",
+       "flip": true,
+       "held": [
+        "clip"
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 980,
+       "y": 560,
+       "z": 1.12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "Bob? BOB! We thought you were DEAD! In you go!",
+   "say": "[stunned] Bob? BOB! We thought you were DEAD! [weeping with joy] In you go!",
+   "hold": 1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 300,
+       "pose": "shock",
+       "s": 0.9
+      },
+      {
+       "who": "bob",
+       "x": 800,
+       "pose": "joy",
+       "cues": [
+        {
+         "at": "In",
+         "x": 1330,
+         "speed": 0.8
+        }
+       ]
+      },
+      {
+       "who": "noah",
+       "x": 1640,
+       "pose": "alarm",
+       "flip": true,
+       "cues": [
+        {
+         "at": "dead",
+         "pose": "cry"
+        },
+        {
+         "at": "In",
+         "pose": "wave"
+        }
+       ]
+      }
+     ],
+     "part": {
+      "at": "In",
+      "dur": 1,
+      "gap": 300
+     },
+     "cams": [
+      {
+       "at": 0,
+       "x": 1000,
+       "y": 560,
+       "z": 1.06
+      }
+     ],
+     "sounds": [
+      [
+       "In",
+       "doors"
+      ],
+      [
+       "In",
+       "cheer"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "Bob didn't EXIST this morning!",
+   "say": "[at the end of his rope] Bob didn't EXIST this MORNING!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 760,
+       "pose": "both"
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "He's on the list.",
+   "say": "[reasonably] He's on the list.",
+   "hold": 0.7,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 760,
+       "pose": "sad"
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "shrug",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "noah",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "Fine. FINE. Auditor. There. You've got the role.",
+   "say": "[worn down] Fine. FINE. Auditor. [stamps] There. You've got the role.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 620,
+       "pose": "plead",
+       "cues": [
+        {
+         "at": "Auditor",
+         "pose": "shock"
+        },
+        {
+         "at": "got",
+         "pose": "hero"
+        }
+       ]
+      },
+      {
+       "who": "mother",
+       "x": 1040,
+       "pose": "slow",
+       "flip": true,
+       "cues": [
+        {
+         "at": "Auditor",
+         "pose": "point"
+        }
+       ]
+      },
+      {
+       "who": "noah",
+       "x": 1480,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "chip",
+       "x": 700,
+       "y": 270,
+       "args": [
+        "AUDITOR",
+        70,
+        "#1f8f8c",
+        "#fff6e0"
+       ],
+       "at": "Auditor",
+       "drop": true,
+       "rot": -4,
+       "front": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 920,
+       "y": 540,
+       "z": 1.1
+      }
+     ],
+     "shakes": [
+      {
+       "at": "Auditor",
+       "k": 0.8
+      }
+     ],
+     "sounds": [
+      [
+       "Auditor",
+       "stamp"
+      ],
+      [
+       "got",
+       "choir"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "I've got the ROLE? I've got the ROLE! Noah! Let me IN!",
+   "say": "[disbelief turning to joy] I've got the role? I've got the ROLE! NOAH! Let me IN!",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 860,
+       "pose": "both",
+       "hop": 30
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "read",
+       "flip": true,
+       "held": [
+        "clip"
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1060,
+       "y": 540,
+       "z": 1.2
+      }
+     ],
+     "sounds": [
+      [
+       0.4,
+       "cheer"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "noah",
+   "text": "It's not in THIS token. It'll be in your next one.",
+   "say": "[apologetic] It's not in THIS token. It'll be in your NEXT one.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 860,
+       "pose": "hero",
+       "cues": [
+        {
+         "at": "next",
+         "pose": "sad"
+        }
+       ]
+      },
+      {
+       "who": "noah",
+       "x": 1330,
+       "pose": "no",
+       "flip": true,
+       "held": [
+        "clip"
+       ]
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "noah",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "When's my next token?",
+   "say": "[through his teeth] When's my next token?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 720,
+       "pose": "flat"
+      },
+      {
+       "who": "mother",
+       "x": 1180,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "Part Five.",
+   "say": "[serenely] Part Five.",
+   "hold": 1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 720,
+       "pose": "flat"
+      },
+      {
+       "who": "mother",
+       "x": 1180,
+       "pose": "flat",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "mother",
+       "z": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "Alice! NO!",
+   "say": "[screaming] Alice! NO!",
+   "hold": 1.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "alice",
+       "x": 1300,
+       "pose": "idle",
+       "flip": false,
+       "s": 0.66,
+       "y": 1040,
+       "look": -0.4,
+       "cues": [
+        {
+         "at": "end+0.1",
+         "pose": "wide"
+        },
+        {
+         "at": "end+0.9",
+         "pose": "small"
+        }
+       ]
+      },
+      {
+       "who": "otto",
+       "x": 520,
+       "pose": "fear",
+       "s": 0.85
+      },
+      {
+       "who": "noah",
+       "x": 1720,
+       "pose": "wave",
+       "flip": true
+      }
+     ],
+     "part": {
+      "at": -9
+     },
+     "shakes": [
+      {
+       "at": 0,
+       "k": 1,
+       "len": 1.2
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "doors"
+      ],
+      [
+       "end+0.2",
+       "gulp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "She's very thorough.",
+   "say": "[admiring] She's very thorough.",
+   "hold": 1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "vault",
+     "chars": [],
+     "hush": true,
+     "props": [
+      {
+       "p": "beam",
+       "x": 960,
+       "y": 880,
+       "args": [
+        300,
+        0.34
+       ]
+      },
+      {
+       "p": "plinth",
+       "x": 960,
+       "y": 884,
+       "args": []
+      },
+      {
+       "p": "glass",
+       "x": 960,
+       "y": 690,
+       "args": [
+        0.2
+       ],
+       "at": 0,
+       "pop": false
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 600,
+       "z": 1.9
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "polly",
+   "text": "Otto! Your password expires...",
+   "say": "[mysterious, urgent breathy whisper, slightly annoyed] Otto! Your password EXPIRES...",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "vision",
+     "chars": [
+      {
+       "who": "polly",
+       "x": 1080,
+       "pose": "reach",
+       "flip": true,
+       "s": 1.05,
+       "still": true
+      }
+     ],
+     "vision": true,
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "x": 1000,
+       "y": 520,
+       "z": 1.25
+      },
+      {
+       "at": 0,
+       "x": 1040,
+       "y": 480,
+       "z": 2,
+       "slow": 2.6
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "shimmer"
+      ],
+      [
+       "end",
+       "whoosh"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "otto",
+   "text": "My password expires. What does it MEAN?",
+   "say": "[haunted, poetic] My password... expires. What does it MEAN?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 640,
+       "pose": "vision",
+       "cues": [
+        {
+         "at": "What",
+         "pose": "both"
+        }
+       ]
+      },
+      {
+       "who": "mother",
+       "x": 1180,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "otto",
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "Nobody knows. It's very beautiful.",
+   "say": "[dabbing her eyes] Nobody knows. It's very beautiful.",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "otto",
+       "x": 640,
+       "pose": "up"
+      },
+      {
+       "who": "mother",
+       "x": 1180,
+       "pose": "mind",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "mother",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "mother",
+   "text": "In Part Five, one sign in. Every door. And a dog with three heads. The lessons are at dunderquest dot com, slash learn, slash auth.",
+   "say": "[ominous trailer voice] In Part Five... one sign in. Every door. And a dog with THREE HEADS. [helpfully] The lessons are at dunderquest dot com, slash learn, slash auth.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "outro",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "mother",
+       "x": 280,
+       "pose": "portent",
+       "s": 0.95
+      }
+     ],
+     "next": "Next: the end of the prophecy"
+    }
+   ]
+  },
+  {
+   "who": "bob",
+   "text": "Like and subscribe. Is there a buffet?",
+   "say": "[sweetly] Like and subscribe! ...Is there a buffet?",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "outro",
+     "back": "gate",
+     "chars": [
+      {
+       "who": "bob",
+       "x": 280,
+       "pose": "wave",
+       "s": 1,
+       "dusty": false
+      }
+     ],
+     "next": "Next: the end of the prophecy",
+     "sounds": [
+      [
+       "end+0.1",
+       "cheer"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -14,6 +14,11 @@ const SFX: Record<string, [string, number]> = {
   balloon: ["Rubber balloon squeaking and creaking as it is rubbed, comic", 0.9],
   deflate: ["Balloon let go, flies around the room deflating with a rude raspberry sound", 1.4],
   shimmer: ["Dreamy mystical vision, glassy shimmering swell with desert wind", 2.2],
+  beep: ["Small friendly robot says two short happy electronic beeps", 0.7],
+  phone: ["Old rotary telephone rings once, bright bell", 1.2],
+  barks: ["Three different dogs each bark once, one after the other, short and friendly", 1.2],
+  crowd: ["Two hundred people in a hall all stand up at once, chairs scraping, murmuring", 1.8],
+  pour: ["Tap turned on, water gushing loudly into a glass", 2.2],
   hiss: ["Short sizzling electric zap, comic", 0.5],
 };
 const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SFX);
