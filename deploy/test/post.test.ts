@@ -1,10 +1,8 @@
-// A post is the blog's page and the Dunder Club's newsletter at once
-// (src/post.ts), so these hold the two drawings to the same writing.
+// A blog post: read from its file and drawn as its page (src/post.ts).
 import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { newsletterMail, renderBody } from "../src/mail";
-import { KINDS, longDate, parseBlocks, postAsMail, postLinks, readPost, renderHtml, renderText, sortPosts } from "../src/post";
+import { KINDS, longDate, parseBlocks, postLinks, readPost, renderHtml, sortPosts } from "../src/post";
 
 const FILE = `---
 title: Prince of Versions: Git, with a dagger
@@ -89,29 +87,6 @@ describe("a post", () => {
     expect(html).toBe("<p>The pattern <code>^D.* Starr$</code> and <code>**kwargs</code>, then <em>really</em> <code>a*b*c</code>.</p>");
     expect(renderHtml("2 * 3 * 4 is 24, and snake_case_names stay.", { url: (h) => h })).toBe("<p>2 * 3 * 4 is 24, and snake_case_names stay.</p>");
   });
-
-  test("the newsletter is the same post, with its styles inline and its links whole", () => {
-    const post = readPost("2026-11-13-prince-of-versions.md", FILE);
-    const mail = postAsMail(post);
-    expect(mail.subject).toBe(post.title);
-    const { html, text } = renderBody(mail.body, "https://dev.dunderquest.com");
-    expect(html).toContain('<h1 style="');
-    expect(html).toContain(">Prince of Versions: Git, with a dagger</h1>");
-    expect(html).toContain('<img src="https://dev.dunderquest.com/static/img/prince/title.png" alt="The Prince raising the dagger"');
-    expect(html).toContain('<a href="https://dev.dunderquest.com/prince/play/" style="');
-    expect(html).toContain('<a href="https://dev.dunderquest.com/blog/prince-of-versions/"');
-    expect(html).toContain("<em>commit</em>");
-    // Every block the blog shows is in the email too.
-    const tags = (h: string) => [...h.matchAll(/<(h[1-3]|p|ul|ol|li|blockquote|pre|img|hr)\b/g)].map((m) => m[1]);
-    const onBlog = tags(renderHtml(post.body, { url: (h) => h }));
-    expect(tags(html).slice(1, 1 + onBlog.length)).toEqual(onBlog);
-    expect(text).toContain("Play it at /prince/play/ (https://dev.dunderquest.com/prince/play/), or read the docs (https://git-scm.com/doc).");
-    expect(text).toContain("- Fall on the spikes, then git reset --hard");
-    expect(text).toContain("[The Prince raising the dagger]");
-    expect(renderText("> one\n> two", (h) => h)).toBe("> one\n> two");
-    const sent = newsletterMail("https://dunderquest.com", "tok123tok123tok123", mail.subject, mail.body, "PO Box 1, Town", "m1");
-    expect(sent.html).toContain('href="https://dunderquest.com/prince/play/"');
-  });
 });
 
 describe("the blog's own posts (content/blog)", () => {
@@ -126,15 +101,12 @@ describe("the blog's own posts (content/blog)", () => {
     }
   });
 
-  test("none leaves raw Markdown or HTML on the page, and each makes an email", () => {
+  test("none leaves raw Markdown or HTML on the page", () => {
     for (const post of posts) {
       const html = renderHtml(post.body, { url: (h) => h });
       // Outside code, nothing that looks like markup the parser didn't take.
       const prose = html.replace(/<pre>[\s\S]*?<\/pre>/g, "").replace(/<code>[\s\S]*?<\/code>/g, "");
       expect(prose, post.slug).not.toMatch(/\*\*|\]\(|^#{1,6} |&lt;\/?[a-z]+&gt;|[–—]/m);
-      const mail = newsletterMail("https://dunderquest.com", "tok123tok123tok123", ...Object.values(postAsMail(post)) as [string, string], "PO Box 1, Town", "m1");
-      expect(mail.html, post.slug).not.toMatch(/(?:href|src)="\//);
-      expect(mail.text.length, post.slug).toBeGreaterThan(200);
     }
   });
 });

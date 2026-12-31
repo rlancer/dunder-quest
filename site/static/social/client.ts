@@ -68,8 +68,6 @@ export interface Board {
 export interface Config {
   google: string;
   turnstile?: string;
-  /** Whether the Dunder Club's form offers an email box beside Google. */
-  clubEmail?: boolean;
   games: string[];
 }
 
@@ -299,8 +297,8 @@ let gisReady: Promise<GoogleIdentity | null> | null = null;
 
 /**
  * Google's script, set up once for the page. Its callback is one per page, so
- * each button says, as it's clicked, where the credential should go: that way
- * /me/ can show the player's sign-in and the Dunder Club's side by side.
+ * each button says, as it's clicked, where the credential should go: a page can
+ * have more than one.
  * Resolves null when the server has no client ID.
  */
 function googleReady(): Promise<GoogleIdentity | null> {
@@ -327,7 +325,7 @@ function googleReady(): Promise<GoogleIdentity | null> {
  * from a sign-in through it to `handler`. Resolves false when Google sign-in
  * isn't set up.
  */
-export async function googleCredentialButton(
+async function googleCredentialButton(
   el: HTMLElement, handler: (credential: string) => void, { text = "continue_with" }: { text?: string } = {},
 ): Promise<boolean> {
   const google = await googleReady();

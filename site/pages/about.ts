@@ -2,7 +2,6 @@
 // code, and how the site fits together. Nothing about the person who makes it
 // (AGENTS.md).
 
-import { clubJoinHtml } from "../static/social/club_button.ts";
 import { TOPICS } from "../../content/topics.ts";
 import { allTopicLessons } from "../../content/lessons/lessons.ts";
 import { topicVideos } from "../../content/videos/videos.ts";
@@ -49,16 +48,6 @@ export function buildAbout(prefix: string): string {
     <a class="btn btn-ghost" href="${prefix}learn/">Pick a topic</a>
     <a class="btn btn-ghost" href="${prefix}teachers/">For teachers &amp; classrooms</a>
     <a class="btn btn-ghost" href="${CHANNEL}">YouTube channel</a>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="about-club-h">
-  <div class="club-end">
-    <div>
-      <h2 id="about-club-h">Hear when there’s something new</h2>
-      <p class="lede">Club members get the <a href="${prefix}blog/">blog</a> by email: a note when there's something new to watch or try, and now and then the story of how it got made. Nothing else, free, and one click to leave.</p>
-    </div>
-    <div class="club-end-join">${clubJoinHtml(`${prefix}club/`, "about")}</div>
   </div>
 </section>`;
   return page("About", body, prefix, {

@@ -1,5 +1,5 @@
 // The social layer's tables. The Worker creates them itself on the first
-// request an isolate serves (every statement is IF NOT EXISTS), so a new
+// request an isolate serves (every statement is safe to run again), so a new
 // database, the dev one or production, needs no migration step: `cf deploy`
 // provisions the database by name and this fills it in.
 
@@ -12,12 +12,8 @@ export interface Env {
   TURNSTILE_SITE_KEY?: string;
   /** Turnstile's secret key, a Worker secret (`cf workers secrets update TURNSTILE_SECRET`, see README.md). */
   TURNSTILE_SECRET?: string;
-  /** Per-IP limit on writes that cost something: new players, screenshots, feedback, joining the club. */
+  /** Per-IP limit on writes that cost something: new players, screenshots, feedback. */
   WRITE_LIMITER?: RateLimit;
-  /** Resend's API key, a Worker secret, for the one mail the Worker sends: the link that confirms an address typed into the club's form. Empty leaves the club Google-only. */
-  RESEND_API_KEY?: string;
-  /** Who that mail is from, if not mail.ts's CLUB_FROM. */
-  CLUB_FROM?: string;
 }
 
 const SCHEMA = [
@@ -98,41 +94,10 @@ const SCHEMA = [
     status TEXT NOT NULL DEFAULT 'new'
   )`,
   `CREATE INDEX IF NOT EXISTS feedback_recent ON feedback (created_at DESC)`,
-  // The Dunder Club: people who asked for news of new games (src/club.ts).
-  // Not tied to a player. Joining with Google gives an email Google has
-  // verified, so `status` is 'member' from the start; an address typed into
-  // the form is 'pending' until the link mailed to it is clicked, and is
-  // deleted if it isn't within a week (`asked_at` is when the link was sent).
-  // Only members get the newsletter. Leaving deletes the row. `token` is in every newsletter's unsubscribe
-  // link. The admin area (stats/) writes and sends the newsletter, keeping
-  // each one in club_mailings and who it reached in club_deliveries.
-  `CREATE TABLE IF NOT EXISTS club_members (
-    id TEXT PRIMARY KEY,
-    email TEXT NOT NULL UNIQUE,
-    token TEXT NOT NULL UNIQUE,
-    status TEXT NOT NULL DEFAULT 'pending',
-    source TEXT NOT NULL DEFAULT '',
-    created_at INTEGER NOT NULL,
-    confirmed_at INTEGER,
-    asked_at INTEGER NOT NULL
-  )`,
-  `CREATE TABLE IF NOT EXISTS club_mailings (
-    id TEXT PRIMARY KEY,
-    subject TEXT NOT NULL,
-    body TEXT NOT NULL,
-    status TEXT NOT NULL DEFAULT 'draft',
-    created_at INTEGER NOT NULL,
-    updated_at INTEGER NOT NULL,
-    sent_at INTEGER
-  )`,
-  `CREATE TABLE IF NOT EXISTS club_deliveries (
-    mailing_id TEXT NOT NULL,
-    member_id TEXT NOT NULL,
-    sent_at INTEGER NOT NULL,
-    message_id TEXT NOT NULL DEFAULT '',
-    PRIMARY KEY (mailing_id, member_id)
-  )`,
-  `CREATE INDEX IF NOT EXISTS club_deliveries_member ON club_deliveries (member_id)`,
+  // The Dunder Club, an email list, closed in December 2026: this deletes any
+  // address it kept, and who was sent what.
+  `DROP TABLE IF EXISTS club_deliveries`,
+  `DROP TABLE IF EXISTS club_members`,
 ];
 
 const ready = new WeakMap<D1Database, Promise<void>>();

@@ -240,8 +240,6 @@ p { margin: 0 0 1em; }
   color: var(--signal-ink);
   background: var(--signal);
 }
-.bar nav > .nav-club { color: var(--ink); }
-.bar nav > .nav-club::before { content: "★ "; color: var(--signal); }
 
 /* Topics Dropdown Menu */
 details.menu { border: 0; padding: 0; position: static; background: none; }
@@ -559,23 +557,12 @@ i.has-vid, .menu-vid { padding: 3px 10px; border-radius: 99px; background: var(-
 
 /* The castle and the gorge, edge to edge, at the end of the evening */
 .stage { margin-top: 64px; background: linear-gradient(var(--paper), #ff9fc6 34%, #a8508c); }
-.stage-foot { margin: 0 0 -72px; background: linear-gradient(var(--pink), #a8508c); }
+.stage-foot { margin: 0 0 -72px; background: linear-gradient(var(--cherry), #a8508c); }
 .checked { max-width: calc(var(--measure) + 320px); text-align: center; }
 .checked .lede { margin-inline: auto; margin-bottom: 0; }
+.checked .fine { margin: 14px 0 0; }
 
-.club-number { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px 48px; align-items: center; }
-:is(.club-end, .club-number) :is(.kicker, p a) { color: var(--ink); }
-.club-number .lede { color: var(--ink); }
-.club-number .fine { margin: 0; color: var(--ink); }
-.club-end {
-  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr); gap: 24px 48px; align-items: center;
-  padding: clamp(22px, 4vw, 40px); background: var(--pink); border-radius: 26px;
-}
-.club-end h2 { margin-bottom: 0.3em; }
-.club-end .lede { margin-bottom: 0; color: var(--ink); }
-main a.dq-club-join { border-radius: 18px; }
 main .dq-fb-note { background: var(--surface); }
-@media (max-width: 900px) { .club-end, .club-number { grid-template-columns: minmax(0, 1fr); } }
 
 /* /learn/: a picture for each topic, with a filter that needs no script */
 .topic-art { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--carbon); }
@@ -1260,7 +1247,6 @@ img.post-hero { width: 100%; height: auto; image-rendering: auto; }
 .post-body em { color: var(--ink-2); }
 .post-play { margin-top: 32px; }
 .post-after { max-width: 820px; padding-top: 40px; }
-.post-after .club-end { grid-template-columns: minmax(0, 1fr); }
 .post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
 .post-nav a {
   display: flex; flex-direction: column; gap: 6px; padding: 16px 18px;
@@ -1981,7 +1967,6 @@ tbody th { font-weight: 700; color: var(--ink); }
 /* Phones: stacked cards keep their text column wide (each card's desktop
    padding, nested inside the page gutter, left ~230px of text at 320px). */
 @media (max-width: 480px) {
-  .club-end { padding: 22px 18px; }
   .check-item { padding: 16px; }
   .lesson-table th, .lesson-table td { padding: 8px 10px; font-size: 0.86rem; }
   .lesson-table tbody th { white-space: normal; }

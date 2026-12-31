@@ -367,7 +367,7 @@ ${body}
 </main>
 <footer class="foot">
   <p><img src="${prefix}static/img/curb/sharon.png" alt="" width="12" height="24"> Curb Your Oxidation. One Westside, ten petty disputes, ten pieces of Rust.</p>
-  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="#season">The episodes</a> · ${otherGames("curb", prefix)} · <a href="${REPO}/tree/main/games/curb">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}club/?from=foot-curb">Dunder Club</a> · <a href="${prefix}feedback/?game=curb">Feedback</a></p>
+  <p><a href="play/">Play in your browser</a> · <a href="${prefix}leaderboards/">Leaderboards</a> · <a href="#season">The episodes</a> · ${otherGames("curb", prefix)} · <a href="${REPO}/tree/main/games/curb">Source on GitHub</a> · <a href="${prefix}blog/">Blog</a> · <a href="${prefix}feedback/?game=curb">Feedback</a></p>
 </footer>
 <script src="${prefix}static/pad.js"></script>
 <script src="${prefix}static/trailer.js"></script>

@@ -1,12 +1,10 @@
 // The JSON API under /api/. Everything a page or a game needs: making a
 // player, signing in with Google, cloud saves, leaderboards, certificates and
-// screenshots, feedback, and joining the Dunder Club (club.ts). See
-// deploy/README.md for the list.
+// screenshots, and feedback. See deploy/README.md for the list.
 
 import {
   FEEDBACK_KINDS, FEEDBACK_MAX, GAMES, ORDER, bestLine, merge, normalize, randomName, summarize,
 } from "../../site/static/social/games.ts";
-import { clubEmailOpen, handleClub } from "./club";
 import { authenticate, createPlayer, issueToken, revokeToken, verifyGoogle } from "./auth";
 import { type CertRow, type Env, type PlayerRow, type SaveRow, type ShotRow, now, randomId } from "./db";
 import { allowedName } from "./names";
@@ -370,8 +368,7 @@ export async function handleApi(request: Request, env: Env, url: URL): Promise<R
   if (path === "/api/config" && method === "GET") {
     // The Turnstile site key goes out only when the secret is there to check its tokens.
     const turnstile = env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET ? env.TURNSTILE_SITE_KEY : "";
-    // clubEmail: whether the Dunder Club's form may offer an email box beside Google (it needs Resend's key).
-    return json({ google: env.GOOGLE_CLIENT_ID ?? "", turnstile, clubEmail: clubEmailOpen(env), games: ORDER });
+    return json({ google: env.GOOGLE_CLIENT_ID ?? "", turnstile, games: ORDER });
   }
 
   if (path === "/api/players" && method === "POST") {
@@ -497,11 +494,6 @@ export async function handleApi(request: Request, env: Env, url: URL): Promise<R
 
   if (path === "/api/feedback" && method === "POST") {
     return postFeedback(request, env, me);
-  }
-
-  if (path.startsWith("/api/club")) {
-    const res = await handleClub(request, env, url, path, { json, body, limited, humanEnough });
-    if (res) return res;
   }
 
   if (path === "/api/shots" && method === "POST") {

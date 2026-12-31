@@ -38,7 +38,7 @@ import { SCREENS } from "./pages/screens.ts";
 import { buildAbout } from "./pages/about.ts";
 import { buildSearch, buildSearchIndex } from "./pages/search.ts";
 import { buildTeachers } from "./pages/teachers.ts";
-import { buildClub, buildClubConfirm, buildClubLeave, buildFeedback, buildLeaderboards, buildMe } from "./pages/social.ts";
+import { buildFeedback, buildLeaderboards, buildMe } from "./pages/social.ts";
 import { buildBlogFeed, buildBlogIndex, buildBlogPost, checkPostLinks, loadPosts } from "./pages/blog.ts";
 import { buildPrivacy, buildTerms } from "./pages/legal.ts";
 import { allTopicLessons } from "../content/lessons/lessons.ts";
@@ -241,9 +241,6 @@ async function main(): Promise<void> {
   const searchEntries = buildSearchIndex(posts);
   write(join(statics, "search-index.json"), JSON.stringify(searchEntries));
   write(join(out, "search", "index.html"), buildSearch(searchEntries.length, "../"));
-  write(join(out, "club", "index.html"), buildClub("../"));
-  write(join(out, "club", "confirm", "index.html"), buildClubConfirm("../../"));
-  write(join(out, "club", "leave", "index.html"), buildClubLeave("../../"));
   write(join(out, "blog", "index.html"), buildBlogIndex(posts, "../"));
   for (const post of posts) write(join(out, "blog", post.slug, "index.html"), buildBlogPost(post, posts, "../../"));
   write(join(out, "blog", "feed.xml"), buildBlogFeed(posts));
@@ -272,18 +269,19 @@ async function main(): Promise<void> {
     "about/",
     "teachers/",
     "search/",
-    "club/",
     "feedback/",
     "privacy/",
     "terms/",
   ];
   const xmlEsc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   write(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="utf-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPaths.map((p) => `  <url><loc>${xmlEsc(`${SITE_URL}${p}`)}</loc></url>`).join("\n")}\n</urlset>\n`);
-  write(join(out, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /club/confirm/\nDisallow: /club/leave/\nDisallow: /brand/\n\nSitemap: ${SITE_URL}sitemap.xml\n`);
+  write(join(out, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /brand/\n\nSitemap: ${SITE_URL}sitemap.xml\n`);
   write(join(out, "_redirects"), Object.entries(OLD_SLUGS).map(([old, slug]) =>
     `/lessons/${old}/ /lessons/${slug}/ 301\n/lessons/${old} /lessons/${slug}/ 301\n`).join("")
     // A post that was taken down: its address was in the feed.
-    + "/blog/why-a-learning-game/ /blog/ 301\n/blog/why-a-learning-game /blog/ 301\n");
+    + "/blog/why-a-learning-game/ /blog/ 301\n/blog/why-a-learning-game /blog/ 301\n"
+    // The Dunder Club, an email list, closed in December 2026.
+    + "/club /blog/ 301\n/club/* /blog/ 301\n");
   console.log(`site built into ${out}`);
 }
 

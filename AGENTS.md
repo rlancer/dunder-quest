@@ -56,7 +56,7 @@ Each file is a list of decisions made with Rob, with when and why. Read the one 
 - [Parodies people can follow](docs/decisions/parodies.md): name what's being spoofed, lean on the familiar setups and looks; still no voices imitating actors, copied lines or original music.
 - [The site's design](docs/decisions/site-design.md): videos first and no links to the games; the speed-dating night (its colours, type, jokes and what to avoid), the home page, cameos, arcade things, each game page's playthings.
 - [The social layer](docs/decisions/social-layer.md): no sign-up, ever; the three places with fixed names; feedback to a private inbox.
-- [The Dunder Club and the blog](docs/decisions/club-and-blog.md): the email list, its newsletter is the blog, everything on the blog is true, no blooper reels.
+- [The blog](docs/decisions/blog.md): everything on it is true, no blooper reels; the Dunder Club, its email list, closed in December 2026.
 - [Quizzes](docs/decisions/quizzes.md): one per topic at /quiz/, every answer run in the real tool.
 - [Playgrounds](docs/decisions/playgrounds.md): a place to try code on a topic's page, only where the real engine runs (the browser, Python and SQLite in WebAssembly, the Rust Playground).
 - [YouTube Shorts](docs/decisions/shorts.md): quick lessons that market the games, public by default; the steps are in [content/shorts/README.md](content/shorts/README.md).
