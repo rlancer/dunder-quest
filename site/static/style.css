@@ -109,6 +109,7 @@
 [data-topic="auth"]       { --t-accent: #435f00; }
 [data-topic="hosting"]    { --t-accent: #454aa6; }
 [data-topic="databases"]  { --t-accent: #0a6054; }
+[data-topic="blood"]      { --t-accent: #a3122a; }
 
 /* Inside a dark well, or on the cherry, the same names mean their light versions */
 :is(.code pre, .post-body pre, .try-repl, .try-static, .try-code, .try-field, .try-marked, .try-table, .lesson-table-wrap, .pydoc, .arcade-toast, .post-slate, .pin-label, .band-cherry, body:not(.fm) .foot, .topic-resume, .hero) {

@@ -11,7 +11,8 @@
 //                                          check (content/quiz/verify.ts) runs
 //                                        lessons=true  whether the written
 //                                          lessons' check against real servers
-//                                          (content/lessons/verify.ts) runs
+//                                          (content/lessons/verify.ts) runs, with
+//                                          the Blood Shorts' against its compiler
 //   bun scripts/ci_checks.ts --wait    waits for this run's "check (<game>)"
 //                                      jobs (and "check (quiz)" and "check
 //                                      (lessons)"), and fails if one of them did
@@ -39,8 +40,8 @@ const SHARED = [".github/", "scripts/"];
 const DESKTOP = "games/dunder-quest/";
 /** The quizzes at /quiz/, and what their check leans on (each game's game.json names its topic, the quiz's address). */
 const QUIZ = ["content/quiz/", "content/topics.", "site/static/social/games.ts"];
-/** The written lessons, and the topics and levels they're checked against. */
-const LESSONS = ["content/lessons/", "content/topics.", "content/shorts/levels.ts"];
+/** The written lessons, the topics and levels they're checked against, and the Blood Shorts, whose compiler is pinned. */
+const LESSONS = ["content/lessons/", "content/shorts/blood/", "content/videos/blood/", "content/topics.", "content/shorts/levels.ts"];
 const GAME_SETTINGS = /^games\/[^/]+\/game\.json$/;
 /** Files in a game's folder that its check never reads: its settings for the site, and its notes for agents. */
 const NOT_CHECKED = /^games\/[^/]+\/(game\.json|AGENTS\.md|CLAUDE\.md)$/;

@@ -27,6 +27,7 @@ export const SCREENS = {
   auth: "site/static/img/screens/auth.jpg",
   ai: "content/videos/ai/ai-first-tool-call/art/van.png",
   mcp: "site/static/img/screens/mcp.jpg",
+  blood: "content/videos/blood/art/graveyard.jpg",
 } satisfies Record<TopicKey, string>;
 
 for (const key of Object.keys(TOPICS) as TopicKey[]) {

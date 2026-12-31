@@ -1,0 +1,441 @@
+{
+  "title": "What is the Blood programming language?",
+  "series": "Buffer the Vampire Slayer",
+  "level": "beginner",
+  "url": "dunderquest.com",
+  "blood": "0.0.28",
+  "youtube": {
+    "title": "What is the Blood programming language? #coding #programming",
+    "description": "Blood is a new open-source programming language that compiles to native code and WebAssembly. It checks ownership when it compiles, with no garbage collector, so code that reads memory after giving it away is refused. The function bury takes ownership of the string and frees it.\n\nRefused: use_after_move\nlet vlad = \"Vlad, Count of Castle Heap\".clone()\nbury(move vlad)\nstd.sys.Stdio.write_out(vlad)?\n\nCompiles: print him first, then bury him\nlet vlad = \"Vlad, Count of Castle Heap\".clone()\nstd.sys.Stdio.write_out(vlad)?\nbury(move vlad)\n\nBlood is early pre-alpha: checked with Blood 0.0.28, and it will change.\nhttps://github.com/anomalyco/blood\n\nLike and subscribe for more one-minute coding lessons. Learn free at https://dunderquest.com/\n\nBuffer the Vampire Slayer is a parody of Buffy the Vampire Slayer. It isn't affiliated with or endorsed by that show's makers, or by the Blood project.",
+    "tags": [
+      "blood programming language",
+      "what is blood programming language",
+      "blood lang",
+      "new programming language",
+      "use after free",
+      "memory safety",
+      "ownership",
+      "systems programming",
+      "anomaly opencode",
+      "Buffer the Vampire Slayer",
+      "Dunder Quest"
+    ],
+    "playlists": [
+      "Shorts",
+      "Buffer the Vampire Slayer"
+    ],
+    "video": "",
+    "published": ""
+  },
+  "lesson": [
+    {
+      "label": "Refused: use_after_move",
+      "code": [
+        "let vlad = \"Vlad, Count of Castle Heap\".clone()",
+        "bury(move vlad)",
+        "std.sys.Stdio.write_out(vlad)?"
+      ]
+    },
+    {
+      "label": "Compiles: print him first, then bury him",
+      "code": [
+        "let vlad = \"Vlad, Count of Castle Heap\".clone()",
+        "std.sys.Stdio.write_out(vlad)?",
+        "bury(move vlad)"
+      ]
+    }
+  ],
+  "fps": 30,
+  "tempo": 1.12,
+  "background": "content/videos/blood/art/graveyard.jpg",
+  "music": {
+    "file": "content/videos/blood/music/slayer.ogg",
+    "gain_db": -15,
+    "duck": true
+  },
+  "sfx": "content/videos/hosting/sfx",
+  "sfxFiles": {
+    "creak": "content/videos/blood/sfx/creak.ogg",
+    "bats": "content/videos/blood/sfx/bats.ogg",
+    "poof": "content/videos/blood/sfx/poof.ogg",
+    "stab": "content/videos/blood/sfx/stab.ogg",
+    "pencil": "content/videos/blood/sfx/pencil.ogg",
+    "rubber": "content/videos/blood/sfx/rubber.ogg",
+    "bell": "content/videos/blood/sfx/bell.ogg",
+    "stamp": "content/videos/blood/sfx/rubber.ogg"
+  },
+  "sfxGain": {
+    "stab": -12,
+    "creak": -10,
+    "bats": -12,
+    "poof": -9,
+    "pencil": -13,
+    "rubber": -7,
+    "bell": -12,
+    "whoosh": -15,
+    "slam": -11,
+    "cheer": -15,
+    "sad": -15,
+    "blip": -14,
+    "type": -14,
+    "sting": -12,
+    "alarm": -18,
+    "scratch": -12,
+    "stamp": -7
+  },
+  "cast": {
+    "buffer": {
+      "name": "Buffer",
+      "voice": "o9B86nZP8mMLaT5FBEzP"
+    },
+    "files": {
+      "name": "Ms. Files",
+      "voice": "OOk3INdXVLRmSaQoAX9D"
+    },
+    "count": {
+      "name": "Count Dangle",
+      "voice": "Tj9l48J9AJbry5yCP5eW"
+    }
+  },
+  "programs": {
+    "walk": {
+      "lang": "blood",
+      "before": [
+        "fn bury(move who: str) {}",
+        "",
+        "pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {"
+      ],
+      "lines": [
+        "let vlad = \"Vlad, Count of Castle Heap\".clone()",
+        "bury(move vlad)",
+        "std.sys.Stdio.write_out(vlad)?"
+      ],
+      "after": [
+        "}"
+      ],
+      "refused": {
+        "code": "use_after_move",
+        "message": "use of moved value `vlad`"
+      },
+      "hot": [
+        2
+      ]
+    },
+    "rest": {
+      "lang": "blood",
+      "before": [
+        "fn bury(move who: str) {}",
+        "",
+        "pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {"
+      ],
+      "lines": [
+        "let vlad = \"Vlad, Count of Castle Heap\".clone()",
+        "std.sys.Stdio.write_out(vlad)?",
+        "bury(move vlad)"
+      ],
+      "after": [
+        "}"
+      ],
+      "prints": "Vlad, Count of Castle Heap",
+      "hot": [
+        1
+      ]
+    }
+  },
+  "beats": [
+    {
+      "who": "count",
+      "text": "They freed me. And still, I walk!",
+      "say": "[theatrical, quickly] They freed me. [gleeful] And still, I walk!",
+      "title": "WHAT IS <em>BLOOD?</em>",
+      "set": "graveyard",
+      "actors": [
+        [
+          "count_loom",
+          500,
+          980
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "cue",
+          "sfx": "creak"
+        }
+      ]
+    },
+    {
+      "who": "buffer",
+      "text": "Ugh. A use after free. Memory that's been freed, and code that still reads it.",
+      "say": "[groans] Ugh. A use after free. [explaining] Memory that's been freed, and code that still reads it.",
+      "title": "USE AFTER <em>FREE</em>",
+      "set": "graveyard",
+      "actors": [
+        [
+          "buffer_point",
+          640,
+          900,
+          true
+        ],
+        [
+          "count_loom",
+          240,
+          760
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "cue",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "who": "files",
+      "text": "So meet Blood, a brand new language. No garbage collector. It checks who owns what before anything runs.",
+      "say": "[delighted] So meet Blood, a brand new language. No garbage collector. [knowingly] It checks who owns what before anything runs.",
+      "title": "MEET <em>BLOOD</em>",
+      "set": "library",
+      "actors": [
+        [
+          "files_explain",
+          520,
+          960
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "cue",
+          "sfx": "blip"
+        }
+      ]
+    },
+    {
+      "who": "buffer",
+      "text": "Here's Vlad. Bury takes him, for good.",
+      "say": "[brisk] Here's Vlad. Bury takes him, for good.",
+      "title": "BURY <em>VLAD</em>",
+      "set": "graveyard",
+      "actors": [
+        [
+          "buffer_smug",
+          300,
+          900
+        ],
+        [
+          "count_sulk",
+          760,
+          860
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "code",
+          "show": [
+            "walk"
+          ],
+          "sfx": "type",
+          "lines": 2
+        }
+      ]
+    },
+    {
+      "who": "count",
+      "text": "Now print me!",
+      "say": "[gleeful] Now print me!",
+      "title": "PRINT <em>ME!</em>",
+      "set": "graveyard",
+      "actors": [
+        [
+          "count_loom",
+          500,
+          900
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "code",
+          "show": [
+            "walk"
+          ],
+          "sfx": "type"
+        }
+      ],
+      "hold": 0.25
+    },
+    {
+      "who": "buffer",
+      "text": "Nope. Blood won't even compile it. You moved him, so he's gone.",
+      "say": "[flat] Nope. [pause] [clearly] Blood won't even compile it. You moved him, so he's gone.",
+      "title": "IT WON'T <em>COMPILE</em>",
+      "set": "graveyard",
+      "actors": [
+        [
+          "buffer_point",
+          640,
+          900,
+          true
+        ],
+        [
+          "count_sulk",
+          230,
+          800
+        ]
+      ],
+      "do": [
+        {
+          "at": 0.35,
+          "stamp": "REFUSED",
+          "ok": false,
+          "check": "compiles",
+          "sfx": "stab"
+        }
+      ]
+    },
+    {
+      "who": "buffer",
+      "text": "Print him first. Then bury him.",
+      "say": "[brisk] Print him first. Then bury him.",
+      "title": "PRINT, <em>THEN</em> BURY",
+      "set": "graveyard",
+      "actors": [
+        [
+          "buffer_smug",
+          330,
+          900
+        ],
+        [
+          "count_plead",
+          760,
+          860
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "code",
+          "show": [
+            "rest"
+          ],
+          "sfx": "type"
+        },
+        {
+          "at": "end-0.3",
+          "stamp": "COMPILES",
+          "ok": true,
+          "check": "compiles",
+          "sfx": "cheer"
+        }
+      ],
+      "hold": 0.6
+    },
+    {
+      "who": "files",
+      "text": "Buffer, the prophecy has small print.",
+      "say": "[worried] Buffer, the prophecy has small print.",
+      "title": "THE <em>SMALL PRINT</em>",
+      "set": "library",
+      "actors": [
+        [
+          "files_worried",
+          520,
+          960
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "cue",
+          "sfx": "sad"
+        }
+      ]
+    },
+    {
+      "who": "files",
+      "text": "Blood is early pre-alpha. Updates will break your code, and the checker still misses some monsters.",
+      "say": "[reading aloud, wincing] Blood is early pre-alpha. Updates will break your code, and the checker still misses some monsters.",
+      "title": "EARLY <em>PRE-ALPHA</em>",
+      "set": "library",
+      "actors": [
+        [
+          "files_worried",
+          300,
+          900
+        ],
+        [
+          "buffer_shrug",
+          770,
+          860
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "cue",
+          "sfx": "blip"
+        }
+      ]
+    },
+    {
+      "who": "count",
+      "text": "So some of us still get in?",
+      "say": "[hopeful, sweetly] So some of us still get in?",
+      "title": "<em>SOME</em> OF US?",
+      "set": "library",
+      "actors": [
+        [
+          "count_plead",
+          500,
+          960
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "cue",
+          "sfx": "bats"
+        }
+      ]
+    },
+    {
+      "who": "buffer",
+      "text": "That's why I've got a job.",
+      "say": "[dry] That's why I've got a job.",
+      "title": "THE <em>SLAYER</em>",
+      "set": "graveyard",
+      "actors": [
+        [
+          "buffer_smug",
+          510,
+          960
+        ]
+      ],
+      "do": [
+        {
+          "at": 0,
+          "kind": "cue",
+          "sfx": "slam"
+        }
+      ],
+      "hold": 0.3
+    },
+    {
+      "who": "buffer",
+      "text": "Like and subscribe for more one-minute coding lessons. Learn free at dunderquest.com.",
+      "say": "[upbeat] Like and subscribe for more one-minute coding lessons. Learn free at dunder quest dot com.",
+      "set": "graveyard",
+      "actors": [],
+      "do": [
+        {
+          "at": 0,
+          "end": true,
+          "sfx": "sting"
+        }
+      ]
+    }
+  ]
+}
