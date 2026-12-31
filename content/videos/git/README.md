@@ -2,7 +2,7 @@
 
 The Git videos, as awards night at a palace: a paper theatre with the cast of [Prince of Versions](../../../games/prince/AGENTS.md). Made in December 2026 after the languages tier list turned out to be the channel's most-watched video. The ask was that everything be funny and very engaging, like the [Python remake](../python/README.md), so it's built the same way: paper puppets, a gag in every shot, and nothing that isn't true.
 
-**Status:** `git-disaster-tier-list` (5:36) and its Short, [`prince-worst-git-command`](../../shorts/git/prince-worst-git-command/) (50 s), are made and not uploaded. They go up when Rob has watched them; then add `git` to `COURSE_TOPICS` in `site/static/social/bar.ts`.
+**Status:** `git-disaster-tier-list` (5:38) and its Short, [`prince-worst-git-command`](../../shorts/git/prince-worst-git-command/) (49 s), are made and not uploaded. They go up when Rob has watched them; then add `git` to `COURSE_TOPICS` in `site/static/social/bar.ts`.
 
 **The premise.** Grand Vizier Rebasir hosts the Golden Ruins, for the Git command that's ruined the most days. He's also a nominee, and has already put up a shelf. Princess Shirin judges on one rule: **can you get it back?** The Prince has brought a week of work.
 
@@ -45,7 +45,9 @@ The first three keep their voices from the Shorts (`scripts/check_games.ts` allo
 
 ## How it's made
 
-The pictures are SVG, worked out from the time alone and stepped at 12 a second. Nothing is painted or generated except the voices and the sound effects. The music is the game's.
+The pictures are SVG, worked out from the time alone and stepped at 12 a second. Nothing is painted or generated except the voices, the sound effects and the music.
+
+**The music is upbeat, always.** The first cut used the game's title tune, which is 82 BPM and mournful, and it sat on every joke. Now a swinging big band plays the show in, and a brass band takes over when Effie Dix arrives (`tools/music.ts`). `music:` on a shot starts a tune with it, and `hush: true` stops the music dead for it, which is what lands a punchline over a cheerful tune (`content/videos/bed.ts`): "D.", "It just says... Dot.", "Did you COMMIT the roof?". Use it a handful of times, no more.
 
 | File | What it holds |
 | --- | --- |
@@ -56,6 +58,7 @@ The pictures are SVG, worked out from the time alone and stepped at 12 a second.
 | `puppets.js`, `props.js` | The cast and their things, jointed like paper puppets |
 | `stage.js`, `stage.css` | Poses, cameras, the terminal, the tier board, the front of the house, thumbnails |
 | `backs.js`, `art/` | The backdrops: `bun content/videos/git/tools/backs.ts` paints them again |
+| `music/`, `tools/music.ts` | The two tunes (Lyria), and their briefs |
 | `sfx/`, `tools/sound.ts` | The sound effects (ElevenLabs); the rest are borrowed from Sir Render |
 
 To change a line, from the root:
@@ -63,11 +66,12 @@ To change a line, from the root:
 ```bash
 bun content/videos/git/tools/ruins.ts
 python3 content/videos/voice.py git-disaster-tier-list --prune
+python3 content/videos/listen.py git-disaster-tier-list
 bun content/videos/render.ts git-disaster-tier-list --at 1
 bun content/videos/git/tools/ruins.ts
 bun content/videos/render.ts git-disaster-tier-list
 ```
 
-The third measures the chapters and the fourth writes them down. Times in a script can be words: `{ at: "chop" }` is when "chop" is said.
+The third hears whether each line came out as written (the voices repeat themselves, and Effie's surname came out as something rude, so she says "Effie! F, D, X!"). The fourth measures the chapters and the fifth writes them down. To change only the music, end with `--audio-only`. Times in a script can be words: `{ at: "chop" }` is when "chop" is said.
 
 The fonts are Limelight and JetBrains Mono, under the Open Font License (`fonts/`).

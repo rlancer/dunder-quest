@@ -51,6 +51,7 @@ import { cpus, tmpdir } from "node:os";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
+import { bed, duck } from "../videos/bed.ts";
 import { buildSrt } from "./srt.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -315,14 +316,20 @@ const sfxFile = (name: string) => {
   const wav = join(sfxDir, `${name}.wav`);
   return existsSync(wav) ? wav : join(sfxDir, `${name}.ogg`);
 };
-const inputs: string[] = ["-stream_loop", "-1", "-i", resolve(REPO, short.music.file)];
-const parts: string[] = [`[1]atrim=0:${T},asetpts=N/SR/TB,volume=${short.music.gain_db}dB,afade=t=out:st=${T - 1.2}:d=1.2,aformat=sample_rates=48000:channel_layouts=stereo[m]`];
-const mix = ["[m]"];
-[...voices.map((v) => ({ f: v.path, at: v.at, gain: 0 })), ...sfx.map((s) => ({ f: sfxFile(s.name), at: s.at, gain: short.sfxGain?.[s.name] ?? -8 }))].forEach((c, i) => {
+// A shot can start a tune or stop it dead, and the music can duck under the voices: see content/videos/bed.ts.
+const clips = [...voices.map((v) => ({ f: v.path, at: v.at, gain: 0 })), ...sfx.map((s) => ({ f: sfxFile(s.name), at: s.at, gain: short.sfxGain?.[s.name] ?? -8 }))];
+const tune = bed(REPO, short.music, actions.filter((a) => a.kind === "scene"), T, 2 + clips.length, 0, 1.2);
+const inputs: string[] = [...tune.first], parts: string[] = [...tune.parts], tags = clips.map((_, i) => `[a${i}]`);
+clips.forEach((c, i) => {
   inputs.push("-i", c.f);
   parts.push(`[${i + 2}]aformat=sample_rates=48000:channel_layouts=stereo,volume=${c.gain}dB,adelay=${Math.round(c.at * 1000)}:all=1[a${i}]`);
-  mix.push(`[a${i}]`);
 });
+inputs.push(...tune.more);
+let mix = ["[m]", ...tags];
+if (short.music.duck) {
+  parts.push(`${tags.slice(0, voices.length).join("")}amix=inputs=${voices.length}:normalize=0:duration=longest,apad=whole_dur=${T},asplit=2[vbus][vkey]`, duck(short.music.duck));
+  mix = ["[mduck]", "[vbus]", ...tags.slice(voices.length)];
+}
 parts.push(`${mix.join("")}amix=inputs=${mix.length}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[out]`);
 const final = join(OUT, `${id}.mp4`);
 run("ffmpeg", ["-y", "-loglevel", "error", "-i", silent, ...inputs, "-filter_complex", parts.join(";"), "-map", "0:v", "-map", "[out]",

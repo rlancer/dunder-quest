@@ -60,7 +60,7 @@ export function write(slug: string, m: { title: string; ytTitle: string; summary
     thumbnail: `videos/${slug}.png`, thumbnailAlt: m.thumbAlt, thumb: m.thumb,
     url: "dunderquest.com/learn/git", fps: 24, tempo: 1.17, lipsync: true, deepTimes: true,
     art: Object.fromEntries(backs.map((k) => [k, `${REL}/art/${k}.jpg`])),
-    music: { file: m.music, gain_db: m.musicDb ?? -13, duck: true },
+    music: { file: m.music, gain_db: m.musicDb ?? -9, duck: { ratio: 5 } },
     sfxFiles: Object.fromEntries(sounds.map((k) => [k, `${existsSync(join(HERE, `sfx/${k}.ogg`)) ? REL : "content/videos/python"}/sfx/${k}.ogg`])), sfxGain: Object.fromEntries(sounds.map((k) => [k, SFX[k]])),
     cast: Object.fromEntries(Object.entries(CAST).filter(([k]) => beats.some((b) => b.who === k))),
     chapters,

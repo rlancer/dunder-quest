@@ -3,8 +3,8 @@
  "title": "Git Commands Ranked by How Badly They Can Ruin Your Day",
  "summary": "Seven dangerous Git commands go up for an award, on one rule: can you get it back? How to undo branch -D, stash drop, reset --hard, rebase and a force push, and why the sweet old lady who runs git add . is the worst of them.",
  "level": "beginner",
- "duration": "5 min 36 sec",
- "durationIso": "PT5M36S",
+ "duration": "5 min 38 sec",
+ "durationIso": "PT5M38S",
  "thumbnail": "videos/git-disaster-tier-list.png",
  "thumbnailAlt": "A paper-cut Grand Vizier clutches his face in horror beside a tiny smiling old lady with an enormous handbag and a red S tier badge. The words: worst Git command? It's her.",
  "thumb": {
@@ -92,9 +92,11 @@
   "stage": "content/videos/git/art/stage.jpg"
  },
  "music": {
-  "file": "games/prince/assets/audio/music_title.ogg",
-  "gain_db": -13,
-  "duck": true
+  "file": "content/videos/git/music/gala.ogg",
+  "gain_db": -9,
+  "duck": {
+   "ratio": 5
+  }
  },
  "sfxFiles": {
   "applause": "content/videos/git/sfx/applause.ogg",
@@ -202,21 +204,21 @@
    "title": "git clean -fdx"
   },
   {
-   "at": "3:24",
+   "at": "3:25",
    "title": "git rebase"
   },
   {
-   "at": "4:02",
+   "at": "4:03",
    "title": "The winner"
   },
   {
-   "at": "4:57",
+   "at": "4:59",
    "title": "What to do about it"
   }
  ],
  "youtube": {
   "title": "Git Commands Ranked by How Badly They Can Ruin Your Day (Tier List)",
-  "description": "Seven dangerous Git commands go up for an award, on one rule: can you get it back? How to undo branch -D, stash drop, reset --hard, rebase and a force push, and why the sweet old lady who runs git add . is the worst of them.\n\nThe Golden Ruins: awards night at the palace, hosted by Grand Vizier Rebasir, who is also a nominee and has already put up a shelf. Every disaster was run in real Git, and what's on the terminal is what Git printed. A parody of awards shows, with the cast of Prince of Versions.\n\nHow to get it back:\n• git branch -D: git branch <name> <the number it printed>\n• git stash drop: git stash apply <the number it printed> (lost it? git fsck --no-reflogs | grep dangling)\n• git reset --hard: git reflog, then git reset --hard HEAD@{1}. Edits you never committed are gone.\n• git rebase: git reset --hard ORIG_HEAD\n• git push --force: use --force-with-lease instead, and push again from a copy that still has the work\n• git clean -fdx: you can't. Run git clean -ndx first\n• a key you've pushed: cancel it and make a new one FIRST. Deleting the file doesn't take it out of the history\n\nChapters\n0:00 Welcome to the Golden Ruins\n0:31 git branch -D\n1:06 git stash drop\n1:37 git reset --hard\n2:09 git push --force\n2:46 git clean -fdx\n3:24 git rebase\n4:02 The winner\n4:57 What to do about it\n\nMore Git, free: one-minute videos and a quiz at https://dunderquest.com/learn/git/\n\nLike and subscribe for more Dunder Quest coding lessons! #Git #Programming #TierList",
+  "description": "Seven dangerous Git commands go up for an award, on one rule: can you get it back? How to undo branch -D, stash drop, reset --hard, rebase and a force push, and why the sweet old lady who runs git add . is the worst of them.\n\nThe Golden Ruins: awards night at the palace, hosted by Grand Vizier Rebasir, who is also a nominee and has already put up a shelf. Every disaster was run in real Git, and what's on the terminal is what Git printed. A parody of awards shows, with the cast of Prince of Versions.\n\nHow to get it back:\n• git branch -D: git branch <name> <the number it printed>\n• git stash drop: git stash apply <the number it printed> (lost it? git fsck --no-reflogs | grep dangling)\n• git reset --hard: git reflog, then git reset --hard HEAD@{1}. Edits you never committed are gone.\n• git rebase: git reset --hard ORIG_HEAD\n• git push --force: use --force-with-lease instead, and push again from a copy that still has the work\n• git clean -fdx: you can't. Run git clean -ndx first\n• a key you've pushed: cancel it and make a new one FIRST. Deleting the file doesn't take it out of the history\n\nChapters\n0:00 Welcome to the Golden Ruins\n0:31 git branch -D\n1:06 git stash drop\n1:37 git reset --hard\n2:09 git push --force\n2:46 git clean -fdx\n3:25 git rebase\n4:03 The winner\n4:59 What to do about it\n\nMore Git, free: one-minute videos and a quiz at https://dunderquest.com/learn/git/\n\nLike and subscribe for more Dunder Quest coding lessons! #Git #Programming #TierList",
   "tags": [
    "git",
    "git tier list",
@@ -636,6 +638,7 @@
       }
      ],
      "clap": true,
+     "music": "content/videos/git/music/gala.ogg",
      "slam": {
       "at": "prize",
       "top": "tonight, live from the palace",
@@ -1177,8 +1180,8 @@
   },
   {
    "who": "vizier",
-   "text": "A RECEIPT?",
-   "say": "[shrieking, betrayed] A RECEIPT?",
+   "text": "A receipt? A RECEIPT?",
+   "say": "[shrieking, betrayed] A receipt? A RECEIPT?",
    "hold": 0.3,
    "do": [
     {
@@ -2396,6 +2399,7 @@
        ]
       }
      ],
+     "hush": true,
      "cams": [
       {
        "at": 0,
@@ -2448,6 +2452,7 @@
        ]
       }
      ],
+     "hush": true,
      "cams": [
       {
        "at": 0,
@@ -3030,6 +3035,7 @@
       }
      ],
      "clap": true,
+     "music": "content/videos/git/music/brass.ogg",
      "sounds": [
       [
        "Git",
@@ -3041,8 +3047,8 @@
   },
   {
    "who": "cleaner",
-   "text": "Effie Dix! Ooh, look at the STATE of this place!",
-   "say": "[bright cockney] Effie Dix! [gasping] Ooh, look at the STATE of this place!",
+   "text": "Effie! F, D, X! Ooh, look at the STATE of this place!",
+   "say": "[bright cockney, introducing herself] EFFIE! [proudly] F, D, X! [gasping] Ooh, look at the STATE of this place!",
    "do": [
     {
      "at": 0,
@@ -4014,6 +4020,7 @@
       }
      ],
      "mute": false,
+     "hush": true,
      "sounds": [
       [
        0.1,
@@ -4253,6 +4260,7 @@
        ]
       }
      ],
+     "hush": true,
      "props": [
       {
        "p": "envelope",
@@ -4357,7 +4365,7 @@
   {
    "who": "dot",
    "text": "I just pick things up, dear. Git add, dot.",
-   "say": "[warmly] I just pick things up, dear. Git add, dot.",
+   "say": "[warmly] I just pick things up, dear. [slowly and very clearly] Git. Add. DOT.",
    "hold": 0.4,
    "do": [
     {
@@ -4636,6 +4644,7 @@
        "look": 0
       }
      ],
+     "hush": true,
      "cams": [
       {
        "at": 0,
@@ -4709,6 +4718,7 @@
       }
      ],
      "clear": true,
+     "hush": true,
      "mark": [
       {
        "at": "end+0.6",
@@ -4767,6 +4777,7 @@
       }
      ],
      "dim": 0.35,
+     "hush": true,
      "cams": [
       {
        "at": 0,
@@ -5095,6 +5106,7 @@
        }
       }
      ],
+     "hush": true,
      "cams": [
       {
        "at": 0,

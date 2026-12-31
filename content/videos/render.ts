@@ -17,6 +17,7 @@ import { cpus, tmpdir } from "node:os";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "../shorts/node_modules/playwright/index.mjs";
+import { bed, duck } from "./bed.ts";
 import { buildSrt } from "../shorts/srt.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -364,15 +365,13 @@ const sfxFile = (name: string) => {
   const wav = join(sfxDir, `${name}.wav`);
   return existsSync(wav) ? wav : join(sfxDir, `${name}.ogg`);
 };
-const inputs: string[] = ["-stream_loop", "-1", "-i", resolve(REPO, video.music.file)];
-const parts: string[] = [
-  `[1]atrim=0:${T},asetpts=N/SR/TB,volume=${video.music.gain_db}dB,afade=t=in:st=0:d=1.0,afade=t=out:st=${Math.max(0, T - 2.0)}:d=2.0,aformat=sample_rates=48000:channel_layouts=stereo[m]`,
-];
 const mix = ["[m]"];
 const clips = [
   ...voices.map((v) => ({ f: v.path, at: v.at, gain: 0, voice: true })),
   ...sfx.map((s) => ({ f: sfxFile(s.name), at: s.at, gain: video.sfxGain?.[s.name] ?? -10, voice: false })),
 ];
+const tune = bed(REPO, video.music, actions, T, 2 + clips.length, 1, 2);
+const inputs: string[] = [...tune.first], parts: string[] = [...tune.parts];
 clips.forEach((c, i) => {
   inputs.push("-i", c.f);
   parts.push(`[${i + 2}]aformat=sample_rates=48000:channel_layouts=stereo,volume=${c.gain}dB,adelay=${Math.round(c.at * 1000)}:all=1[a${i}]`);
@@ -384,9 +383,10 @@ if (video.music.duck) {
   const voiceIdx = clips.flatMap((c, i) => (c.voice ? [i] : []));
   const voiceTags = voiceIdx.map((i) => `[a${i}]`);
   parts.push(`${voiceTags.join("")}amix=inputs=${voiceTags.length}:normalize=0:duration=longest,apad=whole_dur=${T},asplit=2[vbus][vkey]`);
-  parts.push(`[m][vkey]sidechaincompress=threshold=0.05:ratio=3:attack=20:release=450[mduck]`);
+  parts.push(duck(video.music.duck));
   mix.splice(0, mix.length, "[mduck]", "[vbus]", ...clips.flatMap((c, i) => (c.voice ? [] : [`[a${i}]`])));
 }
+inputs.push(...tune.more);
 parts.push(`${mix.join("")}amix=inputs=${mix.length}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[out]`);
 const final = join(OUT, `${id}.mp4`);
 run("ffmpeg", [

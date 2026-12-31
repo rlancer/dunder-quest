@@ -64,8 +64,11 @@
  "coverAt": 0.3,
  "background": "content/videos/git/art/stage.jpg",
  "music": {
-  "file": "games/prince/assets/audio/music_title.ogg",
-  "gain_db": -21
+  "file": "content/videos/git/music/gala.ogg",
+  "gain_db": -9,
+  "duck": {
+   "ratio": 5
+  }
  },
  "sfx": "content/videos/git/sfx",
  "sfxFiles": {
@@ -372,8 +375,8 @@
   },
   {
    "who": "axeman",
-   "text": "Branch, capital D. And here's your receipt, sir.",
-   "say": "[a very polite butler] Branch, capital D. [pleasantly] And here's your receipt, sir!",
+   "text": "Branch, capital D. There we are. And here's your receipt, sir.",
+   "say": "[a very polite butler] Branch, capital D. [satisfied] There we are. [pleasantly] And here's your receipt, sir!",
    "do": [
     {
      "back": "stage",
@@ -385,11 +388,11 @@
        "flip": true,
        "cues": [
         {
-         "at": 1.525,
+         "at": 1.02,
          "pose": "chop"
         },
         {
-         "at": 1.937,
+         "at": 2.164,
          "pose": "give"
         }
        ]
@@ -400,11 +403,11 @@
        "pose": "talk",
        "cues": [
         {
-         "at": 1.525,
+         "at": 1.02,
          "pose": "gasp"
         },
         {
-         "at": 1.937,
+         "at": 2.164,
          "pose": "cry"
         }
        ]
@@ -422,7 +425,7 @@
        "x": 890,
        "y": 760,
        "args": [],
-       "until": 1.625
+       "until": 1.12
       },
       {
        "p": "branch",
@@ -431,7 +434,7 @@
        "args": [
         true
        ],
-       "at": 1.625,
+       "at": 1.12,
        "pop": false
       },
       {
@@ -441,14 +444,14 @@
        "args": [
         "622f760"
        ],
-       "at": 3.532,
+       "at": 3.252,
        "front": true,
        "s": 0.8
       }
      ],
      "shakes": [
       {
-       "at": 1.625
+       "at": 1.12
       }
      ],
      "cams": [
@@ -463,20 +466,20 @@
      "kind": "scene"
     },
     {
-     "at": 1.725,
+     "at": 1.22,
      "kind": "term",
      "run": "branch",
      "i": 1,
      "mark": "622f760",
-     "markAt": 1.807
+     "markAt": 2.032
     },
     {
-     "at": 1.525,
+     "at": 1.02,
      "kind": "sound",
      "sfx": "chop"
     },
     {
-     "at": 3.532,
+     "at": 3.252,
      "kind": "sound",
      "sfx": "ding"
     }
@@ -1122,6 +1125,7 @@
    "do": [
     {
      "back": "stage",
+     "hush": true,
      "chars": [
       {
        "who": "princess",
