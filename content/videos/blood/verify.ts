@@ -1,4 +1,4 @@
-// Holds Buffer the Vampire Slayer to the real Blood compiler, and the real rustc. Blood is pre-alpha and breaks between
+// Holds Buffer the Vampire Slayer to the real Blood compiler, and the real rustc and C compiler. Blood is pre-alpha and breaks between
 // releases, so the version is pinned in toolchain.json with its SHA-256, downloaded once to ~/.cache/blood-toolchain,
 // and named on screen. Each Short's verify.ts (which render.ts runs first) calls check() with its short.json:
 //
@@ -16,7 +16,7 @@ import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import pinned from "./toolchain.json";
 
-type Program = { lang: "blood" | "rust"; lines: string[]; before?: string[]; after?: string[]; refused?: { code: string; message: string }; prints?: string; tests?: string };
+type Program = { lang: "blood" | "rust" | "c"; lines: string[]; before?: string[]; after?: string[]; refused?: { code: string; message: string }; prints?: string; tests?: string };
 const SHORTS = join(import.meta.dir, "../../shorts/blood");
 
 /** The pinned compiler, downloaded and checked against its SHA-256 the first time. */
@@ -58,7 +58,11 @@ export async function check(short: any): Promise<void> {
       const dir = join(work, name), say = (what: string) => problems.push(`${name}: ${what}`);
       mkdirSync(dir);
       let build, ran;
-      if (p.lang === "rust") {
+      if (p.lang === "c") {
+        // Built and never run: what a use after free does is anyone's guess.
+        writeFileSync(join(dir, "main.c"), source(p));
+        build = run(["cc", "-std=gnu17", "-c", "main.c"], dir);
+      } else if (p.lang === "rust") {
         writeFileSync(join(dir, "main.rs"), source(p));
         build = run(["rustc", "--edition", "2021", "--color", "never", "-A", "warnings", "main.rs"], dir);
         if (build.ok && p.prints) ran = run([join(dir, "main")], dir);

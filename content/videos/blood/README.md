@@ -2,35 +2,53 @@
 
 The [Blood programming language](https://github.com/anomalyco/blood), as a parody of *Buffy the Vampire Slayer*: the monsters are memory bugs. It started on 31 December 2026 as a pilot of three Shorts ([content/shorts/blood/](../../shorts/blood/)). Rob asked whether to make a series on Blood; the answer was a small pilot first, because Blood is pre-alpha and breaks between releases, and a full course only if the Shorts do well and the language settles down. Shared things live here, where a course would go.
 
-## The joke is the lesson
+## The bar: a story, and people who move
 
-- **The undead are freed memory** that code still reads. Count Dangle is a dangling pointer.
+(31 December 2026; Rob, on the first three: "the characters just shaking is not the bar we want, also there's no story".) They were cut-outs that bobbed while they took turns explaining. *What is Blood* was made again from nothing:
+
+- **Somebody wants something, and the bug is why they can't have it.** Buffer wants her ex to stay buried, and he keeps coming back because she keeps calling his name after she's buried him. The plot is the use after free, so nobody has to stop and explain it. Write the story first, and if the lesson can be taken out of it, start again.
+- **Everybody is animated.** Every shot is drawn, then brought to life with the line it says, so faces change and lips move. Nothing bobs.
+- **Glossy teen drama, played straight.** Everyone is far too good-looking, wind-blown and tragic about a memory bug. They're all grown adults (Rob asked for the look the same day).
+- **Buffer slays something in every Short** (Rob, the same day). No blood: they go up in dust.
+
+`blood-needs-provide` and `blood-vs-rust` are still the old kind. Don't upload them: make them again this way first.
+
+## The jokes are true
+
+- **The undead are freed memory** that code still reads. C compiles it.
 - **A vampire can't come in unless you invite him**: a function can't touch your files unless its signature says `needs`.
 - **`provide` is a fake one to practise on**: a test gets a file system in memory.
-- **Two slayers, one monster**: Rust catches the same bugs, with more paperwork. Be fair to it, always. The comparison Short shows both refusing the same mistake.
-- **The prophecy's small print**: say in every Short, or its description, that Blood is early pre-alpha, and never that it's simply "memory-safe". Its [security policy](https://github.com/anomalyco/blood/blob/dev/.github/SECURITY.md) says the ownership checker still accepts some unsafe programs. Don't repeat its speed claims; we haven't measured them.
+- **Two slayers, one monster**: Rust catches the same bugs, with more paperwork. Be fair to it, always.
+- **The small print**: say in every Short, or its description, that Blood is early pre-alpha, and never that it's simply "memory-safe". Its [security policy](https://github.com/anomalyco/blood/blob/dev/.github/SECURITY.md) says the ownership checker still accepts some unsafe programs (that's Kevin). Don't repeat its speed claims; we haven't measured them.
 
 ## The cast
 
-Each has a voice nobody else on the channel has. How they look: [Parodies](../../../docs/decisions/parodies.md).
+Each has a voice nobody else on the channel has. Their character sheets are in `art/cast/`, drawn from `cast.json`. How they may look: [Parodies](../../../docs/decisions/parodies.md).
 
 | Who | What they are | Voice (ElevenLabs) |
 | --- | --- | --- |
-| Buffer | The slayer. Dry, quick, unimpressed | `o9B86nZP8mMLaT5FBEzP` |
-| Ms. Files | The librarian who's read the documentation, small print included | `OOk3INdXVLRmSaQoAX9D` |
-| Count Dangle | A vain, harmless vampire who only wants to be let in | `Tj9l48J9AJbry5yCP5eW` |
-| Ferrous | The Rust slayer, a dwarf who loves a form | `TLS15X9bCEDl1vGoUK57` |
+| Buffer | The slayer. Dry, quick, weak about one man | `o9B86nZP8mMLaT5FBEzP` |
+| Vlad | Her ex, Count of Castle Heap. Smoulders. Won't stay buried | `4MQev7xxYPuQHlUvk604` |
+| Ms. Files | The librarian, and the friend who tells you the truth | `OOk3INdXVLRmSaQoAX9D` |
+| Kevin | Another ex. Finger guns | `rHWSYoq8UlV0YIBKMryp` |
+| Count Dangle, Ferrous | From the old Shorts: a goofy vampire, and the Rust slayer | `Tj9l48J9AJbry5yCP5eW`, `TLS15X9bCEDl1vGoUK57` |
 
 Our own names and lines: none of the show's characters, places or catchphrases, and nothing like its theme tune.
 
-## The files
+## Making one
+
+1. Write `short.json`: the beats, each with the `shot` it plays over. `bun content/videos/blood/verify.ts` runs its programs.
+2. Voice it (`content/shorts/voice.py`), and listen, because the lips are animated to these clips. Spell a word the way it sounds in `say` if it's misheard ("Berry" for Bury).
+3. Write `film.json`: who's in each shot, the frame it opens on, and how it plays. Then `tools/film.ts <short> frames`, look at every one, and `tools/film.ts <short> shots`. Eighteen shots cost about $11 of OpenRouter credit, with the fight made on `bytedance/seedance-2.6`.
+4. Cut it in `short.json`: a `shot` can be a list of clips, each with its seconds, where to start in it, and how far to lift it clear of the code. Watch the last second of each: things grow and vanish there (a stake turned into a plank).
+5. Render it as [the Shorts' process](../../shorts/README.md) says. `render.ts` doesn't close up the pauses in a beat with a `shot`, or the lips would drift.
 
 | File | What it is |
 | --- | --- |
 | `toolchain.json` | The Blood version every Short is checked with, and its SHA-256 for each platform |
-| `verify.ts` | Runs every program in every Blood Short through that compiler, and rustc. CI runs it in `check (lessons)`. Its first lines say how to move to a newer Blood |
-| `stage.js`, `stage.css` | Draw a Short from its `short.json`: the titles, sets, actors, code and stamps are all in there |
-| `tools/art.ts`, then `tools/cut.py` | The cast and the sets, into `art/` |
+| `verify.ts` | Runs every program in every Blood Short through that compiler, rustc, or the C compiler. CI runs it in `check (lessons)`. Its first lines say how to move to a newer Blood |
+| `shots.ts` | Cuts a Short's `clips/` into frames for the page |
+| `stage.js`, `stage.css` | Draw a Short from its `short.json` |
+| `tools/film.ts` | The character sheets, the frames and the shots |
+| `tools/art.ts`, `tools/cut.py` | The old cut-outs, and the graveyard every shot is set in |
 | `tools/sound.ts` | The tune and the effects. `music/slayer.ogg` is 75 seconds of the raw take from 0.31 s |
-
-A new one: copy a folder in `content/shorts/blood/`, change its `short.json`, then follow [the Shorts' process](../../shorts/README.md).
