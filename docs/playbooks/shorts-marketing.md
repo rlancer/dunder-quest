@@ -1,6 +1,6 @@
 # Marketing and distributing YouTube Shorts
 
-How we read the live `@dunderquest` numbers, fix the bottlenecks keeping developers and learners from finding the 80 Shorts and 10 games, cross-post the 9:16 renders, and pitch developer newsletters.
+How we read the live `@dunderquest` numbers, fix the bottlenecks keeping developers and learners from finding the videos, cross-post the 9:16 renders, and pitch developer newsletters.
 
 **Golden rule from `AGENTS.md`:** Never publish, post, pin, submit or send anything on YouTube, LinkedIn, HN, social platforms or newsletters without Rob's explicit approval. Everything drafted here is ready-to-review copy.
 
@@ -8,17 +8,30 @@ How we read the live `@dunderquest` numbers, fix the bottlenecks keeping develop
 
 ## Next priorities checklist
 
-Work these in order (starting from the 11 December 2026 baseline):
+From the numbers on 30 December 2026: 149 public videos, 8 subscribers, 2,958 channel views. The median Short has 4 views and the median longer video 5, so what matters is the few that travelled:
 
-1. [ ] **Unblock our #1 Short (`shell-count-duplicates`, 310 views):** locate or rebuild the `Yes, Shell!` trailer (`games/shell/trailer/README.md`), upload it to `@dunderquest` with Rob's approval, and set `trailer.youtube` in `games/shell/game.json` so `shell-count-duplicates` has a Related Video target.
-2. [ ] **YouTube Studio funnel pass:** paste the updated Description, Keywords and 13 Channel Links (`/learn/` as Link #1) from `/brand/youtube/` into Studio -> Customization; complete Step 10 (Related Video + pinned debate comment) on the **Top 10 Shorts** in Section 3; and record `viewedPct` and `avgSeconds` from Studio Analytics for those Top 10.
-3. [ ] **Capture Day-2 numbers (from 2026-12-12):** run `mise exec -- python scripts/youtube_stats.py --write` once the Dec 10 batch hits 2 days old, add Studio `viewedPct`/`avgSeconds`, and commit via PR. Revisit the 70 burst-throttled Shorts around 2026-12-17 before deciding whether to re-drip top unseeded ones 1–2/day via `--publish-at`.
-4. [ ] **Cross-posting & launch outreach (with Rob's approval):** draft 1–2/day LinkedIn native-video posts from the Top 10 `out/<short>.mp4` renders with clickable `/learn/<topic>/#try` links (`docs/playbooks/linkedin.md`); schedule the updated Show HN post (Tue–Thu ~8:30 AM US Eastern) and submit the 6 developer newsletter pitches in Section 5; verify `sitemap.xml` and `/learn/` + `/shorts/` indexing in Google Search Console.
-5. [ ] **Fill thin Shorts tiers (dripped, not dumped):** target the gaps reported by `bun scripts/status.ts` — the 4 single-Short **Advanced** tiers (SQL, Regex, Docker, CSS) and the 7 two-Short **Beginner** tiers — rendering `out/<short>.srt` captions and scheduling uploads 1–2/day via `scripts/youtube_upload.py --publish-at`.
+| Video | Views |
+| --- | ---: |
+| Programming Languages Ranked by Their Worst Footgun (the long one) | 575 |
+| `shell-count-duplicates` | 332 |
+| The footgun ranking's Short | 330 |
+| Don't Rewrite Your Python in Rust | 129 |
+
+A ranking gives people something to argue with, and a joke gives them a reason to stay. (The hosting tier list's Short got 17, so a tier list isn't enough by itself.) So, in order:
+
+1. [ ] **Find out where the footgun video's 575 views came from.** YouTube Studio → that video → Analytics → Reach → Traffic source types. Our API token can't read this. Search says make more videos with that title's shape; Browse or Suggested says the thumbnail did it; External says somebody posted it, and it's worth finding out where.
+2. [ ] **Put out the Git ranking** (`git-disaster-tier-list` and its Short) once Rob has watched them, then compare it with the footgun video at 2 and 7 days before making a third.
+3. [ ] **Schedule the quiz posts** in `content/daily/youtube/`. `bun content/daily/posts.ts <first day> 14` writes the next batch.
+4. [ ] **Post the launch copy** in Section 5, a different place each week, with Rob's approval each time. Show HN first.
+5. [ ] **Studio's by-hand jobs** on the four videos above: a pinned comment that asks for an opinion, and an end screen or Related Video pointing at the topic's video course.
+
+Dropped: the `Yes, Shell!` trailer (it was first here on 11 December). The site stopped linking to the games on 25 December, and its Short has stopped growing. New Shorts for thin tiers can wait too: the drip is booked to 22 January.
 
 ---
 
 ## 1. Live baseline and the four bottlenecks (11 December 2026)
+
+*Kept as a record of how the first month went. Sections 1 and 3 were written when every Short led to a game; since 25 December they lead to a topic's videos, so where one says "the game's trailer", use the topic's video course.*
 
 From `mise exec -- python scripts/youtube_stats.py` against `@dunderquest`:
 
@@ -200,68 +213,75 @@ Play Yes, Shell! free in your browser (checked against real bash in CI): https:/
 
 ## 5. Ready-to-review launch & outreach copy
 
-All copy below obeys `AGENTS.md`: the spoofed show, film or game may be named, its characters and actors not, nothing personal about whoever makes the games, and exact repo counts (10 browser games, 57 levels, 6 live playgrounds, 10 quizzes, 80 one-minute Shorts). **Review with Rob before submitting or posting anywhere.**
+**Review with Rob before submitting or posting anywhere.** Rewritten on 31 December 2026. The old copy sold "10 browser coding games, 6 live playgrounds, 80 Shorts", which is a list of parts, and the site doesn't lead with the games any more. What nobody else does is the rule: **if it's on screen, something ran it.** Everything below leads with that and shows one example.
 
-### Updated Show HN post (the full 10-game + 6-playground + 80-lesson platform)
+Nothing personal about whoever makes it, and "we", not "I". Counts on 31 December 2026: 7 video courses, 86 written lessons, 10 quizzes, 6 playgrounds, 15 topics. Check them before posting (`bun scripts/status.ts`); better still, leave them out.
 
-- **Title (79 chars):** `Show HN: Dunder Quest – 10 browser coding games, 6 live playgrounds, 80 Shorts`
+### Show HN
+
+- **Title (75 chars):** `Show HN: Programming lessons where CI runs every command against real tools`
 - **URL:** `https://dunderquest.com/learn/`
-- **First comment (post immediately after submitting):**
+- **First comment (straight after submitting):**
 
 ```text
-I've been building Dunder Quest to see how far browser-based, verified coding games can go when every puzzle, quiz and micro-lesson is checked against the real language or tool.
+We make short, silly programming videos and written lessons, and there's one rule: never teach anything that isn't real. A tutorial's output is usually typed in by whoever wrote it, and it goes stale without anybody noticing. So here, if a command, a query or an error message is on screen, a script ran it, and the build fails when the real tool disagrees.
 
-What's live now (all free, no sign-up, runs in your browser):
-- 10 Godot-in-WebAssembly games (57 levels total): Python, JavaScript, Rust, Git, SQL, regex, the Unix shell, HTTP/REST, Docker, and CSS layout. No typing on most of the newer puzzle games — you assemble commands, queries, patterns or CSS rules from chips so mobile and beginners aren't stuck on syntax typos.
-- 6 live browser playgrounds (/learn/<topic>/#try): CPython compiled to WebAssembly (Pyodide), a browser JS REPL worker, browser RegExp tester, sandboxed live CSS layout, SQLite compiled to WebAssembly, and Rust via the Rust Playground API. (Git, shell, HTTP and Docker don't have playgrounds yet because we won't fake them with partial reimplementations.)
-- 10 quizzes (10 questions each) and 80 one-minute trap-first video lessons (/shorts/), grouped by topic and beginner/intermediate/advanced tier.
+What that turned into:
 
-The core rule is "never teach anything that isn't real":
-- Every game embeds a real model of its subject in GDScript (Git SHA-1 commit/tree/blob hashing, a SQL subset matching SQLite, CSS flexbox/grid layout, a shell, an HTTP router, a Docker state machine, Rust borrow-checker scenarios), and CI verifies every level, wrong turn, quiz answer, playground example and Short against the real tools: python3, node, rustc, git, sqlite3, RegExp, bash, Bun.serve + fetch, Docker (DinD), and headless Chrome (to 0.1 px on CSS boxes).
-- Where a game simplifies a rule for gameplay, it says so on screen as a labelled house rule.
-- The games, site and code-driven trailers/Shorts were built with Claude (plus image, music and voice models for art, soundtracks and dialogue); I prompt, direct and playtest.
+- The Python snippets run in CPython (Pyodide). The Rust ones go through rustc, and the SQL through SQLite.
+- The CSS lessons are measured in headless Chrome.
+- The single sign-on lessons run against a real Keycloak, an MIT Kerberos KDC and OpenLDAP, started in CI.
+- The hosting lessons' prices have dates on them, and CI starts failing once they're 90 days old.
+- Every quiz answer is run, and the build fails if a "wrong" choice turns out to be what the tool printed.
 
-What surprised me most building it: keeping everything honest caught plenty of our own assumptions — for example, Playwright launches Chromium with --hide-scrollbars by default (hiding the exact 100vw scrollbar bug a CSS Short was trying to show), and Git prints stdout and stderr in a different order through a pipe than in a terminal.
+It catches us all the time. Playwright starts Chromium with --hide-scrollbars, which hid the exact 100vw scrollbar bug a CSS lesson was about. Docker's "port is already allocated" error names 0.0.0.0 on some runs and :::8080 on others. Git prints things in a different order through a pipe than it does in a terminal.
 
-Source (MIT-licensed code): https://github.com/rlancer/dunder-quest
+The videos are drawn and animated from code. We use Claude to write a lot of it, and image, music and voice models for some of the art, the soundtracks and the voices. The checks are there partly because of that.
+
+Free, no sign-up. If you only try one thing, the daily code review takes a minute: here's a bit of AI-written code, what does it get wrong? https://dunderquest.com/daily/
+
+Source (the code is MIT): https://github.com/rlancer/dunder-quest
+
+If you find something on the site that isn't true, that's the bug report we want most.
 ```
 
-- **HN checklist:** Submit Tuesday–Thursday around 8:30 AM US Eastern, stay in the thread for 3 hours, answer skeptical/technical comments first, never solicit upvotes.
+- **How to post it:** Tuesday to Thursday, about 8:30 AM US Eastern, with three hours free afterwards. Answer the sceptics first. Say it in your own words if any of this doesn't sound like you: HN can tell, and its rules ask for comments written by people. Never ask anyone for votes.
 
-### Developer newsletter pitches
+### Newsletters
+
+Each one gets the single thing its readers would click, not the whole site. One link each.
 
 #### 1. Python Weekly (`pythonweekly.com`)
 
-- **Subject / Hook:** Dunder Quest: a free browser platformer, Pyodide CPython REPL, and 8 one-minute trap-first lessons for Python
+- **Subject:** Don't rewrite your Python in Rust until you've seen this snail
 - **Copy:**
-  > **Dunder Quest** ([https://dunderquest.com/learn/python/](https://dunderquest.com/learn/python/)) is a free, no-signup Python learning hub featuring a 6-stage pixel platformer (where slicing lists lays bridges and `range()` lifts walls in a Holy Grail homage), a live CPython WebAssembly (Pyodide) REPL, a 10-question quiz, and 8 one-minute Shorts covering classic gotchas (`def f(x=[]):`, `is` vs `==`, `[[0]*3]*3`, `round(2.5)` banker's rounding, `-7 // 2`). Every snippet is verified in CI against `python3 -W error` and Pyodide. It's part of a 10-game, 6-playground, 80-lesson open-source site ([https://github.com/rlancer/dunder-quest](https://github.com/rlancer/dunder-quest)).
+  > A three-and-a-half-minute cartoon about performance. A knight's page is slow, so a stone oracle tells him to rewrite it in Rust. One line of Python turns out to be 52 times faster than his loop, Rust loses by twenty times and then wins, and none of it was why the page was slow. The benchmark is in the description, to run yourself. It's the last of six free episodes that teach Python from the first variable, and every snippet in them really runs. https://www.youtube.com/watch?v=qr_sXRZQjdY
 
-#### 2. Bytes.dev (`bytes.dev`)
+#### 2. Bytes (`bytes.dev`)
 
-- **Subject / Hook:** Browser games + 6 live playgrounds + 80 one-minute gotcha Shorts (verified against Node, Chrome & RegExp)
+- **Subject:** Does this AI's JavaScript work? (A new one every day)
 - **Copy:**
-  > **Dunder Quest** ([https://dunderquest.com/](https://dunderquest.com/)) packs 10 free browser coding games, 6 live playgrounds (JS worker REPL, sandboxed CSS, `RegExp`, Pyodide, SQLite WASM, Rust), and 80 one-minute trap-first Shorts with zero sign-up. Highlights for JS/web devs: **Flatmates.js** (a Croydon flat-share JS game), **Grid Designs** (CSS flexbox/grid checked to 0.1 px against headless Chrome), and **The Good, the Bad and the Greedy** (regex wanted posters), plus one-minute breakdowns of `==` vs `===`, `["1","2","3"].map(parseInt)`, `await` in `forEach`, `100vw` scrollbars, and `min-width: 0`. Everything is open-source in GDScript/TypeScript and verified against real engines in CI.
+  > `["3", "4", "10"].map(parseInt)` and other things an AI will hand you with total confidence. One small piece of code a day in JavaScript, Python or SQL, and three questions: which case does it get wrong, which fix works, and what does the fix return next? Some days it's fine, which is the hard part. Free, no sign-up, takes a minute. https://dunderquest.com/daily/
 
 #### 3. Frontend Focus (`frontendfoc.us`)
 
-- **Subject / Hook:** Grid Designs: a CSS Flexbox & Grid game checked to 0.1 px against Chrome (plus live CSS/JS/Regex playgrounds)
+- **Subject:** CSS gotchas in under a minute each, measured in Chrome
 - **Copy:**
-  > **Grid Designs** ([https://dunderquest.com/grid/](https://dunderquest.com/grid/)) teaches CSS Flexbox and Grid across 5 room-layout builds where players snap CSS declarations onto a card and watch Chrome's real layout rules position the room. Its GDScript layout engine is fuzz-tested against headless Chrome to 0.1 px on every CI run. Alongside the game, [https://dunderquest.com/learn/css/](https://dunderquest.com/learn/css/) offers a live resizable CSS playground, a 10-question quiz, and 8 one-minute CSS Shorts (`100vw` scrollbars, `min-width: 0`, `z-index` stacking contexts, `height: 100%`) — part of a larger 10-game, 6-playground, 80-lesson open-source coding site.
+  > Why `100vw` gives you a sideways scrollbar, why a flex item won't shrink until you say `min-width: 0`, why `height: 100%` does nothing, and why your `z-index: 9999` is losing to a 2. Each is a one-minute video with the broken version first, laid out by a real browser, and there's a page to try them in. https://dunderquest.com/learn/css/
 
 #### 4. This Week in Rust (`this-week-in-rust.org`)
 
-- **Subject / Hook:** Curb Your Oxidation: a free browser game teaching the Rust borrow checker (verified with `rustc`) + live Rust playground
-- **Copy:**
-  > **Curb Your Oxidation** ([https://dunderquest.com/learn/rust/](https://dunderquest.com/learn/rust/)) is a free 10-scene browser puzzle game where Rust's borrow checker acts as the unwritten social contract: you plan snippets as Barry Danvers and Sharon Greene interrupts at the exact line `rustc` (edition 2021) rejects, showing the real compiler error code. The hub also pairs the game with a live playground (powered by the Rust Playground API), a 10-question quiz, and 8 one-minute Shorts walking through `E0502`, `E0382`, `E0106`, `E0499`, `E0597`, `E0507`, and `E0384`. All puzzles, quizzes and Shorts are compiled against `rustc` in CI. Part of the 10-game, 6-playground, 80-lesson Dunder Quest project ([https://github.com/rlancer/dunder-quest](https://github.com/rlancer/dunder-quest)).
+Send it as a pull request to their repository, under "Rust Walkthroughs". One line is the house style.
 
-#### 5. Console.dev (`console.dev`)
-
-- **Subject / Hook:** Dunder Quest — 10 verified browser dev games (Git, Docker, SQL, Rust, HTTP, Bash) + 6 WASM playgrounds + 80 Shorts
 - **Copy:**
-  > **Dunder Quest** ([https://dunderquest.com/learn/](https://dunderquest.com/learn/)) is an open-source, zero-signup learning platform built with Godot 4 (WebAssembly), Bun/TypeScript, and Cloudflare Workers. It includes 10 browser games (Python, JS, Rust, Git, SQL, Regex, Unix shell, HTTP/REST, Docker, CSS), 6 live playgrounds (Pyodide CPython WASM, SQLite WASM, browser JS/Regex/CSS, Rust Playground), 10 quizzes, and 80 one-minute trap-first video lessons rendered from Playwright + ffmpeg. What sets it apart technically is CI verification: every game's internal model (including SHA-1 Git commit hashing, SQLite queries, bash pipelines, HTTP responses, and DinD Docker commands) is tested in CI against the real tools (`games/*/tests/check.sh`). MIT-licensed code: [https://github.com/rlancer/dunder-quest](https://github.com/rlancer/dunder-quest).
+  > \[video\] Programming languages ranked by their worst footgun, in which Rust starts in S tier and gets demoted for what `255u8 + 1` does in a release build. https://www.youtube.com/watch?v=9gzEiZhRaBM
+
+#### 5. Console (`console.dev`)
+
+Console reviews tools, and this isn't one. Don't pitch the lessons. If anything, pitch the checker, once it can be used on somebody else's lessons.
 
 #### 6. TLDR (`tldr.tech`)
 
-- **Subject / Hook:** 10 verified browser coding games, 6 live playgrounds, and 80 one-minute gotcha Shorts (no signup)
-- **Copy:**
-  > **Dunder Quest** ([https://dunderquest.com/](https://dunderquest.com/)) offers 10 free browser games teaching Python, JS, Rust, Git, SQL, Regex, Bash, HTTP/REST, Docker, and CSS — paired with 6 live in-browser playgrounds (Pyodide, SQLite WASM, Rust Playground, JS/Regex/CSS), 10 quizzes, and 80 one-minute trap-and-fix video lessons. Every puzzle, playground example and Short is automatically verified against the real compilers and runtimes in CI, with zero accounts required.
+- **Subject:** The most dangerous Git command isn't the one you think
+- **Copy (once the Git ranking is public):**
+  > Seven Git commands, ranked by one question: can you get it back? `branch -D` prints you a receipt. `reset --hard` is mostly undoable. `clean -fdx` isn't, and the one at the top is the one you ran this morning. A five-minute cartoon, with every disaster done in real Git and how to undo each in the description. (link once it's up)

@@ -53,31 +53,28 @@ export const ART: Art[] = [
   ["shots/tour_amber_scroll.png", "Lore scroll", "A lesson card", 480, 270, 1],
 ];
 // The channel's own fields, in YouTube Studio under Customization.
-export const CHANNEL_DESCRIPTION = `Free pixel-art coding games, live browser playgrounds, quizzes and 1-minute lessons.
+export const CHANNEL_DESCRIPTION = `Programming, taught by people who shouldn't be allowed near it: a cowardly knight, an evil vizier, a snail.
 
-10 browser games, verified against real tools: Dunder Quest (Python), Flatmates.js (JavaScript), Curb Your Oxidation (Rust), Prince of Versions (Git), Just One More JOIN (SQL), The Good, the Bad and the Greedy (regex), Yes, Shell! (Unix shell), A Game About Nothing (HTTP/REST), Docker Who (Docker) and Grid Designs (CSS layout). Plus 6 live browser playgrounds (Python, JS, Rust, SQL, regex, CSS), 10 quizzes and 80 one-minute Shorts.
+Video courses in Python, JavaScript, databases, AI, MCP, hosting and single sign-on, and one-minute lessons in Rust, Git, SQL, regex, the shell, HTTP, Docker and CSS.
 
-Claude built the games, site, Shorts and trailers from code with no video editor; image, music and voice models made the art, soundtracks and dialogue. I prompt and playtest.
+One rule: nothing on screen is made up. Every command, query and error message comes from the real tool, and a video that disagrees with it doesn't get made.
 
-Play free, no signup: ${SITE_URL}`;
+Written lessons, playgrounds and quizzes, free, no sign-up: ${SITE_URL}learn/
+Does this AI's code work? A new one to check every day: ${SITE_URL}daily/
+
+The videos are drawn from code, and image, music and voice models help with the rest.`;
 export const CHANNEL_KEYWORDS = '"learn python" "learn javascript" "learn rust" "learn git" "learn sql" "learn regex" '
-  + '"learn bash" "learn http" "learn docker" "learn css" flexbox "css grid" "coding game" "pixel art" godot '
-  + '"dunder quest" flatmates.js "curb your oxidation" "prince of versions" "just one more join" '
-  + '"the good the bad and the greedy" "yes shell" "a game about nothing" "docker who" "grid designs" '
-  + '"coding playground" "coding shorts" "one minute coding"';
+  + '"learn bash" "learn http" "learn docker" "learn css" "learn mcp" "ai engineering" "web hosting" oauth '
+  + '"python tutorial" "javascript tutorial" "git tutorial" "programming comedy" "coding comedy" "coding tier list" '
+  + '"coding shorts" "one minute coding" "code review" "dunder quest"';
 export const CHANNEL_LINKS = [
-  ["Try Live Playgrounds", `${SITE_URL}learn/`],
-  ["1-Minute Coding Lessons", `${SITE_URL}shorts/`],
-  ["Play Dunder Quest", `${SITE_URL}play/`],
-  ["Play Flatmates.js", `${SITE_URL}flatmates/play/`],
-  ["Play Curb Your Oxidation", `${SITE_URL}curb/play/`],
-  ["Play Prince of Versions", `${SITE_URL}prince/play/`],
-  ["Play Just One More JOIN", `${SITE_URL}lieutenant/play/`],
-  ["Play The Good, the Bad and the Greedy", `${SITE_URL}greedy/play/`],
-  ["Play Yes, Shell!", `${SITE_URL}shell/play/`],
-  ["Play A Game About Nothing", `${SITE_URL}nothing/play/`],
-  ["Play Docker Who", `${SITE_URL}who/play/`],
-  ["Play Grid Designs", `${SITE_URL}grid/play/`],
+  ["Every topic, free", `${SITE_URL}learn/`],
+  ["Daily code review", `${SITE_URL}daily/`],
+  ["Learn Python", `${SITE_URL}learn/python/`],
+  ["Learn JavaScript", `${SITE_URL}learn/javascript/`],
+  ["Learn databases", `${SITE_URL}learn/databases/`],
+  ["Learn AI engineering", `${SITE_URL}learn/ai/`],
+  ["Quizzes", `${SITE_URL}quiz/`],
   ["Source on GitHub", REPO],
 ];
 // [file, name, size YouTube asks for, where it goes, alt]
