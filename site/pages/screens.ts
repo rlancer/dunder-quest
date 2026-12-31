@@ -1,7 +1,8 @@
 // Each topic's painting, for its card on /learn/ (learn.ts). The
 // paintings are the games' and the video courses' own backgrounds, copied to
 // static/img/screens/ by site/build.ts (auth's and MCP's are there already, at a
-// size for the web: the originals are theirs in content/videos/). A new
+// size for the web: MCP's original is in content/videos/, and auth's is drawn by
+// content/videos/auth/deny/tools/site.ts). A new
 // topic without a painting fails the build.
 
 import { existsSync } from "node:fs";
