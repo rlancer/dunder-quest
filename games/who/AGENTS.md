@@ -38,7 +38,7 @@ Act I (five episodes: run, ps, stop and rm; logs, exec, `-p` and `-e`; volumes; 
 
 A first run opens with a voiced prologue (`ui/intro.gd`, replayed by the title's Story button), and each new idea arrives as a page of the Crate's manual with commands run there and then.
 
-Art (`tools/scenery.py`) is generated through OpenRouter, music (`tools/music.py`) is ElevenLabs Music as in A Game About Nothing (then `make_loops.py`), effects are synthesized (`tools/sfx.py`), and **every line is voiced** (`tools/voice.py`, ElevenLabs' v4 through OpenRouter, one clip per line in `assets/voice/`): after editing a line in `data/episodes.json` or `ui/intro.gd`, run it again and import.
+Art (`tools/scenery.py`) is generated through Google's Gemini API, music (`tools/music.py`) is ElevenLabs Music as in A Game About Nothing (then `make_loops.py`), effects are synthesized (`tools/sfx.py`), and **every line is voiced** (`tools/voice.py`, ElevenLabs' v4 through OpenRouter, one clip per line in `assets/voice/`): after editing a line in `data/episodes.json` or `ui/intro.gd`, run it again and import.
 
 Its title font is Audiowide (OFL).
 

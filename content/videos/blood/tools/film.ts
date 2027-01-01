@@ -1,5 +1,5 @@
-// Animates a Blood Short, through OpenRouter (the proxy, or OPENROUTER_API_KEY). Voice it first: the lips follow the
-// clips in voice/.
+// Draws a Blood Short's pictures with Google's Gemini API (the proxy, or GEMINI_API_KEY) and animates them through
+// OpenRouter (the proxy, or OPENROUTER_API_KEY). Voice it first: the lips follow the clips in voice/.
 //   bun content/videos/blood/tools/film.ts cast [who...]              the character sheets, art/cast/ (cast.json)
 //   bun content/videos/blood/tools/film.ts set <name...>             a place, art/<name>.jpg (cast.json)
 //   bun content/videos/blood/tools/film.ts <short> frames [shot...]   each shot's opening frame, out/film/<shot>.png
@@ -16,7 +16,8 @@ import cast from "../cast.json";
 const HERE = join(import.meta.dir, ".."), API = "https://openrouter.ai/api/v1";
 const headers = { Authorization: `Bearer ${process.env.OPENROUTER_API_KEY ?? "proxy"}`, "Content-Type": "application/json" };
 const uri = (file: string, type: string) => `data:${type};base64,${readFileSync(file).toString("base64")}`;
-const picture = (file: string) => ({ type: "image_url", image_url: { url: uri(file, `image/${file.split(".").pop()!.replace("jpg", "jpeg")}`) } });
+const mime = (file: string) => `image/${file.split(".").pop()!.replace("jpg", "jpeg")}`;
+const picture = (file: string) => ({ type: "image_url", image_url: { url: uri(file, mime(file)) } });
 const sheet = (who: string) => join(HERE, "art/cast", `${who}.webp`);
 function ffmpeg(...args: string[]) {
   const r = Bun.spawnSync(["ffmpeg", "-y", "-loglevel", "error", ...args]);
@@ -38,12 +39,18 @@ async function each<T>(list: T[], n: number, work: (x: T) => Promise<void>) {
   await Promise.all(Array.from({ length: n }, async () => { while (left.length) await work(left.shift()!); }));
 }
 
+// Pictures come from Google's Gemini API, as games/dunder-quest/tools/google_image.py asks for them.
+const DRAW = "https://generativelanguage.googleapis.com/v1beta/models/gemini-nano-banana-3:generateContent";
 async function draw(prompt: string, ratio: string, dest: string, from: string[] = []) {
-  const res = await post("chat/completions", { model: "google/gemini-nano-banana-3", max_tokens: 4000, modalities: ["image", "text"],
-    image_config: { aspect_ratio: ratio }, messages: [{ role: "user", content: [{ type: "text", text: prompt }, ...from.map(picture)] }] });
-  const said: any = await res.json(), url = said.choices?.[0]?.message?.images?.[0]?.image_url?.url;
-  if (!url) return console.error(`${dest}: no picture came back: HTTP ${res.status} ${JSON.stringify(said.error ?? said.choices?.[0]?.message?.content ?? "").slice(0, 200)}`);
-  writeFileSync(dest, Buffer.from(url.split(",")[1], "base64"));
+  const res = await fetch(DRAW, { method: "POST", headers: { "Content-Type": "application/json", ...(process.env.GEMINI_API_KEY && { "x-goog-api-key": process.env.GEMINI_API_KEY }) },
+    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }, ...from.map((f) => ({ inlineData: { mimeType: mime(f), data: readFileSync(f).toString("base64") } }))] }],
+      generationConfig: { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: ratio, imageSize: "1K" } } }) });
+  const said: any = await res.json(), made = said.candidates?.[0]?.content?.parts?.find((p: any) => p.inlineData && !p.thought)?.inlineData;
+  if (!made) return console.error(`${dest}: no picture came back: HTTP ${res.status} ${JSON.stringify(said.error ?? said.candidates?.[0]?.finishReason ?? said.promptFeedback ?? "").slice(0, 200)}`);
+  // It sends a JPEG unless it's asked for transparency, and dest is a PNG.
+  writeFileSync(`${dest}.raw`, Buffer.from(made.data, "base64"));
+  ffmpeg("-i", `${dest}.raw`, "-frames:v", "1", dest);
+  await Bun.file(`${dest}.raw`).delete();
   console.log(dest);
 }
 

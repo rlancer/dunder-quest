@@ -27,10 +27,8 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT.parent / "dunder-quest" / "tools"))
-sys.path.insert(0, str(HERE))
 
 import generate_scenery as base  # noqa: E402
-from common import api  # noqa: E402
 
 RAW = HERE / "generated"
 BACKDROPS = ROOT / "assets" / "backgrounds"
@@ -152,9 +150,9 @@ def install(name: str) -> None:
     print("installed", name, flush=True)
 
 
-def generate(name: str, url: str, key: str) -> str:
+def generate(name: str) -> str:
     prompt, aspect, transparent, _size, _colors = JOBS[name]
-    image = base.request_image(url, key, prompt, aspect, transparent)
+    image = base.request_image(prompt, aspect, transparent)
     RAW.mkdir(parents=True, exist_ok=True)
     image.save(RAW / f"{name}.png")
     install(name)
@@ -169,14 +167,13 @@ def main() -> None:
             if (RAW / f"{name}.png").exists():
                 install(name)
         return
-    url, key = base.credentials() if base.uses_grok() else api()
     with ThreadPoolExecutor(max_workers=5) as pool:
-        futures = {pool.submit(generate, name, url, key): name for name in names}
+        futures = {pool.submit(generate, name): name for name in names}
         for future in as_completed(futures):
             try:
                 future.result()
             except Exception as exc:  # noqa: BLE001
-                print("failed", futures[future], str(exc)[:300].replace(key, "[REDACTED]"), flush=True)
+                print("failed", futures[future], str(exc)[:300], flush=True)
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@ A clip is named for its words, so editing a line in ui/intro.gd and running
 this again makes just that clip; --prune drops clips no line uses any more.
 
 It goes through OpenRouter's speech endpoint, with the same key in .env as
-the art and the music (tools/common.py finds it); the key is never printed.
+the music (tools/common.py finds it); the key is never printed.
 Voices are ElevenLabs' stock ones.
 
     python tools/voice.py              # every clip that's missing

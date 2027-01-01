@@ -1,8 +1,8 @@
 """Generate the six stages' parallax layers, the world map and the title key art.
 
-Reads OPENROUTER_API_KEY and OPENROUTER_BASE_URL from the repo's .env.
-Never prints the key. Raw model output lands in tools/generated/scenery,
-and the downscaled pixel art is written into assets/backgrounds.
+Images come from Google's Gemini API (see google_image.py, which has the key).
+Raw model output lands in tools/generated/scenery, and the downscaled pixel
+art is written into assets/backgrounds.
 
     python tools/generate_scenery.py            # generate + install
     python tools/generate_scenery.py --install  # re-run the pixel pass only
@@ -14,13 +14,8 @@ Grok CLI instead (see grok_image.py). Every game's art tools use this request.
 from __future__ import annotations
 
 import argparse
-import base64
-import io
-import json
 import os
 import sys
-import urllib.error
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -28,12 +23,12 @@ from PIL import Image, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import google_image  # noqa: E402
 import grok_image  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "tools" / "generated" / "scenery"
 OUT = ROOT / "assets" / "backgrounds"
-MODEL = "openai/gpt-image-2.5-flare"
 
 STYLE = (
     "16-bit pixel art video game background, chunky readable shapes, limited warm palette, "
@@ -151,52 +146,10 @@ def uses_grok() -> bool:
     return (os.environ.get("IMAGE_PROVIDER") or load_env().get("IMAGE_PROVIDER")) == "grok"
 
 
-def credentials() -> tuple[str, str]:
-    """The OpenRouter base URL and key that request_image takes. Grok needs neither."""
-    if uses_grok():
-        # Callers scrub the key from error text, and replacing "" would garble it.
-        return "", "grok-cli-login"
-    env = load_env()
-    key = env.get("OPENROUTER_API_KEY", "")
-    if not key:
-        sys.exit("OPENROUTER_API_KEY is missing from .env")
-    return env.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/"), key
-
-
-def request_image(base: str, key: str, prompt: str, aspect: str, transparent: bool) -> Image.Image:
+def request_image(prompt: str, aspect: str, transparent: bool) -> Image.Image:
     if uses_grok():
         return grok_image.request_image(prompt, aspect, transparent)
-    body = {
-        "model": MODEL,
-        "prompt": prompt,
-        "n": 1,
-        "aspect_ratio": aspect,
-        "quality": "high",
-        "background": "transparent" if transparent else "opaque",
-    }
-    req = urllib.request.Request(
-        f"{base}/images",
-        data=json.dumps(body).encode("utf-8"),
-        headers={
-            "Authorization": f"Bearer {key}",
-            "Content-Type": "application/json",
-            "HTTP-Referer": "http://localhost",
-            "X-Title": "Dunder Quest",
-        },
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=400) as response:
-            payload = json.loads(response.read().decode("utf-8", "replace"))
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", "replace")[:600].replace(key, "[REDACTED]")
-        raise RuntimeError(f"HTTP {exc.code} {detail}") from exc
-    data = payload.get("data") or []
-    if not data or "b64_json" not in data[0]:
-        raise RuntimeError("response had no b64_json")
-    image = Image.open(io.BytesIO(base64.b64decode(data[0]["b64_json"])))
-    image.load()
-    return image.convert("RGBA")
+    return google_image.request_image(prompt, aspect, transparent)
 
 
 def seamless(image: Image.Image, band: int) -> Image.Image:
@@ -244,10 +197,9 @@ def main() -> None:
     args = parser.parse_args()
     names = args.only or list(JOBS)
     if not args.install:
-        base, key = credentials()
         RAW.mkdir(parents=True, exist_ok=True)
         with ThreadPoolExecutor(max_workers=4) as pool:
-            futures = {pool.submit(request_image, base, key, *JOBS[n][:3]): n for n in names}
+            futures = {pool.submit(request_image, *JOBS[n][:3]): n for n in names}
             for future in as_completed(futures):
                 name = futures[future]
                 try:

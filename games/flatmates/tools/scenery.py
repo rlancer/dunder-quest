@@ -2,9 +2,7 @@
 
 Uses the Dunder Quest scenery helpers (the request, the seamless fold and the
 pixel pass) from ../../tools/generate_scenery.py, with this game's prompts.
-Reads OPENROUTER_API_KEY and OPENROUTER_BASE_URL from the repo's .env and
-never prints the key. Raw output lands in tools/generated/, pixel art in
-assets/backgrounds/.
+Raw output lands in tools/generated/, pixel art in assets/backgrounds/.
 
     python tools/scenery.py              # generate everything missing
     python tools/scenery.py flat_far     # just these
@@ -78,9 +76,9 @@ def install(name: str) -> None:
     print("installed", name)
 
 
-def generate(name: str, url: str, key: str) -> str:
+def generate(name: str) -> str:
     prompt, aspect, transparent, _size = JOBS[name]
-    image = base.request_image(url, key, prompt, aspect, transparent)
+    image = base.request_image(prompt, aspect, transparent)
     RAW.mkdir(parents=True, exist_ok=True)
     image.save(RAW / f"{name}.png")
     install(name)
@@ -94,9 +92,8 @@ def main() -> None:
         for name in names:
             install(name)
         return
-    url, key = base.credentials()
     with ThreadPoolExecutor(max_workers=4) as pool:
-        futures = {pool.submit(generate, name, url, key): name for name in names}
+        futures = {pool.submit(generate, name): name for name in names}
         for future in as_completed(futures):
             try:
                 future.result()

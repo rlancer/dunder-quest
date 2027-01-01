@@ -9,13 +9,16 @@ when named):
 A pose drawn from a sheet that's no longer around (raw sheets are git-ignored) uses the committed sprites named in
 SPRITES as its reference instead, so the character stays the same.
 
-Raw images go to content/videos/ai/<slug>/out/pixel_raw/ (git-ignored). Uses OpenRouter's image API (through the
-proxy; the key is a dummy). A new episode adds its own bg_* set to EPISODES and keeps PIX, BG, SHEET and the cast
-as written, so the series matches. The cast's sprites are already in content/videos/ai/art/."""
-import base64, io, json, sys, urllib.request
+Raw images go to content/videos/ai/<slug>/out/pixel_raw/ (git-ignored). Uses Google's Gemini API
+(games/dunder-quest/tools/google_image.py, which has the key). A new episode adds its own bg_* set to EPISODES and
+keeps PIX, BG, SHEET and the cast as written, so the series matches. The cast's sprites are already in content/videos/ai/art/."""
+import io, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "games/dunder-quest/tools"))
+import google_image  # noqa: E402
 
 AI = Path(__file__).resolve().parents[1]
 PIX = ("16-bit pixel art in the style of a 1990s point-and-click adventure game: chunky visible pixels, a limited "
@@ -126,16 +129,7 @@ def sheet(ref, raw):
     return buf.getvalue()
 
 def one(name, prompt, ratio, raw, ref=None):
-    body = {"model": "openai/gpt-image-2.5-flare", "prompt": prompt, "n": 1, "aspect_ratio": ratio, "quality": "high",
-            "background": "transparent" if name.startswith("sheet") else "opaque"}
-    if ref:
-        url = "data:image/png;base64," + base64.b64encode(sheet(ref, raw)).decode()
-        body["input_references"] = [{"type": "image_url", "image_url": {"url": url}}]
-    req = urllib.request.Request("https://openrouter.ai/api/v1/images", data=json.dumps(body).encode(), method="POST",
-        headers={"Authorization": "Bearer dummy", "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=600) as r:
-        data = json.loads(r.read())["data"][0]["b64_json"]
-    im = Image.open(io.BytesIO(base64.b64decode(data)))
+    im = google_image.request_image(prompt, ratio, name.startswith("sheet"), reference=sheet(ref, raw) if ref else None)
     im.save(raw / f"{name}.png")
     return f"{name} {im.size} {im.mode}"
 

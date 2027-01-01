@@ -36,7 +36,7 @@ A first run opens with a prologue (`ui/intro.gd`, replayed by the title's Story 
 
 Rob asked for the cast to be spoofs of that drama's characters: they are, as types (the worn-out chef in a white t-shirt and blue apron, the sharp one who runs the pass, the shouting relative out front, the deadpan fixer in the back), with invented names, and never drawn or voiced to resemble the actors.
 
-Art (`tools/scenery.py`) and music (`tools/music.py`) are generated through OpenRouter, effects are synthesized (`tools/sfx.py`), and **every line is voiced** (`tools/voice.py`, ElevenLabs' v4 through OpenRouter, one clip per line in `assets/voice/`, named for the speaker and the words): after editing a line in `data/shifts.json` or `ui/intro.gd`, run it again and import. A line's `say` spells a command the way it's said ("W C dash L") and may carry directions in square brackets.
+Art (`tools/scenery.py`) is generated through Google's Gemini API and music (`tools/music.py`) through OpenRouter, effects are synthesized (`tools/sfx.py`), and **every line is voiced** (`tools/voice.py`, ElevenLabs' v4 through OpenRouter, one clip per line in `assets/voice/`, named for the speaker and the words): after editing a line in `data/shifts.json` or `ui/intro.gd`, run it again and import. A line's `say` spells a command the way it's said ("W C dash L") and may carry directions in square brackets.
 
 Cloud sessions for this repo run in the `dunder-quest` environment, which holds the OpenRouter key as a network secret: there, a `.env` with `OPENROUTER_API_KEY=proxy-injected` is enough for the tools.
 

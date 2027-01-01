@@ -2,9 +2,7 @@
 
 Uses the Dunder Quest scenery helpers (the request and the pixel pass) from
 ../../dunder-quest/tools/generate_scenery.py, with this game's prompts.
-Reads OPENROUTER_API_KEY and OPENROUTER_BASE_URL from the repo's .env and
-never prints the key. Raw output lands in tools/generated/, pixel art in
-assets/backgrounds/.
+Raw output lands in tools/generated/, pixel art in assets/backgrounds/.
 
     python tools/scenery.py              # generate everything missing
     python tools/scenery.py deli golf    # just these
@@ -94,9 +92,9 @@ def install(name: str) -> None:
     print("installed", name, flush=True)
 
 
-def generate(name: str, url: str, key: str) -> str:
+def generate(name: str) -> str:
     prompt, aspect = JOBS[name]
-    image = base.request_image(url, key, prompt, aspect, False)
+    image = base.request_image(prompt, aspect, False)
     RAW.mkdir(parents=True, exist_ok=True)
     image.save(RAW / f"{name}.png")
     install(name)
@@ -110,14 +108,13 @@ def main() -> None:
         for name in names:
             install(name)
         return
-    url, key = base.credentials()
     with ThreadPoolExecutor(max_workers=4) as pool:
-        futures = {pool.submit(generate, name, url, key): name for name in names}
+        futures = {pool.submit(generate, name): name for name in names}
         for future in as_completed(futures):
             try:
                 future.result()
             except Exception as exc:  # noqa: BLE001
-                print("failed", futures[future], str(exc)[:300].replace(key, "[REDACTED]"), flush=True)
+                print("failed", futures[future], str(exc)[:300], flush=True)
 
 
 if __name__ == "__main__":
