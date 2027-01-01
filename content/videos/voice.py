@@ -1,8 +1,10 @@
-"""Voice a long-form video lesson's lines with Google or ElevenLabs.
+"""Voice a long-form video lesson's lines with Google or ElevenLabs, or a Short's with Google.
 
 Reads content/videos/<topic>/<slug>/video.json and makes a normalized mono Ogg
 clip for every beat missing from content/videos/<topic>/<slug>/voice/, named for
-who says it and what they say, so editing one line only regenerates that clip.
+who says it and what they say, so editing one line only regenerates that clip. It
+takes a Short's name too, if its cast has Google's voices; content/shorts/voice.py
+is for the rest.
 
     python3 content/videos/voice.py mcp-complete-guide          # missing clips
     python3 content/videos/voice.py mcp-complete-guide --redo   # every clip
@@ -47,10 +49,11 @@ GOOGLE_PRICE = 18 / 1e6  # dollars per token of speech, 25 tokens a second (Janu
 LOUDNESS = -16.0
 
 
-def video_folder(name: str) -> Path:
-    found = [p.parent for p in HERE.glob(f"*/{name}/video.json")]
+def script_of(name: str) -> Path:
+    """A video's video.json, or a Short's short.json."""
+    found = [*HERE.glob(f"*/{name}/video.json"), *(HERE.parent / "shorts").glob(f"*/{name}/short.json")]
     if not found:
-        raise SystemExit(f"no video lesson called {name} under content/videos/<topic>/")
+        raise SystemExit(f"no video lesson or Short called {name} under content/videos/<topic>/ or content/shorts/<topic>/")
     return found[0]
 
 
@@ -186,10 +189,13 @@ def main() -> None:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if not args:
         raise SystemExit(__doc__)
-    folder = video_folder(args[0])
-    video = json.loads((folder / "video.json").read_text(encoding="utf-8"))
+    script = script_of(args[0])
+    folder = script.parent
+    video = json.loads(script.read_text(encoding="utf-8"))
     out = folder / "voice"
     out.mkdir(exist_ok=True)
+    if script.name == "short.json" and any(not c["voice"].startswith(GOOGLE) for c in video["cast"].values()):
+        raise SystemExit("this Short has ElevenLabs voices: use content/shorts/voice.py")
     redo = "--redo" in sys.argv
     beats = [b for b in video["beats"] if not b.get("clip")]
     todo = [b for b in beats if redo or not (out / f"{clip_name(b)}.ogg").exists()]
@@ -223,7 +229,7 @@ def main() -> None:
     with ThreadPoolExecutor(max_workers=workers) as pool:
         failed = sum(0 if ok else 1 for ok in pool.map(one, todo))
     if "--prune" in sys.argv:
-        keep = {f"{clip_name(b)}.ogg" for b in beats}
+        keep = {f"{clip_name(b)}.ogg" for b in video["beats"]}
         for clip in out.glob("*.ogg"):
             if clip.name not in keep:
                 clip.unlink()

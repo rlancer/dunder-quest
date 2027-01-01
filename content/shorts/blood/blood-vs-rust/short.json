@@ -1,502 +1,1223 @@
 {
-  "title": "Blood programming language vs Rust: no lifetimes",
-  "series": "Buffer the Vampire Slayer",
-  "level": "advanced",
-  "url": "dunderquest.com",
-  "blood": "0.0.28",
-  "youtube": {
-    "title": "He's stable, she's pre-alpha. Blood language vs Rust #rustlang",
-    "description": "Buffer needs the longer weapon, right now. Ferrous, the Rust slayer, needs a form filled in first.\n\nThe same function in Rust and in Blood: return the longer of two borrowed strings. Rust needs a named lifetime in the signature here. Blood has no lifetime syntax: you return a view, and its compiler works out what it borrows from. Both then refuse to let you give away a string that's still borrowed.\n\nRust, refused: E0106, missing lifetime specifier\nfn longer(a: &str, b: &str) → &str {\n    if a.len() › b.len() { a } else { b }\n}\n\nRust, with a named lifetime\nfn longer‹'a›(a: &'a str, b: &'a str) → &'a str {\n    if a.len() › b.len() { a } else { b }\n}\n\nBlood\nfn longer(a: str, b: str) → view str {\n    if a.len() › b.len() { a } else { b }\n}\n\nRust refuses this: E0505\nlet win = longer(&a, &b);\ndrop(b);\nprintln!(\"{win}\");\n\nBlood refuses it too: live_view\nlet win = longer(a, b)\nbury(move b)\nstd.sys.Stdio.write_out(win)?\n\nBlood is early pre-alpha: checked with Blood 0.0.28, and it will change.\nhttps://github.com/anomalyco/blood\n\nLike and subscribe for more one-minute coding lessons. Learn free at https://dunderquest.com/\n\nBuffer the Vampire Slayer is a parody of Buffy the Vampire Slayer. It isn't affiliated with or endorsed by that show's makers, or by the Blood project.",
-    "tags": [
-      "blood programming language",
-      "blood vs rust",
-      "rust lifetimes",
-      "rust lifetimes explained",
-      "missing lifetime specifier",
-      "E0106",
-      "borrow checker",
-      "blood lang",
-      "memory safety",
-      "Buffer the Vampire Slayer",
-      "Dunder Quest"
-    ],
-    "playlists": [
-      "Shorts",
-      "Buffer the Vampire Slayer"
-    ],
-    "video": "NmUVr5mg9bk",
-    "published": "2026-12-31"
-  },
-  "lesson": [
-    {
-      "label": "Rust, refused: E0106, missing lifetime specifier",
-      "code": [
-        "fn longer(a: &str, b: &str) -> &str {",
-        "    if a.len() > b.len() { a } else { b }",
-        "}"
-      ]
-    },
-    {
-      "label": "Rust, with a named lifetime",
-      "code": [
-        "fn longer<'a>(a: &'a str, b: &'a str) -> &'a str {",
-        "    if a.len() > b.len() { a } else { b }",
-        "}"
-      ]
-    },
-    {
-      "label": "Blood",
-      "code": [
-        "fn longer(a: str, b: str) -> view str {",
-        "    if a.len() > b.len() { a } else { b }",
-        "}"
-      ]
-    },
-    {
-      "label": "Rust refuses this: E0505",
-      "code": [
-        "let win = longer(&a, &b);",
-        "drop(b);",
-        "println!(\"{win}\");"
-      ]
-    },
-    {
-      "label": "Blood refuses it too: live_view",
-      "code": [
-        "let win = longer(a, b)",
-        "bury(move b)",
-        "std.sys.Stdio.write_out(win)?"
-      ]
-    }
+ "title": "Blood programming language vs Rust: no lifetimes",
+ "series": "What We Do in the Heap",
+ "level": "advanced",
+ "url": "dunderquest.com",
+ "blood": "0.0.28",
+ "youtube": {
+  "title": "She left him for something stable. Blood language vs Rust #rustlang",
+  "description": "Helga uses Rust, and wants a form filled in. Kor uses Blood, and would like her to come home. All she wants is to borrow the longer axe.\n\nIt's the same function in both: return the longer of two borrowed strings. Rust needs a named lifetime in this signature. Blood has no lifetime syntax: you return a view, and its compiler works out what it borrows from. Then both refuse to let the Baron give away an axe that's still borrowed.\n\nRust refuses this: E0106, missing lifetime specifier\nfn longer(\n    a: &str,\n    b: &str,\n) → &str {\n    if a.len() › b.len() { a } else { b }\n}\n\nRust, with a named lifetime\nfn longer‹'a›(\n    a: &'a str,\n    b: &'a str,\n) → &'a str {\n    if a.len() › b.len() { a } else { b }\n}\n\nBlood\nfn longer(a: str, b: str)\n    → view str {\n    if a.len() › b.len() { a } else { b }\n}\n\nRust won't let you give away what's borrowed: E0505\nlet axe = longer(&a, &b);\ngive(b);\nswing(axe);\n\nNor will Blood: live_view\nlet axe = longer(a, b)\ngive(move b)\nswing(axe)?\n\nBlood is early pre-alpha: every program here was checked with Blood 0.0.28, it will change a lot, and its ownership checker has known gaps, so it can still miss a mistake.\nhttps://github.com/anomalyco/blood\n\nThe whole series, five episodes: https://www.youtube.com/watch?v=UTogWrYVlUM\n\nLike and subscribe for more one-minute coding lessons. Learn free at https://dunderquest.com/\n\nA parody of What We Do in the Shadows, with our own cast. Not affiliated with or endorsed by its makers, or by Blood's.",
+  "tags": [
+   "blood programming language",
+   "blood lang",
+   "blood vs rust",
+   "rust lifetimes",
+   "rust lifetimes explained",
+   "missing lifetime specifier",
+   "E0106",
+   "E0505",
+   "borrow checker",
+   "what we do in the shadows parody",
+   "Dunder Quest"
   ],
-  "fps": 30,
-  "tempo": 1.15,
-  "background": "content/videos/blood/art/graveyard.jpg",
-  "music": {
-    "file": "content/videos/blood/music/slayer.ogg",
-    "gain_db": -15,
-    "duck": true
-  },
-  "sfx": "content/videos/hosting/sfx",
-  "sfxFiles": {
-    "creak": "content/videos/blood/sfx/creak.ogg",
-    "bats": "content/videos/blood/sfx/bats.ogg",
-    "poof": "content/videos/blood/sfx/poof.ogg",
-    "stab": "content/videos/blood/sfx/stab.ogg",
-    "pencil": "content/videos/blood/sfx/pencil.ogg",
-    "rubber": "content/videos/blood/sfx/rubber.ogg",
-    "bell": "content/videos/blood/sfx/bell.ogg",
-    "stamp": "content/videos/blood/sfx/rubber.ogg"
-  },
-  "sfxGain": {
-    "stab": -17,
-    "creak": -10,
-    "bats": -12,
-    "poof": -12,
-    "pencil": -13,
-    "rubber": -7,
-    "bell": -12,
-    "whoosh": -15,
-    "slam": -11,
-    "cheer": -15,
-    "sad": -15,
-    "blip": -14,
-    "type": -14,
-    "sting": -12,
-    "alarm": -18,
-    "scratch": -12,
-    "stamp": -7
-  },
-  "cast": {
-    "buffer": {
-      "name": "Buffer",
-      "voice": "o9B86nZP8mMLaT5FBEzP"
-    },
-    "ferrous": {
-      "name": "Ferrous",
-      "voice": "TLS15X9bCEDl1vGoUK57"
-    },
-    "vlad": {
-      "name": "Vlad",
-      "voice": "4MQev7xxYPuQHlUvk604"
-    }
-  },
-  "programs": {
-    "rust_plain": {
-      "lang": "rust",
-      "lines": [
-        "fn longer(a: &str, b: &str) -> &str {",
-        "    if a.len() > b.len() { a } else { b }",
-        "}"
-      ],
-      "after": [
-        "fn main() {}"
-      ],
-      "refused": {
-        "code": "E0106",
-        "message": "missing lifetime specifier"
-      },
-      "hot": [
-        0
-      ]
-    },
-    "rust_form": {
-      "lang": "rust",
-      "lines": [
-        "fn longer<'a>(a: &'a str, b: &'a str) -> &'a str {",
-        "    if a.len() > b.len() { a } else { b }",
-        "}"
-      ],
-      "after": [
-        "fn main() { println!(\"{}\", longer(\"stake\", \"garlic\")); }"
-      ],
-      "prints": "garlic",
-      "mark": [
-        "<'a>",
-        "&'a"
-      ]
-    },
-    "blood_view": {
-      "lang": "blood",
-      "lines": [
-        "fn longer(a: str, b: str) -> view str {",
-        "    if a.len() > b.len() { a } else { b }",
-        "}"
-      ],
-      "after": [
-        "",
-        "pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {",
-        "    std.sys.Stdio.write_out(longer(\"stake\", \"garlic\"))?",
-        "}"
-      ],
-      "prints": "garlic",
-      "mark": [
-        "view str"
-      ]
-    },
-    "rust_grave": {
-      "lang": "rust",
-      "before": [
-        "fn longer<'a>(a: &'a str, b: &'a str) -> &'a str {",
-        "    if a.len() > b.len() { a } else { b }",
-        "}",
-        "fn main() {",
-        "let (a, b) = (String::from(\"stake\"), String::from(\"garlic\"));"
-      ],
-      "lines": [
-        "let win = longer(&a, &b);",
-        "drop(b);",
-        "println!(\"{win}\");"
-      ],
-      "after": [
-        "}"
-      ],
-      "refused": {
-        "code": "E0505",
-        "message": "cannot move out of `b` because it is borrowed"
-      },
-      "hot": [
-        1
-      ]
-    },
-    "blood_grave": {
-      "lang": "blood",
-      "before": [
-        "fn longer(a: str, b: str) -> view str {",
-        "    if a.len() > b.len() { a } else { b }",
-        "}",
-        "",
-        "fn bury(move who: str) {}",
-        "",
-        "pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {",
-        "    let a = \"stake\".clone()",
-        "    let b = \"garlic\".clone()"
-      ],
-      "lines": [
-        "let win = longer(a, b)",
-        "bury(move b)",
-        "std.sys.Stdio.write_out(win)?"
-      ],
-      "after": [
-        "}"
-      ],
-      "refused": {
-        "code": "live_view",
-        "message": "cannot mutate or move `b` while view `win`"
-      },
-      "hot": [
-        1
-      ]
-    }
-  },
-  "beats": [
-    {
-      "who": "buffer",
-      "text": "Quick! Hand me whichever's longer!",
-      "say": "[mid-fight, shouting] Quick! Hand me whichever's LONGER!",
-      "shot": [
-        [
-          "fight",
-          0,
-          -0.29
-        ]
-      ],
-      "do": [
-        {
-          "at": 0.0,
-          "kind": "sound",
-          "sfx": "whoosh"
-        }
-      ],
-      "title": "BLOOD <em>VS</em> RUST",
-      "hold": 0.3
-    },
-    {
-      "who": "ferrous",
-      "text": "Aye. But which one are ye borrowing?",
-      "say": "[calm, deep, smouldering] Aye. [slowly] But which one are ye... borrowing?",
-      "shot": "aye",
-      "do": [
-        {
-          "at": 0,
-          "kind": "cue",
-          "sfx": "creak"
-        }
-      ],
-      "title": "BLOOD <em>VS</em> RUST"
-    },
-    {
-      "who": "buffer",
-      "text": "Does it matter?!",
-      "say": "[straining, exasperated] Does it MATTER?!",
-      "shot": "matter",
-      "do": []
-    },
-    {
-      "who": "ferrous",
-      "text": "In Rust, it does. This won't compile.",
-      "say": "[patient, proud] In Rust, it does. This won't compile.",
-      "shot": "rust",
-      "do": [
-        {
-          "at": 0,
-          "kind": "code",
-          "show": [
-            "rust_plain"
-          ],
-          "sfx": "type"
-        },
-        {
-          "at": "end-0.6",
-          "stamp": "REFUSED",
-          "ok": false,
-          "check": "compiles",
-          "sfx": "stab"
-        }
-      ],
-      "title": "A, <em>OR</em> B?",
-      "hold": 0.5
-    },
-    {
-      "who": "ferrous",
-      "text": "Name the lifetime. Tick A. Everywhere.",
-      "say": "[blissful, savouring paperwork] Name the lifetime. [writing] Tick A. [content sigh] Everywhere.",
-      "shot": "form",
-      "do": [
-        {
-          "at": 0,
-          "kind": "code",
-          "show": [
-            "rust_form"
-          ],
-          "sfx": "pencil"
-        },
-        {
-          "at": "end-0.5",
-          "stamp": "COMPILES",
-          "ok": true,
-          "check": "compiles",
-          "sfx": "cheer"
-        }
-      ],
-      "title": "NAME THE <em>LIFETIME</em>",
-      "hold": 0.5
-    },
-    {
-      "who": "buffer",
-      "text": "In Blood, I just return a view!",
-      "say": "[breezy, over her shoulder] In Blood, I just return a VIEW!",
-      "shot": [
-        [
-          "view",
-          2.75
-        ],
-        [
-          "swing",
-          0
-        ]
-      ],
-      "do": [
-        {
-          "at": 0,
-          "kind": "code",
-          "show": [
-            "blood_view"
-          ],
-          "sfx": "type"
-        },
-        {
-          "at": "end-0.6",
-          "stamp": "COMPILES",
-          "ok": true,
-          "check": "compiles",
-          "sfx": "cheer"
-        },
-        {
-          "at": 2.72,
-          "kind": "cue",
-          "sfx": "whoosh"
-        },
-        {
-          "at": 2.98,
-          "kind": "sound",
-          "sfx": "stab"
-        },
-        {
-          "at": 3.2,
-          "kind": "sound",
-          "sfx": "poof"
-        }
-      ],
-      "title": "BLOOD: A <em>VIEW</em>",
-      "hold": 2.75
-    },
-    {
-      "who": "buffer",
-      "text": "Done.",
-      "say": "[brisk, satisfied] Done.",
-      "shot": [
-        [
-          "swing",
-          0,
-          3.0
-        ]
-      ],
-      "do": [],
-      "hold": 0.3
-    },
-    {
-      "who": "ferrous",
-      "text": "No form? Then who tracks the loan?",
-      "say": "[scandalised, quietly impressed] No form? Then who tracks the loan?",
-      "shot": "noform",
-      "do": []
-    },
-    {
-      "who": "buffer",
-      "text": "The compiler works it out.",
-      "say": "[flirting, smug] The compiler works it out.",
-      "shot": "smug",
-      "do": []
-    },
-    {
-      "who": "vlad",
-      "text": "Then I'll bury the garlic.",
-      "say": "[jealous, menacing] Then I'll bury the garlic.",
-      "shot": "jealous",
-      "do": [
-        {
-          "at": 0.2,
-          "kind": "code",
-          "show": [
-            "rust_grave",
-            "blood_grave"
-          ],
-          "sfx": "type"
-        }
-      ]
-    },
-    {
-      "who": "buffer",
-      "text": "No! It's still borrowed!",
-      "say": "[shouting] No! It's still borrowed!",
-      "shot": [
-        [
-          "both",
-          0,
-          0,
-          330
-        ]
-      ],
-      "do": [
-        {
-          "at": 0.3,
-          "stamp": "REFUSED TWICE",
-          "ok": false,
-          "check": "compiles",
-          "sfx": "stab"
-        }
-      ],
-      "title": "<em>BOTH</em> SAY NO",
-      "hold": 1.8,
-      "clip": "content/shorts/blood/blood-vs-rust/voice/both.ogg",
-      "speaker": "Buffer and Ferrous"
-    },
-    {
-      "who": "ferrous",
-      "text": "I've been stable since twenty fifteen.",
-      "say": "[very low, intimate, romantic] I've been... stable. Since twenty fifteen.",
-      "shot": "stable",
-      "do": [
-        {
-          "at": 0,
-          "kind": "cue",
-          "sfx": "bell"
-        }
-      ],
-      "title": "STABLE SINCE <em>2015</em>"
-    },
-    {
-      "who": "buffer",
-      "text": "Stable? I'm pre-alpha. My checker's got gaps.",
-      "say": "[breathless] Stable? [confessing, vulnerable] I'm pre-alpha. My checker's got gaps.",
-      "shot": "gaps",
-      "do": [],
-      "title": "STILL <em>PRE-ALPHA</em>"
-    },
-    {
-      "who": "vlad",
-      "text": "I am right here.",
-      "say": "[wounded, flat] I am RIGHT here.",
-      "shot": "here",
-      "do": [
-        {
-          "at": 0,
-          "kind": "cue",
-          "sfx": "scratch"
-        }
-      ],
-      "hold": 0.9
-    },
-    {
-      "who": "buffer",
-      "text": "Like and subscribe for more one-minute coding lessons. Learn free at dunderquest.com.",
-      "say": "[upbeat] Like and subscribe for more one-minute coding lessons. Learn free at dunder quest dot com.",
-      "shot": [
-        [
-          "here",
-          0,
-          5.5
-        ]
-      ],
-      "do": [
-        {
-          "at": 0,
-          "end": true,
-          "sfx": "sting"
-        }
-      ]
-    }
+  "playlists": [
+   "Shorts",
+   "What We Do in the Heap"
   ],
-  "coverAt": 4.0
+  "video": "NOkfAsOtMLc",
+  "published": "2027-01-01"
+ },
+ "lesson": [
+  {
+   "label": "Rust refuses this: E0106, missing lifetime specifier",
+   "code": [
+    "fn longer(",
+    "    a: &str,",
+    "    b: &str,",
+    ") -> &str {",
+    "    if a.len() > b.len() { a } else { b }",
+    "}"
+   ]
+  },
+  {
+   "label": "Rust, with a named lifetime",
+   "code": [
+    "fn longer<'a>(",
+    "    a: &'a str,",
+    "    b: &'a str,",
+    ") -> &'a str {",
+    "    if a.len() > b.len() { a } else { b }",
+    "}"
+   ]
+  },
+  {
+   "label": "Blood",
+   "code": [
+    "fn longer(a: str, b: str)",
+    "    -> view str {",
+    "    if a.len() > b.len() { a } else { b }",
+    "}"
+   ]
+  },
+  {
+   "label": "Rust won't let you give away what's borrowed: E0505",
+   "code": [
+    "let axe = longer(&a, &b);",
+    "give(b);",
+    "swing(axe);"
+   ]
+  },
+  {
+   "label": "Nor will Blood: live_view",
+   "code": [
+    "let axe = longer(a, b)",
+    "give(move b)",
+    "swing(axe)?"
+   ]
+  }
+ ],
+ "fps": 30,
+ "tempo": 1.18,
+ "lipsync": true,
+ "deepTimes": true,
+ "coverAt": 1,
+ "hook": {
+  "big": [
+   "She left him",
+   "for Rust"
+  ],
+  "small": "something stable",
+  "size": 150
+ },
+ "background": "content/videos/blood/heap/art/tall-nook.jpg",
+ "art": {
+  "grain": "content/videos/blood/heap/art/grain.jpg",
+  "tall-garden": "content/videos/blood/heap/art/tall-garden.jpg",
+  "tall-nook": "content/videos/blood/heap/art/tall-nook.jpg"
+ },
+ "music": {
+  "file": "content/videos/blood/heap/music/polka.ogg",
+  "gain_db": -12,
+  "duck": {
+   "ratio": 5
+  }
+ },
+ "sfxFiles": {
+  "boom": "content/videos/python/sfx/boom.ogg",
+  "choir": "content/videos/python/sfx/choir.ogg",
+  "ding": "content/videos/python/sfx/ding.ogg",
+  "door": "content/videos/blood/heap/sfx/door.ogg",
+  "fanfare": "content/videos/python/sfx/fanfare.ogg",
+  "pop": "content/videos/python/sfx/pop.ogg",
+  "sad": "content/videos/python/sfx/sad.ogg",
+  "stamp": "content/videos/git/sfx/stamp.ogg",
+  "whoosh": "content/videos/python/sfx/whoosh.ogg"
+ },
+ "sfxGain": {
+  "boom": -10,
+  "choir": -12,
+  "ding": -13,
+  "door": -11,
+  "fanfare": -12,
+  "pop": -14,
+  "sad": -10,
+  "stamp": -9,
+  "whoosh": -14
+ },
+ "cast": {
+  "kor": {
+   "name": "Kor the Dumped",
+   "voice": "google:Algenib",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful"
+  },
+  "malloca": {
+   "name": "Countess Malloca",
+   "voice": "google:Gacrux",
+   "style": "grand, imperious and delighted with herself"
+  },
+  "freeman": {
+   "name": "Baron Freeman",
+   "voice": "google:Algieba",
+   "style": "smooth, pompous, languid and very pleased"
+  },
+  "doug": {
+   "name": "Doug Bugg",
+   "voice": "google:Achird",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift"
+  },
+  "helga": {
+   "name": "Helga",
+   "voice": "google:Sulafat",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything"
+  }
+ },
+ "programs": {
+  "rust_plain": {
+   "lang": "rust",
+   "file": "axe.rs",
+   "lines": [
+    "fn longer(",
+    "    a: &str,",
+    "    b: &str,",
+    ") -> &str {"
+   ],
+   "after": [
+    "    if a.len() > b.len() { a } else { b }",
+    "}",
+    "fn main() {}"
+   ],
+   "refused": {
+    "code": "E0106",
+    "message": "missing lifetime specifier"
+   }
+  },
+  "rust_form": {
+   "lang": "rust",
+   "file": "axe.rs",
+   "lines": [
+    "fn longer<'a>(",
+    "    a: &'a str,",
+    "    b: &'a str,",
+    ") -> &'a str {"
+   ],
+   "after": [
+    "    if a.len() > b.len() { a } else { b }",
+    "}",
+    "fn main() { println!(\"{}\", longer(\"Steve\", \"Skullbiter\")); }"
+   ],
+   "prints": "Skullbiter"
+  },
+  "blood_view": {
+   "lang": "blood",
+   "file": "axe.blood",
+   "lines": [
+    "fn longer(a: str, b: str)",
+    "    -> view str {"
+   ],
+   "after": [
+    "    if a.len() > b.len() { a } else { b }",
+    "}",
+    "",
+    "pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {",
+    "    std.sys.Stdio.write_out(longer(\"Steve\", \"Skullbiter\"))?",
+    "}"
+   ],
+   "prints": "Skullbiter"
+  },
+  "rust_lent": {
+   "lang": "rust",
+   "file": "axe.rs",
+   "lines": [
+    "let axe = longer(&a, &b);",
+    "give(b);",
+    "swing(axe);"
+   ],
+   "before": [
+    "fn longer<'a>(",
+    "    a: &'a str,",
+    "    b: &'a str,",
+    ") -> &'a str {",
+    "    if a.len() > b.len() { a } else { b }",
+    "}",
+    "fn give(_thing: String) {}",
+    "fn swing(axe: &str) { println!(\"{axe}\"); }",
+    "fn main() {",
+    "let (a, b) = (String::from(\"Steve\"), String::from(\"Skullbiter\"));"
+   ],
+   "after": [
+    "}"
+   ],
+   "refused": {
+    "code": "E0505",
+    "message": "cannot move out of `b` because it is borrowed"
+   }
+  },
+  "blood_lent": {
+   "lang": "blood",
+   "file": "axe.blood",
+   "lines": [
+    "let axe = longer(a, b)",
+    "give(move b)",
+    "swing(axe)?"
+   ],
+   "before": [
+    "fn longer(a: str, b: str)",
+    "    -> view str {",
+    "    if a.len() > b.len() { a } else { b }",
+    "}",
+    "",
+    "fn give(move thing: str) {}",
+    "fn swing(axe: str) needs { std.sys.Stdio } fails { std.sys.IoError } {",
+    "    std.sys.Stdio.write_out(axe)?",
+    "}",
+    "",
+    "pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {",
+    "    let (a, b) = (\"Steve\", \"Skullbiter\")"
+   ],
+   "after": [
+    "}"
+   ],
+   "refused": {
+    "code": "live_view",
+    "message": "cannot mutate or move `b` while view `axe` borrows it"
+   }
+  }
+ },
+ "beats": [
+  {
+   "who": "helga",
+   "text": "I left him for something STABLE.",
+   "hold": 0.35,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-nook",
+     "chars": [
+      {
+       "who": "helga",
+       "x": 540,
+       "pose": "hips",
+       "flip": false,
+       "face": {
+        "look": 0
+       }
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "helga",
+       "z": 1.3
+      },
+      {
+       "at": 0.2,
+       "on": "helga",
+       "z": 1.45,
+       "slow": 2
+      }
+     ],
+     "tag": {
+      "at": "STABLE",
+      "name": "Helga",
+      "line": "uses Rust",
+      "until": "end+0.4"
+     },
+     "sounds": [
+      [
+       "STABLE",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "I have CHANGED.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, earnest, pleading",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-nook",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 540,
+       "pose": "clutch",
+       "flip": false,
+       "face": {
+        "look": 0
+       }
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "kor",
+       "z": 1.5
+      }
+     ],
+     "tag": {
+      "at": 0.1,
+      "name": "Kor the Dumped",
+      "line": "uses Blood",
+      "until": "end+0.2"
+     }
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "He has. Nearly every DAY.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, dry, tired",
+   "hold": 0.45,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-nook",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 540,
+       "pose": "sip",
+       "flip": false,
+       "held": "mug",
+       "face": {
+        "look": 0
+       }
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "doug",
+       "z": 1.6
+      }
+     ],
+     "tag": {
+      "at": "Nearly",
+      "name": "Doug Bugg",
+      "line": "has read the release notes",
+      "until": "end+0.5"
+     }
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "Kor. I need to borrow an axe. The longer one.",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything; here, all business",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-garden",
+     "chars": [
+      {
+       "who": "helga",
+       "x": 205,
+       "pose": "hips",
+       "flip": false,
+       "s": 0.95
+      },
+      {
+       "who": "kor",
+       "x": 765,
+       "pose": "arms",
+       "flip": true,
+       "s": 0.85,
+       "held": "axeb",
+       "heldL": "axea"
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 540,
+       "y": 980,
+       "z": 1
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "door"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "TAKE it, my love!",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, swept away",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-garden",
+     "chars": [
+      {
+       "who": "helga",
+       "x": 270,
+       "pose": "fold",
+       "flip": false
+      },
+      {
+       "who": "kor",
+       "x": 790,
+       "pose": "declare",
+       "flip": true,
+       "held": "axeb",
+       "heldL": "axea"
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 600,
+       "y": 980,
+       "z": 1.12
+      }
+     ],
+     "sounds": [
+      [
+       "TAKE",
+       "choir"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "Not without the FORM.",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything; here, deadpan",
+   "hold": 0.1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-garden",
+     "chars": [
+      {
+       "who": "helga",
+       "x": 270,
+       "pose": "hold",
+       "flip": false,
+       "held": "sheet"
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "helga",
+       "z": 1.5,
+       "dx": 70
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "In Rust, this hands you one of two axes. It won't compile till you say WHICH one.",
+   "hold": 0.15,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-garden",
+     "chars": [
+      {
+       "who": "helga",
+       "x": 260,
+       "pose": "hold",
+       "s": 0.88,
+       "flip": false,
+       "held": "sheet"
+      },
+      {
+       "who": "doug",
+       "x": 840,
+       "s": 0.95,
+       "flip": true
+      }
+     ],
+     "code": {
+      "program": "rust_plain",
+      "lit": [
+       {
+        "at": "hands",
+        "line": 3,
+        "word": "&str"
+       },
+       {
+        "at": "two",
+        "line": 1,
+        "word": "&str"
+       },
+       {
+        "at": "two",
+        "line": 2,
+        "word": "&str"
+       }
+      ],
+      "runs": [
+       {
+        "at": "compile",
+        "cmd": "rustc axe.rs",
+        "out": [
+         {
+          "text": "missing lifetime specifier",
+          "bad": true
+         }
+        ]
+       }
+      ]
+     },
+     "sounds": [
+      [
+       "compile",
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "Tick a. Tick a. Tick a. Tick a.",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything; here, brisk, filling in a form, enjoying it",
+   "say": "Tick, A. Tick, A. Tick, A. Tick, A.",
+   "hold": 0.15,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-garden",
+     "chars": [
+      {
+       "who": "helga",
+       "x": 270,
+       "pose": "read",
+       "flip": false,
+       "held": "sheet"
+      },
+      {
+       "who": "kor",
+       "x": 870,
+       "pose": "deadpan",
+       "flip": true,
+       "s": 0.9
+      }
+     ],
+     "code": {
+      "program": "rust_form",
+      "lit": [
+       {
+        "at": "a",
+        "line": 0,
+        "word": "'a"
+       },
+       {
+        "at": "a#2",
+        "line": 1,
+        "word": "'a"
+       },
+       {
+        "at": "a#3",
+        "line": 2,
+        "word": "'a"
+       },
+       {
+        "at": "a#4",
+        "line": 3,
+        "word": "'a"
+       }
+      ],
+      "runs": []
+     },
+     "sounds": [
+      [
+       "a",
+       "pop"
+      ],
+      [
+       "a#2",
+       "pop"
+      ],
+      [
+       "a#3",
+       "pop"
+      ],
+      [
+       "a#4",
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "In Blood, there is no form! It is a VIEW!",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, triumphant",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-garden",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 200,
+       "pose": "idle",
+       "flip": false
+      },
+      {
+       "who": "kor",
+       "x": 790,
+       "pose": "declare",
+       "flip": true,
+       "held": "axeb",
+       "heldL": "axea",
+       "s": 0.94
+      }
+     ],
+     "code": {
+      "program": "blood_view",
+      "lit": [
+       {
+        "at": "VIEW",
+        "line": 1,
+        "word": "view str"
+       }
+      ],
+      "runs": []
+     },
+     "sounds": [
+      [
+       "VIEW",
+       "fanfare"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "Then who knows whose it IS?",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything; here, sceptical",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-garden",
+     "chars": [
+      {
+       "who": "helga",
+       "x": 270,
+       "pose": "shrug",
+       "flip": false
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "helga",
+       "z": 1.5,
+       "dx": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "The compiler works it out.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-garden",
+     "chars": [
+      {
+       "who": "helga",
+       "x": 300,
+       "pose": "hold",
+       "flip": false,
+       "held": "axeb"
+      },
+      {
+       "who": "doug",
+       "x": 880,
+       "pose": "count",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 560,
+       "y": 1000,
+       "z": 1.06
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "freeman",
+   "text": "I'll just give this one BACK.",
+   "style": "smooth, pompous, languid and very pleased; here, airy and helpful",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-garden",
+     "chars": [
+      {
+       "who": "helga",
+       "x": 250,
+       "pose": "hold",
+       "flip": false,
+       "held": "axeb",
+       "cues": [
+        {
+         "at": "give",
+         "pose": "gasp",
+         "held": null
+        }
+       ]
+      },
+      {
+       "who": "freeman",
+       "x": 1400,
+       "pose": "idle",
+       "flip": true,
+       "cues": [
+        {
+         "at": 0,
+         "x": 620,
+         "speed": 2
+        },
+        {
+         "at": "give",
+         "x": 830,
+         "pose": "hold",
+         "held": "axeb",
+         "flip": true,
+         "back": true
+        }
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 540,
+       "y": 990,
+       "z": 1.06
+      }
+     ],
+     "sounds": [
+      [
+       "give",
+       "whoosh"
+      ]
+     ],
+     "tag": {
+      "at": 0.3,
+      "name": "Baron Freeman",
+      "line": "is helping",
+      "until": "end"
+     }
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "It's still BORROWED!",
+   "clip": "content/shorts/blood/blood-vs-rust/voice/both.ogg",
+   "also": [
+    "helga"
+   ],
+   "hold": 0.15,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-garden",
+     "chars": [
+      {
+       "who": "freeman",
+       "x": 540,
+       "pose": "horror",
+       "s": 1.04,
+       "flip": false,
+       "face": {
+        "look": 0
+       }
+      },
+      {
+       "who": "helga",
+       "x": 150,
+       "pose": "point",
+       "flip": false,
+       "s": 0.92
+      },
+      {
+       "who": "kor",
+       "x": 940,
+       "pose": "point",
+       "flip": true,
+       "s": 0.84
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "bareaxe",
+       "x": 540,
+       "y": 640,
+       "args": [
+        "b"
+       ],
+       "s": 1.25,
+       "front": true
+      }
+     ],
+     "shakes": [
+      {
+       "at": "BORROWED",
+       "k": 1.2
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 540,
+       "y": 980,
+       "z": 1.08
+      }
+     ],
+     "sounds": [
+      [
+       "BORROWED",
+       "boom"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "Same mistake. Rust says no. And Blood says no.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-garden",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 270,
+       "flip": false
+      },
+      {
+       "who": "freeman",
+       "x": 800,
+       "pose": "sad",
+       "flip": true,
+       "held": "axeb"
+      }
+     ],
+     "code": {
+      "program": "rust_lent",
+      "lit": [
+       {
+        "at": 0,
+        "line": 1,
+        "bad": true
+       }
+      ],
+      "runs": [
+       {
+        "at": "Rust",
+        "cmd": "rustc axe.rs",
+        "out": [
+         {
+          "text": "cannot move out of `b`",
+          "bad": true
+         }
+        ]
+       }
+      ]
+     },
+     "sounds": [
+      [
+       "says",
+       "stamp"
+      ]
+     ]
+    },
+    {
+     "at": "@And",
+     "kind": "scene",
+     "back": "tall-garden",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 270,
+       "pose": "point",
+       "flip": false
+      },
+      {
+       "who": "freeman",
+       "x": 800,
+       "pose": "sad",
+       "flip": true,
+       "held": "axeb"
+      }
+     ],
+     "code": {
+      "program": "blood_lent",
+      "lit": [
+       {
+        "at": 0,
+        "line": 1,
+        "bad": true
+       }
+      ],
+      "runs": [
+       {
+        "at": 0.05,
+        "cmd": "blood check",
+        "out": [
+         {
+          "text": "cannot mutate or move `b`",
+          "bad": true
+         }
+        ]
+       }
+      ]
+     },
+     "sounds": [
+      [
+       0.5,
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "We AGREE. Helga... come home.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, tender, hopeful",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-garden",
+     "chars": [
+      {
+       "who": "helga",
+       "x": 270,
+       "pose": "idle",
+       "flip": false
+      },
+      {
+       "who": "kor",
+       "x": 790,
+       "pose": "clutch",
+       "flip": true
+      }
+     ],
+     "music": "content/videos/blood/heap/music/polka.ogg",
+     "cams": [
+      {
+       "at": 0,
+       "x": 540,
+       "y": 980,
+       "z": 1.08
+      },
+      {
+       "at": "come",
+       "on": "kor",
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "Are you STABLE?",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything; here, gentle but firm",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-garden",
+     "chars": [
+      {
+       "who": "helga",
+       "x": 270,
+       "pose": "fold",
+       "flip": false
+      },
+      {
+       "who": "kor",
+       "x": 790,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "helga",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "I am... early pre-alpha. With known gaps.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, crushed, an honest confession",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-garden",
+     "chars": [
+      {
+       "who": "helga",
+       "x": 270,
+       "pose": "fold",
+       "flip": false
+      },
+      {
+       "who": "kor",
+       "x": 790,
+       "pose": "sad",
+       "flip": true,
+       "face": {
+        "look": 0
+       }
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "kor",
+       "z": 1.6
+      },
+      {
+       "at": 0.3,
+       "on": "kor",
+       "z": 1.95,
+       "slow": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "Ring me at one point oh.",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything; here, kind, already leaving",
+   "hold": 0.35,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-garden",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 790,
+       "pose": "cry",
+       "flip": true
+      },
+      {
+       "who": "helga",
+       "x": 270,
+       "pose": "hold",
+       "flip": false,
+       "held": "axeb",
+       "cues": [
+        {
+         "at": "one",
+         "x": -420,
+         "speed": 0.9,
+         "pose": "hold"
+        }
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 540,
+       "y": 1000,
+       "z": 1.06
+      }
+     ],
+     "sounds": [
+      [
+       "end",
+       "sad"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "malloca",
+   "text": "Like and subscribe. I'll mind the AXE.",
+   "style": "grand, imperious and delighted with herself; here, greedy and smooth",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-nook",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": 540,
+       "pose": "proud",
+       "s": 1.2,
+       "cues": [
+        {
+         "at": "AXE",
+         "pose": "scheme",
+         "eye": "normal"
+        }
+       ]
+      }
+     ],
+     "link": true,
+     "cams": [
+      {
+       "at": 0,
+       "x": 540,
+       "y": 1000,
+       "z": 1.04
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "whoosh"
+      ],
+      [
+       "AXE",
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
 }

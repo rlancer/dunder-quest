@@ -176,7 +176,7 @@ export function check(): string[] {
             if (topic === "git" && json.game === "prince" && who !== "narrator") {
               returningCast.set(`Prince of Versions:${who}`, `${info.name}:${voice}`);
             }
-            if (topic === "hosting" && json.series === "Hosting Nightmares" && !usedVoices.has(voice)) {
+            if (["hosting Hosting Nightmares", "blood What We Do in the Heap"].includes(`${topic} ${json.series}`) && !usedVoices.has(voice)) {
               returningCast.set(`${json.series}:${who}`, `${info.name}:${voice}`);
             }
             if (!usedVoices.has(voice)) usedVoices.set(voice, `${topic}/${name}.${who}`);

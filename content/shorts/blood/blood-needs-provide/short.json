@@ -1,460 +1,1194 @@
 {
-  "title": "Blood programming language: needs and provide, explained",
-  "series": "Buffer the Vampire Slayer",
-  "level": "intermediate",
-  "url": "dunderquest.com",
-  "blood": "0.0.28",
-  "youtube": {
-    "title": "My ex wants in. Blood programming language: needs #coding",
-    "description": "Vlad wants into Buffer's party, and he needs an invitation in writing. So does a function that reads a file in Blood.\n\nIn Blood, a function lists the services it uses, such as the file system, in its signature with needs. Leave it out and it doesn't compile. A test swaps the real service for a fake one with provide, so it never touches the disk.\n\nRefused: service_wiring\nfn guest_list() → str {\n    std.sys.Fs.read_text(\"guests.txt\") ?? \"nobody\"\n}\n\nSay what it needs\nfn guest_list() → str needs { std.sys.Fs } {\n    std.sys.Fs.read_text(\"guests.txt\") ?? \"nobody\"\n}\n\nGive the test a file system in memory\ntest \"reads the guest list\" {\n    provide { std.sys.MemFs } {\n        std.sys.write_text(\"guests.txt\", \"Willa\")?\n        assert guest_list() == \"Willa\"\n    }\n}\n\nBlood is early pre-alpha: checked with Blood 0.0.28, and it will change.\nhttps://github.com/anomalyco/blood\n\nLike and subscribe for more one-minute coding lessons. Learn free at https://dunderquest.com/\n\nBuffer the Vampire Slayer is a parody of Buffy the Vampire Slayer. It isn't affiliated with or endorsed by that show's makers, or by the Blood project.",
-    "tags": [
-      "blood programming language",
-      "blood lang",
-      "needs and provide",
-      "effect system",
-      "dependency injection",
-      "mock file system",
-      "unit testing files",
-      "testing without mocks",
-      "new programming language",
-      "Buffer the Vampire Slayer",
-      "Dunder Quest"
-    ],
-    "playlists": [
-      "Shorts",
-      "Buffer the Vampire Slayer"
-    ],
-    "video": "tPwoRiFGwpw",
-    "published": "2026-12-31"
-  },
-  "lesson": [
-    {
-      "label": "Refused: service_wiring",
-      "code": [
-        "fn guest_list() -> str {",
-        "    std.sys.Fs.read_text(\"guests.txt\") ?? \"nobody\"",
-        "}"
-      ]
-    },
-    {
-      "label": "Say what it needs",
-      "code": [
-        "fn guest_list() -> str needs { std.sys.Fs } {",
-        "    std.sys.Fs.read_text(\"guests.txt\") ?? \"nobody\"",
-        "}"
-      ]
-    },
-    {
-      "label": "Give the test a file system in memory",
-      "code": [
-        "test \"reads the guest list\" {",
-        "    provide { std.sys.MemFs } {",
-        "        std.sys.write_text(\"guests.txt\", \"Willa\")?",
-        "        assert guest_list() == \"Willa\"",
-        "    }",
-        "}"
-      ]
-    }
+ "title": "Blood programming language: needs and provide, explained",
+ "series": "What We Do in the Heap",
+ "level": "intermediate",
+ "url": "dunderquest.com",
+ "blood": "0.0.28",
+ "youtube": {
+  "title": "Testing in production, with a vampire. Blood language #coding",
+  "description": "The door said it was night, and the Baron believed it. How do you test code that depends on the time of day, without waiting for noon, or setting fire to anybody?\n\nIn Blood, a function says what it uses in its signature, with needs. That means a test can hand it a pretend one, with provide. This Sky is a service of our own, and Sky.Noon is a pretend one where it's always twelve o'clock.\n\nA service of our own, and a pretend one\nservice Sky { fn hour() → u64; }\nlayer Sky.Noon: Sky { fn hour() → u64 { 12 } }\n\nIt says what it needs, and it's wrong\nfn is_night() → bool\n    needs { Sky } {\n    let hour = Sky.hour()\n    hour › 6\n}\n\nThe test provides a pretend noon, and fails\ntest \"noon\" {\n    provide { Sky.Noon } {\n        assert !is_night()\n    }\n}\n\nMended, and it passes\nfn is_night() → bool\n    needs { Sky } {\n    let hour = Sky.hour()\n    hour › 18 || hour ‹ 6\n}\n\nBlood is early pre-alpha: every program here was checked with Blood 0.0.28, it will change a lot, and its ownership checker has known gaps, so it can still miss a mistake.\nhttps://github.com/anomalyco/blood\n\nThe whole series, five episodes: https://www.youtube.com/watch?v=UTogWrYVlUM\n\nLike and subscribe for more one-minute coding lessons. Learn free at https://dunderquest.com/\n\nA parody of What We Do in the Shadows, with our own cast. Not affiliated with or endorsed by its makers, or by Blood's.",
+  "tags": [
+   "blood programming language",
+   "blood lang",
+   "new programming language",
+   "needs and provide",
+   "testing in production",
+   "how to mock time in tests",
+   "dependency injection",
+   "unit testing",
+   "effect system",
+   "what we do in the shadows parody",
+   "Dunder Quest"
   ],
-  "fps": 30,
-  "tempo": 1.15,
-  "background": "content/videos/blood/art/graveyard.jpg",
-  "music": {
-    "file": "content/videos/blood/music/slayer.ogg",
-    "gain_db": -15,
-    "duck": true
+  "playlists": [
+   "Shorts",
+   "What We Do in the Heap"
+  ],
+  "video": "TUvdNdMfOgY",
+  "published": "2027-01-01"
+ },
+ "lesson": [
+  {
+   "label": "A service of our own, and a pretend one",
+   "code": [
+    "service Sky { fn hour() -> u64; }",
+    "layer Sky.Noon: Sky { fn hour() -> u64 { 12 } }"
+   ]
   },
-  "sfx": "content/videos/hosting/sfx",
-  "sfxFiles": {
-    "creak": "content/videos/blood/sfx/creak.ogg",
-    "bats": "content/videos/blood/sfx/bats.ogg",
-    "poof": "content/videos/blood/sfx/poof.ogg",
-    "stab": "content/videos/blood/sfx/stab.ogg",
-    "pencil": "content/videos/blood/sfx/pencil.ogg",
-    "rubber": "content/videos/blood/sfx/rubber.ogg",
-    "bell": "content/videos/blood/sfx/bell.ogg",
-    "stamp": "content/videos/blood/sfx/rubber.ogg"
+  {
+   "label": "It says what it needs, and it's wrong",
+   "code": [
+    "fn is_night() -> bool",
+    "    needs { Sky } {",
+    "    let hour = Sky.hour()",
+    "    hour > 6",
+    "}"
+   ]
   },
-  "sfxGain": {
-    "stab": -17,
-    "creak": -10,
-    "bats": -12,
-    "poof": -12,
-    "pencil": -13,
-    "rubber": -7,
-    "bell": -12,
-    "whoosh": -15,
-    "slam": -11,
-    "cheer": -15,
-    "sad": -15,
-    "blip": -14,
-    "type": -14,
-    "sting": -12,
-    "alarm": -18,
-    "scratch": -12,
-    "stamp": -7
+  {
+   "label": "The test provides a pretend noon, and fails",
+   "code": [
+    "test \"noon\" {",
+    "    provide { Sky.Noon } {",
+    "        assert !is_night()",
+    "    }",
+    "}"
+   ]
   },
-  "cast": {
-    "buffer": {
-      "name": "Buffer",
-      "voice": "o9B86nZP8mMLaT5FBEzP"
-    },
-    "vlad": {
-      "name": "Vlad",
-      "voice": "4MQev7xxYPuQHlUvk604"
-    },
-    "files": {
-      "name": "Ms. Files",
-      "voice": "OOk3INdXVLRmSaQoAX9D"
-    },
-    "kevin": {
-      "name": "Kevin",
-      "voice": "rHWSYoq8UlV0YIBKMryp"
-    }
+  {
+   "label": "Mended, and it passes",
+   "code": [
+    "fn is_night() -> bool",
+    "    needs { Sky } {",
+    "    let hour = Sky.hour()",
+    "    hour > 18 || hour < 6",
+    "}"
+   ]
+  }
+ ],
+ "fps": 30,
+ "tempo": 1.18,
+ "lipsync": true,
+ "deepTimes": true,
+ "coverAt": 1,
+ "hook": {
+  "big": [
+   "Testing in",
+   "production"
+  ],
+  "small": "with a vampire"
+ },
+ "background": "content/videos/blood/heap/art/tall-hall.jpg",
+ "art": {
+  "grain": "content/videos/blood/heap/art/grain.jpg",
+  "tall-hall": "content/videos/blood/heap/art/tall-hall.jpg",
+  "tall-nook": "content/videos/blood/heap/art/tall-nook.jpg"
+ },
+ "music": {
+  "file": "content/videos/blood/heap/music/polka.ogg",
+  "gain_db": -12,
+  "duck": {
+   "ratio": 5
+  }
+ },
+ "sfxFiles": {
+  "choir": "content/videos/python/sfx/choir.ogg",
+  "ding": "content/videos/python/sfx/ding.ogg",
+  "door": "content/videos/blood/heap/sfx/door.ogg",
+  "hiss": "content/videos/blood/heap/sfx/hiss.ogg",
+  "poof": "content/videos/blood/sfx/poof.ogg",
+  "slide": "content/videos/python/sfx/slide.ogg",
+  "stamp": "content/videos/git/sfx/stamp.ogg",
+  "whoosh": "content/videos/python/sfx/whoosh.ogg"
+ },
+ "sfxGain": {
+  "choir": -12,
+  "ding": -13,
+  "door": -11,
+  "hiss": -10,
+  "poof": -10,
+  "slide": -13,
+  "stamp": -9,
+  "whoosh": -14
+ },
+ "cast": {
+  "kor": {
+   "name": "Kor the Dumped",
+   "voice": "google:Algenib",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful"
   },
-  "programs": {
-    "uninvited": {
-      "lang": "blood",
-      "lines": [
-        "fn guest_list() -> str {",
-        "    std.sys.Fs.read_text(\"guests.txt\") ?? \"nobody\"",
-        "}"
-      ],
-      "refused": {
-        "code": "service_wiring",
-        "message": "this call needs `std.sys.Fs`, which the enclosing definition does not hold"
+  "malloca": {
+   "name": "Countess Malloca",
+   "voice": "google:Gacrux",
+   "style": "grand, imperious and delighted with herself"
+  },
+  "freeman": {
+   "name": "Baron Freeman",
+   "voice": "google:Algieba",
+   "style": "smooth, pompous, languid and very pleased"
+  },
+  "warren": {
+   "name": "Warren Inge",
+   "voice": "google:Schedar",
+   "style": "flat, nasal, patient and crushingly dull"
+  },
+  "doug": {
+   "name": "Doug Bugg",
+   "voice": "google:Achird",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift"
+  }
+ },
+ "programs": {
+  "bug": {
+   "lang": "blood",
+   "file": "door.blood",
+   "lines": [
+    "fn is_night() -> bool",
+    "    needs { Sky } {",
+    "    let hour = Sky.hour()",
+    "    hour > 6",
+    "}"
+   ],
+   "before": [
+    "service Sky { fn hour() -> u64; }",
+    "layer Sky.Noon: Sky { fn hour() -> u64 { 12 } }",
+    ""
+   ],
+   "after": [
+    "",
+    "test \"noon\" {",
+    "    provide { Sky.Noon } {",
+    "        assert !is_night()",
+    "    }",
+    "}",
+    "",
+    "pub fn main() {}"
+   ],
+   "fails": "passed=0 failed=1"
+  },
+  "noon": {
+   "lang": "blood",
+   "file": "door.blood",
+   "lines": [
+    "test \"noon\" {",
+    "    provide { Sky.Noon } {",
+    "        assert !is_night()",
+    "    }",
+    "}"
+   ],
+   "before": [
+    "service Sky { fn hour() -> u64; }",
+    "layer Sky.Noon: Sky { fn hour() -> u64 { 12 } }",
+    "",
+    "fn is_night() -> bool",
+    "    needs { Sky } {",
+    "    let hour = Sky.hour()",
+    "    hour > 6",
+    "}",
+    ""
+   ],
+   "after": [
+    "",
+    "pub fn main() {}"
+   ],
+   "fails": "passed=0 failed=1"
+  },
+  "mended": {
+   "lang": "blood",
+   "file": "door.blood",
+   "lines": [
+    "fn is_night() -> bool",
+    "    needs { Sky } {",
+    "    let hour = Sky.hour()",
+    "    hour > 18 || hour < 6",
+    "}"
+   ],
+   "before": [
+    "service Sky { fn hour() -> u64; }",
+    "layer Sky.Noon: Sky { fn hour() -> u64 { 12 } }",
+    ""
+   ],
+   "after": [
+    "",
+    "test \"noon\" {",
+    "    provide { Sky.Noon } {",
+    "        assert !is_night()",
+    "    }",
+    "}",
+    "",
+    "pub fn main() {}"
+   ],
+   "tests": "passed=1 failed=0"
+  }
+ },
+ "beats": [
+  {
+   "who": "freeman",
+   "text": "It SAID it was NIGHT.",
+   "style": "smooth, pompous, languid and very pleased; here, dazed, crisp, furious dignity, as if just set on fire",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-hall",
+     "chars": [
+      {
+       "who": "freeman",
+       "x": 540,
+       "pose": "deadpan",
+       "burnt": true,
+       "flip": false,
+       "face": {
+        "look": 0,
+        "eye": "wide"
+       }
+      }
+     ],
+     "props": [
+      {
+       "p": "gate",
+       "x": 540,
+       "y": 1490,
+       "args": [
+        "day"
+       ]
       },
-      "hot": [
-        1
-      ]
-    },
-    "invited": {
-      "lang": "blood",
-      "lines": [
-        "fn guest_list() -> str needs { std.sys.Fs } {",
-        "    std.sys.Fs.read_text(\"guests.txt\") ?? \"nobody\"",
-        "}"
+      {
+       "p": "smoke",
+       "x": 540,
+       "y": 900,
+       "args": [],
+       "front": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 540,
+       "y": 960,
+       "z": 1
+      },
+      {
+       "at": "NIGHT",
+       "x": 540,
+       "y": 1010,
+       "z": 1.18
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "hiss"
       ],
-      "mark": [
-        "needs { std.sys.Fs }"
+      [
+       "NIGHT",
+       "poof"
       ]
-    },
-    "faked": {
-      "lang": "blood",
-      "before": [
-        "fn guest_list() -> str needs { std.sys.Fs } {",
-        "    std.sys.Fs.read_text(\"guests.txt\") ?? \"nobody\"",
-        "}",
-        ""
-      ],
-      "lines": [
-        "test \"reads the guest list\" {",
-        "    provide { std.sys.MemFs } {",
-        "        std.sys.write_text(\"guests.txt\", \"Willa\")?",
-        "        assert guest_list() == \"Willa\"",
-        "    }",
-        "}"
-      ],
-      "tests": "passed=1 failed=0",
-      "mark": [
-        "provide { std.sys.MemFs }"
-      ]
+     ]
     }
+   ]
   },
-  "beats": [
+  {
+   "who": "doug",
+   "text": "Did nobody TEST it?",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, horrified",
+   "do": [
     {
-      "who": "buffer",
-      "text": "Nobody gets in without an invitation!",
-      "say": "[fighting, fierce] NOBODY gets in without an invitation!",
-      "shot": [
-        [
-          "crash",
-          0,
-          -0.29
-        ]
-      ],
-      "do": [
-        {
-          "at": 0.2,
-          "kind": "sound",
-          "sfx": "slam"
-        },
-        {
-          "at": 2.95,
-          "kind": "sound",
-          "sfx": "stab"
-        },
-        {
-          "at": 3.2,
-          "kind": "sound",
-          "sfx": "poof"
-        }
-      ],
-      "title": "HE NEEDS AN <em>INVITE</em>",
-      "hold": 1.65
-    },
-    {
-      "who": "vlad",
-      "text": "Not even me? I only want to read the guest list.",
-      "say": "[smouldering, wounded] Not even... me? [softly] I only want to read the guest list.",
-      "shot": "porch",
-      "do": [
-        {
-          "at": 0,
-          "kind": "cue",
-          "sfx": "creak"
-        }
-      ],
-      "title": "HE NEEDS AN <em>INVITE</em>"
-    },
-    {
-      "who": "files",
-      "text": "His function reads a file, and never tells you.",
-      "say": "[like a frank best friend] His function reads a file, and never tells you.",
-      "shot": "sneaky",
-      "do": [
-        {
-          "at": 0.3,
-          "kind": "code",
-          "show": [
-            "uninvited"
-          ],
-          "sfx": "type"
-        }
-      ],
-      "title": "HE NEVER <em>SAID</em>"
-    },
-    {
-      "who": "files",
-      "text": "So Blood won't compile it.",
-      "say": "[flat, satisfied] So Blood won't compile it.",
-      "shot": [
-        [
-          "sneaky",
-          0,
-          3.27
-        ]
-      ],
-      "do": [
-        {
-          "at": 0.3,
-          "stamp": "REFUSED",
-          "ok": false,
-          "check": "compiles",
-          "sfx": "stab"
-        }
-      ],
-      "title": "HE NEVER <em>SAID</em>",
-      "hold": 0.4
-    },
-    {
-      "who": "vlad",
-      "text": "But it's so cold out here.",
-      "say": "[pathetic, theatrical, face squashed against glass] But it's so... cold out here.",
-      "shot": "squash",
-      "do": [
-        {
-          "at": 0,
-          "kind": "cue",
-          "sfx": "rubber"
-        }
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-hall",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 270,
+       "pose": "horror",
+       "flip": false
+      },
+      {
+       "who": "freeman",
+       "x": 780,
+       "pose": "deadpan",
+       "burnt": true,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "gate",
+       "x": 540,
+       "y": 1490,
+       "args": [
+        "shut"
+       ]
+      },
+      {
+       "p": "smoke",
+       "x": 780,
+       "y": 900,
+       "args": [],
+       "front": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 540,
+       "y": 1000,
+       "z": 1.1
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "door"
       ]
-    },
-    {
-      "who": "buffer",
-      "text": "Ugh. What would he need?",
-      "say": "[weakening] Ugh. [helpless sigh] What would he need?",
-      "shot": "melt",
-      "do": []
-    },
-    {
-      "who": "files",
-      "text": "Put it in the signature. Needs, file system.",
-      "say": "[brisk] Put it in the signature. [pointed] Needs: file system.",
-      "shot": "sign",
-      "do": [
-        {
-          "at": 0,
-          "kind": "code",
-          "show": [
-            "invited"
-          ],
-          "sfx": "pencil"
-        }
-      ],
-      "title": "NEEDS, <em>IN WRITING</em>"
-    },
-    {
-      "who": "files",
-      "text": "Now everyone can see what he touches.",
-      "say": "[knowing] Now everyone can see what he touches.",
-      "shot": [
-        [
-          "sign",
-          0,
-          3.22
-        ]
-      ],
-      "do": [
-        {
-          "at": 0.3,
-          "stamp": "COMPILES",
-          "ok": true,
-          "check": "compiles",
-          "sfx": "cheer"
-        }
-      ],
-      "title": "NEEDS, <em>IN WRITING</em>",
-      "hold": 0.4
-    },
-    {
-      "who": "vlad",
-      "text": "Invited. In writing.",
-      "say": "[low, triumphant, savouring it] Invited. [purring] In writing.",
-      "shot": "invited",
-      "do": [
-        {
-          "at": 0,
-          "kind": "cue",
-          "sfx": "bats"
-        }
-      ]
-    },
-    {
-      "who": "files",
-      "text": "But test him on a fake first. Provide gives him a file system in memory.",
-      "say": "[sly] But test him on a fake first. [delighted] Provide gives him a file system in memory.",
-      "shot": "fake",
-      "do": [
-        {
-          "at": 0,
-          "kind": "code",
-          "show": [
-            "faked"
-          ],
-          "sfx": "type"
-        }
-      ],
-      "title": "PROVIDE A <em>FAKE</em>"
-    },
-    {
-      "who": "vlad",
-      "text": "At last. Your home.",
-      "say": "[swooning, deeply moved] At last. [breathless] Your home.",
-      "shot": "home",
-      "do": [
-        {
-          "at": 0,
-          "kind": "cue",
-          "sfx": "whoosh"
-        }
-      ]
-    },
-    {
-      "who": "vlad",
-      "text": "Is this cardboard? And who is Willa?",
-      "say": "[confused] Is this... cardboard? [jealous, aghast] And who is WILLA?",
-      "shot": "wall",
-      "do": [
-        {
-          "at": 0.1,
-          "kind": "sound",
-          "sfx": "slam"
-        }
-      ],
-      "hold": 0.3
-    },
-    {
-      "who": "files",
-      "text": "The test passes. He never touched the real disk.",
-      "say": "[pleased] The test passes. He never touched the real disk.",
-      "shot": "pass",
-      "do": [
-        {
-          "at": 0,
-          "kind": "code",
-          "show": [
-            "faked"
-          ],
-          "sfx": "blip"
-        },
-        {
-          "at": 1.05,
-          "stamp": "TEST PASSES",
-          "ok": true,
-          "check": "passes",
-          "sfx": "cheer"
-        }
-      ],
-      "title": "THE REAL FILES ARE <em>SAFE</em>",
-      "hold": 0.4
-    },
-    {
-      "who": "kevin",
-      "text": "Hi! I'm Willa!",
-      "say": "[terrible falsetto, cheerful] Hiii! I'm Willa!",
-      "shot": "wig",
-      "do": [
-        {
-          "at": 0,
-          "kind": "cue",
-          "sfx": "bell"
-        }
-      ]
-    },
-    {
-      "who": "buffer",
-      "text": "Nice try, Kevin.",
-      "say": "[deadpan] Nice try, Kevin.",
-      "shot": [
-        [
-          "door",
-          1.35
-        ],
-        [
-          "slain",
-          0,
-          0.25
-        ]
-      ],
-      "do": [
-        {
-          "at": 1.65,
-          "kind": "sound",
-          "sfx": "stab"
-        },
-        {
-          "at": 2.2,
-          "kind": "sound",
-          "sfx": "poof"
-        },
-        {
-          "at": 4.45,
-          "kind": "sound",
-          "sfx": "bell"
-        }
-      ],
-      "hold": 4.15
-    },
-    {
-      "who": "buffer",
-      "text": "Like and subscribe for more one-minute coding lessons. Learn free at dunderquest.com.",
-      "say": "[upbeat] Like and subscribe for more one-minute coding lessons. Learn free at dunder quest dot com.",
-      "shot": [
-        [
-          "slain",
-          0,
-          4.9
-        ]
-      ],
-      "do": [
-        {
-          "at": 0,
-          "end": true,
-          "sfx": "sting"
-        }
-      ]
+     ]
     }
-  ],
-  "coverAt": 4.4
+   ]
+  },
+  {
+   "who": "freeman",
+   "text": "I tested it. With my FACE.",
+   "style": "smooth, pompous, languid and very pleased; here, icy",
+   "hold": 0.6,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-hall",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 270,
+       "pose": "horror",
+       "flip": false
+      },
+      {
+       "who": "freeman",
+       "x": 780,
+       "pose": "stare",
+       "burnt": true,
+       "flip": true,
+       "face": {
+        "look": 0
+       }
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "gate",
+       "x": 540,
+       "y": 1490,
+       "args": [
+        "shut"
+       ]
+      },
+      {
+       "p": "smoke",
+       "x": 780,
+       "y": 900,
+       "args": [],
+       "front": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "freeman",
+       "z": 1.75
+      }
+     ],
+     "tag": {
+      "at": "FACE",
+      "name": "Baron Freeman",
+      "line": "tests in production",
+      "until": "end+0.6"
+     }
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "A bat wrote this. It's night if it's after six. Six in the MORNING.",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-hall",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 270,
+       "flip": false
+      },
+      {
+       "who": "freeman",
+       "x": 790,
+       "pose": "fold",
+       "burnt": true,
+       "flip": true
+      }
+     ],
+     "code": {
+      "program": "bug",
+      "lit": [
+       {
+        "at": "after",
+        "line": 3,
+        "word": "hour > 6"
+       },
+       {
+        "at": "MORNING",
+        "line": 3,
+        "bad": true
+       }
+      ],
+      "runs": []
+     },
+     "props": [
+      {
+       "p": "gate",
+       "x": 540,
+       "y": 1490,
+       "args": [
+        "shut"
+       ]
+      },
+      {
+       "p": "smoke",
+       "x": 790,
+       "y": 960,
+       "args": [],
+       "front": true
+      }
+     ],
+     "sounds": [
+      [
+       "MORNING",
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "Fix it. Then send him out AGAIN.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, a general giving an order",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-hall",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 300,
+       "pose": "fold",
+       "flip": false,
+       "cues": [
+        {
+         "at": "AGAIN",
+         "pose": "point"
+        }
+       ]
+      },
+      {
+       "who": "freeman",
+       "x": 820,
+       "pose": "deadpan",
+       "burnt": true,
+       "flip": true,
+       "cues": [
+        {
+         "at": "AGAIN",
+         "pose": "horror"
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "gate",
+       "x": 540,
+       "y": 1490,
+       "args": [
+        "shut"
+       ]
+      },
+      {
+       "p": "smoke",
+       "x": 820,
+       "y": 900,
+       "args": [],
+       "front": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 540,
+       "y": 980,
+       "z": 1.06
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "No. Look. It says it NEEDS the sky. So we can hand it a different one.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-hall",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 270,
+       "pose": "point",
+       "flip": false
+      },
+      {
+       "who": "freeman",
+       "x": 790,
+       "pose": "idle",
+       "burnt": true,
+       "flip": true
+      }
+     ],
+     "code": {
+      "program": "bug",
+      "lit": [
+       {
+        "at": "NEEDS",
+        "line": 1,
+        "word": "needs { Sky }"
+       }
+      ],
+      "runs": []
+     },
+     "props": [
+      {
+       "p": "gate",
+       "x": 540,
+       "y": 1490,
+       "args": [
+        "shut"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "For a test, we PROVIDE a pretend noon.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-hall",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 560,
+       "pose": "idle",
+       "s": 0.86,
+       "cues": [
+        {
+         "at": "pretend",
+         "pose": "shield"
+        }
+       ]
+      },
+      {
+       "who": "freeman",
+       "x": 890,
+       "pose": "idle",
+       "burnt": true,
+       "s": 0.92,
+       "flip": true,
+       "cues": [
+        {
+         "at": "pretend",
+         "pose": "shield"
+        }
+       ]
+      },
+      {
+       "who": "doug",
+       "x": 165,
+       "pose": "pointup",
+       "flip": false
+      }
+     ],
+     "props": [
+      {
+       "p": "gate",
+       "x": 540,
+       "y": 1490,
+       "args": [
+        "shut"
+       ]
+      },
+      {
+       "p": "sun",
+       "x": 560,
+       "y": -420,
+       "args": [],
+       "s": 1.05,
+       "at": "pretend",
+       "pop": false,
+       "to": {
+        "y": 500,
+        "dur": 0.5,
+        "ease": true
+       }
+      }
+     ],
+     "sounds": [
+      [
+       "pretend",
+       "slide"
+      ],
+      [
+       "noon",
+       "hiss"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "freeman",
+   "text": "AAARGH!",
+   "style": "smooth, pompous, languid and very pleased; here, a huge theatrical scream",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-hall",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 560,
+       "pose": "shield",
+       "s": 0.86
+      },
+      {
+       "who": "doug",
+       "x": 165,
+       "pose": "deadpan",
+       "flip": false
+      },
+      {
+       "who": "freeman",
+       "x": 890,
+       "pose": "horror",
+       "burnt": true,
+       "s": 0.92,
+       "flip": true,
+       "cues": [
+        {
+         "at": 0.1,
+         "x": 900
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "gate",
+       "x": 540,
+       "y": 1490,
+       "args": [
+        "shut"
+       ]
+      },
+      {
+       "p": "sun",
+       "x": 560,
+       "y": 500,
+       "args": [],
+       "s": 1.05
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0.05,
+       "k": 1.3
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 700,
+       "y": 960,
+       "z": 1.14
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "It's CARDBOARD.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, flat, very tired",
+   "hold": 0.35,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-hall",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 560,
+       "pose": "shield",
+       "s": 0.86
+      },
+      {
+       "who": "doug",
+       "x": 165,
+       "pose": "deadpan",
+       "flip": false,
+       "face": {
+        "look": 0
+       }
+      },
+      {
+       "who": "freeman",
+       "x": 890,
+       "pose": "shield",
+       "burnt": true,
+       "s": 0.92,
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "gate",
+       "x": 540,
+       "y": 1490,
+       "args": [
+        "shut"
+       ]
+      },
+      {
+       "p": "sun",
+       "x": 560,
+       "y": 500,
+       "args": [],
+       "s": 1.05
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "doug",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "It's noon, and it says night. So the test fails, and nobody's on FIRE.",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-hall",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 270,
+       "flip": false
+      },
+      {
+       "who": "freeman",
+       "x": 800,
+       "pose": "clutch",
+       "burnt": true,
+       "s": 0.84,
+       "flip": true
+      }
+     ],
+     "code": {
+      "program": "noon",
+      "lit": [
+       {
+        "at": 0,
+        "line": 1,
+        "word": "Sky.Noon"
+       },
+       {
+        "at": "says",
+        "line": 2
+       }
+      ],
+      "runs": [
+       {
+        "at": "test",
+        "cmd": "blood test",
+        "out": [
+         {
+          "text": "passed=0 failed=1",
+          "bad": true
+         }
+        ]
+       }
+      ]
+     },
+     "sounds": [
+      [
+       "fails",
+       "stamp"
+      ]
+     ],
+     "props": [
+      {
+       "p": "gate",
+       "x": 540,
+       "y": 1490,
+       "args": [
+        "shut"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "Fix it. Run it again. Passed.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-hall",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 270,
+       "pose": "point",
+       "flip": false
+      },
+      {
+       "who": "freeman",
+       "x": 800,
+       "pose": "stare",
+       "burnt": true,
+       "s": 0.84,
+       "flip": true
+      }
+     ],
+     "code": {
+      "program": "mended",
+      "lit": [
+       {
+        "at": 0,
+        "line": 3
+       }
+      ],
+      "runs": [
+       {
+        "at": "Run",
+        "cmd": "blood test",
+        "out": [
+         {
+          "text": "passed=1 failed=0",
+          "good": true,
+          "at": "Passed"
+         }
+        ]
+       }
+      ]
+     },
+     "sounds": [
+      [
+       "Passed",
+       "ding"
+      ]
+     ],
+     "props": [
+      {
+       "p": "gate",
+       "x": 540,
+       "y": 1490,
+       "args": [
+        "shut"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "NIGHT! REAL night!",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, joyful, arms wide, a free man",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-hall",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 280,
+       "pose": "declare",
+       "flip": false
+      }
+     ],
+     "music": "content/videos/blood/heap/music/polka.ogg",
+     "sounds": [
+      [
+       0,
+       "door"
+      ],
+      [
+       "REAL",
+       "choir"
+      ]
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 540,
+       "y": 960,
+       "z": 1
+      },
+      {
+       "at": "REAL",
+       "x": 480,
+       "y": 1000,
+       "z": 1.12
+      }
+     ],
+     "props": [
+      {
+       "p": "gate",
+       "x": 540,
+       "y": 1490,
+       "args": [
+        "night"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "freeman",
+   "text": "I'm not going out. Not while THAT's up.",
+   "style": "smooth, pompous, languid and very pleased; here, sulky and frightened",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-hall",
+     "chars": [
+      {
+       "who": "freeman",
+       "x": 330,
+       "pose": "point",
+       "burnt": true,
+       "flip": false,
+       "cues": [
+        {
+         "at": 0.1,
+         "pose": "fold"
+        },
+        {
+         "at": "THAT's",
+         "pose": "pointup",
+         "eye": "wide"
+        }
+       ]
+      },
+      {
+       "who": "doug",
+       "x": 840,
+       "pose": "deadpan",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "gate",
+       "x": 540,
+       "y": 1490,
+       "args": [
+        "night"
+       ]
+      },
+      {
+       "p": "sun",
+       "x": 560,
+       "y": 500,
+       "args": [],
+       "s": 1.05
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 540,
+       "y": 940,
+       "z": 1.03
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "Blood's early pre-alpha, and will change. So will the weather.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-hall",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 540,
+       "pose": "hold",
+       "held": "notes",
+       "flip": false
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "warren",
+       "z": 1.6
+      }
+     ],
+     "tag": {
+      "at": 0.1,
+      "name": "Warren Inge",
+      "line": "packed a hat",
+      "until": "end+0.1"
+     },
+     "props": [
+      {
+       "p": "gate",
+       "x": 540,
+       "y": 1490,
+       "args": [
+        "shut"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "malloca",
+   "text": "Like and subscribe. Or go outside. At NOON.",
+   "style": "grand, imperious and delighted with herself; here, imperious, then sweetly menacing",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-nook",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": 540,
+       "pose": "proud",
+       "s": 1.2,
+       "cues": [
+        {
+         "at": "NOON",
+         "pose": "scheme",
+         "eye": "normal"
+        }
+       ]
+      }
+     ],
+     "link": true,
+     "cams": [
+      {
+       "at": 0,
+       "x": 540,
+       "y": 1000,
+       "z": 1.04
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "whoosh"
+      ],
+      [
+       "NOON",
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "freeman",
+   "text": "I'll go tomorrow. At six.",
+   "style": "smooth, pompous, languid and very pleased; here, breezy, suave, entirely recovered",
+   "hold": 0.55,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-hall",
+     "chars": [
+      {
+       "who": "freeman",
+       "x": 540,
+       "pose": "proud",
+       "flip": false,
+       "face": {
+        "look": 0
+       }
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "freeman",
+       "z": 1.5
+      }
+     ],
+     "tag": {
+      "at": 0.1,
+      "name": "Baron Freeman",
+      "line": "has learned nothing",
+      "until": 9
+     },
+     "props": [
+      {
+       "p": "gate",
+       "x": 540,
+       "y": 1490,
+       "args": [
+        "shut"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

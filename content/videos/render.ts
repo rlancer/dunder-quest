@@ -18,6 +18,7 @@ import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "../shorts/node_modules/playwright/index.mjs";
 import { bed, duck } from "./bed.ts";
+import { deepTimes, mouths, sayer } from "./timing.ts";
 import { buildSrt } from "../shorts/srt.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -89,23 +90,6 @@ function tighten(clip: string, think = false) {
   for (const [a, b] of quiet) { if (a > from) talk.push([from, a]); from = b; }
   if (from < d) talk.push([from, d]);
   return { path: dest, d, talk };
-}
-
-// How open a mouth is, 12 times a second: 0 closed, 1 half open, 2 open, from how loud the voice is just then
-// compared with the rest of its line. Only for a video with "lipsync": true (its page draws the mouths).
-const MOUTH_FPS = 12;
-function mouths(clip: string): number[] {
-  const RATE = 12000;
-  const r = spawnSync("ffmpeg", ["-loglevel", "error", "-i", clip, "-f", "s16le", "-ac", "1", "-ar", String(RATE), "-"], { maxBuffer: 1 << 28 });
-  if (r.status !== 0) throw new Error(`ffmpeg failed:\n${r.stderr}`);
-  const pcm = new Int16Array(r.stdout.buffer, r.stdout.byteOffset, r.stdout.byteLength >> 1);
-  const win = RATE / MOUTH_FPS;
-  const rms = Array.from({ length: Math.ceil(pcm.length / win) }, (_, i) => {
-    const s = pcm.subarray(i * win, (i + 1) * win);
-    return Math.sqrt(s.reduce((n, x) => n + x * x, 0) / Math.max(1, s.length));
-  });
-  const loud = [...rms].sort((a, b) => a - b)[Math.floor(rms.length * .9)] || 1;
-  return rms.map((x) => (x < loud * .2 ? 0 : x < loud * .62 ? 1 : 2));
 }
 
 function captions(text: string, start: number, talk: [number, number][]) {
@@ -189,31 +173,14 @@ for (const beat of video.beats) {
     ...(video.lipsync ? { mouth: mouths(clip.path) } : {}),
   });
   voices.push({ path: clip.path, at: start });
-  // A time can be a word of the line instead of a number: "tart" is when "tart" is said ("tart#2" the second time).
-  const words = beats[beats.length - 1].sentences.flatMap((s: any) => s.words);
-  const plain = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
-  const said = (word: string) => {
-    const [key, nth = "1"] = word.split("#");
-    const hit = words.filter((w: any) => plain(w.text) === plain(key))[Number(nth) - 1];
-    if (!hit) throw new Error(`no word "${word}" in "${beat.text}"`);
-    return Math.max(start, hit.start - 0.08);
-  };
+  const said = sayer({ text: beat.text, ...beats[beats.length - 1] });
   for (const a of beat.do ?? []) {
     const at = typeof a.at === "string" && a.at.startsWith("@") ? said(a.at.slice(1)) : when(a.at);
     const rel = (x: number | string) => (typeof x === "string" ? Math.max(0, said(x) - at) : x);
     const timed = (c: any) => (c.cues ? { ...c, cues: c.cues.map((q: any) => ({ ...q, at: rel(q.at) })) } : c);
-    // "deepTimes": every `at` and `until` inside a shot, and each of its `marks`, may be a word of the line (or
-    // "end", "end-0.5"), and `sounds` is a list of [when, name].
-    const deep = (x: any): any => {
-      const time = (v: number | string) => (typeof v === "string" && /^end([+-]|$)/.test(v) ? when(v) - at : rel(v));
-      if (Array.isArray(x)) return x.map(deep);
-      if (!x || typeof x !== "object") return x;
-      return Object.fromEntries(Object.entries<any>(x).map(([k, v]) => [k, k === "at" || k === "until" || k === "out" || k === "faint" ? (typeof v === "object" ? deep(v) : time(v))
-        : k === "marks" ? Object.fromEntries(Object.entries<any>(v).map(([m, w]) => [m, time(w)])) : k === "sounds" ? v.map(([w, name]: any) => [time(w), name]) : deep(v)]));
-    };
     if (video.deepTimes) {
       const { at: _, ...rest } = a;
-      const shot = deep(rest);
+      const shot = deepTimes(rest, at, when, said);
       actions.push({ ...shot, t: at });
       for (const [w, name] of shot.sounds ?? []) sfx.push({ name, at: at + w });
     } else actions.push({ ...a, t: at, ...(a.chars ? { chars: a.chars.map(timed) } : {}), ...(a.panels ? { panels: a.panels.map(timed) } : {}) });

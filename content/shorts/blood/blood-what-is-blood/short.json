@@ -1,501 +1,1212 @@
 {
-  "title": "What is the Blood programming language?",
-  "series": "Buffer the Vampire Slayer",
-  "level": "beginner",
-  "url": "dunderquest.com",
-  "blood": "0.0.28",
-  "youtube": {
-    "title": "My ex is a use after free. Blood programming language #coding",
-    "description": "Buffer keeps burying her ex, then calling his name. That's a use after free: C compiles it, and Blood refuses it.\n\nBlood is a new open-source programming language that compiles to native code and WebAssembly. It checks ownership when it compiles, with no garbage collector, so code that reads memory after giving it away is refused. The function bury takes ownership of the string and frees it.\n\nRefused: use_after_move\nlet vlad = \"Vlad, Count of Castle Heap\".clone()\nbury(move vlad)\nstd.sys.Stdio.write_out(vlad)?\n\nCompiles: print him first, then bury him\nlet vlad = \"Vlad, Count of Castle Heap\".clone()\nstd.sys.Stdio.write_out(vlad)?\nbury(move vlad)\n\nBlood is early pre-alpha: checked with Blood 0.0.28, and it will change.\nhttps://github.com/anomalyco/blood\n\nLike and subscribe for more one-minute coding lessons. Learn free at https://dunderquest.com/\n\nBuffer the Vampire Slayer is a parody of Buffy the Vampire Slayer. It isn't affiliated with or endorsed by that show's makers, or by the Blood project.",
-    "tags": [
-      "blood programming language",
-      "what is blood programming language",
-      "blood lang",
-      "new programming language",
-      "use after free",
-      "memory safety",
-      "ownership",
-      "systems programming",
-      "anomaly opencode",
-      "Buffer the Vampire Slayer",
-      "Dunder Quest"
-    ],
-    "playlists": [
-      "Shorts",
-      "Buffer the Vampire Slayer"
-    ],
-    "video": "UKZk8PZJkPY",
-    "published": "2026-12-31"
-  },
-  "lesson": [
-    {
-      "label": "Refused: use_after_move",
-      "code": [
-        "let vlad = \"Vlad, Count of Castle Heap\".clone()",
-        "bury(move vlad)",
-        "std.sys.Stdio.write_out(vlad)?"
-      ]
-    },
-    {
-      "label": "Compiles: print him first, then bury him",
-      "code": [
-        "let vlad = \"Vlad, Count of Castle Heap\".clone()",
-        "std.sys.Stdio.write_out(vlad)?",
-        "bury(move vlad)"
-      ]
-    }
+ "title": "What is the Blood programming language?",
+ "series": "What We Do in the Heap",
+ "level": "beginner",
+ "url": "dunderquest.com",
+ "blood": "0.0.28",
+ "youtube": {
+  "title": "Somebody's in my coffin! The Blood programming language #coding",
+  "description": "Kor wants to go to bed, but the Baron has already given his coffin back, and there's somebody in it. That's a use after free: C compiles it without a word, and Blood refuses it.\n\nBlood is a new open-source programming language. Everything in it has one owner, and its compiler checks who owns what before anything runs. Once you've moved a value to somebody else, using it is an error.\n\nC compiles this, and prints Warren\nfree(coffin);\nchar *bed = malloc(64);\nstrcpy(bed, \"Warren\");\nputs(coffin);\n\nBlood refuses it: use_after_move\nlet coffin = \"Kor's coffin\"\ngive(move coffin)\nsleep(coffin)?\n\nUse it first, then give it away\nlet coffin = \"Kor's coffin\"\nsleep(coffin)?\ngive(move coffin)\n\n(give and sleep are two small functions of ours: give takes what it's handed, and sleep prints a line. What a use after free does in C is anyone's guess. On Linux, this one prints Warren.)\n\nBlood is early pre-alpha: every program here was checked with Blood 0.0.28, it will change a lot, and its ownership checker has known gaps, so it can still miss a mistake.\nhttps://github.com/anomalyco/blood\n\nThe whole series, five episodes: https://www.youtube.com/watch?v=UTogWrYVlUM\n\nLike and subscribe for more one-minute coding lessons. Learn free at https://dunderquest.com/\n\nA parody of What We Do in the Shadows, with our own cast. Not affiliated with or endorsed by its makers, or by Blood's.",
+  "tags": [
+   "blood programming language",
+   "blood lang",
+   "new programming language",
+   "what is blood programming language",
+   "use after free",
+   "malloc and free",
+   "ownership",
+   "memory safety",
+   "systems programming",
+   "what we do in the shadows parody",
+   "Dunder Quest"
   ],
-  "fps": 30,
-  "tempo": 1.15,
-  "background": "content/videos/blood/art/graveyard.jpg",
-  "music": {
-    "file": "content/videos/blood/music/slayer.ogg",
-    "gain_db": -15,
-    "duck": true
+  "playlists": [
+   "Shorts",
+   "What We Do in the Heap"
+  ],
+  "video": "-uzHaEvmc2g",
+  "published": "2027-01-01"
+ },
+ "lesson": [
+  {
+   "label": "C compiles this, and prints Warren",
+   "code": [
+    "free(coffin);",
+    "char *bed = malloc(64);",
+    "strcpy(bed, \"Warren\");",
+    "puts(coffin);"
+   ]
   },
-  "sfx": "content/videos/hosting/sfx",
-  "sfxFiles": {
-    "creak": "content/videos/blood/sfx/creak.ogg",
-    "bats": "content/videos/blood/sfx/bats.ogg",
-    "poof": "content/videos/blood/sfx/poof.ogg",
-    "stab": "content/videos/blood/sfx/stab.ogg",
-    "pencil": "content/videos/blood/sfx/pencil.ogg",
-    "rubber": "content/videos/blood/sfx/rubber.ogg",
-    "bell": "content/videos/blood/sfx/bell.ogg",
-    "stamp": "content/videos/blood/sfx/rubber.ogg"
+  {
+   "label": "Blood refuses it: use_after_move",
+   "code": [
+    "let coffin = \"Kor's coffin\"",
+    "give(move coffin)",
+    "sleep(coffin)?"
+   ]
   },
-  "sfxGain": {
-    "stab": -17,
-    "creak": -10,
-    "bats": -12,
-    "poof": -12,
-    "pencil": -13,
-    "rubber": -7,
-    "bell": -12,
-    "whoosh": -15,
-    "slam": -11,
-    "cheer": -15,
-    "sad": -15,
-    "blip": -14,
-    "type": -14,
-    "sting": -12,
-    "alarm": -18,
-    "scratch": -12,
-    "stamp": -7
+  {
+   "label": "Use it first, then give it away",
+   "code": [
+    "let coffin = \"Kor's coffin\"",
+    "sleep(coffin)?",
+    "give(move coffin)"
+   ]
+  }
+ ],
+ "fps": 30,
+ "tempo": 1.18,
+ "lipsync": true,
+ "deepTimes": true,
+ "coverAt": 1,
+ "hook": {
+  "big": [
+   "Who's in",
+   "my coffin?"
+  ],
+  "small": "a use after free"
+ },
+ "background": "content/videos/blood/heap/art/tall-crypt.jpg",
+ "art": {
+  "grain": "content/videos/blood/heap/art/grain.jpg",
+  "tall-crypt": "content/videos/blood/heap/art/tall-crypt.jpg",
+  "tall-nook": "content/videos/blood/heap/art/tall-nook.jpg"
+ },
+ "music": {
+  "file": "content/videos/blood/heap/music/polka.ogg",
+  "gain_db": -12,
+  "duck": {
+   "ratio": 5
+  }
+ },
+ "sfxFiles": {
+  "bonk": "content/videos/blood/heap/sfx/bonk.ogg",
+  "boom": "content/videos/python/sfx/boom.ogg",
+  "creak": "content/videos/blood/sfx/creak.ogg",
+  "ding": "content/videos/python/sfx/ding.ogg",
+  "fanfare": "content/videos/python/sfx/fanfare.ogg",
+  "lid": "content/videos/blood/heap/sfx/lid.ogg",
+  "rooster": "content/videos/blood/heap/sfx/rooster.ogg",
+  "snore": "content/videos/blood/heap/sfx/snore.ogg",
+  "squeak": "content/videos/python/sfx/squeak.ogg",
+  "stamp": "content/videos/git/sfx/stamp.ogg",
+  "whoosh": "content/videos/python/sfx/whoosh.ogg"
+ },
+ "sfxGain": {
+  "bonk": -8,
+  "boom": -10,
+  "creak": -13,
+  "ding": -13,
+  "fanfare": -12,
+  "lid": -10,
+  "rooster": -13,
+  "snore": -9,
+  "squeak": -12,
+  "stamp": -9,
+  "whoosh": -14
+ },
+ "cast": {
+  "kor": {
+   "name": "Kor the Dumped",
+   "voice": "google:Algenib",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful"
   },
-  "cast": {
-    "buffer": {
-      "name": "Buffer",
-      "voice": "o9B86nZP8mMLaT5FBEzP"
-    },
-    "vlad": {
-      "name": "Vlad",
-      "voice": "4MQev7xxYPuQHlUvk604"
-    },
-    "files": {
-      "name": "Ms. Files",
-      "voice": "OOk3INdXVLRmSaQoAX9D"
-    },
-    "kevin": {
-      "name": "Kevin",
-      "voice": "rHWSYoq8UlV0YIBKMryp"
-    }
+  "malloca": {
+   "name": "Countess Malloca",
+   "voice": "google:Gacrux",
+   "style": "grand, imperious and delighted with herself"
   },
-  "programs": {
-    "ex": {
-      "lang": "c",
-      "before": [
-        "#include <stdio.h>",
-        "#include <stdlib.h>",
-        "#include <string.h>",
-        "int main(void) {"
-      ],
-      "lines": [
-        "char *vlad = strdup(\"Vlad\");",
-        "free(vlad);",
-        "puts(vlad);"
-      ],
-      "after": [
-        "}"
-      ],
-      "compiles": true,
-      "hot": [
-        2
-      ]
-    },
-    "walk": {
-      "lang": "blood",
-      "before": [
-        "fn bury(move who: str) {}",
-        "",
-        "pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {"
-      ],
-      "lines": [
-        "let vlad = \"Vlad, Count of Castle Heap\".clone()",
-        "bury(move vlad)",
-        "std.sys.Stdio.write_out(vlad)?"
-      ],
-      "after": [
-        "}"
-      ],
-      "refused": {
-        "code": "use_after_move",
-        "message": "use of moved value `vlad`"
+  "freeman": {
+   "name": "Baron Freeman",
+   "voice": "google:Algieba",
+   "style": "smooth, pompous, languid and very pleased"
+  },
+  "warren": {
+   "name": "Warren Inge",
+   "voice": "google:Schedar",
+   "style": "flat, nasal, patient and crushingly dull"
+  },
+  "doug": {
+   "name": "Doug Bugg",
+   "voice": "google:Achird",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift"
+  }
+ },
+ "programs": {
+  "reused": {
+   "lang": "c",
+   "file": "coffin.c",
+   "before": [
+    "#include <stdio.h>",
+    "#include <stdlib.h>",
+    "#include <string.h>",
+    "int main(void) {",
+    "char *coffin = malloc(64);",
+    "strcpy(coffin, \"Kor\");"
+   ],
+   "after": [
+    "}"
+   ],
+   "lines": [
+    "free(coffin);",
+    "char *bed = malloc(64);",
+    "strcpy(bed, \"Warren\");",
+    "puts(coffin);"
+   ],
+   "prints": "Warren"
+  },
+  "moved": {
+   "lang": "blood",
+   "file": "coffin.blood",
+   "lines": [
+    "let coffin = \"Kor's coffin\"",
+    "give(move coffin)",
+    "sleep(coffin)?"
+   ],
+   "before": [
+    "fn give(move thing: str) {}",
+    "fn sleep(bed: str) needs { std.sys.Stdio } fails { std.sys.IoError } {",
+    "    std.sys.Stdio.write_out(\"Asleep in ${bed}\")?",
+    "}",
+    "",
+    "pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {"
+   ],
+   "after": [
+    "}"
+   ],
+   "refused": {
+    "code": "use_after_move",
+    "message": "use of moved value `coffin`"
+   }
+  },
+  "first": {
+   "lang": "blood",
+   "file": "coffin.blood",
+   "lines": [
+    "let coffin = \"Kor's coffin\"",
+    "sleep(coffin)?",
+    "give(move coffin)"
+   ],
+   "before": [
+    "fn give(move thing: str) {}",
+    "fn sleep(bed: str) needs { std.sys.Stdio } fails { std.sys.IoError } {",
+    "    std.sys.Stdio.write_out(\"Asleep in ${bed}\")?",
+    "}",
+    "",
+    "pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {"
+   ],
+   "after": [
+    "}"
+   ],
+   "prints": "Asleep in Kor's coffin"
+  }
+ },
+ "beats": [
+  {
+   "who": "kor",
+   "text": "There is somebody in my COFFIN.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, outraged, building to a roar on the last word",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-crypt",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 265,
+       "pose": "gasp",
+       "flip": false,
+       "cues": [
+        {
+         "at": "COFFIN",
+         "pose": "point"
+        }
+       ]
       },
-      "hot": [
-        2
+      {
+       "who": "warren",
+       "x": 776,
+       "pose": "deadpan",
+       "s": 0.82,
+       "y": 1502,
+       "flip": true,
+       "held": "notes"
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 540,
+       "y": 960,
+       "z": 1
+      },
+      {
+       "at": "COFFIN",
+       "x": 600,
+       "y": 1020,
+       "z": 1.22
+      }
+     ],
+     "shakes": [
+      {
+       "at": "COFFIN",
+       "k": 0.8
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "creak"
+      ],
+      [
+       "COFFIN",
+       "boom"
       ]
-    },
-    "rest": {
-      "lang": "blood",
-      "before": [
-        "fn bury(move who: str) {}",
-        "",
-        "pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {"
-      ],
-      "lines": [
-        "let vlad = \"Vlad, Count of Castle Heap\".clone()",
-        "std.sys.Stdio.write_out(vlad)?",
-        "bury(move vlad)"
-      ],
-      "after": [
-        "}"
-      ],
-      "prints": "Vlad, Count of Castle Heap",
-      "hot": [
-        1
-      ]
+     ],
+     "props": [
+      {
+       "p": "coffin",
+       "x": 776,
+       "y": 1540,
+       "args": [
+        false
+       ],
+       "s": 1.8
+      }
+     ]
     }
+   ]
   },
-  "beats": [
+  {
+   "who": "warren",
+   "text": "Morning.",
+   "style": "flat, nasal, patient and crushingly dull; here, perfectly calm, settling in",
+   "hold": 0.45,
+   "do": [
     {
-      "who": "buffer",
-      "text": "And stay buried!",
-      "say": "[fighting, out of breath, triumphant] And STAY buried!",
-      "shot": "slay",
-      "do": [
-        {
-          "at": 0.83,
-          "kind": "sound",
-          "sfx": "poof"
-        }
-      ],
-      "hold": 0.9,
-      "title": "MY EX WON'T <em>STAY DEAD</em>"
-    },
-    {
-      "who": "vlad",
-      "text": "You buried me, Buffer.",
-      "say": "[low, smouldering, wounded] You buried me... Buffer.",
-      "shot": "rise",
-      "do": [
-        {
-          "at": 0,
-          "kind": "cue",
-          "sfx": "creak"
-        }
-      ],
-      "title": "MY EX WON'T <em>STAY DEAD</em>"
-    },
-    {
-      "who": "buffer",
-      "text": "Three times! Why do you keep coming back?",
-      "say": "[exasperated] Three times! [softening, helpless] Why do you keep coming back?",
-      "shot": "why",
-      "do": []
-    },
-    {
-      "who": "vlad",
-      "text": "Because you keep calling my name.",
-      "say": "[intimate, smouldering] Because... you keep calling my name.",
-      "shot": "calling",
-      "do": []
-    },
-    {
-      "who": "files",
-      "text": "She does. Line three.",
-      "say": "[dry, matter of fact] She does. Line three.",
-      "shot": "laptop",
-      "do": [
-        {
-          "at": 0,
-          "kind": "cue",
-          "sfx": "scratch"
-        },
-        {
-          "at": 0.9,
-          "kind": "code",
-          "show": [
-            "ex"
-          ],
-          "sfx": "type"
-        }
-      ],
-      "title": "USE AFTER <em>FREE</em>"
-    },
-    {
-      "who": "files",
-      "text": "You freed him, then you used him. That's a use after free.",
-      "say": "[like a frank best friend] You freed him, then you used him. [pointed] That's a use after free.",
-      "shot": [
-        [
-          "laptop",
-          0,
-          2.17
-        ]
-      ],
-      "do": [],
-      "title": "USE AFTER <em>FREE</em>"
-    },
-    {
-      "who": "buffer",
-      "text": "And C just lets me?",
-      "say": "[small, guilty] And C just... lets me?",
-      "shot": "guilty",
-      "do": []
-    },
-    {
-      "who": "files",
-      "text": "C never says no.",
-      "say": "[dry] C never says no.",
-      "shot": "never",
-      "do": [
-        {
-          "at": 0.25,
-          "stamp": "C ALLOWS IT",
-          "ok": true,
-          "check": "compiles",
-          "sfx": "sad"
-        }
-      ],
-      "hold": 0.5,
-      "title": "C SAYS <em>YES</em>"
-    },
-    {
-      "who": "files",
-      "text": "Blood does. It's a new language, and it checks who owns what before anything runs.",
-      "say": "[dramatic, relishing it] Blood does. [brisk] It's a new language, and it checks who owns what before anything runs.",
-      "shot": "book",
-      "do": [
-        {
-          "at": 0,
-          "kind": "cue",
-          "sfx": "whoosh"
-        }
-      ],
-      "title": "MEET <em>BLOOD</em>"
-    },
-    {
-      "who": "files",
-      "text": "Bury takes him. He's moved on.",
-      "say": "[firm, kind] Berry takes him. He's moved on.",
-      "shot": "moved",
-      "do": [
-        {
-          "at": 0,
-          "kind": "code",
-          "show": [
-            "walk"
-          ],
-          "sfx": "type",
-          "lines": 2
-        }
-      ],
-      "title": "BURY <em>TAKES</em> HIM"
-    },
-    {
-      "who": "buffer",
-      "text": "Vlad?",
-      "say": "[tiny, longing whisper] ...Vlad?",
-      "shot": "weak",
-      "do": [
-        {
-          "at": 0,
-          "kind": "code",
-          "show": [
-            "walk"
-          ],
-          "sfx": "type"
-        }
-      ],
-      "hold": 0.3,
-      "title": "DON'T <em>DO IT</em>"
-    },
-    {
-      "who": "files",
-      "text": "No! Use after move. It won't even compile.",
-      "say": "[sharp] No! [brisk] Use after move. It won't even compile.",
-      "shot": "slam",
-      "do": [
-        {
-          "at": 0.15,
-          "stamp": "REFUSED",
-          "ok": false,
-          "check": "compiles",
-          "sfx": "stab"
-        }
-      ],
-      "title": "BLOOD SAYS <em>NO</em>"
-    },
-    {
-      "who": "vlad",
-      "text": "Not even a goodbye?",
-      "say": "[heartbroken, theatrical] Not even... a goodbye?",
-      "shot": "goodbye",
-      "do": [
-        {
-          "at": 0,
-          "kind": "cue",
-          "sfx": "sad"
-        }
-      ]
-    },
-    {
-      "who": "buffer",
-      "text": "Fine. Goodbye first. Then I bury you.",
-      "say": "[sighs] Fine. [resolute] Goodbye first. Then I berry you.",
-      "shot": [
-        [
-          "fine",
-          3.45,
-          0,
-          190
-        ],
-        [
-          "goodbye",
-          0,
-          3.3,
-          60
-        ]
-      ],
-      "do": [
-        {
-          "at": 0,
-          "kind": "code",
-          "show": [
-            "rest"
-          ],
-          "sfx": "type"
-        },
-        {
-          "at": "end-0.4",
-          "stamp": "COMPILES",
-          "ok": true,
-          "check": "compiles",
-          "sfx": "cheer"
-        }
-      ],
-      "hold": 0.5,
-      "title": "GOODBYE, <em>THEN</em> BURY"
-    },
-    {
-      "who": "vlad",
-      "text": "Vlad. Count of Castle Heap.",
-      "say": "[grand, swooning] Vlad. [savouring it] Count of Castle Heap.",
-      "shot": [
-        [
-          "farewell",
-          3.2,
-          0
-        ],
-        [
-          "farewell",
-          0,
-          4.25
-        ]
-      ],
-      "do": [
-        {
-          "at": 0,
-          "kind": "cue"
-        },
-        {
-          "at": 3.95,
-          "kind": "sound",
-          "sfx": "poof"
-        }
-      ],
-      "hold": 1.85
-    },
-    {
-      "who": "files",
-      "text": "Small print. Blood's early pre-alpha. It still misses a few exes.",
-      "say": "[brisk aside] Small print. Blood's early pre-alpha. [wincing] It still misses a few exes.",
-      "shot": "print",
-      "do": [],
-      "title": "STILL <em>PRE-ALPHA</em>"
-    },
-    {
-      "who": "kevin",
-      "text": "Hey, Buffer!",
-      "say": "[cheerful, cheesy] Heyyy, Buffer!",
-      "shot": "kevin",
-      "do": [
-        {
-          "at": 0,
-          "kind": "cue",
-          "sfx": "bats"
-        }
-      ]
-    },
-    {
-      "who": "buffer",
-      "text": "Ugh. Kevin.",
-      "say": "[deadpan disgust] Ugh. Kevin.",
-      "shot": [
-        [
-          "ugh",
-          1.73
-        ],
-        [
-          "ugh",
-          0.75,
-          5.0
-        ],
-        [
-          "dust",
-          0.9,
-          0
-        ],
-        [
-          "dust",
-          0,
-          1.9
-        ]
-      ],
-      "do": [
-        {
-          "at": 2.68,
-          "kind": "sound",
-          "sfx": "stab"
-        },
-        {
-          "at": 3.68,
-          "kind": "sound",
-          "sfx": "poof"
-        }
-      ],
-      "hold": 3.7
-    },
-    {
-      "who": "buffer",
-      "text": "Like and subscribe for more one-minute coding lessons. Learn free at dunderquest.com.",
-      "say": "[upbeat] Like and subscribe for more one-minute coding lessons. Learn free at dunder quest dot com.",
-      "do": [
-        {
-          "at": 0,
-          "end": true,
-          "sfx": "sting"
-        }
-      ],
-      "shot": [
-        [
-          "dust",
-          0,
-          4.9
-        ]
-      ]
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-crypt",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 265,
+       "pose": "stare",
+       "flip": false
+      },
+      {
+       "who": "warren",
+       "x": 776,
+       "pose": "deadpan",
+       "s": 0.82,
+       "y": 1502,
+       "flip": true,
+       "held": "notes"
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "warren",
+       "z": 2,
+       "dx": -30
+      }
+     ],
+     "tag": {
+      "at": 0.05,
+      "name": "Warren Inge",
+      "line": "is very comfortable",
+      "until": "end+0.5"
+     },
+     "props": [
+      {
+       "p": "coffin",
+       "x": 776,
+       "y": 1540,
+       "args": [
+        false
+       ],
+       "s": 1.8
+      }
+     ]
     }
-  ],
-  "coverAt": 4.6
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "It is MINE! And the sun is coming UP!",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, fast, furious, then panicking",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-crypt",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 265,
+       "pose": "angry",
+       "flip": false,
+       "cues": [
+        {
+         "at": "sun",
+         "pose": "horror"
+        }
+       ]
+      },
+      {
+       "who": "warren",
+       "x": 776,
+       "pose": "deadpan",
+       "s": 0.82,
+       "y": 1502,
+       "flip": true,
+       "held": "notes"
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 520,
+       "y": 980,
+       "z": 1.12
+      }
+     ],
+     "props": [
+      {
+       "p": "coffin",
+       "x": 776,
+       "y": 1540,
+       "args": [
+        false
+       ],
+       "s": 1.8
+      },
+      {
+       "p": "beam",
+       "x": 700,
+       "y": 1500,
+       "args": [
+        "#ffd9a8",
+        0.34,
+        190
+       ],
+       "at": "sun",
+       "front": true
+      }
+     ],
+     "sounds": [
+      [
+       "sun",
+       "rooster"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "freeman",
+   "text": "You'd got up. So I gave it back.",
+   "style": "smooth, pompous, languid and very pleased; here, delighted with himself",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-crypt",
+     "chars": [
+      {
+       "who": "freeman",
+       "x": 300,
+       "pose": "proud",
+       "flip": false,
+       "cues": [
+        {
+         "at": "gave",
+         "pose": "declare"
+        }
+       ]
+      },
+      {
+       "who": "warren",
+       "x": 776,
+       "pose": "deadpan",
+       "s": 0.82,
+       "y": 1502,
+       "flip": true,
+       "held": "notes"
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 470,
+       "y": 1000,
+       "z": 1.2
+      }
+     ],
+     "sounds": [
+      [
+       "gave",
+       "fanfare"
+      ]
+     ],
+     "tag": {
+      "at": 0.1,
+      "name": "Baron Freeman",
+      "line": "gives things back",
+      "until": "end+0.1"
+     },
+     "props": [
+      {
+       "p": "coffin",
+       "x": 776,
+       "y": 1540,
+       "args": [
+        false
+       ],
+       "s": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "In the C language, that's free. And the computer gave the space to somebody else.",
+   "hold": 0.05,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-crypt",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 230,
+       "flip": false
+      },
+      {
+       "who": "warren",
+       "x": 776,
+       "pose": "deadpan",
+       "s": 0.82,
+       "y": 1502,
+       "flip": true,
+       "held": "notes"
+      }
+     ],
+     "code": {
+      "program": "reused",
+      "lit": [
+       {
+        "at": "free",
+        "line": 0
+       },
+       {
+        "at": "computer",
+        "line": 1
+       },
+       {
+        "at": "somebody",
+        "line": 2,
+        "word": "\"Warren\""
+       }
+      ],
+      "runs": []
+     },
+     "props": [
+      {
+       "p": "coffin",
+       "x": 776,
+       "y": 1540,
+       "args": [
+        false
+       ],
+       "s": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "Then you got in anyway. That's a use after free.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, pronouncing the term use, after, free slowly and very clearly",
+   "hold": 0.35,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-crypt",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 230,
+       "pose": "point",
+       "flip": false
+      },
+      {
+       "who": "warren",
+       "x": 776,
+       "pose": "deadpan",
+       "s": 0.82,
+       "y": 1502,
+       "flip": true,
+       "held": "notes"
+      }
+     ],
+     "code": {
+      "program": "reused",
+      "lit": [
+       {
+        "at": 0,
+        "line": 3,
+        "bad": true
+       }
+      ],
+      "runs": [
+       {
+        "at": "use",
+        "cmd": "./coffin",
+        "out": [
+         {
+          "text": "Warren",
+          "bad": true
+         }
+        ]
+       }
+      ]
+     },
+     "sounds": [
+      [
+       "use",
+       "stamp"
+      ]
+     ],
+     "props": [
+      {
+       "p": "coffin",
+       "x": 776,
+       "y": 1540,
+       "args": [
+        false
+       ],
+       "s": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "It just... LET me?",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, hurt, betrayed, quiet",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-crypt",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 265,
+       "pose": "sad",
+       "flip": false
+      },
+      {
+       "who": "warren",
+       "x": 776,
+       "pose": "deadpan",
+       "s": 0.82,
+       "y": 1502,
+       "flip": true,
+       "held": "notes"
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "kor",
+       "z": 1.7
+      }
+     ],
+     "props": [
+      {
+       "p": "coffin",
+       "x": 776,
+       "y": 1540,
+       "args": [
+        false
+       ],
+       "s": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "Yep. So this is Blood. It's a new language, and everything in it has ONE owner.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-crypt",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 200,
+       "pose": "offer",
+       "flip": false,
+       "held": "sheet",
+       "cues": [
+        {
+         "at": "ONE",
+         "pose": "point",
+         "held": null
+        }
+       ]
+      },
+      {
+       "who": "freeman",
+       "x": 860,
+       "pose": "offer",
+       "flip": true,
+       "s": 0.95,
+       "cues": [
+        {
+         "at": "ONE",
+         "pose": "proud",
+         "heldL": "sheet"
+        }
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 520,
+       "y": 1000,
+       "z": 1.14
+      }
+     ],
+     "tag": {
+      "at": "Blood",
+      "name": "Blood",
+      "line": "a programming language",
+      "until": "end+0.1"
+     },
+     "sounds": [
+      [
+       "Blood",
+       "whoosh"
+      ],
+      [
+       "ONE",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "Move it to somebody, and it's theirs. Now that mistake won't even compile.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-crypt",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 230,
+       "pose": "count",
+       "flip": false
+      },
+      {
+       "who": "warren",
+       "x": 776,
+       "pose": "deadpan",
+       "s": 0.82,
+       "y": 1502,
+       "flip": true,
+       "held": "notes"
+      }
+     ],
+     "code": {
+      "program": "moved",
+      "lit": [
+       {
+        "at": 0,
+        "line": 1
+       },
+       {
+        "at": "Now",
+        "line": 2,
+        "bad": true
+       }
+      ],
+      "runs": [
+       {
+        "at": "Now",
+        "cmd": "blood check",
+        "out": [
+         {
+          "text": "use of moved value `coffin`",
+          "bad": true
+         }
+        ]
+       }
+      ]
+     },
+     "sounds": [
+      [
+       "mistake",
+       "stamp"
+      ]
+     ],
+     "props": [
+      {
+       "p": "coffin",
+       "x": 776,
+       "y": 1540,
+       "args": [
+        false
+       ],
+       "s": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "It's LOCKED! Good! Where do I SLEEP?",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, stunned, then pleased, then sudden panic",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-crypt",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 380,
+       "pose": "press",
+       "flip": false,
+       "cues": [
+        {
+         "at": "Good",
+         "pose": "proud",
+         "x": 290,
+         "back": true,
+         "flip": false
+        },
+        {
+         "at": "Where",
+         "pose": "horror"
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "coffin",
+       "x": 776,
+       "y": 1540,
+       "args": [
+        true
+       ],
+       "s": 1.8
+      },
+      {
+       "p": "stars",
+       "x": 470,
+       "y": 700,
+       "args": [],
+       "at": 0,
+       "until": 0.8,
+       "front": true,
+       "wobble": 8
+      },
+      {
+       "p": "beam",
+       "x": 700,
+       "y": 1500,
+       "args": [
+        "#ffd9a8",
+        0.4,
+        190
+       ],
+       "front": true
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0,
+       "k": 1
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "bonk"
+      ]
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 520,
+       "y": 980,
+       "z": 1.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "Sleep in it first. THEN give it away.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-crypt",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 230,
+       "pose": "point",
+       "flip": false
+      },
+      {
+       "who": "kor",
+       "x": 776,
+       "pose": "asleep",
+       "s": 0.74,
+       "y": 1500,
+       "flip": true
+      }
+     ],
+     "code": {
+      "program": "first",
+      "lit": [
+       {
+        "at": 0,
+        "line": 1
+       },
+       {
+        "at": "THEN",
+        "line": 2
+       }
+      ],
+      "runs": [
+       {
+        "at": "THEN",
+        "cmd": "blood run",
+        "out": [
+         {
+          "text": "Asleep in Kor's coffin",
+          "good": true
+         }
+        ]
+       }
+      ]
+     },
+     "sounds": [
+      [
+       "first",
+       "snore"
+      ],
+      [
+       "end",
+       "ding"
+      ]
+     ],
+     "props": [
+      {
+       "p": "coffin",
+       "x": 776,
+       "y": 1540,
+       "args": [
+        false
+       ],
+       "s": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "freeman",
+   "text": "The ONE time I give something back.",
+   "style": "smooth, pompous, languid and very pleased; here, sulking like a teenager",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-crypt",
+     "chars": [
+      {
+       "who": "freeman",
+       "x": 540,
+       "pose": "fold",
+       "flip": false,
+       "face": {
+        "look": 0
+       }
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "freeman",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "Small print. Blood's early pre-alpha. It can still miss one.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-crypt",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 776,
+       "pose": "read",
+       "s": 0.82,
+       "y": 1502,
+       "flip": true,
+       "held": "notes"
+      },
+      {
+       "who": "kor",
+       "x": 250,
+       "pose": "idle",
+       "flip": false
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "warren",
+       "z": 1.75,
+       "dx": -40
+      }
+     ],
+     "tag": {
+      "at": 0.2,
+      "name": "Warren Inge",
+      "line": "has read it all",
+      "until": "end"
+     },
+     "props": [
+      {
+       "p": "coffin",
+       "x": 776,
+       "y": 1540,
+       "args": [
+        false
+       ],
+       "s": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "MOVE over, Warren.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, gruff, muttering",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-crypt",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 850,
+       "pose": "gasp",
+       "s": 0.78,
+       "y": 1502,
+       "flip": true
+      },
+      {
+       "who": "kor",
+       "x": 704,
+       "pose": "fold",
+       "s": 0.72,
+       "y": 1500,
+       "flip": false
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 640,
+       "y": 1060,
+       "z": 1.2
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "squeak"
+      ]
+     ],
+     "props": [
+      {
+       "p": "coffin",
+       "x": 776,
+       "y": 1540,
+       "args": [
+        false
+       ],
+       "s": 1.8
+      }
+     ]
+    },
+    {
+     "at": "end+0.05",
+     "kind": "scene",
+     "back": "tall-crypt",
+     "chars": [],
+     "cams": [
+      {
+       "at": 0,
+       "x": 640,
+       "y": 1060,
+       "z": 1.2
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0,
+       "k": 1
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "lid"
+      ]
+     ],
+     "mute": true,
+     "props": [
+      {
+       "p": "coffin",
+       "x": 776,
+       "y": 1540,
+       "args": [
+        true
+       ],
+       "s": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "malloca",
+   "text": "Like and subscribe. Or I'll have YOUR coffin.",
+   "style": "grand, imperious and delighted with herself; here, imperious, a casual threat",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-nook",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": 540,
+       "pose": "proud",
+       "s": 1.2,
+       "cues": [
+        {
+         "at": "YOUR",
+         "pose": "scheme",
+         "eye": "normal"
+        }
+       ]
+      }
+     ],
+     "link": true,
+     "cams": [
+      {
+       "at": 0,
+       "x": 540,
+       "y": 1000,
+       "z": 1.04
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "whoosh"
+      ],
+      [
+       "YOUR",
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "There's somebody in my coffin.",
+   "style": "flat, nasal, patient and crushingly dull; here, muffled, mildly put out",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "tall-crypt",
+     "chars": [],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "x": 776,
+       "y": 1120,
+       "z": 1.3,
+       "slow": 2
+      }
+     ],
+     "tag": {
+      "at": 0.1,
+      "name": "Warren Inge",
+      "line": "does not like to complain",
+      "until": 9
+     },
+     "props": [
+      {
+       "p": "coffin",
+       "x": 776,
+       "y": 1540,
+       "args": [
+        true
+       ],
+       "s": 1.8
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }
