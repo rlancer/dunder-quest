@@ -2,12 +2,15 @@
 
 Long-form videos on the [Blood programming language](https://github.com/anomalyco/blood), as a parody of *What We Do in the Shadows*: a documentary crew films a house of vampires, and the human who fixes their code. Paper puppets drawn in code, like [Sir Render](../../python/README.md) and [The Golden Ruins](../../git/README.md), in rooms painted to match.
 
-**Status** (1 January 2027): Rob picked the series name; since it doesn't say Blood, each video's title does. Rob sees each episode before it's uploaded.
+**Status** (1 January 2027): Rob picked the series name; since it doesn't say Blood, each video's title does. All five episodes are live. Rob watched the first two before they went up, then asked for the rest to be finished and uploaded.
 
 | | Folder | Length | YouTube |
 | --- | --- | --- | --- |
 | 1 | `blood-explained-by-vampires` | 5:12 | [UTogWrYVlUM](https://www.youtube.com/watch?v=UTogWrYVlUM) |
 | 2 | `blood-needs-an-invitation` | 3:39 | [TBKrrGVLfQ4](https://www.youtube.com/watch?v=TBKrrGVLfQ4) |
+| 3 | `blood-borrowing-the-axe` | 2:54 | [o1Dey1i2hJg](https://www.youtube.com/watch?v=o1Dey1i2hJg) |
+| 4 | `blood-the-missing-spoon` | 2:53 | [jo3QSyRsGQ4](https://www.youtube.com/watch?v=jo3QSyRsGQ4) |
+| 5 | `blood-dougs-day-off` | 2:52 | [UgJ8qO0aerA](https://www.youtube.com/watch?v=UgJ8qO0aerA) |
 
 ## The cast
 
@@ -39,20 +42,24 @@ Kor goes to say sorry to Helga, and a vampire can't come in uninvited. `needs` i
 
 `"wall": "hooks"` in an episode takes the axe down from the parlour wall.
 
-## What could come next (suggestions; nothing's agreed)
+## Episode 3: For as long as you're looking at it
 
-Each was tried in 0.0.28, or was already in a Short:
+Helga says Kor can borrow the axe for as long as he's looking at it, so he refuses to blink, and she can't paint it. Look (nothing), change (`mut`), keep (`move`); lots can look or one can change, never both; a view lasts until it's last used. The bats "fix" it by cloning, which compiles and paints a copy. Warren reads the small print aloud, everybody's eyes close, and that's the last look.
 
-- **Borrowing** (episode 2 ends by promising it): views and `mut`. Kor owes Helga four hundred years of axe; `live_view` is the error for burying something that's still lent out.
-- **Giving it back**: `linear` values, which Blood refuses to let you forget (`linear_not_consumed`). The Baron's worst day.
-- **Daylight**: tests, and checking what the bats wrote.
+## Episode 4: The case of the missing spoon
+
+A whodunit, with Warren as the detective. Twelve spoons came to dinner and there are eleven, so nobody leaves: that's `linear`. The Baron's telling the truth, because he gives it back at the end. The soup was cold (gazpacho), and he left before the end, by the window. `defer` is how you say "I'm GOING to".
+
+## Episode 5: Doug's day off
+
+The finale. Four to a hearse, and the bats' own test passes, because they picked eight guests. Five turn up, and Warren is the remainder. So don't pick a number: say what has to be true and let Blood pick. It fails at 535 and shrinks to one guest. Kor fixes it himself, which is his tenth kingdom, and prints it, which he couldn't do in the first line of episode 1.
 
 ## Limits
 
 - The show can be named as what this spoofs. Its characters, makers, cast, places, catchphrases and theme tune aren't used: `verify.ts` refuses a list of them. The music is a band of our own, and never a song.
 - **The small print, every time**: somebody says Blood is early pre-alpha and that its ownership checker has known gaps, and the description says so with the version. Don't call it simply "memory-safe", and don't repeat its speed claims: we haven't measured them.
 - Everything on a screen came out of the real compiler (`tools/facts.ts`). A screen can show part of a line, never one that wasn't printed. What a freed letter prints is different every time, so that one's from a real run. `print`, `give` and `send` are small functions of ours, written in `facts.ts`.
-- 0.0.29 came out while this was being made. Episode 1's Blood errors were the same in both, but the pin stays at 0.0.28, which the Shorts show on screen.
+- 0.0.29 and 0.0.30 came out while this was being made. Episode 1's Blood errors were the same in 0.0.29, but the pin stays at 0.0.28, which the Shorts show on screen.
 - No burned-in captions: the words go up as YouTube's caption track.
 
 ## How it's made
@@ -61,7 +68,7 @@ The people and things are SVG, worked out from the time alone and stepped at 12 
 
 | File | What it holds |
 | --- | --- |
-| `tools/episode1.ts`, `episode2.ts` | **The scripts.** Each line, who says it, how, and the shot it's over. They write `video.json`, so edit these, not that |
+| `tools/episode1.ts` to `episode5.ts` | **The scripts.** Each line, who says it, how, and the shot it's over. They write `video.json`, so edit these, not that |
 | `tools/show.ts` | The cast's voices, how loud each effect is, and the words a script is written in (`say`, `scene`, `alone`, `panel`) |
 | `tools/facts.ts` | Every program, built and run for real. Run it to see what they print |
 | `puppets.js`, `props.js` | The cast and their things |
@@ -84,8 +91,8 @@ bun content/videos/render.ts blood-explained-by-vampires
 
 The fourth measures the chapters and the fifth writes them down. `as` on a line says how to say that one; after changing only that, delete its clip, since clips are named for the words.
 
-**What episode 1 cost to generate:** about 77 cents of Gemini credit. The voices were 17 cents (3,200 characters, retakes included; counted from the API's replies). The eight rooms (about 40 cents) and two tunes (about 20 cents) are at list price, and every later episode can use them. The ten sound effects came off the ElevenLabs plan, and `listen.py`'s checks aren't counted.
+**What they cost to generate.** Episode 1: about 77 cents of Gemini credit. The voices were 17 cents (3,200 characters, retakes included; counted from the API's replies). The eight rooms (about 40 cents) and two tunes (about 20 cents) are at list price, and every later episode can use them. The ten sound effects came off the ElevenLabs plan, and `listen.py`'s checks aren't counted.
 
-**Episode 2:** about 21 cents. 11 cents of voices (2,200 characters) and two new rooms (about 10 cents); four more sound effects off the ElevenLabs plan.
+Episode 2: about 21 cents. 11 cents of voices (2,200 characters) and two new rooms (about 10 cents); four more sound effects off the ElevenLabs plan. Episodes 3, 4 and 5: about 50 cents together, 30 cents of voices (5,300 characters, retakes included) and four rooms (about 20 cents), with seven sound effects. So the whole series came to about $1.50.
 
 The fonts are Grenze Gotisch and JetBrains Mono, under the Open Font License (`fonts/`).
