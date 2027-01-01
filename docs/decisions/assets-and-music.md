@@ -4,7 +4,7 @@ Decisions made with Rob, most with when they were made and what asked for them. 
 
 ## Generating assets is pre-approved
 
-Generate art, music and SFX with the `tools/generate_*.py` scripts (OpenRouter key in `.env`), or new scripts like them, without asking first. Generated beats placeholder. Keep trailer and marketing assets out of a game's `assets/`, so the web build stays small.
+Generate art, music and SFX with the `tools/generate_*.py` scripts, or new scripts like them, without asking first. New images come from Google's Gemini API ([below](#images-come-from-googles-gemini-api-not-openrouter)); voices, music and video keep the services they use now. Generated beats placeholder. Keep trailer and marketing assets out of a game's `assets/`, so the web build stays small.
 
 ## Game music keeps players awake
 
@@ -12,7 +12,19 @@ Rob, November 2026, after A Game About Nothing's diner cue came out as smooth ja
 
 (31 December 2026.) The same goes for videos and Shorts, and for borrowing: Rob asked for more upbeat music on *The Golden Ruins*, which had borrowed Prince of Versions' title tune (82 BPM, mournful). A game's tune that suits its menu can be wrong under a comedy, so check its tempo and mood before reusing it, and write the video its own if it isn't upbeat.
 
-## Grok is an optional image source, OpenRouter stays the default
+## Images come from Google's Gemini API, not OpenRouter
+
+(1 January 2027, Rob's request.) Generate new images by calling Google directly, and write new image scripts that way. This is about images only: the voices, music and video that go through OpenRouter or ElevenLabs stay as they are.
+
+- **Request:** `POST https://generativelanguage.googleapis.com/v1beta/models/<model>:generateContent`, with the prompt in `contents` and `"generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": "16:9", "imageSize": "2K"}}`. The picture comes back as base64 in a part's `inlineData`. A reference picture goes in as an `inlineData` part beside the prompt.
+- **Model:** `gemini-3.1-flash-image` to start with, `gemini-3-pro-image` when it isn't good enough. `GET /v1beta/models` lists what's current.
+- **Key:** in a cloud session on the `dunder-quest` environment the proxy adds it, so send no key and don't look for one. Anywhere else, send your own in the `x-goog-api-key` header, from `.env`, never committed.
+- **Transparency:** don't count on an alpha channel. Ask for a flat magenta background and key it out, as the Grok path below does.
+- **Sets:** don't regenerate one character of a set that another model drew, since it won't match the rest.
+
+**The scripts we already have don't do this yet.** `generate_scenery.request_image` (which the games' `scenery.py` scripts use), `generate_assets.py`, the `pixel.py` scripts in `content/videos/` and the `draw` function in Blood's `film.ts` still ask OpenRouter, with prompts written for the models there. Move one over when you next need new images from it, and look at what comes back before installing it.
+
+## Grok is an optional image source
 
 Set `IMAGE_PROVIDER=grok` (environment or `.env`) and the art tools built on `generate_scenery.request_image` generate through the Grok CLI's `grok login`, with no key (`games/dunder-quest/tools/grok_image.py`). Prince of Versions' `scenery.py` follows it too. `generate_assets.py` has its own request and still uses OpenRouter. Backdrops and parallax layers came out well in testing. Sprites are weaker: Grok added hair and shoes to a character the prompt said wasn't a person, and changed another's skin tone between generations, so review them, and don't regenerate one character of a set alone, since it won't match the rest. Each script's prompts were written for the OpenRouter model, and Grok has no alpha, so transparency is a magenta background keyed out; a subject in magenta or hot pink would be cut out with it.
 
