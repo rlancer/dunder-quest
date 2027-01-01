@@ -34,6 +34,7 @@ jobs:
       games: ${{ steps.pick.outputs.games }}
       quiz: ${{ steps.pick.outputs.quiz }}
       lessons: ${{ steps.pick.outputs.lessons }}
+      videos: ${{ steps.pick.outputs.videos }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -41,6 +42,11 @@ jobs:
           sparse-checkout: |
             /scripts/
             /games/*/tests/check.sh
+            /content/verify.ts
+            /content/shorts/*/*/short.json
+            /content/shorts/*/*/verify.ts
+            /content/videos/*/*/video.json
+            /content/videos/*/*/verify.ts
 
       - uses: oven-sh/setup-bun@v2
         with:
@@ -213,6 +219,46 @@ jobs:
       # breaks between releases) and the runner's rustc.
       - name: Check the Blood Shorts against the real compilers
         run: bun content/videos/blood/verify.ts
+
+  # Every Short and course video, and the database lessons' SQL, run through
+  # the real tool it shows again (content/verify.ts): Python, Node, rustc, git,
+  # SQLite, DuckDB, bash, an HTTP server, Docker and Chrome. Each was checked when it
+  # was rendered; this catches a tool that has changed since. Blood's are in
+  # check (lessons). Run when a pull request touched them and on every push.
+  # Named like a game's check, so a push waits for it before deploying.
+  videos:
+    name: check (videos)
+    needs: changes
+    if: needs.changes.outputs.videos == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      # All of it: the videos' checks see that the games' art and sound they use is there.
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+
+      # Pyodide is in the site's packages, Playwright in the Shorts'.
+      - name: Install Pyodide and Playwright's Chromium
+        run: |
+          (cd site && bun install --frozen-lockfile)
+          cd content/shorts && bun install --frozen-lockfile && bunx --bun playwright install --with-deps chromium
+
+      # The version the database lessons name, and the validator the AI lessons use.
+      - name: Install DuckDB and the JSON Schema validator
+        run: |
+          python3 -m venv "$RUNNER_TEMP/tools"
+          "$RUNNER_TEMP/tools/bin/pip" install --quiet duckdb-cli==2.0.1 jsonschema==4.26.0
+          mkdir "$RUNNER_TEMP/bin" && ln -s "$RUNNER_TEMP/tools/bin/duckdb" "$RUNNER_TEMP/bin/duckdb"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          echo "JSONSCHEMA_PYTHON=$RUNNER_TEMP/tools/bin/python" >> "$GITHUB_ENV"
+
+      - name: Check every Short and video against the real tools
+        run: bun content/verify.ts
 
   # Builds the site and every game, and deploys them: a pull request to
   # dev.dunderquest.com straight away, without waiting for the checks, and
@@ -439,7 +485,7 @@ jobs:
           notes="Desktop builds of Dunder Quest from ${GITHUB_SHA::7}. Rebuilt on every push to main. Play in the browser at https://dunderquest.com"
           if gh release view builds >/dev/null 2>&1; then
             gh release upload builds build/downloads/* --clobber
-            gh release edit builds --notes "$notes"
+            gh release edit builds --title "Dunder Quest desktop builds" --notes "$notes"
           else
             gh release create builds build/downloads/* --title "Dunder Quest desktop builds" --notes "$notes" --latest
           fi
@@ -476,11 +522,11 @@ jobs:
   # The check the `main` ruleset requires, by this name. The game checks run
   # only for the games a pull request touched, so no one of them can be
   # required; this job always reports, and passes when `changes`, `deploy`
-  # and every game check, the quizzes' check and the lessons' check passed (or were skipped
+  # and every game check, the quizzes', the lessons' and the videos' checks passed (or were skipped
   # because nothing needed them). Pull requests auto-merge on it (see AGENTS.md).
   ci:
     name: CI passed
-    needs: [changes, check, quiz, lessons, deploy]
+    needs: [changes, check, quiz, lessons, videos, deploy]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -492,10 +538,12 @@ jobs:
           CHECK: ${{ needs.check.result }}
           QUIZ: ${{ needs.quiz.result }}
           LESSONS: ${{ needs.lessons.result }}
+          VIDEOS: ${{ needs.videos.result }}
           DEPLOY: ${{ needs.deploy.result }}
         run: |
-          echo "changes: $CHANGES, game checks: $CHECK, quiz check: $QUIZ, lessons check: $LESSONS, deploy: $DEPLOY"
+          echo "changes: $CHANGES, game checks: $CHECK, quiz check: $QUIZ, lessons check: $LESSONS, videos check: $VIDEOS, deploy: $DEPLOY"
           [ "$CHANGES" = success ] && [ "$DEPLOY" = success ] || exit 1
           case "$CHECK" in success|skipped) ;; *) exit 1 ;; esac
           case "$QUIZ" in success|skipped) ;; *) exit 1 ;; esac
           case "$LESSONS" in success|skipped) ;; *) exit 1 ;; esac
+          case "$VIDEOS" in success|skipped) ;; *) exit 1 ;; esac

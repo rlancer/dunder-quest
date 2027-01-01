@@ -45,7 +45,7 @@ To send real events from the game to it, run Godot with `EMBER_TELEMETRY_URL=htt
    - One-time PIN (a code sent by email) is on by default and needs no setup, if you'd rather skip OAuth.
 5. **Protect the admin area.** In Access → Applications, add a self-hosted application with these destinations: `dunderquest.com/admin` and `stats.dunderquest.com` (with `eager_redirect_cookie_setting: false`):
    - Policy action: **Allow**.
-   - Include: **Emails** `robert.lancer@gmail.com`.
+   - Include: **Emails**, and the owner's address.
    - Copy the application's **Audience (AUD) tag** for step 7.
 6. **Leave the game's endpoint open.** Add a second self-hosted application for `stats.dunderquest.com/api/events`:
    - Policy action: **Bypass**.

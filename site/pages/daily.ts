@@ -180,6 +180,7 @@ export function dailyBody(review: Review, day: number, today: number, live: bool
     ${day < today ? `<a href="${reviewPath(day + 1)}">Next day →</a> <a href="/daily/">Today</a>` : ""}
   </nav>
   <p class="fine">New review at midnight Eastern time · Answers saved on this device · Sharing never reveals the answer</p>
+  <p class="fine">We ran every version of this code, right and wrong, to get these answers. <a href="/about/#checks">How we check things</a></p>
 </section>
 <script src="/static/daily.js" defer></script>`;
 }

@@ -48,7 +48,7 @@ import { buildVideos } from "./pages/watch.ts";
 import { buildTopicLesson } from "./pages/lessons.ts";
 import { shiftFiles } from "./pages/shift.ts";
 import { allQuizzes, buildQuiz, buildQuizIndex, buildQuizScore, quizIndexPng, quizPng, quizSlug } from "./pages/quiz.ts";
-import { buildBrand, buildBrandArt, buildBrandIdentity, buildBrandLaunch } from "./pages/brand/kit.ts";
+import { buildBrand, buildBrandArt, buildBrandIdentity } from "./pages/brand/kit.ts";
 import { buildPrince, tagPrincePage } from "./pages/prince/page.ts";
 import { buildFlatmates, tagFlatmatesPage } from "./pages/flatmates/page.ts";
 import { buildCurb, tagCurbPage } from "./pages/curb/page.ts";
@@ -201,7 +201,7 @@ async function main(): Promise<void> {
   const brand: [string, (prefix: string) => string][] = [["identity", buildBrandIdentity], ["art", buildBrandArt],
     ["curb", buildBrandCurb], ["flatmates", buildBrandFlatmates], ["prince", buildBrandPrince],
     ["trailers", buildBrandTrailers],
-    ["youtube", buildBrandYoutube], ["launch", buildBrandLaunch]];
+    ["youtube", buildBrandYoutube]];
   for (const [slug, build] of brand) write(join(out, "brand", slug, "index.html"), build("../../"));
   write(join(out, "brand", "youtube", "uploads.json"), JSON.stringify(Object.fromEntries(UPLOADS.map((u) => [u.game, {
     name: u.name, video: u.video, title: u.title, description: u.description,

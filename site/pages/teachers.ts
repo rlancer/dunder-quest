@@ -51,7 +51,7 @@ export function buildTeachers(prefix: string): string {
     </li>
     <li>
       <h3>Verified against real tools</h3>
-      <p>Every lesson, quiz question, Short and playground example is checked automatically against real Python, Node, rustc, git, SQLite, RegExp, bash, HTTP, Docker and Chrome.</p>
+      <p>The code we teach is run in the real thing, from Python, Node and rustc to git, SQLite, bash, Docker and Chrome, and compared with what the page says. <a href="${prefix}about/#checks">What’s checked for each topic</a>, and what isn’t.</p>
     </li>
     <li>
       <h3>Short enough for a lesson</h3>

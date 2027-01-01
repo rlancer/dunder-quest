@@ -321,6 +321,8 @@ describe("topics, game-less topic hubs, and MCP written lessons", () => {
 
     for (const lesson of bank!.lessons) {
       for (const card of lesson.cards) {
+        // Syntax only, which is all /about/#checks says of it.
+        if (card.lang === "TypeScript") new Bun.Transpiler({ loader: "ts" }).transformSync(card.code.join("\n"));
         if (card.lang === "JSON") {
           const parsed = JSON.parse(card.code.join("\n"));
           if ("jsonrpc" in parsed) {
