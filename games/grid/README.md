@@ -55,7 +55,7 @@ Run from this folder; Python comes from mise (`mise exec -- python ...`).
 
 | Tool | Makes |
 |---|---|
-| `tools/scenery.py` | The backdrops and the cast's portraits, generated through OpenRouter (the portraits are one set: look at them together) |
+| `tools/scenery.py` | The backdrops and the cast's portraits, generated through Google's Gemini API (the portraits are one set: look at them together) |
 | `tools/music.py` | The music cues, with ElevenLabs Music (`music_v2_5`, through ElevenLabs' own API: it needs `ELEVENLABS_API_KEY` and a paid ElevenLabs plan); smooth the seams with `../dunder-quest/tools/make_loops.py` |
 | `tools/voice.py` | Every spoken line, with ElevenLabs' v4 through OpenRouter. A clip is named for who says it and what they say, so after editing a line, run it again and only that clip is made. A line's `say` spells CSS the way it's said and may carry directions in square brackets (`[cheerfully]`), which are acted, not read |
 | `tools/sfx.py` | The sound effects, synthesized with numpy: chips, the eraser, the inspector's stamp, a tape measure snapping back, a hammer and a drill between rooms, rain |

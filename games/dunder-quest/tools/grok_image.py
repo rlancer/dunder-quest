@@ -1,4 +1,4 @@
-"""Ask the Grok CLI for an image, using its `grok login` instead of an OpenRouter key.
+"""Ask the Grok CLI for an image, using its `grok login` instead of Google's Gemini API.
 
 generate_scenery.request_image calls this when IMAGE_PROVIDER=grok. Each image
 is its own headless Grok job, run in an empty temp folder with only image_gen

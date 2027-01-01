@@ -7,14 +7,16 @@ snaps them to the pixel grid). Run from the repo root:
   python3 content/videos/hosting/tools/pixel.py hosting-domains-and-platforms      # episode 2's
   python3 content/videos/hosting/tools/pixel.py hosting-functions-and-data         # episode 3's, and so on
 
-Raw images go to content/videos/hosting/<slug>/out/pixel_raw/ (git-ignored). Uses OpenRouter's image API
-(gpt-image, through the proxy; the key is a dummy). EPISODES holds each episode's prompts: a new episode adds
-its own bg_* set and its owner's sheet_*, keeping PIX, BG and SHEET (the shared style) and VERA as written,
+Raw images go to content/videos/hosting/<slug>/out/pixel_raw/ (git-ignored). Uses Google's Gemini API
+(games/dunder-quest/tools/google_image.py, which has the key). EPISODES holds each episode's prompts: a new
+episode adds its own bg_* set and its owner's sheet_*, keeping PIX, BG and SHEET (the shared style) and VERA as written,
 so the series matches. Vera, the Meter and every owner so far already have sprites in content/videos/hosting/art/."""
-import base64, io, json, sys, urllib.request
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "games/dunder-quest/tools"))
+import google_image  # noqa: E402
 
 HOSTING = Path(__file__).resolve().parents[1]
 SLUG = sys.argv[1]
@@ -133,13 +135,7 @@ PROMPTS = EPISODES[SLUG]
 
 def one(name):
     prompt, ratio = PROMPTS[name]
-    body = {"model": "openai/gpt-image-2.5-flare", "prompt": prompt, "n": 1, "aspect_ratio": ratio, "quality": "high",
-            "background": "transparent" if name.startswith("sheet") else "opaque"}
-    req = urllib.request.Request("https://openrouter.ai/api/v1/images", data=json.dumps(body).encode(), method="POST",
-        headers={"Authorization": "Bearer dummy", "Content-Type": "application/json", "HTTP-Referer": "http://localhost", "X-Title": "Dunder Quest"})
-    with urllib.request.urlopen(req, timeout=600) as r:
-        data = json.loads(r.read())["data"][0]["b64_json"]
-    im = Image.open(io.BytesIO(base64.b64decode(data)))
+    im = google_image.request_image(prompt, ratio, name.startswith("sheet"))
     im.save(RAW / f"{name}.png")
     return f"{name} {im.size} {im.mode}"
 

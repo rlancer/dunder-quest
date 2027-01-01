@@ -32,9 +32,9 @@ The one house rule (`\1` before its group is closed is refused, where JavaScript
 
 Draw all text through `ui/fit.gd`, as in Just One More JOIN.
 
-**Every line is voiced**, because Rob asked for audio dialogue made with the best ElevenLabs model through OpenRouter: `tools/voice.py` uses `elevenlabs/eleven-v4` at OpenRouter's `/audio/speech` (the same key as the art) with ElevenLabs' stock voices, one clip per line in `assets/voice/`, named for the speaker and the words, so after editing a line in `data/jobs.json` or `ui/intro.gd`, run it again and import. A line's `say` gives the words to read where the text is regex, and may carry directions in square brackets (`[whispering]`), which v4 acts and doesn't read.
+**Every line is voiced**, because Rob asked for audio dialogue made with the best ElevenLabs model through OpenRouter: `tools/voice.py` uses `elevenlabs/eleven-v4` at OpenRouter's `/audio/speech` (the same key as the music) with ElevenLabs' stock voices, one clip per line in `assets/voice/`, named for the speaker and the words, so after editing a line in `data/jobs.json` or `ui/intro.gd`, run it again and import. A line's `say` gives the words to read where the text is regex, and may carry directions in square brackets (`[whispering]`), which v4 acts and doesn't read.
 
-Art (`tools/scenery.py`) and music (`tools/music.py`) are generated through OpenRouter, effects are synthesized (`tools/sfx.py`), and the site's screenshots and social card come from `tools/site_art.py`.
+Art (`tools/scenery.py`) is generated through Google's Gemini API and music (`tools/music.py`) through OpenRouter, effects are synthesized (`tools/sfx.py`), and the site's screenshots and social card come from `tools/site_art.py`.
 
 Act I (five jobs: literals, the dot, sets and `\d`; anchors and `\b`; quantifiers; greedy and lazy, groups and `|`; a backreference and catastrophic backtracking) is built; Act II is designed only, in its README.
 

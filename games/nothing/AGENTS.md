@@ -32,7 +32,7 @@ Act I (five episodes: GET and POST; headers and JSON bodies; PUT, PATCH and DELE
 
 A first run opens with a voiced prologue (`ui/intro.gd`, replayed by the title's Story button), and Stu teaches each new idea in a stand-up set.
 
-Art (`tools/scenery.py`) is generated through OpenRouter.
+Art (`tools/scenery.py`) is generated through Google's Gemini API.
 
 Its music (`tools/music.py`) is ElevenLabs Music (`music_v2_5`, instrumental, loop mode), because Rob asked for the latest ElevenLabs APIs (November 2026): OpenRouter has ElevenLabs' voices but not its music, so it calls ElevenLabs directly with an ElevenLabs key, held as a network secret on the `dunder-quest` cloud environment (`ELEVENLABS_API_KEY=proxy-injected` there). The Music API needs a paid ElevenLabs plan (the free one answers 402) and runs two requests at a time; smooth the seams with `make_loops.py` afterwards, since loop mode sometimes leaves a tail. The scene-change stings are made the same way (`tools/stings.py`): Rob asked for the show's slap-bass sound in November 2026, so they copy the format (a second or two of solo slapped and popped bass, a little synthetic, mouth pops for drums, a different lick every time) and never its riff; `Sfx.play` picks a different take each time. Effects are synthesized (`tools/sfx.py`), and **every line is voiced** (`tools/voice.py`, ElevenLabs' v4 through OpenRouter, one clip per line in `assets/voice/`). After editing a line in `data/episodes.json` or `ui/intro.gd`, run it again and import.
 

@@ -7,8 +7,8 @@ who says it and what they say, so editing a line and running this again
 makes just that clip; --prune drops clips no line uses any more.
 
 It goes through OpenRouter's speech endpoint, with the same key in .env as
-the art (tools/common.py finds it); the key is never printed. The model is
-ElevenLabs' v4, the expressive one: a line's `say` may carry stage
+the trailer's audio (tools/common.py finds it); the key is never printed.
+The model is ElevenLabs' v4, the expressive one: a line's `say` may carry stage
 directions in square brackets ("[whispering]"), which it acts and does not
 read, and spells a command the way it's said ("docker run, dash D"). The
 voices are ElevenLabs' stock ones, cast as types, never to sound like any

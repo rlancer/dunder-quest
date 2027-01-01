@@ -87,7 +87,7 @@ The pictures, the effects and the music are made by scripts in `tools/`, with no
 
 The trailer and the voices (below) are the exceptions: `tools/trailer_audio.py` generates its music cue and effects through OpenRouter (the key in the repo's `.env`), and `tools/make_trailer.py` cuts it from captures of the bot (`tests/trailer_run.gd`, recorded by `trailer/capture.sh`). See [trailer/README.md](trailer/README.md).
 
-The other games' rooms and music are generated (`tools/scenery.py` and `tools/music.py` there go through OpenRouter). This game was built in a session without that key, so its rooms and music are stand-ins made in code; generated ones can replace them file for file. Fonts are Caprasimo (the titles), Pixelify Sans and VT323, all OFL.
+The other games' rooms and music are generated (`tools/scenery.py` there goes through Google's Gemini API, `tools/music.py` through OpenRouter). This game was built in a session without a key for either, so its rooms and music are stand-ins made in code; generated ones can replace them file for file. Fonts are Caprasimo (the titles), Pixelify Sans and VT323, all OFL.
 
 ## Voices
 

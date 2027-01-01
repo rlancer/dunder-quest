@@ -14,19 +14,16 @@ Rob, November 2026, after A Game About Nothing's diner cue came out as smooth ja
 
 ## Images come from Google's Gemini API, not OpenRouter
 
-(1 January 2027, Rob's request.) Generate new images by calling Google directly, and write new image scripts that way. This is about images only: the voices, music and video that go through OpenRouter or ElevenLabs stay as they are.
+(1 January 2027, Rob's request.) Every script that makes images calls Google directly. This is about images only: the voices, music and video that go through OpenRouter or ElevenLabs stay as they are.
 
-- **Request:** `POST https://generativelanguage.googleapis.com/v1beta/models/<model>:generateContent`, with the prompt in `contents` and `"generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": "16:9", "imageSize": "2K"}}`. The picture comes back as base64 in a part's `inlineData`. A reference picture goes in as an `inlineData` part beside the prompt.
-- **Model:** `gemini-3.1-flash-image` to start with, `gemini-3-pro-image` when it isn't good enough. `GET /v1beta/models` lists what's current.
-- **Key:** in a cloud session on the `dunder-quest` environment the proxy adds it, so send no key and don't look for one. Anywhere else, send your own in the `x-goog-api-key` header, from `.env`, never committed.
-- **Transparency:** don't count on an alpha channel. Ask for a flat magenta background and key it out, as the Grok path below does.
-- **Sets:** don't regenerate one character of a set that another model drew, since it won't match the rest.
-
-**The scripts we already have don't do this yet.** `generate_scenery.request_image` (which the games' `scenery.py` scripts use), `generate_assets.py`, the `pixel.py` scripts in `content/videos/` and the `draw` function in Blood's `film.ts` still ask OpenRouter, with prompts written for the models there. Move one over when you next need new images from it, and look at what comes back before installing it.
+- **The request** is `request_image` in `games/dunder-quest/tools/google_image.py`. The games' `scenery.py` scripts (through `generate_scenery.py`), `generate_assets.py` and the `pixel.py` scripts in `content/videos/` all use it, so a new Python script should too. Blood's `film.ts` makes the same request in TypeScript.
+- **Model:** `gemini-nano-banana-3`, about 5 cents a picture at 2K and 3 at 1K (January 2027). It draws from a reference picture, and makes real transparency (`"background": "transparent"` in `imageConfig`, which sends back a PNG; anything else comes back as a JPEG). `GET /v1beta/models` lists what's current; the image models aren't all called "image".
+- **Key:** in a cloud session on the `dunder-quest` environment the proxy adds it, so there's nothing to set. Anywhere else, put `GEMINI_API_KEY` in `.env`.
+- **Sets:** most of the art generated before this came from another model (`gpt-image`; Blood's pictures didn't), with prompts written for it. Look at what comes back before installing it, and don't regenerate one character of an old set alone, since it may not match the rest.
 
 ## Grok is an optional image source
 
-Set `IMAGE_PROVIDER=grok` (environment or `.env`) and the art tools built on `generate_scenery.request_image` generate through the Grok CLI's `grok login`, with no key (`games/dunder-quest/tools/grok_image.py`). Prince of Versions' `scenery.py` follows it too. `generate_assets.py` has its own request and still uses OpenRouter. Backdrops and parallax layers came out well in testing. Sprites are weaker: Grok added hair and shoes to a character the prompt said wasn't a person, and changed another's skin tone between generations, so review them, and don't regenerate one character of a set alone, since it won't match the rest. Each script's prompts were written for the OpenRouter model, and Grok has no alpha, so transparency is a magenta background keyed out; a subject in magenta or hot pink would be cut out with it.
+Set `IMAGE_PROVIDER=grok` (environment or `.env`) and the art tools built on `generate_scenery.request_image` generate through the Grok CLI's `grok login`, with no key (`games/dunder-quest/tools/grok_image.py`). Prince of Versions' `scenery.py` follows it too. `generate_assets.py` and the videos' `pixel.py` always use Google. Backdrops and parallax layers came out well in testing. Sprites are weaker: Grok added hair and shoes to a character the prompt said wasn't a person, and changed another's skin tone between generations, so review them, and don't regenerate one character of a set alone, since it won't match the rest. Each script's prompts were written for `gpt-image`, and Grok has no alpha, so transparency is a magenta background keyed out; a subject in magenta or hot pink would be cut out with it.
 
 ## Never reuse a voice across characters
 

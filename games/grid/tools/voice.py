@@ -8,7 +8,7 @@ and what they say, so editing a line and running this again makes just that
 clip; --prune drops clips no line uses any more.
 
 It goes through OpenRouter's speech endpoint, with the same key in .env as
-the art and the music (tools/common.py finds it); the key is never printed.
+the music (tools/common.py finds it); the key is never printed.
 The model is ElevenLabs' v4, the expressive one: a line's `say` may carry
 stage directions in square brackets ("[shouting]"), which it acts and does
 not read, and spells CSS the way it's said ("flex direction: column"). The

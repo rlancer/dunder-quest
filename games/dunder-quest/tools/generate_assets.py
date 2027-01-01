@@ -1,18 +1,19 @@
 """Generate original sprites and audio for Shrubbery Wood.
 
-Reads OPENROUTER_API_KEY and OPENROUTER_BASE_URL from the repo's .env.
-Never prints the key. Image and audio model ids come from the live API.
+Images come from Google's Gemini API (see google_image.py, which has the key).
+Audio reads OPENROUTER_API_KEY and OPENROUTER_BASE_URL from the repo's .env,
+and never prints the key. Audio model ids come from the live API.
 """
 
 from __future__ import annotations
 
 import argparse
 import base64
-import io
 import json
 import math
 import struct
 import subprocess
+import sys
 import urllib.error
 import urllib.request
 import wave
@@ -20,6 +21,10 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from PIL import Image, ImageDraw
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import google_image  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 ENV_PATH = ROOT.parents[1] / ".env"
@@ -177,67 +182,6 @@ def request_bytes(url: str, key: str, payload: dict, timeout: int = 180) -> tupl
     except urllib.error.HTTPError as exc:
         body = exc.read().decode("utf-8", "replace")[:900]
         raise RuntimeError(f"HTTP {exc.code} {redact(body, key)}") from exc
-
-
-def param_values(params: dict, name: str) -> list:
-    spec = params.get(name) or {}
-    if isinstance(spec, dict):
-        return list(spec.get("values") or [])
-    return []
-
-
-def choose_image_model(models: list[dict]) -> tuple[str, dict]:
-    ranked: list[tuple[int, str, dict]] = []
-    for model in models:
-        model_id = str(model.get("id") or "")
-        params = model.get("supported_parameters") or {}
-        if not isinstance(params, dict):
-            params = {}
-        score = 0
-        backgrounds = param_values(params, "background")
-        formats = param_values(params, "output_format")
-        if "transparent" in backgrounds and "png" in formats:
-            score += 10
-        elif "png" in formats:
-            score += 4
-        lowered = model_id.lower()
-        if "gpt-image" in lowered:
-            score += 6
-        elif "flash-image" in lowered or ("gemini" in lowered and "image" in lowered):
-            score += 5
-        elif "seedream" in lowered:
-            score += 3
-        ranked.append((score, model_id, params))
-    ranked.sort(key=lambda item: (-item[0], item[1]))
-    if not ranked or not ranked[0][1]:
-        raise RuntimeError("Image model list was empty")
-    return ranked[0][1], ranked[0][2]
-
-
-def image_body(model_id: str, params: dict, prompt: str) -> dict:
-    body: dict = {"model": model_id, "prompt": prompt}
-    if "n" in params:
-        body["n"] = 1
-    formats = param_values(params, "output_format")
-    if "png" in formats:
-        body["output_format"] = "png"
-    backgrounds = param_values(params, "background")
-    if "transparent" in backgrounds:
-        body["background"] = "transparent"
-    ratios = param_values(params, "aspect_ratio")
-    if "1:1" in ratios:
-        body["aspect_ratio"] = "1:1"
-    resolutions = param_values(params, "resolution")
-    for preferred in ("1K", "512", "768"):
-        if preferred in resolutions:
-            body["resolution"] = preferred
-            break
-    qualities = param_values(params, "quality")
-    if "medium" in qualities:
-        body["quality"] = "medium"
-    elif "low" in qualities:
-        body["quality"] = "low"
-    return body
 
 
 def write_beep(path: Path, frequency: float, duration: float) -> None:
@@ -450,16 +394,8 @@ def save_png_atomic(image: Image.Image, path: Path) -> None:
     temporary.replace(path)
 
 
-def generate_image(base: str, key: str, model_id: str, params: dict, name: str) -> str:
-    url = f"{base}/images"
-    body = image_body(model_id, params, PROMPTS[name])
-    payload, _content_type = request_json(url, key, body, timeout=180)
-    data = payload.get("data") or []
-    if not data or "b64_json" not in data[0]:
-        raise RuntimeError(f"{name} image response had no b64_json")
-    raw = base64.b64decode(data[0]["b64_json"])
-    source = Image.open(io.BytesIO(raw))
-    source.load()
+def generate_image(name: str) -> str:
+    source = google_image.request_image(PROMPTS[name], "1:1", True, "1K")
     mode, size = SPRITE_SPECS[name]
     fitted = fit_sprite(source, size, mode)
     if looks_blank(fitted):
@@ -621,30 +557,13 @@ def generate_sfx(base: str, key: str, model_id: str, name: str) -> str:
 
 def generate_all(secret: str, base: str, key: str) -> dict:
     manifest: dict = {"images": {}, "audio": {}, "failures": []}
-    image_payload, _content_type = request_json(f"{base}/images/models", key, None, timeout=60)
-    image_models = image_payload.get("data") or []
-    summary = []
-    for model in image_models[:12]:
-        params = model.get("supported_parameters") or {}
-        summary.append(
-            {
-                "id": model.get("id"),
-                "background": param_values(params, "background"),
-                "output_format": param_values(params, "output_format"),
-                "resolution": param_values(params, "resolution"),
-            }
-        )
-    log("IMAGE_MODELS " + json.dumps(summary), secret)
-    model_id, params = choose_image_model(image_models)
-    manifest["image_model"] = model_id
-    log(f"IMAGE_MODEL {model_id} params={sorted(params.keys())}", secret)
+    manifest["image_model"] = google_image.MODEL
+    log(f"IMAGE_MODEL {google_image.MODEL}", secret)
 
     OUT_SPRITES.mkdir(parents=True, exist_ok=True)
     OUT_AUDIO.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(max_workers=4) as pool:
-        futures = {
-            pool.submit(generate_image, base, key, model_id, params, name): name for name in PROMPTS
-        }
+        futures = {pool.submit(generate_image, name): name for name in PROMPTS}
         for future in as_completed(futures):
             name = futures[future]
             try:

@@ -36,7 +36,7 @@ Act I (five builds: `display: flex` and its direction and `order`; `justify-cont
 
 A first run opens with a voiced prologue (`ui/intro.gd`, its pages in `core/prologue.gd`, replayed by the title's Story button).
 
-Art (`tools/scenery.py`) is generated through OpenRouter, the music (`tools/music.py`) with ElevenLabs Music like A Game About Nothing's, effects are synthesized (`tools/sfx.py`), and **every line is voiced** (`tools/voice.py`, ElevenLabs' v4 through OpenRouter, one clip per line in `assets/voice/`): after editing a line in `data/episodes.json` or `core/prologue.gd`, run it again and import. A line's `say` spells CSS the way it's said ("flex direction", "one F R", "thirty pixels").
+Art (`tools/scenery.py`) is generated through Google's Gemini API, the music (`tools/music.py`) with ElevenLabs Music like A Game About Nothing's, effects are synthesized (`tools/sfx.py`), and **every line is voiced** (`tools/voice.py`, ElevenLabs' v4 through OpenRouter, one clip per line in `assets/voice/`): after editing a line in `data/episodes.json` or `core/prologue.gd`, run it again and import. A line's `say` spells CSS the way it's said ("flex direction", "one F R", "thirty pixels").
 
 The site's screenshots and social card come from `tools/site_art.py` (run `tests/shots.tscn` under `xvfb-run` in a cloud session).
 
