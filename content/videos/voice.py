@@ -1,4 +1,4 @@
-"""Voice a long-form video lesson's lines with ElevenLabs (or OpenRouter).
+"""Voice a long-form video lesson's lines with ElevenLabs.
 
 Reads content/videos/<topic>/<slug>/video.json and makes a normalized mono Ogg
 clip for every beat missing from content/videos/<topic>/<slug>/voice/, named for
@@ -8,8 +8,10 @@ who says it and what they say, so editing one line only regenerates that clip.
     python3 content/videos/voice.py mcp-complete-guide --redo   # every clip
     python3 content/videos/voice.py mcp-complete-guide --prune  # remove unused
 
-Uses ELEVEN_RAW_API_KEY / ELEVENLABS_API_KEY or OPENROUTER_API_KEY from .env or
-the environment (never printed). Needs ffmpeg.
+Uses ELEVENLABS_API_KEY (or ELEVEN_RAW_API_KEY) from .env or the environment, never
+printed; in a cloud session on the dunder-quest environment,
+`ELEVENLABS_API_KEY=proxy-injected` is enough. Goes through OpenRouter only when
+there's an OPENROUTER_API_KEY and no ElevenLabs one. Needs ffmpeg.
 """
 
 from __future__ import annotations
@@ -56,12 +58,12 @@ def load_env() -> dict[str, str]:
 
 def api() -> tuple[str, str, str, dict[str, str]]:
     values = load_env()
-    or_key = values.get("OPENROUTER_API_KEY", "")
-    if or_key:
-        return "openrouter", values.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/"), or_key, {}
     el_key = values.get("ELEVEN_RAW_API_KEY") or values.get("ELEVENLABS_API_KEY", "")
+    or_key = values.get("OPENROUTER_API_KEY", "")
+    if not el_key and or_key:
+        return "openrouter", values.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/"), or_key, {}
     if not el_key:
-        raise SystemExit("OPENROUTER_API_KEY or ELEVEN_RAW_API_KEY/ELEVENLABS_API_KEY is missing from .env and environment")
+        raise SystemExit("ELEVENLABS_API_KEY is missing from .env and the environment (ELEVENLABS_API_KEY=proxy-injected is enough in a dunder-quest cloud session)")
     req = urllib.request.Request("https://api.elevenlabs.io/v1/voices", headers={"xi-api-key": el_key})
     voice_map: dict[str, str] = {}
     try:

@@ -1,4 +1,4 @@
-"""Voice a Short's lines with ElevenLabs, through OpenRouter.
+"""Voice a Short's lines with ElevenLabs.
 
 Reads content/shorts/<topic>/<short>/short.json and makes a clip for every beat that's
 missing from content/shorts/<topic>/<short>/voice/, named for who says it and what they say
@@ -12,9 +12,10 @@ and doesn't read; the `text` is what goes on screen.
     python content/shorts/voice.py grid-center-a-div --redo   # every clip, again
     python content/shorts/voice.py grid-center-a-div --prune  # and drop clips no beat uses
 
-The key is OPENROUTER_API_KEY in the repo's .env (in a cloud session on the
-dunder-quest environment, `OPENROUTER_API_KEY=proxy-injected` is enough); it
-is never printed. Needs ffmpeg.
+The key is ELEVENLABS_API_KEY in the repo's .env or the environment (in a cloud
+session on the dunder-quest environment, `ELEVENLABS_API_KEY=proxy-injected` is
+enough); it is never printed. Goes through OpenRouter only when there's an
+OPENROUTER_API_KEY and no ElevenLabs one. Needs ffmpeg.
 """
 
 from __future__ import annotations
@@ -62,12 +63,12 @@ def load_env() -> dict[str, str]:
 def api() -> tuple[str, str, str, dict[str, str]]:
     """Return (provider, base_url, key, voice_map)."""
     values = load_env()
-    or_key = values.get("OPENROUTER_API_KEY", "")
-    if or_key:
-        return "openrouter", values.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/"), or_key, {}
     el_key = values.get("ELEVEN_RAW_API_KEY") or values.get("ELEVENLABS_API_KEY", "")
+    or_key = values.get("OPENROUTER_API_KEY", "")
+    if not el_key and or_key:
+        return "openrouter", values.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/"), or_key, {}
     if not el_key:
-        raise SystemExit("OPENROUTER_API_KEY or ELEVEN_RAW_API_KEY/ELEVENLABS_API_KEY is missing from .env and environment")
+        raise SystemExit("ELEVENLABS_API_KEY is missing from .env and the environment (ELEVENLABS_API_KEY=proxy-injected is enough in a dunder-quest cloud session)")
     req = urllib.request.Request("https://api.elevenlabs.io/v1/voices", headers={"xi-api-key": el_key})
     voice_map: dict[str, str] = {}
     try:

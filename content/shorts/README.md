@@ -61,7 +61,7 @@ Run from the repo root. Python is plain `python3` in a cloud session (or `mise e
 
 ```sh
 (cd content/shorts && bun install && content/shorts/node_modules/.bin/playwright install chromium)  # once: Playwright + Chromium
-python3 content/shorts/voice.py curb-rewrite-python-index --prune     # voices -> voice/ (uses OPENROUTER_API_KEY or ELEVEN_RAW_API_KEY/ELEVENLABS_API_KEY)
+python3 content/shorts/voice.py curb-rewrite-python-index --prune     # voices -> voice/ (uses ELEVENLABS_API_KEY)
 bun content/shorts/render.ts curb-rewrite-python-index --stills       # check: a contact sheet, a frame at the end of every line
 bun content/shorts/render.ts curb-rewrite-python-index                # -> out/<short>.mp4 (~2 min; parallel CDP JPEG-95 + DOM dedup)
 bun content/shorts/render.ts curb-rewrite-python-index --cover        # -> cover.webp, the frame its card on the site shows
