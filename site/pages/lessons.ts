@@ -10,6 +10,7 @@ import { thumb } from "./watch.ts";
 import { TOPICS, type TopicKey, topicTitle } from "../../content/topics.ts";
 import { SITE_PAGE, SITE_URL, esc, page, trailerPlayer } from "../lib.ts";
 import { topicIcon } from "../static/social/bar.ts";
+import { deskSection, hearsesSection } from "./shift.ts";
 
 /** URL for a topic's written lesson under `prefix`. */
 export const topicLessonUrl = (key: TopicKey, slug: string, prefix: string): string =>
@@ -148,6 +149,9 @@ export function buildTopicLesson(
   const cards = lesson.cards.map(conceptCardHtml).join("");
   const checks = lesson.checks.map((c, i) => checkItemHtml(c, i, lesson.checks.length)).join("");
 
+  // The Blood lessons open with the day shift: a program to judge and put right (shift.ts).
+  const desk = key === "blood" ? deskSection(lesson.slug, prefix) + (lesson.slug === "property-tests" ? hearsesSection(prefix) : "") : "";
+
   const pager = `<nav class="pager" aria-label="${esc(word)} lessons">`
     + (prev
       ? `<a href="${topicLessonUrl(key, prev.slug, prefix)}" rel="prev"><small>Previous · Lesson ${index}</small>${esc(prev.title)}</a>`
@@ -178,6 +182,7 @@ export function buildTopicLesson(
     <p class="fine">${esc(bank.specNote)}${key === "python" ? ` <a href="${prefix}learn/python/#try">Open the Python playground</a>` : ""}</p>
     <nav class="learn-jump" aria-label="In this lesson">
       <ul>
+        ${desk ? '<li><a href="#desk">On your desk</a></li>' : ""}
         ${companion ? '<li><a class="has-vid" href="#watch">Video</a></li>' : ""}
         <li><a href="#concepts-h">Concepts (${lesson.cards.length})</a></li>
         <li><a href="#check">Quick check (${lesson.checks.length})</a></li>
@@ -185,6 +190,7 @@ export function buildTopicLesson(
     </nav>
     ${lessonMap(bank, index, prefix)}
   </header>
+${desk}
 ${videoBlock}
   <section class="section" aria-labelledby="concepts-h">
     <p class="kicker">Concepts</p>
@@ -211,6 +217,7 @@ ${videoBlock}
   const scripts = [
     `<script src="${prefix}static/lesson-check.js" defer></script>`,
     companion ? `<script src="${prefix}static/trailer.js" defer></script>` : "",
+    desk ? `<script src="${prefix}static/shift.js" defer></script>` : "",
   ].filter(Boolean).join("\n");
 
   return page(`${lesson.title} · ${word}`, body, prefix, {

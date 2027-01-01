@@ -54,6 +54,10 @@ A whodunit, with Warren as the detective. Twelve spoons came to dinner and there
 
 The finale. Four to a hearse, and the bats' own test passes, because they picked eight guests. Five turn up, and Warren is the remainder. So don't pick a number: say what has to be true and let Blood pick. It fails at 535 and shrinks to one guest. Kor fixes it himself, which is his tenth kingdom, and prints it, which he couldn't do in the first line of episode 1.
 
+## The lessons
+
+The twelve written lessons at `/learn/blood/` go with these episodes, each cued to its chapter, with the same cast and the same limits: [content/lessons/blood/README.md](../../../lessons/blood/README.md).
+
 ## The Shorts
 
 (1 January 2027; Rob: "remake the three blood shorts in this style in a new session and delist the old ones".) In [content/shorts/blood/](../../../shorts/blood/), the same three lessons as the Buffer ones they replace, with new stories rather than the episodes' cut down.

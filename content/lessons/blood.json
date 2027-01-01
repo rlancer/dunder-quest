@@ -1,0 +1,1303 @@
+{
+  "topic": "blood",
+  "intro": "You’re on the day shift. The bats write code all night, and every morning there’s a program on your desk. Say whether Blood will let it in, see what the real compiler said, and then put it right by changing the code. Twelve mornings, each with the part of What We Do in the Heap that goes with it.",
+  "specNote": "For Blood 0.0.28. Blood is early pre-alpha and changes often, and its ownership checker has known gaps: learn with it, and don’t run the castle on it.",
+  "lessons": [
+    {
+      "slug": "first-program",
+      "level": "beginner",
+      "title": "Your first Blood program",
+      "summary": "Read a whole Blood program, from its namespace to the question mark at the end.",
+      "intro": "The bats write code all night, and they’re always completely sure it’s right. Somebody has to be awake in daylight to check it, and today that’s you. So start here: how to read a Blood program from top to bottom.",
+      "video": {
+        "slug": "blood-explained-by-vampires",
+        "start": "2:14",
+        "label": "It's called Blood"
+      },
+      "cards": [
+        {
+          "id": "whole-program",
+          "kicker": "The whole thing",
+          "title": "One program, top to bottom",
+          "lang": "Blood",
+          "code": [
+            "namespace castle",
+            "",
+            "pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {",
+            "    std.sys.Stdio.write_out(\"Good evening.\\n\")?",
+            "}"
+          ],
+          "insight": "The namespace is the file’s name for itself, and main is where the program starts. The rest of that line is a promise. It needs Stdio, the terminal, and it can fail with an IoError. Blood checks that the promise is true."
+        },
+        {
+          "id": "question-mark",
+          "kicker": "Small but important",
+          "title": "The question mark passes trouble up",
+          "lang": "Blood",
+          "code": [
+            "fn print(text: str) needs { std.sys.Stdio } fails { std.sys.IoError } {",
+            "    std.sys.Stdio.write_out(text)?",
+            "}"
+          ],
+          "insight": "Writing to a terminal can go wrong. The ? means “if it does, stop here and hand the problem to whoever called me”. Leave it off, without dealing with the problem some other way, and Blood refuses the program. Most of this course’s programs use this little print function, which is ours and not part of Blood."
+        },
+        {
+          "id": "text",
+          "kicker": "Text",
+          "title": "Put values inside the quotes",
+          "lang": "Blood",
+          "code": [
+            "let name = \"Kor\"",
+            "let kingdoms = 9u64",
+            "print(\"$name conquered $kingdoms kingdoms.\\n\")?",
+            "print(\"That’s ${kingdoms + 1}, counting this one.\\n\")?"
+          ],
+          "insight": "$name drops in a variable, and ${ } takes anything longer. There’s no + for joining text. Blood can see that name is text, but a bare 9 could be one of several kinds of number, so 9u64 says which: whole, and never below zero."
+        },
+        {
+          "id": "commands",
+          "kicker": "In the terminal",
+          "title": "Check it, then run it",
+          "lang": "Shell",
+          "code": [
+            "$ blood check",
+            "ok: check",
+            "$ blood run",
+            "Good evening."
+          ],
+          "insight": "blood check reads the program and says yes or no without running it. blood run builds it and runs it. You can install Blood from blood-lang.org. The bench at the top of each of these lessons needs nothing installed.",
+          "warning": "Blood is early pre-alpha, and promises no backward compatibility before 1.0. These lessons are for 0.0.28, so a newer version may refuse something here."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "What does this print?",
+          "code": [
+            "let name = \"Kor\"",
+            "print(\"name: $name\")?"
+          ],
+          "lang": "Blood",
+          "options": [
+            "name: $name",
+            "Kor: Kor",
+            "name: Kor",
+            "Nothing: Blood refuses it"
+          ],
+          "answer": 2,
+          "hint": "Only one of the two has a dollar in front of it.",
+          "explanation": "$name is replaced by the variable’s value. The first “name” has no dollar, so it’s just text."
+        },
+        {
+          "prompt": "A bat’s function writes to the terminal and leaves off the ?. What happens?",
+          "options": [
+            "It prints, but slower",
+            "Blood refuses it, because the failure isn’t handled",
+            "It prints, and ignores any problem",
+            "It prints twice"
+          ],
+          "answer": 1,
+          "hint": "What did the function promise about IoError?",
+          "explanation": "write_out can fail, and nothing says what to do about it. So blood check refuses it as an unhandled_failure, before it ever runs."
+        },
+        {
+          "prompt": "Which command says whether a program is allowed, without running it?",
+          "options": [
+            "blood check",
+            "blood run",
+            "blood please"
+          ],
+          "answer": 0,
+          "hint": "It’s the one that says yes or no.",
+          "explanation": "blood check reads the types, the promises and who owns what. Nothing in your program is run."
+        }
+      ]
+    },
+    {
+      "slug": "use-after-free",
+      "level": "beginner",
+      "title": "Use after free, and why Blood says no",
+      "summary": "Reading memory after giving it back is a classic C bug. See it happen, then see Blood refuse it.",
+      "intro": "Kor writes one letter. The Baron gives its memory back before anybody has printed it, so what comes out isn’t the letter. In C that’s allowed. Here’s the same mistake in both languages.",
+      "video": {
+        "slug": "blood-explained-by-vampires",
+        "start": "0:47",
+        "label": "Use after free"
+      },
+      "cards": [
+        {
+          "id": "in-c",
+          "kicker": "In C",
+          "title": "Given back, then read",
+          "lang": "C",
+          "code": [
+            "char *letter = malloc(64);",
+            "strcpy(letter, \"Dear Helga. I want my axe.\");",
+            "free(letter);",
+            "puts(letter);"
+          ],
+          "insight": "malloc asks for memory and free gives it back. After that, the memory isn’t yours, but letter still points at it. Reading it is called use after free, and C doesn’t say what you’ll get."
+        },
+        {
+          "id": "c-warning",
+          "kicker": "In C",
+          "title": "There was a warning, if you asked for it",
+          "lang": "Shell",
+          "code": [
+            "$ gcc letter.c -o letter",
+            "$ gcc -Wall letter.c -o letter",
+            "warning: pointer 'letter' used after 'free' [-Wuse-after-free]"
+          ],
+          "insight": "Plain gcc builds it without a word. -Wall asks for the warnings, and then it speaks up, but it still builds the program. A warning isn’t a no.",
+          "warning": "gcc only spots the simple cases. Free it in one function and read it in another file, and there may be no warning at all."
+        },
+        {
+          "id": "in-blood",
+          "kicker": "In Blood",
+          "title": "The same mistake, refused",
+          "lang": "Blood",
+          "code": [
+            "let letter = \"Dear Helga. I want my axe.\"",
+            "give(move letter)",
+            "print(letter)?"
+          ],
+          "insight": "You don’t write malloc or free. When you’re finished with something, you can move it to somebody else. From then on it’s theirs, and Blood won’t build a program that still uses it."
+        },
+        {
+          "id": "blood-says",
+          "kicker": "In Blood",
+          "title": "It says where it went",
+          "lang": "Shell",
+          "code": [
+            "$ blood check",
+            "rejected use_after_move: use of moved value `letter`",
+            "14 |     print(letter)?",
+            "`letter` moved here",
+            "13 |     give(move letter)"
+          ],
+          "insight": "Two places matter: where you used it, and where you gave it away. The refusal shows both, so you can choose which one to change.",
+          "warning": "Blood is early pre-alpha and changes often. Its ownership checker has known gaps, so it can still miss a mistake like this."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "In C, what does puts(letter) print after free(letter)?",
+          "options": [
+            "Always the letter",
+            "Always nothing",
+            "Always an error",
+            "Anything: C doesn’t say"
+          ],
+          "answer": 3,
+          "hint": "Whose memory is it now?",
+          "explanation": "The memory may have been reused already, or not yet. So it might even look right when you test it, which is how this bug gets shipped."
+        },
+        {
+          "prompt": "What does this print?",
+          "code": [
+            "let letter = \"I want my axe.\"",
+            "letter.push(\" Love, Kor.\")",
+            "print(letter)?",
+            "give(move letter)"
+          ],
+          "lang": "Blood",
+          "options": [
+            "I want my axe.",
+            "I want my axe. Love, Kor.",
+            "Nothing: Blood refuses it"
+          ],
+          "answer": 1,
+          "hint": "By the time anybody moves it, is there anything left to do?",
+          "explanation": "The letter is signed, then printed, and only then moved. Nothing uses it after the move, so Blood is happy."
+        },
+        {
+          "prompt": "When does Blood find a use after move?",
+          "options": [
+            "While the program is running",
+            "When you run blood check, before it’s ever run",
+            "After it crashes"
+          ],
+          "answer": 1,
+          "hint": "Nobody had to post the letter to find out.",
+          "explanation": "The checker reads the program and follows who owns what. You find out at your desk, and not from a customer."
+        }
+      ]
+    },
+    {
+      "slug": "one-owner",
+      "level": "beginner",
+      "title": "One owner at a time",
+      "summary": "Everything has one owner. Move it, clone it, or put something new in its place.",
+      "intro": "The raven wants the letter and so does the museum, but there’s only one letter. This is the rule the rest of Blood is built on: a thing has one owner, and the owner clears it up.",
+      "video": {
+        "slug": "blood-explained-by-vampires",
+        "start": "3:00",
+        "label": "One owner"
+      },
+      "cards": [
+        {
+          "id": "move",
+          "kicker": "Give it away",
+          "title": "move hands it over for good",
+          "lang": "Blood",
+          "code": [
+            "fn give(move thing: str) {}",
+            "",
+            "fn evening() {",
+            "    let letter = \"Dear Helga.\"",
+            "    give(move letter)",
+            "}"
+          ],
+          "insight": "The word is there twice: give says it keeps what it’s handed, and the call says you know that. Once evening has moved the letter, evening can’t touch it. When the last owner is done, Blood frees the memory, and nobody writes free."
+        },
+        {
+          "id": "clone",
+          "kicker": "Make another",
+          "title": "clone makes a second one",
+          "lang": "Blood",
+          "code": [
+            "let letter = \"Dear Helga.\"",
+            "give(letter.clone())",
+            "print(letter)?"
+          ],
+          "insight": "Now there are two letters with an owner each, so you can give one away and keep reading yours. A clone is a real copy, and it takes real time and memory, so make one because you need two."
+        },
+        {
+          "id": "refill",
+          "kicker": "Start again",
+          "title": "An empty name can be filled again",
+          "lang": "Blood",
+          "code": [
+            "let letter = \"First try.\"",
+            "give(move letter)",
+            "letter = \"Second try.\"",
+            "print(letter)?"
+          ],
+          "insight": "Moving empties the name, but it doesn’t use it up. Put a new letter in, and you can use it again. This prints Second try."
+        },
+        {
+          "id": "numbers",
+          "kicker": "The exception",
+          "title": "Plain numbers are just copied",
+          "lang": "Blood",
+          "code": [
+            "let spoons = 12",
+            "count(move spoons)",
+            "print(\"$spoons\")?"
+          ],
+          "insight": "A number is so small that handing it over copies it, and the original is still there. This prints 12, although it was moved. Text can be any length, so it isn’t copied unless you say so.",
+          "warning": "This is why a bat’s example with numbers can pass, and the same code with text can be refused."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Which line does Blood refuse?",
+          "code": [
+            "let letter = \"Sorry.\"",
+            "give(move letter)",
+            "give(move letter)"
+          ],
+          "lang": "Blood",
+          "options": [
+            "The first give",
+            "The second give",
+            "Neither"
+          ],
+          "answer": 1,
+          "hint": "Who owns the letter when the second line is reached?",
+          "explanation": "After the first give, the letter belongs to somebody else. There’s nothing left to move."
+        },
+        {
+          "prompt": "Two functions each want to keep a letter. What’s the least copying you can do?",
+          "options": [
+            "None: move it twice",
+            "Two clones",
+            "One clone, then move the original",
+            "Three, to be safe"
+          ],
+          "answer": 2,
+          "hint": "You already have one letter.",
+          "explanation": "Clone it for the first, then move the original to the second. Cloning twice works as well, but the original is then thrown away."
+        },
+        {
+          "prompt": "What does Blood say about this loop?",
+          "code": [
+            "let letter = \"Sorry.\"",
+            "for i in 0..3 {",
+            "    give(move letter)",
+            "}"
+          ],
+          "lang": "Blood",
+          "options": [
+            "Refused: the second time round, the letter’s gone",
+            "Fine: it’s sent three times",
+            "Fine: it’s only sent once"
+          ],
+          "answer": 0,
+          "hint": "Go round twice in your head.",
+          "explanation": "The first time round moves the letter, so the second has nothing to send. Blood refuses it as a use after move. Send letter.clone() if you really want three."
+        }
+      ]
+    },
+    {
+      "slug": "read-the-warnings",
+      "level": "beginner",
+      "title": "Read the small print",
+      "summary": "ok: check isn’t the same as right. What each command looks for, and how to read what it says.",
+      "intro": "Warren Inge has notes, and nobody lets him read them. That’s a pity, because he’s right every time. A program can be allowed and still be wrong, and this is the lesson about the difference.",
+      "video": {
+        "slug": "blood-explained-by-vampires",
+        "start": "3:57",
+        "label": "The small print"
+      },
+      "cards": [
+        {
+          "id": "refusal",
+          "kicker": "A no",
+          "title": "How to read a refusal",
+          "lang": "Shell",
+          "code": [
+            "$ blood check",
+            "[access] rejected use_after_move: use of moved value `letter`",
+            "--> main.blood:14:11",
+            "error: 1 definition(s) refused"
+          ],
+          "insight": "The name in the middle, use_after_move, is the kind of mistake, and it’s the part to search for. The numbers are the line and the column. There’s often a suggestion too. Read it as one option, because it can’t know what you meant."
+        },
+        {
+          "id": "lint",
+          "kicker": "A hint",
+          "title": "blood lint says what looks odd",
+          "lang": "Shell",
+          "code": [
+            "$ blood check",
+            "ok: check",
+            "$ blood lint",
+            "warning lint[unused_local] (castle.main): local binding `axe` is never read"
+          ],
+          "insight": "check only asks whether the program is allowed. lint asks whether it looks like what you meant. A value you worked out and never read is often a sign that you used a different one by mistake."
+        },
+        {
+          "id": "who-says-what",
+          "kicker": "Side by side",
+          "title": "Four commands, four questions",
+          "lang": "Markdown",
+          "code": [
+            "| Command | The question it answers |",
+            "| --- | --- |",
+            "| `blood check` | Is this allowed? Types, promises and owners |",
+            "| `blood lint` | Does anything here look like a mistake? |",
+            "| `blood test` | Does it do what the tests say? |",
+            "| `blood run` | What does it actually do? |"
+          ],
+          "insight": "A bat that says “it compiles” has answered the first question. That leaves three, and the answer to the last one is the one you wanted."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "blood check says ok. What do you know?",
+          "options": [
+            "The program is correct",
+            "The checker didn’t find anything that isn’t allowed",
+            "The tests pass",
+            "The bats can have the night off"
+          ],
+          "answer": 1,
+          "hint": "Which question does check answer?",
+          "explanation": "It’s allowed to run. Whether it does what you wanted is a different question, which is what tests are for, and reading it. And the checker has known gaps, so even “allowed” isn’t a guarantee."
+        },
+        {
+          "prompt": "lint says signed is never read. What’s the best first thing to do?",
+          "options": [
+            "Rename it _signed",
+            "Delete it",
+            "Find out which value is being used instead",
+            "Turn lint off"
+          ],
+          "answer": 2,
+          "hint": "Why did somebody write that line in the first place?",
+          "explanation": "An underscore only tells lint to be quiet. If somebody signed a letter and nobody reads the signed one, the unsigned one is probably being posted."
+        },
+        {
+          "prompt": "Which part of a refusal names the kind of mistake?",
+          "options": [
+            "use_after_move",
+            "main.blood:14:11",
+            "error: 1 definition(s) refused"
+          ],
+          "answer": 0,
+          "hint": "It’s the part that would mean the same in anybody’s program.",
+          "explanation": "The name after “rejected” is the kind of mistake. The file and numbers say where it is in yours."
+        }
+      ]
+    },
+    {
+      "slug": "needs",
+      "level": "intermediate",
+      "title": "needs: say what it touches",
+      "summary": "A function that opens a file, reads a clock or goes online has to say so in its first line.",
+      "intro": "A vampire can’t come in unless he’s invited, and neither can a function. If it touches anything outside itself, it has to be on the list, where you can see it before you read the code.",
+      "video": {
+        "slug": "blood-needs-an-invitation",
+        "start": "0:30",
+        "label": "needs"
+      },
+      "cards": [
+        {
+          "id": "uninvited",
+          "kicker": "Refused",
+          "title": "It never said it would",
+          "lang": "Blood",
+          "code": [
+            "fn visit() -> str {",
+            "    std.sys.Fs.read_text(\"sorry.txt\") ?? \"\"",
+            "}"
+          ],
+          "insight": "Fs is the file system. This function reads a file, and its first line doesn’t mention it, so Blood refuses it as service_wiring. The ?? gives it something to fall back on, here an empty text, if the file can’t be read."
+        },
+        {
+          "id": "invited",
+          "kicker": "Let in",
+          "title": "Put it on the invitation",
+          "lang": "Blood",
+          "code": [
+            "fn visit() -> str needs { std.sys.Fs } {",
+            "    std.sys.Fs.read_text(\"sorry.txt\") ?? \"\"",
+            "}"
+          ],
+          "insight": "Same code, honest first line. You can now read four hundred lines of bat by starting with the needs, which tell you what could be touched."
+        },
+        {
+          "id": "fails",
+          "kicker": "Its twin",
+          "title": "fails says how it can go wrong",
+          "lang": "Blood",
+          "code": [
+            "fn visit() -> str needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed } {",
+            "    std.sys.Fs.read_text(\"sorry.txt\")?",
+            "}"
+          ],
+          "insight": "This one doesn’t fall back on anything. It passes the trouble up with ?, so it has to say what trouble: the file may not open (IoError), or may not be proper text (Malformed). Use ?? when you have a sensible answer without the file, and fails when you don’t."
+        },
+        {
+          "id": "show-sig",
+          "kicker": "In the terminal",
+          "title": "Read only the invitation",
+          "lang": "Shell",
+          "code": [
+            "$ blood show castle.visit --sig",
+            "fn castle.visit() -> str needs { std.sys.Fs }"
+          ],
+          "insight": "blood show --sig prints a function’s first line and nothing else. It’s a quick way to see what somebody else’s code is asking for.",
+          "warning": "needs covers what goes through Blood’s services. It’s there to be read and tested, and it isn’t a locked box to run untrusted code in."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Blood refuses this. Why?",
+          "code": [
+            "fn hour() -> u64 {",
+            "    std.sys.Clock.now() / 3_600_000_000_000",
+            "}"
+          ],
+          "lang": "Blood",
+          "options": [
+            "Clock doesn’t exist",
+            "It uses the clock and doesn’t say so",
+            "A function can’t return a u64",
+            "now() is private"
+          ],
+          "answer": 1,
+          "hint": "What does it touch that isn’t in its first line?",
+          "explanation": "The time comes from outside the function, so it has to be on the list: needs { std.sys.Clock }."
+        },
+        {
+          "prompt": "The file might not be there, and “nobody” is a fine answer if so. Which do you write?",
+          "options": [
+            "read_text(path)",
+            "read_text(path)?",
+            "read_text(path) ?? \"nobody\""
+          ],
+          "answer": 2,
+          "hint": "One of them passes the trouble up, and one deals with it.",
+          "explanation": "?? supplies an answer when the read fails. ? would hand the failure to the caller, and leaving both off is refused."
+        },
+        {
+          "prompt": "A bat hands in a function that formats a name, and its first line says needs { std.sys.Net }. What do you do first?",
+          "options": [
+            "Ask why formatting a name needs the network",
+            "Add fails as well",
+            "Nothing: it compiles"
+          ],
+          "answer": 0,
+          "hint": "Net is short for network.",
+          "explanation": "That’s what the list is for. It compiles, because asking is allowed. Whether it should be asking is up to you."
+        }
+      ]
+    },
+    {
+      "slug": "provide",
+      "level": "intermediate",
+      "title": "provide: practise on a fake one",
+      "summary": "Test code that uses files or clocks by giving it pretend ones, with nothing real touched.",
+      "intro": "Kor can’t apologise to Helga without practising, so the Baron puts on a mop. Your function can’t tell the difference either. In a test, you provide whatever it needs, and it can be a pretend one.",
+      "video": {
+        "slug": "blood-needs-an-invitation",
+        "start": "1:17",
+        "label": "provide"
+      },
+      "cards": [
+        {
+          "id": "memfs",
+          "kicker": "Files",
+          "title": "A disk made of cardboard",
+          "lang": "Blood",
+          "code": [
+            "test \"say sorry\" {",
+            "    provide { std.sys.MemFs } {",
+            "        std.sys.write_text(\"sorry.txt\", \"Sorry, Helga.\")?",
+            "        assert visit() == \"Sorry, Helga.\"",
+            "    }",
+            "}"
+          ],
+          "insight": "visit needs a file system, and it doesn’t say which one. MemFs is one that lives in memory. The test writes a letter to it and visit reads it back, and your real disk never hears about it. Each provide starts with an empty one."
+        },
+        {
+          "id": "clock",
+          "kicker": "Time",
+          "title": "Midnight, whenever you like",
+          "lang": "Blood",
+          "code": [
+            "fn past_bedtime(sunrise: u64) -> bool needs { std.sys.Clock } {",
+            "    std.sys.Clock.now() >= sunrise",
+            "}",
+            "",
+            "test \"at midnight\" {",
+            "    provide { std.sys.Clock.Fixed } {",
+            "        assert !past_bedtime(1)",
+            "    }",
+            "}"
+          ],
+          "insight": "Clock.Fixed is a clock that always says 0. Code that depends on the time is hard to test with a real clock, because it gives a different answer tomorrow. This one doesn’t."
+        },
+        {
+          "id": "capture",
+          "kicker": "The terminal",
+          "title": "Listen to what it says",
+          "lang": "Blood",
+          "code": [
+            "test \"it says it\" {",
+            "    provide { std.sys.Stdio.Capture } {",
+            "        print(\"Sorry, Helga.\")?",
+            "        assert std.sys.Stdio.Capture.stdout_text()? == \"Sorry, Helga.\"",
+            "    }",
+            "}"
+          ],
+          "insight": "Stdio.Capture keeps whatever is printed, so a test can check it. The function being tested is the real one, unchanged. Only what it’s talking to is fake.",
+          "warning": "A test on a fake tells you your code is right about the fake. Somebody still has to knock on Helga’s actual door."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Why doesn’t this test leave sorry.txt on your disk?",
+          "options": [
+            "Blood deletes it afterwards",
+            "write_text only pretends in tests",
+            "MemFs is the file system here, and it’s only in memory",
+            "It does"
+          ],
+          "answer": 2,
+          "hint": "Which file system is being provided?",
+          "explanation": "write_text writes to whichever file system is provided. Here that’s MemFs, so there’s nothing on the disk to clean up."
+        },
+        {
+          "prompt": "A test for “the Baron owes twelve” fails, so a bat changes the 12 to 0 and it passes. What has the test proved?",
+          "options": [
+            "That he owes nothing",
+            "That the function returned 0, perhaps because it found no file",
+            "That he owes twelve"
+          ],
+          "answer": 1,
+          "hint": "What does the function say when it can’t read anything?",
+          "explanation": "The function falls back on zero. So a green test can mean “I found nothing”. Look at what a test asks before you enjoy the colour."
+        },
+        {
+          "prompt": "What has to change in visit, so that a test can give it a fake file system?",
+          "options": [
+            "Nothing",
+            "It needs a test flag",
+            "It has to open MemFs itself"
+          ],
+          "answer": 0,
+          "hint": "What did it ask for?",
+          "explanation": "It asked for a file system, and not for a particular one. Whoever calls it decides, and that’s the whole trick."
+        }
+      ]
+    },
+    {
+      "slug": "who-else",
+      "level": "intermediate",
+      "title": "Who else is coming?",
+      "summary": "What a function’s helpers need, it needs too. And a function that needs nothing is the easiest to trust.",
+      "intro": "Kor is invited, and he’s brought the Countess, who’s brought a net. In Blood, whatever your guests need goes on your invitation as well, so you find out at the door and not halfway through dinner.",
+      "video": {
+        "slug": "blood-needs-an-invitation",
+        "start": "1:51",
+        "label": "Who else is coming?"
+      },
+      "cards": [
+        {
+          "id": "plus-one",
+          "kicker": "It adds up",
+          "title": "Her needs are your needs",
+          "lang": "Blood",
+          "code": [
+            "fn countess() -> u64 needs { std.sys.Net } {",
+            "    (std.sys.Net.local_addrs() ?? []).len()",
+            "}",
+            "",
+            "fn visit() -> str needs { std.sys.Fs, std.sys.Net } {",
+            "    let _ = countess()",
+            "    std.sys.Fs.read_text(\"sorry.txt\") ?? \"\"",
+            "}"
+          ],
+          "insight": "visit never touches the network itself. It calls something that does, so Net has to be on its list too, and on the list of whoever calls visit, all the way up. Nobody gets in through the kitchen."
+        },
+        {
+          "id": "pure",
+          "kicker": "Needs nothing",
+          "title": "Words in, words out",
+          "lang": "Blood",
+          "code": [
+            "fn warn(thing: str) -> str {",
+            "    \"Mind the ${thing}.\"",
+            "}"
+          ],
+          "insight": "This is Warren. He needs no files, no clock and no network, and he can’t fail. It’s called a pure function: the same words in always give the same words out. You can test it without providing anything."
+        },
+        {
+          "id": "push-out",
+          "kicker": "A habit",
+          "title": "Read outside, decide inside",
+          "lang": "Blood",
+          "code": [
+            "fn greeting(name: str) -> str {",
+            "    \"Good evening, ${name}.\"",
+            "}",
+            "",
+            "pub fn card() -> str needs { std.sys.Fs } {",
+            "    greeting(std.sys.Fs.read_text(\"name.txt\") ?? \"nobody\")",
+            "}"
+          ],
+          "insight": "greeting could have read the file itself. Handing it the name instead keeps it pure, so only the thin function around it needs the disk. Put the interesting part where it’s easy to test."
+        },
+        {
+          "id": "spare-name",
+          "kicker": "In the terminal",
+          "title": "lint spots a name nobody uses",
+          "lang": "Shell",
+          "code": [
+            "$ blood check",
+            "ok: check",
+            "$ blood lint",
+            "advice lint[unused_needs] (castle.card): `needs { std.sys.Net }` is never used"
+          ],
+          "insight": "Asking for more than you use is allowed, so check says ok. lint points it out. Cross it off, or everybody who calls this function has to ask for the network too."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "warren needs nothing, countess needs Net and kor needs Fs. What does a function that calls all three need?",
+          "options": [
+            "Nothing",
+            "Net and Fs",
+            "Only Fs",
+            "Net, Fs and a bigger table"
+          ],
+          "answer": 1,
+          "hint": "Add up the guests’ lists.",
+          "explanation": "It needs everything its guests need. Warren adds nothing, and that’s why he always gets in."
+        },
+        {
+          "prompt": "A function wouldn’t compile, so a bat added Net to its needs. Now it does. What’s the question to ask?",
+          "options": [
+            "What is it calling that wants the network?",
+            "Is it faster now?",
+            "Should it need Fs as well?"
+          ],
+          "answer": 0,
+          "hint": "The list is a symptom. Something in there is the cause.",
+          "explanation": "Adding to the list always makes the complaint go away. It never tells you whether that guest should be there."
+        },
+        {
+          "prompt": "Which of these is a pure function?",
+          "options": [
+            "One that reads the clock",
+            "One that prints a greeting",
+            "One that writes to MemFs",
+            "One that adds up spoons it’s handed"
+          ],
+          "answer": 3,
+          "hint": "Which one could you test without providing anything?",
+          "explanation": "It gets everything it uses from its arguments. The others touch a clock, a terminal and a file system, and a pretend file system is still one."
+        }
+      ]
+    },
+    {
+      "slug": "look-change-keep",
+      "level": "intermediate",
+      "title": "Look, change, keep",
+      "summary": "Three ways to hand something over: let them read it, let them change it, or give it away.",
+      "intro": "Helga has a pot. Kor wants to look at it, somebody has to paint it, and in the end somebody takes it home. Blood has a word for each, and you write it where you hand the pot over.",
+      "video": {
+        "slug": "blood-borrowing-the-axe",
+        "start": "0:26",
+        "label": "Look, change, keep"
+      },
+      "cards": [
+        {
+          "id": "three-ways",
+          "kicker": "The three",
+          "title": "What each function may do",
+          "lang": "Blood",
+          "code": [
+            "fn admire(pot: str) -> u64 { pot.len() }",
+            "fn paint(mut pot: str) { pot.push(\", green\") }",
+            "fn keep(move pot: str) {}"
+          ],
+          "insight": "No word means look: you get it back just as it was. mut means change: you get it back, but it may be different. move means keep: you don’t get it back."
+        },
+        {
+          "id": "say-it",
+          "kicker": "At the call",
+          "title": "Say it again when you hand it over",
+          "lang": "Blood",
+          "code": [
+            "let pot = \"a pot\"",
+            "paint(mut pot)",
+            "let size = admire(pot)",
+            "keep(move pot)",
+            "print(\"$size\")?"
+          ],
+          "insight": "You can read this without opening any of the three functions. The pot is changed here, looked at here, and gone here. That’s most of what you need to know when you’re checking somebody else’s code."
+        },
+        {
+          "id": "only-looking",
+          "kicker": "Refused",
+          "title": "Looking means looking",
+          "lang": "Blood",
+          "code": [
+            "fn admire(pot: str) {",
+            "    pot.push(\", with flowers\")",
+            "}"
+          ],
+          "insight": "admire didn’t ask to change the pot, so it can’t. Blood calls it cannot_mutate_immutable_borrow: a read borrow is a look, and push is a change. If admire really should paint, its first line has to say mut."
+        },
+        {
+          "id": "who-decides",
+          "kicker": "Careful",
+          "title": "The function decides, not the call",
+          "lang": "Blood",
+          "code": [
+            "let pot = \"a pot\"",
+            "keep(pot)"
+          ],
+          "insight": "You might expect this to be refused, like leaving off mut is. In Blood 0.0.28 it’s let in, and it’s still a move, because keep’s own first line says move. Use pot afterwards and you’ll be refused. So write the word, for whoever reads it next.",
+          "warning": "When a plain call like this surprises you, look at the function’s first line. That’s where it’s settled."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "You want to add glaze to somebody’s pot and hand it back. What does your parameter say?",
+          "options": [
+            "pot: str",
+            "move pot: str",
+            "mut pot: str"
+          ],
+          "answer": 2,
+          "hint": "You’re changing it, and they’re getting it back.",
+          "explanation": "mut lets you change it and it’s still theirs. With move they’d never see it again, and with no word you could only look."
+        },
+        {
+          "prompt": "What does Blood say about this?",
+          "code": [
+            "let pot = \"a pot\"",
+            "paint(pot)"
+          ],
+          "lang": "Blood",
+          "options": [
+            "Refused: paint changes the pot, so the call has to say mut",
+            "Fine: it’s painted",
+            "Fine: a copy is painted"
+          ],
+          "answer": 0,
+          "hint": "Can you tell from the call that the pot’s about to change?",
+          "explanation": "paint’s parameter is mut, and the call doesn’t say so. Blood wants it written at the call as well, so that nobody’s pot changes colour by surprise."
+        },
+        {
+          "prompt": "A function takes move letter: str. After you call it, what can you do with letter?",
+          "options": [
+            "Read it, but not change it",
+            "Nothing, until you put something new in it",
+            "Anything"
+          ],
+          "answer": 1,
+          "hint": "Whose is it now?",
+          "explanation": "It’s been given away. The name is empty until you assign a new value to it."
+        }
+      ]
+    },
+    {
+      "slug": "views",
+      "level": "intermediate",
+      "title": "Lots can look, or one can change",
+      "summary": "A view borrows something until the last time you use it, and nobody can change it until then.",
+      "intro": "Kor can borrow the axe for as long as he’s looking at it, so he’s stopped blinking. Helga needs to paint it. This is the rule that catches people out most, and the one the bats “fix” by cloning.",
+      "video": {
+        "slug": "blood-borrowing-the-axe",
+        "start": "0:51",
+        "label": "Still looking"
+      },
+      "cards": [
+        {
+          "id": "view",
+          "kicker": "Borrowing",
+          "title": "A view is a look you hold on to",
+          "lang": "Blood",
+          "code": [
+            "fn first_word(letter: str) -> view str {",
+            "    letter[0..4]",
+            "}",
+            "",
+            "pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {",
+            "    let letter = \"Dear Helga.\"",
+            "    let word = first_word(letter)",
+            "    std.sys.Stdio.write_out(word)?",
+            "}"
+          ],
+          "insight": "view str means “some text that belongs to somebody else”. Nothing’s copied here: word looks at the first four letters of letter, and prints Dear. That’s quick, and it means letter has to stay as it is while you’re looking."
+        },
+        {
+          "id": "live-view",
+          "kicker": "Refused",
+          "title": "Nobody paints while he’s looking",
+          "lang": "Blood",
+          "code": [
+            "let axe = \"a brown axe\"",
+            "let look = admire(axe)",
+            "paint(mut axe)",
+            "print(look)?"
+          ],
+          "insight": "look is a view of the axe, and it’s used again on the last line. So on the line before, somebody’s still looking, and paint is refused as a live_view. If it weren’t, look could be pointing at text that’s been changed or moved underneath it."
+        },
+        {
+          "id": "last-use",
+          "kicker": "Let in",
+          "title": "The last look ends it",
+          "lang": "Blood",
+          "code": [
+            "let axe = \"a brown axe\"",
+            "let look = admire(axe)",
+            "print(look)?",
+            "paint(mut axe)",
+            "print(axe)?"
+          ],
+          "insight": "Same lines, with the print moved up. Blood finds the last place look is used, and the borrowing ends there. You don’t mark it, and there’s no lifetime to write down."
+        },
+        {
+          "id": "neighbours",
+          "kicker": "Let in",
+          "title": "Two things on a shelf are two things",
+          "lang": "Blood",
+          "code": [
+            "let shelf = Shelf { left: \"a jug\", right: \"a bowl\" }",
+            "let look = admire(shelf.left)",
+            "paint(mut shelf.right)",
+            "print(look)?"
+          ],
+          "insight": "Kor is looking at the jug, and the bowl can still be painted, because Blood follows views to the field they came from. Painting shelf.left would be refused.",
+          "warning": "Cloning makes a live_view complaint go away, and the thing you meant to change stays as it was. Check what happens to the original."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Lots of views, or one change. Which of these is refused?",
+          "options": [
+            "Two views of the same pot, both read at the end",
+            "A view that’s read, then a change",
+            "A view, then a change, then the view is read"
+          ],
+          "answer": 2,
+          "hint": "When is the last look?",
+          "explanation": "In the third one, the view’s still in use on both sides of the change. In the second, the looking’s finished before the painting starts."
+        },
+        {
+          "prompt": "What does this print?",
+          "code": [
+            "let axe = \"a brown axe\"",
+            "let copy = axe.clone()",
+            "paint(mut copy)",
+            "print(axe)?"
+          ],
+          "lang": "Blood",
+          "options": [
+            "a brown axe (green)",
+            "a brown axe",
+            "Nothing: Blood refuses it"
+          ],
+          "answer": 1,
+          "hint": "Which axe got painted?",
+          "explanation": "paint changed copy, which nobody ever reads. axe is as brown as it ever was. This is what a bat’s “fixed it!” often looks like."
+        },
+        {
+          "prompt": "What does Blood say about this function?",
+          "code": [
+            "fn opening() -> view str {",
+            "    let letter = \"Dear \".clone()",
+            "    letter[0..4]",
+            "}"
+          ],
+          "lang": "Blood",
+          "options": [
+            "Refused: letter ends with the function, and the view would outlive it",
+            "Fine: it returns Dear",
+            "Fine: it returns a copy"
+          ],
+          "answer": 0,
+          "hint": "Who’s left holding the letter when the function’s over?",
+          "explanation": "letter belongs to the function, so it’s cleared up at the end, and the view would be looking at nothing. Blood calls that view_escapes. Return letter[0..4].clone() as a str instead."
+        }
+      ]
+    },
+    {
+      "slug": "linear",
+      "level": "advanced",
+      "title": "linear: it has to come back",
+      "summary": "Some things can’t just be dropped. Mark them linear, and Blood counts them back in.",
+      "intro": "Twelve spoons came to dinner, and there are eleven. Usually Blood clears up after you. But an open file, a lock or Helga’s spoon has to be handed back properly, and linear makes sure that it is.",
+      "video": {
+        "slug": "blood-the-missing-spoon",
+        "start": "0:21",
+        "label": "linear"
+      },
+      "cards": [
+        {
+          "id": "once",
+          "kicker": "The word",
+          "title": "Exactly once",
+          "lang": "Blood",
+          "code": [
+            "linear struct Spoon { id: u64 }",
+            "",
+            "fn take() -> Spoon { Spoon { id: 12 } }",
+            "",
+            "fn give_back(move spoon: Spoon) {",
+            "    let Spoon { id } = move spoon",
+            "}"
+          ],
+          "insight": "A linear value has to be used up exactly once: not never, and not twice. give_back does it by taking the spoon apart. Anything that takes a Spoon by move has to pass it on or do the same."
+        },
+        {
+          "id": "never",
+          "kicker": "Refused",
+          "title": "Not never",
+          "lang": "Blood",
+          "code": [
+            "fn dinner() {",
+            "    let spoon = take()",
+            "}"
+          ],
+          "insight": "Blood refuses this as linear_not_consumed. Without linear, the spoon would be cleared up quietly and nobody would know. “Consumed” only means handed over for good. Nobody has to eat it."
+        },
+        {
+          "id": "twice",
+          "kicker": "Refused",
+          "title": "Not twice, either",
+          "lang": "Blood",
+          "code": [
+            "fn dinner() {",
+            "    let spoon = take()",
+            "    give_back(move spoon)",
+            "    give_back(move spoon)",
+            "}"
+          ],
+          "insight": "The second one is an ordinary use after move: it’s been given back, so you haven’t got it. For a file or a lock, this would be a double close. Blood also won’t let you dodge it with spoon.clone()."
+        },
+        {
+          "id": "real-file",
+          "kicker": "For real",
+          "title": "An open file is a spoon",
+          "lang": "Blood",
+          "code": [
+            "fn note(text: str) needs { std.sys.Fs } fails { std.sys.IoError } {",
+            "    let file = std.sys.Fs.open(\"note.txt\", std.sys.OpenHow.Truncate)?",
+            "    std.sys.Fs.write_all(file, text)?",
+            "}"
+          ],
+          "insight": "The file that Fs.open gives you is linear in Blood’s own library. This never closes it, so it’s refused. In a lot of languages it would run perfectly well, until the day you ran out of open files.",
+          "warning": "Taking the word linear off makes the complaint go away. So does taking the battery out of a smoke alarm."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "What does linear promise about a value?",
+          "options": [
+            "It’s used up at most once",
+            "It’s used up exactly once",
+            "It’s stored in a line",
+            "It’s copied when it’s moved"
+          ],
+          "answer": 1,
+          "hint": "Not never, and not twice.",
+          "explanation": "“At most once” is how ordinary values work: you may move them or let them go. linear takes away the second choice."
+        },
+        {
+          "prompt": "Is this function allowed?",
+          "code": [
+            "fn borrow() -> Spoon {",
+            "    let spoon = take()",
+            "    spoon",
+            "}"
+          ],
+          "lang": "Blood",
+          "options": [
+            "No: the spoon is never given back",
+            "No: linear values can’t be returned",
+            "Yes: returning it hands it to the caller"
+          ],
+          "answer": 2,
+          "hint": "Who has the spoon when it’s over?",
+          "explanation": "Returning a linear value passes it on, and the job of giving it back goes with it. Now it’s the caller’s problem, and Blood will hold them to it."
+        },
+        {
+          "prompt": "A bat gets past linear_not_consumed by deleting the word linear. What happens to the spoon?",
+          "options": [
+            "It’s lost, and nothing says so",
+            "It’s given back automatically",
+            "The program still won’t compile"
+          ],
+          "answer": 0,
+          "hint": "Who was counting?",
+          "explanation": "Blood frees its memory as it does for any value, but give_back never runs. For a file or a lock, that’s the bug that linear was there to catch."
+        }
+      ]
+    },
+    {
+      "slug": "defer",
+      "level": "advanced",
+      "title": "defer: I’m going to, and it happens",
+      "summary": "Say how to give something back as soon as you pick it up, and it happens whichever way you leave.",
+      "intro": "The Baron does give the spoon back. It’s the last thing he does. But the soup was cold, so he left before the end, by the window. Everybody writes this bug, and defer is how you stop.",
+      "video": {
+        "slug": "blood-the-missing-spoon",
+        "start": "1:40",
+        "label": "defer"
+      },
+      "cards": [
+        {
+          "id": "window",
+          "kicker": "Refused",
+          "title": "A way out in the middle",
+          "lang": "Blood",
+          "code": [
+            "fn dinner(hot: bool) {",
+            "    let spoon = take()",
+            "    if !hot { return }",
+            "    give_back(move spoon)",
+            "}"
+          ],
+          "insight": "It reads well from top to bottom. But if the soup’s cold, return leaves with the spoon. Because Spoon is linear, Blood refuses it and points at the return, which is the window he went out of."
+        },
+        {
+          "id": "defer",
+          "kicker": "Let in",
+          "title": "Promise it straight away",
+          "lang": "Blood",
+          "code": [
+            "fn dinner(hot: bool) {",
+            "    let spoon = take()",
+            "    defer give_back(move spoon)",
+            "    if !hot { return }",
+            "}"
+          ],
+          "insight": "defer says “do this when I leave”, and it’s one line below the take, where you can see they match. It runs at the end of the block, at a return, and when something fails."
+        },
+        {
+          "id": "question-mark-window",
+          "kicker": "The hidden one",
+          "title": "Every ? is a window",
+          "lang": "Blood",
+          "code": [
+            "fn note(text: str) needs { std.sys.Fs } fails { std.sys.IoError } {",
+            "    let file = std.sys.Fs.open(\"note.txt\", std.sys.OpenHow.Truncate)?",
+            "    defer std.sys.Fs.close_quiet(move file)",
+            "    std.sys.Fs.write_all(file, text)?",
+            "}"
+          ],
+          "insight": "There’s no return here, but the last ? can leave early if the disk is full. Put close_quiet on the last line instead, and Blood refuses it, because that ? gets out before it."
+        },
+        {
+          "id": "backwards",
+          "kicker": "Order",
+          "title": "Last in, first out",
+          "lang": "Blood",
+          "code": [
+            "defer print(\"3. Shut the lid.\\n\")?",
+            "defer print(\"2. Cape off.\\n\")?",
+            "print(\"1. Home.\\n\")?"
+          ],
+          "insight": "Deferred jobs run in reverse, so the last thing you set up is the first to be tidied. That’s nearly always what you want: take your cape off before you shut the lid on it.",
+          "warning": "A trap, such as sums that overflow, stops the program on the spot and skips your defers. Don’t count on one to save data."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "When does a deferred give_back run?",
+          "options": [
+            "Straight away",
+            "Only if something fails",
+            "However the block ends: the end, a return or a failure"
+          ],
+          "answer": 2,
+          "hint": "By the door, or by the window.",
+          "explanation": "That’s the point of it: you don’t have to remember each way out. (Blood also has errdefer, which only runs on a failure.)"
+        },
+        {
+          "prompt": "What does this print?",
+          "code": [
+            "defer print(\"coffin\")?",
+            "defer print(\"cape \")?"
+          ],
+          "lang": "Blood",
+          "options": [
+            "coffin cape",
+            "cape coffin",
+            "Nothing: Blood refuses it"
+          ],
+          "answer": 1,
+          "hint": "Which one was deferred last?",
+          "explanation": "They run in reverse. cape was deferred last, so it’s first."
+        },
+        {
+          "prompt": "You have a defer give_back(move spoon). What if you also give it back by hand at the end?",
+          "options": [
+            "Blood refuses it: that’s twice",
+            "The defer is skipped",
+            "It’s given back once"
+          ],
+          "answer": 0,
+          "hint": "How many spoons did he borrow?",
+          "explanation": "Both would move the same spoon, so it’s refused as a use after move. Once you’ve deferred it, it’s dealt with."
+        }
+      ]
+    },
+    {
+      "slug": "property-tests",
+      "level": "advanced",
+      "title": "Tests that pick their own numbers",
+      "summary": "Say what has to be true, and let Blood go looking for the number that breaks it.",
+      "intro": "Doug’s on holiday, the bats have done the sums for the hearses, and the bats’ test passes. It would. If you write the code and the test, you pick the number you were already thinking of.",
+      "video": {
+        "slug": "blood-dougs-day-off",
+        "start": "0:56",
+        "label": "Any number of guests"
+      },
+      "cards": [
+        {
+          "id": "eight",
+          "kicker": "The bats’ test",
+          "title": "One number, and it’s a nice one",
+          "lang": "Blood",
+          "code": [
+            "fn hearses(guests: u64) -> u64 {",
+            "    guests / 4",
+            "}",
+            "",
+            "test \"eight guests\" {",
+            "    assert hearses(8) == 2",
+            "}"
+          ],
+          "insight": "Dividing whole numbers throws the remainder away, so five guests get one hearse, and somebody walks. Eight divides exactly. The test passes, and the sums are wrong."
+        },
+        {
+          "id": "property",
+          "kicker": "A better question",
+          "title": "Say what has to be true",
+          "lang": "Blood",
+          "code": [
+            "test \"a seat each\" (seed: u64, mut random: std.Tape) {",
+            "    let guests = random.pick(1000)",
+            "    assert hearses(guests) * 4 >= guests",
+            "}"
+          ],
+          "insight": "Nobody picks a number here. random.pick(1000) gives a number below 1000, and the test says what should hold for any of them. Blood runs it with eight different seeds."
+        },
+        {
+          "id": "shrink",
+          "kicker": "In the terminal",
+          "title": "It fails, then it shrinks",
+          "lang": "Shell",
+          "code": [
+            "$ blood test",
+            "fail cases=1 seed=0: assertion_failed: 0 < 1",
+            "original: bt1_18_castle.a seat each_0_535",
+            "shrink: 15/192 probes",
+            "reduced: bt1_18_castle.a seat each_0_1"
+          ],
+          "insight": "The first number it tried was 535, which went wrong. Then it looked for a smaller one that still goes wrong, and got down to 1. One guest and no hearse is much easier to think about than 535."
+        },
+        {
+          "id": "not-a-promise",
+          "kicker": "The small print",
+          "title": "Eight goes isn’t every number",
+          "lang": "Blood",
+          "code": [
+            "fn hearses(guests: u64) -> u64 {",
+            "    (guests + 3) / 4",
+            "}",
+            "",
+            "test \"the biggest party there is\" {",
+            "    assert hearses(std.u64.MAX) > 0",
+            "}"
+          ],
+          "insight": "These are Kor’s sums, and they pass the test above. But add 3 to the biggest number a u64 can hold, and there’s no room for the answer. Blood stops with a trap, integer_overflow, and doesn’t carry on with a wrong number. A property test finds a lot. It doesn’t prove there’s nothing left.",
+          "warning": "You can try this one yourself: it’s the real program, in the box above."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Which assert would catch the bats’ guests / 4?",
+          "options": [
+            "assert hearses(8) == 2",
+            "assert hearses(100) == 25",
+            "assert hearses(5) == 2"
+          ],
+          "answer": 2,
+          "hint": "Which party doesn’t divide exactly?",
+          "explanation": "5 / 4 is 1, so that one fails. The others divide exactly, and pass. You only think of 5 once you know about the bug, which is why you let Blood pick."
+        },
+        {
+          "prompt": "Blood found a failure at 535 and shrank it to 1. Why bother?",
+          "options": [
+            "1 is more wrong than 535",
+            "The smallest failing case is the easiest to understand",
+            "Small numbers run faster"
+          ],
+          "answer": 1,
+          "hint": "Which one would you rather work out by hand?",
+          "explanation": "Both show the same bug. With one guest, you can see it in your head: 1 / 4 is 0."
+        },
+        {
+          "prompt": "A property test passes. What do you know?",
+          "options": [
+            "It held for the cases Blood tried",
+            "The function is correct for every number",
+            "The function can’t trap"
+          ],
+          "answer": 0,
+          "hint": "How many goes did it have?",
+          "explanation": "It’s good evidence, and not a proof. It tried eight parties below a thousand, and the biggest number of all would still have stopped it."
+        }
+      ]
+    }
+  ]
+}

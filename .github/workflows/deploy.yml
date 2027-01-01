@@ -165,11 +165,11 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      # bind9-utils is named-checkzone, for the hosting lessons' DNS cards.
+      # bind9-utils is named-checkzone, for the hosting lessons' DNS cards. lld is wasm-ld, for the Blood lessons' hearses.
       - name: Install Kerberos, OpenLDAP, faketime, python-gssapi and named-checkzone
         run: |
           sudo apt-get update -qq
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq krb5-kdc krb5-admin-server krb5-user slapd ldap-utils libkrb5-dev faketime bind9-utils
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq krb5-kdc krb5-admin-server krb5-user slapd ldap-utils libkrb5-dev faketime bind9-utils lld
           # Ubuntu's AppArmor profile for slapd keeps it to /etc/ldap and
           # /var/lib/ldap; verify.ts runs one from a scratch folder.
           if [ -f /etc/apparmor.d/usr.sbin.slapd ]; then sudo apparmor_parser -R /etc/apparmor.d/usr.sbin.slapd || true; fi
@@ -202,6 +202,11 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/jsonschema"
           "$RUNNER_TEMP/jsonschema/bin/pip" install --quiet jsonschema
           JSONSCHEMA_PYTHON="$RUNNER_TEMP/jsonschema/bin/python" bun content/lessons/verify-plugins.ts --require
+
+      # Every card in the Blood lessons, every version of the programs on the
+      # day shift's desk, and the Blood that runs in the page, built again.
+      - name: Check the Blood lessons against the real compiler
+        run: bun content/lessons/verify-blood.ts --require
 
       # Every program in the Blood Shorts and the long-form series, run through the Blood compiler
       # pinned in content/videos/blood/toolchain.json (it's pre-alpha, and
@@ -285,7 +290,7 @@ jobs:
           echo "JSONSCHEMA_PYTHON=$RUNNER_TEMP/jsonschema/bin/python" >> "$GITHUB_ENV"
 
       - name: Test live Shorts resolution, daily code reviews and topic lessons
-        run: bun test site/pages/shorts.test.ts site/pages/learn.test.ts site/pages/daily.test.ts content/lessons/ai.test.ts content/lessons/auth.test.ts content/lessons/hosting.test.ts content/lessons/javascript.test.ts
+        run: bun test site/pages/shorts.test.ts site/pages/learn.test.ts site/pages/daily.test.ts content/lessons/ai.test.ts content/lessons/auth.test.ts content/lessons/hosting.test.ts content/lessons/javascript.test.ts content/lessons/blood.test.ts
 
       # What Godot made of each game last time, kept under the game's git
       # tree, so a game that hasn't changed isn't exported again
