@@ -7,7 +7,7 @@ Long-form videos on the [Blood programming language](https://github.com/anomalyc
 | | Folder | Length | YouTube |
 | --- | --- | --- | --- |
 | 1 | `blood-explained-by-vampires` | 5:12 | [UTogWrYVlUM](https://www.youtube.com/watch?v=UTogWrYVlUM) |
-| 2 | `blood-needs-an-invitation` | 3:37 | Made, not uploaded: Rob sees each one first |
+| 2 | `blood-needs-an-invitation` | 3:39 | Made, not uploaded: Rob sees each one first |
 
 ## The cast
 
