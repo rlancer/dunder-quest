@@ -1,6 +1,6 @@
 # Buffer the Vampire Slayer
 
-The [Blood programming language](https://github.com/anomalyco/blood), as a parody of *Buffy the Vampire Slayer*: the monsters are memory bugs. It started on 31 December 2026 as a pilot of three Shorts ([content/shorts/blood/](../../shorts/blood/)). Rob asked whether to make a series on Blood; the answer was a small pilot first, because Blood is pre-alpha and breaks between releases, and a full course only if the Shorts do well and the language settles down. Shared things live here, where a course would go.
+The [Blood programming language](https://github.com/anomalyco/blood), as a parody of *Buffy the Vampire Slayer*: the monsters are memory bugs. It started on 31 December 2026 as a pilot of three Shorts ([content/shorts/blood/](../../shorts/blood/)). Rob asked whether to make a series on Blood; the answer was a small pilot first, because Blood is pre-alpha and breaks between releases, and a full course only if the Shorts do well and the language settles down. The next day he asked for the course anyway: it's [What We Do in the Heap](heap/README.md), with a new cast. This page is about the Shorts.
 
 ## The bar: a story, and people who move
 
@@ -53,16 +53,6 @@ Our own names and lines: none of the show's characters, places or catchphrases, 
 | `tools/film.ts` | The character sheets, the places, the frames and the shots |
 | `tools/sound.ts` | The tune and the effects. `music/slayer.ogg` is 75 seconds of the raw take from 0.31 s |
 
-## Next: a long-form series
+## The long-form series
 
-(1 January 2027, Rob's request.) Long-form episodes as a parody of *What We Do in the Shadows*, in place of *Buffy*: a documentary crew follows a flat of vampires around at night. Paper puppets drawn in code, like [Sir Render](../python/README.md) and [The Golden Ruins](../git/README.md), with a few animated moments at most. The Shorts here get remade in the new style afterwards.
-
-The line-up is `art/flat/lineup.webp`, a picture to draw the puppets from. Each is a caricature of one of the show's types, close enough to know at a glance who's being spoofed, with a name and lines of our own ([Parodies](../../../docs/decisions/parodies.md#a-parodys-cast-can-look-the-part)). Left to right:
-
-| Who | The joke |
-| --- | --- |
-| **Kor the Dumped** | An ancient warlord who conquered nine kingdoms and can't work the printer. Core dumped |
-| **Countess Malloca** | Takes whatever she wants. `malloc` |
-| **Baron Freeman** | Her husband, who's supposed to give it back and never has. `free` |
-| **Warren Inge** | Drains people by reading them their warnings |
-| **Doug Bugg** | The human. Debug. The agents do the night shift; somebody has to be awake in daylight to check their work |
+(1 January 2027.) [What We Do in the Heap](heap/README.md), a parody of *What We Do in the Shadows*, in place of *Buffy*. The Shorts here get remade in its style afterwards. The Buffer cast's `art/poses/` and `art/wide/` were made for a course that took this one's place, and nothing uses them.

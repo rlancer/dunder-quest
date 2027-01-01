@@ -2,7 +2,7 @@
 // releases, so the version is pinned in toolchain.json with its SHA-256, downloaded once to ~/.cache/blood-toolchain,
 // and named on screen. Each Short's verify.ts (which render.ts runs first) calls check() with its short.json:
 //
-//   bun content/videos/blood/verify.ts          every Blood Short (CI's check (lessons))
+//   bun content/videos/blood/verify.ts          every Blood Short, and the series' programs (CI's check (lessons))
 //
 // A program in short.json's "programs" is what's on screen (`lines`), between `before` and `after`, which aren't. It
 // must be refused with `refused.code` and a message containing `refused.message`, or else compile, and then print
@@ -103,5 +103,8 @@ if (import.meta.main) {
     console.log(name);
     await check(JSON.parse(readFileSync(join(SHORTS, name, "short.json"), "utf8")));
   }
-  console.log(`every Blood Short is true of Blood ${pinned.version}`);
+  // And what the long-form series shows: every program of it, built and run the same way.
+  const { facts } = await import("./heap/tools/facts.ts");
+  console.log(`What We Do in the Heap\n  ${Object.keys(await facts()).join(", ")}: as shown`);
+  console.log(`every Blood Short and episode is true of Blood ${pinned.version}`);
 }

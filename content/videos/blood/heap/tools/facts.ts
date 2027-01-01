@@ -1,0 +1,100 @@
+// Everything on screen in What We Do in the Heap, from the real tools: the C in gcc, the Blood in the compiler pinned in
+// ../../toolchain.json. `code` is what's shown; `run` is what was typed and what came back. A screen may show part of a
+// line that came back, never one that didn't. Run it to see them all:  bun content/videos/blood/heap/tools/facts.ts
+import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { blood } from "../../verify.ts";
+
+export type Run = { cmd: string; out: string[] };
+export type Fact = { title: string; lang: "c" | "blood"; code: string[]; runs: Run[] };
+
+/** What a letter read back after it's freed looks like: one real run's bytes, as a terminal shows them. They're different every time. */
+export const GARBAGE = "\ufffd\ufffd8e";
+const LETTER = "Dear Helga. I want my axe.";
+const C = { before: ["#include <stdio.h>", "#include <stdlib.h>", "#include <string.h>", "int main(void) {"], after: ["}"] };
+const MAIN = "pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {";
+// `print` and `give` are ours, and this is all they do: print borrows what it's given, and give takes it.
+const B = { before: ["namespace castle", "", "fn print(text: str) needs { std.sys.Stdio } fails { std.sys.IoError } {", "    std.sys.Stdio.write_out(text)?", "}", "fn give(move thing: str) {}", "fn send(move thing: str) {}", "", MAIN], after: ["}"] };
+
+const c = (title: string, code: string[]): Fact => ({ title, lang: "c", code, runs: [] });
+const b = (title: string, code: string[]): Fact => ({ title, lang: "blood", code, runs: [] });
+const ASK = ["char *letter = malloc(64);", `strcpy(letter, "${LETTER}");`], HAVE = [`let letter = "${LETTER}"`];
+
+export async function facts(): Promise<Record<string, Fact>> {
+  const all = {
+    early: c("letter.c", [...ASK, "free(letter);", "puts(letter);"]),
+    twice: c("letter.c", [...ASK, "free(letter);", "puts(letter);", "free(letter);"]),
+    moved: b("letter.blood", [...HAVE, "give(move letter)", "print(letter)?"]),
+    first: b("letter.blood", [...HAVE, "print(letter)?", "give(move letter)"]),
+    clone: b("letter.blood", [...HAVE, "give(letter.clone())", "print(letter)?"]),
+    axe: b("letter.blood", ['let axe = "on the wall"', ...HAVE, "send(move letter)"]),
+    sent: b("letter.blood", [...HAVE, "send(move letter)", 'letter.push(" Love, Kor.")']),
+  };
+  const bin = await blood(), work = mkdtempSync(join(tmpdir(), "heap-"));
+  const env = { ...process.env, BLOOD_TOOLCHAIN: "local", LC_ALL: "C", GCC_COLORS: "" };
+  const sh = (cmd: string[], cwd: string) => { const r = Bun.spawnSync(cmd, { cwd, env, stdin: "ignore" }); return { ok: r.exitCode === 0, out: r.stdout.toString(), lines: (r.stdout.toString() + r.stderr.toString()).replace(/\n$/, "").split("\n").filter((l) => l) }; };
+  try {
+    for (const [name, f] of Object.entries<Fact>(all)) {
+      const dir = join(work, name);
+      mkdirSync(dir);
+      const did = (cmd: string, lines: string[]) => f.runs.push({ cmd, out: lines });
+      if (f.lang === "c") {
+        writeFileSync(join(dir, "letter.c"), [...C.before, ...f.code, ...C.after].join("\n") + "\n");
+        const quiet = sh(["gcc", "letter.c", "-o", "letter"], dir);
+        assert(quiet.ok && !quiet.lines.length, `gcc says nothing about ${name} unless it's asked: ${quiet.lines}`);
+        did("gcc letter.c -o letter", []);
+        const wall = sh(["gcc", "-Wall", "letter.c", "-o", "letter"], dir);
+        assert(wall.ok, "a warning isn't a no: it builds");
+        did("gcc -Wall letter.c -o letter", wall.lines);
+        if (name === "early") {
+          // Anyone's guess what it prints, so what's on screen is one real run. It's never the letter, and it changes.
+          const seen = Array.from({ length: 12 }, () => sh(["./letter"], dir).out.trim());
+          assert(!seen.some((s) => s.includes("Helga")), "the letter's gone");
+          assert(new Set(seen).size > 1, "and it's different every time");
+          did("./letter", [GARBAGE]);
+        } else {
+          // As a shell says it to somebody sitting at it. The first line printed is garbage again, so it's left out.
+          const r = sh(["bash", "-c", "ulimit -c unlimited; ./letter; true"], dir), died = r.lines.find((l) => l.includes("Aborted")) ?? "";
+          assert(r.lines.includes("free(): double free detected in tcache 2"), `no double free: ${r.lines}`);
+          assert(/Aborted\s+\(core dumped\)/.test(died) || process.env.CI, `no core dumped: ${r.lines}`);
+          did("./letter", ["free(): double free detected in tcache 2", "Aborted (core dumped)"]);
+        }
+      } else {
+        writeFileSync(join(dir, "package.blood"), 'Package {\n    name: "castle"\n    version: "0.1.0"\n    entry: "castle.main"\n}\n');
+        writeFileSync(join(dir, "main.blood"), [...(name === "axe" ? [...B.before.slice(0, -1), "pub fn main() {"] : B.before), ...f.code.map((l) => `    ${l}`), ...B.after].join("\n") + "\n");
+        const check = sh([bin, "check"], dir);
+        did("blood check", check.lines);
+        if (check.ok) did("blood run", sh([bin, "run"], dir).lines);
+        did("blood lint", sh([bin, "lint"], dir).lines);
+      }
+    }
+    // "When the owner's finished, Blood clears it up": 200,000 letters of 26 KB each (5 GB) are made in 500 MB of memory,
+    // and nobody gives one back. Kept instead, they don't fit, so the limit's real. (A limit, because a child's peak
+    // memory counts its parent's too. macOS has no such limit.)
+    if (process.platform === "linux") for (const keep of [false, true]) {
+      const dir = join(work, keep ? "kept" : "many");
+      mkdirSync(dir);
+      writeFileSync(join(dir, "package.blood"), 'Package {\n    name: "castle"\n    version: "0.1.0"\n    entry: "castle.main"\n}\n');
+      writeFileSync(join(dir, "main.blood"), [...B.before, "    let total = 0u64", ...(keep ? ["    let all = Vec.new<str>()"] : []), "    for i in 0..200000 {", `        let letter = "${LETTER}".repeat(1000)`, "        total += letter.len()", ...(keep ? ["        all.push(move letter)"] : []), "    }", '    print("${total}")?', ...B.after].join("\n") + "\n");
+      const built = sh([bin, "build", "castle.main", "-o", "many"], dir);
+      assert(built.ok, built.lines.join("\n"));
+      const ran = sh(["bash", "-c", "ulimit -v 500000 && ./many"], dir);
+      if (keep) assert(!ran.ok && ran.lines.join().includes("out_of_memory"), `5 GB of letters fitted in 500 MB: ${ran.lines}`);
+      else assert(ran.ok && ran.out === "5200000000", `the letters weren't cleared up: ${ran.lines}`);
+    }
+  } finally { rmSync(work, { recursive: true, force: true }); }
+  const says = (name: keyof typeof all, cmd: string, text: string) => assert(all[name].runs.find((r) => r.cmd.startsWith(cmd))?.out.some((l) => l.includes(text)), `${name}: ${cmd} doesn't say "${text}": ${JSON.stringify(all[name].runs, null, 1)}`);
+  says("early", "gcc -Wall", "warning: pointer 'letter' used after 'free'");
+  says("moved", "blood check", "rejected use_after_move: use of moved value `letter`");
+  says("sent", "blood check", "rejected use_after_move: use of moved value `letter`");
+  says("first", "blood run", LETTER);
+  says("clone", "blood run", LETTER);
+  says("axe", "blood check", "ok: check");
+  assert.equal(all.axe.runs.find((r) => r.cmd === "blood lint")!.out.filter((l) => l.includes("lint[")).length, 1, "one thing");
+  says("axe", "blood lint", "local binding `axe` is never read");
+  return all;
+}
+
+if (import.meta.main) for (const [name, f] of Object.entries(await facts())) console.log(`\n== ${name}\n${f.code.join("\n")}\n${f.runs.map((r) => `$ ${r.cmd}\n${r.out.join("\n")}`).join("\n")}`);
