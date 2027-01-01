@@ -2,7 +2,7 @@
 
 Long-form videos on the [Blood programming language](https://github.com/anomalyco/blood), as a parody of *What We Do in the Shadows*: a documentary crew films a house of vampires, and the human who fixes their code. Paper puppets drawn in code, like [Sir Render](../../python/README.md) and [The Golden Ruins](../../git/README.md), in rooms painted to match.
 
-**Status** (1 January 2027): episode 1, `blood-explained-by-vampires` (5:12), is made and not uploaded. Rob sees it before the others are made. Rob picked the series name the same day; since it doesn't say Blood, each video's title does.
+**Status** (1 January 2027): episode 1, `blood-explained-by-vampires` (5:12), is live on YouTube: [UTogWrYVlUM](https://www.youtube.com/watch?v=UTogWrYVlUM). Rob watches it before the others are made, and no others are planned yet. Rob picked the series name the same day; since it doesn't say Blood, each video's title does.
 
 ## The cast
 
