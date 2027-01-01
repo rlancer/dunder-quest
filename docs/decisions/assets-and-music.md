@@ -14,21 +14,24 @@ Rob, November 2026, after A Game About Nothing's diner cue came out as smooth ja
 
 ## Images come from Google's Gemini API, not OpenRouter
 
-(1 January 2027, Rob's request.) Every script that makes images calls Google directly. Voices and video are [below](#voices-are-elevenlabs-and-animation-can-come-from-google-too).
+(1 January 2027, Rob's request.) Every script that makes images calls Google directly. Voices and video are [below](#voices-are-elevenlabs-or-google-and-animation-can-come-from-google-too).
 
 - **The request** is `request_image` in `games/dunder-quest/tools/google_image.py`. The games' `scenery.py` scripts (through `generate_scenery.py`), `generate_assets.py` and the `pixel.py` scripts in `content/videos/` all use it, so a new Python script should too. Blood's `film.ts` makes the same request in TypeScript.
 - **Model:** `gemini-nano-banana-3`, about 5 cents a picture at 2K and 3 at 1K (January 2027). It draws from a reference picture, and makes real transparency (`"background": "transparent"` in `imageConfig`, which sends back a PNG; anything else comes back as a JPEG). `GET /v1beta/models` lists what's current; the image models aren't all called "image".
 - **Key:** in a cloud session on the `dunder-quest` environment the proxy adds it, so there's nothing to set. Anywhere else, put `GEMINI_API_KEY` in `.env`.
 - **Sets:** most of the art generated before this came from another model (`gpt-image`; Blood's pictures didn't), with prompts written for it. Look at what comes back before installing it, and don't regenerate one character of an old set alone, since it may not match the rest.
 
-## Voices are ElevenLabs, and animation can come from Google too
+## Voices are ElevenLabs or Google, and animation can come from Google too
 
-(1 January 2027.) Rob wants generation paid for with the Gemini credits, up to a few dollars a video, and voices made with the ElevenLabs key, not through OpenRouter.
+(1 January 2027.) Rob wants generation paid for with the Gemini credits, up to a few dollars a video. Voices go straight to ElevenLabs or Google, whichever is the better value for how it sounds, and never through OpenRouter.
 
-- **Voices:** `content/videos/voice.py` and `content/shorts/voice.py` use `ELEVENLABS_API_KEY` first, and OpenRouter only without one. The games' own `tools/voice.py` still go through OpenRouter.
-- **Animation:** `gemini-omni-1.2-flash` turns a picture into a clip of 3 to 15 seconds, 16:9 or 9:16. Tried once: `POST /v1beta/interactions` with `input` (a text part and an image part) and `"response_format": {"type": "video", "aspect_ratio": "16:9", "resolution": "720p", "duration": "4s"}` took 21 seconds. About $0.07 a second at 720p and $0.10 at 1080p, which is 720p enlarged. Nothing in the repo uses it yet: Blood's `film.ts` still animates through OpenRouter.
-- **It can't lip-sync to our voices:** it takes no audio, and makes its own sound, so replace its soundtrack. A shot where somebody talks to us needs mouths drawn another way, or the OpenRouter model `film.ts` uses.
-- **What it cost:** the API can't say what credit is left (that's only at [AI Studio's billing page](https://aistudio.google.com/billing)), but every reply counts its tokens in `usage`. Add them up and say what each video cost: $12 a million for video, $30 for pictures.
+- **Voices:** in a video's cast, `"voice": "google:Charon"` with a `"style"` beside it is Google's (`gemini-3.8-flash-tts`, 30 named voices); anything else is ElevenLabs'. Directions go in `style`: written into the line, they get read out. A series that's out keeps the voices it has. `content/shorts/voice.py` is ElevenLabs only, and the games' own `tools/voice.py` still go through OpenRouter.
+- **What voices cost:** about 4 cents per 1,000 characters with Google (measured on nine lines), 8 cents with ElevenLabs (its list price for v4). An episode is 2,000 to 4,200 characters, so 10 to 35 cents either way: pick by ear. ElevenLabs' pricing page lists a commercial licence from its Starter plan up and doesn't say either way for pay-as-you-go.
+- **Puppets first:** the cheapest good-looking way to make a long video is paper puppets drawn in code, as in [Sir Render](../../content/videos/python/README.md) and [The Golden Ruins](../../content/videos/git/README.md): the pictures cost nothing, and mouths move to any recording.
+- **Animation:** `gemini-omni-1.2-flash` turns a picture into a clip of 3 to 15 seconds, 16:9 or 9:16: `POST /v1beta/interactions` with `input` (a text part and an image part) and `"response_format": {"type": "video", "aspect_ratio": "16:9", "resolution": "720p", "duration": "4s"}`, about 20 seconds to make. About $0.07 a second at 720p and $0.10 at 1080p, which is 720p enlarged. Keep it for a few big moments. No script uses it yet: Blood's `film.ts` still animates through OpenRouter.
+- **Its sound:** it takes no recording, so it can't lip-sync to our voices. It can speak a line written in the prompt, with the lips matching, and two clips of one character sounded alike.
+- **Music:** `lyria-4` works with the Gemini key too: `POST /v1beta/interactions` with `{"model": "lyria-4", "input": "<the brief>"}` gives an MP3 of two to three minutes, about 10 cents. The music scripts here still go through OpenRouter.
+- **What it cost:** the API can't say what credit is left (that's only at [AI Studio's billing page](https://aistudio.google.com/billing)), but every reply counts its tokens in `usage` (not music, which is priced by the song). Add them up and say what each video cost, per million tokens: $12 for video, $18 for speech, $30 for pictures.
 
 ## Grok is an optional image source
 

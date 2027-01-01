@@ -52,7 +52,7 @@ Each game's own notes say these in its own terms, with its own names; this is wh
 Each file is a list of decisions made with Rob, with when and why. Read the one that covers what you're changing.
 
 - [Building, CI and exports](docs/decisions/build-and-ci.md): Bun and TypeScript, not Python, and no Node or npm as tooling; a build and a check per game, side by side; files every game shares are copied from `shared/`; bots count frames, never the clock; every scene node keeps a `unique_id` (run `bun scripts/scene_ids.ts` after writing a scene by hand).
-- [Generated art, music and sound](docs/decisions/assets-and-music.md): generating assets is pre-approved; new images come from Google's Gemini API, not OpenRouter, and video voices from ElevenLabs; what a video may cost; music keeps players awake; Grok as an optional image source.
+- [Generated art, music and sound](docs/decisions/assets-and-music.md): generating assets is pre-approved; new images come from Google's Gemini API, not OpenRouter, and video voices from ElevenLabs or Google; what a video may cost; music keeps players awake; Grok as an optional image source.
 - [Parodies people can follow](docs/decisions/parodies.md): name what's being spoofed, lean on the familiar setups and looks; still no voices imitating actors, copied lines or original music.
 - [The site's design](docs/decisions/site-design.md): videos first and no links to the games; the speed-dating night (its colours, type, jokes and what to avoid), the home page, cameos, arcade things, each game page's playthings.
 - [The social layer](docs/decisions/social-layer.md): no sign-up, ever; the three places with fixed names; feedback to a private inbox.

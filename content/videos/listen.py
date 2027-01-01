@@ -7,31 +7,33 @@ too ("Git" is often "get", "A tier" was "Aetia"), so read the list; SAID TWICE? 
     python3 content/videos/listen.py git-disaster-tier-list             # every line
     python3 content/videos/listen.py prince-worst-git-command dot_ -n 4 # just Dot's, four times each, to be sure
 
-Needs ffmpeg and OPENROUTER_API_KEY (any value in a cloud session, where the proxy adds it). About a cent for 100 lines.
+Needs ffmpeg and GEMINI_API_KEY (in a cloud session the proxy adds it). About a cent for 100 lines.
 """
-import base64, hashlib, json, os, re, subprocess, sys, urllib.request
+import base64, hashlib, json, re, subprocess, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+from voice import load_env
 
 CONTENT = Path(__file__).resolve().parents[1]
 ASK = "Transcribe this clip exactly, verbatim, including any stray, repeated or half-said words. Output only the words."
 
 
 def words(text: str) -> list[str]:
-    return re.findall(r"[a-z0-9]+", re.sub(r"\[.*?\]", "", text).lower().replace("'", "").replace("’", ""))
+    return re.findall(r"[a-z0-9]+", re.sub(r"\[.*?\]|<.*?>", "", text).lower().replace("'", "").replace("’", ""))
 
 
 def hear(clip: Path) -> str:
     mp3 = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(clip), "-b:a", "64k", "-f", "mp3", "-"], capture_output=True, check=True).stdout
-    # Without max_tokens each call reserves enough credit that a few at once are refused.
-    body = {"model": "google/gemini-3.5-flash", "max_tokens": 600, "reasoning": {"effort": "low"}, "messages": [{"role": "user", "content": [
-        {"type": "text", "text": ASK}, {"type": "input_audio", "input_audio": {"data": base64.b64encode(mp3).decode(), "format": "mp3"}}]}]}
-    request = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", json.dumps(body).encode(),
-                                     {"Authorization": f"Bearer {os.environ.get('OPENROUTER_API_KEY', 'proxy')}", "Content-Type": "application/json"})
+    body = {"contents": [{"parts": [{"text": ASK}, {"inlineData": {"mimeType": "audio/mp3", "data": base64.b64encode(mp3).decode()}}]}],
+            "generationConfig": {"thinkingConfig": {"thinkingLevel": "low"}}}
+    key = load_env().get("GEMINI_API_KEY")
+    request = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent", json.dumps(body).encode(),
+                                     {"Content-Type": "application/json", **({"x-goog-api-key": key} if key else {})})
     for left in (2, 1, 0):
         try:
             with urllib.request.urlopen(request, timeout=40) as r:
-                return re.sub(r"\d\d:\d\d", "", json.load(r)["choices"][0]["message"]["content"] or "").strip()
+                return re.sub(r"\d\d:\d\d", "", "".join(p.get("text", "") for p in json.load(r)["candidates"][0]["content"]["parts"])).strip()
         except (OSError, KeyError) as error:
             if not left:
                 return f"(couldn't listen: {error})"

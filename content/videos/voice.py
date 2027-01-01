@@ -1,4 +1,4 @@
-"""Voice a long-form video lesson's lines with ElevenLabs.
+"""Voice a long-form video lesson's lines with Google or ElevenLabs.
 
 Reads content/videos/<topic>/<slug>/video.json and makes a normalized mono Ogg
 clip for every beat missing from content/videos/<topic>/<slug>/voice/, named for
@@ -8,7 +8,15 @@ who says it and what they say, so editing one line only regenerates that clip.
     python3 content/videos/voice.py mcp-complete-guide --redo   # every clip
     python3 content/videos/voice.py mcp-complete-guide --prune  # remove unused
 
-Uses ELEVENLABS_API_KEY (or ELEVEN_RAW_API_KEY) from .env or the environment, never
+A character whose voice in video.json's cast is "google:<name>" (google:Charon) is
+spoken by Google's Gemini, and a "style" beside it says how they talk ("mournful,
+speaking slowly"); a beat's own "style" replaces it for that line. Put directions
+there, never in the line: words in the line are read out. Sounds go in the line,
+like <sigh>, <laugh> or <short pause>. After changing only a style, use --redo.
+It uses GEMINI_API_KEY; the cloud environment's proxy adds it. Any other voice is
+ElevenLabs', for the series that already have one.
+
+ElevenLabs uses ELEVENLABS_API_KEY (or ELEVEN_RAW_API_KEY) from .env or the environment, never
 printed; in a cloud session on the dunder-quest environment,
 `ELEVENLABS_API_KEY=proxy-injected` is enough. Goes through OpenRouter only when
 there's an OPENROUTER_API_KEY and no ElevenLabs one. Needs ffmpeg.
@@ -16,6 +24,7 @@ there's an OPENROUTER_API_KEY and no ElevenLabs one. Needs ffmpeg.
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import os
@@ -32,6 +41,9 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 MODEL = "elevenlabs/eleven-v4"
 ELEVEN_MODEL = "eleven_v4"
+GOOGLE_MODEL = "gemini-3.8-flash-tts"
+GOOGLE = "google:"
+GOOGLE_PRICE = 18 / 1e6  # dollars per token of speech, 25 tokens a second (January 2027)
 LOUDNESS = -16.0
 
 
@@ -50,7 +62,7 @@ def load_env() -> dict[str, str]:
             if "=" in line and not line.strip().startswith("#"):
                 name, _, value = line.partition("=")
                 values[name.strip()] = value.strip().strip("\"'")
-    for k in ("OPENROUTER_API_KEY", "OPENROUTER_BASE_URL", "ELEVEN_RAW_API_KEY", "ELEVENLABS_API_KEY"):
+    for k in ("OPENROUTER_API_KEY", "OPENROUTER_BASE_URL", "ELEVEN_RAW_API_KEY", "ELEVENLABS_API_KEY", "GEMINI_API_KEY"):
         if not values.get(k) and os.environ.get(k):
             values[k] = os.environ[k]
     return values
@@ -89,6 +101,33 @@ def clip_name(beat: dict) -> str:
         return Path(beat["clip"]).stem
     said = spoken(beat)
     return f"{beat['who']}_{hashlib.md5((beat['who'] + '|' + said).encode('utf-8')).hexdigest()[:10]}"
+
+
+def speak_google(text: str, voice: str, style: str) -> tuple[bytes, float]:
+    """A WAV of the line, and what it cost in dollars."""
+    key = load_env().get("GEMINI_API_KEY", "")
+    part = {"type": "text", "text": text, **({"annotations": [{"type": "speech_metadata", "style": style}]} if style else {})}
+    body = {"model": GOOGLE_MODEL, "input": [part], "response_format": {"type": "audio"}, "generation_config": {"speech_config": [{"voice": voice}]}}
+    request = urllib.request.Request(
+        "https://generativelanguage.googleapis.com/v1beta/interactions",
+        data=json.dumps(body).encode("utf-8"),
+        headers={"Content-Type": "application/json", **({"x-goog-api-key": key} if key else {})},
+    )
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(request, timeout=180) as response:
+                reply = json.loads(response.read())
+            break
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", "replace")
+            if exc.code not in (429, 500, 503) or attempt == 4:
+                raise RuntimeError(f"HTTP {exc.code}: {(detail.replace(key, '[REDACTED]') if key else detail)[:400]}") from None
+            time.sleep(2 + 3 * attempt)
+    sound = [c for s in reply.get("steps", []) for c in s.get("content", []) if c.get("type") == "audio"]
+    audio = base64.b64decode(sound[0]["data"]) if sound else b""
+    if audio[:4] != b"RIFF":
+        raise RuntimeError(f"not a WAV: {json.dumps(reply)[:200]}")
+    return audio, reply["usage"]["total_output_tokens"] * GOOGLE_PRICE
 
 
 def speak(provider: str, url: str, key: str, voice_map: dict[str, str], text: str, voice: str) -> bytes:
@@ -156,20 +195,28 @@ def main() -> None:
     todo = [b for b in beats if redo or not (out / f"{clip_name(b)}.ogg").exists()]
     total_chars = sum(len(spoken(b)) for b in todo)
     print(f"{len(todo)} clips to voice ({total_chars} characters)")
-    provider, url, key, voice_map = api() if todo else ("", "", "", {})
+    provider, url, key, voice_map = api() if any(not video["cast"][b["who"]]["voice"].startswith(GOOGLE) for b in todo) else ("", "", "", {})
+
+    spent: list[float] = []
 
     def one(beat: dict) -> bool:
         name = clip_name(beat)
         try:
-            raw = out / f"{name}.mp3"
-            voice = video["cast"][beat["who"]]["voice"]
-            raw.write_bytes(speak(provider, url, key, voice_map, spoken(beat), voice))
+            who = video["cast"][beat["who"]]
+            voice = who["voice"]
+            raw = out / f"{name}.raw"  # ffmpeg goes by what's in it
+            if voice.startswith(GOOGLE):
+                audio, cost = speak_google(spoken(beat), voice.removeprefix(GOOGLE), beat.get("style") or who.get("style", ""))
+                spent.append(cost)
+            else:
+                audio = speak(provider, url, key, voice_map, spoken(beat), voice)
+            raw.write_bytes(audio)
             to_ogg(raw, out / f"{name}.ogg")
             raw.unlink()
             print(f"SPOKE {name} ({voice}): {spoken(beat)[:90]}", flush=True)
             return True
         except Exception as exc:
-            print(f"VOICE fail {name}: {str(exc).replace(key, '[REDACTED]')}", flush=True)
+            print(f"VOICE fail {name}: {str(exc).replace(key, '[REDACTED]') if key else exc}", flush=True)
             return False
 
     workers = 2 if provider == "elevenlabs" else 4
@@ -181,6 +228,8 @@ def main() -> None:
             if clip.name not in keep:
                 clip.unlink()
                 print(f"PRUNED {clip.name}")
+    if spent:
+        print(f"Google speech cost about ${sum(spent):.3f}")
     print(f"{len(beats) - failed} of {len(beats)} lines have a voice")
     sys.exit(1 if failed else 0)
 
