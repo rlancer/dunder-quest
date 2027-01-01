@@ -1,0 +1,2340 @@
+{
+ "series": "What We Do in the Heap",
+ "episode": 5,
+ "title": "Doug's day off",
+ "summary": "Property tests in the Blood programming language: why a test with a number you picked can pass on broken code, and how to let the compiler pick the numbers and shrink the failure.",
+ "level": "intermediate",
+ "duration": "2 min 52 sec",
+ "durationIso": "PT2M52S",
+ "thumbnail": "videos/blood-dougs-day-off.png",
+ "thumbnailAlt": "Paper puppets: four friends in the windows of a hearse marked seats 4, driving off without Warren, who stands alone in the moonlight holding his notes.",
+ "thumb": {
+  "back": "drive",
+  "dim": 0.1,
+  "lines": [
+   [
+    "All tests",
+    80,
+    220,
+    210,
+    "#8fe3b0"
+   ],
+   [
+    "passed",
+    80,
+    440,
+    260,
+    "#8fe3b0"
+   ]
+  ],
+  "chars": [
+   {
+    "who": "warren",
+    "x": 1560,
+    "pose": "sad",
+    "s": 1.15,
+    "y": 960,
+    "held": "notes",
+    "flip": true,
+    "face": {
+     "look": 0,
+     "eye": "tear"
+    }
+   }
+  ],
+  "props": [
+   {
+    "p": "hearse",
+    "x": 620,
+    "y": 1000,
+    "args": [
+     [
+      "malloca",
+      "freeman",
+      "helga",
+      "kor"
+     ],
+     true
+    ],
+    "s": 1.05,
+    "flip": true
+   }
+  ]
+ },
+ "wall": "hooks",
+ "url": "dunderquest.com/learn/blood",
+ "fps": 24,
+ "tempo": 1.12,
+ "lipsync": true,
+ "deepTimes": true,
+ "art": {
+  "attic": "content/videos/blood/heap/art/attic.jpg",
+  "crypt": "content/videos/blood/heap/art/crypt.jpg",
+  "drive": "content/videos/blood/heap/art/drive.jpg",
+  "grain": "content/videos/blood/heap/art/grain.jpg",
+  "morning": "content/videos/blood/heap/art/morning.jpg",
+  "parlour": "content/videos/blood/heap/art/parlour.jpg",
+  "seaside": "content/videos/blood/heap/art/seaside.jpg",
+  "study": "content/videos/blood/heap/art/study.jpg"
+ },
+ "music": {
+  "file": "content/videos/blood/heap/music/polka.ogg",
+  "gain_db": -11,
+  "duck": {
+   "ratio": 5
+  }
+ },
+ "sfxFiles": {
+  "boom": "content/videos/python/sfx/boom.ogg",
+  "choir": "content/videos/python/sfx/choir.ogg",
+  "creak": "content/videos/blood/sfx/creak.ogg",
+  "ding": "content/videos/python/sfx/ding.ogg",
+  "fanfare": "content/videos/python/sfx/fanfare.ogg",
+  "gasp": "content/videos/git/sfx/gasp.ogg",
+  "gulls": "content/videos/blood/heap/sfx/gulls.ogg",
+  "hearse": "content/videos/blood/heap/sfx/hearse.ogg",
+  "hiss": "content/videos/blood/heap/sfx/hiss.ogg",
+  "phone": "content/videos/blood/heap/sfx/phone.ogg",
+  "pop": "content/videos/python/sfx/pop.ogg",
+  "printer": "content/videos/blood/heap/sfx/printer.ogg",
+  "reverse": "content/videos/blood/heap/sfx/reverse.ogg",
+  "rooster": "content/videos/blood/heap/sfx/rooster.ogg",
+  "sad": "content/videos/python/sfx/sad.ogg",
+  "slide": "content/videos/python/sfx/slide.ogg",
+  "stamp": "content/videos/git/sfx/stamp.ogg",
+  "typing": "content/videos/blood/heap/sfx/typing.ogg"
+ },
+ "sfxGain": {
+  "boom": -10,
+  "choir": -12,
+  "creak": -13,
+  "ding": -13,
+  "fanfare": -12,
+  "gasp": -12,
+  "gulls": -15,
+  "hearse": -11,
+  "hiss": -10,
+  "phone": -12,
+  "pop": -14,
+  "printer": -12,
+  "reverse": -12,
+  "rooster": -13,
+  "sad": -10,
+  "slide": -13,
+  "stamp": -9,
+  "typing": -15
+ },
+ "cast": {
+  "kor": {
+   "name": "Kor the Dumped",
+   "voice": "google:Algenib",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful"
+  },
+  "malloca": {
+   "name": "Countess Malloca",
+   "voice": "google:Gacrux",
+   "style": "grand, imperious and delighted with herself"
+  },
+  "freeman": {
+   "name": "Baron Freeman",
+   "voice": "google:Algieba",
+   "style": "smooth, pompous, languid and very pleased"
+  },
+  "warren": {
+   "name": "Warren Inge",
+   "voice": "google:Schedar",
+   "style": "flat, nasal, patient and crushingly dull"
+  },
+  "doug": {
+   "name": "Doug Bugg",
+   "voice": "google:Achird",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift"
+  },
+  "helga": {
+   "name": "Helga",
+   "voice": "google:Sulafat",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything"
+  }
+ },
+ "chapters": [
+  {
+   "at": "0:00",
+   "title": "The day off"
+  },
+  {
+   "at": "0:26",
+   "title": "Eight guests"
+  },
+  {
+   "at": "0:56",
+   "title": "Any number of guests"
+  },
+  {
+   "at": "1:40",
+   "title": "Ten kingdoms"
+  },
+  {
+   "at": "2:22",
+   "title": "Daylight"
+  }
+ ],
+ "youtube": {
+  "title": "Can You Trust a Test Your Agent Wrote? Blood, by Vampires | What We Do in the Heap, Ep 5",
+  "description": "Property tests in the Blood programming language: why a test with a number you picked can pass on broken code, and how to let the compiler pick the numbers and shrink the failure.\n\nDoug has a day off, so the vampires have to check the bats' work themselves. Four guests to a hearse, and the test passes, because whoever wrote the code also picked the number. Say what has to be true for any number of guests, and Blood finds 535 that break it, then shrinks that to one. It's Warren. The last of five.\n\nA parody of What We Do in the Shadows, with our own cast. Not affiliated with or endorsed by its makers, or by Blood's.\n\nEvery program here was compiled and tested in Blood 0.0.28. Blood is early pre-alpha: it will change a lot, and its checker has known gaps, so it can still miss a mistake. Blood: https://github.com/anomalyco/blood\n\nChapters\n0:00 The day off\n0:26 Eight guests\n0:56 Any number of guests\n1:40 Ten kingdoms\n2:22 Daylight\n\nMore Blood, free: one-minute videos at https://dunderquest.com/learn/blood/\n\nLike and subscribe for more Dunder Quest coding lessons! #programming #blood #testing",
+  "tags": [
+   "blood programming language",
+   "blood lang",
+   "property-based testing",
+   "fuzzing",
+   "shrinking",
+   "unit testing",
+   "off by one",
+   "coding agents",
+   "ai generated code",
+   "code review",
+   "learn programming",
+   "what we do in the shadows parody"
+  ],
+  "playlists": [
+   "What We Do in the Heap",
+   "Lessons"
+  ],
+  "video": "UgJ8qO0aerA",
+  "published": "2027-01-01"
+ },
+ "facts": {
+  "eight": {
+   "title": "hearses.blood",
+   "lang": "blood",
+   "code": [
+    "fn hearses(guests: u64) -> u64 {",
+    "    guests / 4",
+    "}",
+    "",
+    "test \"eight guests\" {",
+    "    assert hearses(8) == 2",
+    "}"
+   ],
+   "runs": [
+    {
+     "cmd": "blood check",
+     "out": [
+      "ok: check"
+     ]
+    },
+    {
+     "cmd": "blood run",
+     "out": []
+    },
+    {
+     "cmd": "blood lint",
+     "out": [
+      "main.blood:3:1: warning lint[unwired_export] (castle.hearses): `castle.hearses` is public and tested, but no production code reaches it: built and never wired in | fix: call it from the path it replaces, or delete it and its tests"
+     ]
+    },
+    {
+     "cmd": "blood test",
+     "out": [
+      "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+     ]
+    }
+   ],
+   "top": true,
+   "rest": []
+  },
+  "anyone": {
+   "title": "hearses.blood",
+   "lang": "blood",
+   "code": [
+    "test \"a seat each\" (",
+    "    seed: u64, mut random: std.Tape,",
+    ") {",
+    "    let guests = random.pick(1000)",
+    "    assert hearses(guests) * 4 >= guests",
+    "}"
+   ],
+   "runs": [
+    {
+     "cmd": "blood check",
+     "out": [
+      "ok: check"
+     ]
+    },
+    {
+     "cmd": "blood run",
+     "out": []
+    },
+    {
+     "cmd": "blood lint",
+     "out": [
+      "main.blood:10:1: warning lint[unwired_export] (castle.hearses): `castle.hearses` is public and tested, but no production code reaches it: built and never wired in | fix: call it from the path it replaces, or delete it and its tests"
+     ]
+    },
+    {
+     "cmd": "blood test",
+     "out": [
+      "query-v2 test scope=workspace",
+      "castle.a seat each (depth 0, Direct) vm",
+      "  fail cases=1 seed=0: assertion_failed: 0 < 1",
+      "  original: bt1_18_castle.a seat each_0_535",
+      "  shrink: 15/192 probes",
+      "  reduced: bt1_18_castle.a seat each_0_1",
+      "  rerun: blood test --replay 'bt1_18_castle.a seat each_0_1' --engine vm",
+      "  stack:",
+      "  castle:castle.a seat each",
+      "    local0 = 0",
+      "    local1 = {14 fields}",
+      "    local2 = 1",
+      "  entry.report",
+      "    idx = 0",
+      "    w0 = 0",
+      "    case0 a1 = {0 fields}",
+      "listed=0 picked=1 executed=1 passed=0 failed=1 skipped=0 refused=0"
+     ]
+    }
+   ],
+   "top": true,
+   "rest": [
+    "",
+    "fn hearses(guests: u64) -> u64 {",
+    "    guests / 4",
+    "}"
+   ]
+  },
+  "enough": {
+   "title": "hearses.blood",
+   "lang": "blood",
+   "code": [
+    "fn hearses(guests: u64) -> u64 {",
+    "    (guests + 3) / 4",
+    "}"
+   ],
+   "runs": [
+    {
+     "cmd": "blood check",
+     "out": [
+      "ok: check"
+     ]
+    },
+    {
+     "cmd": "blood run",
+     "out": []
+    },
+    {
+     "cmd": "blood lint",
+     "out": [
+      "main.blood:3:1: warning lint[unwired_export] (castle.hearses): `castle.hearses` is public and tested, but no production code reaches it: built and never wired in | fix: call it from the path it replaces, or delete it and its tests"
+     ]
+    },
+    {
+     "cmd": "blood test",
+     "out": [
+      "query-v2 test scope=workspace",
+      "castle.a seat each (depth 0, Direct) vm",
+      "  pass cases=8",
+      "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+     ]
+    }
+   ],
+   "top": true,
+   "rest": [
+    "",
+    "test \"a seat each\" (",
+    "    seed: u64, mut random: std.Tape,",
+    ") {",
+    "    let guests = random.pick(1000)",
+    "    assert hearses(guests) * 4 >= guests",
+    "}"
+   ]
+  }
+ },
+ "beats": [
+  {
+   "who": "doug",
+   "text": "I'm having ONE day off.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, almost peaceful, for the first time in his life",
+   "hold": 0.6,
+   "chapter": "The day off",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "seaside",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 960,
+       "pose": "sip",
+       "held": "mug",
+       "face": {
+        "hat": true
+       }
+      }
+     ],
+     "tag": {
+      "at": 0.4,
+      "name": "Doug Bugg",
+      "line": "is at the seaside",
+      "until": "end+0.4"
+     },
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1.15
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "gulls"
+      ]
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "deckchair",
+       "x": 1000,
+       "y": 905,
+       "args": [],
+       "s": 1.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "Gone to the seaside. Check the bats' work YOURSELVES. Doug.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, reading aloud, dread building",
+   "hold": 3.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "parlour",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 620,
+       "pose": "read",
+       "held": "sheet"
+      },
+      {
+       "who": "malloca",
+       "x": 1180,
+       "pose": "idle",
+       "flip": true
+      },
+      {
+       "who": "freeman",
+       "x": 1520,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "music": "content/videos/blood/heap/music/polka.ogg",
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 520,
+       "z": 1.15
+      }
+     ]
+    },
+    {
+     "at": "end-0.05",
+     "kind": "scene",
+     "back": "parlour",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 620,
+       "pose": "horror",
+       "held": "sheet"
+      },
+      {
+       "who": "malloca",
+       "x": 1180,
+       "pose": "horror",
+       "flip": true
+      },
+      {
+       "who": "freeman",
+       "x": 1520,
+       "pose": "horror",
+       "flip": true
+      }
+     ],
+     "slam": {
+      "at": 0.5,
+      "top": "the last episode of",
+      "title": "What We Do in the Heap",
+      "sub": "Doug's day off",
+      "dur": 2.9,
+      "size": 182
+     },
+     "sounds": [
+      [
+       0,
+       "gasp"
+      ],
+      [
+       0.5,
+       "boom"
+      ]
+     ],
+     "mute": true
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "Right, who's coming to the craft fair? It's by hearse. Four to a hearse.",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything; here, brisk, organising",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "drive",
+     "chars": [
+      {
+       "who": "helga",
+       "x": 960,
+       "pose": "hips"
+      },
+      {
+       "who": "kor",
+       "x": 420,
+       "pose": "idle"
+      },
+      {
+       "who": "malloca",
+       "x": 1400,
+       "pose": "idle",
+       "flip": true
+      },
+      {
+       "who": "freeman",
+       "x": 1680,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "tag": {
+      "at": 0.3,
+      "name": "Helga",
+      "line": "has hired the hearses",
+      "until": 3
+     }
+    }
+   ]
+  },
+  {
+   "who": "malloca",
+   "text": "The bats have worked out how many hearses we need.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "attic",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": 700,
+       "pose": "pointup",
+       "face": {
+        "lookY": -1
+       }
+      },
+      {
+       "who": "kor",
+       "x": 1240,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "bat",
+       "x": 250,
+       "y": 14,
+       "args": [],
+       "o": {
+        "seed": 1
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 960,
+       "y": 14,
+       "args": [],
+       "o": {
+        "seed": 3
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 1670,
+       "y": 14,
+       "args": [],
+       "o": {
+        "seed": 5
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bubble",
+       "x": 1120,
+       "y": 330,
+       "args": [
+        "Perfect!",
+        60
+       ],
+       "at": "need",
+       "front": true
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "typing"
+      ],
+      [
+       "need",
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "And who will CHECK it?",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, uneasy",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "parlour",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 520,
+       "pose": "idle"
+      },
+      {
+       "who": "malloca",
+       "x": 880,
+       "pose": "idle"
+      },
+      {
+       "who": "freeman",
+       "x": 1240,
+       "pose": "idle",
+       "flip": true
+      },
+      {
+       "who": "helga",
+       "x": 1560,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "hush": true
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "I could check it.",
+   "style": "flat, nasal, patient and crushingly dull; here, hopeful",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "parlour",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 960,
+       "pose": "hold",
+       "held": "notes"
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "warren",
+       "z": 1.6
+      }
+     ],
+     "props": [
+      {
+       "p": "boom",
+       "x": 1370,
+       "y": 130,
+       "args": [],
+       "front": true,
+       "s": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "VERY well.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, a man with no other options",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "parlour",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 520,
+       "pose": "sad"
+      },
+      {
+       "who": "warren",
+       "x": 1100,
+       "pose": "gasp",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 860,
+       "y": 520,
+       "z": 1.25
+      }
+     ],
+     "sounds": [
+      [
+       "end",
+       "choir"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "How many hearses? You take the guests, and divide by four.",
+   "chapter": "Eight guests",
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "study",
+     "fact": "eight",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 300,
+       "pose": "read",
+       "held": "notes",
+       "s": 0.95
+      }
+     ],
+     "lit": [
+      {
+       "at": "guests",
+       "line": 1
+      }
+     ],
+     "sounds": [
+      [
+       "guests",
+       "slide"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "malloca",
+   "text": "And it has a TEST. Eight guests, two hearses. And it PASSES!",
+   "style": "grand, imperious and delighted with herself; here, delighted",
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "study",
+     "fact": "eight",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": 300,
+       "pose": "declare",
+       "s": 0.88
+      }
+     ],
+     "lit": [
+      {
+       "at": "TEST",
+       "line": 4
+      },
+      {
+       "at": "Eight",
+       "line": 5
+      }
+     ],
+     "runs": [
+      {
+       "at": "two",
+       "cmd": "blood test",
+       "out": [
+        {
+         "text": "passed=1 failed=0",
+         "good": true,
+         "at": "PASSES"
+        }
+       ]
+      }
+     ],
+     "sounds": [
+      [
+       "PASSES",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "PERFECT! Everybody into the HEARSE!",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, a battle cry",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "drive",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 520,
+       "pose": "arms"
+      },
+      {
+       "who": "malloca",
+       "x": 880,
+       "pose": "declare"
+      },
+      {
+       "who": "freeman",
+       "x": 1240,
+       "pose": "proud",
+       "flip": true
+      },
+      {
+       "who": "helga",
+       "x": 1560,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "sounds": [
+      [
+       "HEARSE",
+       "fanfare"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "There's five of us.",
+   "style": "flat, nasal, patient and crushingly dull; here, to nobody",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "drive",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 1500,
+       "pose": "stare",
+       "held": "notes",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "hearse",
+       "x": 720,
+       "y": 912,
+       "args": [
+        [
+         "malloca",
+         "freeman",
+         "helga",
+         "kor"
+        ]
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1.02
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "Five, divided by four, is one.",
+   "style": "flat, nasal, patient and crushingly dull; here, doing the sum out loud, quietly",
+   "hold": 2.7,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "drive",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 1500,
+       "pose": "stare",
+       "held": "notes",
+       "flip": true,
+       "face": {
+        "look": 0
+       }
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "hearse",
+       "x": 720,
+       "y": 912,
+       "args": [
+        [
+         "malloca",
+         "freeman",
+         "helga",
+         "kor"
+        ],
+        true
+       ],
+       "at": 0,
+       "pop": false,
+       "to": {
+        "x": -900,
+        "dur": 2.2,
+        "after": 0.3
+       },
+       "flip": true
+      }
+     ],
+     "sounds": [
+      [
+       0.1,
+       "hearse"
+      ]
+     ]
+    },
+    {
+     "at": "end-0.05",
+     "kind": "scene",
+     "back": "drive",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 960,
+       "pose": "sad",
+       "held": "notes",
+       "face": {
+        "look": 0
+       }
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1
+      },
+      {
+       "at": 0.1,
+       "x": 960,
+       "y": 600,
+       "z": 1.35,
+       "slow": 2.4
+      }
+     ],
+     "tag": {
+      "at": 0.5,
+      "name": "Warren Inge",
+      "line": "is the remainder",
+      "until": 2.6
+     },
+     "props": [
+      {
+       "p": "boom",
+       "x": 1330,
+       "y": 200,
+       "args": [],
+       "front": true,
+       "s": 0.9,
+       "to": {
+        "y": 380,
+        "dur": 2.4
+       }
+      }
+     ],
+     "mute": true
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "Stop the hearse! Where's WARREN?",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything; here, shouting from inside a car",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "drive",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 1560,
+       "pose": "gasp",
+       "held": "notes",
+       "flip": true
+      }
+     ],
+     "music": "content/videos/blood/heap/music/polka.ogg",
+     "mute": true,
+     "props": [
+      {
+       "p": "hearse",
+       "x": -700,
+       "y": 912,
+       "args": [
+        [
+         "malloca",
+         "freeman",
+         "helga",
+         "kor"
+        ],
+        true
+       ],
+       "at": 0,
+       "pop": false,
+       "flip": true,
+       "to": {
+        "x": 660,
+        "dur": 1.5,
+        "ease": true
+       }
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "reverse"
+      ]
+     ],
+     "shakes": [
+      {
+       "at": 1.4,
+       "k": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "malloca",
+   "text": "We have forgotten the BORING one!",
+   "style": "grand, imperious and delighted with herself; here, nearly affectionate",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "drive",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 1560,
+       "pose": "proud",
+       "held": "notes",
+       "flip": true,
+       "face": {
+        "smile": 0.8
+       }
+      }
+     ],
+     "mute": true,
+     "props": [
+      {
+       "p": "hearse",
+       "x": 660,
+       "y": 912,
+       "args": [
+        [
+         "malloca",
+         "freeman",
+         "helga",
+         "kor"
+        ],
+        true
+       ],
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1060,
+       "y": 560,
+       "z": 1.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "Hello? I'm on HOLIDAY.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, answering the phone, pained",
+   "chapter": "Any number of guests",
+   "do": [
+    {
+     "at": -0.9,
+     "kind": "scene",
+     "back": "seaside",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 960,
+       "pose": "hold",
+       "held": "phone",
+       "face": {
+        "hat": true
+       }
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "phone"
+      ]
+     ],
+     "tag": {
+      "at": 0.9,
+      "name": "Doug Bugg",
+      "line": "is in another time zone",
+      "until": "end+0.2"
+     },
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 500,
+       "z": 1.35
+      }
+     ],
+     "props": [
+      {
+       "p": "deckchair",
+       "x": 1000,
+       "y": 905,
+       "args": [],
+       "s": 1.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "Who picked EIGHT?",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, instantly knowing",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "seaside",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 960,
+       "pose": "hold",
+       "held": "phone",
+       "face": {
+        "hat": true
+       }
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "doug",
+       "z": 1.7
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "deckchair",
+       "x": 1000,
+       "y": 905,
+       "args": [],
+       "s": 1.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "The bats.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, like a child who has broken a window",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "drive",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 960,
+       "pose": "sad",
+       "held": "phone"
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "kor",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "Of COURSE they did. Because EIGHT works! If you write the code AND the test, you pick the number you were already thinking of.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, exasperated, in teacher mode despite himself",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "seaside",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 960,
+       "heldL": "phone",
+       "face": {
+        "hat": true
+       }
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "doug",
+       "z": 1.45
+      }
+     ],
+     "props": [
+      {
+       "p": "deckchair",
+       "x": 1000,
+       "y": 905,
+       "args": [],
+       "s": 1.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "So don't pick a number. Say what has to be TRUE. Everybody gets a seat. And let BLOOD pick the guests.",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "seaside",
+     "fact": "anyone",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 300,
+       "s": 0.95,
+       "face": {
+        "hat": true
+       }
+      }
+     ],
+     "lit": [
+      {
+       "at": "TRUE",
+       "line": 4
+      },
+      {
+       "at": "BLOOD",
+       "line": 3
+      }
+     ],
+     "sounds": [
+      [
+       "TRUE",
+       "slide"
+      ],
+      [
+       "BLOOD",
+       "slide"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "It tried a party of five hundred and thirty-five. And somebody got left behind.",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "drive",
+     "fact": "anyone",
+     "chars": [
+      {
+       "who": "helga",
+       "x": 300,
+       "pose": "gasp",
+       "s": 0.95
+      }
+     ],
+     "code": false,
+     "heading": "blood test",
+     "runs": [
+      {
+       "at": 0,
+       "cmd": "blood test",
+       "out": [
+        {
+         "text": "passed=0 failed=1",
+         "bad": true,
+         "at": 0.7
+        },
+        {
+         "text": "a seat each_0_535",
+         "at": "five"
+        }
+       ]
+      }
+     ],
+     "sounds": [
+      [
+       "somebody",
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "I do not KNOW five hundred people.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, a painful admission",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "drive",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 960,
+       "pose": "shrug",
+       "held": "phone"
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "kor",
+       "z": 1.6
+      }
+     ],
+     "hush": true
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "It knows. So it shrinks it. What's the SMALLEST party that still goes wrong?",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "seaside",
+     "fact": "anyone",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 300,
+       "pose": "count",
+       "s": 0.95,
+       "face": {
+        "hat": true
+       }
+      }
+     ],
+     "code": false,
+     "heading": "blood test",
+     "runs": [
+      {
+       "at": -9,
+       "cmd": "blood test",
+       "out": [
+        {
+         "text": "passed=0 failed=1",
+         "bad": true
+        },
+        {
+         "text": "a seat each_0_535"
+        },
+        {
+         "text": "a seat each_0_1",
+         "bad": true,
+         "at": "SMALLEST"
+        }
+       ]
+      }
+     ],
+     "sounds": [
+      [
+       "SMALLEST",
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "One. Just one single guest. And no hearse.",
+   "style": "flat, nasal, patient and crushingly dull; here, quietly",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "drive",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 960,
+       "pose": "stare",
+       "held": "notes",
+       "face": {
+        "look": 0
+       }
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1
+      },
+      {
+       "at": 0.2,
+       "x": 960,
+       "y": 480,
+       "z": 1.5,
+       "slow": 2.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "It was me. It's always me.",
+   "style": "flat, nasal, patient and crushingly dull; here, flat, and for once it's heartbreaking",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "drive",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 960,
+       "pose": "sad",
+       "held": "notes"
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "warren",
+       "z": 1.8
+      }
+     ],
+     "tag": {
+      "at": 0.2,
+      "name": "Warren Inge",
+      "line": "is the smallest failing case",
+      "until": "end+0.7"
+     },
+     "sounds": [
+      [
+       "end",
+       "sad"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "No. Not ANY more. Give me the keyboard.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, a warlord making a vow",
+   "chapter": "Ten kingdoms",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "drive",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 700,
+       "pose": "point"
+      },
+      {
+       "who": "warren",
+       "x": 1300,
+       "pose": "gasp",
+       "held": "notes",
+       "flip": true
+      }
+     ],
+     "music": "content/videos/blood/heap/music/polka.ogg",
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 520,
+       "z": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "Guests... PLUS three. THEN divide by four.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, typing with two fingers, enormous concentration",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "study",
+     "fact": "enough",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 300,
+       "pose": "tinker",
+       "s": 0.88
+      }
+     ],
+     "lit": [
+      {
+       "at": "PLUS",
+       "line": 1
+      }
+     ],
+     "typing": 0.1,
+     "sounds": [
+      [
+       0.1,
+       "typing"
+      ],
+      [
+       "PLUS",
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "Five guests. TWO hearses!",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything; here, thrilled",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "study",
+     "fact": "enough",
+     "chars": [
+      {
+       "who": "helga",
+       "x": 300,
+       "pose": "declare",
+       "s": 0.95
+      }
+     ],
+     "lit": [
+      {
+       "at": 0,
+       "line": 1
+      }
+     ],
+     "runs": [
+      {
+       "at": 0.1,
+       "cmd": "blood test",
+       "out": [
+        {
+         "text": "passed=1 failed=0",
+         "good": true,
+         "at": "TWO"
+        }
+       ]
+      }
+     ],
+     "sounds": [
+      [
+       "TWO",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "It PASSED! I have conquered TEN kingdoms!",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, the greatest moment of his life, roaring",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "parlour",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 960,
+       "pose": "arms"
+      },
+      {
+       "who": "malloca",
+       "x": 480,
+       "pose": "gasp",
+       "flip": false
+      },
+      {
+       "who": "freeman",
+       "x": 1440,
+       "pose": "both",
+       "flip": true
+      }
+     ],
+     "shakes": [
+      {
+       "at": "PASSED",
+       "k": 0.8
+      }
+     ],
+     "sounds": [
+      [
+       "PASSED",
+       "fanfare"
+      ],
+      [
+       "TEN",
+       "choir"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "And I have PRINTED it.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, hushed, trembling with pride",
+   "hold": 1.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "parlour",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 600,
+       "pose": "hold",
+       "held": "sheet"
+      }
+     ],
+     "props": [
+      {
+       "p": "table",
+       "x": 1100,
+       "y": 905,
+       "args": [],
+       "front": true,
+       "s": 1.05
+      },
+      {
+       "p": "printer",
+       "x": 1100,
+       "y": 740,
+       "args": [
+        "ok"
+       ],
+       "front": true,
+       "s": 0.9
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "x": 860,
+       "y": 560,
+       "z": 1.3
+      },
+      {
+       "at": 0.5,
+       "on": "kor",
+       "z": 1.8,
+       "slow": 1.5
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "printer"
+      ]
+     ],
+     "tag": {
+      "at": "PRINTED",
+      "name": "Kor the Dumped",
+      "line": "can print",
+      "until": "end+1.1"
+     }
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "You did that on your OWN?",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, choked up",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "seaside",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 960,
+       "pose": "clutch",
+       "heldL": "phone",
+       "face": {
+        "hat": true,
+        "eye": "tear"
+       }
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "doug",
+       "z": 1.6
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "deckchair",
+       "x": 1000,
+       "y": 905,
+       "args": [],
+       "s": 1.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "freeman",
+   "text": "Don't get sentimental. We need you back. It's the WASHING.",
+   "style": "smooth, pompous, languid and very pleased; here, brusque, hiding real fondness",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "parlour",
+     "chars": [
+      {
+       "who": "freeman",
+       "x": 960,
+       "pose": "hold",
+       "held": "phone"
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "freeman",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "It isn't a promise, mind. It tried eight parties, not all of them. And Blood is still early pre-alpha.",
+   "style": "flat, nasal, patient and crushingly dull; here, apologetic",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "drive",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 1180,
+       "pose": "pointup",
+       "flip": true
+      },
+      {
+       "who": "helga",
+       "x": 700,
+       "pose": "idle"
+      }
+     ],
+     "props": [
+      {
+       "p": "boom",
+       "x": 1560,
+       "y": 110,
+       "args": [],
+       "front": true,
+       "s": 0.9
+      }
+     ],
+     "tag": {
+      "at": 0.2,
+      "name": "Warren Inge",
+      "line": "has to say it",
+      "until": 2.6,
+      "side": "right"
+     }
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "Sit next to ME, Warren. I want to hear ALL of it.",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything; here, warm and completely sincere",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "drive",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 1180,
+       "pose": "clutch",
+       "held": "notes",
+       "flip": true,
+       "face": {
+        "eye": "tear"
+       }
+      },
+      {
+       "who": "helga",
+       "x": 700,
+       "pose": "offer"
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 940,
+       "y": 510,
+       "z": 1.35
+      }
+     ],
+     "hush": true,
+     "sounds": [
+      [
+       "end",
+       "choir"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "malloca",
+   "text": "The SUN! DRIVE!",
+   "style": "grand, imperious and delighted with herself; here, shrieking",
+   "hold": 1.9,
+   "chapter": "Daylight",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "drive",
+     "chars": [],
+     "sunup": true,
+     "music": "content/videos/blood/heap/music/chase.ogg",
+     "mute": true,
+     "props": [
+      {
+       "p": "hearse",
+       "x": -700,
+       "y": 912,
+       "args": [
+        [
+         "warren",
+         "helga"
+        ]
+       ],
+       "at": 0,
+       "pop": false,
+       "to": {
+        "x": 2600,
+        "dur": 2.6
+       }
+      },
+      {
+       "p": "hearse",
+       "x": -1900,
+       "y": 912,
+       "args": [
+        [
+         "malloca",
+         "freeman",
+         "kor"
+        ]
+       ],
+       "at": 0,
+       "pop": false,
+       "to": {
+        "x": 1900,
+        "dur": 3
+       }
+      },
+      {
+       "p": "beam",
+       "x": 1200,
+       "y": 900,
+       "args": [
+        "#ffe2a0",
+        0.3
+       ],
+       "front": true
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "hearse"
+      ],
+      [
+       0.4,
+       "hiss"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "Dear Doug. We CHECKED. Love, Kor.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, reading a note aloud, touched",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "morning",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 760,
+       "pose": "read",
+       "held": "sheet"
+      }
+     ],
+     "hush": true,
+     "sounds": [
+      [
+       0.1,
+       "rooster"
+      ]
+     ],
+     "props": [
+      {
+       "p": "bat",
+       "x": 1240,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 1450,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 1660,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1
+      },
+      {
+       "at": 0.6,
+       "on": "doug",
+       "z": 1.6,
+       "slow": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "Aww. He signed it, with love.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, a tiny delighted laugh",
+   "hold": 0.7,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "morning",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 760,
+       "pose": "clutch",
+       "held": "sheet",
+       "face": {
+        "eye": "happy"
+       }
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "doug",
+       "z": 1.8
+      }
+     ],
+     "props": [
+      {
+       "p": "bat",
+       "x": 1240,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 1450,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 1660,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "I'll just have a QUICK look.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, unable to help himself",
+   "hold": 1.1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "morning",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 760,
+       "pose": "sip",
+       "held": "mug",
+       "cues": [
+        {
+         "at": "look",
+         "pose": "pointup",
+         "held": null
+        }
+       ]
+      }
+     ],
+     "music": "content/videos/blood/heap/music/polka.ogg",
+     "props": [
+      {
+       "p": "bat",
+       "x": 1240,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 1450,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 1660,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bubble",
+       "x": 1510,
+       "y": 330,
+       "args": [
+        "Perfect!",
+        60
+       ],
+       "at": "end-0.2",
+       "front": true
+      }
+     ],
+     "sounds": [
+      [
+       "end-0.2",
+       "pop"
+      ]
+     ],
+     "tag": {
+      "at": 0.2,
+      "name": "Doug Bugg",
+      "line": "can't help it",
+      "until": "end+0.9"
+     }
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "Subscribe. Or we will come to your HOUSE.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, menacing",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "crypt",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 300,
+       "pose": "point",
+       "y": 1015,
+       "face": {
+        "look": 0
+       }
+      },
+      {
+       "who": "malloca",
+       "x": 1640,
+       "pose": "fold",
+       "y": 1015,
+       "flip": true,
+       "face": {
+        "eye": "half"
+       }
+      }
+     ],
+     "link": "like & subscribe  ·  more Blood, free",
+     "sounds": [
+      [
+       0,
+       "creak"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "malloca",
+   "text": "We'd need an invitation.",
+   "style": "grand, imperious and delighted with herself; here, correcting him",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "crypt",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 300,
+       "pose": "stare",
+       "y": 1015
+      },
+      {
+       "who": "malloca",
+       "x": 1640,
+       "pose": "pointup",
+       "y": 1015,
+       "flip": true
+      }
+     ],
+     "link": "like & subscribe  ·  more Blood, free",
+     "hush": true
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "Please INVITE us.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, suddenly polite and rather needy",
+   "hold": 1.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "crypt",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 300,
+       "pose": "clutch",
+       "y": 1015,
+       "face": {
+        "look": 0,
+        "eye": "tear"
+       }
+      },
+      {
+       "who": "malloca",
+       "x": 1640,
+       "pose": "fold",
+       "y": 1015,
+       "flip": true
+      }
+     ],
+     "link": "like & subscribe  ·  more Blood, free",
+     "hush": true,
+     "sounds": [
+      [
+       "end+0.3",
+       "fanfare"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

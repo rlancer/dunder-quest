@@ -17,6 +17,13 @@ const SFX: Record<string, [string, number]> = {
   knock: ["Three firm knocks on a wooden cottage door", 1.1],
   door: ["Cottage door opens with a friendly creak", 1],
   box: ["Big cardboard box collapses and falls flat", 1.1],
+  crash: ["Clay pot dropped on a stone floor, smashes into many pieces", 0.9],
+  hearse: ["Old motor hearse engine coughs, starts and drives away", 2.4],
+  reverse: ["Old car reverses slowly with a whine and stops with a squeak", 1.6],
+  phone: ["Old mobile phone rings with a cheap cheerful ringtone, short", 1.4],
+  gulls: ["Seagulls and gentle waves at the seaside", 3],
+  window: ["Creaky casement window thrown open, a body tumbles out into a bush", 1.3],
+  paint: ["Wet paintbrush slapping on paint, three quick strokes", 0.9],
   lid: ["Wooden coffin lid slams shut with a hollow thud", 0.8],
 };
 const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SFX);
