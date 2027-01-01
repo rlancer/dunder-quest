@@ -31,6 +31,10 @@
  *   * entries expire: with git's defaults, `git reflog expire --all` drops an
  *     entry for a commit no branch reaches once it's over 30 days old and
  *     keeps one under 30; and drops even a reachable entry over 90 days old.
+ *     Git's manual keeps a reachable one for 90 days, and so did Git until
+ *     2.49, but 2.50 to 2.56 have the two defaults the wrong way round
+ *     (REFLOG_EXPIRE_OPTIONS_INIT in reflog.h) and drop it after 30. It's put
+ *     right in Git's main branch. So the Short doesn't promise the 90 days.
  *
  * The commit ids are git's own: the authors and the dates are fixed (the
  * environment below; `date` is the default, a commit or a step may have its
@@ -177,12 +181,15 @@ try {
     must(sh(p, "git reflog expire --all"), "reflog expire");
     return { before, after: sh(p, "git log -g --format=%h").lines };
   };
-  const u29 = listed(29, false), u31 = listed(31, false), r89 = listed(89, true), r91 = listed(91, true);
+  const u29 = listed(29, false), u31 = listed(31, false), r29 = listed(29, true), r89 = listed(89, true), r91 = listed(91, true);
   // unreachable: the torch commits (HEAD@{1}, HEAD@{2} after the reset)
   const lostOf = (x: { before: string[] }) => x.before.slice(1, 3);
   if (!lostOf(u29).every((id) => u29.after.includes(id))) problems.push(`expiry: unreachable entries 29 days old were dropped: ${JSON.stringify(u29)}`);
   if (lostOf(u31).some((id) => u31.after.includes(id))) problems.push(`expiry: unreachable entries 31 days old were kept: ${JSON.stringify(u31)}`);
-  if (r89.after.length !== r89.before.length) problems.push(`expiry: reachable entries 89 days old were dropped: ${JSON.stringify(r89)}`);
+  if (r29.after.length !== r29.before.length) problems.push(`expiry: reachable entries 29 days old were dropped: ${JSON.stringify(r29)}`);
+  const [major, minor] = sh(root, "git --version").lines[0].match(/\d+/g)!.map(Number);
+  const swapped = major === 2 && minor >= 50 && minor <= 56;
+  if (!swapped && r89.after.length !== r89.before.length) problems.push(`expiry: reachable entries 89 days old were dropped: ${JSON.stringify(r89)}`);
   if (r91.after.length !== 0) problems.push(`expiry: reachable entries 91 days old were kept: ${JSON.stringify(r91)}`);
 } finally {
   for (const r of roots) rmSync(r, { recursive: true, force: true });

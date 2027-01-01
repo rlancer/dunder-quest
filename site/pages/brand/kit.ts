@@ -111,6 +111,11 @@ export const UPLOAD_SETTINGS = [
   ["Video file", "The 4K master from the game's trailer/out/. YouTube makes every smaller size from it."],
   ["End screen", "Subscribe, plus the other game's trailer, over the end card"],
 ];
+// The launch posts of October and November 2026. They were at /brand/launch/
+// until 1 January 2027 and aren't published any more: a script for a post
+// shouldn't be on the site it's about, Hacker News doesn't allow generated
+// text, and launch copy has nothing personal in it now (AGENTS.md). What to
+// do instead is in docs/playbooks/launch.md.
 // A launch post is the post itself, or [label, post] for one with its own label.
 export type Post = string | [string, string];
 export type Launch = [string, string, string, Post[], string];
@@ -260,7 +265,6 @@ export const BRAND_PAGES = [
   ["prince", "Prince of Versions", "The Git game's name, lines, palette, type, cast and cards."],
   ["trailers", "The trailers", "Every game's trailer, how each is made, and every cut."],
   ["youtube", "The YouTube channel", "The @dunderquest channel art, its description and links, and each video's upload form."],
-  ["launch", "The launch posts", "One post per platform, ready to paste, in the order they go out."],
 ];
 
 /** Text to paste somewhere else, with a Copy button (static/copy.js) and

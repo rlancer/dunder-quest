@@ -22,7 +22,7 @@ A ranking gives people something to argue with, and a joke gives them a reason t
 1. [ ] **Find out where the footgun video's 575 views came from.** YouTube Studio → that video → Analytics → Reach → Traffic source types. Our API token can't read this. Search says make more videos with that title's shape; Browse or Suggested says the thumbnail did it; External says somebody posted it, and it's worth finding out where.
 2. [x] **Put out the Git ranking**: `git-disaster-tier-list` (`w_XS8DtHowo`) and its Short (`LCWjDM99oZ4`) went public on 31 December 2026. Compare them with the footgun video on 2 and 7 January before making a third.
 3. [ ] **Schedule the quiz posts** in `content/daily/youtube/`. `bun content/daily/posts.ts <first day> 14` writes the next batch.
-4. [ ] **Post the launch copy** in Section 5, a different place each week, with Rob's approval each time. Show HN first.
+4. [ ] **Post the launch copy** in Section 5, a different place each week, with Rob's approval each time. Show HN first ([its playbook](launch.md)).
 5. [ ] **Studio's by-hand jobs** on the four videos above: a pinned comment that asks for an opinion, and an end screen or Related Video pointing at the topic's video course.
 
 Dropped: the `Yes, Shell!` trailer (it was first here on 11 December). The site stopped linking to the games on 25 December, and its Short has stopped growing. New Shorts for thin tiers can wait too: the drip is booked to 22 January.
@@ -217,35 +217,9 @@ Play Yes, Shell! free in your browser (checked against real bash in CI): https:/
 
 Nothing personal about whoever makes it, and "we", not "I". Counts on 31 December 2026: 7 video courses, 86 written lessons, 10 quizzes, 6 playgrounds, 15 topics. Check them before posting (`bun scripts/status.ts`); better still, leave them out.
 
-### Show HN
+### Hacker News and Reddit
 
-- **Title (75 chars):** `Show HN: Programming lessons where CI runs every command against real tools`
-- **URL:** `https://dunderquest.com/learn/`
-- **First comment (straight after submitting):**
-
-```text
-We make short, silly programming videos and written lessons, and there's one rule: never teach anything that isn't real. A tutorial's output is usually typed in by whoever wrote it, and it goes stale without anybody noticing. So here, if a command, a query or an error message is on screen, a script ran it, and the build fails when the real tool disagrees.
-
-What that turned into:
-
-- The Python snippets run in CPython (Pyodide). The Rust ones go through rustc, and the SQL through SQLite.
-- The CSS lessons are measured in headless Chrome.
-- The single sign-on lessons run against a real Keycloak, an MIT Kerberos KDC and OpenLDAP, started in CI.
-- The hosting lessons' prices have dates on them, and CI starts failing once they're 90 days old.
-- Every quiz answer is run, and the build fails if a "wrong" choice turns out to be what the tool printed.
-
-It catches us all the time. Playwright starts Chromium with --hide-scrollbars, which hid the exact 100vw scrollbar bug a CSS lesson was about. Docker's "port is already allocated" error names 0.0.0.0 on some runs and :::8080 on others. Git prints things in a different order through a pipe than it does in a terminal.
-
-The videos are drawn and animated from code. We use Claude to write a lot of it, and image, music and voice models for some of the art, the soundtracks and the voices. The checks are there partly because of that.
-
-Free, no sign-up. If you only try one thing, the daily code review takes a minute: here's a bit of AI-written code, what does it get wrong? https://dunderquest.com/daily/
-
-Source (the code is MIT): https://github.com/rlancer/dunder-quest
-
-If you find something on the site that isn't true, that's the bug report we want most.
-```
-
-- **How to post it:** Tuesday to Thursday, about 8:30 AM US Eastern, with three hours free afterwards. Answer the sceptics first. Say it in your own words if any of this doesn't sound like you: HN can tell, and its rules ask for comments written by people. Never ask anyone for votes.
+These have a playbook of their own: [Launching on Hacker News and Reddit](launch.md). The Show HN comment that used to be here is gone on purpose: Hacker News doesn't allow generated text in posts, so there's nothing to paste.
 
 ### Newsletters
 

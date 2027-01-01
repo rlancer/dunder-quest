@@ -104,7 +104,12 @@ try {
       if (pull.code !== 0) throw new Error(`can't pull ${image}: ${pull.err}`);
     }
   }
-  const made = await sh(["docker", "run", "-d", "--privileged", "--name", NAME, DIND]);
+  // IPv4 only, as in games/who/tests/verify_docker.ts: where the machine has
+  // IPv6 (GitHub's runners do), Docker publishes each port on [::] as well, so
+  // `docker port` has a second line and localhost is tried as ::1. The Short
+  // shows a host without it, so it's switched off in the daemon's container.
+  const made = await sh(["docker", "run", "-d", "--privileged", "--name", NAME, DIND, "sh", "-c",
+    "if [ -d /proc/sys/net/ipv6 ]; then sysctl -w net.ipv6.conf.all.disable_ipv6=1 net.ipv6.conf.default.disable_ipv6=1 net.ipv6.conf.lo.disable_ipv6=1 >&2 || exit 1; fi; exec dockerd-entrypoint.sh dockerd"]);
   if (made.code !== 0) throw new Error(`can't start ${DIND}: ${made.err}`);
   for (let i = 0; ; i++) {
     if ((await inside("docker info")).code === 0) break;

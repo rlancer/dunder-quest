@@ -992,6 +992,10 @@ a.short-player:not(.has-cover)::before { content: ""; position: absolute; inset:
 .daily .quiz-choice:disabled { opacity: 0.8; }
 .daily .quiz-choice:is(.quiz-right, .quiz-wrong) { opacity: 1; }
 .daily-patch { flex: 1; min-width: 0; margin: 0; font: 0.86rem/1.55 var(--mono); }
+/* Code on a light answer, not in a dark well */
+.daily-patch .k { color: var(--cherry); }
+.daily-patch .s { color: var(--emerald); }
+.daily-patch .n { color: var(--cobalt); }
 .daily-line { display: block; padding: 0 8px 0 calc(8px + 5ch); text-indent: -5ch; border-left: 3px solid transparent; }
 .daily .quiz-q pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .daily-new { border-left-color: var(--cobalt); background: var(--cobalt-soft); }
@@ -1011,8 +1015,8 @@ a.short-player:not(.has-cover)::before { content: ""; position: absolute; inset:
   font: 0.86rem/1.5 var(--mono); color: var(--carbon-ink);
 }
 .daily-report li { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); gap: 10px; margin: 0; overflow-wrap: anywhere; }
-.daily-pass b { color: var(--emerald); }
-.daily-fail b { color: var(--crimson); }
+.daily-pass b { color: #7bf2b0; }
+.daily-fail b { color: #ffb3c4; }
 .daily-end { border-top: 1px solid var(--rule-strong); margin-top: 24px; padding-top: 22px; }
 .daily-squares { font-size: 2rem; letter-spacing: 6px; margin: 0; }
 .daily .daily-end h3 { font-size: 1.7rem; }

@@ -2,9 +2,9 @@
 // must print exactly what's shown, and so must the ones in its written lesson that it doesn't have room to show.
 import assert from "node:assert/strict";
 import { join } from "node:path";
-import { disasters } from "../../../videos/git/tools/disasters.ts";
+import { asRecorded, disasters } from "../../../videos/git/tools/disasters.ts";
 
-const short = await Bun.file(join(import.meta.dir, "short.json")).json(), real: Record<string, { cmd: string; out: string[] }[]> = disasters();
+const short = await Bun.file(join(import.meta.dir, "short.json")).json(), real: Record<string, { cmd: string; out: string[] }[]> = asRecorded(disasters());
 for (const [name, steps] of Object.entries(short.runs)) assert.deepEqual(steps, real[name], `what Git printed for "${name}" (run content/videos/git/tools/short.ts again)`);
 let shown = 0;
 for (const beat of short.beats) for (const a of beat.do) if (a.kind === "term") {

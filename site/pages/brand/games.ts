@@ -106,12 +106,6 @@ export function buildBrandCurb(prefix: string): string {
   <h2 id="cy-cards-h">The social card and the thumbnail</h2>
   <ul class="cards">${cardList(img, [["curb.png", "Curb Your Oxidation", "The Curb Your Oxidation page and its game"]])}${thumbItem(cy + "trailer.png", CURB_THUMB_ALT)}</ul>
   <p class="fine">The card is painted by <code>site/curb_art.py</code>, the thumbnail by <code>games/curb/tools/make_trailer.py</code>. The trailer itself is on <a href="${prefix}brand/trailers/">the trailers page</a>, and its upload form on <a href="${prefix}brand/youtube/">the YouTube page</a>.</p>
-</section>
-
-<section class="section kit" aria-labelledby="cy-launch-h">
-  <p class="kicker">curb.__launch__</p>
-  <h2 id="cy-launch-h">The launch posts</h2>
-  <p class="lede">Curb's LinkedIn post and the rest of its launch copy lead <a href="${prefix}brand/launch/#launch-curb-h">the launch page</a>.</p>
 </section>`;
   return brandPage("curb", body, prefix, "", "&family=Libre+Franklin:wght@800..900");
 }
@@ -311,12 +305,6 @@ export function buildBrandPrince(prefix: string): string {
   <h2 id="pv-cards-h">The social card and the thumbnail</h2>
   <ul class="cards">${cardList(img, [["prince.png", "Prince of Versions", "The Prince of Versions page and its game"]])}${thumbItem(pv + "trailer.png", PV_THUMB_ALT)}</ul>
   <p class="fine">The card is painted by <code>games/prince/tools/site_art.py</code>, the thumbnail by <code>games/prince/tools/make_trailer.py</code>. The trailer itself is on <a href="${prefix}brand/trailers/">the trailers page</a>, and its upload form on <a href="${prefix}brand/youtube/">the YouTube page</a>.</p>
-</section>
-
-<section class="section kit" aria-labelledby="pv-launch-h">
-  <p class="kicker">prince.__launch__</p>
-  <h2 id="pv-launch-h">The launch posts</h2>
-  <p class="lede">Prince of Versions' posts are on <a href="${prefix}brand/launch/#launch-prince-h">the launch page</a>.</p>
 </section>`;
   return brandPage("prince", body, prefix);
 }
