@@ -70,17 +70,20 @@ export async function facts(): Promise<Record<string, Fact>> {
         did("blood lint", sh([bin, "lint"], dir).lines);
       }
     }
-    // "When the owner's finished, Blood clears it up": 200,000 letters of 26 KB each (5 GB) fit in a few megabytes, and
-    // nobody gives one back.
-    const dir = join(work, "many");
-    mkdirSync(dir);
-    writeFileSync(join(dir, "package.blood"), 'Package {\n    name: "castle"\n    version: "0.1.0"\n    entry: "castle.main"\n}\n');
-    writeFileSync(join(dir, "main.blood"), [...B.before, "    let total = 0u64", "    for i in 0..200000 {", `        let letter = "${LETTER}".repeat(1000)`, "        total += letter.len()", "    }", '    print("${total}")?', ...B.after].join("\n") + "\n");
-    const built = sh([bin, "build", "castle.main", "-o", "many"], dir);
-    assert(built.ok, built.lines.join("\n"));
-    const ran = Bun.spawnSync(["./many"], { cwd: dir }), peak = ran.resourceUsage!.maxRSS / (process.platform === "darwin" ? 2 ** 20 : ran.resourceUsage!.maxRSS > 2 ** 22 ? 2 ** 20 : 2 ** 10);
-    assert.equal(ran.stdout.toString(), "5200000000");
-    assert(peak < 100, `200,000 letters took ${peak} MB at once`);
+    // "When the owner's finished, Blood clears it up": 200,000 letters of 26 KB each (5 GB) are made in 500 MB of memory,
+    // and nobody gives one back. Kept instead, they don't fit, so the limit's real. (A limit, because a child's peak
+    // memory counts its parent's too. macOS has no such limit.)
+    if (process.platform === "linux") for (const keep of [false, true]) {
+      const dir = join(work, keep ? "kept" : "many");
+      mkdirSync(dir);
+      writeFileSync(join(dir, "package.blood"), 'Package {\n    name: "castle"\n    version: "0.1.0"\n    entry: "castle.main"\n}\n');
+      writeFileSync(join(dir, "main.blood"), [...B.before, "    let total = 0u64", ...(keep ? ["    let all = Vec.new<str>()"] : []), "    for i in 0..200000 {", `        let letter = "${LETTER}".repeat(1000)`, "        total += letter.len()", ...(keep ? ["        all.push(move letter)"] : []), "    }", '    print("${total}")?', ...B.after].join("\n") + "\n");
+      const built = sh([bin, "build", "castle.main", "-o", "many"], dir);
+      assert(built.ok, built.lines.join("\n"));
+      const ran = sh(["bash", "-c", "ulimit -v 500000 && ./many"], dir);
+      if (keep) assert(!ran.ok && ran.lines.join().includes("out_of_memory"), `5 GB of letters fitted in 500 MB: ${ran.lines}`);
+      else assert(ran.ok && ran.out === "5200000000", `the letters weren't cleared up: ${ran.lines}`);
+    }
   } finally { rmSync(work, { recursive: true, force: true }); }
   const says = (name: keyof typeof all, cmd: string, text: string) => assert(all[name].runs.find((r) => r.cmd.startsWith(cmd))?.out.some((l) => l.includes(text)), `${name}: ${cmd} doesn't say "${text}": ${JSON.stringify(all[name].runs, null, 1)}`);
   says("early", "gcc -Wall", "warning: pointer 'letter' used after 'free'");
