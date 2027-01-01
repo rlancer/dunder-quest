@@ -1,0 +1,33 @@
+namespace castle
+
+/// The bats' sums.
+@export("bats")
+pub fn bats(guests: u64) -> u64 {
+    guests / 4
+}
+
+/// Always one more.
+@export("spare")
+pub fn spare(guests: u64) -> u64 {
+    guests / 4 + 1
+}
+
+/// Kor's.
+@export("kor")
+pub fn kor(guests: u64) -> u64 {
+    (guests + 3) / 4
+}
+
+/// How many guests are left on the drive.
+@export("left_behind")
+pub fn left_behind(guests: u64, hearses: u64) -> u64 {
+    if hearses > guests / 4 { 0 } else { guests - hearses * 4 }
+}
+
+/// Does one of the hearses have nobody in it?
+@export("empty")
+pub fn empty(guests: u64, hearses: u64) -> bool {
+    hearses > 0 && (hearses - 1) * 4 >= guests
+}
+
+pub fn main() {}

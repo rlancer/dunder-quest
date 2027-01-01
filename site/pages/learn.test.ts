@@ -74,7 +74,7 @@ describe("written lesson progress", () => {
   });
 });
 
-for (const [topic, count] of [["python", 6], ["databases", 5]] as const) {
+for (const [topic, count] of [["python", 6], ["databases", 5], ["blood", 5]] as const) {
   test(`${topic} lessons cue real chapters and list published episodes in order`, () => {
     const course = topicVideos(topic);
     expect(course.map(v => v.episode)).toEqual(Array.from({ length: count }, (_, i) => i + 1));

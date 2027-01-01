@@ -26,7 +26,7 @@
  *     bun site/build.ts --<game> build/site/<game>/play/index.html
  */
 import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { extname, join, resolve } from "node:path";
+import { dirname, extname, join, resolve } from "node:path";
 import { SKY_ART } from "./sky.ts";
 import { TOPICS, type TopicKey } from "../content/topics.ts";
 import { QUESTIONS } from "../content/quiz/quiz.ts";
@@ -46,6 +46,7 @@ import { allShorts, buildShorts, buildShortsTopic, initLiveShorts, shortTopics }
 import { buildLearnIndex, buildLearnTopic, learnTopics, topicAccent } from "./pages/learn.ts";
 import { buildVideos } from "./pages/watch.ts";
 import { buildTopicLesson } from "./pages/lessons.ts";
+import { shiftFiles } from "./pages/shift.ts";
 import { allQuizzes, buildQuiz, buildQuizIndex, buildQuizScore, quizIndexPng, quizPng, quizSlug } from "./pages/quiz.ts";
 import { buildBrand, buildBrandArt, buildBrandIdentity, buildBrandLaunch } from "./pages/brand/kit.ts";
 import { buildPrince, tagPrincePage } from "./pages/prince/page.ts";
@@ -153,6 +154,11 @@ async function main(): Promise<void> {
   // only what loading it and the standard library need, so nothing is fetched from anywhere else.
   mkdirSync(join(statics, "vendor", "pyodide"), { recursive: true });
   for (const file of PYODIDE_FILES) copyFileSync(join(SITE, "node_modules", "pyodide", file), join(statics, "vendor", "pyodide", file));
+  // The Blood lessons' day shift: the cast's faces, and a Blood program compiled to WebAssembly (pages/shift.ts).
+  for (const [name, data] of Object.entries(shiftFiles())) {
+    mkdirSync(dirname(join(statics, name)), { recursive: true });
+    writeFileSync(join(statics, name), data);
+  }
   copyFileSync(join(SITE, "favicon.ico"), join(out, "favicon.ico")); // painted by tools/make_og.py
   for (const [name, src] of Object.entries(IMAGES)) copyFileSync(join(QUEST, src), join(statics, "img", name));
   mkdirSync(join(statics, "img", "cameo"), { recursive: true }); // the home page's characters
