@@ -13,6 +13,10 @@ const SFX: Record<string, [string, number]> = {
   typing: ["Many tiny keyboards typing very fast all at once", 2],
   clink: ["Handful of silver spoons clinking together", 0.8],
   curtain: ["Heavy velvet curtain pulled open fast on wooden rings", 0.9],
+  bonk: ["Cartoon: a big man walks face first into an invisible glass wall, one dull bonk", 0.7],
+  knock: ["Three firm knocks on a wooden cottage door", 1.1],
+  door: ["Cottage door opens with a friendly creak", 1],
+  box: ["Big cardboard box collapses and falls flat", 1.1],
   lid: ["Wooden coffin lid slams shut with a hollow thud", 0.8],
 };
 const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SFX);

@@ -17,9 +17,10 @@ export const CAST: Record<string, { name: string; voice: string; style: string }
   freeman: { name: "Baron Freeman", voice: "google:Algieba", style: "smooth, pompous, languid and very pleased" },
   warren: { name: "Warren Inge", voice: "google:Schedar", style: "flat, nasal, patient and crushingly dull" },
   doug: { name: "Doug Bugg", voice: "google:Achird", style: "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift" },
+  helga: { name: "Helga", voice: "google:Sulafat", style: "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything" },
 };
 /** Sound effects, and how loud each plays (dB). Ours are in sfx/; the others are borrowed. */
-export const SFX: Record<string, number> = { printer: -12, jam: -11, caw: -12, hiss: -10, rooster: -13, snore: -9, typing: -15, clink: -11, curtain: -11, lid: -10, bats: -14, creak: -13, bell: -12, poof: -10, whoosh: -14, pop: -14, thud: -9, ding: -13, boom: -10, sad: -10, slide: -13, fanfare: -12, gasp: -12, stamp: -9, choir: -12, scroll: -12 };
+export const SFX: Record<string, number> = { printer: -12, jam: -11, caw: -12, hiss: -10, rooster: -13, snore: -9, typing: -15, clink: -11, curtain: -11, lid: -10, bats: -14, creak: -13, bell: -12, poof: -10, whoosh: -14, pop: -14, thud: -9, ding: -13, boom: -10, sad: -10, slide: -13, fanfare: -12, gasp: -12, stamp: -9, choir: -12, scroll: -12, bonk: -8, knock: -9, door: -11, box: -9 };
 const SHELVES = ["content/videos/blood/heap/sfx", "content/videos/blood/sfx", "content/videos/git/sfx", "content/videos/python/sfx"];
 const shelf = (name: string) => { const dir = SHELVES.find((d) => existsSync(join(ROOT, d, `${name}.ogg`))); if (!dir) throw new Error(`no sound called ${name}`); return `${dir}/${name}.ogg`; };
 export const POLKA = `${REL}/music/polka.ogg`, CHASE = `${REL}/music/chase.ogg`;
@@ -28,7 +29,7 @@ type Time = number | string;
 export type Any = Record<string, any>;
 /** Someone in the picture: K(x, pose, extras). x is 0 to 1920 across the room. */
 const who = (name: string) => (x: number, pose?: string | null, o: Any = {}) => ({ who: name, x, ...(pose ? { pose } : {}), ...o });
-export const K = who("kor"), M = who("malloca"), F = who("freeman"), W = who("warren"), D = who("doug");
+export const K = who("kor"), M = who("malloca"), F = who("freeman"), W = who("warren"), D = who("doug"), H = who("helga");
 /** Pose changes: to([1.2, "gasp"], ["axe", "point", { x: 900 }]). */
 export const to = (...steps: [Time, string | null, Any?][]) => steps.map(([at, pose, o]) => ({ at, ...(pose ? { pose } : {}), ...o }));
 export const scene = (chars: Any[], o: Any = {}) => ({ at: 0, kind: "scene", back: "parlour", chars, ...o });
@@ -53,7 +54,7 @@ export function say(name: string, text: string, shots?: Any | Any[], o: Any = {}
   beats.push({ who: name, text, ...(as ? { style: `${CAST[name].style}; here, ${as}` } : {}), ...rest, ...(shots ? { do: [shots].flat() } : {}) });
 }
 
-export async function write(slug: string, m: { episode: number; title: string; ytTitle: string; summary: string; level: string; story: string; thumb: Any; thumbAlt: string; tags: string[]; hashtags: string; extra: string }) {
+export async function write(slug: string, m: { episode: number; title: string; ytTitle: string; summary: string; level: string; story: string; thumb: Any; thumbAlt: string; tags: string[]; hashtags: string; extra: string; wall?: string }) {
   const out = join(HERE, "..", slug, "video.json"), old = existsSync(out) ? JSON.parse(readFileSync(out, "utf8")) : {};
   const path = join(HERE, "..", slug, "out/timeline.json"), line = existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : null;
   const chapters = beats.filter((b) => b.chapter).map((b, i) => ({ at: line?.chapters[i]?.at ?? `${i}:00`, title: b.chapter }));
@@ -64,7 +65,7 @@ export async function write(slug: string, m: { episode: number; title: string; y
   const video = {
     series: SERIES, episode: m.episode, title: m.title, summary: m.summary, level: m.level,
     duration: `${Math.floor(secs / 60)} min ${secs % 60} sec`, durationIso: `PT${Math.floor(secs / 60)}M${secs % 60}S`,
-    thumbnail: `videos/${slug}.png`, thumbnailAlt: m.thumbAlt, thumb: m.thumb,
+    thumbnail: `videos/${slug}.png`, thumbnailAlt: m.thumbAlt, thumb: m.thumb, ...(m.wall ? { wall: m.wall } : {}),
     url: "dunderquest.com/learn/blood", fps: 24, tempo: 1.12, lipsync: true, deepTimes: true,
     art: Object.fromEntries(backs.map((k) => [k, `${REL}/art/${k}.jpg`])),
     music: { file: POLKA, gain_db: -11, duck: { ratio: 5 } },

@@ -2,13 +2,13 @@
 // ../../toolchain.json. `code` is what's shown; `run` is what was typed and what came back. A screen may show part of a
 // line that came back, never one that didn't. Run it to see them all:  bun content/videos/blood/heap/tools/facts.ts
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { blood } from "../../verify.ts";
 
 export type Run = { cmd: string; out: string[] };
-export type Fact = { title: string; lang: "c" | "blood"; code: string[]; runs: Run[] };
+export type Fact = { title: string; lang: "c" | "blood"; code: string[]; runs: Run[]; top?: boolean; rest?: string[] };
 
 /** What a letter read back after it's freed looks like: one real run's bytes, as a terminal shows them. They're different every time. */
 export const GARBAGE = "\ufffd\ufffd8e";
@@ -20,6 +20,11 @@ const B = { before: ["namespace castle", "", "fn print(text: str) needs { std.sy
 
 const c = (title: string, code: string[]): Fact => ({ title, lang: "c", code, runs: [] });
 const b = (title: string, code: string[]): Fact => ({ title, lang: "blood", code, runs: [] });
+/** A program of whole functions, with `rest` after it that isn't shown. */
+const whole = (title: string, code: string[], rest: string[] = []): Fact => ({ ...b(title, code), top: true, rest });
+const READ = '    std.sys.Fs.read_text("sorry.txt") ?? ""', INVITED = "fn visit() -> str needs { std.sys.Fs } {";
+// What the Countess does with a network: looks at whose it is.
+const COUNTESS = ["fn countess() needs { std.sys.Net } {", "    let _ = std.sys.Net.local_addrs() catch { _ => return }", "}"];
 const ASK = ["char *letter = malloc(64);", `strcpy(letter, "${LETTER}");`], HAVE = [`let letter = "${LETTER}"`];
 
 export async function facts(): Promise<Record<string, Fact>> {
@@ -31,6 +36,13 @@ export async function facts(): Promise<Record<string, Fact>> {
     clone: b("letter.blood", [...HAVE, "give(letter.clone())", "print(letter)?"]),
     axe: b("letter.blood", ['let axe = "on the wall"', ...HAVE, "send(move letter)"]),
     sent: b("letter.blood", [...HAVE, "send(move letter)", 'letter.push(" Love, Kor.")']),
+    // Episode 2
+    uninvited: whole("visit.blood", ["fn visit() -> str {", READ, "}"]),
+    invited: whole("visit.blood", [INVITED, READ, "}"]),
+    practise: whole("visit.blood", ['test "say sorry" {', "    provide { std.sys.MemFs } {", '        std.sys.write_text("sorry.txt", "Sorry, Helga.")?', '        assert visit() == "Sorry, Helga."', "    }", "}"], ["", INVITED, READ, "}"]),
+    bring: whole("visit.blood", [INVITED, "    countess()", READ, "}"], ["", ...COUNTESS]),
+    listed: whole("visit.blood", ["fn visit() -> str needs { std.sys.Fs, std.sys.Net } {", "    countess()", READ, "}"], ["", ...COUNTESS]),
+    warned: whole("warren.blood", ["fn warn(thing: str) -> str {", '    "Mind the ${thing}."', "}"]),
   };
   const bin = await blood(), work = mkdtempSync(join(tmpdir(), "heap-"));
   const env = { ...process.env, BLOOD_TOOLCHAIN: "local", LC_ALL: "C", GCC_COLORS: "" };
@@ -63,11 +75,16 @@ export async function facts(): Promise<Record<string, Fact>> {
         }
       } else {
         writeFileSync(join(dir, "package.blood"), 'Package {\n    name: "castle"\n    version: "0.1.0"\n    entry: "castle.main"\n}\n');
-        writeFileSync(join(dir, "main.blood"), [...(name === "axe" ? [...B.before.slice(0, -1), "pub fn main() {"] : B.before), ...f.code.map((l) => `    ${l}`), ...B.after].join("\n") + "\n");
+        writeFileSync(join(dir, "main.blood"), f.top ? ["namespace castle", "", ...f.code, ...f.rest!, "", "pub fn main() {}"].join("\n") + "\n" : [...(name === "axe" ? [...B.before.slice(0, -1), "pub fn main() {"] : B.before), ...f.code.map((l) => `    ${l}`), ...B.after].join("\n") + "\n");
         const check = sh([bin, "check"], dir);
         did("blood check", check.lines);
         if (check.ok) did("blood run", sh([bin, "run"], dir).lines);
         did("blood lint", sh([bin, "lint"], dir).lines);
+        if (name === "invited") did("blood show visit --sig", sh([bin, "show", "castle.visit", "--sig"], dir).lines);
+        if (name === "practise") {
+          did("blood test", sh([bin, "test"], dir).lines);
+          assert(!existsSync(join(dir, "sorry.txt")), "a practice letter on the real disk");
+        }
       }
     }
     // "When the owner's finished, Blood clears it up": 200,000 letters of 26 KB each (5 GB) are made in 500 MB of memory,
@@ -94,6 +111,11 @@ export async function facts(): Promise<Record<string, Fact>> {
   says("axe", "blood check", "ok: check");
   assert.equal(all.axe.runs.find((r) => r.cmd === "blood lint")!.out.filter((l) => l.includes("lint[")).length, 1, "one thing");
   says("axe", "blood lint", "local binding `axe` is never read");
+  says("uninvited", "blood check", "this call needs `std.sys.Fs`");
+  says("bring", "blood check", "this call needs `std.sys.Net`");
+  assert.equal(all.bring.runs[0].out.filter((l) => l.includes("rejected")).length, 1, "the Countess's net is the only thing wrong");
+  for (const name of ["invited", "practise", "listed", "warned"] as const) says(name, "blood check", "ok: check");
+  says("practise", "blood test", "passed=1 failed=0");
   return all;
 }
 
