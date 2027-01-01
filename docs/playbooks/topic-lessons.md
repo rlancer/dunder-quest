@@ -166,7 +166,7 @@ Every episode folder must include `verify.ts` (run automatically by `render.ts`)
    bun content/videos/render.ts <slug> --thumb
    ```
    Open `site/static/img/videos/<slug>.png` and verify zero text wrapping, clean contrast, and unobstructed artwork.
-6. **Synthesize voices** (uses `ELEVENLABS_API_KEY`; `proxy-injected` is enough in a cloud session):
+6. **Synthesize voices** (a `google:` voice uses the Gemini key; the rest use `ELEVENLABS_API_KEY`, where `proxy-injected` is enough in a cloud session):
    ```bash
    python3 content/videos/voice.py <slug>
    python3 content/videos/listen.py <slug>   # hears whether each clip says what's written, and only once

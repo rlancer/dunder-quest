@@ -52,3 +52,17 @@ Our own names and lines: none of the show's characters, places or catchphrases, 
 | `cast.json` | What everybody looks like, and the places |
 | `tools/film.ts` | The character sheets, the places, the frames and the shots |
 | `tools/sound.ts` | The tune and the effects. `music/slayer.ogg` is 75 seconds of the raw take from 0.31 s |
+
+## Next: a long-form series
+
+(1 January 2027, Rob's request.) Long-form episodes as a parody of *What We Do in the Shadows*, in place of *Buffy*: a documentary crew follows a flat of vampires around at night. Paper puppets drawn in code, like [Sir Render](../python/README.md) and [The Golden Ruins](../git/README.md), with a few animated moments at most. The Shorts here get remade in the new style afterwards.
+
+The line-up is `art/flat/lineup.webp`, a picture to draw the puppets from. Each is a caricature of one of the show's types, close enough to know at a glance who's being spoofed, with a name and lines of our own ([Parodies](../../../docs/decisions/parodies.md#a-parodys-cast-can-look-the-part)). Left to right:
+
+| Who | The joke |
+| --- | --- |
+| **Kor the Dumped** | An ancient warlord who conquered nine kingdoms and can't work the printer. Core dumped |
+| **Countess Malloca** | Takes whatever she wants. `malloc` |
+| **Baron Freeman** | Her husband, who's supposed to give it back and never has. `free` |
+| **Warren Inge** | Drains people by reading them their warnings |
+| **Doug Bugg** | The human. Debug. The agents do the night shift; somebody has to be awake in daylight to check their work |
