@@ -479,9 +479,17 @@ async function tableRule(d: Daemon): Promise<void> {
   await d.docker(["run", "-d", "--name", "lamp", "-p", "8080:80", "beacon"]);
   await d.docker(["run", "--name", "card", "postcard"]);
   const format = "{{.Image}}\t{{.Status}}\t{{.Ports}}\t{{.Names}}";
-  const real = lines((await d.docker(["ps", "-a", "--format", `table ${format}`])).out);
-  const cells = lines((await d.docker(["ps", "-a", "--format", format.replace(/\t/g, "|")])).out).map((row) => row.split("|"));
-  const mine = table([["IMAGE", "STATUS", "PORTS", "NAMES"], ...cells]);
+  const read = async () => (await d.docker(["ps", "-a", "--format", format.replace(/\t/g, "|")])).out;
+  // The ages ("Up 1 second") move on between one `docker ps` and the next, so the
+  // cells are read on both sides of the table: if they're the same, so are its.
+  let real: string[] = [], before = "", after = "";
+  for (let i = 0; i < 10 && (i === 0 || before !== after); i++) {
+    before = await read();
+    real = lines((await d.docker(["ps", "-a", "--format", `table ${format}`])).out);
+    after = await read();
+  }
+  if (before !== after) problems.push("docker ps -a never said the same thing twice running, so its table couldn't be checked");
+  const mine = table([["IMAGE", "STATUS", "PORTS", "NAMES"], ...lines(after).map((row) => row.split("|"))]);
   if (JSON.stringify(real.map((l) => l.trimEnd())) !== JSON.stringify(mine.map((l) => l.trimEnd()))) problems.push(`Docker's table isn't laid out by the game's rule:\n      real ${JSON.stringify(real)}\n      rule ${JSON.stringify(mine)}`);
   const volumes = lines((await d.docker(["volume", "ls"])).out);
   if (volumes[0] !== table([["DRIVER", "VOLUME NAME"]])[0]) problems.push(`docker volume ls's heading is ${JSON.stringify(volumes[0])}`);

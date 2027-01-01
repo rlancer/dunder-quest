@@ -5,14 +5,14 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { basename, join } from "node:path";
 import { checkTopicVideo } from "../videos.ts";
-import { disasters } from "./tools/disasters.ts";
+import { asRecorded, disasters } from "./tools/disasters.ts";
 import { CAST, SERIES } from "./tools/show.ts";
 
 /** The game this cast comes from may be named as what it spoofs; its characters, makers and film aren't used. */
 const BANNED = /\bjaffar\b|\bjafar\b|\bfarah\b|\bdastan\b|\btamina\b|mechner|ubisoft|\baladdin\b|\biago\b|\bgenie\b|sands of time/i;
 
 export async function verify(dir: string) {
-  const v = await Bun.file(join(dir, "video.json")).json(), root = join(import.meta.dir, "../../.."), real = disasters();
+  const v = await Bun.file(join(dir, "video.json")).json(), root = join(import.meta.dir, "../../.."), real = asRecorded(disasters());
   assert.equal(v.series, SERIES);
   for (const [who, member] of Object.entries<any>(v.cast)) assert.deepEqual(member, CAST[who], who);
   for (const [name, steps] of Object.entries<any>(v.runs)) assert.deepEqual(steps, real[name], `what Git printed for "${name}" (run the script in tools/ again)`);

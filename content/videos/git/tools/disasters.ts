@@ -8,6 +8,16 @@ import { join } from "node:path";
 
 export type Step = { cmd: string; out: string[]; exit: number };
 
+/** What Git prints now, in the words of the Git the videos were recorded with (2.43). Newer ones word one message
+ * differently, as a hint you can turn off, and say the same thing. Only that exact message is turned back: anything else
+ * Git changes still fails the check. */
+const REWORDED = [{
+  now: ["error: the branch 'bridge' is not fully merged", "hint: If you are sure you want to delete it, run 'git branch -D bridge'", 'hint: Disable this message with "git config set advice.forceDeleteBranch false"'],
+  then: ["error: the branch 'bridge' is not fully merged.", "If you are sure you want to delete it, run 'git branch -D bridge'"],
+}];
+export const asRecorded = (all: Record<string, Step[]>): Record<string, Step[]> => Object.fromEntries(Object.entries(all).map(([name, steps]) =>
+  [name, steps.map((s) => ({ ...s, out: REWORDED.find((r) => r.now.join("\n") === s.out.join("\n"))?.then ?? s.out }))]));
+
 export function disasters(): Record<string, Step[]> {
   const top = mkdtempSync(join(tmpdir(), "golden-ruins-"));
   let clock = 1798700000;
