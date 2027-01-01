@@ -30,7 +30,7 @@ const blend = (a, b, k) => {
   return o;
 };
 const beatAt = t => TL.beats.findLast(b => t >= b.start - .02 && t <= b.end + .05);
-const THINGS = { spoons: () => spoons(), spoon: () => spoon(), mug: () => mug(), notes: () => notes(), sheet: () => sheet(), comb: () => comb(), axe: () => at(20, -60, bareaxe(), -62, .95), net: () => net(), brush: () => brush(), broom: () => broom(), phone: () => phone(), greenaxe: () => at(20, -60, bareaxe('Helga', 'green'), -62, .95), clayaxe: () => at(20, -60, bareaxe('Kor', 'clay'), -62, .8) };
+const THINGS = { spoons: () => spoons(), spoon: () => spoon(), mug: () => mug(), notes: () => notes(), sheet: () => sheet(), comb: () => comb(), axe: () => at(20, -60, bareaxe(), -62, .95), net: () => net(), brush: () => brush(), broom: () => broom(), phone: () => phone(), greenaxe: () => at(20, -60, bareaxe('Helga', 'green'), -62, .95), clayaxe: () => at(20, -60, bareaxe('Kor', 'clay'), -62, .8), axea: () => at(12, -40, bareaxe('a'), -62, .6), axeb: () => at(20, -60, bareaxe('b'), -62, 1.02) };
 const thing = name => name && THINGS[name] ? THINGS[name]() : undefined;
 
 // Who's doing what right now. `ch`: { who, x, y, s, flip, pose, from, cues: [{at, pose, x, speed, flip, held, ...}] }.
@@ -86,16 +86,16 @@ const puppet = (ch, i, t) => {
 
 // ---------- props ----------
 // { p: 'letter', args: [...], x, y, s, rot, at, until, front, pop, to: { x, y, rot, s, dur, after, arc } }.
-const PROPS = { printer, table, letter, sheet, axe, spoons, spoon, mug, notes, note, boom, comb, bird, chair, sofa, coffin, puff, beam, bubble, crate, plug, bareaxe, door, house, net, stars, cushion, shards, feast, hearse, deckchair, phone, words: words_, mono: (s, size, o) => mono(0, 0, s, size, o), bat: () => '', raven: () => '', moth: () => '' };
+const PROPS = { printer, table, letter, sheet, axe, spoons, spoon, mug, notes, note, boom, comb, bird, chair, sofa, coffin, puff, beam, bubble, crate, plug, bareaxe, door, gate, sun, house, net, stars, cushion, shards, feast, hearse, deckchair, phone, words: words_, mono: (s, size, o) => mono(0, 0, s, size, o), smoke: () => '', bat: () => '', raven: () => '', moth: () => '' };
 function props(list, age, front, t) {
   return (list ?? []).filter(q => !!q.front === front && age >= (q.at ?? -1) && age < (q.until ?? 1e9)).map(q => {
     const since = age - (q.at ?? -9), clock = Math.round(t * FPS);
     let { x, y, rot = 0, s = 1 } = q, k = q.pop === false || q.at === undefined ? 1 : Math.max(.01, backOut(since / .22));
     if (q.p === 'puff') k = Math.max(.01, backOut(since / .16)) * (1 - clamp((since - .5) / .3));
     for (const to of [q.to].flat().filter(Boolean)) { const gone = age - (q.at ?? 0) - (to.after ?? 0); if (gone < 0) continue; const raw = clamp(gone / to.dur), j = to.ease ? easeOut(raw) : raw; x = lerp(x, to.x ?? x, j); y = lerp(y, to.y ?? y, j) - (to.arc ?? 0) * Math.sin(j * Math.PI); rot = lerp(rot, to.rot ?? rot, j); s = lerp(s, to.s ?? s, j); }
-    const o = q.o ?? {}, live = q.p === 'bat' ? bat({ clock, ...o }) : q.p === 'raven' ? raven({ clock, ...o, letter: o.letter ? sheet() : '' }) : PROPS[q.p](...(q.args ?? []));
+    const o = q.o ?? {}, live = q.p === 'smoke' ? smoke(clock) : q.p === 'bat' ? bat({ clock, ...o }) : q.p === 'raven' ? raven({ clock, ...o, letter: o.letter ? sheet() : '' }) : PROPS[q.p](...(q.args ?? []));
     const wob = q.wobble ? Math.sin(clock * 1.7) * q.wobble : 0, bob = q.p === 'boom' ? Math.sin(clock / 7) * 7 : q.fly ? Math.sin(clock / 3) * 12 : 0;
-    return (q.p === 'beam' ? z => z : PAPER)(at(x, y + bob, live, rot + wob, (q.flip ? -1 : 1) * s * k, s * k));
+    return (q.p === 'beam' || q.p === 'smoke' ? z => z : PAPER)(at(x, y + bob, live, rot + wob, (q.flip ? -1 : 1) * s * k, s * k));
   }).join('');
 }
 const FACE = { kor: -508, malloca: -512, freeman: -466, warren: -488, doug: -388, helga: -438 };

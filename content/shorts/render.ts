@@ -52,6 +52,7 @@ import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 import { bed, duck } from "../videos/bed.ts";
+import { deepTimes, mouths, sayer } from "../videos/timing.ts";
 import { buildSrt } from "./srt.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -85,7 +86,7 @@ function clipOf(beat: any): string {
   const said = String(beat.say ?? beat.text).trim();
   const name = `${beat.who}_${createHash("md5").update(`${beat.who}|${said}`).digest("hex").slice(0, 10)}`;
   const path = join(DIR, "voice", `${name}.ogg`);
-  if (!existsSync(path)) throw new Error(`no clip for "${beat.text}": run python content/shorts/voice.py ${id}`);
+  if (!existsSync(path)) throw new Error(`no clip for "${beat.text}": run python content/shorts/voice.py ${id} (content/videos/voice.py for Google's voices)`);
   return path;
 }
 
@@ -142,9 +143,16 @@ for (const beat of short.beats) {
     if (!m) throw new Error(`bad "at": ${at}`);
     return end + (m[1] ? parseFloat(m[1]) : 0);
   };
-  beats.push({ who: beat.who, start, end, sentences: captions(beat.text, start, clip.talk) });
+  beats.push({ who: beat.who, start, end, sentences: captions(beat.text, start, clip.talk), ...(short.lipsync ? { mouth: mouths(clip.path) } : {}) });
   voices.push({ path: clip.path, at: start });
   for (const a of beat.do ?? []) {
+    if (short.deepTimes) { // the times inside a shot can be words of the line, as in the long videos (videos/timing.ts)
+      const said = sayer({ text: beat.text, ...beats[beats.length - 1] }), { at: from, ...rest } = a;
+      const at = typeof from === "string" && from.startsWith("@") ? said(from.slice(1)) : when(from), shot = deepTimes(rest, at, when, said);
+      actions.push({ ...shot, t: at });
+      for (const [w, name] of shot.sounds ?? []) sfx.push({ name, at: at + w });
+      continue;
+    }
     const at = when(a.at);
     if (a.add) { actions.push({ t: at, kind: "add", rule: a.add, css: a.css }); sfx.push({ name: "card", at }); }
     if (a.drop) { actions.push({ t: at, kind: "drop", rule: a.drop, css: a.css }); sfx.push({ name: "erase", at }); }

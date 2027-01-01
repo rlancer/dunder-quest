@@ -22,7 +22,7 @@ export const CAST: Record<string, { name: string; voice: string; style: string }
 /** Sound effects, and how loud each plays (dB). Ours are in sfx/; the others are borrowed. */
 export const SFX: Record<string, number> = { printer: -12, jam: -11, caw: -12, hiss: -10, rooster: -13, snore: -9, typing: -15, clink: -11, curtain: -11, lid: -10, bats: -14, creak: -13, bell: -12, poof: -10, whoosh: -14, pop: -14, thud: -9, ding: -13, boom: -10, sad: -10, slide: -13, fanfare: -12, gasp: -12, stamp: -9, choir: -12, scroll: -12, bonk: -8, knock: -9, door: -11, box: -9, crash: -7, hearse: -11, reverse: -12, phone: -12, gulls: -15, window: -9, paint: -11, thunder: -9, squeak: -12, parp: -9, clasp: -9 };
 const SHELVES = ["content/videos/blood/heap/sfx", "content/videos/blood/sfx", "content/videos/git/sfx", "content/videos/python/sfx"];
-const shelf = (name: string) => { const dir = SHELVES.find((d) => existsSync(join(ROOT, d, `${name}.ogg`))); if (!dir) throw new Error(`no sound called ${name}`); return `${dir}/${name}.ogg`; };
+export const shelf = (name: string) => { const dir = SHELVES.find((d) => existsSync(join(ROOT, d, `${name}.ogg`))); if (!dir) throw new Error(`no sound called ${name}`); return `${dir}/${name}.ogg`; };
 export const POLKA = `${REL}/music/polka.ogg`, CHASE = `${REL}/music/chase.ogg`;
 
 type Time = number | string;

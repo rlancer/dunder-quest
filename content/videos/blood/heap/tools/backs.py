@@ -1,5 +1,6 @@
 """Paints What We Do in the Heap's rooms into art/, from Google's Gemini API: empty paper-theatre sets, in the look of
-the cast's line-up (../art/flat/lineup.webp), for the puppets to stand in. About 5 cents each.
+the cast's line-up (../art/flat/lineup.webp), for the puppets to stand in. About 5 cents each. The ones called tall-
+are for the Shorts: upright, with the floor higher up, above the words.
 
     python3 content/videos/blood/heap/tools/backs.py parlour [...]    # the ones named
     python3 content/videos/blood/heap/tools/backs.py                  # any that are missing
@@ -9,7 +10,7 @@ import io
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageEnhance
+from PIL import Image
 
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE.parents[3] / "games/dunder-quest/tools"))
@@ -39,19 +40,31 @@ ROOMS = {
     "morning": "The same parlour as in the reference, in full morning sunlight: curtains wide open at the right, golden sunbeams across dark panelling, sage-green peeling wallpaper, fireplace at the far left burnt out, candles out, dust glowing in the air, peaceful and warm. The centre of the back wall is a broad EMPTY stretch of bare panelling.",
 }
 
+TALL = LOOK.replace("Flat frontal view at eye level, wide 16:9. The floor is a level strip across the bottom fifth of the picture, clear of furniture, so puppets can stand on it. ",
+                    "Flat frontal view, a TALL upright 9:16 picture with a very high wall. The floor is a level strip across the bottom quarter of the picture, clear of furniture, so puppets can stand on it. "
+                    "The upper half is plain, dim wall with little detail, because things get hung over it. ")
+ROOMS |= {
+    "tall-crypt": "The cellar where they sleep: a high stone-vaulted crypt, wall candles at the far left and far right edges, a small high barred window near the top right with the first pink light of dawn in it. The MIDDLE of the back wall is completely empty stone with NO coffins, because a coffin is added later.",
+    "tall-hall": "The entrance hall just inside the gloomy house: dark carved wood panelling, peeling sage-green damask wallpaper above it, heavy burgundy velvet curtains drawn shut at the far left and far right edges, a candle sconce on each side. The MIDDLE THIRD of the back wall is completely plain, empty panelling with NO door, because a door is added later.",
+    "tall-nook": "One wall of the parlour used for filmed interviews: dark wood panelling to waist height, peeling sage-green damask wallpaper above, one small oval portrait high up at the right, one lit candelabra at the far left edge, a heavy burgundy curtain at the far right edge. A soft pool of warm light in the middle.",
+    "tall-garden": "Helga's back garden at night: the plain white plaster side of a small friendly cottage with dark beams and a thatched roof edge across the top, a tidy stack of chopped firewood against the wall at the far left, sunflowers and clay pots at the far right edge, a lantern glowing. The middle of the wall is plain and empty. Short grass across the bottom quarter.",
+}
+
 
 def main() -> None:
     reference = io.BytesIO()
     Image.open(HERE.parent / "art/flat/lineup.webp").convert("RGB").resize((1376, 774)).save(reference, "PNG")
     names = sys.argv[1:] or [n for n in ROOMS if not (HERE / f"art/{n}.jpg").exists()]
     for name in names:
-        picture = request_image(f"{LOOK}{ROOMS[name]}", "16:9", False, reference=reference.getvalue()).convert("RGB")
-        # 1980 by 1140: a little more than the screen, so a shake never shows an edge.
+        tall = name.startswith("tall-")
+        picture = request_image(f"{TALL if tall else LOOK}{ROOMS[name]}", "9:16" if tall else "16:9", False, reference=reference.getvalue()).convert("RGB")
+        # A little more than the screen (1920 by 1080, or a Short's 1080 by 1920), so a shake never shows an edge.
+        W, H = (1140, 1980) if tall else (1980, 1140)
         w, h = picture.size
-        k = max(1980 / w, 1140 / h)
+        k = max(W / w, H / h)
         picture = picture.resize((round(w * k), round(h * k)), Image.LANCZOS)
-        x, y = (picture.width - 1980) // 2, (picture.height - 1140) // 2
-        ImageEnhance.Brightness(picture.crop((x, y, x + 1980, y + 1140))).enhance(1.0).save(HERE / f"art/{name}.jpg", quality=86)
+        x, y = (picture.width - W) // 2, (picture.height - H) // 2
+        picture.crop((x, y, x + W, y + H)).save(HERE / f"art/{name}.jpg", quality=86)
         print("painted", name, flush=True)
 
 

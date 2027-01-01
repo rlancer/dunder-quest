@@ -12,6 +12,22 @@ import { CAST, SERIES } from "./tools/show.ts";
 /** The show may be named as what this spoofs. Its characters, places, makers, cast and catchphrases aren't used. */
 const BANNED = /nandor|nadja|laszlo|cravensworth|guillermo|colin robinson|energy vampire|familiar\b|viago|vladislav|deacon|petyr|baron afanas|jackie daytona|staten island|wellington|waititi|clement|novak|berry|demetriou|proksch|guill[eé]n|relentless|werewol(f|ves), not|fucking|\bbat!/i;
 
+/** What a Short of the series is held to, besides its programs (../verify.ts): the cast, the parody's limits and the small print. */
+export function verifyShort(short: any) {
+  const root = join(import.meta.dir, "../../../..");
+  assert.equal(short.series, SERIES);
+  for (const [who, member] of Object.entries<any>(short.cast)) assert.deepEqual(member, CAST[who], who);
+  for (const path of [...Object.values<string>(short.art), ...Object.values<string>(short.sfxFiles), short.music.file]) assert(existsSync(join(root, path)), path);
+  const yt = short.youtube, seen = [short.title, yt.title, yt.description.replace(/A parody of .*\n/, ""), ...yt.tags, ...short.hook.big, short.hook.small, ...short.beats.flatMap((b: any) => [b.text, b.say ?? "", JSON.stringify(b.do)])];
+  for (const text of seen) assert(!BANNED.test(text), `parody limit: "${text}"`);
+  for (const a of short.beats.flatMap((b: any) => b.do ?? [])) {
+    assert(short.art[a.back], `background ${a.back}`);
+    for (const q of a.code?.lit ?? []) { const l = short.programs[a.code.program].lines[q.line]; assert(l !== undefined && l.includes(q.word ?? ""), `${a.code.program} has no "${q.word ?? q.line}"`); }
+  }
+  assert(short.beats.some((b: any) => b.text.includes("pre-alpha")), "somebody has to say it's pre-alpha");
+  assert(yt.description.includes("known gaps") && yt.description.includes("A parody of What We Do in the Shadows"), "the description's small print");
+}
+
 export async function verify(dir: string) {
   const v = await Bun.file(join(dir, "video.json")).json(), root = join(import.meta.dir, "../../../.."), real = await facts();
   assert.equal(v.series, SERIES);
