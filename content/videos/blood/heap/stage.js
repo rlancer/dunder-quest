@@ -92,7 +92,7 @@ function props(list, age, front, t) {
     const since = age - (q.at ?? -9), clock = Math.round(t * FPS);
     let { x, y, rot = 0, s = 1 } = q, k = q.pop === false || q.at === undefined ? 1 : Math.max(.01, backOut(since / .22));
     if (q.p === 'puff') k = Math.max(.01, backOut(since / .16)) * (1 - clamp((since - .5) / .3));
-    for (const to of [q.to].flat().filter(Boolean)) { const raw = clamp((since - (to.after ?? 0)) / to.dur), j = to.ease ? easeOut(raw) : raw; if (since < (to.after ?? 0)) continue; x = lerp(x, to.x ?? x, j); y = lerp(y, to.y ?? y, j) - (to.arc ?? 0) * Math.sin(j * Math.PI); rot = lerp(rot, to.rot ?? rot, j); s = lerp(s, to.s ?? s, j); }
+    for (const to of [q.to].flat().filter(Boolean)) { const gone = age - (q.at ?? 0) - (to.after ?? 0); if (gone < 0) continue; const raw = clamp(gone / to.dur), j = to.ease ? easeOut(raw) : raw; x = lerp(x, to.x ?? x, j); y = lerp(y, to.y ?? y, j) - (to.arc ?? 0) * Math.sin(j * Math.PI); rot = lerp(rot, to.rot ?? rot, j); s = lerp(s, to.s ?? s, j); }
     const o = q.o ?? {}, live = q.p === 'bat' ? bat({ clock, ...o }) : q.p === 'raven' ? raven({ clock, ...o, letter: o.letter ? sheet() : '' }) : PROPS[q.p](...(q.args ?? []));
     const wob = q.wobble ? Math.sin(clock * 1.7) * q.wobble : 0, bob = q.p === 'boom' ? Math.sin(clock / 7) * 7 : q.fly ? Math.sin(clock / 3) * 12 : 0;
     return (q.p === 'beam' ? z => z : PAPER)(at(x, y + bob, live, rot + wob, (q.flip ? -1 : 1) * s * k, s * k));

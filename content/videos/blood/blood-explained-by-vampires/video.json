@@ -197,7 +197,7 @@
   }
  ],
  "youtube": {
-  "title": "The Blood Programming Language, Explained by Vampires",
+  "title": "The Blood Programming Language, Explained by Vampires | What We Do in the Heap, Ep 1",
   "description": "What the Blood programming language is, and its first big idea, ownership: an ancient warlord tries to print one letter in C, and then in Blood.\n\nA documentary crew moves in with four vampires and the human who fixes their code. Kor only wants to send one letter before sunrise. The Countess takes memory, the Baron is going to give it back, and nobody listens to Warren. Use after free, double free, moving, cloning, and why it's worth learning a language your coding agent can already write.\n\nA parody of What We Do in the Shadows, with our own cast. Not affiliated with or endorsed by its makers, or by Blood's.\n\nEvery program here was compiled, in Blood 0.0.28 and GCC. Blood is early pre-alpha: it will change a lot, and its ownership checker has known gaps, so it can still miss a mistake. Blood: https://github.com/anomalyco/blood\n\nChapters\n0:00 The printer\n0:47 Use after free\n2:14 It's called Blood\n3:00 One owner\n3:57 The small print\n4:52 Daylight\n\nMore Blood, free: one-minute videos at https://dunderquest.com/learn/blood/\n\nLike and subscribe for more Dunder Quest coding lessons! #programming #blood #coding",
   "tags": [
    "blood programming language",
@@ -1588,23 +1588,31 @@
      "props": [
       {
        "p": "boom",
-       "x": 1290,
-       "y": 150,
+       "x": 1230,
+       "y": 60,
        "args": [],
        "front": true,
        "s": 0.9,
-       "to": [
-        {
-         "y": 420,
-         "dur": 2.2
-        },
-        {
-         "y": 1300,
-         "rot": -24,
-         "dur": 0.4,
-         "after": 2.9
-        }
-       ]
+       "to": {
+        "y": 470,
+        "dur": 4
+       },
+       "until": "end+0.15"
+      },
+      {
+       "p": "boom",
+       "x": 1230,
+       "y": 470,
+       "args": [],
+       "front": true,
+       "s": 0.9,
+       "at": "end+0.15",
+       "pop": false,
+       "to": {
+        "y": 1400,
+        "rot": -30,
+        "dur": 0.45
+       }
       }
      ],
      "cams": [
@@ -1620,7 +1628,7 @@
        "snore"
       ],
       [
-       "end+0.3",
+       "end+0.55",
        "thud"
       ]
      ],
