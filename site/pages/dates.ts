@@ -5,8 +5,8 @@
 // somebody from that course, never from another topic's: hosting is the Meter
 // (Hosting Nightmares), mcp is ORBIT-9 (The Switchboard), ai is Max Tokens
 // (Token's Eleven), auth is Noah Entry, the guard (Deny), databases is Null, the Lieutenant's dog (Just One More JOIN), javascript is
-// Jazz (Peep Scope), blood is Vlad (Buffer the Vampire Slayer), cut from his sheet in
-// content/videos/blood/art/cast/. Every joke is true of the
+// Jazz (Peep Scope), blood is Kor the Dumped (What We Do in the Heap), drawn by the
+// series' own content/videos/blood/heap/puppets.js. Every joke is true of the
 // real thing (docs/decisions/site-design.md), so check a new one before adding it.
 // A new topic without a profile fails the build.
 

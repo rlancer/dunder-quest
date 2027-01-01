@@ -24,4 +24,4 @@ Everything about the [Blood programming language](https://github.com/anomalyco/b
 
 The pilot, on 31 December 2026, was three Shorts as a parody of *Buffy the Vampire Slayer*, animated by a video model for $5 to $11 each. Nobody had watched them when Rob asked for them to be made again in the long videos' style and delisted (1 January 2027). The old videos (`UKZk8PZJkPY`, `tPwoRiFGwpw`, `NmUVr5mg9bk`) are **unlisted, and have to stay that way**: the drip publisher makes private Shorts public. Their scripts, clips and voices are in the history before the pull request that replaced them.
 
-Left from it here: `stage.js`, `stage.css`, `shots.ts`, `cast.json`, `tools/`, `music/` and most of `art/`, which nothing uses any more, and `art/cast/vlad.webp` and `art/graveyard.jpg`, which the site still does (`site/pages/dates.ts`, `site/pages/screens.ts`).
+Left from it here: `stage.js`, `stage.css`, `shots.ts`, `cast.json`, `tools/`, `music/` and all of `art/` except `art/flat/lineup.webp`, which nothing uses any more. (On the site, Kor has Blood's seat at the speed dating and the parlour is its painting, where Vlad and the graveyard were.)
