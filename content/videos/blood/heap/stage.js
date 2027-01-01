@@ -17,11 +17,11 @@ const POSES = {
   shrug: { la: [-32, -92], ra: [32, 92], brow: 11, head: 7 }, gasp: { la: [-118, -96], ra: [118, 96], eye: 'wide', brow: 15, tilt: -10 }, horror: { la: [-136, -60], ra: [136, 60], eye: 'wide', brow: 17, tilt: -14, lean: -6 }, sad: { la: [-8, 6], ra: [8, -6], head: 13, eye: 'half', tilt: -14, lookY: .7, smile: -.8 },
   cry: { la: [-10, 8], ra: [100, 116], head: 11, eye: 'tear', tilt: -16, brow: 5, smile: -1 }, proud: { la: [-46, 90], ra: [46, -90], head: -7, brow: 7, smile: .8 }, scheme: { la: [-22, 112], ra: [22, -112], cross: true, head: 7, eye: 'half', lookY: .2, tilt: 7, smile: .7 }, stare: { la: [-14, 16], ra: [14, -16], look: 0, lookY: 0 },
   deadpan: { la: [-14, 16], ra: [14, -16], look: 0, lookY: 0, eye: 'half' }, hold: { la: [-14, 16], ra: [30, 92] }, read: { la: [-14, 30], ra: [26, 100], head: 9, lookY: .8 }, offer: { la: [-14, 16], ra: [78, 20], lean: 4 }, clutch: { la: [-20, 116], ra: [26, 104], head: 6 }, angry: { la: [-44, 80], ra: [84, 50], tilt: 16, lean: 4, brow: -2 },
-  shield: { la: [-138, -122], ra: [112, 150], eye: 'shut', lean: -11, head: -6, smile: -1, frontL: true }, comb: { la: [-46, 90], ra: [142, 104], head: -8, brow: 8, smile: .9, eye: 'half' }, tinker: { la: [-26, 70], ra: [40, 50], head: 12, lookY: .8, lean: 5 }, lean: { la: [-16, 30], ra: [16, -30], lean: 17, head: 5, eye: 'wide', brow: 12, smile: .8 }, bow: { la: [-50, 30], ra: [60, 60], lean: 16, head: 12 }, type: { la: [34, 62], ra: [48, 44], head: 7, lookY: .6 }, sip: { la: [-14, 16], ra: [30, 126], head: -3, eye: 'half', look: 0 },
+  shield: { la: [-138, -122], ra: [112, 150], eye: 'shut', lean: -11, head: -6, smile: -1, frontL: true }, comb: { la: [-46, 90], ra: [142, 104], head: -8, brow: 8, smile: .9, eye: 'half' }, tinker: { la: [-26, 70], ra: [40, 50], head: 12, lookY: .8, lean: 5 }, lean: { la: [-16, 30], ra: [16, -30], lean: 17, head: 5, eye: 'wide', brow: 12, smile: .8 }, bow: { la: [-50, 30], ra: [60, 60], lean: 16, head: 12 }, type: { la: [34, 62], ra: [48, 44], head: 7, lookY: .6 }, press: { la: [-118, -58], ra: [118, 58], eye: 'wide', brow: 14, lean: 7, smile: -1, tilt: -10 }, sip: { la: [-14, 16], ra: [30, 126], head: -3, eye: 'half', look: 0 },
 };
 // What someone does with their hands while they talk, a gesture a sentence, unless the shot says otherwise.
-const TALK = { kor: ['talk', 'both', 'declare'], malloca: ['hips', 'declare', 'talk'], freeman: ['talk', 'hips', 'both'], warren: ['idle', 'read', 'idle'], doug: ['talk', 'both', 'count'] };
-const SIZE = { kor: 1.1, malloca: 1.02, freeman: 1.1, warren: 1.1, doug: 1.12 };
+const TALK = { kor: ['talk', 'both', 'declare'], malloca: ['hips', 'declare', 'talk'], freeman: ['talk', 'hips', 'both'], warren: ['idle', 'read', 'idle'], doug: ['talk', 'both', 'count'], helga: ['hips', 'talk', 'both'] };
+const SIZE = { kor: 1.1, malloca: 1.02, freeman: 1.1, warren: 1.1, doug: 1.12, helga: 1.1 };
 const NUM = { head: 0, lean: 0, brow: 0, tilt: 0, lookY: 0 };
 const blend = (a, b, k) => {
   const o = { ...b };
@@ -30,7 +30,7 @@ const blend = (a, b, k) => {
   return o;
 };
 const beatAt = t => TL.beats.findLast(b => t >= b.start - .02 && t <= b.end + .05);
-const THINGS = { spoons: () => spoons(), spoon: () => spoon(), mug: () => mug(), notes: () => notes(), sheet: () => sheet(), comb: () => comb(), axe: () => at(0, 0, axe(), -70, .8) };
+const THINGS = { spoons: () => spoons(), spoon: () => spoon(), mug: () => mug(), notes: () => notes(), sheet: () => sheet(), comb: () => comb(), axe: () => at(20, -60, bareaxe(), -62, .95), net: () => net() };
 const thing = name => name && THINGS[name] ? THINGS[name]() : undefined;
 
 // Who's doing what right now. `ch`: { who, x, y, s, flip, pose, from, cues: [{at, pose, x, speed, flip, held, ...}] }.
@@ -86,7 +86,7 @@ const puppet = (ch, i, t) => {
 
 // ---------- props ----------
 // { p: 'letter', args: [...], x, y, s, rot, at, until, front, pop, to: { x, y, rot, s, dur, after, arc } }.
-const PROPS = { printer, table, letter, sheet, axe, spoons, spoon, mug, notes, note, boom, comb, bird, chair, sofa, coffin, puff, beam, bubble, crate, plug, words: words_, mono: (s, size, o) => mono(0, 0, s, size, o), bat: () => '', raven: () => '', moth: () => '' };
+const PROPS = { printer, table, letter, sheet, axe, spoons, spoon, mug, notes, note, boom, comb, bird, chair, sofa, coffin, puff, beam, bubble, crate, plug, bareaxe, door, house, net, stars, words: words_, mono: (s, size, o) => mono(0, 0, s, size, o), bat: () => '', raven: () => '', moth: () => '' };
 function props(list, age, front, t) {
   return (list ?? []).filter(q => !!q.front === front && age >= (q.at ?? -1) && age < (q.until ?? 1e9)).map(q => {
     const since = age - (q.at ?? -9), clock = Math.round(t * FPS);
@@ -98,7 +98,7 @@ function props(list, age, front, t) {
     return (q.p === 'beam' ? z => z : PAPER)(at(x, y + bob, live, rot + wob, (q.flip ? -1 : 1) * s * k, s * k));
   }).join('');
 }
-const FACE = { kor: -508, malloca: -512, freeman: -466, warren: -488, doug: -388 };
+const FACE = { kor: -508, malloca: -512, freeman: -466, warren: -488, doug: -388, helga: -438 };
 function camera(a, i, t) {
   const age = t - a.t, span = (TL.actions[i + 1]?.t ?? TL.T) - a.t, wide = { x: 960, y: 540, z: 1 };
   const spot = q => {
@@ -116,10 +116,11 @@ function camera(a, i, t) {
   return { x, y, z };
 }
 const image = key => `<image href="${TL.art[key]}" x="-30" y="-30" width="1980" height="1140" preserveAspectRatio="none"/>`;
-const AXE = at(1083, 236, axe(), 0, .8); // over the parlour's bare panel, in every shot of it
+// Over the parlour's bare panel, in every shot of it. An episode's "wall": "hooks" is after he's found it.
+const wall = () => PAPER(at(1083, 236, TL.video.wall === 'hooks' ? hooks() + pegs() : axe(), 0, .8));
 function scene(a, i, t) {
   const age = t - a.t, k = camera(a, i, t), back = a.back ?? 'parlour', dim = a.dim ? `<rect x="-30" y="-30" width="1980" height="1140" fill="#0a0610" opacity="${a.dim}"/>` : '';
-  return `<g transform="translate(960 540) scale(${n(k.z)}) translate(${n(-k.x)} ${n(-k.y)})">` + image(back) + (back === 'parlour' || back === 'morning' ? PAPER(AXE) : '') + dim + props(a.props, age, false, t) + (a.chars ?? []).map(ch => puppet(ch, i, t)).join('') + props(a.props, age, true, t) + '</g>';
+  return `<g transform="translate(960 540) scale(${n(k.z)}) translate(${n(-k.x)} ${n(-k.y)})">` + image(back) + (back === 'parlour' || back === 'morning' ? wall() : '') + dim + props(a.props, age, false, t) + (a.chars ?? []).map(ch => puppet(ch, i, t)).join('') + props(a.props, age, true, t) + '</g>';
 }
 
 // ---------- code, and what the compiler said about it, in a gilt frame ----------
@@ -182,7 +183,7 @@ function night(t) {
 }
 
 // Somebody talking who isn't in the picture: their portrait, on the wall.
-const TINT = { kor: '#4a3a2c', malloca: '#3d2f4a', freeman: '#4d2230', warren: '#4a4e44', doug: '#2f4d55' };
+const TINT = { kor: '#4a3a2c', malloca: '#3d2f4a', freeman: '#4d2230', warren: '#4a4e44', doug: '#2f4d55', helga: '#7a5a3a' };
 function portrait(who, x, y, r, t, i) {
   const b = beatAt(t), k = backOut((t - b.start) / .2), a = acting({ who, x: 0, y: 0 }, i, t), z = r / 118;
   return at(x, y, PAPER(e(0, 0, r + 20, r * 1.18 + 20, GOLD, 6) + e(0, 0, r + 8, r * 1.18 + 8, PALEGOLD, 2)) + e(0, 0, r, r * 1.18, TINT[who], 5) + `<clipPath id="po${who}"><ellipse cx="0" cy="0" rx="${r - 2}" ry="${r * 1.18 - 2}"/></clipPath><g clip-path="url(#po${who})">` + at(0, -FACE[who] * z + 8, PUPPETS[who](a.q), 0, z) + '</g>', -2, Math.max(.01, k));
@@ -197,7 +198,7 @@ function draw(t) {
   const { actions } = TL;
   let i = actions.findLastIndex(q => q.t <= t + 1e-6); if (i < 0) i = 0;
   const a = actions[i], age = t - a.t, beat = beatAt(t), inside = (a.chars ?? []).filter(q => !(q.until !== undefined && age >= q.until) && !(q.at !== undefined && age < q.at)).map(q => q.who);
-  let body = a.kind === 'panel' ? scene({ ...a, dim: .5, cams: [], chars: [], props: [] }, i, t) + panel(a, i, t) + scene({ ...a, cams: [], hand: 0 }, i, t).replace(/<image [^>]*>/, '').replace(PAPER(AXE), '') : scene(a, i, t);
+  let body = a.kind === 'panel' ? scene({ ...a, dim: .5, cams: [], chars: [], props: [] }, i, t) + panel(a, i, t) + scene({ ...a, cams: [], hand: 0 }, i, t).replace(/<image [^>]*>/, '').replace(wall(), '') : scene(a, i, t);
   if (beat && !inside.includes(beat.who) && !a.mute) body += portrait(beat.who, a.kind === 'panel' ? 300 : a.spot === 'right' ? 1690 : 230, a.kind === 'panel' ? 300 : 230, a.kind === 'panel' ? 150 : 118, t, i);
   for (const q of [a.tag].flat().filter(Boolean)) body += tag(q, age);
   if (a.link) body += PAPER(at(960, 210, p('M-620 -120 L616 -128 L622 120 L-616 128 Z', PAGE, 6) + mono(0, -12, 'dunderquest.com/learn/blood', 64, { fill: '#8f1430' }) + words(0, 76, a.link, 64, { fill: INK }), -1, Math.max(.01, backOut((age - .2) / .3))));

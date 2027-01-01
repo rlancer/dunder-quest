@@ -2,7 +2,12 @@
 
 Long-form videos on the [Blood programming language](https://github.com/anomalyco/blood), as a parody of *What We Do in the Shadows*: a documentary crew films a house of vampires, and the human who fixes their code. Paper puppets drawn in code, like [Sir Render](../../python/README.md) and [The Golden Ruins](../../git/README.md), in rooms painted to match.
 
-**Status** (1 January 2027): episode 1, `blood-explained-by-vampires` (5:12), is live on YouTube: [UTogWrYVlUM](https://www.youtube.com/watch?v=UTogWrYVlUM). Rob watches it before the others are made, and no others are planned yet. Rob picked the series name the same day; since it doesn't say Blood, each video's title does.
+**Status** (1 January 2027): Rob picked the series name; since it doesn't say Blood, each video's title does.
+
+| | Folder | Length | YouTube |
+| --- | --- | --- | --- |
+| 1 | `blood-explained-by-vampires` | 5:12 | [UTogWrYVlUM](https://www.youtube.com/watch?v=UTogWrYVlUM) |
+| 2 | `blood-needs-an-invitation` | 3:37 | Made, not uploaded: Rob sees each one first |
 
 ## The cast
 
@@ -15,6 +20,7 @@ Drawn from `../art/flat/lineup.webp`. Each is a caricature of one of the show's 
 | **Baron Freeman** | `free`. Is GOING to give it back | `Algieba` |
 | **Warren Inge** | Warning. So dull that the sound man falls asleep, and always right | `Schedar` |
 | **Doug Bugg** | Debug. The human | `Achird` |
+| **Helga** | Left Kor four hundred years ago and is doing very well. Makes pots | `Sulafat` |
 | **The bats** | The coding agents. Headsets, tiny laptops, hang from the ceiling typing all night. Don't speak | |
 
 How each one talks is beside the voice in `tools/show.ts`.
@@ -27,12 +33,17 @@ How each one talks is beside the voice in `tools/show.ts`.
 
 Kor wants to post one letter before sunrise, asking Helga for his axe back. In C, the Baron helpfully frees it before it's printed, then fixes that by freeing it again. In Blood, neither will compile. Warren had a warning each time and nobody let him read it, including the one about the axe, which has been on the parlour wall behind them all along. Use after free, `-Wall`, double free, one owner, `move`, `clone`, `blood lint`.
 
+## Episode 2: Nobody gets in without an invitation
+
+Kor goes to say sorry to Helga, and a vampire can't come in uninvited. `needs` is the invitation: a function that opens a file has to say so, so you can see what a bat's code touches before reading it. `provide` is the cardboard house he practises on, with the Baron in a mop as Helga. The Countess turns up with a net, and what she needs has to be on Kor's list too. Warren needs nothing, so he's a pure function, and can't be kept out. The axe has Helga's name on it: Warren had a note. Kor was only ever borrowing it, which is the way in to episode 3.
+
+`"wall": "hooks"` in an episode takes the axe down from the parlour wall.
+
 ## What could come next (suggestions; nothing's agreed)
 
 Each was tried in 0.0.28, or was already in a Short:
 
-- **Borrowing**: views and `mut`. The Countess borrows; `live_view` is the error for burying something that's still lent out.
-- **Invitations**: `needs` and `provide`. A vampire can't come in unless the signature says so, and can practise on a cardboard house (`MemFs`).
+- **Borrowing** (episode 2 ends by promising it): views and `mut`. Kor owes Helga four hundred years of axe; `live_view` is the error for burying something that's still lent out.
 - **Giving it back**: `linear` values, which Blood refuses to let you forget (`linear_not_consumed`). The Baron's worst day.
 - **Daylight**: tests, and checking what the bats wrote.
 
@@ -50,7 +61,7 @@ The people and things are SVG, worked out from the time alone and stepped at 12 
 
 | File | What it holds |
 | --- | --- |
-| `tools/episode1.ts` | **The script.** Each line, who says it, how, and the shot it's over. It writes `video.json`, so edit this, not that |
+| `tools/episode1.ts`, `episode2.ts` | **The scripts.** Each line, who says it, how, and the shot it's over. They write `video.json`, so edit these, not that |
 | `tools/show.ts` | The cast's voices, how loud each effect is, and the words a script is written in (`say`, `scene`, `alone`, `panel`) |
 | `tools/facts.ts` | Every program, built and run for real. Run it to see what they print |
 | `puppets.js`, `props.js` | The cast and their things |
@@ -60,7 +71,7 @@ The people and things are SVG, worked out from the time alone and stepped at 12 
 | `sfx/`, `tools/sound.ts` | Our sound effects (ElevenLabs); the rest are borrowed from other series |
 | `verify.ts` | The truth check, run before every render. CI runs `facts.ts` through `../verify.ts` |
 
-To change a line, from the root:
+To change a line, from the root (episode 1, say):
 
 ```bash
 bun content/videos/blood/heap/tools/episode1.ts
@@ -74,5 +85,7 @@ bun content/videos/render.ts blood-explained-by-vampires
 The fourth measures the chapters and the fifth writes them down. `as` on a line says how to say that one; after changing only that, delete its clip, since clips are named for the words.
 
 **What episode 1 cost to generate:** about 77 cents of Gemini credit. The voices were 17 cents (3,200 characters, retakes included; counted from the API's replies). The eight rooms (about 40 cents) and two tunes (about 20 cents) are at list price, and every later episode can use them. The ten sound effects came off the ElevenLabs plan, and `listen.py`'s checks aren't counted.
+
+**Episode 2:** about 21 cents. 11 cents of voices (2,200 characters) and two new rooms (about 10 cents); four more sound effects off the ElevenLabs plan.
 
 The fonts are Grenze Gotisch and JetBrains Mono, under the Open Font License (`fonts/`).

@@ -1,0 +1,3255 @@
+{
+ "series": "What We Do in the Heap",
+ "episode": 2,
+ "title": "Nobody gets in without an invitation",
+ "summary": "How a function in the Blood programming language has to say what it touches, with needs, and how a test hands it a pretend one, with provide.",
+ "level": "beginner",
+ "duration": "3 min 39 sec",
+ "durationIso": "PT3M39S",
+ "thumbnail": "videos/blood-needs-an-invitation.png",
+ "thumbnailAlt": "Paper puppets: Kor, a vampire warlord, squashed against an invisible wall at a cottage's open door, and Helga, in the doorway with her hands on her hips.",
+ "thumb": {
+  "back": "cottage",
+  "dim": 0.12,
+  "lines": [
+   [
+    "You need",
+    80,
+    220,
+    190
+   ],
+   [
+    "an invitation",
+    80,
+    400,
+    210,
+    "#f4d58a"
+   ]
+  ],
+  "chars": [
+   {
+    "who": "helga",
+    "x": 1560,
+    "pose": "hips",
+    "s": 1.15,
+    "y": 1000,
+    "face": {
+     "look": -0.7
+    }
+   },
+   {
+    "who": "kor",
+    "x": 960,
+    "pose": "press",
+    "s": 1.3,
+    "y": 1330,
+    "flip": false
+   }
+  ],
+  "props": [
+   {
+    "p": "door",
+    "x": 1560,
+    "y": 1010,
+    "args": [
+     true
+    ],
+    "s": 1.25
+   },
+   {
+    "p": "stars",
+    "x": 1230,
+    "y": 560,
+    "args": [],
+    "front": true,
+    "s": 1.5
+   }
+  ]
+ },
+ "wall": "hooks",
+ "url": "dunderquest.com/learn/blood",
+ "fps": 24,
+ "tempo": 1.12,
+ "lipsync": true,
+ "deepTimes": true,
+ "art": {
+  "attic": "content/videos/blood/heap/art/attic.jpg",
+  "cosy": "content/videos/blood/heap/art/cosy.jpg",
+  "cottage": "content/videos/blood/heap/art/cottage.jpg",
+  "crypt": "content/videos/blood/heap/art/crypt.jpg",
+  "grain": "content/videos/blood/heap/art/grain.jpg",
+  "morning": "content/videos/blood/heap/art/morning.jpg",
+  "nook": "content/videos/blood/heap/art/nook.jpg",
+  "parlour": "content/videos/blood/heap/art/parlour.jpg",
+  "study": "content/videos/blood/heap/art/study.jpg"
+ },
+ "music": {
+  "file": "content/videos/blood/heap/music/polka.ogg",
+  "gain_db": -11,
+  "duck": {
+   "ratio": 5
+  }
+ },
+ "sfxFiles": {
+  "bats": "content/videos/blood/sfx/bats.ogg",
+  "bonk": "content/videos/blood/heap/sfx/bonk.ogg",
+  "boom": "content/videos/python/sfx/boom.ogg",
+  "box": "content/videos/blood/heap/sfx/box.ogg",
+  "choir": "content/videos/python/sfx/choir.ogg",
+  "clink": "content/videos/blood/heap/sfx/clink.ogg",
+  "creak": "content/videos/blood/sfx/creak.ogg",
+  "ding": "content/videos/python/sfx/ding.ogg",
+  "door": "content/videos/blood/heap/sfx/door.ogg",
+  "fanfare": "content/videos/python/sfx/fanfare.ogg",
+  "knock": "content/videos/blood/heap/sfx/knock.ogg",
+  "poof": "content/videos/blood/sfx/poof.ogg",
+  "pop": "content/videos/python/sfx/pop.ogg",
+  "rooster": "content/videos/blood/heap/sfx/rooster.ogg",
+  "sad": "content/videos/python/sfx/sad.ogg",
+  "slide": "content/videos/python/sfx/slide.ogg",
+  "stamp": "content/videos/git/sfx/stamp.ogg",
+  "thud": "content/videos/python/sfx/thud.ogg",
+  "typing": "content/videos/blood/heap/sfx/typing.ogg"
+ },
+ "sfxGain": {
+  "bats": -14,
+  "bonk": -8,
+  "boom": -10,
+  "box": -9,
+  "choir": -12,
+  "clink": -11,
+  "creak": -13,
+  "ding": -13,
+  "door": -11,
+  "fanfare": -12,
+  "knock": -9,
+  "poof": -10,
+  "pop": -14,
+  "rooster": -13,
+  "sad": -10,
+  "slide": -13,
+  "stamp": -9,
+  "thud": -9,
+  "typing": -15
+ },
+ "cast": {
+  "kor": {
+   "name": "Kor the Dumped",
+   "voice": "google:Algenib",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful"
+  },
+  "malloca": {
+   "name": "Countess Malloca",
+   "voice": "google:Gacrux",
+   "style": "grand, imperious and delighted with herself"
+  },
+  "freeman": {
+   "name": "Baron Freeman",
+   "voice": "google:Algieba",
+   "style": "smooth, pompous, languid and very pleased"
+  },
+  "warren": {
+   "name": "Warren Inge",
+   "voice": "google:Schedar",
+   "style": "flat, nasal, patient and crushingly dull"
+  },
+  "doug": {
+   "name": "Doug Bugg",
+   "voice": "google:Achird",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift"
+  },
+  "helga": {
+   "name": "Helga",
+   "voice": "google:Sulafat",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything"
+  }
+ },
+ "chapters": [
+  {
+   "at": "0:00",
+   "title": "At the door"
+  },
+  {
+   "at": "0:30",
+   "title": "needs"
+  },
+  {
+   "at": "1:17",
+   "title": "provide"
+  },
+  {
+   "at": "1:51",
+   "title": "Who else is coming?"
+  },
+  {
+   "at": "2:36",
+   "title": "The axe"
+  },
+  {
+   "at": "3:16",
+   "title": "Daylight"
+  }
+ ],
+ "youtube": {
+  "title": "What Does This Code Touch? Blood's needs & provide, by Vampires | What We Do in the Heap, Ep 2",
+  "description": "How a function in the Blood programming language has to say what it touches, with needs, and how a test hands it a pretend one, with provide.\n\nKor wants to say sorry to Helga, and a vampire can't come in without an invitation. In Blood, neither can a function: if it opens your files, its signature has to say so, and so does anything that calls it. So you can see what your coding agent's code touches before you read a line of it. Then he practises on a cardboard house, and the Countess turns up with a net.\n\nA parody of What We Do in the Shadows, with our own cast. Not affiliated with or endorsed by its makers, or by Blood's.\n\nEvery program here was compiled and tested in Blood 0.0.28. Blood is early pre-alpha: it will change a lot, and its checker has known gaps, so it can still miss a mistake. Blood: https://github.com/anomalyco/blood\n\nChapters\n0:00 At the door\n0:30 needs\n1:17 provide\n1:51 Who else is coming?\n2:36 The axe\n3:16 Daylight\n\nMore Blood, free: one-minute videos at https://dunderquest.com/learn/blood/\n\nLike and subscribe for more Dunder Quest coding lessons! #programming #blood #coding",
+  "tags": [
+   "blood programming language",
+   "blood lang",
+   "effects",
+   "needs and provide",
+   "dependency injection",
+   "testing with fakes",
+   "pure functions",
+   "coding agents",
+   "code review",
+   "new programming language",
+   "learn programming",
+   "what we do in the shadows parody"
+  ],
+  "playlists": [
+   "What We Do in the Heap",
+   "Lessons"
+  ],
+  "video": ""
+ },
+ "facts": {
+  "uninvited": {
+   "title": "visit.blood",
+   "lang": "blood",
+   "code": [
+    "fn visit() -> str {",
+    "    std.sys.Fs.read_text(\"sorry.txt\") ?? \"\"",
+    "}"
+   ],
+   "runs": [
+    {
+     "cmd": "blood check",
+     "out": [
+      "[check] rejected service_wiring: this call needs `std.sys.Fs`, which the enclosing definition does not hold — write `needs { std.sys.Fs }` on it, or provide it at the root (castle.visit) at main.blood:4:5 (expr 1)",
+      " --> main.blood:4:5",
+      "  |",
+      "4 |     std.sys.Fs.read_text(\"sorry.txt\") ?? \"\"",
+      "  hint: add `needs { std.sys.Fs }` after the return type (`fn f(...) -> R needs { std.sys.Fs }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly",
+      "error: 1 definition(s) refused"
+     ]
+    },
+    {
+     "cmd": "blood lint",
+     "out": [
+      "[check] rejected service_wiring: this call needs `std.sys.Fs`, which the enclosing definition does not hold — write `needs { std.sys.Fs }` on it, or provide it at the root (castle.visit) at main.blood:4:5 (expr 1)",
+      " --> main.blood:4:5",
+      "  |",
+      "4 |     std.sys.Fs.read_text(\"sorry.txt\") ?? \"\"",
+      "  hint: add `needs { std.sys.Fs }` after the return type (`fn f(...) -> R needs { std.sys.Fs }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly",
+      "error: 1 definition(s) refused"
+     ]
+    }
+   ],
+   "top": true,
+   "rest": []
+  },
+  "invited": {
+   "title": "visit.blood",
+   "lang": "blood",
+   "code": [
+    "fn visit() -> str needs { std.sys.Fs } {",
+    "    std.sys.Fs.read_text(\"sorry.txt\") ?? \"\"",
+    "}"
+   ],
+   "runs": [
+    {
+     "cmd": "blood check",
+     "out": [
+      "ok: check"
+     ]
+    },
+    {
+     "cmd": "blood run",
+     "out": []
+    },
+    {
+     "cmd": "blood lint",
+     "out": [
+      "ok: 0 lint findings"
+     ]
+    },
+    {
+     "cmd": "blood show visit --sig",
+     "out": [
+      "fn castle.visit() -> str needs { std.sys.Fs }"
+     ]
+    }
+   ],
+   "top": true,
+   "rest": []
+  },
+  "practise": {
+   "title": "visit.blood",
+   "lang": "blood",
+   "code": [
+    "test \"say sorry\" {",
+    "    provide { std.sys.MemFs } {",
+    "        std.sys.write_text(\"sorry.txt\", \"Sorry, Helga.\")?",
+    "        assert visit() == \"Sorry, Helga.\"",
+    "    }",
+    "}"
+   ],
+   "runs": [
+    {
+     "cmd": "blood check",
+     "out": [
+      "ok: check"
+     ]
+    },
+    {
+     "cmd": "blood run",
+     "out": []
+    },
+    {
+     "cmd": "blood lint",
+     "out": [
+      "main.blood:10:1: warning lint[unwired_export] (castle.visit): `castle.visit` is public and tested, but no production code reaches it: built and never wired in | fix: call it from the path it replaces, or delete it and its tests"
+     ]
+    },
+    {
+     "cmd": "blood test",
+     "out": [
+      "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0"
+     ]
+    }
+   ],
+   "top": true,
+   "rest": [
+    "",
+    "fn visit() -> str needs { std.sys.Fs } {",
+    "    std.sys.Fs.read_text(\"sorry.txt\") ?? \"\"",
+    "}"
+   ]
+  },
+  "bring": {
+   "title": "visit.blood",
+   "lang": "blood",
+   "code": [
+    "fn visit() -> str needs { std.sys.Fs } {",
+    "    countess()",
+    "    std.sys.Fs.read_text(\"sorry.txt\") ?? \"\"",
+    "}"
+   ],
+   "runs": [
+    {
+     "cmd": "blood check",
+     "out": [
+      "[check] rejected service_wiring: this call needs `std.sys.Net`, which the enclosing definition does not hold — write `needs { std.sys.Net }` on it, or provide it at the root (castle.visit) at main.blood:4:5 (expr 1)",
+      " --> main.blood:4:5",
+      "  |",
+      "4 |     countess()",
+      "  hint: add `needs { std.sys.Net }` after the return type (`fn f(...) -> R needs { std.sys.Net }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly",
+      "error: 1 definition(s) refused"
+     ]
+    },
+    {
+     "cmd": "blood lint",
+     "out": [
+      "[check] rejected service_wiring: this call needs `std.sys.Net`, which the enclosing definition does not hold — write `needs { std.sys.Net }` on it, or provide it at the root (castle.visit) at main.blood:4:5 (expr 1)",
+      " --> main.blood:4:5",
+      "  |",
+      "4 |     countess()",
+      "  hint: add `needs { std.sys.Net }` after the return type (`fn f(...) -> R needs { std.sys.Net }`), or at `main` or `test` provide a layer (`provide { MyLayer } { ... }`) or an `extern service` directly",
+      "error: 1 definition(s) refused"
+     ]
+    }
+   ],
+   "top": true,
+   "rest": [
+    "",
+    "fn countess() needs { std.sys.Net } {",
+    "    let _ = std.sys.Net.local_addrs() catch { _ => return }",
+    "}"
+   ]
+  },
+  "listed": {
+   "title": "visit.blood",
+   "lang": "blood",
+   "code": [
+    "fn visit() -> str needs { std.sys.Fs, std.sys.Net } {",
+    "    countess()",
+    "    std.sys.Fs.read_text(\"sorry.txt\") ?? \"\"",
+    "}"
+   ],
+   "runs": [
+    {
+     "cmd": "blood check",
+     "out": [
+      "ok: check"
+     ]
+    },
+    {
+     "cmd": "blood run",
+     "out": []
+    },
+    {
+     "cmd": "blood lint",
+     "out": [
+      "main.blood:9:52: warning lint[silent_catch] (castle.countess): catch-all arm drops the failure: it neither fails again, reports it, nor returns an error value | fix: name the failures this arm expects, and let the rest propagate or report them"
+     ]
+    }
+   ],
+   "top": true,
+   "rest": [
+    "",
+    "fn countess() needs { std.sys.Net } {",
+    "    let _ = std.sys.Net.local_addrs() catch { _ => return }",
+    "}"
+   ]
+  },
+  "warned": {
+   "title": "warren.blood",
+   "lang": "blood",
+   "code": [
+    "fn warn(thing: str) -> str {",
+    "    \"Mind the ${thing}.\"",
+    "}"
+   ],
+   "runs": [
+    {
+     "cmd": "blood check",
+     "out": [
+      "ok: check"
+     ]
+    },
+    {
+     "cmd": "blood run",
+     "out": []
+    },
+    {
+     "cmd": "blood lint",
+     "out": [
+      "ok: 0 lint findings"
+     ]
+    }
+   ],
+   "top": true,
+   "rest": []
+  }
+ },
+ "beats": [
+  {
+   "who": "kor",
+   "text": "A vampire goes where he pleases. No door can stop him.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, proud, speaking slowly",
+   "hold": 0.25,
+   "chapter": "At the door",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "nook",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 960,
+       "pose": "proud",
+       "still": true
+      }
+     ],
+     "talkinghead": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "kor",
+       "z": 1.5
+      },
+      {
+       "at": 0.2,
+       "on": "kor",
+       "z": 1.72,
+       "slow": 3.4
+      }
+     ],
+     "tag": {
+      "at": 0.5,
+      "name": "Kor the Dumped",
+      "line": "goes where he pleases",
+      "until": "end+0.1"
+     }
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "Ow!",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, small, flat and dignified",
+   "hold": 1.3,
+   "do": [
+    {
+     "at": -0.25,
+     "kind": "scene",
+     "back": "cottage",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 540,
+       "pose": "proud",
+       "cues": [
+        {
+         "at": 0,
+         "x": 860,
+         "speed": 1.9
+        },
+        {
+         "at": 0.32,
+         "pose": "press",
+         "x": 830,
+         "back": true,
+         "flip": false
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "door",
+       "x": 962,
+       "y": 902,
+       "args": [
+        true
+       ]
+      },
+      {
+       "p": "stars",
+       "x": 940,
+       "y": 250,
+       "args": [],
+       "at": 0.36,
+       "until": 1.5,
+       "front": true,
+       "wobble": 8
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0.34,
+       "k": 1.3
+      }
+     ],
+     "sounds": [
+      [
+       0.3,
+       "bonk"
+      ]
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 820,
+       "y": 520,
+       "z": 1.25
+      }
+     ],
+     "tag": {
+      "at": 0.9,
+      "name": "Kor the Dumped",
+      "line": "has met a door",
+      "until": "end+1.2"
+     }
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "He needs an invitation. They all do.",
+   "hold": 3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cottage",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 830,
+       "pose": "press",
+       "flip": false
+      },
+      {
+       "who": "doug",
+       "x": 1420,
+       "pose": "sip",
+       "held": "mug",
+       "flip": true
+      }
+     ],
+     "music": "content/videos/blood/heap/music/polka.ogg",
+     "tag": {
+      "at": 0.2,
+      "name": "Doug Bugg",
+      "line": "can go in any time"
+     },
+     "props": [
+      {
+       "p": "door",
+       "x": 962,
+       "y": 902,
+       "args": [
+        true
+       ]
+      }
+     ]
+    },
+    {
+     "at": "end-0.1",
+     "kind": "scene",
+     "back": "cottage",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 830,
+       "pose": "press",
+       "flip": false
+      }
+     ],
+     "slam": {
+      "at": 0.1,
+      "top": "episode two of",
+      "title": "What We Do in the Heap",
+      "sub": "nobody gets in without an invitation",
+      "dur": 2.9,
+      "size": 182
+     },
+     "sounds": [
+      [
+       0.1,
+       "boom"
+      ]
+     ],
+     "mute": true,
+     "props": [
+      {
+       "p": "door",
+       "x": 962,
+       "y": 902,
+       "args": [
+        true
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "I have found my axe. Now I go to Helga. To tell her... that I am... s... sss...",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, grand, then struggling terribly to get one word out",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "nook",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 960,
+       "pose": "idle",
+       "cues": [
+        {
+         "at": "tell",
+         "pose": "clutch"
+        },
+        {
+         "at": "I#3",
+         "pose": "horror"
+        }
+       ]
+      }
+     ],
+     "talkinghead": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "kor",
+       "z": 1.55
+      },
+      {
+       "at": "I#3",
+       "on": "kor",
+       "z": 2,
+       "slow": 1.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "malloca",
+   "text": "Sorry?",
+   "style": "grand, imperious and delighted with herself; here, bored, helping him out",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "nook",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": 960,
+       "pose": "fold",
+       "face": {
+        "eye": "half"
+       }
+      }
+     ],
+     "talkinghead": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "malloca",
+       "z": 1.8
+      }
+     ],
+     "hush": true
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "THAT.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, pointing, hugely relieved",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "nook",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 960,
+       "pose": "point",
+       "face": {
+        "look": 0
+       }
+      }
+     ],
+     "talkinghead": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "kor",
+       "z": 1.9
+      }
+     ],
+     "hush": true
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "Before you go. I have a note, here, about the axe.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "parlour",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 560,
+       "pose": "proud",
+       "held": "axe"
+      },
+      {
+       "who": "warren",
+       "x": 1220,
+       "pose": "hold",
+       "held": "notes",
+       "flip": true,
+       "from": "right",
+       "speed": 0.9
+      }
+     ],
+     "props": [
+      {
+       "p": "boom",
+       "x": 1560,
+       "y": 110,
+       "args": [],
+       "front": true,
+       "s": 0.9
+      }
+     ],
+     "tag": {
+      "at": 0.4,
+      "name": "Warren Inge",
+      "line": "has a note about the axe",
+      "until": "end+0.1"
+     }
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "Not NOW, Warren.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, snapping",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "parlour",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 560,
+       "pose": "angry",
+       "held": "axe",
+       "flip": false
+      },
+      {
+       "who": "warren",
+       "x": 1220,
+       "pose": "sad",
+       "held": "notes",
+       "flip": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "OK. Think of a function as a visitor. This one goes into your files, and reads out a letter.",
+   "chapter": "needs",
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "study",
+     "fact": "uninvited",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 300,
+       "s": 0.95
+      }
+     ],
+     "lit": [
+      {
+       "at": "function",
+       "line": 0
+      },
+      {
+       "at": "files",
+       "line": 1
+      }
+     ],
+     "sounds": [
+      [
+       "files",
+       "slide"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "But it never SAID it would. So Blood won't let it in.",
+   "hold": 0.6,
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "study",
+     "fact": "uninvited",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 300,
+       "pose": "shrug",
+       "s": 0.95
+      }
+     ],
+     "lit": [
+      {
+       "at": 0,
+       "line": 0
+      },
+      {
+       "at": "let",
+       "line": 1,
+       "bad": true
+      }
+     ],
+     "runs": [
+      {
+       "at": "Blood",
+       "cmd": "blood check",
+       "out": [
+        {
+         "text": "this call needs `std.sys.Fs`",
+         "bad": true
+        }
+       ]
+      }
+     ],
+     "sounds": [
+      [
+       "let",
+       "bonk"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "That is EXACTLY what happened to my face.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, deeply moved to be understood",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "study",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 960,
+       "pose": "clutch"
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "kor",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "So write it on the invitation. Needs, file system. Now everybody can see what it touches.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "study",
+     "fact": "invited",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 300,
+       "s": 0.95
+      }
+     ],
+     "lit": [
+      {
+       "at": "Needs",
+       "line": 0
+      }
+     ],
+     "runs": [
+      {
+       "at": "Now",
+       "cmd": "blood check",
+       "out": [
+        {
+         "text": "ok: check",
+         "good": true
+        }
+       ]
+      }
+     ],
+     "sounds": [
+      [
+       "Needs",
+       "pop"
+      ],
+      [
+       "end",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "malloca",
+   "text": "In most languages, one simply walks in.",
+   "style": "grand, imperious and delighted with herself; here, disapproving of rules",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "parlour",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": 700,
+       "pose": "hips"
+      },
+      {
+       "who": "freeman",
+       "x": 1240,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 520,
+       "z": 1.25
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "freeman",
+   "text": "Yes. I do miss that.",
+   "style": "smooth, pompous, languid and very pleased; here, wistful",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "parlour",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": 700,
+       "pose": "fold",
+       "face": {
+        "eye": "half"
+       }
+      },
+      {
+       "who": "freeman",
+       "x": 1240,
+       "pose": "proud",
+       "flip": true,
+       "face": {
+        "lookY": -0.6
+       }
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "freeman",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "And it matters when a BAT wrote it. Four hundred lines, at four in the morning. I don't start with the code. I start with the invitation.",
+   "hold": 0.7,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "attic",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 960
+      },
+      {
+       "who": "kor",
+       "x": 420,
+       "pose": "idle",
+       "face": {
+        "lookY": -1
+       }
+      }
+     ],
+     "props": [
+      {
+       "p": "bat",
+       "x": 250,
+       "y": 14,
+       "args": [],
+       "o": {
+        "seed": 1
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 640,
+       "y": 14,
+       "args": [],
+       "o": {
+        "seed": 3
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 1280,
+       "y": 14,
+       "args": [],
+       "o": {
+        "seed": 5
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 1670,
+       "y": 14,
+       "args": [],
+       "o": {
+        "seed": 7
+       },
+       "s": 1.15
+      }
+     ],
+     "sounds": [
+      [
+       "BAT",
+       "bats"
+      ],
+      [
+       0.1,
+       "typing"
+      ]
+     ]
+    },
+    {
+     "at": "@start#2",
+     "kind": "panel",
+     "back": "study",
+     "fact": "invited",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 300,
+       "pose": "count",
+       "s": 0.95
+      }
+     ],
+     "code": false,
+     "heading": "just the invitation",
+     "runs": [
+      {
+       "at": 0,
+       "cmd": "blood show visit --sig",
+       "out": [
+        {
+         "text": "fn castle.visit() -> str needs { std.sys.Fs }",
+         "good": true,
+         "at": 0.9
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "malloca",
+   "text": "But the bats say it's perfect.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "attic",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": 620,
+       "pose": "point",
+       "face": {
+        "lookY": -1
+       }
+      },
+      {
+       "who": "doug",
+       "x": 1240,
+       "pose": "deadpan",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "bat",
+       "x": 250,
+       "y": 14,
+       "args": [],
+       "o": {
+        "seed": 1
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 960,
+       "y": 14,
+       "args": [],
+       "o": {
+        "seed": 3
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 1670,
+       "y": 14,
+       "args": [],
+       "o": {
+        "seed": 5
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bubble",
+       "x": 420,
+       "y": 300,
+       "args": [
+        "Perfect!",
+        60
+       ],
+       "at": "perfect",
+       "front": true
+      },
+      {
+       "p": "bubble",
+       "x": 1130,
+       "y": 300,
+       "args": [
+        "Perfect!",
+        60
+       ],
+       "at": "perfect",
+       "front": true
+      },
+      {
+       "p": "bubble",
+       "x": 1560,
+       "y": 420,
+       "args": [
+        "Perfect!",
+        60
+       ],
+       "at": "perfect",
+       "front": true
+      }
+     ],
+     "sounds": [
+      [
+       "perfect",
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "Those bats ALWAYS say it's perfect.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, exhausted",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "attic",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 960,
+       "pose": "sip",
+       "held": "mug"
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "doug",
+       "z": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "I cannot say it to her FACE. What if I get it wrong?",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, frightened, almost a child",
+   "chapter": "provide",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "parlour",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 960,
+       "pose": "horror"
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "kor",
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "Then practise on a fake one.",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "parlour",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 280,
+       "pose": "both"
+      },
+      {
+       "who": "kor",
+       "x": 620,
+       "pose": "idle",
+       "flip": false
+      }
+     ],
+     "sounds": [
+      [
+       "fake",
+       "slide"
+      ]
+     ],
+     "music": "content/videos/blood/heap/music/polka.ogg",
+     "props": [
+      {
+       "p": "house",
+       "x": 1340,
+       "y": 916,
+       "args": [],
+       "s": 1.32
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "In a test, you PROVIDE the files. And they can be pretend ones, kept in memory. The function can't tell the difference.",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "study",
+     "fact": "practise",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 300,
+       "s": 0.95
+      }
+     ],
+     "lit": [
+      {
+       "at": 0,
+       "line": 0,
+       "soft": true
+      },
+      {
+       "at": "PROVIDE",
+       "line": 1
+      },
+      {
+       "at": "pretend",
+       "line": 2
+      },
+      {
+       "at": "function",
+       "line": 3
+      }
+     ],
+     "sounds": [
+      [
+       "PROVIDE",
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "freeman",
+   "text": "Ooh! Who is it? It is I. Helga.",
+   "style": "smooth, pompous, languid and very pleased; here, putting on a terrible high squeaky pretend lady's voice, enjoying it far too much",
+   "hold": 0.6,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "parlour",
+     "chars": [
+      {
+       "who": "freeman",
+       "x": 1340,
+       "pose": "both",
+       "s": 0.76,
+       "face": {
+        "wig": true
+       },
+       "flip": true
+      },
+      {
+       "who": "kor",
+       "x": 560,
+       "pose": "stare",
+       "face": {
+        "eye": "wide"
+       }
+      },
+      {
+       "who": "doug",
+       "x": 250,
+       "pose": "idle"
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "knock"
+      ]
+     ],
+     "tag": {
+      "at": "It",
+      "name": "Baron Freeman",
+      "line": "is Helga",
+      "until": "end+0.5"
+     },
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1
+      },
+      {
+       "at": "It",
+       "on": "freeman",
+       "z": 1.5
+      }
+     ],
+     "props": [
+      {
+       "p": "house",
+       "x": 1340,
+       "y": 916,
+       "args": [],
+       "s": 1.32
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "Helga! You have grown a BEARD.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, astonished and sincere",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "parlour",
+     "chars": [
+      {
+       "who": "freeman",
+       "x": 1340,
+       "pose": "stare",
+       "s": 0.76,
+       "face": {
+        "wig": true
+       },
+       "flip": true
+      },
+      {
+       "who": "kor",
+       "x": 560,
+       "pose": "gasp"
+      },
+      {
+       "who": "doug",
+       "x": 250,
+       "pose": "deadpan"
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "kor",
+       "z": 1.6
+      }
+     ],
+     "props": [
+      {
+       "p": "house",
+       "x": 1340,
+       "y": 916,
+       "args": [],
+       "s": 1.32
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "I did SAY he can't tell the difference.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, quietly, to the camera",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "parlour",
+     "chars": [
+      {
+       "who": "freeman",
+       "x": 1340,
+       "pose": "proud",
+       "s": 0.76,
+       "face": {
+        "wig": true
+       },
+       "flip": true
+      },
+      {
+       "who": "kor",
+       "x": 640,
+       "pose": "idle"
+      },
+      {
+       "who": "doug",
+       "x": 300,
+       "pose": "deadpan"
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "doug",
+       "z": 1.8
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "house",
+       "x": 1340,
+       "y": 916,
+       "args": [],
+       "s": 1.32
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "Helga. I am... s... s... SORRY!",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, straining with enormous effort, then bellowing the last word like a battle cry",
+   "hold": 1.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "parlour",
+     "chars": [
+      {
+       "who": "freeman",
+       "x": 1340,
+       "pose": "stare",
+       "s": 0.76,
+       "face": {
+        "wig": true
+       },
+       "flip": true
+      },
+      {
+       "who": "kor",
+       "x": 620,
+       "pose": "clutch",
+       "cues": [
+        {
+         "at": "SORRY",
+         "pose": "arms"
+        }
+       ]
+      },
+      {
+       "who": "doug",
+       "x": 300,
+       "pose": "idle"
+      }
+     ],
+     "shakes": [
+      {
+       "at": "SORRY",
+       "k": 2
+      }
+     ],
+     "sounds": [
+      [
+       "SORRY",
+       "choir"
+      ],
+      [
+       "end+0.1",
+       "box"
+      ]
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1.05
+      }
+     ],
+     "props": [
+      {
+       "p": "house",
+       "x": 1340,
+       "y": 916,
+       "args": [],
+       "s": 1.32
+      }
+     ]
+    },
+    {
+     "at": "end+0.1",
+     "kind": "scene",
+     "back": "parlour",
+     "chars": [
+      {
+       "who": "freeman",
+       "x": 1340,
+       "pose": "stare",
+       "s": 0.76,
+       "face": {
+        "wig": true,
+        "eye": "wide"
+       },
+       "flip": true
+      },
+      {
+       "who": "kor",
+       "x": 620,
+       "pose": "arms"
+      },
+      {
+       "who": "doug",
+       "x": 300,
+       "pose": "gasp"
+      }
+     ],
+     "props": [
+      {
+       "p": "house",
+       "x": 1340,
+       "y": 916,
+       "args": [
+        true
+       ],
+       "front": true,
+       "s": 1.32
+      },
+      {
+       "p": "puff",
+       "x": 1340,
+       "y": 780,
+       "args": [],
+       "at": 0,
+       "front": true,
+       "s": 2
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0,
+       "k": 1
+      }
+     ],
+     "hush": true
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "It passed. And nothing real got touched.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "study",
+     "fact": "practise",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 300,
+       "pose": "point",
+       "s": 0.95
+      }
+     ],
+     "code": false,
+     "runs": [
+      {
+       "at": 0,
+       "cmd": "blood test",
+       "out": [
+        {
+         "text": "passed=1 failed=0",
+         "good": true,
+         "at": 0.5
+        }
+       ]
+      }
+     ],
+     "sounds": [
+      [
+       0.5,
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "freeman",
+   "text": "I got touched a LITTLE.",
+   "style": "smooth, pompous, languid and very pleased; here, dazed and a bit hurt",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "parlour",
+     "chars": [
+      {
+       "who": "freeman",
+       "x": 1340,
+       "pose": "sad",
+       "s": 0.76,
+       "face": {
+        "wig": true,
+        "look": 0
+       },
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "house",
+       "x": 1340,
+       "y": 916,
+       "args": [
+        true
+       ],
+       "front": true,
+       "s": 1.32
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "freeman",
+       "z": 1.7
+      }
+     ],
+     "hush": true
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "Kor.",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything; here, flat, unsurprised, after four hundred years",
+   "hold": 1.2,
+   "chapter": "Who else is coming?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cottage",
+     "chars": [
+      {
+       "who": "helga",
+       "x": 962,
+       "pose": "fold",
+       "face": {
+        "look": -0.6
+       }
+      },
+      {
+       "who": "kor",
+       "x": 480,
+       "pose": "idle"
+      }
+     ],
+     "music": "content/videos/blood/heap/music/polka.ogg",
+     "hush": true,
+     "sounds": [
+      [
+       0,
+       "door"
+      ]
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 820,
+       "y": 520,
+       "z": 1.3
+      }
+     ],
+     "tag": {
+      "at": 0.2,
+      "name": "Helga",
+      "line": "is doing very well",
+      "until": "end+1.1",
+      "side": "right"
+     },
+     "props": [
+      {
+       "p": "door",
+       "x": 962,
+       "y": 902,
+       "args": [
+        true
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "Helga.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, a whole love story in one trembling word",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cottage",
+     "chars": [
+      {
+       "who": "helga",
+       "x": 962,
+       "pose": "fold",
+       "face": {
+        "look": -0.6
+       }
+      },
+      {
+       "who": "kor",
+       "x": 480,
+       "pose": "sad"
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "kor",
+       "z": 1.8
+      }
+     ],
+     "props": [
+      {
+       "p": "door",
+       "x": 962,
+       "y": 902,
+       "args": [
+        true
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "All right. You can come in. YOU can.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cottage",
+     "chars": [
+      {
+       "who": "helga",
+       "x": 962,
+       "pose": "hips",
+       "cues": [
+        {
+         "at": "come",
+         "pose": "offer"
+        },
+        {
+         "at": "YOU",
+         "pose": "point"
+        }
+       ]
+      },
+      {
+       "who": "kor",
+       "x": 480,
+       "pose": "gasp",
+       "cues": [
+        {
+         "at": "come",
+         "pose": "proud"
+        }
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 820,
+       "y": 520,
+       "z": 1.15
+      }
+     ],
+     "sounds": [
+      [
+       "come",
+       "ding"
+      ]
+     ],
+     "props": [
+      {
+       "p": "door",
+       "x": 962,
+       "y": 902,
+       "args": [
+        true
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "malloca",
+   "text": "Charming house. I'll take it.",
+   "style": "grand, imperious and delighted with herself; here, sweeping in, grand and greedy",
+   "hold": 1.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cottage",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 985,
+       "pose": "proud",
+       "y": 894,
+       "s": 0.9
+      },
+      {
+       "who": "malloca",
+       "x": -250,
+       "pose": "hold",
+       "held": "net",
+       "cues": [
+        {
+         "at": 0,
+         "x": 690,
+         "speed": 1.15
+        },
+        {
+         "at": "end+0.1",
+         "pose": "press",
+         "held": "net",
+         "x": 664,
+         "back": true,
+         "flip": false
+        }
+       ]
+      }
+     ],
+     "mute": false,
+     "props": [
+      {
+       "p": "door",
+       "x": 962,
+       "y": 902,
+       "args": [
+        true
+       ]
+      },
+      {
+       "p": "stars",
+       "x": 780,
+       "y": 230,
+       "args": [],
+       "at": "end+0.1",
+       "until": "end+1.1",
+       "front": true,
+       "wobble": 8
+      }
+     ],
+     "shakes": [
+      {
+       "at": "end+0.1",
+       "k": 1.2
+      }
+     ],
+     "sounds": [
+      [
+       "end+0.06",
+       "bonk"
+      ]
+     ],
+     "tag": {
+      "at": 0.2,
+      "name": "Countess Malloca",
+      "line": "was not on the list",
+      "until": "end+1"
+     }
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "If Kor brings the Countess, then whatever SHE needs has to be on his invitation too.",
+   "hold": 0.6,
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "study",
+     "fact": "bring",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 300,
+       "s": 0.95
+      }
+     ],
+     "lit": [
+      {
+       "at": "Countess",
+       "line": 1,
+       "bad": true
+      },
+      {
+       "at": "his",
+       "line": 0
+      }
+     ],
+     "runs": [
+      {
+       "at": "needs",
+       "cmd": "blood check",
+       "out": [
+        {
+         "text": "this call needs `std.sys.Net`",
+         "bad": true
+        }
+       ]
+      }
+     ],
+     "sounds": [
+      [
+       "end+0.1",
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "Why does she need a NET?",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything; here, deadpan",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cottage",
+     "chars": [
+      {
+       "who": "helga",
+       "x": 962,
+       "pose": "hips",
+       "face": {
+        "look": -0.6
+       }
+      },
+      {
+       "who": "malloca",
+       "x": 560,
+       "pose": "fold",
+       "face": {
+        "eye": "half"
+       },
+       "flip": false
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "helga",
+       "z": 1.6
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "door",
+       "x": 962,
+       "y": 902,
+       "args": [
+        true
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "malloca",
+   "text": "For CARRYING.",
+   "style": "grand, imperious and delighted with herself; here, as if it's obvious",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cottage",
+     "chars": [
+      {
+       "who": "helga",
+       "x": 962,
+       "pose": "fold",
+       "face": {
+        "look": -0.6
+       }
+      },
+      {
+       "who": "malloca",
+       "x": 560,
+       "pose": "hold",
+       "held": "net",
+       "flip": false
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "malloca",
+       "z": 1.5
+      }
+     ],
+     "sounds": [
+      [
+       0.1,
+       "clink"
+      ]
+     ],
+     "props": [
+      {
+       "p": "door",
+       "x": 962,
+       "y": 902,
+       "args": [
+        true
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "It means the NETWORK. And that's the question to ask. Why does something that reads a letter want the network?",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cottage",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 1440,
+       "flip": true
+      },
+      {
+       "who": "malloca",
+       "x": 560,
+       "pose": "scheme",
+       "flip": false
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "doug",
+       "z": 1.5
+      }
+     ],
+     "props": [
+      {
+       "p": "door",
+       "x": 962,
+       "y": 902,
+       "args": [
+        true
+       ]
+      }
+     ]
+    },
+    {
+     "at": "@Why",
+     "kind": "panel",
+     "back": "study",
+     "fact": "listed",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 300,
+       "pose": "count",
+       "s": 0.95
+      }
+     ],
+     "lit": [
+      {
+       "at": 0,
+       "line": 0
+      }
+     ],
+     "runs": [
+      {
+       "at": -9,
+       "cmd": "blood check",
+       "out": [
+        {
+         "text": "ok: check",
+         "good": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "She can wait outside.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cottage",
+     "chars": [
+      {
+       "who": "helga",
+       "x": 962,
+       "pose": "point",
+       "flip": true,
+       "face": {
+        "look": 0.5
+       }
+      },
+      {
+       "who": "malloca",
+       "x": 560,
+       "pose": "angry",
+       "flip": false
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 820,
+       "y": 520,
+       "z": 1.3
+      }
+     ],
+     "sounds": [
+      [
+       "end",
+       "door"
+      ]
+     ],
+     "props": [
+      {
+       "p": "door",
+       "x": 962,
+       "y": 902,
+       "args": [
+        true
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "Lovely fire you've got.",
+   "style": "flat, nasal, patient and crushingly dull; here, already sitting comfortably",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cosy",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 1240,
+       "pose": "hold",
+       "held": "notes",
+       "flip": true
+      },
+      {
+       "who": "helga",
+       "x": 700,
+       "pose": "idle",
+       "cues": [
+        {
+         "at": "got",
+         "pose": "gasp"
+        }
+       ]
+      },
+      {
+       "who": "kor",
+       "x": 330,
+       "pose": "idle"
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1
+      },
+      {
+       "at": 0.9,
+       "on": "warren",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "How did HE get in?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cosy",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 1240,
+       "pose": "hold",
+       "held": "notes",
+       "flip": true
+      },
+      {
+       "who": "helga",
+       "x": 700,
+       "pose": "shrug"
+      },
+      {
+       "who": "doug",
+       "x": 330,
+       "pose": "idle"
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 540,
+       "z": 1.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "He doesn't need anything. No files, no network. Words go in, and words come out. That's called a pure function.",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "cosy",
+     "fact": "warned",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 300,
+       "s": 0.95
+      }
+     ],
+     "lit": [
+      {
+       "at": "need",
+       "line": 0
+      },
+      {
+       "at": "Words",
+       "line": 1
+      }
+     ],
+     "runs": [
+      {
+       "at": "files",
+       "cmd": "blood check",
+       "out": [
+        {
+         "text": "ok: check",
+         "good": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "Mind the step.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cosy",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 960,
+       "pose": "pointup"
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "warren",
+       "z": 1.7
+      }
+     ],
+     "tag": {
+      "at": 0.1,
+      "name": "Warren Inge",
+      "line": "is pure",
+      "until": "end+0.6"
+     },
+     "props": [
+      {
+       "p": "boom",
+       "x": 1370,
+       "y": 160,
+       "args": [],
+       "front": true,
+       "s": 0.9,
+       "to": {
+        "y": 330,
+        "dur": 2.4
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "Helga. I am SORRY.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, quiet, sincere, every word costing him something",
+   "hold": 0.5,
+   "chapter": "The axe",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cosy",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 620,
+       "pose": "clutch"
+      },
+      {
+       "who": "helga",
+       "x": 1180,
+       "pose": "fold",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 500,
+       "z": 1.3
+      }
+     ],
+     "hush": true
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "Thank you. That only took four hundred years.",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything; here, warm, amused",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cosy",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 620,
+       "pose": "proud"
+      },
+      {
+       "who": "helga",
+       "x": 1180,
+       "pose": "hips",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "helga",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "And look! My axe. It was on the wall.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, beaming, like a boy with a fish",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cosy",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 620,
+       "pose": "hold",
+       "held": "axe"
+      },
+      {
+       "who": "helga",
+       "x": 1180,
+       "pose": "idle",
+       "flip": true,
+       "cues": [
+        {
+         "at": "wall",
+         "pose": "stare",
+         "eye": "wide"
+        }
+       ]
+      }
+     ],
+     "music": "content/videos/blood/heap/music/polka.ogg",
+     "sounds": [
+      [
+       "axe",
+       "fanfare"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "Kor. Read the handle.",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything; here, very calm",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cosy",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 620,
+       "pose": "hold",
+       "held": "axe"
+      },
+      {
+       "who": "helga",
+       "x": 1180,
+       "pose": "fold",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "helga",
+       "z": 1.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "H. E. L. G...",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, spelling out letters one at a time, slower and slower",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cosy",
+     "chars": [],
+     "hush": true,
+     "mute": true,
+     "dim": 0.35,
+     "props": [
+      {
+       "p": "bareaxe",
+       "x": 1010,
+       "y": 470,
+       "args": [
+        "Helga"
+       ],
+       "s": 2.9
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 930,
+       "y": 500,
+       "z": 1
+      },
+      {
+       "at": 0.3,
+       "x": 760,
+       "y": 560,
+       "z": 1.75,
+       "slow": 2.2
+      }
+     ],
+     "sounds": [
+      [
+       "G",
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "How does it KNOW?",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, a devastated whisper",
+   "hold": 0.7,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cosy",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 960,
+       "pose": "stare",
+       "face": {
+        "eye": "wide",
+        "brow": 12
+       }
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "kor",
+       "z": 1.7
+      },
+      {
+       "at": "KNOW",
+       "on": "kor",
+       "z": 2.3
+      }
+     ],
+     "sounds": [
+      [
+       "end",
+       "sad"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "That was my note.",
+   "hold": 0.6,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cosy",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 960,
+       "pose": "hold",
+       "held": "notes",
+       "face": {
+        "look": 0
+       }
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "warren",
+       "z": 1.8
+      }
+     ],
+     "tag": {
+      "at": 0.1,
+      "name": "Warren Inge",
+      "line": "had a note about the axe",
+      "until": "end+0.6"
+     }
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "Then all this time, I was only...",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, the horror slowly arriving",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cosy",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 620,
+       "pose": "sad",
+       "held": "axe"
+      },
+      {
+       "who": "helga",
+       "x": 1180,
+       "pose": "fold",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "kor",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "Borrowing it.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, gently",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cosy",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 960,
+       "pose": "stare"
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "doug",
+       "z": 1.8
+      }
+     ],
+     "sounds": [
+      [
+       "end",
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "There's small print, too. Blood is early pre-alpha, and it will change a lot.",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cosy",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 1220,
+       "pose": "read",
+       "held": "notes",
+       "flip": true
+      },
+      {
+       "who": "helga",
+       "x": 620,
+       "pose": "idle"
+      }
+     ],
+     "music": "content/videos/blood/heap/music/polka.ogg",
+     "props": [
+      {
+       "p": "note",
+       "x": 960,
+       "y": 250,
+       "args": [
+        "early pre-alpha",
+        62
+       ],
+       "at": "early",
+       "rot": -4
+      }
+     ],
+     "sounds": [
+      [
+       "early",
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "Ooh. Is there more?",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything; here, genuinely interested",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cosy",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 1220,
+       "pose": "gasp",
+       "flip": true,
+       "face": {
+        "brow": 16
+       }
+      },
+      {
+       "who": "helga",
+       "x": 620,
+       "pose": "lean",
+       "face": {
+        "look": 0.8
+       }
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "helga",
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "Nobody has EVER asked me that.",
+   "style": "flat, nasal, patient and crushingly dull; here, still flat, but very nearly overcome with emotion",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cosy",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 960,
+       "pose": "clutch",
+       "held": "notes",
+       "face": {
+        "eye": "tear",
+        "look": 0
+       }
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "warren",
+       "z": 1.6
+      },
+      {
+       "at": 0.2,
+       "on": "warren",
+       "z": 2,
+       "slow": 2
+      }
+     ],
+     "sounds": [
+      [
+       "EVER",
+       "choir"
+      ]
+     ],
+     "tag": {
+      "at": 0.2,
+      "name": "Warren Inge",
+      "line": "has been asked",
+      "until": "end+0.8"
+     }
+    }
+   ]
+  },
+  {
+   "who": "malloca",
+   "text": "The SUN! Let me IN! I need NOTHING!",
+   "style": "grand, imperious and delighted with herself; here, shrieking, hammering on a door",
+   "hold": 0.8,
+   "chapter": "Daylight",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "cottage",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": 620,
+       "pose": "horror",
+       "cues": [
+        {
+         "at": "in",
+         "pose": "angry"
+        },
+        {
+         "at": "NOTHING",
+         "pose": "shield"
+        }
+       ],
+       "until": "end-0.18"
+      }
+     ],
+     "sunup": true,
+     "music": "content/videos/blood/heap/music/chase.ogg",
+     "shakes": [
+      {
+       "at": 0.1,
+       "k": 0.8
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "knock"
+      ],
+      [
+       0.9,
+       "knock"
+      ],
+      [
+       "end-0.3",
+       "poof"
+      ],
+      [
+       "end+0.2",
+       "thud"
+      ]
+     ],
+     "props": [
+      {
+       "p": "door",
+       "x": 962,
+       "y": 902,
+       "args": [
+        false
+       ]
+      },
+      {
+       "p": "beam",
+       "x": 1000,
+       "y": 900,
+       "args": [
+        "#ffd27a",
+        0.3
+       ]
+      },
+      {
+       "p": "puff",
+       "x": 620,
+       "y": 560,
+       "args": [],
+       "at": "end-0.3",
+       "front": true,
+       "s": 2.4
+      },
+      {
+       "p": "net",
+       "x": 620,
+       "y": 560,
+       "args": [],
+       "at": "end-0.1",
+       "pop": false,
+       "to": {
+        "y": 850,
+        "rot": 82,
+        "dur": 0.35
+       }
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 820,
+       "y": 540,
+       "z": 1.12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "So. Say what you need. Practise on a fake one. And always check who else is coming.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, calm, alone at last, almost happy",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "morning",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 760
+      }
+     ],
+     "sounds": [
+      [
+       0.1,
+       "rooster"
+      ]
+     ],
+     "props": [
+      {
+       "p": "bat",
+       "x": 1240,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 1450,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 1660,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1
+      },
+      {
+       "at": "And",
+       "on": "doug",
+       "z": 1.4,
+       "slow": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "Next time: borrowing. He's going to need it.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, dry",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "morning",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 760,
+       "pose": "sip",
+       "held": "mug"
+      }
+     ],
+     "props": [
+      {
+       "p": "bat",
+       "x": 1240,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 1450,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 1660,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "doug",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "freeman",
+   "text": "Ooh! Subscribe! It is I. Helga.",
+   "style": "smooth, pompous, languid and very pleased; here, putting on a terrible high squeaky pretend lady's voice, enjoying it far too much",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "crypt",
+     "chars": [
+      {
+       "who": "freeman",
+       "x": -260,
+       "pose": "both",
+       "face": {
+        "wig": true,
+        "look": 0
+       },
+       "cues": [
+        {
+         "at": 0.1,
+         "x": 320,
+         "speed": 2,
+         "slide": true,
+         "back": true
+        }
+       ]
+      }
+     ],
+     "link": "like & subscribe  ·  more Blood, free",
+     "sounds": [
+      [
+       0,
+       "creak"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
