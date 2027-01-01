@@ -1,0 +1,2542 @@
+{
+ "series": "What We Do in the Heap",
+ "episode": 4,
+ "title": "The case of the missing spoon",
+ "summary": "Linear values and defer in the Blood programming language: how the compiler makes sure that something borrowed from the outside world is given back exactly once, however you leave.",
+ "level": "intermediate",
+ "duration": "2 min 53 sec",
+ "durationIso": "PT2M53S",
+ "thumbnail": "videos/blood-the-missing-spoon.png",
+ "thumbnailAlt": "Paper puppets: Warren in a detective's hat, and the Baron caught holding a silver spoon, in a candlelit dining hall.",
+ "thumb": {
+  "back": "dining",
+  "dim": 0.25,
+  "lines": [
+   [
+    "Who kept",
+    80,
+    230,
+    210
+   ],
+   [
+    "the spoon?",
+    80,
+    440,
+    250,
+    "#f4d58a"
+   ]
+  ],
+  "chars": [
+   {
+    "who": "warren",
+    "x": 1010,
+    "pose": "pointup",
+    "s": 1.3,
+    "y": 1380,
+    "flip": false,
+    "face": {
+     "hat": true,
+     "look": 1
+    }
+   },
+   {
+    "who": "freeman",
+    "x": 1560,
+    "pose": "hold",
+    "s": 1.45,
+    "y": 1330,
+    "held": "spoon",
+    "flip": true,
+    "face": {
+     "eye": "wide",
+     "look": 0,
+     "brow": 12
+    }
+   }
+  ],
+  "props": []
+ },
+ "wall": "hooks",
+ "url": "dunderquest.com/learn/blood",
+ "fps": 24,
+ "tempo": 1.12,
+ "lipsync": true,
+ "deepTimes": true,
+ "art": {
+  "attic": "content/videos/blood/heap/art/attic.jpg",
+  "crypt": "content/videos/blood/heap/art/crypt.jpg",
+  "dining": "content/videos/blood/heap/art/dining.jpg",
+  "grain": "content/videos/blood/heap/art/grain.jpg",
+  "morning": "content/videos/blood/heap/art/morning.jpg",
+  "nook": "content/videos/blood/heap/art/nook.jpg"
+ },
+ "music": {
+  "file": "content/videos/blood/heap/music/polka.ogg",
+  "gain_db": -11,
+  "duck": {
+   "ratio": 5
+  }
+ },
+ "sfxFiles": {
+  "boom": "content/videos/python/sfx/boom.ogg",
+  "choir": "content/videos/python/sfx/choir.ogg",
+  "clink": "content/videos/blood/heap/sfx/clink.ogg",
+  "creak": "content/videos/blood/sfx/creak.ogg",
+  "ding": "content/videos/python/sfx/ding.ogg",
+  "fanfare": "content/videos/python/sfx/fanfare.ogg",
+  "gasp": "content/videos/git/sfx/gasp.ogg",
+  "hiss": "content/videos/blood/heap/sfx/hiss.ogg",
+  "pop": "content/videos/python/sfx/pop.ogg",
+  "rooster": "content/videos/blood/heap/sfx/rooster.ogg",
+  "slide": "content/videos/python/sfx/slide.ogg",
+  "stamp": "content/videos/git/sfx/stamp.ogg",
+  "thud": "content/videos/python/sfx/thud.ogg",
+  "thunder": "content/videos/python/sfx/thunder.ogg",
+  "typing": "content/videos/blood/heap/sfx/typing.ogg",
+  "window": "content/videos/blood/heap/sfx/window.ogg"
+ },
+ "sfxGain": {
+  "boom": -10,
+  "choir": -12,
+  "clink": -11,
+  "creak": -13,
+  "ding": -13,
+  "fanfare": -12,
+  "gasp": -12,
+  "hiss": -10,
+  "pop": -14,
+  "rooster": -13,
+  "slide": -13,
+  "stamp": -9,
+  "thud": -9,
+  "thunder": -9,
+  "typing": -15,
+  "window": -9
+ },
+ "cast": {
+  "kor": {
+   "name": "Kor the Dumped",
+   "voice": "google:Algenib",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful"
+  },
+  "malloca": {
+   "name": "Countess Malloca",
+   "voice": "google:Gacrux",
+   "style": "grand, imperious and delighted with herself"
+  },
+  "freeman": {
+   "name": "Baron Freeman",
+   "voice": "google:Algieba",
+   "style": "smooth, pompous, languid and very pleased"
+  },
+  "warren": {
+   "name": "Warren Inge",
+   "voice": "google:Schedar",
+   "style": "flat, nasal, patient and crushingly dull"
+  },
+  "doug": {
+   "name": "Doug Bugg",
+   "voice": "google:Achird",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift"
+  },
+  "helga": {
+   "name": "Helga",
+   "voice": "google:Sulafat",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything"
+  }
+ },
+ "chapters": [
+  {
+   "at": "0:00",
+   "title": "Dinner"
+  },
+  {
+   "at": "0:21",
+   "title": "linear"
+  },
+  {
+   "at": "0:49",
+   "title": "The suspects"
+  },
+  {
+   "at": "1:40",
+   "title": "defer"
+  },
+  {
+   "at": "2:10",
+   "title": "Twelve"
+  },
+  {
+   "at": "2:33",
+   "title": "Daylight"
+  }
+ ],
+ "youtube": {
+  "title": "The Case of the Missing Spoon: Blood, by Vampires | What We Do in the Heap, Ep 4",
+  "description": "Linear values and defer in the Blood programming language: how the compiler makes sure that something borrowed from the outside world is given back exactly once, however you leave.\n\nHelga brought twelve spoons to dinner and there are eleven, so nobody leaves. Everybody knows it was the Baron, and for once he's telling the truth: he gives it back at the end, and he left before the end. The bug everybody writes, the early return, and why defer is just a way of saying I'm going to.\n\nA parody of What We Do in the Shadows, with our own cast. Not affiliated with or endorsed by its makers, or by Blood's.\n\nEvery program here was compiled in Blood 0.0.28. Blood is early pre-alpha: it will change a lot, and its ownership checker has known gaps, so it can still miss a mistake. Blood: https://github.com/anomalyco/blood\n\nChapters\n0:00 Dinner\n0:21 linear\n0:49 The suspects\n1:40 defer\n2:10 Twelve\n2:33 Daylight\n\nMore Blood, free: one-minute videos at https://dunderquest.com/learn/blood/\n\nLike and subscribe for more Dunder Quest coding lessons! #programming #blood #coding",
+  "tags": [
+   "blood programming language",
+   "blood lang",
+   "linear types",
+   "defer",
+   "resource leaks",
+   "early return bug",
+   "ownership",
+   "raii",
+   "coding agents",
+   "new programming language",
+   "learn programming",
+   "what we do in the shadows parody"
+  ],
+  "playlists": [
+   "What We Do in the Heap",
+   "Lessons"
+  ],
+  "video": ""
+ },
+ "facts": {
+  "kept": {
+   "title": "dinner.blood",
+   "lang": "blood",
+   "code": [
+    "linear struct Spoon { id: u64 }",
+    "",
+    "fn dinner() {",
+    "    let spoon = take()",
+    "}"
+   ],
+   "runs": [
+    {
+     "cmd": "blood check",
+     "out": [
+      "[access] rejected linear_not_consumed: linear value `spoon` must be consumed before scope exit; a `linear` value must be consumed exactly once: pass it on to the function that consumes it (`close(move x)`, `send(move x)`), or return it (castle:castle.dinner) at main.blood:6:17 (expr 1)",
+      " --> main.blood:6:17",
+      "  |",
+      "6 |     let spoon = take()",
+      "  hint: consume `spoon` on every exit path (e.g. `close(move spoon)` or return it)",
+      "error: 1 definition(s) refused"
+     ]
+    },
+    {
+     "cmd": "blood lint",
+     "out": [
+      "[access] rejected linear_not_consumed: linear value `spoon` must be consumed before scope exit; a `linear` value must be consumed exactly once: pass it on to the function that consumes it (`close(move x)`, `send(move x)`), or return it (castle:castle.dinner) at main.blood:6:17 (expr 1)",
+      " --> main.blood:6:17",
+      "  |",
+      "6 |     let spoon = take()",
+      "  hint: consume `spoon` on every exit path (e.g. `close(move spoon)` or return it)",
+      "error: 1 definition(s) refused"
+     ]
+    }
+   ],
+   "top": true,
+   "rest": [
+    "",
+    "fn take() -> Spoon { Spoon { id: 12 } }",
+    "fn give_back(move spoon: Spoon) { let Spoon { id } = move spoon }"
+   ]
+  },
+  "window": {
+   "title": "dinner.blood",
+   "lang": "blood",
+   "code": [
+    "fn dinner(hot: bool) {",
+    "    let spoon = take()",
+    "    if !hot { return }",
+    "    give_back(move spoon)",
+    "}"
+   ],
+   "runs": [
+    {
+     "cmd": "blood check",
+     "out": [
+      "[access] rejected linear_not_consumed: linear value `spoon` must be consumed before scope exit (castle:castle.dinner) at main.blood:5:15 (expr 7)",
+      " --> main.blood:5:15",
+      "  |",
+      "5 |     if !hot { return }",
+      " at main.blood:4:17 (expr 1): `spoon` bound here",
+      " --> main.blood:4:17",
+      "  |",
+      "4 |     let spoon = take()",
+      "  hint: consume `spoon` on every exit path (e.g. `close(move spoon)` or return it)",
+      "error: 1 definition(s) refused"
+     ]
+    },
+    {
+     "cmd": "blood lint",
+     "out": [
+      "[access] rejected linear_not_consumed: linear value `spoon` must be consumed before scope exit (castle:castle.dinner) at main.blood:5:15 (expr 7)",
+      " --> main.blood:5:15",
+      "  |",
+      "5 |     if !hot { return }",
+      " at main.blood:4:17 (expr 1): `spoon` bound here",
+      " --> main.blood:4:17",
+      "  |",
+      "4 |     let spoon = take()",
+      "  hint: consume `spoon` on every exit path (e.g. `close(move spoon)` or return it)",
+      "error: 1 definition(s) refused"
+     ]
+    }
+   ],
+   "top": true,
+   "rest": [
+    "",
+    "linear struct Spoon { id: u64 }",
+    "fn take() -> Spoon { Spoon { id: 12 } }",
+    "fn give_back(move spoon: Spoon) { let Spoon { id } = move spoon }"
+   ]
+  },
+  "defer": {
+   "title": "dinner.blood",
+   "lang": "blood",
+   "code": [
+    "fn dinner(hot: bool) {",
+    "    let spoon = take()",
+    "    defer give_back(move spoon)",
+    "    if !hot { return }",
+    "}"
+   ],
+   "runs": [
+    {
+     "cmd": "blood check",
+     "out": [
+      "ok: check"
+     ]
+    },
+    {
+     "cmd": "blood run",
+     "out": []
+    },
+    {
+     "cmd": "blood lint",
+     "out": [
+      "ok: 0 lint findings"
+     ]
+    }
+   ],
+   "top": true,
+   "rest": [
+    "",
+    "linear struct Spoon { id: u64 }",
+    "fn take() -> Spoon { Spoon { id: 12 } }",
+    "fn give_back(move spoon: Spoon) { let Spoon { id } = move spoon }"
+   ]
+  }
+ },
+ "beats": [
+  {
+   "who": "warren",
+   "text": "It was a dark night. It's always a dark night. We live in the dark.",
+   "style": "flat, nasal, patient and crushingly dull; here, attempting a hard-boiled detective's voice-over, and still crushingly dull",
+   "hold": 0.4,
+   "chapter": "Dinner",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "nook",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 960,
+       "pose": "idle",
+       "face": {
+        "hat": true
+       }
+      }
+     ],
+     "talkinghead": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "warren",
+       "z": 1.5
+      },
+      {
+       "at": 0.2,
+       "on": "warren",
+       "z": 1.75,
+       "slow": 5
+      }
+     ],
+     "dim": 0.35,
+     "tag": {
+      "at": 0.5,
+      "name": "Warren Inge",
+      "line": "detective",
+      "until": "end+0.2"
+     },
+     "props": [
+      {
+       "p": "beam",
+       "x": 900,
+       "y": 900,
+       "args": [
+        "#cfd8ff",
+        0.12
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "I brought TWELVE spoons. I've got eleven.",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything; here, quiet and dangerous",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": 380,
+       "pose": "idle",
+       "flip": false
+      },
+      {
+       "who": "kor",
+       "x": 690,
+       "pose": "idle",
+       "flip": false
+      },
+      {
+       "who": "helga",
+       "x": 980,
+       "pose": "hold",
+       "flip": true,
+       "held": "spoons"
+      },
+      {
+       "who": "freeman",
+       "x": 1270,
+       "pose": "idle",
+       "flip": true
+      },
+      {
+       "who": "doug",
+       "x": 1560,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "helga",
+       "z": 1.5
+      }
+     ],
+     "sounds": [
+      [
+       "eleven",
+       "thunder"
+      ]
+     ],
+     "shakes": [
+      {
+       "at": "eleven",
+       "k": 0.6
+      }
+     ],
+     "props": [
+      {
+       "p": "feast",
+       "x": 960,
+       "y": 925,
+       "args": [],
+       "front": true,
+       "s": 1.02
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "freeman",
+   "text": "Why is everybody looking at ME?",
+   "style": "smooth, pompous, languid and very pleased; here, far too innocent",
+   "hold": 3.1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": 380,
+       "pose": "stare",
+       "flip": false,
+       "face": {
+        "look": 1
+       }
+      },
+      {
+       "who": "kor",
+       "x": 690,
+       "pose": "stare",
+       "flip": false,
+       "face": {
+        "look": 1
+       }
+      },
+      {
+       "who": "helga",
+       "x": 980,
+       "pose": "fold",
+       "flip": false,
+       "face": {
+        "look": 1
+       }
+      },
+      {
+       "who": "freeman",
+       "x": 1270,
+       "pose": "idle",
+       "flip": true
+      },
+      {
+       "who": "doug",
+       "x": 1560,
+       "pose": "deadpan",
+       "flip": true,
+       "face": {
+        "look": 1
+       }
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1.05
+      },
+      {
+       "at": 0.5,
+       "on": "freeman",
+       "z": 1.5,
+       "slow": 1.4
+      }
+     ],
+     "props": [
+      {
+       "p": "feast",
+       "x": 960,
+       "y": 925,
+       "args": [],
+       "front": true,
+       "s": 1.02
+      }
+     ]
+    },
+    {
+     "at": "end-0.05",
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": 380,
+       "pose": "stare",
+       "flip": false,
+       "face": {
+        "look": 1
+       }
+      },
+      {
+       "who": "kor",
+       "x": 690,
+       "pose": "stare",
+       "flip": false,
+       "face": {
+        "look": 1
+       }
+      },
+      {
+       "who": "helga",
+       "x": 980,
+       "pose": "fold",
+       "flip": false,
+       "face": {
+        "look": 1
+       }
+      },
+      {
+       "who": "freeman",
+       "x": 1270,
+       "pose": "idle",
+       "flip": true
+      },
+      {
+       "who": "doug",
+       "x": 1560,
+       "pose": "deadpan",
+       "flip": true,
+       "face": {
+        "look": 1
+       }
+      }
+     ],
+     "music": "content/videos/blood/heap/music/polka.ogg",
+     "slam": {
+      "at": 0.15,
+      "top": "episode four of",
+      "title": "What We Do in the Heap",
+      "sub": "the case of the missing spoon",
+      "dur": 2.9,
+      "size": 182
+     },
+     "sounds": [
+      [
+       0.15,
+       "boom"
+      ]
+     ],
+     "mute": true,
+     "props": [
+      {
+       "p": "feast",
+       "x": 960,
+       "y": 925,
+       "args": [],
+       "front": true,
+       "s": 1.02
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "malloca",
+   "text": "Six. Hundred. YEARS.",
+   "style": "grand, imperious and delighted with herself; here, through her teeth",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": 380,
+       "pose": "angry",
+       "flip": false
+      },
+      {
+       "who": "kor",
+       "x": 690,
+       "pose": "stare",
+       "flip": false,
+       "face": {
+        "look": 1
+       }
+      },
+      {
+       "who": "helga",
+       "x": 980,
+       "pose": "fold",
+       "flip": false,
+       "face": {
+        "look": 1
+       }
+      },
+      {
+       "who": "freeman",
+       "x": 1270,
+       "pose": "shrug",
+       "flip": true
+      },
+      {
+       "who": "doug",
+       "x": 1560,
+       "pose": "deadpan",
+       "flip": true,
+       "face": {
+        "look": 1
+       }
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "malloca",
+       "z": 1.5
+      }
+     ],
+     "props": [
+      {
+       "p": "feast",
+       "x": 960,
+       "y": 925,
+       "args": [],
+       "front": true,
+       "s": 1.02
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "Nobody leaves this function.",
+   "style": "flat, nasal, patient and crushingly dull; here, flat, but it's the best moment of his life",
+   "hold": 1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 960,
+       "pose": "stare",
+       "face": {
+        "hat": true
+       },
+       "from": "right",
+       "speed": 1.1
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "warren",
+       "z": 1.5
+      }
+     ],
+     "sounds": [
+      [
+       "end",
+       "thunder"
+      ]
+     ],
+     "tag": {
+      "at": 1.2,
+      "name": "Warren Inge",
+      "line": "has waited centuries to say that",
+      "until": "end+1"
+     }
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "OK. Normally, Blood clears up after you. But some things have to be given BACK. An open file. A spoon.",
+   "chapter": "linear",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": 380,
+       "pose": "idle",
+       "flip": false
+      },
+      {
+       "who": "kor",
+       "x": 690,
+       "pose": "idle",
+       "flip": false
+      },
+      {
+       "who": "helga",
+       "x": 980,
+       "pose": "idle",
+       "flip": false
+      },
+      {
+       "who": "freeman",
+       "x": 1270,
+       "pose": "idle",
+       "flip": true
+      },
+      {
+       "who": "doug",
+       "x": 1560,
+       "flip": true,
+       "cues": [
+        {
+         "at": 0,
+         "pose": "talk"
+        },
+        {
+         "at": "file",
+         "pose": "count"
+        }
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "doug",
+       "z": 1.4
+      }
+     ],
+     "props": [
+      {
+       "p": "feast",
+       "x": 960,
+       "y": 925,
+       "args": [],
+       "front": true,
+       "s": 1.02
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "So you call it linear. That means it's given back once. Not never. And not twice.",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "dining",
+     "fact": "kept",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 300,
+       "s": 0.95
+      }
+     ],
+     "lit": [
+      {
+       "at": "linear",
+       "line": 0
+      },
+      {
+       "at": "never",
+       "line": 3,
+       "bad": true
+      }
+     ],
+     "sounds": [
+      [
+       "linear",
+       "slide"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "If you keep it, Blood won't even build.",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "dining",
+     "fact": "kept",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 300,
+       "pose": "point",
+       "s": 0.95
+      }
+     ],
+     "lit": [
+      {
+       "at": 0,
+       "line": 3,
+       "bad": true
+      }
+     ],
+     "runs": [
+      {
+       "at": 0.2,
+       "cmd": "blood check",
+       "out": [
+        {
+         "text": "linear value `spoon` must be consumed before scope exit",
+         "bad": true
+        }
+       ]
+      }
+     ],
+     "sounds": [
+      [
+       "end",
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "It says the spoon must be CONSUMED.",
+   "style": "flat, nasal, patient and crushingly dull; here, reading with suspicion",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 960,
+       "pose": "read",
+       "held": "notes",
+       "face": {
+        "hat": true
+       }
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "warren",
+       "z": 1.6
+      }
+     ],
+     "props": [
+      {
+       "p": "boom",
+       "x": 1370,
+       "y": 130,
+       "args": [],
+       "front": true,
+       "s": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "I have consumed NOTHING.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, deeply offended, with his mouth slightly full",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": 380,
+       "pose": "stare",
+       "flip": false,
+       "face": {
+        "look": 1
+       }
+      },
+      {
+       "who": "kor",
+       "x": 690,
+       "pose": "gasp",
+       "flip": false
+      },
+      {
+       "who": "helga",
+       "x": 980,
+       "pose": "idle",
+       "flip": false
+      },
+      {
+       "who": "freeman",
+       "x": 1270,
+       "pose": "idle",
+       "flip": true
+      },
+      {
+       "who": "doug",
+       "x": 1560,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "kor",
+       "z": 1.6
+      }
+     ],
+     "sounds": [
+      [
+       "end",
+       "clink"
+      ]
+     ],
+     "props": [
+      {
+       "p": "feast",
+       "x": 960,
+       "y": 925,
+       "args": [],
+       "front": true,
+       "s": 1.02
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "It just means handed over. For good.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, weary",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": 380,
+       "pose": "idle",
+       "flip": false
+      },
+      {
+       "who": "kor",
+       "x": 690,
+       "pose": "idle",
+       "flip": false
+      },
+      {
+       "who": "helga",
+       "x": 980,
+       "pose": "idle",
+       "flip": false
+      },
+      {
+       "who": "freeman",
+       "x": 1270,
+       "pose": "idle",
+       "flip": true
+      },
+      {
+       "who": "doug",
+       "x": 1560,
+       "pose": "deadpan",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "doug",
+       "z": 1.6
+      }
+     ],
+     "props": [
+      {
+       "p": "feast",
+       "x": 960,
+       "y": 925,
+       "args": [],
+       "front": true,
+       "s": 1.02
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "malloca",
+   "text": "I take things. I have never denied it. But I do not take a thing TWICE.",
+   "style": "grand, imperious and delighted with herself; here, haughty, being interviewed by the police",
+   "chapter": "The suspects",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "nook",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": 960,
+       "pose": "proud",
+       "cues": [
+        {
+         "at": "TWICE",
+         "pose": "scheme"
+        }
+       ]
+      }
+     ],
+     "talkinghead": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "malloca",
+       "z": 1.55
+      }
+     ],
+     "tag": {
+      "at": 0.2,
+      "name": "Countess Malloca",
+      "line": "suspect number one"
+     },
+     "dim": 0.2
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "I ate with my HANDS. Like a KING.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, magnificent",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "nook",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 960,
+       "pose": "proud"
+      }
+     ],
+     "talkinghead": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "kor",
+       "z": 1.55
+      }
+     ],
+     "tag": {
+      "at": 0.2,
+      "name": "Kor the Dumped",
+      "line": "has soup in his beard",
+      "until": "end+0.3"
+     },
+     "dim": 0.2
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "The bats say they've counted. And there were always eleven.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, tired",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "attic",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 960
+      }
+     ],
+     "props": [
+      {
+       "p": "bat",
+       "x": 250,
+       "y": 14,
+       "args": [],
+       "o": {
+        "seed": 0
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 640,
+       "y": 14,
+       "args": [],
+       "o": {
+        "seed": 1
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 1280,
+       "y": 14,
+       "args": [],
+       "o": {
+        "seed": 2
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 1670,
+       "y": 14,
+       "args": [],
+       "o": {
+        "seed": 3
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bubble",
+       "x": 1420,
+       "y": 330,
+       "args": [
+        "Perfect!",
+        60
+       ],
+       "at": "eleven",
+       "front": true
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "typing"
+      ],
+      [
+       "eleven",
+       "pop"
+      ]
+     ],
+     "tag": {
+      "at": 0.3,
+      "name": "Doug Bugg",
+      "line": "does not believe the bats"
+     }
+    }
+   ]
+  },
+  {
+   "who": "freeman",
+   "text": "But I gave it BACK! I finish my soup, and I give it BACK!",
+   "style": "smooth, pompous, languid and very pleased; here, wounded, protesting too much",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": 380,
+       "pose": "stare",
+       "flip": false,
+       "face": {
+        "look": 1
+       }
+      },
+      {
+       "who": "kor",
+       "x": 690,
+       "pose": "stare",
+       "flip": false,
+       "face": {
+        "look": 1
+       }
+      },
+      {
+       "who": "helga",
+       "x": 980,
+       "pose": "fold",
+       "flip": false,
+       "face": {
+        "look": 1
+       }
+      },
+      {
+       "who": "freeman",
+       "x": 1270,
+       "pose": "both",
+       "flip": true
+      },
+      {
+       "who": "doug",
+       "x": 1560,
+       "pose": "deadpan",
+       "flip": true,
+       "face": {
+        "look": 1
+       }
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "freeman",
+       "z": 1.5
+      }
+     ],
+     "props": [
+      {
+       "p": "feast",
+       "x": 960,
+       "y": 925,
+       "args": [],
+       "front": true,
+       "s": 1.02
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "He's telling the truth.",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 960,
+       "pose": "stare",
+       "face": {
+        "hat": true,
+        "look": 0
+       }
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "warren",
+       "z": 1.5
+      },
+      {
+       "at": 0.1,
+       "on": "warren",
+       "z": 2,
+       "slow": 1.2
+      }
+     ],
+     "sounds": [
+      [
+       "end",
+       "gasp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "Line four. Give back the spoon. It's right there.",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "dining",
+     "fact": "window",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 300,
+       "pose": "read",
+       "held": "notes",
+       "s": 0.95,
+       "face": {
+        "hat": true
+       }
+      }
+     ],
+     "lit": [
+      {
+       "at": "Give",
+       "line": 3
+      }
+     ],
+     "sounds": [
+      [
+       "Give",
+       "slide"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "Tell me, Helga. Was the soup hot?",
+   "style": "flat, nasal, patient and crushingly dull; here, closing in, still a monotone",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 700,
+       "pose": "pointup",
+       "face": {
+        "hat": true
+       }
+      },
+      {
+       "who": "helga",
+       "x": 1240,
+       "pose": "gasp",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 500,
+       "z": 1.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "It was gazpacho.",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything; here, horrified realisation",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "helga",
+       "x": 960,
+       "pose": "stare",
+       "face": {
+        "eye": "wide",
+        "look": 0
+       }
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "helga",
+       "z": 1.9
+      }
+     ],
+     "sounds": [
+      [
+       "end",
+       "thunder"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "Line THREE. If it isn't hot, return. He left early. He never got to line four.",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "dining",
+     "fact": "window",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 300,
+       "pose": "point",
+       "s": 0.95,
+       "face": {
+        "hat": true
+       }
+      }
+     ],
+     "lit": [
+      {
+       "at": "THREE",
+       "line": 2,
+       "bad": true
+      },
+      {
+       "at": "four",
+       "line": 3,
+       "bad": true
+      }
+     ],
+     "runs": [
+      {
+       "at": "never",
+       "cmd": "blood check",
+       "out": [
+        {
+         "text": "linear value `spoon` must be consumed before scope exit",
+         "bad": true
+        }
+       ]
+      }
+     ],
+     "sounds": [
+      [
+       "THREE",
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "malloca",
+   "text": "He went out of the WINDOW!",
+   "style": "grand, imperious and delighted with herself; here, scandalised",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "freeman",
+       "x": 1200,
+       "pose": "proud",
+       "held": "spoon",
+       "flip": false,
+       "cues": [
+        {
+         "at": 0.2,
+         "x": 1660,
+         "speed": 1.6,
+         "held": "spoon"
+        },
+        {
+         "at": 1.05,
+         "y": 1500,
+         "dur": 0.35,
+         "held": "spoon"
+        }
+       ],
+       "face": {
+        "look": 0.6
+       }
+      }
+     ],
+     "mute": true,
+     "dim": 0.12,
+     "sounds": [
+      [
+       1,
+       "window"
+      ],
+      [
+       1.5,
+       "thud"
+      ]
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1250,
+       "y": 540,
+       "z": 1.3
+      }
+     ],
+     "tag": {
+      "at": 0.1,
+      "name": "Earlier that evening",
+      "line": "the soup is cold",
+      "until": "end+0.3"
+     }
+    }
+   ]
+  },
+  {
+   "who": "freeman",
+   "text": "I was GOING to!",
+   "style": "smooth, pompous, languid and very pleased; here, cornered, like a teenager",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": 380,
+       "pose": "stare",
+       "flip": false,
+       "face": {
+        "look": 1
+       }
+      },
+      {
+       "who": "kor",
+       "x": 690,
+       "pose": "stare",
+       "flip": false,
+       "face": {
+        "look": 1
+       }
+      },
+      {
+       "who": "helga",
+       "x": 980,
+       "pose": "fold",
+       "flip": false,
+       "face": {
+        "look": 1
+       }
+      },
+      {
+       "who": "freeman",
+       "x": 1270,
+       "pose": "horror",
+       "flip": true
+      },
+      {
+       "who": "doug",
+       "x": 1560,
+       "pose": "deadpan",
+       "flip": true,
+       "face": {
+        "look": 1
+       }
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "freeman",
+       "z": 1.7
+      }
+     ],
+     "props": [
+      {
+       "p": "feast",
+       "x": 960,
+       "y": 925,
+       "args": [],
+       "front": true,
+       "s": 1.02
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "Everybody writes that bug. You tidy up at the END. Then one day, you leave in the MIDDLE.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, kindly",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": 380,
+       "pose": "idle",
+       "flip": false
+      },
+      {
+       "who": "kor",
+       "x": 690,
+       "pose": "idle",
+       "flip": false
+      },
+      {
+       "who": "helga",
+       "x": 980,
+       "pose": "idle",
+       "flip": false
+      },
+      {
+       "who": "freeman",
+       "x": 1270,
+       "pose": "idle",
+       "flip": true
+      },
+      {
+       "who": "doug",
+       "x": 1560,
+       "flip": true,
+       "cues": [
+        {
+         "at": 0,
+         "pose": "talk"
+        },
+        {
+         "at": "END",
+         "pose": "count"
+        },
+        {
+         "at": "MIDDLE",
+         "pose": "shrug"
+        }
+       ]
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "doug",
+       "z": 1.5
+      }
+     ],
+     "props": [
+      {
+       "p": "feast",
+       "x": 960,
+       "y": 925,
+       "args": [],
+       "front": true,
+       "s": 1.02
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "So don't leave it till the end. Say it as soon as you pick it UP. Defer. Give back the spoon.",
+   "hold": 0.4,
+   "chapter": "defer",
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "dining",
+     "fact": "defer",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 300,
+       "s": 0.95
+      }
+     ],
+     "lit": [
+      {
+       "at": "pick",
+       "line": 1
+      },
+      {
+       "at": "Defer",
+       "line": 2
+      }
+     ],
+     "runs": [
+      {
+       "at": "spoon",
+       "cmd": "blood check",
+       "out": [
+        {
+         "text": "ok: check",
+         "good": true
+        }
+       ]
+      }
+     ],
+     "sounds": [
+      [
+       "Defer",
+       "pop"
+      ],
+      [
+       "end",
+       "ding"
+      ]
+     ],
+     "music": "content/videos/blood/heap/music/polka.ogg"
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "Now it happens however you leave. By the door, or by the window.",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "dining",
+     "fact": "defer",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 300,
+       "pose": "both",
+       "s": 0.95
+      }
+     ],
+     "lit": [
+      {
+       "at": "door",
+       "line": 4
+      },
+      {
+       "at": "window",
+       "line": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "freeman",
+   "text": "So this... DEFER. It's how you say...",
+   "style": "smooth, pompous, languid and very pleased; here, very slowly working something out",
+   "hold": 0.6,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "freeman",
+       "x": 960,
+       "pose": "clutch",
+       "face": {
+        "look": 0
+       }
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "freeman",
+       "z": 1.5
+      },
+      {
+       "at": 0.3,
+       "on": "freeman",
+       "z": 1.9,
+       "slow": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "freeman",
+   "text": "I'm GOING to.",
+   "style": "smooth, pompous, languid and very pleased; here, hushed, holy wonder",
+   "hold": 1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "freeman",
+       "x": 960,
+       "pose": "stare",
+       "stare": true,
+       "face": {
+        "eye": "wide",
+        "look": 0,
+        "brow": 12
+       }
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "freeman",
+       "z": 2.1
+      }
+     ],
+     "sounds": [
+      [
+       "end",
+       "choir"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "...Yeah. That's exactly what it is.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, surprised to find he agrees",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 960,
+       "pose": "stare",
+       "face": {
+        "eye": "wide"
+       }
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "doug",
+       "z": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "freeman",
+   "text": "Six hundred years! I was ahead of my TIME!",
+   "style": "smooth, pompous, languid and very pleased; here, triumphant, vindicated",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "freeman",
+       "x": 960,
+       "pose": "arms"
+      },
+      {
+       "who": "malloca",
+       "x": 420,
+       "pose": "fold",
+       "face": {
+        "eye": "half"
+       }
+      }
+     ],
+     "music": "content/videos/blood/heap/music/polka.ogg",
+     "sounds": [
+      [
+       "TIME",
+       "fanfare"
+      ]
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 820,
+       "y": 520,
+       "z": 1.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "malloca",
+   "text": "Except that THIS one DOES it.",
+   "style": "grand, imperious and delighted with herself; here, withering",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "freeman",
+       "x": 960,
+       "pose": "sad"
+      },
+      {
+       "who": "malloca",
+       "x": 420,
+       "pose": "point",
+       "flip": false
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "malloca",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "freeman",
+   "text": "Helga. Your spoon.",
+   "style": "smooth, pompous, languid and very pleased; here, solemn, like surrendering a sword",
+   "hold": 0.9,
+   "chapter": "Twelve",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "freeman",
+       "x": 640,
+       "pose": "offer",
+       "held": "spoon",
+       "flip": false
+      },
+      {
+       "who": "helga",
+       "x": 1200,
+       "pose": "stare",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "x": 920,
+       "y": 500,
+       "z": 1.35
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "Twelve.",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything; here, deeply satisfied",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "freeman",
+       "x": 640,
+       "pose": "proud",
+       "flip": false
+      },
+      {
+       "who": "helga",
+       "x": 1200,
+       "pose": "hold",
+       "held": "spoons",
+       "flip": true
+      },
+      {
+       "who": "doug",
+       "x": 300,
+       "pose": "gasp"
+      },
+      {
+       "who": "kor",
+       "x": 1560,
+       "pose": "cry",
+       "flip": true
+      }
+     ],
+     "music": "content/videos/blood/heap/music/polka.ogg",
+     "sounds": [
+      [
+       0,
+       "choir"
+      ],
+      [
+       0.1,
+       "clink"
+      ]
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1.05
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "malloca",
+   "text": "Darling. Do that AGAIN.",
+   "style": "grand, imperious and delighted with herself; here, breathless, seeing her husband in a new light",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": 700,
+       "pose": "clutch",
+       "face": {
+        "eye": "wide",
+        "brow": 12
+       }
+      },
+      {
+       "who": "freeman",
+       "x": 1180,
+       "pose": "proud",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "malloca",
+       "z": 1.6
+      }
+     ],
+     "hush": true
+    }
+   ]
+  },
+  {
+   "who": "freeman",
+   "text": "I can't.",
+   "style": "smooth, pompous, languid and very pleased; here, honest and sad",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": 700,
+       "pose": "clutch"
+      },
+      {
+       "who": "freeman",
+       "x": 1180,
+       "pose": "stare",
+       "flip": true,
+       "face": {
+        "look": 0
+       }
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "freeman",
+       "z": 1.7
+      }
+     ],
+     "hush": true
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "Once. That's what linear means. Exactly once.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, helpfully",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 960,
+       "pose": "pointup"
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "doug",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "Case closed. I've only got forty pages of small print. Blood is early pre-alpha...",
+   "style": "flat, nasal, patient and crushingly dull; here, settling in happily",
+   "hold": 0.7,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 960,
+       "pose": "read",
+       "held": "notes",
+       "face": {
+        "hat": true
+       }
+      },
+      {
+       "who": "malloca",
+       "x": 250,
+       "pose": "idle",
+       "cues": [
+        {
+         "at": "forty",
+         "x": 2300,
+         "speed": 2.4
+        }
+       ]
+      },
+      {
+       "who": "kor",
+       "x": 480,
+       "pose": "idle",
+       "cues": [
+        {
+         "at": "small",
+         "x": 2300,
+         "speed": 2.4
+        }
+       ]
+      },
+      {
+       "who": "freeman",
+       "x": 1420,
+       "pose": "idle",
+       "flip": true,
+       "cues": [
+        {
+         "at": "forty",
+         "x": 2300,
+         "speed": 1.8
+        }
+       ]
+      }
+     ],
+     "sounds": [
+      [
+       "print",
+       "window"
+      ],
+      [
+       "end",
+       "window"
+      ]
+     ],
+     "props": [
+      {
+       "p": "boom",
+       "x": 1300,
+       "y": 130,
+       "args": [],
+       "front": true,
+       "s": 0.9
+      }
+     ],
+     "tag": {
+      "at": 0.2,
+      "name": "Warren Inge",
+      "line": "solved it",
+      "until": 2.6
+     }
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "They've all left by the window.",
+   "hold": 0.7,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "warren",
+       "x": 960,
+       "pose": "stare",
+       "held": "notes",
+       "face": {
+        "hat": true,
+        "look": 0
+       }
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "warren",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "It's the SUN! Spoons in the BAG! Go, go, GO!",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything; here, barking orders like a general",
+   "hold": 0.7,
+   "chapter": "Daylight",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "dining",
+     "chars": [
+      {
+       "who": "helga",
+       "x": 400,
+       "pose": "hold",
+       "held": "spoons",
+       "flip": false,
+       "cues": [
+        {
+         "at": "Go",
+         "x": 2300,
+         "speed": 1.9
+        }
+       ]
+      },
+      {
+       "who": "warren",
+       "x": 820,
+       "pose": "idle",
+       "held": "notes",
+       "cues": [
+        {
+         "at": "go#2",
+         "x": 2300,
+         "speed": 1.3
+        }
+       ]
+      }
+     ],
+     "sunup": true,
+     "music": "content/videos/blood/heap/music/chase.ogg",
+     "shakes": [
+      {
+       "at": 0.1,
+       "k": 0.6
+      }
+     ],
+     "sounds": [
+      [
+       0.1,
+       "hiss"
+      ],
+      [
+       "end",
+       "window"
+      ]
+     ],
+     "props": [
+      {
+       "p": "beam",
+       "x": 1300,
+       "y": 900,
+       "args": [
+        "#ffe2a0",
+        0.35
+       ],
+       "front": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "If it has to be given back, call it linear. And say defer the moment you pick it up.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, calm, alone at last, almost happy",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "morning",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 760
+      }
+     ],
+     "sounds": [
+      [
+       0.1,
+       "rooster"
+      ]
+     ],
+     "props": [
+      {
+       "p": "bat",
+       "x": 1240,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 1450,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 1660,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1
+      },
+      {
+       "at": "And",
+       "on": "doug",
+       "z": 1.4,
+       "slow": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "And next time, I'm having a day OFF.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, like a man who has never said it before",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "morning",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 760,
+       "pose": "sip",
+       "held": "mug"
+      }
+     ],
+     "props": [
+      {
+       "p": "bat",
+       "x": 1240,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 1450,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 1660,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "doug",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "freeman",
+   "text": "Subscribe? I'm GOING to.",
+   "style": "smooth, pompous, languid and very pleased; here, smug",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "crypt",
+     "chars": [
+      {
+       "who": "freeman",
+       "x": -260,
+       "pose": "proud",
+       "face": {
+        "look": 0
+       },
+       "cues": [
+        {
+         "at": 0.1,
+         "x": 320,
+         "speed": 2,
+         "slide": true,
+         "back": true
+        }
+       ]
+      }
+     ],
+     "link": "like & subscribe  ·  more Blood, free",
+     "sounds": [
+      [
+       0,
+       "creak"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

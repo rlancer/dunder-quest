@@ -1,0 +1,3170 @@
+{
+ "series": "What We Do in the Heap",
+ "episode": 3,
+ "title": "For as long as you're looking at it",
+ "summary": "Borrowing in the Blood programming language: looking at a value, changing it with mut or keeping it with move, and why nobody can change it while somebody's still looking.",
+ "level": "beginner",
+ "duration": "2 min 54 sec",
+ "durationIso": "PT2M54S",
+ "thumbnail": "videos/blood-borrowing-the-axe.png",
+ "thumbnailAlt": "Paper puppets: Kor, a vampire warlord, staring wide-eyed at an axe on a cushion, while Helga waits behind him with a paintbrush.",
+ "thumb": {
+  "back": "workshop",
+  "dim": 0.2,
+  "lines": [
+   [
+    "Don't",
+    90,
+    250,
+    230
+   ],
+   [
+    "blink",
+    90,
+    480,
+    300,
+    "#f4d58a"
+   ]
+  ],
+  "chars": [
+   {
+    "who": "kor",
+    "x": 1120,
+    "pose": "stare",
+    "s": 1.5,
+    "y": 1420,
+    "flip": false,
+    "face": {
+     "eye": "wide",
+     "look": 1,
+     "lookY": 0.3,
+     "brow": 10
+    }
+   },
+   {
+    "who": "helga",
+    "x": 820,
+    "pose": "hold",
+    "s": 0.8,
+    "y": 1010,
+    "held": "brush",
+    "flip": false
+   }
+  ],
+  "props": [
+   {
+    "p": "bareaxe",
+    "x": 1600,
+    "y": 830,
+    "args": [],
+    "s": 1.5,
+    "front": true
+   }
+  ]
+ },
+ "wall": "hooks",
+ "url": "dunderquest.com/learn/blood",
+ "fps": 24,
+ "tempo": 1.12,
+ "lipsync": true,
+ "deepTimes": true,
+ "art": {
+  "crypt": "content/videos/blood/heap/art/crypt.jpg",
+  "grain": "content/videos/blood/heap/art/grain.jpg",
+  "morning": "content/videos/blood/heap/art/morning.jpg",
+  "nook": "content/videos/blood/heap/art/nook.jpg",
+  "workshop": "content/videos/blood/heap/art/workshop.jpg"
+ },
+ "music": {
+  "file": "content/videos/blood/heap/music/polka.ogg",
+  "gain_db": -11,
+  "duck": {
+   "ratio": 5
+  }
+ },
+ "sfxFiles": {
+  "bats": "content/videos/blood/sfx/bats.ogg",
+  "bonk": "content/videos/blood/heap/sfx/bonk.ogg",
+  "boom": "content/videos/python/sfx/boom.ogg",
+  "choir": "content/videos/python/sfx/choir.ogg",
+  "clink": "content/videos/blood/heap/sfx/clink.ogg",
+  "crash": "content/videos/blood/heap/sfx/crash.ogg",
+  "creak": "content/videos/blood/sfx/creak.ogg",
+  "ding": "content/videos/python/sfx/ding.ogg",
+  "gasp": "content/videos/git/sfx/gasp.ogg",
+  "hiss": "content/videos/blood/heap/sfx/hiss.ogg",
+  "paint": "content/videos/blood/heap/sfx/paint.ogg",
+  "parp": "content/videos/git/sfx/parp.ogg",
+  "pop": "content/videos/python/sfx/pop.ogg",
+  "rooster": "content/videos/blood/heap/sfx/rooster.ogg",
+  "slide": "content/videos/python/sfx/slide.ogg",
+  "snore": "content/videos/blood/heap/sfx/snore.ogg",
+  "stamp": "content/videos/git/sfx/stamp.ogg",
+  "thunder": "content/videos/python/sfx/thunder.ogg"
+ },
+ "sfxGain": {
+  "bats": -14,
+  "bonk": -8,
+  "boom": -10,
+  "choir": -12,
+  "clink": -11,
+  "crash": -7,
+  "creak": -13,
+  "ding": -13,
+  "gasp": -12,
+  "hiss": -10,
+  "paint": -11,
+  "parp": -9,
+  "pop": -14,
+  "rooster": -13,
+  "slide": -13,
+  "snore": -9,
+  "stamp": -9,
+  "thunder": -9
+ },
+ "cast": {
+  "kor": {
+   "name": "Kor the Dumped",
+   "voice": "google:Algenib",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful"
+  },
+  "malloca": {
+   "name": "Countess Malloca",
+   "voice": "google:Gacrux",
+   "style": "grand, imperious and delighted with herself"
+  },
+  "freeman": {
+   "name": "Baron Freeman",
+   "voice": "google:Algieba",
+   "style": "smooth, pompous, languid and very pleased"
+  },
+  "warren": {
+   "name": "Warren Inge",
+   "voice": "google:Schedar",
+   "style": "flat, nasal, patient and crushingly dull"
+  },
+  "doug": {
+   "name": "Doug Bugg",
+   "voice": "google:Achird",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift"
+  },
+  "helga": {
+   "name": "Helga",
+   "voice": "google:Sulafat",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything"
+  }
+ },
+ "chapters": [
+  {
+   "at": "0:00",
+   "title": "Don't blink"
+  },
+  {
+   "at": "0:26",
+   "title": "Look, change, keep"
+  },
+  {
+   "at": "0:51",
+   "title": "Still looking"
+  },
+  {
+   "at": "1:44",
+   "title": "The last look"
+  },
+  {
+   "at": "2:11",
+   "title": "Green"
+  },
+  {
+   "at": "2:32",
+   "title": "Daylight"
+  }
+ ],
+ "youtube": {
+  "title": "Borrowing Without the Paperwork: Blood, by Vampires | What We Do in the Heap, Ep 3",
+  "description": "Borrowing in the Blood programming language: looking at a value, changing it with mut or keeping it with move, and why nobody can change it while somebody's still looking.\n\nHelga says Kor can have the axe for as long as he's looking at it, so he refuses to blink, and she can't paint it. Lots of readers or one writer, views that last until their final use, and the trap in a coding agent's favourite fix: cloning things until the compiler stops complaining.\n\nA parody of What We Do in the Shadows, with our own cast. Not affiliated with or endorsed by its makers, or by Blood's.\n\nEvery program here was compiled in Blood 0.0.28, and the finished ones run. Blood is early pre-alpha: it will change a lot, and its ownership checker has known gaps, so it can still miss a mistake. Blood: https://github.com/anomalyco/blood\n\nChapters\n0:00 Don't blink\n0:26 Look, change, keep\n0:51 Still looking\n1:44 The last look\n2:11 Green\n2:32 Daylight\n\nMore Blood, free: one-minute videos at https://dunderquest.com/learn/blood/\n\nLike and subscribe for more Dunder Quest coding lessons! #programming #blood #coding",
+  "tags": [
+   "blood programming language",
+   "blood lang",
+   "borrowing",
+   "borrow checker",
+   "ownership",
+   "lifetimes",
+   "mutable and immutable",
+   "clone",
+   "coding agents",
+   "new programming language",
+   "learn programming",
+   "what we do in the shadows parody"
+  ],
+  "playlists": [
+   "What We Do in the Heap",
+   "Lessons"
+  ],
+  "video": ""
+ },
+ "facts": {
+  "three": {
+   "title": "axe.blood",
+   "lang": "blood",
+   "code": [
+    "fn admire(x: str) -> view str { x }",
+    "fn paint(mut x: str) { x.push(\" (green)\") }",
+    "fn keep(move x: str) {}"
+   ],
+   "runs": [
+    {
+     "cmd": "blood check",
+     "out": [
+      "ok: check"
+     ]
+    },
+    {
+     "cmd": "blood run",
+     "out": []
+    },
+    {
+     "cmd": "blood lint",
+     "out": [
+      "ok: 0 lint findings"
+     ]
+    }
+   ],
+   "top": true,
+   "rest": []
+  },
+  "many": {
+   "title": "axe.blood",
+   "lang": "blood",
+   "code": [
+    "let axe = \"Helga's axe\"",
+    "let kor = admire(axe)",
+    "let baron = admire(axe)",
+    "print(kor)?",
+    "print(baron)?"
+   ],
+   "runs": [
+    {
+     "cmd": "blood check",
+     "out": [
+      "ok: check"
+     ]
+    },
+    {
+     "cmd": "blood run",
+     "out": [
+      "Helga's axeHelga's axe"
+     ]
+    },
+    {
+     "cmd": "blood lint",
+     "out": [
+      "ok: 0 lint findings"
+     ]
+    }
+   ]
+  },
+  "looking": {
+   "title": "axe.blood",
+   "lang": "blood",
+   "code": [
+    "let axe = \"Helga's axe\"",
+    "let look = admire(axe)",
+    "paint(mut axe)",
+    "print(look)?"
+   ],
+   "runs": [
+    {
+     "cmd": "blood check",
+     "out": [
+      "[access] rejected live_view: cannot mutate or move `axe` while view `look` borrows it (borrowed at expr 3) — finish using `look` first or `.clone()` it (castle:castle.main) at main.blood:14:5 (expr 6)",
+      "  --> main.blood:14:5",
+      "   |",
+      "14 |     paint(mut axe)",
+      " at main.blood:13:16 (expr 3): `look` borrows `axe` here",
+      "  --> main.blood:13:16",
+      "   |",
+      "13 |     let look = admire(axe)",
+      "error: 1 definition(s) refused"
+     ]
+    },
+    {
+     "cmd": "blood lint",
+     "out": [
+      "[access] rejected live_view: cannot mutate or move `axe` while view `look` borrows it (borrowed at expr 3) — finish using `look` first or `.clone()` it (castle:castle.main) at main.blood:14:5 (expr 6)",
+      "  --> main.blood:14:5",
+      "   |",
+      "14 |     paint(mut axe)",
+      " at main.blood:13:16 (expr 3): `look` borrows `axe` here",
+      "  --> main.blood:13:16",
+      "   |",
+      "13 |     let look = admire(axe)",
+      "error: 1 definition(s) refused"
+     ]
+    }
+   ]
+  },
+  "copied": {
+   "title": "axe.blood",
+   "lang": "blood",
+   "code": [
+    "let axe = \"Helga's axe\"",
+    "let look = admire(axe)",
+    "let copy = axe.clone()",
+    "paint(mut copy)",
+    "print(look)?"
+   ],
+   "runs": [
+    {
+     "cmd": "blood check",
+     "out": [
+      "ok: check"
+     ]
+    },
+    {
+     "cmd": "blood run",
+     "out": [
+      "Helga's axe"
+     ]
+    },
+    {
+     "cmd": "blood lint",
+     "out": [
+      "ok: 0 lint findings"
+     ]
+    }
+   ]
+  },
+  "looked": {
+   "title": "axe.blood",
+   "lang": "blood",
+   "code": [
+    "let axe = \"Helga's axe\"",
+    "let look = admire(axe)",
+    "print(look)?",
+    "paint(mut axe)",
+    "print(axe)?"
+   ],
+   "runs": [
+    {
+     "cmd": "blood check",
+     "out": [
+      "ok: check"
+     ]
+    },
+    {
+     "cmd": "blood run",
+     "out": [
+      "Helga's axeHelga's axe (green)"
+     ]
+    },
+    {
+     "cmd": "blood lint",
+     "out": [
+      "ok: 0 lint findings"
+     ]
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "who": "kor",
+   "text": "I have not blinked since TUESDAY.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, hoarse, strained, through gritted teeth",
+   "hold": 0.5,
+   "chapter": "Don't blink",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "nook",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 960,
+       "pose": "stare",
+       "stare": true,
+       "still": true,
+       "flip": false,
+       "face": {
+        "eye": "wide",
+        "look": 1,
+        "lookY": 0.1,
+        "stare": true
+       }
+      }
+     ],
+     "talkinghead": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "kor",
+       "z": 1.6
+      },
+      {
+       "at": 0.2,
+       "on": "kor",
+       "z": 2.2,
+       "slow": 3
+      }
+     ],
+     "tag": {
+      "at": 0.4,
+      "name": "Kor the Dumped",
+      "line": "is looking at an axe",
+      "until": "end+0.4"
+     }
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "Helga said he could borrow the axe. For as long as he's looking at it.",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 650,
+       "pose": "stare",
+       "flip": false,
+       "stare": true,
+       "face": {
+        "eye": "wide",
+        "look": 1,
+        "lookY": 0.1,
+        "stare": true
+       }
+      },
+      {
+       "who": "doug",
+       "x": 1500,
+       "pose": "sip",
+       "held": "mug",
+       "flip": true
+      }
+     ],
+     "music": "content/videos/blood/heap/music/polka.ogg",
+     "tag": {
+      "at": 0.3,
+      "name": "Doug Bugg",
+      "line": "can blink"
+     },
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        null,
+        null
+       ],
+       "s": 0.82
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "It was a figure of SPEECH.",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything; here, deadpan",
+   "hold": 3.1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 650,
+       "pose": "stare",
+       "flip": false,
+       "stare": true,
+       "face": {
+        "eye": "wide",
+        "look": 1,
+        "lookY": 0.1,
+        "stare": true
+       }
+      },
+      {
+       "who": "helga",
+       "x": 1400,
+       "pose": "hips",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "helga",
+       "z": 1.7
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        null,
+        null
+       ],
+       "s": 0.82
+      }
+     ]
+    },
+    {
+     "at": "end-0.05",
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 650,
+       "pose": "stare",
+       "flip": false,
+       "stare": true,
+       "face": {
+        "eye": "wide",
+        "look": 1,
+        "lookY": 0.1,
+        "stare": true
+       }
+      },
+      {
+       "who": "helga",
+       "x": 1400,
+       "pose": "hips",
+       "flip": true
+      }
+     ],
+     "slam": {
+      "at": 0.15,
+      "top": "episode three of",
+      "title": "What We Do in the Heap",
+      "sub": "for as long as you're looking at it",
+      "dur": 2.9,
+      "size": 182
+     },
+     "sounds": [
+      [
+       0.15,
+       "boom"
+      ]
+     ],
+     "mute": true,
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        null,
+        null
+       ],
+       "s": 0.82
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "I need it back. I'm painting it for the craft fair. Green. With little flowers.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 650,
+       "pose": "stare",
+       "flip": false,
+       "stare": true,
+       "face": {
+        "eye": "wide",
+        "look": 1,
+        "lookY": 0.1,
+        "stare": true
+       }
+      },
+      {
+       "who": "helga",
+       "x": 1380,
+       "pose": "hold",
+       "held": "brush",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1060,
+       "y": 540,
+       "z": 1.1
+      }
+     ],
+     "tag": {
+      "at": 0.3,
+      "name": "Helga",
+      "line": "has a stall",
+      "until": 3,
+      "side": "right"
+     },
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        null,
+        null
+       ],
+       "s": 0.82
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "Little FLOWERS?",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, appalled",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 650,
+       "pose": "horror",
+       "flip": false,
+       "stare": true,
+       "face": {
+        "eye": "wide",
+        "look": 1,
+        "lookY": 0.1,
+        "stare": true
+       }
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "kor",
+       "z": 1.8
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0.1,
+       "k": 0.8
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        null,
+        null
+       ],
+       "s": 0.82
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "I've got some notes about blinking.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 560,
+       "pose": "stare",
+       "flip": false,
+       "stare": true,
+       "face": {
+        "eye": "wide",
+        "look": 1,
+        "lookY": 0.1,
+        "stare": true
+       }
+      },
+      {
+       "who": "warren",
+       "x": 1440,
+       "pose": "hold",
+       "held": "notes",
+       "flip": true,
+       "from": "right",
+       "speed": 0.9
+      }
+     ],
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        null,
+        null
+       ],
+       "s": 0.82
+      },
+      {
+       "p": "boom",
+       "x": 1700,
+       "y": 90,
+       "args": [],
+       "front": true,
+       "s": 0.9
+      }
+     ],
+     "tag": {
+      "at": 0.4,
+      "name": "Warren Inge",
+      "line": "has notes about blinking",
+      "until": "end+0.1",
+      "side": "right"
+     }
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "Not NOW, Warren.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, snapping, still staring straight ahead",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 560,
+       "pose": "angry",
+       "flip": false,
+       "stare": true,
+       "face": {
+        "eye": "wide",
+        "look": 1,
+        "lookY": 0.1,
+        "stare": true
+       }
+      },
+      {
+       "who": "warren",
+       "x": 1440,
+       "pose": "sad",
+       "held": "notes",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "kor",
+       "z": 1.6
+      }
+     ],
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        null,
+        null
+       ],
+       "s": 0.82
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "In Blood, there are three ways to hand something over. One. They can LOOK at it. That's what you get if you don't say anything.",
+   "chapter": "Look, change, keep",
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "workshop",
+     "fact": "three",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 300,
+       "s": 0.95
+      }
+     ],
+     "lit": [
+      {
+       "at": "One",
+       "line": 0
+      }
+     ],
+     "sounds": [
+      [
+       "One",
+       "slide"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "Number two. They can CHANGE it. For that, you write mut.",
+   "say": "Number two. They can change it. For that, you write mute.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "workshop",
+     "fact": "three",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 300,
+       "pose": "count",
+       "s": 0.95
+      }
+     ],
+     "lit": [
+      {
+       "at": 0,
+       "line": 1
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "slide"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "malloca",
+   "text": "And THREE?",
+   "style": "grand, imperious and delighted with herself; here, suddenly very interested",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": 960,
+       "pose": "lean",
+       "face": {
+        "look": 0
+       }
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "malloca",
+       "z": 1.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "Number three. They get to KEEP it. That's move.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, reluctantly",
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "workshop",
+     "fact": "three",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 300,
+       "pose": "deadpan",
+       "s": 0.95
+      }
+     ],
+     "lit": [
+      {
+       "at": 0,
+       "line": 2
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "slide"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "malloca",
+   "text": "I LIKE move.",
+   "style": "grand, imperious and delighted with herself; here, purring",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": 960,
+       "pose": "scheme",
+       "face": {
+        "eye": "normal"
+       }
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "malloca",
+       "z": 1.8
+      }
+     ],
+     "sounds": [
+      [
+       "end",
+       "clink"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "Now, lots of people can look at the same time. That's fine. Nobody's changing anything.",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 600,
+       "pose": "stare",
+       "flip": false,
+       "stare": true,
+       "face": {
+        "eye": "wide",
+        "look": 1,
+        "lookY": 0.1,
+        "stare": true
+       }
+      },
+      {
+       "who": "malloca",
+       "x": 310,
+       "pose": "stare",
+       "flip": false
+      },
+      {
+       "who": "freeman",
+       "x": 1330,
+       "pose": "stare",
+       "flip": true
+      },
+      {
+       "who": "doug",
+       "x": 1650,
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        null,
+        null
+       ],
+       "s": 0.82
+      }
+     ]
+    },
+    {
+     "at": "@fine",
+     "kind": "panel",
+     "back": "workshop",
+     "fact": "many",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 300,
+       "pose": "both",
+       "s": 0.95
+      }
+     ],
+     "lit": [
+      {
+       "at": 0,
+       "line": 1,
+       "soft": true
+      },
+      {
+       "at": 0.5,
+       "line": 2,
+       "soft": true
+      }
+     ],
+     "runs": [
+      {
+       "at": 0.2,
+       "cmd": "blood check",
+       "out": [
+        {
+         "text": "ok: check",
+         "good": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "freeman",
+   "text": "It's... an axe.",
+   "style": "smooth, pompous, languid and very pleased; here, trying very hard to find it interesting",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 600,
+       "pose": "stare",
+       "flip": false,
+       "stare": true,
+       "face": {
+        "eye": "wide",
+        "look": 1,
+        "lookY": 0.1,
+        "stare": true
+       }
+      },
+      {
+       "who": "malloca",
+       "x": 310,
+       "pose": "fold",
+       "flip": false,
+       "face": {
+        "eye": "half"
+       }
+      },
+      {
+       "who": "freeman",
+       "x": 1330,
+       "pose": "deadpan",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "freeman",
+       "z": 1.7
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        null,
+        null
+       ],
+       "s": 0.82
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "Right. Budge up. I'm painting.",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything; here, brisk",
+   "hold": 1,
+   "chapter": "Still looking",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 600,
+       "pose": "stare",
+       "flip": false,
+       "stare": true,
+       "face": {
+        "eye": "wide",
+        "look": 1,
+        "lookY": 0.1,
+        "stare": true
+       }
+      },
+      {
+       "who": "helga",
+       "x": 1900,
+       "pose": "offer",
+       "held": "brush",
+       "flip": true,
+       "cues": [
+        {
+         "at": 0.1,
+         "x": 1230,
+         "speed": 1.3
+        },
+        {
+         "at": "end+0.1",
+         "x": 1275,
+         "back": true,
+         "pose": "press",
+         "held": "brush",
+         "flip": true
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        null,
+        null
+       ],
+       "s": 0.82
+      },
+      {
+       "p": "stars",
+       "x": 1130,
+       "y": 380,
+       "args": [],
+       "at": "end+0.1",
+       "until": "end+1",
+       "front": true,
+       "wobble": 8
+      }
+     ],
+     "sounds": [
+      [
+       "end+0.08",
+       "bonk"
+      ]
+     ],
+     "shakes": [
+      {
+       "at": "end+0.1",
+       "k": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "You can't. He's got a VIEW of it, and he's going to use it again, down here. So nobody can change it up there.",
+   "hold": 0.9,
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "workshop",
+     "fact": "looking",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 300,
+       "s": 0.95
+      }
+     ],
+     "lit": [
+      {
+       "at": "VIEW",
+       "line": 1
+      },
+      {
+       "at": "down",
+       "line": 3
+      },
+      {
+       "at": "nobody",
+       "line": 2,
+       "bad": true
+      }
+     ],
+     "runs": [
+      {
+       "at": "nobody",
+       "cmd": "blood check",
+       "out": [
+        {
+         "text": "cannot mutate or move `axe` while view `look` borrows it",
+         "bad": true
+        }
+       ]
+      }
+     ],
+     "sounds": [
+      [
+       "end",
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "How does it know how long he'll be?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 600,
+       "pose": "stare",
+       "flip": false,
+       "stare": true,
+       "face": {
+        "eye": "wide",
+        "look": 1,
+        "lookY": 0.1,
+        "stare": true
+       }
+      },
+      {
+       "who": "helga",
+       "x": 1330,
+       "pose": "shrug",
+       "flip": true
+      },
+      {
+       "who": "doug",
+       "x": 1660,
+       "pose": "idle",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        null,
+        null
+       ],
+       "s": 0.82
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "Blood finds the last time he looks at it. You don't have to write that down.",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 600,
+       "pose": "stare",
+       "flip": false,
+       "stare": true,
+       "face": {
+        "eye": "wide",
+        "look": 1,
+        "lookY": 0.1,
+        "stare": true
+       }
+      },
+      {
+       "who": "helga",
+       "x": 1330,
+       "pose": "idle",
+       "flip": true
+      },
+      {
+       "who": "doug",
+       "x": 1660,
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "doug",
+       "z": 1.6
+      }
+     ],
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        null,
+        null
+       ],
+       "s": 0.82
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "And when's the last time he'll look at it?",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 600,
+       "pose": "stare",
+       "flip": false,
+       "stare": true,
+       "face": {
+        "eye": "wide",
+        "look": 1,
+        "lookY": 0.1,
+        "stare": true
+       }
+      },
+      {
+       "who": "helga",
+       "x": 1330,
+       "pose": "fold",
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 1000,
+       "y": 540,
+       "z": 1.15
+      }
+     ],
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        null,
+        null
+       ],
+       "s": 0.82
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "NEVER.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, a terrible vow, quiet and deadly",
+   "hold": 0.7,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 600,
+       "pose": "stare",
+       "flip": false,
+       "stare": true,
+       "face": {
+        "eye": "wide",
+        "look": 1,
+        "lookY": 0.1,
+        "stare": true
+       }
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "kor",
+       "z": 1.6
+      },
+      {
+       "at": 0.1,
+       "on": "kor",
+       "z": 2.5
+      }
+     ],
+     "hush": true,
+     "sounds": [
+      [
+       0.1,
+       "thunder"
+      ]
+     ],
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        null,
+        null
+       ],
+       "s": 0.82
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "freeman",
+   "text": "Ooh! Kor! Look over HERE! It is I. Helga.",
+   "style": "smooth, pompous, languid and very pleased; here, putting on a terrible high squeaky pretend lady's voice, enjoying it far too much",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 600,
+       "pose": "stare",
+       "flip": false,
+       "stare": true,
+       "face": {
+        "eye": "wide",
+        "look": 1,
+        "lookY": 0.1,
+        "stare": true
+       }
+      },
+      {
+       "who": "freeman",
+       "x": 1380,
+       "pose": "arms",
+       "face": {
+        "wig": true
+       },
+       "flip": true
+      }
+     ],
+     "music": "content/videos/blood/heap/music/polka.ogg",
+     "tag": {
+      "at": 0.2,
+      "name": "Baron Freeman",
+      "line": "is Helga again",
+      "until": "end",
+      "side": "right"
+     },
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        null,
+        null
+       ],
+       "s": 0.82
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "No.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, flat",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 600,
+       "pose": "stare",
+       "flip": false,
+       "stare": true,
+       "face": {
+        "eye": "wide",
+        "look": 1,
+        "lookY": 0.1,
+        "stare": true
+       }
+      },
+      {
+       "who": "freeman",
+       "x": 1380,
+       "pose": "sad",
+       "face": {
+        "wig": true
+       },
+       "flip": true
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "kor",
+       "z": 1.7
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        null,
+        null
+       ],
+       "s": 0.82
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "malloca",
+   "text": "BOO!",
+   "style": "grand, imperious and delighted with herself; here, very loud and sudden",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 600,
+       "pose": "stare",
+       "flip": false,
+       "stare": true,
+       "face": {
+        "eye": "wide",
+        "look": 1,
+        "lookY": 0.1,
+        "stare": true
+       }
+      },
+      {
+       "who": "malloca",
+       "x": 330,
+       "pose": "arms",
+       "flip": false
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0.05,
+       "k": 1.4
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "parp"
+      ]
+     ],
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        null,
+        null
+       ],
+       "s": 0.82
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "I have been MARRIED. I do not frighten.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, grim",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 600,
+       "pose": "stare",
+       "flip": false,
+       "stare": true,
+       "face": {
+        "eye": "wide",
+        "look": 1,
+        "lookY": 0.1,
+        "stare": true
+       }
+      },
+      {
+       "who": "malloca",
+       "x": 330,
+       "pose": "fold",
+       "flip": false
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "kor",
+       "z": 1.7
+      }
+     ],
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        null,
+        null
+       ],
+       "s": 0.82
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "One of the bats says it's fixed it.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, wary",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 560,
+       "pose": "stare",
+       "flip": false,
+       "stare": true,
+       "face": {
+        "eye": "wide",
+        "look": 1,
+        "lookY": 0.1,
+        "stare": true
+       }
+      },
+      {
+       "who": "doug",
+       "x": 1500,
+       "pose": "pointup",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        null,
+        null
+       ],
+       "s": 0.82
+      },
+      {
+       "p": "bat",
+       "x": 1230,
+       "y": 14,
+       "args": [],
+       "o": {
+        "seed": 3
+       },
+       "s": 1.2
+      },
+      {
+       "p": "bubble",
+       "x": 1330,
+       "y": 330,
+       "args": [
+        "Perfect!",
+        60
+       ],
+       "at": 0.6,
+       "front": true
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "bats"
+      ],
+      [
+       0.6,
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "Why have I got SIX axes?",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything; here, alarmed",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "helga",
+       "x": 960,
+       "pose": "horror"
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "bareaxe",
+       "x": 260,
+       "y": 300,
+       "args": [
+        null,
+        null
+       ],
+       "at": 0.05,
+       "rot": -8,
+       "s": 0.7,
+       "front": true
+      },
+      {
+       "p": "bareaxe",
+       "x": 560,
+       "y": 640,
+       "args": [
+        null,
+        null
+       ],
+       "at": 0.15000000000000002,
+       "rot": 10,
+       "s": 0.7,
+       "front": true
+      },
+      {
+       "p": "bareaxe",
+       "x": 330,
+       "y": 820,
+       "args": [
+        null,
+        null
+       ],
+       "at": 0.25,
+       "rot": 4,
+       "s": 0.7,
+       "front": true
+      },
+      {
+       "p": "bareaxe",
+       "x": 1500,
+       "y": 290,
+       "args": [
+        null,
+        null
+       ],
+       "at": 0.35000000000000003,
+       "rot": 6,
+       "s": 0.7,
+       "front": true
+      },
+      {
+       "p": "bareaxe",
+       "x": 1400,
+       "y": 620,
+       "args": [
+        null,
+        "green"
+       ],
+       "at": 0.45,
+       "rot": -12,
+       "s": 0.7,
+       "front": true
+      },
+      {
+       "p": "bareaxe",
+       "x": 1640,
+       "y": 830,
+       "args": [
+        null,
+        null
+       ],
+       "at": 0.55,
+       "rot": 9,
+       "s": 0.7,
+       "front": true
+      }
+     ],
+     "sounds": [
+      [
+       0.05,
+       "pop"
+      ],
+      [
+       0.25,
+       "pop"
+      ],
+      [
+       0.45,
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "That's what they do when it won't compile. They clone things until it stops complaining. And it DOES compile.",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "workshop",
+     "fact": "copied",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 300,
+       "s": 0.95
+      }
+     ],
+     "lit": [
+      {
+       "at": "clone",
+       "line": 2
+      }
+     ],
+     "runs": [
+      {
+       "at": "DOES",
+       "cmd": "blood check",
+       "out": [
+        {
+         "text": "ok: check",
+         "good": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "But they've painted a COPY. Her axe is still brown.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, tired, this is exactly why somebody has to check",
+   "hold": 0.7,
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "workshop",
+     "fact": "copied",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 300,
+       "pose": "deadpan",
+       "s": 0.95
+      }
+     ],
+     "lit": [
+      {
+       "at": 0,
+       "line": 3,
+       "bad": true
+      }
+     ],
+     "runs": [
+      {
+       "at": "axe",
+       "cmd": "blood run",
+       "out": [
+        {
+         "text": "Helga's axe",
+         "bad": true
+        }
+       ]
+      }
+     ],
+     "sounds": [
+      [
+       "COPY",
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "I could read to him.",
+   "style": "flat, nasal, patient and crushingly dull; here, quietly offering",
+   "hold": 0.7,
+   "chapter": "The last look",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 520,
+       "pose": "stare",
+       "flip": false,
+       "stare": true,
+       "face": {
+        "eye": "wide",
+        "look": 1,
+        "lookY": 0.1,
+        "stare": true
+       }
+      },
+      {
+       "who": "warren",
+       "x": 1420,
+       "pose": "hold",
+       "held": "notes",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "warren",
+       "z": 1.7
+      }
+     ],
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        null,
+        null
+       ],
+       "s": 0.82
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "Warren. It's your TIME.",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything; here, solemn, like a general",
+   "hold": 0.4,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "helga",
+       "x": 520,
+       "pose": "point",
+       "flip": false
+      },
+      {
+       "who": "warren",
+       "x": 1420,
+       "pose": "stare",
+       "held": "notes",
+       "flip": true,
+       "face": {
+        "brow": 14
+       }
+      }
+     ],
+     "music": "content/videos/blood/heap/music/polka.ogg",
+     "sounds": [
+      [
+       "TIME",
+       "choir"
+      ]
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 520,
+       "z": 1.1
+      }
+     ],
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        null,
+        null
+       ],
+       "s": 0.82
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "Blood is early pre-alpha, and will change a lot. Its ownership checker has known gaps, and can miss a mistake. Appendix A.",
+   "style": "flat, nasal, patient and crushingly dull; here, slower and duller than ever, like a lullaby",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 520,
+       "pose": "stare",
+       "flip": false,
+       "stare": true,
+       "face": {
+        "eye": "wide",
+        "look": 1,
+        "lookY": 0.1,
+        "stare": true
+       },
+       "cues": [
+        {
+         "at": "gaps",
+         "eye": "half",
+         "stare": false
+        }
+       ]
+      },
+      {
+       "who": "doug",
+       "x": 260,
+       "pose": "idle",
+       "flip": false,
+       "cues": [
+        {
+         "at": "gaps",
+         "pose": "asleep"
+        }
+       ]
+      },
+      {
+       "who": "warren",
+       "x": 960,
+       "pose": "read",
+       "held": "notes",
+       "y": 905
+      },
+      {
+       "who": "freeman",
+       "x": 1400,
+       "pose": "idle",
+       "flip": true,
+       "cues": [
+        {
+         "at": "pre-alpha",
+         "pose": "asleep"
+        }
+       ]
+      },
+      {
+       "who": "malloca",
+       "x": 1690,
+       "pose": "fold",
+       "flip": true,
+       "cues": [
+        {
+         "at": "change",
+         "pose": "asleep"
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "boom",
+       "x": 1180,
+       "y": 100,
+       "args": [],
+       "front": true,
+       "s": 0.9,
+       "to": {
+        "y": 430,
+        "dur": 7
+       }
+      }
+     ],
+     "hush": true,
+     "sounds": [
+      [
+       "change",
+       "snore"
+      ],
+      [
+       "gaps",
+       "snore"
+      ]
+     ],
+     "tag": {
+      "at": 0.3,
+      "name": "Warren Inge",
+      "line": "was born for this",
+      "until": 4
+     }
+    }
+   ]
+  },
+  {
+   "who": "warren",
+   "text": "Appendix B.",
+   "style": "flat, nasal, patient and crushingly dull; here, barely above a whisper",
+   "hold": 1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 620,
+       "pose": "stare",
+       "flip": false,
+       "face": {
+        "eye": "half",
+        "look": 1
+       },
+       "cues": [
+        {
+         "at": "B",
+         "pose": "asleep"
+        }
+       ]
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "kor",
+       "z": 1.6
+      }
+     ],
+     "mute": true,
+     "sounds": [
+      [
+       "end",
+       "snore"
+      ]
+     ],
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        null,
+        null
+       ],
+       "s": 0.82
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "That was it. That was the last look. NOW she can paint it.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, an excited whisper",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "panel",
+     "back": "workshop",
+     "fact": "looked",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 300,
+       "pose": "pointup",
+       "s": 0.95
+      }
+     ],
+     "lit": [
+      {
+       "at": "last",
+       "line": 2
+      },
+      {
+       "at": "NOW",
+       "line": 3
+      }
+     ],
+     "runs": [
+      {
+       "at": "NOW",
+       "cmd": "blood run",
+       "out": [
+        {
+         "text": "Helga's axe (green)",
+         "good": true,
+         "at": "paint"
+        }
+       ]
+      }
+     ],
+     "sounds": [
+      [
+       "paint",
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "Thank you, Warren.",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything; here, whispering, warm",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 560,
+       "pose": "asleep",
+       "flip": false
+      },
+      {
+       "who": "helga",
+       "x": 1310,
+       "pose": "hold",
+       "held": "brush",
+       "flip": true
+      },
+      {
+       "who": "warren",
+       "x": 1640,
+       "pose": "proud",
+       "flip": true
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "paint"
+      ],
+      [
+       0.8,
+       "paint"
+      ]
+     ],
+     "tag": {
+      "at": 0.1,
+      "name": "Warren Inge",
+      "line": "is useful",
+      "until": "end+0.7",
+      "side": "right"
+     },
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        null,
+        null
+       ],
+       "s": 0.82
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "Hm? What? WHERE...",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, waking up, then panicking",
+   "hold": 0.7,
+   "chapter": "Green",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 600,
+       "pose": "asleep",
+       "flip": false,
+       "cues": [
+        {
+         "at": "What",
+         "pose": "gasp"
+        },
+        {
+         "at": "WHERE",
+         "pose": "horror"
+        }
+       ]
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "x": 840,
+       "y": 520,
+       "z": 1.25
+      }
+     ],
+     "sounds": [
+      [
+       "WHERE",
+       "gasp"
+      ]
+     ],
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        "Helga",
+        "green"
+       ],
+       "s": 0.82
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "It is...",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, trembling with what could be rage",
+   "hold": 1,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 600,
+       "pose": "clutch",
+       "flip": false,
+       "face": {
+        "eye": "wide",
+        "look": 1
+       }
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "x": 840,
+       "y": 520,
+       "z": 1.4
+      },
+      {
+       "at": 0.2,
+       "x": 960,
+       "y": 520,
+       "z": 1.9,
+       "slow": 1.6
+      }
+     ],
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        "Helga",
+        "green"
+       ],
+       "s": 0.82
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "BEAUTIFUL.",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, bursting into happy tears",
+   "hold": 0.5,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 600,
+       "pose": "cry",
+       "flip": false
+      }
+     ],
+     "music": "content/videos/blood/heap/music/polka.ogg",
+     "cams": [
+      {
+       "at": 0,
+       "on": "kor",
+       "z": 1.8
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "choir"
+      ]
+     ],
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        "Helga",
+        "green"
+       ],
+       "s": 0.82
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "I made you one. Out of clay. It's a clone. So that one's yours.",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything; here, gruff, pretending it's nothing",
+   "hold": 0.2,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 560,
+       "pose": "gasp",
+       "flip": false
+      },
+      {
+       "who": "helga",
+       "x": 1380,
+       "pose": "offer",
+       "held": "clayaxe",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "cushion",
+       "x": 960,
+       "y": 905,
+       "args": []
+      },
+      {
+       "p": "bareaxe",
+       "x": 950,
+       "y": 560,
+       "args": [
+        "Helga",
+        "green"
+       ],
+       "s": 0.82
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "MINE?",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, a tiny voice, overwhelmed",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 960,
+       "pose": "hold",
+       "held": "clayaxe",
+       "face": {
+        "eye": "tear",
+        "brow": 14
+       }
+      }
+     ],
+     "hush": true,
+     "cams": [
+      {
+       "at": 0,
+       "on": "kor",
+       "z": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "kor",
+   "text": "Who clears that up?",
+   "style": "booming, grave and wounded, an ancient warlord confessing something shameful; here, after a dreadful pause, very small",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": -0.55,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "kor",
+       "x": 960,
+       "pose": "stare",
+       "stare": true,
+       "face": {
+        "eye": "wide",
+        "look": 0
+       }
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "shards",
+       "x": 1120,
+       "y": 912,
+       "args": [],
+       "at": 0,
+       "front": true,
+       "s": 1.3
+      }
+     ],
+     "shakes": [
+      {
+       "at": 0,
+       "k": 1.2
+      }
+     ],
+     "sounds": [
+      [
+       0,
+       "crash"
+      ]
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 560,
+       "z": 1.12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "When the owner's finished with it? Blood clears it up.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, helpfully",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 620
+      },
+      {
+       "who": "kor",
+       "x": 1180,
+       "pose": "stare",
+       "flip": true
+      }
+     ],
+     "props": [
+      {
+       "p": "shards",
+       "x": 1340,
+       "y": 912,
+       "args": [],
+       "front": true,
+       "s": 1.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "helga",
+   "text": "Not in HERE, it doesn't.",
+   "style": "warm, blunt, dry and unhurried, a retired shield-maiden who has made her peace with everything; here, deadpan",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "helga",
+       "x": 620,
+       "pose": "offer",
+       "held": "broom",
+       "flip": false
+      },
+      {
+       "who": "kor",
+       "x": 1180,
+       "pose": "sad",
+       "flip": true
+      }
+     ],
+     "hush": true,
+     "props": [
+      {
+       "p": "shards",
+       "x": 1340,
+       "y": 912,
+       "args": [],
+       "front": true,
+       "s": 1.3
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 900,
+       "y": 540,
+       "z": 1.15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "malloca",
+   "text": "The SUN! Everybody under the POTS!",
+   "style": "grand, imperious and delighted with herself; here, shrieking",
+   "hold": 0.6,
+   "chapter": "Daylight",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "workshop",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": 430,
+       "pose": "shield"
+      },
+      {
+       "who": "kor",
+       "x": 800,
+       "pose": "shield"
+      },
+      {
+       "who": "freeman",
+       "x": 1180,
+       "pose": "shield",
+       "flip": true
+      },
+      {
+       "who": "warren",
+       "x": 1520,
+       "pose": "idle",
+       "flip": true,
+       "cues": [
+        {
+         "at": "POTS",
+         "pose": "shield"
+        }
+       ]
+      }
+     ],
+     "sunup": true,
+     "music": "content/videos/blood/heap/music/chase.ogg",
+     "shakes": [
+      {
+       "at": 0.1,
+       "k": 0.7
+      }
+     ],
+     "sounds": [
+      [
+       0.2,
+       "hiss"
+      ],
+      [
+       "end",
+       "crash"
+      ]
+     ],
+     "props": [
+      {
+       "p": "beam",
+       "x": 1400,
+       "y": 900,
+       "args": [
+        "#ffe2a0",
+        0.35
+       ],
+       "front": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "Look. Change. Or keep. Lots of people can look, or ONE can change it. Never both at once.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, calm, alone at last, almost happy",
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "morning",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 760
+      }
+     ],
+     "sounds": [
+      [
+       0.1,
+       "rooster"
+      ]
+     ],
+     "props": [
+      {
+       "p": "bat",
+       "x": 1240,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 1450,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 1660,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "x": 960,
+       "y": 540,
+       "z": 1
+      },
+      {
+       "at": "ONE",
+       "on": "doug",
+       "z": 1.4,
+       "slow": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "doug",
+   "text": "Next time: somebody's kept a spoon.",
+   "style": "soft-spoken, anxious, exhausted and kind, a young man at the end of a very long shift; here, dry",
+   "hold": 0.3,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "morning",
+     "chars": [
+      {
+       "who": "doug",
+       "x": 760,
+       "pose": "sip",
+       "held": "mug"
+      }
+     ],
+     "props": [
+      {
+       "p": "bat",
+       "x": 1240,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 1450,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      },
+      {
+       "p": "bat",
+       "x": 1660,
+       "y": 14,
+       "args": [],
+       "o": {
+        "asleep": true
+       },
+       "s": 1.15
+      }
+     ],
+     "cams": [
+      {
+       "at": 0,
+       "on": "doug",
+       "z": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "malloca",
+   "text": "Subscribe. You may LOOK at the button. But it's better if you CHANGE it.",
+   "style": "grand, imperious and delighted with herself; here, imperious, then conspiratorial",
+   "hold": 0.8,
+   "do": [
+    {
+     "at": 0,
+     "kind": "scene",
+     "back": "crypt",
+     "chars": [
+      {
+       "who": "malloca",
+       "x": -260,
+       "pose": "lean",
+       "face": {
+        "look": 0
+       },
+       "cues": [
+        {
+         "at": 0.1,
+         "x": 300,
+         "speed": 2,
+         "slide": true,
+         "back": true
+        },
+        {
+         "at": "better",
+         "pose": "scheme",
+         "eye": "normal"
+        }
+       ]
+      }
+     ],
+     "link": "like & subscribe  ·  more Blood, free",
+     "sounds": [
+      [
+       0,
+       "creak"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

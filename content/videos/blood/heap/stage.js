@@ -17,7 +17,7 @@ const POSES = {
   shrug: { la: [-32, -92], ra: [32, 92], brow: 11, head: 7 }, gasp: { la: [-118, -96], ra: [118, 96], eye: 'wide', brow: 15, tilt: -10 }, horror: { la: [-136, -60], ra: [136, 60], eye: 'wide', brow: 17, tilt: -14, lean: -6 }, sad: { la: [-8, 6], ra: [8, -6], head: 13, eye: 'half', tilt: -14, lookY: .7, smile: -.8 },
   cry: { la: [-10, 8], ra: [100, 116], head: 11, eye: 'tear', tilt: -16, brow: 5, smile: -1 }, proud: { la: [-46, 90], ra: [46, -90], head: -7, brow: 7, smile: .8 }, scheme: { la: [-22, 112], ra: [22, -112], cross: true, head: 7, eye: 'half', lookY: .2, tilt: 7, smile: .7 }, stare: { la: [-14, 16], ra: [14, -16], look: 0, lookY: 0 },
   deadpan: { la: [-14, 16], ra: [14, -16], look: 0, lookY: 0, eye: 'half' }, hold: { la: [-14, 16], ra: [30, 92] }, read: { la: [-14, 30], ra: [26, 100], head: 9, lookY: .8 }, offer: { la: [-14, 16], ra: [78, 20], lean: 4 }, clutch: { la: [-20, 116], ra: [26, 104], head: 6 }, angry: { la: [-44, 80], ra: [84, 50], tilt: 16, lean: 4, brow: -2 },
-  shield: { la: [-138, -122], ra: [112, 150], eye: 'shut', lean: -11, head: -6, smile: -1, frontL: true }, comb: { la: [-46, 90], ra: [142, 104], head: -8, brow: 8, smile: .9, eye: 'half' }, tinker: { la: [-26, 70], ra: [40, 50], head: 12, lookY: .8, lean: 5 }, lean: { la: [-16, 30], ra: [16, -30], lean: 17, head: 5, eye: 'wide', brow: 12, smile: .8 }, bow: { la: [-50, 30], ra: [60, 60], lean: 16, head: 12 }, type: { la: [34, 62], ra: [48, 44], head: 7, lookY: .6 }, press: { la: [-118, -58], ra: [118, 58], eye: 'wide', brow: 14, lean: 7, smile: -1, tilt: -10 }, sip: { la: [-14, 16], ra: [30, 126], head: -3, eye: 'half', look: 0 },
+  shield: { la: [-138, -122], ra: [112, 150], eye: 'shut', lean: -11, head: -6, smile: -1, frontL: true }, comb: { la: [-46, 90], ra: [142, 104], head: -8, brow: 8, smile: .9, eye: 'half' }, tinker: { la: [-26, 70], ra: [40, 50], head: 12, lookY: .8, lean: 5 }, lean: { la: [-16, 30], ra: [16, -30], lean: 17, head: 5, eye: 'wide', brow: 12, smile: .8 }, bow: { la: [-50, 30], ra: [60, 60], lean: 16, head: 12 }, type: { la: [34, 62], ra: [48, 44], head: 7, lookY: .6 }, asleep: { la: [-10, 8], ra: [10, -8], head: 24, eye: 'shut', lean: 8, smile: -.2, lookY: .8 }, press: { la: [-118, -58], ra: [118, 58], eye: 'wide', brow: 14, lean: 7, smile: -1, tilt: -10 }, sip: { la: [-14, 16], ra: [30, 126], head: -3, eye: 'half', look: 0 },
 };
 // What someone does with their hands while they talk, a gesture a sentence, unless the shot says otherwise.
 const TALK = { kor: ['talk', 'both', 'declare'], malloca: ['hips', 'declare', 'talk'], freeman: ['talk', 'hips', 'both'], warren: ['idle', 'read', 'idle'], doug: ['talk', 'both', 'count'], helga: ['hips', 'talk', 'both'] };
@@ -30,7 +30,7 @@ const blend = (a, b, k) => {
   return o;
 };
 const beatAt = t => TL.beats.findLast(b => t >= b.start - .02 && t <= b.end + .05);
-const THINGS = { spoons: () => spoons(), spoon: () => spoon(), mug: () => mug(), notes: () => notes(), sheet: () => sheet(), comb: () => comb(), axe: () => at(20, -60, bareaxe(), -62, .95), net: () => net() };
+const THINGS = { spoons: () => spoons(), spoon: () => spoon(), mug: () => mug(), notes: () => notes(), sheet: () => sheet(), comb: () => comb(), axe: () => at(20, -60, bareaxe(), -62, .95), net: () => net(), brush: () => brush(), broom: () => broom(), phone: () => phone(), greenaxe: () => at(20, -60, bareaxe('Helga', 'green'), -62, .95), clayaxe: () => at(20, -60, bareaxe('Kor', 'clay'), -62, .8) };
 const thing = name => name && THINGS[name] ? THINGS[name]() : undefined;
 
 // Who's doing what right now. `ch`: { who, x, y, s, flip, pose, from, cues: [{at, pose, x, speed, flip, held, ...}] }.
@@ -86,7 +86,7 @@ const puppet = (ch, i, t) => {
 
 // ---------- props ----------
 // { p: 'letter', args: [...], x, y, s, rot, at, until, front, pop, to: { x, y, rot, s, dur, after, arc } }.
-const PROPS = { printer, table, letter, sheet, axe, spoons, spoon, mug, notes, note, boom, comb, bird, chair, sofa, coffin, puff, beam, bubble, crate, plug, bareaxe, door, house, net, stars, words: words_, mono: (s, size, o) => mono(0, 0, s, size, o), bat: () => '', raven: () => '', moth: () => '' };
+const PROPS = { printer, table, letter, sheet, axe, spoons, spoon, mug, notes, note, boom, comb, bird, chair, sofa, coffin, puff, beam, bubble, crate, plug, bareaxe, door, house, net, stars, cushion, shards, feast, hearse, deckchair, phone, words: words_, mono: (s, size, o) => mono(0, 0, s, size, o), bat: () => '', raven: () => '', moth: () => '' };
 function props(list, age, front, t) {
   return (list ?? []).filter(q => !!q.front === front && age >= (q.at ?? -1) && age < (q.until ?? 1e9)).map(q => {
     const since = age - (q.at ?? -9), clock = Math.round(t * FPS);
@@ -134,10 +134,10 @@ const text = (x, y, s, size, fill) => `<text x="${x}" y="${n(y)}" font-family="M
 function panel(a, i, t) {
   const age = t - a.t, prev = TL.actions[i - 1], X = a.px ?? 600, TW = 1240, IN = 62, w = TW - IN * 2, f = TL.video.facts[a.fact], code = a.code === false ? [] : f?.code ?? [];
   const drop = prev?.kind === 'panel' ? 0 : -960 * (1 - backOut(age / .4)), runs = a.runs ?? [];
-  const wide = Math.max(1, ...code.map(l => l.length + 1)), size = Math.min(60, Math.floor(w / (wide * .602))), outs = runs.flatMap(r => [r.cmd.length + 2]);
+  const wide = Math.max(1, ...code.map(l => l.length + 1)), size = Math.min(runs.length && code.length > 4 ? 46 : 60, Math.floor(w / (wide * .602))), outs = runs.flatMap(r => [r.cmd.length + 2]);
   let rs = Math.min(54, Math.max(36, Math.floor(w / (Math.max(1, ...outs) * .602))));
   const rows = s => runs.reduce((z, r) => z + 1.25 + (r.out ?? []).reduce((q, l) => q + wrap(l.text, Math.floor(w / (s * .602))).length, 0), 0);
-  const room = 680 - code.length * size * 1.7; while (rs > 30 && rows(rs) * rs * 1.42 > room) rs--;
+  const room = 720 - code.length * size * 1.7; while (rs > 30 && rows(rs) * rs * 1.42 > room) rs--;
   const TH = a.tall ?? Math.max(430, 150 + code.length * size * 1.7 + (runs.length ? rows(rs) * rs * 1.42 + rs * (code.length ? 1.1 : .4) : 0)), Y = Math.max(70, 430 - TH / 2);
   let y = Y + 128 + size * .3, o = '';
   const lit = (a.lit ?? []).filter(q => age >= q.at).at(-1);
